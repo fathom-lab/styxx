@@ -18,7 +18,7 @@ const a = {
   what: "every ACVP sigVer test for SHA2-128s/128f gives the expected result (pure via verify, preHash via verifyInternal on M' built by the gate, internal via verifyInternal)",
   check: tally((c, i) => c.group === "acvp-sigVer" ? js.verdicts[i] === c.expect : null),
   by_interface: by((c) => c.group === "acvp-sigVer", (c) => c.set.slice(-4) + " " + c.iface + " expect=" + c.expect),
-  domain_separation: tally((c, i) => c.group === "domain-separation" ? js.verdicts[i] === false : null),
+  domain_separation: tally((c, i) => c.group === "domain-separation" ? js.verdicts[i] === false : null),   // valid HashSLH-DSA signatures only
 };
 const b = {
   what: "every ACVP sigGen expected signature verifies under PK = sk[2n:], and fails after a one-bit flip in R, FORS, each hypertree layer, the message, the context and the public key",

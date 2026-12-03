@@ -11,7 +11,7 @@ const MUTANTS = [
   ["WOTS checksum not shifted", "csum <<= 4;", "csum <<= 0;"],
   ["key pair address lost in the WOTS public-key address", "    pkAdrs.set(adrs.subarray(10, 14), 10);", "    // removed"],
   ["last root byte not compared", "for (let i = 0; i < n; i++) diff |=", "for (let i = 0; i < n - 1; i++) diff |="],
-  ["context length check removed", "ctx.length > 255) return false;", "ctx.length > 256) return false;"],
+  ["context length check removed", "c.length > 255) return false;", "c.length > 256) return false;"],
   ["hypertree stops one layer short", "for (let j = 0; j < p.d; j++) {", "for (let j = 0; j < p.d - 1; j++) {"],
 ];
 const doc = JSON.parse(fs.readFileSync(casesPath, "utf8"));

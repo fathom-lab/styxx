@@ -48,7 +48,8 @@ for c in doc["cases"]:
     verdicts.append(v)
 src = os.path.join(os.path.dirname(styxx.__file__), "slhdsa.py")
 out = {"runner": "styxx/slhdsa.py", "python": sys.version.split()[0], "module": S.__file__,
-       "module_sha256": hashlib.sha256(open(src, "rb").read()).hexdigest(), "raised": raised,
+       "module_sha256": hashlib.sha256(open(src, "rb").read().replace(b"\r\n", b"\n")).hexdigest(),   # LF, as git holds it
+       "raised": raised,
        "seconds": round(time.time() - t_all, 1), "verdicts": verdicts}
 with open(out_path, "w", encoding="utf-8") as fh:
     json.dump(out, fh)

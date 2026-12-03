@@ -87,7 +87,7 @@ function load(kind) {
     else if (tag === "pure") add({ ...base, iface: "external-pure", mode: "pure", msg: blob(m), ctx: blob(ctx), expect: want, why: "acvp" });
     else {
       add({ ...base, iface: "external-preHash", mode: "internal", msg: blob(prehashM(m, ctx, t.hashAlg)), ctx: EMPTY, expect: want, why: "acvp, M' built here (" + t.hashAlg + ")" });
-      add({ ...base, group: "domain-separation", iface: "external-preHash", mode: "pure", msg: blob(m), ctx: blob(ctx), expect: false, why: "a HashSLH-DSA signature under the pure verify" });
+      if (want) add({ ...base, group: "domain-separation", iface: "external-preHash", mode: "pure", msg: blob(m), ctx: blob(ctx), expect: false, why: "a valid HashSLH-DSA signature under the pure verify" });
     }
   }
 }
@@ -109,7 +109,7 @@ function load(kind) {
       const c = { ...base, iface: "external-preHash", mode: "internal", msg: blob(prehashM(m, ctx, t.hashAlg)), ctx: EMPTY };
       add({ ...c, expect: true, why: "acvp expected signature, M' built here (" + t.hashAlg + ")" });
       mutations(c, set, { msg: m, ctx, alg: t.hashAlg });
-      add({ ...base, group: "domain-separation", iface: "external-preHash", mode: "pure", msg: blob(m), ctx: blob(ctx), expect: false, why: "a HashSLH-DSA signature under the pure verify" });
+      add({ ...base, group: "domain-separation", iface: "external-preHash", mode: "pure", msg: blob(m), ctx: blob(ctx), expect: false, why: "a valid HashSLH-DSA signature under the pure verify" });
     }
   }
 }
@@ -135,7 +135,7 @@ function load(kind) {
       add({ ...m, op: ["trunc", "pk"], why: "public key one byte short" });
       add({ ...m, op: ["ext", "pk"], why: "public key one byte long" });
       add({ ...m, sig: EMPTY, why: "empty signature" });
-      add({ ...m, ctx: blob(crypto.randomBytes(256)), why: "context of 256 bytes" });
+      add({ ...m, ctx: blob(Uint8Array.from({ length: 256 }, () => pick(0, 256))), why: "context of 256 bytes" });
       const other = f.parameterSet.endsWith("128s") ? "SLH-DSA-SHA2-128f" : "SLH-DSA-SHA2-128s";
       add({ ...m, set: other, why: "verified under the other parameter set" });
     }

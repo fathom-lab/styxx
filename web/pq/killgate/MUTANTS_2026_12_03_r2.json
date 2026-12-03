@@ -1,0 +1,86 @@
+[
+ {
+  "mutant": "MGF1 counter stuck at 0 (only bytes 32.. of H_msg change: 128f only)",
+  "caught": true,
+  "wrong_verdicts": 178,
+  "of_which_false_accepts": 0,
+  "by_group": {
+   "acvp-sigVer 128f": 6,
+   "acvp-sigGen 128f": 52,
+   "fresh 128f": 120
+  }
+ },
+ {
+  "mutant": "top bit of the tree index dropped",
+  "caught": true,
+  "wrong_verdicts": 169,
+  "of_which_false_accepts": 0,
+  "by_group": {
+   "acvp-sigVer 128f": 4,
+   "acvp-sigVer 128s": 2,
+   "acvp-sigGen 128f": 25,
+   "acvp-sigGen 128s": 23,
+   "fresh 128f": 66,
+   "fresh 128s": 49
+  }
+ },
+ {
+  "mutant": "WOTS checksum not shifted",
+  "caught": true,
+  "wrong_verdicts": 336,
+  "of_which_false_accepts": 0,
+  "by_group": {
+   "acvp-sigVer 128f": 6,
+   "acvp-sigVer 128s": 6,
+   "acvp-sigGen 128f": 52,
+   "acvp-sigGen 128s": 52,
+   "fresh 128f": 120,
+   "fresh 128s": 100
+  }
+ },
+ {
+  "mutant": "key pair address lost in the WOTS public-key address",
+  "caught": true,
+  "wrong_verdicts": 336,
+  "of_which_false_accepts": 0,
+  "by_group": {
+   "acvp-sigVer 128f": 6,
+   "acvp-sigVer 128s": 6,
+   "acvp-sigGen 128f": 52,
+   "acvp-sigGen 128s": 52,
+   "fresh 128f": 120,
+   "fresh 128s": 100
+  }
+ },
+ {
+  "mutant": "last root byte not compared",
+  "caught": false,
+  "wrong_verdicts": 0,
+  "of_which_false_accepts": 0,
+  "by_group": {}
+ },
+ {
+  "mutant": "context length check removed",
+  "caught": true,
+  "wrong_verdicts": 7,
+  "of_which_false_accepts": 7,
+  "by_group": {
+   "malformed 128f": 6,
+   "malformed 128s": 1
+  }
+ },
+ {
+  "mutant": "hypertree stops one layer short",
+  "caught": true,
+  "wrong_verdicts": 336,
+  "of_which_false_accepts": 0,
+  "by_group": {
+   "acvp-sigVer 128f": 6,
+   "acvp-sigVer 128s": 6,
+   "acvp-sigGen 128f": 52,
+   "acvp-sigGen 128s": 52,
+   "fresh 128f": 120,
+   "fresh 128s": 100
+  }
+ }
+]

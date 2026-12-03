@@ -82,6 +82,54 @@ for (const t of fx.sigGen) {
   check(S.verify(m, sig, pk, ctx, set) === true, "malformed: the unmodified control still verifies");
 }
 
+// inputs built to trip it (the review of 2026-12-03 made each of these throw or mislead the earlier version):
+// false and no exception; real bytes in other containers (a view, another realm, a Buffer, shared memory) verify
+{
+  const t = fx.sigGen.find((x) => x.signatureInterface === "external" && x.parameterSet.endsWith("128s"));
+  const set = t.parameterSet, sig = H(t.signature), pk = H(t.sk).subarray(2 * N), m = H(t.message), ctx = H(t.context);
+  const detached = (u) => { const c = u.slice(); structuredClone(c.buffer, { transfer: [c.buffer] }); return c; };
+  const { proxy: revoked, revoke } = Proxy.revocable(pk, {}); revoke();
+  const lieLong = m.slice(0, m.length - 1); Object.defineProperty(lieLong, "length", { value: m.length });
+  const lieShort = m.slice(); Object.defineProperty(lieShort, "length", { value: m.length - 1 });
+  const hostile = {
+    "set name Object.create(null)": () => S.verify(m, sig, pk, ctx, Object.create(null)),
+    "set name whose toString throws": () => S.verify(m, sig, pk, ctx, { toString() { throw new Error("boom"); } }),
+    "set name String object": () => S.verify(m, sig, pk, ctx, new String(set)),
+    "signature Object.create(Uint8Array.prototype)": () => S.verify(m, Object.create(Uint8Array.prototype), pk, ctx, set),
+    "message Object.create(Uint8Array.prototype)": () => S.verify(Object.create(Uint8Array.prototype), sig, pk, ctx, set),
+    "signature behind a Proxy": () => S.verify(m, new Proxy(sig, {}), pk, ctx, set),
+    "key behind a revoked Proxy": () => S.verify(m, sig, revoked, ctx, set),
+    "detached message": () => S.verify(detached(m), sig, pk, ctx, set),
+    "detached context": () => S.verify(m, sig, pk, detached(ctx), set),
+    "detached signature": () => S.verify(m, detached(sig), pk, ctx, set),
+    "verifyInternal, detached message": () => S.verifyInternal(detached(m), sig, pk, set),
+    "message whose length property claims one byte more": () => S.verify(lieLong, sig, pk, ctx, set),
+    "sha256 of undefined is null": () => S.sha256(undefined) === null ? false : "not null",
+  };
+  for (const [what, f] of Object.entries(hostile)) { const got = noThrow(f); check(got === false, `hostile: ${what} got ${got}`); }
+  const big = new Uint8Array(sig.length + 40); big.set(sig, 17);
+  const shared = new Uint8Array(new SharedArrayBuffer(sig.length)); shared.set(sig);
+  const fine = {
+    "message whose length property claims one byte less (its real bytes are signed)": () => S.verify(lieShort, sig, pk, ctx, set),
+    "signature as a view at byte offset 17": () => S.verify(m, big.subarray(17, 17 + sig.length), pk, ctx, set),
+    "signature from another realm": () => S.verify(m, vm.runInNewContext("Uint8Array.from(a)", { a: Array.from(sig) }), pk, ctx, set),
+    "node Buffers": () => S.verify(Buffer.from(m), Buffer.from(sig), Buffer.from(pk), Buffer.from(ctx), set),
+    "signature in shared memory": () => S.verify(m, shared, pk, ctx, set),
+  };
+  for (const [what, f] of Object.entries(fine)) { const got = noThrow(f); check(got === true, `realm: ${what} got ${got}`); }
+  for (let off = 0; off < 5; off++) for (const len of [0, 55, 56, 63, 64, 65, 119, 120, 1000]) {
+    const raw = crypto.randomBytes(len + 9), view = new Uint8Array(raw.buffer, raw.byteOffset + off, len);
+    check(Buffer.from(S.sha256(view)).equals(crypto.createHash("sha256").update(view).digest()), `sha256: view offset ${off} length ${len}`);
+  }
+}
+
+// a page where `module` is clobbered (e.g. by an element named module) still gets the global
+{
+  const sandbox = { module: { exports: {} } };
+  vm.runInNewContext(fs.readFileSync(SRC, "utf8"), sandbox, { filename: "slhdsa_verify.js" });
+  check(typeof sandbox.SLHDSA === "object", "global: SLHDSA defined beside a clobbered module object");
+}
+
 // the same source as a bare global, the way a page's <script> runs it: no require, no module, no Buffer
 {
   const sandbox = { Uint8Array, Int32Array, DataView, Object, Math, Array };

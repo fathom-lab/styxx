@@ -6,8 +6,9 @@ The full kill gate (every SHA2-128 ACVP vector, 220 fresh signatures and their f
 third implementation) ran once and is recorded in `web/pq/killgate/`; it needs the ACVP files and the oracle, so it
 does not run here. What runs here on every commit needs only node and the repo:
 
-1. `node web/pq/test_slhdsa_verify.js`: the committed ACVP subset, one-bit flips, malformed input, SHA-256 against
-   node:crypto, and the file loaded as a bare global the way a page's script tag runs it;
+1. `node web/pq/test_slhdsa_verify.js`: the committed ACVP subset, one-bit flips, malformed and hostile input
+   (false, never an exception), the same bytes in other containers and realms, SHA-256 against node:crypto, and the
+   file loaded as a bare global the way a page's script tag runs it;
 2. a live differential: signatures made here by `styxx.slhdsa` under throwaway seeds, their one-bit flips and a
    256-byte context that aliases an empty-context signature, verified by both; the verdicts must match case for case;
 3. the README names the verifier's sha256, so a page that inlines it can say which bytes it inlined.
@@ -85,7 +86,8 @@ def test_node_runner_passes():
     got = json.loads(r.stdout.strip().splitlines()[-1])
     assert got["ok"] and not got["failures"]
     assert got["counts"]["sigVer"] == 18 and got["counts"]["sigGen"] == 6, got["counts"]
-    assert got["counts"]["flip"] >= 100 and got["counts"]["malformed"] >= 15 and got["counts"]["global"] == 2
+    assert got["counts"]["flip"] >= 100 and got["counts"]["malformed"] >= 15 and got["counts"]["global"] == 3
+    assert got["counts"]["hostile"] >= 13 and got["counts"]["realm"] == 5, got["counts"]
 
 
 @needs_node

@@ -5,19 +5,24 @@
  *
  *   SLHDSA.verify(msg, sig, pk, ctx, paramSet)     Algorithm 24, pure: checks sig over M' = 0x00 || len(ctx) || ctx || msg
  *   SLHDSA.verifyInternal(msg, sig, pk, paramSet)  Algorithm 20: checks sig over msg exactly as given
+ *   SLHDSA.sha256(bytes)                           the SHA-256 it uses (null for anything but bytes)
  *
- * msg, sig, pk and ctx are Uint8Array; ctx defaults to empty, paramSet to "SLH-DSA-SHA2-128s" (the default of
- * styxx/slhdsa.py, whose argument order this follows). The result is true or false and never an exception: a
- * wrong type, a wrong length, an unknown parameter set or a context over 255 bytes gives false.
+ * msg, sig, pk and ctx are Uint8Array, from any realm (another frame's arrays and node Buffers pass); ctx defaults
+ * to empty, paramSet to "SLH-DSA-SHA2-128s" (the default of styxx/slhdsa.py, whose argument order this follows).
+ * The result is true or false and never an exception: anything else (a wrong type or length, a set name that is
+ * not one of the two strings, a context over 255 bytes, a detached buffer) gives false. Inputs are read through
+ * the typed-array intrinsics, so a redefined length or offset is not believed.
  *
- * Both sets use only SHA-256 (FIPS 205 section 11.2.1), written out below. Not constant-time; verification
- * handles only public data. Section and algorithm numbers are FIPS 205's (August 2024).
+ * Both sets use only SHA-256 (FIPS 205 section 11.2.1), written out below and fed block by block, so no message
+ * is copied. Not constant-time; verification handles only public data. Section and algorithm numbers are FIPS
+ * 205's (August 2024).
  */
 (function (root, factory) {
   "use strict";
   const api = factory();
-  if (typeof module === "object" && module && module.exports) module.exports = api;
-  else if (root) root.SLHDSA = api;
+  if (typeof module === "object" && module && typeof module.exports === "object" && typeof require === "function") {
+    module.exports = api;                             // node; a clobbered `module` in a page has no require
+  } else if (root) root.SLHDSA = api;
 })(typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
@@ -55,20 +60,33 @@
     H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
   }
 
-  // SHA-256 of the concatenated parts. With a state, it continues a hash that has already taken `done` bytes
-  // (a multiple of 64): the SHA2 functions of section 11.2.1 all begin with the same block, PK.seed || 0^(64-n).
+  // SHA-256 of the concatenated parts, fed block by block: whole blocks are read in place, only a tail of under
+  // 64 bytes is carried, and the length is counted in ordinary numbers, so any message length works. With a state,
+  // it continues a hash that has already taken `done` bytes (a multiple of 64): the SHA2 functions of section
+  // 11.2.1 all begin with the same block, PK.seed || 0^(64-n).
   function sha256(parts, state, done) {
-    let len = 0;
-    for (const p of parts) len += p.length;
-    const nb = (len + 72) >>> 6, buf = new Uint8Array(nb << 6);
-    let off = 0;
-    for (const p of parts) { buf.set(p, off); off += p.length; }
-    buf[len] = 0x80;
-    const bits = (len + (done || 0)) * 8, dv = new DataView(buf.buffer);
-    dv.setUint32((nb << 6) - 8, Math.floor(bits / 4294967296));
-    dv.setUint32((nb << 6) - 4, bits >>> 0);
-    const H = new Int32Array(state || IV);
-    for (let i = 0; i < nb; i++) compress(H, buf, i << 6);
+    const H = new Int32Array(state || IV), tail = new Uint8Array(128);
+    let fill = 0, total = done || 0;
+    for (const p of parts) {
+      const len = p.length;
+      let i = 0;
+      total += len;
+      if (fill > 0) {                                 // top up the carried tail
+        i = Math.min(64 - fill, len);
+        tail.set(p.subarray(0, i), fill);
+        fill += i;
+        if (fill === 64) { compress(H, tail, 0); fill = 0; }
+      }
+      for (; i + 64 <= len; i += 64) compress(H, p, i);
+      if (i < len) { tail.set(p.subarray(i), 0); fill = len - i; }
+    }
+    tail.fill(0, fill);
+    tail[fill] = 0x80;
+    const end = fill < 56 ? 64 : 128, bits = total * 8, dv = new DataView(tail.buffer);
+    dv.setUint32(end - 8, Math.floor(bits / 4294967296));
+    dv.setUint32(end - 4, bits >>> 0);
+    compress(H, tail, 0);
+    if (end === 128) compress(H, tail, 64);
     const out = new Uint8Array(32), ov = new DataView(out.buffer);
     for (let i = 0; i < 8; i++) ov.setInt32(4 * i, H[i]);
     return out;
@@ -175,18 +193,18 @@
   }
 
   // H_msg for the SHA2 sets of category 1 (section 11.2.1): MGF1-SHA-256(R || PK.seed || SHA-256(R || PK.seed ||
-  // PK.root || M), m).
-  function hMsg(p, r, pkSeed, pkRoot, m) {
-    const seed = [r, pkSeed, sha256([r, pkSeed, pkRoot, m])], out = new Uint8Array(64);
+  // PK.root || M), m). M comes as a list of parts (the pure interface's M' is prefix, context and message).
+  function hMsg(p, r, pkSeed, pkRoot, mParts) {
+    const seed = [r, pkSeed, sha256([r, pkSeed, pkRoot].concat(mParts))], out = new Uint8Array(64);
     for (let ctr = 0; ctr < 2; ctr++) out.set(sha256(seed.concat([new Uint8Array([0, 0, 0, ctr])])), 32 * ctr);
     return out.subarray(0, p.m);
   }
 
   // Algorithm 20, with Algorithm 13 (the hypertree) inline.
-  function verifyInternal(p, m, sig, pk) {
+  function slhVerifyInternal(p, mParts, sig, pk) {
     const n = p.n, pkSeed = pk.subarray(0, n), pkRoot = pk.subarray(n), th = hasher(p, pkSeed);
     const forsEnd = (1 + p.k * (1 + p.a)) * n;
-    const digest = hMsg(p, sig.subarray(0, n), pkSeed, pkRoot, m);
+    const digest = hMsg(p, sig.subarray(0, n), pkSeed, pkRoot, mParts);
     const ka = Math.ceil((p.k * p.a) / 8), tb = Math.ceil((p.h - p.hp) / 8), lb = Math.ceil(p.hp / 8);
     let hi = 0, lo = 0, leaf = 0;                     // idx_tree < 2^(h - h') as two 32-bit halves, 32 < h - h' < 64
     for (let i = ka; i < ka + tb; i++) { hi = ((hi << 8) | (lo >>> 24)) >>> 0; lo = ((lo << 8) | digest[i]) >>> 0; }
@@ -215,33 +233,39 @@
   }
 
   // ---- the public interface: false, never an exception, on anything malformed ----------------------------
-  function isBytes(x) { return x instanceof Uint8Array; }
-  function checked(paramSet, m, sig, pk) {
-    const p = Object.prototype.hasOwnProperty.call(PARAMS, paramSet) ? PARAMS[paramSet] : null;
-    if (!p || !isBytes(m) || !isBytes(sig) || !isBytes(pk)) return null;
-    if (sig.length !== p.sigBytes || pk.length !== p.pkBytes) return null;
-    return p;
+  // Inputs are read through the typed-array intrinsics, never through properties a caller can redefine: a
+  // Uint8Array of any realm passes, anything else gives null, and the verifier works on a fresh view of the bytes
+  // at their true offset and length. A detached buffer makes the view throw, inside the try below.
+  const TA = Object.getPrototypeOf(Uint8Array.prototype), get = (k) => Object.getOwnPropertyDescriptor(TA, k).get;
+  const TAG = get(Symbol.toStringTag), BUF = get("buffer"), OFF = get("byteOffset"), LEN = get("length");
+  function bytes(x) {
+    return TAG.call(x) === "Uint8Array" ? new Uint8Array(BUF.call(x), OFF.call(x), LEN.call(x)) : null;
   }
-  function run(p, m, sig, pk) {
-    try { return verifyInternal(p, m, sig, pk) === true; } catch (e) { return false; }   // fail closed
+  function verifyWith(paramSet, mParts, sig, pk) {
+    const name = paramSet === undefined ? "SLH-DSA-SHA2-128s" : paramSet;
+    if (typeof name !== "string" || !Object.prototype.hasOwnProperty.call(PARAMS, name)) return false;
+    const p = PARAMS[name];
+    if (sig === null || pk === null || sig.length !== p.sigBytes || pk.length !== p.pkBytes) return false;
+    return slhVerifyInternal(p, mParts, sig, pk) === true;
   }
 
-  return {
+  return Object.freeze({
     PARAMS,
     verifyInternal(msg, sig, pk, paramSet) {
-      const p = checked(paramSet === undefined ? "SLH-DSA-SHA2-128s" : paramSet, msg, sig, pk);
-      return p ? run(p, msg, sig, pk) : false;
+      try {
+        const m = bytes(msg);
+        return m !== null && verifyWith(paramSet, [m], bytes(sig), bytes(pk));
+      } catch (e) { return false; }                   // fail closed
     },
     verify(msg, sig, pk, ctx, paramSet) {
-      if (ctx === undefined || ctx === null) ctx = new Uint8Array(0);
-      const p = checked(paramSet === undefined ? "SLH-DSA-SHA2-128s" : paramSet, msg, sig, pk);
-      if (!p || !isBytes(ctx) || ctx.length > 255) return false;
-      const mp = new Uint8Array(2 + ctx.length + msg.length);     // M' = 0x00 || len(ctx) || ctx || M
-      mp[1] = ctx.length;
-      mp.set(ctx, 2);
-      mp.set(msg, 2 + ctx.length);
-      return run(p, mp, sig, pk);
+      try {
+        const m = bytes(msg), c = ctx === undefined || ctx === null ? new Uint8Array(0) : bytes(ctx);
+        if (m === null || c === null || c.length > 255) return false;
+        return verifyWith(paramSet, [new Uint8Array([0, c.length]), c, m], bytes(sig), bytes(pk));   // M' = 0 || |ctx| || ctx || M
+      } catch (e) { return false; }                   // fail closed
     },
-    sha256(bytes) { return sha256([bytes]); },
-  };
+    sha256(x) {
+      try { const b = bytes(x); return b === null ? null : sha256([b]); } catch (e) { return null; }
+    },
+  });
 });
