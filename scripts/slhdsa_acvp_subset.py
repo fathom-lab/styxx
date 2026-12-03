@@ -24,7 +24,7 @@ SETS = ("SLH-DSA-SHA2-128s", "SLH-DSA-SHA2-128f")
 FILES = {kind: f"gen-val/json-files/SLH-DSA-{kind}-FIPS205/internalProjection.json"
          for kind in ("keyGen", "sigGen", "sigVer")}
 SELECTION = (
-    "keyGen: the first three tests (by tcId) of each parameter set. "
+    "keyGen: the three tests with the lowest tcId in each parameter set. "
     "sigVer: for each parameter set, from the external interface with preHash 'pure', one test per distinct "
     "reason, and from the internal interface, one test for each of the reasons 'valid signature and message - "
     "signature should verify successfully' and 'modified message'; each time the test with the smallest "

@@ -230,7 +230,7 @@ def _wots_pk_from_sig(c: _Keyed, sig: bytes, m: bytes, a: bytearray) -> bytes:  
 
 
 def _xmss_levels(c: _Keyed, a: bytearray) -> List[List[bytes]]:
-    """Every node of one XMSS tree, leaves first: Algorithm 9 evaluated bottom-up, once."""
+    """Every node of one XMSS tree, from the leaves up: Algorithm 9 evaluated bottom-up, once."""
     p = c.p
     leaves = []
     for i in range(1 << p.hp):
