@@ -19,8 +19,14 @@ drill grants the reader authentic copies of public pages and archives and asks w
 drill measures what the evidence proves about bytes, authorship and time, not whether any result or code it covers is
 correct. Every count this file licenses is printed with the blind check's agreement beside it.
 
-**Signature.** Not signed. The operator's word, quoted with its time from `date -u`, goes here; until then this file
-is a draft and nothing under it may be counted.
+**Signature.** Signed by the operator's word on 2026-12-05, against `origin/main` `a3ba9e4d` (merge of #288,
+2026-12-03T22:46:08Z), the frame of §3. The session that wrote this file put the choice to the operator at
+2026-12-05T03:07:42Z: "Pushing it would freeze it as a public seal before the drill runs. Your word gets quoted in
+the file as the signature, and you can separately allow a Bitcoin timestamp of the file. Seal it now, or not yet?"
+The operator's answer, quoted here, at 2026-12-05T08:03:13Z: **"Let's keep going"**. The lab reads it as yes to OD-1
+(sign, push, the seal line) and to nothing else: OD-2 (the OpenTimestamps stamp), OD-3 (the blind seat) and OD-4 stay
+open (§15). Those two times are the UTC timestamps of the two messages in the session's transcript; `date -u` read
+2026-12-05T08:11:41Z when this paragraph was written.
 
 ---
 
