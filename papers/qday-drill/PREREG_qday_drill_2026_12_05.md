@@ -86,7 +86,8 @@ Declared so a reader can discount the predictions it informs:
 records make about their own bytes, their authorship and their time still hold; which hold only because copies were
 spread before D; which rest on one outside party's word or on the lab's own; and which fall?
 
-**Sentences it tests**, from the lab's public post announcing the drill (2026-12-03):
+**Sentences it tests**, from the post the lab wrote on 2026-12-03 to announce the drill (this file does not record
+whether or when it was posted):
 
 - "some of our evidence will fall." Refuted if the count finds no claim that FALLS (§5.4); P3 below.
 - "what fails gets published before what holds." Bound by §9; a RESULT that breaks the order is a badly run drill
