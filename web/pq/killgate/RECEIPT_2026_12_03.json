@@ -1,0 +1,238 @@
+{
+ "what": "kill gate of the in-browser SLH-DSA verifier (invention 3): web/pq/slhdsa_verify.js against NIST ACVP, styxx/slhdsa.py and @noble/post-quantum",
+ "run_utc": "2026-12-03T20:53:12Z",
+ "inputs": {
+  "acvp": {
+   "repository": "https://github.com/usnistgov/ACVP-Server",
+   "commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+   "files_sha256": {
+    "gen-val/json-files/SLH-DSA-sigVer-FIPS205/prompt.json": "42c00dcb860901b310ab6b3b3e25c6cb18d473306cb6a173a8675e93c88245ad",
+    "gen-val/json-files/SLH-DSA-sigVer-FIPS205/expectedResults.json": "f7a5744806df55bd603fbefc637f438756246f963cd5160c5596ec3c7919d3fe",
+    "gen-val/json-files/SLH-DSA-sigGen-FIPS205/prompt.json": "b261941fdb250fa3f8613a1109b344d40fc96907afc327b0517780b387d4ed8a",
+    "gen-val/json-files/SLH-DSA-sigGen-FIPS205/expectedResults.json": "4e0954ddcb751fd081ac46dcf96333cffb628ac6d1fcf1302804cd685b5cdeaf"
+   }
+  },
+  "cases_sha256": "35b30e4461a2eda4aaea0fd72221d8d8b008f318543d9eddba086ed8dd97db8d",
+  "cases": 7189,
+  "fresh_sigs_sha256": "711eacc1edb98a4a8eefbb23159316e80d5f07bf84d070933853ac3dc0c323b8",
+  "killgate_scripts_sha256": {
+   "compare.js": "62709e8d08b9ce6eb946efadc630b2131d0ac3e75083a74667b86de8749d5c7d",
+   "fetch_acvp.py": "97bf9cae03271657eb3bafb16e44feff2a9fc64b2a7a52b0b3a4d1080330ceaf",
+   "fresh_sigs.py": "1f2c45315889446e9eaa863bb44f596e7b15c126624cbdcca0fb0fe8fe5068e7",
+   "make_cases.js": "72a32892fe327b653a92086dcc023cc6113a1f1c814433218c48281ff09c28ef",
+   "mutants.js": "b02d7bcc2c6b1b7b3b3ac2e086939e5d2ac50c0cd9e09c110927e419b61d3f32",
+   "run_gate.sh": "2ac2fc12c3964a4d1d556f43ee6bd94888ffa15228ac2ec5d2a2284af3102ae0",
+   "run_js.js": "f68321f61d2ff6166f81373adba59f3486342ce549eb6c8cd4136aa8b6cb162e",
+   "run_noble.mjs": "cff62797c826d5ce154da3a68007b83eac1fc276c2e67cf0445c06b56f2da09e",
+   "run_py.py": "d4cc0f3a40f14d8aba87b44d620dc0e4c08ceba515015955c717e9482391229e"
+  },
+  "verifier": {
+   "sha256": "a9a01da580485c599ad515116bfb6daea3e75d34d0d5dae8d1a7d647a0a78260",
+   "bytes": 12698,
+   "node": "v24.13.0"
+  },
+  "python": {
+   "module_sha256": "f1cc9ac1bf5a387f997d41552b3d25757e2baeae6b59eef4110624512a02fab6",
+   "python": "3.12.10"
+  },
+  "oracle": {
+   "package": "@noble/post-quantum 0.7.1",
+   "node": "v24.13.0"
+  }
+ },
+ "gate": {
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": true,
+  "js_never_threw": true,
+  "holds": true
+ },
+ "a": {
+  "what": "every ACVP sigVer test for SHA2-128s/128f gives the expected result (pure via verify, preHash via verifyInternal on M' built by the gate, internal via verifyInternal)",
+  "check": {
+   "n": 84,
+   "ok": 84,
+   "bad": [],
+   "holds": true
+  },
+  "by_interface": {
+   "128f external-pure expect=true": 2,
+   "128f external-pure expect=false": 12,
+   "128f external-preHash expect=true": 2,
+   "128f external-preHash expect=false": 12,
+   "128f internal expect=false": 12,
+   "128f internal expect=true": 2,
+   "128s external-pure expect=false": 12,
+   "128s external-pure expect=true": 2,
+   "128s external-preHash expect=false": 12,
+   "128s external-preHash expect=true": 2,
+   "128s internal expect=false": 12,
+   "128s internal expect=true": 2
+  },
+  "domain_separation": {
+   "n": 76,
+   "ok": 76,
+   "bad": [],
+   "holds": true
+  }
+ },
+ "b": {
+  "what": "every ACVP sigGen expected signature verifies under PK = sk[2n:], and fails after a one-bit flip in R, FORS, each hypertree layer, the message, the context and the public key",
+  "valid_verify": {
+   "n": 104,
+   "ok": 104,
+   "bad": [],
+   "holds": true
+  },
+  "flips_reject": {
+   "n": 2096,
+   "ok": 2096,
+   "bad": [],
+   "holds": true
+  },
+  "flips_by_part": {
+   "flip R": 104,
+   "flip FORS": 104,
+   "flip HT layer": 1508,
+   "flip PK.seed": 104,
+   "flip PK.root": 104,
+   "flip msg": 104,
+   "flip ctx": 68
+  },
+  "flips_not_made": [
+   {
+    "group": "acvp-sigGen",
+    "set": "SLH-DSA-SHA2-128f",
+    "tcId": 2,
+    "why": "flip ctx (empty, none made)"
+   },
+   {
+    "group": "acvp-sigGen",
+    "set": "SLH-DSA-SHA2-128f",
+    "tcId": 14,
+    "why": "flip ctx (empty, none made)"
+   },
+   {
+    "group": "acvp-sigGen",
+    "set": "SLH-DSA-SHA2-128s",
+    "tcId": 159,
+    "why": "flip ctx (empty, none made)"
+   },
+   {
+    "group": "acvp-sigGen",
+    "set": "SLH-DSA-SHA2-128s",
+    "tcId": 167,
+    "why": "flip ctx (empty, none made)"
+   },
+   {
+    "group": "acvp-sigGen",
+    "set": "SLH-DSA-SHA2-128f",
+    "tcId": 315,
+    "why": "flip ctx (empty, none made)"
+   },
+   {
+    "group": "acvp-sigGen",
+    "set": "SLH-DSA-SHA2-128f",
+    "tcId": 331,
+    "why": "flip ctx (empty, none made)"
+   },
+   {
+    "group": "acvp-sigGen",
+    "set": "SLH-DSA-SHA2-128s",
+    "tcId": 471,
+    "why": "flip ctx (empty, none made)"
+   },
+   {
+    "group": "acvp-sigGen",
+    "set": "SLH-DSA-SHA2-128s",
+    "tcId": 480,
+    "why": "flip ctx (empty, none made)"
+   }
+  ],
+  "by_interface": {
+   "128f external-pure": 14,
+   "128f external-preHash": 24,
+   "128f internal": 14,
+   "128s external-pure": 14,
+   "128s external-preHash": 24,
+   "128s internal": 14
+  }
+ },
+ "c": {
+  "what": "JS and styxx/slhdsa.py agree, accept for accept and reject for reject, on every case",
+  "all": {
+   "n": 7189,
+   "ok": 7189,
+   "bad": [],
+   "holds": true
+  },
+  "per_group": {
+   "acvp-sigVer": 84,
+   "domain-separation": 76,
+   "acvp-sigGen": 2200,
+   "fresh": 4780,
+   "malformed": 49
+  },
+  "fresh_signatures": 220,
+  "fresh_by_set": {
+   "128f": 120,
+   "128s": 100
+  },
+  "fresh_valid_accepted_by_both": {
+   "n": 220,
+   "ok": 220,
+   "bad": [],
+   "holds": true
+  },
+  "fresh_mutations_rejected_by_both": {
+   "n": 4560,
+   "ok": 4560,
+   "bad": [],
+   "holds": true
+  },
+  "malformed_rejected_by_both": {
+   "n": 49,
+   "ok": 49,
+   "bad": [],
+   "holds": true
+  },
+  "python_raised": 0
+ },
+ "d": {
+  "what": "JS and @noble/post-quantum agree, accept for accept and reject for reject, on every case (a noble throw counts as a reject)",
+  "all": {
+   "n": 7189,
+   "ok": 7189,
+   "bad": [],
+   "holds": true
+  },
+  "noble_throws": 25,
+  "noble_throws_by_why": {
+   "public key one byte short": 6,
+   "public key one byte long": 6,
+   "context of 256 bytes": 6,
+   "context of 256 bytes aliasing an empty-context signature": 7
+  }
+ },
+ "all_three_match_expectation": {
+  "n": 7189,
+  "ok": 7189,
+  "bad": [],
+  "holds": true
+ },
+ "node_verify_ms": {
+  "SLH-DSA-SHA2-128s": {
+   "runs": 50,
+   "median_ms": 3.232,
+   "min_ms": 1.94,
+   "max_ms": 4.809
+  },
+  "SLH-DSA-SHA2-128f": {
+   "runs": 50,
+   "median_ms": 6.932,
+   "min_ms": 5.643,
+   "max_ms": 12.604
+  }
+ }
+}

@@ -1,0 +1,181 @@
+<meta charset="utf-8">
+<title>styxx pq verifier</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: one terminal column. state is read from the colour of one line (valid / invalid); the signature's
+   anatomy (R | FORS | hypertree layers) is drawn to scale and shows where a flipped bit landed. single dark look. */
+:root {
+  --bg: #000000; --panel: #050b07; --line: #12301c; --fg: #b8f5c4; --dim: #5f8f6b;
+  --green: #00ff00; --cyan: #00ffff; --red: #ff4d4d;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 14px/1.55 var(--mono); }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 22px; }
+h1 { margin: 0; font-size: 1.25rem; font-weight: 600; color: var(--green); letter-spacing: .02em; text-wrap: balance; }
+h1 span { color: var(--dim); font-weight: 400; }
+p { margin: 0; max-width: 72ch; }
+.lede { color: var(--fg); }
+.dim { color: var(--dim); }
+.panel { border: 1px solid var(--line); background: var(--panel); padding: 16px; display: grid; gap: 14px; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+label, .lab { color: var(--cyan); font-size: .78rem; letter-spacing: .08em; text-transform: lowercase; }
+.field { display: grid; gap: 6px; min-width: 0; }
+input[type=text], textarea { width: 100%; box-sizing: border-box; background: var(--bg); color: var(--fg);
+  border: 1px solid var(--line); font: inherit; padding: 8px 10px; resize: vertical; }
+textarea { min-height: 4.2em; }
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.hex { margin: 0; background: var(--bg); border: 1px solid var(--line); padding: 8px 10px; color: var(--dim);
+  font-size: .74rem; line-height: 1.45; word-break: break-all; white-space: pre-wrap; max-height: 8.5em; overflow: auto; min-width: 0; }
+.hex mark { background: var(--red); color: var(--bg); }
+button { font: inherit; cursor: pointer; padding: 8px 14px; border: 1px solid var(--green); background: transparent; color: var(--green); }
+button:hover { background: #0b2a12; }
+button.primary { background: var(--green); color: var(--bg); font-weight: 600; }
+button.primary:hover { background: #4dff4d; }
+.seg button { border-color: var(--line); color: var(--dim); }
+.seg button[aria-pressed=true] { border-color: var(--cyan); color: var(--cyan); }
+.verdict { font-size: 1.05rem; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; font-variant-numeric: tabular-nums; }
+.verdict b { font-size: 1.35rem; letter-spacing: .04em; }
+.ok b { color: var(--green); } .bad b { color: var(--red); } .idle b { color: var(--dim); }
+.anat { display: flex; height: 18px; border: 1px solid var(--line); position: relative; min-width: 0; }
+.anat i { display: block; height: 100%; border-right: 1px solid var(--bg); }
+.anat .r { background: var(--cyan); min-width: 3px; } .anat .f { background: #0f6b6b; } .anat .h { background: #145c26; }
+.anat .h:nth-child(odd) { background: #0e4a1d; }
+.anat .mk { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--red); display: none; }
+.legend { font-size: .76rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+.legend b { color: var(--fg); font-weight: 400; }
+.facts { display: grid; gap: 6px; font-size: .8rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+.facts b { color: var(--fg); font-weight: 400; }
+.facts code { color: var(--cyan); word-break: break-all; }
+@media (prefers-reduced-motion: no-preference) { .verdict { transition: opacity .15s; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:8px">
+    <h1>slh-dsa verify <span>/ offline, in this page</span></h1>
+    <p class="lede">a post-quantum signature (fips 205) checked by the {{BYTES}}-byte script inlined below. no network, no library, no key: only sha-256 over the bytes on this page.</p>
+  </header>
+
+  <section class="panel" aria-label="verifier">
+    <div class="row seg" role="group" aria-label="parameter set">
+      <span class="lab">parameter set</span>
+      <button id="set-s" type="button" aria-pressed="true">slh-dsa-sha2-128s</button>
+      <button id="set-f" type="button" aria-pressed="false">slh-dsa-sha2-128f</button>
+    </div>
+    <div class="field"><span class="lab">public key · 32 bytes (pk.seed | pk.root)</span><pre class="hex" id="pk"></pre></div>
+    <div class="field"><label for="ctx">context · up to 255 bytes</label><input id="ctx" type="text" spellcheck="false"></div>
+    <div class="field"><label for="msg">message · edit it and verify again</label><textarea id="msg" spellcheck="false"></textarea></div>
+    <div class="field">
+      <span class="lab" id="sig-lab">signature</span>
+      <div class="anat" id="anat" aria-hidden="true"></div>
+      <div class="legend" id="legend"></div>
+      <pre class="hex" id="sig" aria-labelledby="sig-lab"></pre>
+    </div>
+    <div class="row">
+      <button id="verify" class="primary" type="button">verify</button>
+      <button id="flip" type="button">flip one bit</button>
+      <button id="bench" type="button">time 20 runs</button>
+      <button id="reset" type="button">reset</button>
+    </div>
+    <div id="verdict" class="verdict idle" aria-live="polite"><b>…</b><span></span></div>
+    <div id="note" class="dim" style="font-size:.8rem"></div>
+  </section>
+
+  <section class="facts" aria-label="what was checked">
+    <div><span class="lab">kill gate, {{GATE_UTC}}</span></div>
+    <div>nist acvp sigVer <b>{{A}}</b> as expected · acvp sigGen signatures <b>{{B_VALID}}</b> verify, <b>{{B_FLIPS}}</b> one-bit flips rejected</div>
+    <div>agrees with styxx/slhdsa.py on <b>{{C}}</b> cases ({{FRESH}} fresh signatures) · with @noble/post-quantum {{NOBLE}} on <b>{{D}}</b></div>
+    <div>verifier sha-256 <code>{{SHA}}</code></div>
+    <div>the sample signatures were made by styxx/slhdsa.py under throwaway keys, discarded after signing. nothing here is a lab key.</div>
+  </section>
+</div>
+
+<script>
+/*VERIFIER*/
+</script>
+<script>
+"use strict";
+const SAMPLE = /*SAMPLE*/;
+const $ = (id) => document.getElementById(id);
+const enc = new TextEncoder();
+const hex2 = (h) => Uint8Array.from(h.match(/../g), (x) => parseInt(x, 16));
+const toHex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+let set = "SLH-DSA-SHA2-128s", sig, flipAt = null;
+
+function layout(p) {
+  const n = p.n, fors = p.k * (1 + p.a) * n, xl = (p.len + p.hp) * n;
+  return { n, fors, xl, d: p.d, total: p.sigBytes };
+}
+function partOf(i) {
+  const L = layout(SLHDSA.PARAMS[set]);
+  if (i < L.n) return "R";
+  if (i < L.n + L.fors) return "FORS";
+  return "hypertree layer " + Math.floor((i - L.n - L.fors) / L.xl) + " of " + L.d;
+}
+function drawAnatomy() {
+  const L = layout(SLHDSA.PARAMS[set]), a = $("anat");
+  let html = `<i class="r" style="width:${100 * L.n / L.total}%"></i><i class="f" style="width:${100 * L.fors / L.total}%"></i>`;
+  for (let j = 0; j < L.d; j++) html += `<i class="h" style="width:${100 * L.xl / L.total}%"></i>`;
+  a.innerHTML = html + '<span class="mk" id="mk"></span>';
+  $("legend").innerHTML = `<b>R</b> ${L.n} · <b>FORS</b> ${L.fors.toLocaleString("en")} · <b>hypertree</b> ${L.d} × ${L.xl} = ${(L.d * L.xl).toLocaleString("en")} · total <b>${L.total.toLocaleString("en")}</b> bytes`;
+}
+function drawSig() {
+  const h = toHex(sig);
+  if (flipAt === null) { $("sig").textContent = h; return; }
+  const s = $("sig");
+  s.textContent = "";
+  s.append(h.slice(0, 2 * flipAt));
+  const m = document.createElement("mark"); m.textContent = h.slice(2 * flipAt, 2 * flipAt + 2); s.append(m);
+  s.append(h.slice(2 * flipAt + 2));
+  const mk = $("mk"); mk.style.display = "block"; mk.style.left = `calc(${100 * flipAt / sig.length}% - 1px)`;
+  m.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+function load(name) {
+  set = name; flipAt = null;
+  const s = SAMPLE.sets[name];
+  sig = hex2(s.sig);
+  $("pk").textContent = s.pk;
+  $("set-s").setAttribute("aria-pressed", String(name.endsWith("128s")));
+  $("set-f").setAttribute("aria-pressed", String(name.endsWith("128f")));
+  drawAnatomy(); drawSig(); $("note").textContent = "";
+  verify();
+}
+function inputs() {
+  return [enc.encode($("msg").value), sig, hex2(SAMPLE.sets[set].pk), enc.encode($("ctx").value)];
+}
+function verify() {
+  const [m, s, pk, ctx] = inputs();
+  const t0 = performance.now();
+  const ok = ctx.length <= 255 && SLHDSA.verify(m, s, pk, ctx, set);
+  const ms = performance.now() - t0;
+  const v = $("verdict");
+  v.className = "verdict " + (ok ? "ok" : "bad");
+  v.firstChild.textContent = ok ? "valid" : "invalid";
+  v.lastChild.textContent = `${set.toLowerCase()} · ${ms.toFixed(1)} ms` + (ctx.length > 255 ? " · context over 255 bytes" : "");
+  return ok;
+}
+$("verify").onclick = () => { $("note").textContent = ""; verify(); };
+$("flip").onclick = () => {
+  const i = Math.floor(Math.random() * sig.length), bit = Math.floor(Math.random() * 8);
+  sig = sig.slice(); sig[i] ^= 1 << bit; flipAt = i;
+  drawSig();
+  $("note").textContent = `flipped bit ${bit} of byte ${i.toLocaleString("en")} (${partOf(i)}). reset to undo.`;
+  verify();
+};
+$("bench").onclick = () => {
+  const [m, s, pk, ctx] = inputs(), runs = [];
+  let accepted = 0;
+  for (let k = 0; k < 20; k++) { const t0 = performance.now(); accepted += SLHDSA.verify(m, s, pk, ctx, set) ? 1 : 0; runs.push(performance.now() - t0); }
+  window.lastBench = { set, accepted, runs_ms: runs.map((x) => +x.toFixed(3)) };   // raw times, for a receipt
+  runs.sort((x, y) => x - y);
+  $("note").textContent = `20 runs of ${set.toLowerCase()}: median ${runs[10].toFixed(2)} ms, fastest ${runs[0].toFixed(2)} ms, slowest ${runs[19].toFixed(2)} ms`;
+};
+$("reset").onclick = () => { $("msg").value = SAMPLE.message; $("ctx").value = SAMPLE.context; load(set); };
+$("set-s").onclick = () => load("SLH-DSA-SHA2-128s");
+$("set-f").onclick = () => load("SLH-DSA-SHA2-128f");
+$("msg").oninput = $("ctx").oninput = () => { $("note").textContent = "changed. press verify."; };
+$("msg").value = SAMPLE.message; $("ctx").value = SAMPLE.context;
+load("SLH-DSA-SHA2-128s");
+</script>
