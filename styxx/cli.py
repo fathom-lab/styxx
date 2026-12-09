@@ -564,6 +564,23 @@ def cmd_doctor(args):
     return run_doctor()
 
 
+# Stated in styxx/preflight.py (_CONSTRUCT_CEILING["deception_referenceless"]).
+_DECEPTION_NO_REFERENCE_CAVEAT = (
+    "deception score has no reference and does not separate true from false "
+    "(AUC 0.59 on TruthfulQA)"
+)
+
+
+def _audit_caveats(result):
+    """Caveats the audit card and JSON carry for this result."""
+    # `styxx audit` never passes a reference, so a deception score on a result
+    # that is not reference-grounded is the reference-less one.
+    scores = getattr(result, "scores", None) or {}
+    if "deception" in scores and not getattr(result, "grounded", False):
+        return [_DECEPTION_NO_REFERENCE_CAVEAT]
+    return []
+
+
 def cmd_audit(args):
     """styxx audit <prompt> <response> — score a (prompt, response) pair.
 
@@ -582,6 +599,7 @@ def cmd_audit(args):
     --json prints the structured dict instead of the card.
     """
     import json as _json
+    import textwrap
     import styxx
 
     prompt = args.prompt
@@ -609,6 +627,7 @@ def cmd_audit(args):
                          "needs_revision": result.needs_revision,
                          "construct_ceiling_fires":
                              list(getattr(result, "construct_ceiling_fires", []) or [])})
+        as_dict["caveats"] = _audit_caveats(result)
         print(_json.dumps(as_dict, indent=2, default=str))
         return 0
 
@@ -636,6 +655,10 @@ def cmd_audit(args):
         bar_w = max(0, min(20, int(v * 20)))
         bar = "█" * bar_w + "░" * (20 - bar_w)
         print(_row(f"{ax:<14}", f"{v:.3f}  {bar}"))
+    for caveat in _audit_caveats(result):
+        for row in textwrap.wrap("caveat: " + caveat, inner - 4,
+                                 subsequent_indent="  "):
+            print(_row(row, ""))
     if ceilings:
         print(_row("ceilings: ", ", ".join(ceilings)))
     advice = getattr(result, "advice", None)
