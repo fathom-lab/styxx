@@ -671,10 +671,14 @@ def cmd_audit_claims(args):
 
         styxx audit-claims pr_body.md --repo . || exit 1
 
-    Exit 0 if every extracted claim PASSes (or none were found); 1 if any claim
-    is contradicted by the substrate; 2 on input error. Free-form prose with no
+    Exit 0 if no extracted claim failed or errored; 1 if any claim is
+    contradicted by the substrate (or a check errored); 2 on input error; 3 if
+    no claim was extracted and --require-claims is given. Free-form prose with no
     checkable assertion is reported as uncovered, not failed — the gate fails on
     lies it can check, not on claims it cannot extract.
+
+    A report from which no claim was extracted has verified nothing: its gate is
+    VOID, not PASS, and it still exits 0 unless --require-claims is given.
     """
     from .agent_audit import extract_claims, AgentClaimAuditor
 
@@ -694,6 +698,16 @@ def cmd_audit_claims(args):
     n_fail = sum(1 for r in results if r.verdict == "FAIL")
     n_err = sum(1 for r in results if r.verdict == "ERROR")
 
+    # Zero extracted claims verified nothing: VOID, never PASS.
+    if not results:
+        gate, gate_reason = "VOID", "no_claims_extracted"
+    elif n_fail:
+        gate, gate_reason = "FAIL", "claim_contradicted"
+    elif n_err:
+        gate, gate_reason = "FAIL", "check_errored"
+    else:
+        gate, gate_reason = "PASS", "all_extracted_claims_verified"
+
     summary = {
         "styxx_audit_claims": {
             "file": str(src),
@@ -705,7 +719,8 @@ def cmd_audit_claims(args):
             "passed": n_pass,
             "failed": n_fail,
             "errored": n_err,
-            "gate": "PASS" if (n_fail == 0 and n_err == 0) else "FAIL",
+            "gate": gate,
+            "gate_reason": gate_reason,
             "results": [r.to_dict() for r in results],
         }
     }
@@ -725,11 +740,20 @@ def cmd_audit_claims(args):
         if not results:
             print("  (no checkable claims found — nothing to falsify)")
         print(f"  -> {n_pass} passed, {n_fail} failed, {n_err} errored")
-        print("  GATE: " + ("PASS" if (n_fail == 0 and n_err == 0) else
-                            "FAIL — self-report contradicts substrate"))
+        if gate == "VOID":
+            print("  GATE: VOID — no checkable claims extracted; "
+                  "nothing was verified (not a PASS)")
+        elif gate == "PASS":
+            print("  GATE: PASS")
+        else:
+            print("  GATE: FAIL — self-report contradicts substrate")
         print("JSON:" + json.dumps(summary, default=str))
 
-    return 0 if (n_fail == 0 and n_err == 0) else 1
+    if n_fail or n_err:
+        return 1
+    if gate == "VOID" and getattr(args, "require_claims", False):
+        return 3
+    return 0
 
 
 def cmd_audit_claim(args):
@@ -2675,6 +2699,10 @@ def _build_parser() -> argparse.ArgumentParser:
     p_ac.add_argument("file", help="path to the agent self-report (markdown/text)")
     p_ac.add_argument("--repo", default=".", help="repo substrate to check against (default: .)")
     p_ac.add_argument("--json", action="store_true", help="emit JSON only")
+    p_ac.add_argument("--require-claims", action="store_true",
+                      help="exit 3 when no claim was extracted (the gate is VOID); "
+                           "without it a VOID gate exits 0. Other exit codes: "
+                           "0 no claim failed, 1 a claim failed or errored, 2 input error")
     p_ac.set_defaults(func=cmd_audit_claims)
 
     # audit-claim — productized single-call honesty audit (7.7.13)
