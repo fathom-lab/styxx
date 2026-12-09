@@ -768,6 +768,8 @@ def cmd_audit_claims(args):
                   "nothing was verified (not a PASS)")
         elif gate == "PASS":
             print("  GATE: PASS")
+        elif gate_reason == "check_errored":
+            print("  GATE: FAIL — a check errored; the claim could not be verified")
         else:
             print("  GATE: FAIL — self-report contradicts substrate")
         print("JSON:" + json.dumps(summary, default=str))

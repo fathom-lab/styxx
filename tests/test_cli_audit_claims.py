@@ -154,3 +154,17 @@ def test_json_gate_reason_for_pass_and_fail(tmp_path, capsys):
     assert rc == 1
     block = json.loads(out)["styxx_audit_claims"]
     assert (block["gate"], block["gate_reason"]) == ("FAIL", "claim_contradicted")
+
+
+def test_errored_check_fails_the_gate_and_says_so(tmp_path, capsys):
+    # the report names a pdf the repo does not hold: the check cannot run
+    rc, out = _run(tmp_path, capsys, "doc.pdf has 3 pages\n")
+    assert rc == 1
+    assert ("  GATE: FAIL — a check errored; the claim could not be verified"
+            in out.splitlines())
+    assert "contradicts substrate" not in out
+    rc, out = _run(tmp_path, capsys, "doc.pdf has 3 pages\n", "--json")
+    assert rc == 1
+    block = json.loads(out)["styxx_audit_claims"]
+    assert (block["gate"], block["gate_reason"]) == ("FAIL", "check_errored")
+    assert (block["failed"], block["errored"]) == (0, 1)
