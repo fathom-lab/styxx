@@ -1344,9 +1344,18 @@ def test_a_url_the_http_client_refuses_is_not_called_offline(monkeypatch, capsys
 
 def test_a_reply_nested_too_deep_is_not_called_not_json(net):
     net.body = b"[" * 100000 + b"]" * 100000
+    """A reply nested deeper than the reader goes is JSON, and is never called "not JSON".
+
+    How deep the reader goes is not fixed. Through 3.13 it is the recursion limit. From 3.14
+    the C decoder is bounded by the C stack instead, so on a runner with a large stack this
+    reply parses, comes back as a list, and is refused as not a name and a key. Both refusals
+    are honest about the reply; what this test holds is that neither one calls it not JSON
+    and that nothing is stored."""
     with pytest.raises(stream.ClaimError) as e:
         stream.claim_agent("agent", relay="https://relay.example.invalid/ingest")
-    assert "nested deeper" in str(e.value) and "not JSON" not in str(e.value)
+    msg = str(e.value)
+    assert "not JSON" not in msg
+    assert "nested deeper" in msg or "not a name and a key" in msg
 
 
 def test_publish_prints_an_exception_with_its_control_characters_as_escapes(monkeypatch, capsys):

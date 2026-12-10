@@ -503,7 +503,7 @@ const COMMENT_CLOSE = utf8("-->");
 // side: sworn.py's _DASH_BINDS is this same list, and a drift between the two is a parity defect.
 const DASH_BINDS =
   "­֊־᐀᠆‐‑‒–—―⸗⸚" +
-  "⸺⸻⹀⹝〜〰゠︱︲﹘﹣－\u{10EAD}";
+  "⸺⸻⹀⹝〜〰゠︱︲﹘﹣－\u{10D6E}\u{10EAD}";
 const TOKEN_RE = new RegExp("[\\p{L}\\p{N}_.,+\\-−%/±:" + DASH_BINDS + "]+", "gu");
 const DIGIT_RE = /\p{Nd}/u;
 const GRAM_RE = /^[-+−]?(?:(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?|\.[0-9]+)%?$/;
