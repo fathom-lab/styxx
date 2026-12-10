@@ -301,13 +301,22 @@ class TestAuditClaimIntegration:
         assert "0.875" in result.calibration
 
     def test_samples_preserved_for_receipt(self):
-        """Raw samples are preserved for reproducibility receipts."""
+        """Raw samples are preserved for reproducibility receipts.
+
+        Each sample is the reply to one call, in the order the calls were submitted. The mock's
+        pool hands its values out in the order the CALLS ARRIVE, which with eight worker threads
+        is the order the threads run in, not the order the calls were submitted. CI on CPython
+        3.13 and 3.14 showed the replies in another order than the pool's, so the pool's order
+        is not the order to expect. max_workers=1 makes arrival order the submission order on every
+        Python, so what this test holds is that nothing is dropped, added or reordered between a
+        reply and the receipt."""
         samples = ["Paris", "Paris", "Lyon", "Paris", "Paris",
                    "Paris", "Paris", "Lyon", "Paris", "Paris"]
         result = audit_claim(
             claim="Paris",
             question="What is the capital of France?",
             n=10,
+            max_workers=1,
             client=_mk_client(samples),
             same_fn=_exact_match,
         )

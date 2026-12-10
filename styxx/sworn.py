@@ -1362,7 +1362,7 @@ def _resolve(parsed: dict, kind: str, manifest: Optional[Manifest], tree) -> _Re
 # derives the set from unicodedata and asserts it equals this one, so a Unicode bump is caught.
 _DASH_BINDS = ("­֊־᐀᠆‐‑‒–—―⸗⸚"
                "⸺⸻⹀⹝〜〰゠︱︲﹘﹣－"
-               "\U00010ead")
+               "\U00010d6e\U00010ead")
 _TOKEN = re.compile(r"[\w.,+\-−%/±:" + _DASH_BINDS + "]+")
 _DIGIT = re.compile(r"\d")
 _GRAM = re.compile(r"[-+−]?(?:(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?|\.[0-9]+)%?")
