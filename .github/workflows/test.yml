@@ -29,10 +29,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12"]
+        # Stop at 3.14 until a later CPython has its own measured PATH-2a Unicode pins.
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+
+      - name: Set up Node 24.13.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.13.0"
+
+      - name: Verify Node Unicode major 16
+        run: |
+          node -e '
+            const u = process.versions.unicode || "";
+            console.log("node", process.version, "unicode", u);
+            if (u.split(".")[0] !== "16") process.exit(1);
+          '
 
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
