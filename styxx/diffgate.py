@@ -158,6 +158,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -208,7 +209,7 @@ _TEMPLATES = [
         r"(?:\s+(?P<noun>cases?|files?|scenarios?|suites?|class(?:es)?|functions?|methods?)\b)?", re.I)),
     ("symbol_added", re.compile(
         r"\b(?:add\w+|introduc\w+)\s+(?:(?:a|an|the|new)\s+){0,2}(?P<kind>function|class|method)\s+"
-        r"(?:(?:named|called)\s+)?[`\"']?(?P<name>[A-Za-z_]\w*)", re.I)),
+        r"(?:(?:named|called)\s+)?[`\"']?", re.I)),
     ("only_touches", re.compile(
         r"\bonly\s+(?:touch\w+|modif\w+|chang\w+)\s+(?:files?\s+(?:in|under)\s+)?"
         r"[`\"']?(?P<prefix>[\w./\\-]+)[`\"']?"
@@ -691,8 +692,38 @@ _SEAM_APART = re.compile("[\x1c-\x1f\x85\ufeff]")      # the white space one por
 _SEAM_EDGE = re.compile("[" + _SEAM_WS + "]")
 _SEAM_TEST = re.compile("[" + _SEAM_WS + "]*(?:async[ \t\f]+)?def test_")
 _SEAM_DEF = "(?:def|class|async[ \t\f]+def)"
-_SEAM_WORD = re.compile("[A-Za-z0-9_]")
-_TWICE = re.compile("[" + _SEAM_WS + "]*(async[ \t\f]+)?def (test_[A-Za-z0-9_]*)")
+_DEF_HEAD = re.compile("^[" + _SEAM_WS + "]*" + _SEAM_DEF + "[\n" + _SEAM_WS + "]+", re.M)
+_TWICE = re.compile("[" + _SEAM_WS + "]*(async[ \t\f]+)?def ")
+
+
+def _identifier_at(text: str, start: int) -> str:
+    """Read XID_Start (or underscore), then XID_Continue, retaining the spelling."""
+    if start >= len(text) or not text[start].isidentifier():
+        return ""
+    end = start + 1
+    while end < len(text) and ("_" + text[end]).isidentifier():
+        end += 1
+    return text[start:end]
+
+
+def _bound_name(name: str) -> str:
+    return unicodedata.normalize("NFKC", name)
+
+
+def _definition_blob(blob: str) -> str:
+    """Read headers up to the end of the bound name (#180).
+
+    Keep the original whitespace and any non-ASCII boundary for #205. Only
+    the token can change spelling, never a keyword or a separator.
+    """
+    headers = []
+    for m in _DEF_HEAD.finditer(blob):
+        name = _identifier_at(blob, m.end())
+        if name:
+            end = m.end() + len(name)
+            edge = blob[end:end + 1]
+            headers.append(m.group() + _bound_name(name) + ("" if edge.isascii() else edge))
+    return "\n".join(headers)
 
 
 def _seam_edges(s: str) -> tuple:
@@ -762,6 +793,7 @@ def _seam_symbol(blobs, name: str) -> tuple | None:
     """#205: for the earliest of `blobs` that holds a line one port's symbol pattern reads as defining `name` and the
     other's may not, and no line both read so: ("before", `U+XXXX`) for a code point of _SEAM_APART before the name, or
     ("after", `U+XXXX`) for the code point from U+0080 up the name runs on into. None where no blob holds one."""
+    name = _bound_name(name)
     rx = re.compile("([" + _SEAM_WS + "]*)" + _SEAM_DEF + "([\n" + _SEAM_WS + "]+)" + re.escape(name))
     for blob in blobs:
         both, apart, p = False, None, 0
@@ -771,8 +803,8 @@ def _seam_symbol(blobs, name: str) -> tuple | None:
                 e = m.end()
                 nxt = blob[e] if e < len(blob) else ""
                 k = _SEAM_APART.search(m.group(1)) or _SEAM_APART.search(m.group(2))
-                if nxt and _SEAM_WORD.match(nxt):
-                    pass                                         # the name runs on in ASCII: neither port reads it
+                if nxt and nxt != "\n" and (nxt.isascii() or unicodedata.category(nxt).startswith("M")):
+                    pass  # An ASCII continuation or a combining mark makes a different identifier.
                 elif k:
                     apart = apart or ("before", f"U+{ord(k.group()):04X}")
                 elif nxt and ord(nxt) >= 0x80:
@@ -792,16 +824,20 @@ def _tests_twice(sections: list) -> tuple | None:
     """#179: (name, k) for the leftmost name that k >= 2 lines of one `+++` section the test count reads define, one
     of them after `async`, or None. CPython binds a name once in a scope; `main`'s count of `def` lines counts each
     line (its duplicate-definition limit, which `def` lines had and keep), and #179's read reached that limit through
-    `async def`, so the count abstains there. A name that runs on into a code point from U+0080 up is not compared."""
+    `async def`, so the count abstains there."""
     for _p, added in sections:
         seen: dict = {}
         for line in added:
             m = _TWICE.match(line)
-            if not m or (m.end() < len(line) and ord(line[m.end()]) >= 0x80):
+            if not m:
                 continue
-            k, a = seen.get(m.group(2), (0, False))
-            seen[m.group(2)] = (k + 1, a or m.group(1) is not None)
-        for name, (k, a) in seen.items():
+            raw = _identifier_at(line, m.end())
+            name = _bound_name(raw)
+            if not name.startswith("test_"):
+                continue
+            k, a, first = seen.get(name, (0, False, raw))
+            seen[name] = (k + 1, a or m.group(1) is not None, first)
+        for k, a, name in seen.values():
             if k > 1 and a:
                 return name, k
     return None
@@ -1596,8 +1632,10 @@ def _gate(summary_text: str, status: dict[str, str], added_blob: str, *,
     # does: every section's added lines (`sides_blob`), and the lines of them a Python file's section holds outside a
     # string its added lines open (`inside_blob`, _python_source_lines). Where the two counts differ the claim
     # abstains. With no sections, both are `added_blob` and nothing abstains.
-    sides_blob = added_blob if sections is None else "\n".join(x for _p, a in sections for x in a)
-    inside_blob = added_blob if sections is None else "\n".join(_python_source_lines(sections))
+    raw_added = added_blob
+    added_blob = _definition_blob(raw_added)
+    sides_blob = added_blob if sections is None else _definition_blob("\n".join(x for _p, a in sections for x in a))
+    inside_blob = added_blob if sections is None else _definition_blob("\n".join(_python_source_lines(sections)))
     claims: list[DiffClaim] = []
     sentences = re.split(r"(?<=[.!?])\s+|\n+", summary_text)
     covered = set()
@@ -1628,11 +1666,12 @@ def _gate(summary_text: str, status: dict[str, str], added_blob: str, *,
                 if (V14_CONTAINMENT_TOUCH and kind == "file_touched"
                         and _demoted_by_containment(sent, m)):
                     continue
-                if (BC1_BY_CONSTRUCTION and kind == "symbol_added"
-                        and m.group("name").lower() in _SYMBOL_WORDS):
-                    continue                        # BC-1 repair 3: a word, not a symbol
-                covered.add(si)
                 d = {k: v for k, v in m.groupdict().items() if v is not None}
+                if kind == "symbol_added":
+                    d["name"] = _identifier_at(sent, m.end())
+                    if not d["name"] or (BC1_BY_CONSTRUCTION and d["name"].lower() in _SYMBOL_WORDS):
+                        continue
+                covered.add(si)
                 c = DiffClaim(kind=kind, text=sent.strip()[:160], detail=d)
                 # The `and kind != "tests_pass"` exemption that used to live on
                 # this line is REMOVED. With input that parsed to nothing the
@@ -1722,7 +1761,8 @@ def _gate(summary_text: str, status: dict[str, str], added_blob: str, *,
                                 "CPython refuses in source outside a string or a comment")) +
                             "; this template cannot tell whether CPython defines it there (#205)")
                     else:
-                        pat = (r"^\s*(?:async[ \t\f]+def|def|class)\s+" + re.escape(d["name"]) + r"\b")   # #179
+                        name = _bound_name(d["name"])
+                        pat = r"^\s*(?:async[ \t\f]+def|def|class)\s+" + re.escape(name) + "$"
                         hit = bool(re.search(pat, added_blob, re.M))
                         if re.search(pat, sides_blob, re.M) and not re.search(pat, inside_blob, re.M):  # #178
                             c.verdict = "UNCHECKABLE"
@@ -1816,7 +1856,7 @@ def _gate(summary_text: str, status: dict[str, str], added_blob: str, *,
         _dtext, _drep = _declaration_pass(summary_text)
         if _drep["declared"]:
             if _dtext:
-                _sub = _gate(_dtext, status, added_blob, run=run, strict=strict, repo=repo,
+                _sub = _gate(_dtext, status, raw_added, run=run, strict=strict, repo=repo,
                              base=base, head=head, evidence=evidence, commit=commit,
                              raw_input_len=raw_input_len, sides=sides, sections=sections,
                              seam_header=seam_header, sources=sources, _declared=True)
@@ -1881,6 +1921,38 @@ def _gate(summary_text: str, status: dict[str, str], added_blob: str, *,
                     unparsed_claims=unparsed)
 
 
+def _definition_bindings(views, extra, unchanged) -> dict:
+    bindings = {}
+    for lines in [extra, unchanged] + [side for view in _p2a_distinct(views) for side in view]:
+        for line in lines:
+            if line.isascii():
+                continue
+            m = _DEF_HEAD.match(line)
+            if m and (raw := _identifier_at(line, m.end())) and not raw.isascii():
+                bindings[line] = (m.group(), _bound_name(raw))
+    return bindings
+
+
+def _p2a_pairing(views: list, alike: bool = False, extra: list = (), unchanged: list = ()) -> list:
+    """Pair standalone line views using the same bindings as the gate."""
+    return _p2a_pair_counts(views, alike, extra, unchanged, _definition_bindings(views, extra, unchanged))
+
+
+def _P2aFacts(diff_text: str, name_status: str | None = None, summary: str = "") -> "_P2aRawFacts":
+    """Supply #101 with the reader's bound names. The overlay only compares strings."""
+    facts = _P2aRawFacts(diff_text, name_status, summary)
+    if not diff_text.isascii() and ("def" in diff_text or "class" in diff_text):
+        facts.bindings = _definition_bindings(facts.views(), facts.joined(), facts.unchanged())
+    if not summary.isascii():
+        i = 0
+        while i < len(summary):
+            raw = _identifier_at(summary, i)
+            if raw and not raw.isascii():
+                facts.names[raw] = _bound_name(raw)
+            i += len(raw) or 1
+    return facts
+
+
 # === PATH-2a abstain-only overlay: BEGIN ===
 #
 # NOTE_path2a_abstain_overlay_2026_09_30, NOTE_path2a_second_pass_2026_09_30, NOTE_path2a_third_pass_2026_09_30,
@@ -1895,7 +1967,7 @@ def _gate(summary_text: str, status: dict[str, str], added_blob: str, *,
 # data and calls what it is given; code that reaches around its argument by reflection (a class reached by type(), a
 # function's __globals__, a frame) is not covered (NOTE_path2a_eleventh_pass_2026_10_05). DECIDE's copy is built from
 # the block's own slotted classes, so nothing of main's is reachable from it as data.
-# Everything outside this block is main's reader (sha256 62273430..., LF: f457d2e4..., which is 4eb3d6f0..., 1cde8b82's
+# Everything outside this block is main's reader (sha256 8e0c0ea9..., LF: f457d2e4..., which is 4eb3d6f0..., 1cde8b82's
 # 9b620e00... with the demo's CONTRADICTED label, fix/contradicted-not-lie, plus the record naming its instrument,
 # identity phase 2; then #205, fix/diffgate-205-206, moved reading paths: every piece of git output is cut at git's
 # line ends, and the `def` counts and the compatibility reading abstain over a line holding a character of _READ_APART;
@@ -1908,7 +1980,7 @@ def _gate(summary_text: str, status: dict[str, str], added_blob: str, *,
 # one-sided #178, 969abb0d...; then #174 and #175, fix/diffgate-174-175, moved reading paths: `only_touches` reads a
 # rename's old path and abstains where only it lies outside the prefixes, and resolves a prefix's `.` and `..` segments
 # as git resolves a pathspec, 6944190c...; then fetch_pr's token sent as an unredirected header and its redirects kept
-# to the API's origin, fix/diffgate-token-redirect, outside any reading path), unchanged; the two doors call
+# to the API's origin, fix/diffgate-token-redirect, 62273430...; then #180's bound Python identifiers). The two doors call
 # `_p2a_abstain` on the gate main's `_gate` returns. The overlay reads each DECIDED claim once more and turns it
 # UNCHECKABLE, with a reason that names the verdict it withholds, the defect and main's own reason verbatim, only
 # where #97, #121 or #101 can have made it wrong:
@@ -2361,7 +2433,7 @@ def _p2a_scan(m: dict, c: str, tiered: bool):
     return None
 
 
-def _p2a_resolve(f: "_P2aFacts", space: str, c: str, tiered: bool):
+def _p2a_resolve(f: "_P2aRawFacts", space: str, c: str, tiered: bool):
     """(key, status) main's find_path returns (tiered=False), or V97's: exact, then suffix, then base name, over the
     status map of `space`. With a non-empty base name, the keys that match the claim at some tier are exactly the keys
     of its base name, so main takes the earliest of those; V97 takes the claim itself, else the earliest key ending
@@ -2530,15 +2602,18 @@ def _p2a_removed(views: list, extra: list) -> list:
     return [removed for _a, removed in _p2a_distinct(views)] + [extra]
 
 
-def _p2a_test_defs(groups: list, nfkc: bool = True) -> tuple:
-    """(the ASCII name runs of the tests the lines may define after `def`, whether some `def` there has a name read
-    through NFKC and so may define any test). A definition is read as the ASCII run of its name: pairing names by
-    their sets {full name run, ASCII run} is pairing them by their ASCII runs, since a full run fixes its ASCII run and
-    a full run equal to an ASCII run is all ASCII (NOTE_path2a_fifth_pass_2026_09_30, B-2). With `nfkc` False, a `def`
-    whose name reads through NFKC is passed over (the unchanged lines, NOTE_path2a_sixth_pass_2026_09_30, B-1)."""
+def _p2a_test_defs(groups: list, nfkc: bool = True, bindings=None) -> tuple:
+    """Test names and whether a removed site could define any test. Use the reader's
+    bindings for complete identifiers. Keep the coarse fallback for other sites
+    (NOTE_path2a_fifth_pass_2026_09_30, B-2), skipping ambiguous unchanged lines."""
     names = set()
     for lines in groups:
         for line in lines:
+            if bindings and line in bindings:
+                head, name = bindings[line]
+                if "def" in head and name.startswith("test_"):
+                    names.add(name)
+                continue
             for j, r in _p2a_sites(line, "def"):
                 e = _P2A_WORD_RUN.match(line, r).end()
                 if _p2a_wide_name(line, j, r, e):
@@ -2550,24 +2625,29 @@ def _p2a_test_defs(groups: list, nfkc: bool = True) -> tuple:
     return names, False
 
 
-def _p2a_pairing(views: list, alike: bool = False, extra: list = (), unchanged: list = ()) -> list:
+def _p2a_pair_counts(views: list, alike: bool, extra: list, unchanged: list, bindings: dict) -> list:
     """Per line view v (0: the Python's main, CPython's white space and `^`; 1: the port's: its white space, and its `^`
     after U+2028 and U+2029 too), (the number of `def test_` sites that view's main counts, how many of them name a
     test a removed line may define after `def`, how many name a test a removed or an unchanged line may define). A
-    name read through NFKC (a code point from 0x80 up in it or before it) pairs with every name: a defined one with
-    every counted site, a counted one with every defined test (NOTE_path2a_fifth_pass_2026_09_30, B-2). `extra`: the
+    site with a binding pairs by its bound name. Unresolved wide sites retain the conservative pairing
+    (NOTE_path2a_fifth_pass_2026_09_30, B-2). `extra`: the
     removed lines no view reads (B-1). `unchanged`: the unchanged lines of each view and those no view reads
     (NOTE_path2a_sixth_pass_2026_09_30, B-1: a test defined again beside its own unchanged definition is counted by
     main and is not an added test). `alike`: the two views are one object and the text holds no character where the
     two mains' white space parts (U+001C to U+001F, U+0085, U+FEFF) and no U+2028 or U+2029, where only the port's
     `^` matches (#205: the views are one cut since then), so both views count alike."""
-    rem, wild = _p2a_test_defs(_p2a_removed(views, extra))
-    ctx, _nfkc = _p2a_test_defs([unchanged], False)
+    rem, wild = _p2a_test_defs(_p2a_removed(views, extra), True, bindings)
+    ctx, _nfkc = _p2a_test_defs([unchanged], False, bindings)
     out = []
     for v, ((added, _r), lead) in enumerate(zip(_p2a_distinct(views) if alike else views, _P2A_LEADS)):
         got = paired = based = 0
         for line in added:
+            bound = bindings.get(line)
+            if bound:
+                line = bound[0] + bound[1]
             for x in _p2a_counted(line, lead, v == 1):
+                if bound:
+                    x = bound[1]
                 got += 1
                 p = wild or (bool(rem) if x is None else x in rem)
                 paired += p
@@ -2660,7 +2740,7 @@ def _p2a_anchored(line: str) -> list:
     return out
 
 
-def _p2a_def_runs(views: list, extra: list = ()) -> tuple:
+def _p2a_def_runs(views: list, extra: list = (), bindings=None) -> tuple:
     """(the ASCII name run at every anchored `def` or `class` site of a removed line, in either view or in `extra`;
     whether some such site's name is read through NFKC, `_p2a_wide_name`, and so may be any name). A name of ASCII
     word characters can start only where a site's coarse run ends (the positions inside the run are coarse), and ends
@@ -2672,6 +2752,9 @@ def _p2a_def_runs(views: list, extra: list = ()) -> tuple:
             if line in seen:
                 continue
             seen.add(line)
+            if bindings and line in bindings:
+                out.add(bindings[line][1])
+                continue
             for j, r in _p2a_anchored(line):
                 e = _P2A_WORD_RUN.match(line, r).end()
                 if _p2a_wide_name(line, j, r, e):
@@ -2680,7 +2763,7 @@ def _p2a_def_runs(views: list, extra: list = ()) -> tuple:
     return out, False
 
 
-def _p2a_name_defs(groups: list) -> set:
+def _p2a_name_defs(groups: list, bindings=None) -> set:
     """The ASCII name run at every anchored `def` or `class` site of the lines whose name does not read through NFKC:
     the names the unchanged lines define (NOTE_path2a_sixth_pass_2026_09_30, B-1)."""
     out: set = set()
@@ -2690,6 +2773,9 @@ def _p2a_name_defs(groups: list) -> set:
             if line in seen:
                 continue
             seen.add(line)
+            if bindings and line in bindings:
+                out.add(bindings[line][1])
+                continue
             for j, r in _p2a_anchored(line):
                 e = _P2A_WORD_RUN.match(line, r).end()
                 if not _p2a_wide_name(line, j, r, e):
@@ -2824,12 +2910,13 @@ def _p2a_zones(summary: str) -> list:
     return out
 
 
-class _P2aFacts:
+class _P2aRawFacts:
     """What the overlay reads, from the door's own bytes, computed once per diff when a claim needs it."""
 
     def __init__(self, diff_text: str, name_status: str | None = None, summary: str = ""):
         # O-11 (NOTE_path2a_seventh_pass_2026_09_30, B-1): the summary is read with its pictograph emoji neutral
         self.diff_text, self.name_status, self._m = diff_text, name_status, {}
+        self.bindings, self.names = {}, {}
         self.summary = _P2A_EMOJI_RX.sub(_P2A_EMOJI_AS, summary)
 
     def _get(self, k, make):
@@ -2958,10 +3045,10 @@ class _P2aFacts:
                          + _p2a_joined(self.diff_text, " "))
 
     def pairing(self) -> tuple:
-        return self._get("pairing", lambda: _p2a_pairing(self.views(), self.views()[0] is self.views()[1]
+        return self._get("pairing", lambda: _p2a_pair_counts(self.views(), self.views()[0] is self.views()[1]
                                                          and not _P2A_LEAD_APART.search(self.diff_text)
                                                          and not _P2A_SEG.search(self.diff_text),   # #205
-                                                         self.joined(), self.unchanged()))
+                                                         self.joined(), self.unchanged(), self.bindings))
 
     def tokens(self, kind: str, words) -> frozenset:
         """Names the words the claims in reach may look up in the summary's runs of `kind` ('path', 'name', 'count')
@@ -2981,17 +3068,15 @@ class _P2aFacts:
         return self._get(("in", kind, s), lambda: s in text)
 
     def defines(self, name: str) -> bool:
-        runs, wild = self._get("defs", lambda: _p2a_def_runs(self.views(), self.joined()))
-        if wild:
+        runs, wild = self._get("defs", lambda: _p2a_def_runs(self.views(), self.joined(), self.bindings))
+        if wild or name in runs:
             return True
         if name and _P2A_WORD_RUN.fullmatch(name):
-            return name in runs
+            return False
         return self._get(("defines", name), lambda: _p2a_defines(self.views(), name, self.joined()))
 
     def redefines(self, name: str) -> bool:
-        """Whether an unchanged line may define `name`, an ASCII name, after an anchored `def` or `class`."""
-        return bool(name) and _P2A_WORD_RUN.fullmatch(name) is not None and \
-            name in self._get("udefs", lambda: _p2a_name_defs([self.unchanged()]))
+        return bool(name) and name in self._get("udefs", lambda: _p2a_name_defs([self.unchanged()], self.bindings))
 
     def runs(self, kind: str) -> str:
         return self._get("runs" + kind, lambda: _p2a_runs(self.summary, _P2A_RUN_RX[kind]))
@@ -3007,7 +3092,7 @@ class _P2aFacts:
         return self._get(("scope", prefixes), lambda: _p2a_scope(self, prefixes))
 
 
-def _p2a_in_runs(f: "_P2aFacts", s: str, kind: str) -> bool:
+def _p2a_in_runs(f: "_P2aRawFacts", s: str, kind: str) -> bool:
     """Whether some occurrence of s, which is ASCII, lies in the summary inside a run of path (name, number) characters
     holding a character CPython's template may read as a word character and the port's does not: where the two ports'
     templates may extract a path, a name or a number apart. An occurrence lies inside exactly one maximal run, and no
@@ -3017,7 +3102,7 @@ def _p2a_in_runs(f: "_P2aFacts", s: str, kind: str) -> bool:
     return f.occurs(kind, s)
 
 
-def _p2a_port_may_verify(f: "_P2aFacts", claimed: str, want) -> bool:
+def _p2a_port_may_verify(f: "_P2aRawFacts", claimed: str, want) -> bool:
     """For a claimed path holding a code point from 0x80 up: whether the port's reading of it could be VERIFIED. The
     port's template reads only ASCII, so its path is a part of this one, and a path main verifies ends in the base name
     of some registration with the claimed status. So it is enough that some such registration has an ASCII base name
@@ -3027,7 +3112,7 @@ def _p2a_port_may_verify(f: "_P2aFacts", claimed: str, want) -> bool:
     return f._get(("port", held, want), lambda: _p2a_holds(f.automaton(want), held))
 
 
-def _p2a_extract(f: "_P2aFacts", c, claimed: str, want) -> bool:
+def _p2a_extract(f: "_P2aRawFacts", c, claimed: str, want) -> bool:
     """Where the two ports' templates may extract a claimed path apart, and both mains could verify it. A declared
     claim's sentence is written by DECLARE-1 from a value both ports read only when it is ASCII."""
     if _P2A_WIDE.search(claimed):
@@ -3035,7 +3120,7 @@ def _p2a_extract(f: "_P2aFacts", c, claimed: str, want) -> bool:
     return not c.detail.get("declared") and _p2a_in_runs(f, claimed, "path")
 
 
-def _p2a_case_doubt(f: "_P2aFacts", space: str, claimed: str, want) -> bool:
+def _p2a_case_doubt(f: "_P2aRawFacts", space: str, claimed: str, want) -> bool:
     """U1: a path matches the claim at another tier once case outside ASCII is a placeholder. U2 (a status claim):
     a path the claim may match shares that placeholder key with another key and a status other than the one
     claimed, so a runtime's lower() could merge them into a key that reads otherwise. A tier holds only within one
@@ -3047,7 +3132,7 @@ def _p2a_case_doubt(f: "_P2aFacts", space: str, claimed: str, want) -> bool:
     return f._get(("case", space, cf, want), lambda: _p2a_case(f, space, claimed, want))
 
 
-def _p2a_case(f: "_P2aFacts", space: str, claimed: str, want) -> bool:
+def _p2a_case(f: "_P2aRawFacts", space: str, claimed: str, want) -> bool:
     """`_p2a_case_doubt` without a scan of the group per claim (NOTE_path2a_fifth_pass_2026_09_30, A-2). In the group G
     of the claim's wild base name b, a fold match implies a wild match at the same tier, so the wild tier of a
     registration is never above its fold tier, and U1 holds exactly when (1) some fold base name in G is not the
@@ -3079,7 +3164,7 @@ def _p2a_case(f: "_P2aFacts", space: str, claimed: str, want) -> bool:
         len(keys[ws[i]]) > 1 and sts[ws[i]] != {want} for i in group))
 
 
-def _p2a_path(c, f: "_P2aFacts"):
+def _p2a_path(c, f: "_P2aRawFacts"):
     claimed = c.detail["path"]
     want = {"file_created": "A", "file_deleted": "D"}.get(c.kind)
     if f.divergent():
@@ -3135,7 +3220,7 @@ def _p2a_numbers(head, why: str, detail: dict):
     return _p2a_int(m.group(1)), _p2a_int(k.group(0))
 
 
-def _p2a_count(c, f: "_P2aFacts"):
+def _p2a_count(c, f: "_P2aRawFacts"):
     if f.divergent():
         return "divergent", "#121"
     twin, wa, a, lo, hi, ca = f.count()
@@ -3260,7 +3345,7 @@ def _p2a_readings(prefix: str, fm, changed: list):   # _scope_readings (#175)
     return out
 
 
-def _p2a_scope(f: "_P2aFacts", prefixes: tuple) -> dict:
+def _p2a_scope(f: "_P2aRawFacts", prefixes: tuple) -> dict:
     """{(space, wild): (whether `prefix` reads as a path, whether prefix2 does, the reading of the prefixes that
     reading uses)}, in main's key space A and V121's K, with case folded (wild False) and outside ASCII a placeholder
     (True). The reading is True where every changed path lies under them, False where one does not, and None where
@@ -3298,7 +3383,7 @@ def _p2a_scope(f: "_P2aFacts", prefixes: tuple) -> dict:
     return out
 
 
-def _p2a_scope_doubt(f: "_P2aFacts", d: dict) -> bool:
+def _p2a_scope_doubt(f: "_P2aRawFacts", d: dict) -> bool:
     """Whether the two ports' templates may read this scope claim's prefixes apart: a prefix holds a character they
     read apart, or an occurrence of the prefix after the earliest 'only' of a sentence (as both ports end one) shares that
     sentence with such a character after that 'only'. A declared claim's sentence is written by DECLARE-1 from a value
@@ -3313,7 +3398,7 @@ def _p2a_scope_doubt(f: "_P2aFacts", d: dict) -> bool:
     return f.occurs("zone", prefix)
 
 
-def _p2a_only(c, f: "_P2aFacts"):
+def _p2a_only(c, f: "_P2aRawFacts"):
     """Keep the claim when V121 (keys with their leading dots) reads the claim as main does: `prefix` as a path
     where main does, when a second prefix is claimed; and every changed path under the prefix set it uses exactly
     as main does under the set main uses."""
@@ -3342,7 +3427,7 @@ def _p2a_only(c, f: "_P2aFacts"):
     return None
 
 
-def _p2a_tests(c, f: "_P2aFacts"):
+def _p2a_tests(c, f: "_P2aRawFacts"):
     """PREREG R-101's interval [got - changed, got], read for each port's main whose count gives this claim the
     verdict it has here (so both ports decide alike wherever their mains agree): 'tests' when every such reading
     holds the claim, 'split' when only one does."""
@@ -3367,10 +3452,11 @@ def _p2a_tests(c, f: "_P2aFacts"):
     return ("redefined", "#101") if any(fires) else None
 
 
-def _p2a_symbol(c, f: "_P2aFacts"):
+def _p2a_symbol(c, f: "_P2aRawFacts"):
     name = c.detail.get("name")
-    if _P2A_WIDE.search(name) or (not c.detail.get("declared") and _p2a_in_runs(f, name, "name")):
+    if not _P2A_WIDE.search(name) and not c.detail.get("declared") and _p2a_in_runs(f, name, "name"):
         return "extract", "#101"
+    name = f.names.get(name, name)
     if f.defines(name):
         return "symbol", "#101"
     if f.redefines(name):                 # B-1 (NOTE_path2a_sixth_pass_2026_09_30)
@@ -3378,7 +3464,7 @@ def _p2a_symbol(c, f: "_P2aFacts"):
     return None
 
 
-def _p2a_decide(c, f: "_P2aFacts"):
+def _p2a_decide(c, f: "_P2aRawFacts"):
     if c.kind in _PATH_KINDS:
         return _p2a_path(c, f)
     if c.kind == "files_changed_count":
@@ -3523,7 +3609,7 @@ _P2A_ATTRS_OK = frozenset({
     "diff_text", "name_status", "summary", "_m", "_get", "lines", "regs", "views", "divergent", "space", "odd",
     "count", "pairing", "defines", "runs", "zones", "zone_text", "scope",
     "order", "groups", "prime", "ends", "automaton", "joined", "seam", "unchanged", "tokens", "occurs",
-    "redefines", "sources"})
+    "redefines", "sources", "bindings", "names"})
 _P2A_TYPES = frozenset({"str", "list", "dict", "set", "tuple", "frozenset", "int", "bool"})
 
 
