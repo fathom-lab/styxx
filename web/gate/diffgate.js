@@ -660,8 +660,8 @@ function _testsTwice(sections) {
       if (m === null) continue;
       const raw = _identifierAt(line, m[0].length), name = raw.normalize("NFKC");
       if (!name.startsWith("test_")) continue;
-      const [k, a, first] = seen.get(name) || [0, false, raw];
-      seen.set(name, [k + 1, a || m[1] !== undefined, first]);
+      const [k, a, firstSpelling] = seen.get(name) || [0, false, raw];
+      seen.set(name, [k + 1, a || m[1] !== undefined, firstSpelling]);
     }
     for (const [k, a, name] of seen.values()) if (k > 1 && a) return [name, k];
   }
@@ -1107,7 +1107,7 @@ function _p2aFactsRaw(diffText, summaryText) {
 // data; code that reaches around its argument (an inherited method patched, a function built from a string) is not
 // covered
 // (NOTE_path2a_eleventh_pass_2026_10_05).
-// The port's half of the PATH-2a block in styxx/diffgate.py (sha256 838f08c451a377fe1310fb1313a276b45fcc46f598740706316be5d20c006983, LF). Everything outside this block is
+// The port's half of the PATH-2a block in styxx/diffgate.py (sha256 f7a37cc606bd8b246ce65604e6d484592e733704a4a7db7b515e56da0038da16, LF). Everything outside this block is
 // main's port (sha256 8cc040c5..., LF: 1cde8b82's 06688702... with #205's abstention of the `def` counts and of the
 // compatibility reading and its two header patterns read as the Python reads them, and #206's count,
 // fix/diffgate-205-206, d74cc729...; then #179's `async def` read, #178's abstention and the abstention where #205's

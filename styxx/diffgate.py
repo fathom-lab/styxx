@@ -838,8 +838,8 @@ def _tests_twice(sections: list) -> tuple | None:
             name = _bound_name(raw)
             if not name.startswith("test_"):
                 continue
-            k, a, first = seen.get(name, (0, False, raw))
-            seen[name] = (k + 1, a or m.group(1) is not None, first)
+            k, a, first_spelling = seen.get(name, (0, False, raw))
+            seen[name] = (k + 1, a or m.group(1) is not None, first_spelling)
         for k, a, name in seen.values():
             if k > 1 and a:
                 return name, k
