@@ -49,13 +49,14 @@
     {
       "id": "D3",
       "file": "README.md",
-      "line": 504,
+      "line": 606,
       "current_text": "| DOI (concept, always-latest) | [10.5281/zenodo.19326174](https://doi.org/10.5281/zenodo.19326174) |",
       "surrounding_claim": "listed in the repo's own link table directly above the spec DOI, in a table of styxx project links",
       "defect": "19326174 IS a concept DOI, but it is the concept record of the Fathom research-paper series (v19, v20, v22, v23, v24, v26, v27, v28, v30, v31, v32, v33, v34 ...), not of the styxx software. Presenting it in a project link table as the 'always-latest' DOI implies it resolves to the current software release; it resolves to the most recent PAPER in the chain. The software concept DOI is 10.5281/zenodo.19758618.",
       "evidence": "release/zenodo-deposit-receipt-spec-v1.0.json concept_recid=19326174 with this_version = the spec v1.0 paper; arxiv/read_neq_write/zenodo-deposit-receipt*.json all carry concept_doi=10.5281/zenodo.19326174 for paper versions v26/v27/v28; papers/DEPOSIT_frame_locality_2026_07_28.md line 87 'Concept record: 19326174 — the Fathom series'.",
       "should_say": "Label it as the Fathom research-series concept DOI, and if a software always-latest DOI is wanted in that row, use 10.5281/zenodo.19758618.",
-      "fix_owner": "operator"
+      "fix_owner": "operator",
+      "resolved": "2026-12-13, proposed in a pull request and the operator's to accept by merging it: the README row, now line 606, is labelled \"DOI (Fathom research-paper series, concept)\" and says the DOI follows the newest paper in the series, not the software. The DOI itself is unchanged. `current_text` is the row as it stood before. The software concept DOI stays in the row labelled citation, README line 609. Kept here as the record of the defect."
     },
     {
       "id": "D4",
@@ -89,11 +90,11 @@
       "chain": null,
       "status": "NO_LOCAL_COUNTERPART",
       "cited_in": [
-        "README.md:504",
+        "README.md:606",
         "many papers"
       ],
       "deposited_files": [],
-      "notes": "Mislabelled in README as a software always-latest DOI. See defects D3, D4."
+      "notes": "Was mislabelled in README as a software always-latest DOI until 2026-12-13. See defects D3, D4."
     },
     {
       "doi": "10.5281/zenodo.19703526",
@@ -115,7 +116,7 @@
       "status": "NO_LOCAL_COUNTERPART",
       "cited_in": [
         "CITATION.cff:33",
-        "README.md:507"
+        "README.md:609"
       ],
       "deposited_files": [],
       "notes": "Named by CITATION.cff line 33 since 2026-09-29 (defect D1 resolved). Latest version: 7.50.0, 10.5281/zenodo.23594959 (release/zenodo-deposit-receipt-software-v7.50.0.json, concept_latest_after_publish), since 2026-10-23. The concept holds four versions before it (release/zenodo-record-software-v7.50.0-readback.json: relations.version index 4, counted from 0): 7.49.0, 10.5281/zenodo.23221755 (release/zenodo-deposit-receipt-software-v7.49.0.json); 7.48.1, 10.5281/zenodo.23200977 (release/zenodo-deposit-receipt-software-v7.48.1.json); 7.48.0, 10.5281/zenodo.23042251 (release/zenodo-deposit-receipt-software-v7.48.0.json); and 6.2.0, 10.5281/zenodo.19758619 (release/zenodo-deposit-receipt-software-v6.2.0.json)."
@@ -175,7 +176,7 @@
       "chain": "concept 10.5281/zenodo.19326174",
       "status": "DIVERGED",
       "cited_in": [
-        "README.md:505",
+        "README.md:607",
         "CITATION.cff:57"
       ],
       "deposited_files": [
@@ -270,7 +271,7 @@
       "cited_in": [
         "CITATION.cff:46",
         "CITATION.cff:47",
-        "README.md:506"
+        "README.md:608"
       ],
       "deposited_files": [
         {

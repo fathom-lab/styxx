@@ -2,7 +2,7 @@
 
 The instrument is `styxx/diffgate.py`. Two browser surfaces cannot import it: the paste-in
 preview page and the bookmarklet. They run `diffgate.js`, a JavaScript transliteration of one
-specific file — `styxx/diffgate.py` on this branch, sha256
+specific file — `styxx/diffgate.py` with the git-only PATH-2c block and hook removed, sha256
 `f7a37cc606bd8b246ce65604e6d484592e733704a4a7db7b515e56da0038da16` (LF line endings; a wheel
 built on Windows carries CRLF and hashes differently, so `py_side.py` normalises before it
 compares) — and this directory is the receipt for that port: the differential test that holds
@@ -37,9 +37,14 @@ prefixes, and resolves a prefix's `.` and `..` segments as git resolves a pathsp
 `fetch_pr` sends its token as an unredirected header and follows a redirect only within https://api.github.com, sha256
 `6227343086241ec022ef14c023657a6d0aeb144118cb12c80decdf2db422e4bb`. With #180 the reader compares complete
 Python identifiers under NFKC, sha256
-`7077e686dca5cceefc4452f88928e2867b0e1f6c85c7ca29ee82bfe419c22c5b`) — plus the PATH-2a block (an
+`86a5fa6eff5a0553ce0ed3eae2e4e9c9d060fb5560572c4f88568ac407507ec6`) — plus the PATH-2a block (an
 overlay that only abstains, not yet released; see *PATH-2a* below), and a committed test cuts the
-block out and gets that reader back byte for byte, in both languages. The port's record carries the
+block out and gets that reader back byte for byte, in both languages. On the branch of PATH-2c the Python file
+also holds R-101c, a second block after PATH-2a's that reads the two commits' files at the git door alone, and a
+hook in `gate_diff` that hands it the overlay's result (sha256
+`c1521fef980f27d2ad7f4d125a7c222a2876fb4272fbffabdfff0f08cb2cdbf1`, which `py_side.py` pins). The port has no git door,
+so it has no R-101c: it is the transliteration of that file with R-101c's block and hook cut, which is the file
+named above, and the committed reconstruction cuts R-101c before it cuts PATH-2a. The port's record carries the
 eleven content keys and no identity: the differential compares named fields, so a Python record of
 thirteen keys and a port record of eleven compare as they did. The port's `main` moved with #205 and
 #206 in the same change, which no change since PATH-2a merged had done: the same abstention, its two
@@ -51,7 +56,7 @@ Python's, in the same change: the port with the block cut hashed to
 `ba76562ce173d148eee719b56f35bcc73239fca2f4613b7413e5a2c0c9f3fb14`, and with the one-sided #178 to
 `1097d2fb6a2484e64aeb5a5d3cd3c554a8b42d6ef11e9c204a8c53d981d35324`; #174 and #175 moved it with the Python's, in the same change, and it
 hashed to `e32bb9ddb2e52118576c3512330e2f16bf76e7f8ae9a932adc07bc9df3bb60f3`. With #180 it hashes to
-`76ca8461ebc05527f4c24ac3ff46942714a2848f71b198c559e877b1b19637b6`.
+`adc115273a751d24305be7e3eb4a7b2f423e2a117258f67b2615ce7855f34b91`.
 
 The port was first cut from the 7.47.0 wheel (`fb2d9b3e…`) and re-cut on 2026-09-16 for issue
 #110: the 7.47.0 templates count Python `def` lines and accuse a TypeScript commit that says
@@ -121,7 +126,7 @@ reason, or reads one sentence more or less, is a disagreement.
     cd web/gate/differential             # on a checkout whose styxx/diffgate.py is the file named above
     python build_corpus.py               # 176 real pairs, pinned to shas (below)
     python fuzz_corpus.py                # 3,000 synthetic pairs, seeded
-    python py_side.py                    # refuses to run unless styxx/diffgate.py hashes to f7a37cc6…
+    python py_side.py                    # refuses to run unless styxx/diffgate.py hashes to c1521fef…
     node js_side.js
     python differential.py
     node check_pairs.js                  # the 190 pinned pairs against their expect blocks (+ path2a_moves.json, issue205_moves.json, issue174_moves.json, issue180_moves.json)

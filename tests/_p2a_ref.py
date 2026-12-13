@@ -60,8 +60,8 @@ FIXTURE = ROOT / "tests" / "fixtures" / "path2a_repros.json"
 # header and follows a redirect only within the API's origin. main's port did not move, and no figure below was
 # measured again.
 # #180 changed both readers to compare complete Python identifiers under NFKC.
-MAIN_PY_SHA = "7077e686dca5cceefc4452f88928e2867b0e1f6c85c7ca29ee82bfe419c22c5b"
-MAIN_JS_SHA = "76ca8461ebc05527f4c24ac3ff46942714a2848f71b198c559e877b1b19637b6"
+MAIN_PY_SHA = "86a5fa6eff5a0553ce0ed3eae2e4e9c9d060fb5560572c4f88568ac407507ec6"
+MAIN_JS_SHA = "adc115273a751d24305be7e3eb4a7b2f423e2a117258f67b2615ce7855f34b91"
 FUZZ_SHA = "2e80cd1d5a42e867d2a2581619976580a1f492820cbfc6d446618cbb8202b91f"      # corpus_fuzz.json, never committed
 
 _MARK = "=== PATH-2a abstain-only overlay: "
@@ -79,8 +79,32 @@ DEFECTS = {"file_created": ("#97", "#121", "#97, #121"), "file_deleted": ("#97",
            "only_touches": ("#121",), "tests_added": ("#101",), "symbol_added": ("#101",)}
 
 
+# PATH-2c (papers/closed-model-frontier/PREREG_path2c_git_door_2026_11_19.md): R-101c is a second block after this
+# one's END, and a hook in `gate_diff` that hands the overlay's result to it. Both are cut before anything here reads
+# the reader, so the reconstruction still reaches main's bytes and every figure below reads the reader as R-101c
+# found it; R-101c's own tests are in tests/test_diffgate_path2c.py.
+P2C_BEGIN = "# === PATH-2c: R-101c (papers/closed-model-frontier/PREREG_path2c_git_door_2026_11_19.md) ===\n"
+P2C_END = "# === PATH-2c: END ===\n"
+P2C_HOOK = ("    g = _p2a_abstain(g, strict, lambda: _P2aFacts(diff_text, name_status, summary_text))  # PATH-2a\n"
+            "    return _p2c_decide(g, strict, diff_text, repo, base, head)"
+            "                              # PATH-2c, R-101c\n")
+P2C_UNHOOK = "    return _p2a_abstain(g, strict, lambda: _P2aFacts(diff_text, name_status, summary_text))  # PATH-2a\n"
+
+
+def without_p2c(text: str) -> str:
+    """Cut R-101c's block, with the two blank lines after it, and turn its hook back into the overlay's."""
+    assert text.count(P2C_BEGIN) == 1 and text.count(P2C_END) == 1, "R-101c's block markers"
+    assert text.count(P2C_HOOK) == 1, "R-101c's hook"
+    i, j = text.index(P2C_BEGIN), text.index(P2C_END) + len(P2C_END)
+    assert text[j:j + 2] == "\n\n" and text[i - 3:i] == "\n\n\n", "R-101c's block stands between blank lines"
+    text = text[:i] + text[j + 2:]
+    assert "PATH-2c" not in text.replace(P2C_HOOK, ""), "R-101c is only its block and its hook"
+    return text.replace(P2C_HOOK, P2C_UNHOOK)
+
+
 def lf(path: Path) -> str:
-    return path.read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
+    text = path.read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
+    return without_p2c(text) if path.resolve() == INSTRUMENT.resolve() else text
 
 
 def sha(text: str) -> str:

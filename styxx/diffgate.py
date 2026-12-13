@@ -1509,7 +1509,8 @@ def gate_diff(summary_text: str, repo: str | Path, base: str, head: str,
                  evidence=evidence, commit=commit,
                  sides=parse_unified_diff_sides(diff_text), sections=_diff_sections(diff_text),
                  seam_header=_seam_header(diff_text), sources=sources)
-    return _p2a_abstain(g, strict, lambda: _P2aFacts(diff_text, name_status, summary_text))  # PATH-2a
+    g = _p2a_abstain(g, strict, lambda: _P2aFacts(diff_text, name_status, summary_text))  # PATH-2a
+    return _p2c_decide(g, strict, diff_text, repo, base, head)                              # PATH-2c, R-101c
 
 
 def _path_claim_verdict(kind: str, claimed: str, find_path) -> tuple[str, str]:
@@ -3787,6 +3788,142 @@ def selfcheck_p2a_asks_no_runtime(source: str | None = None) -> dict:
                             "names built at run time, aliases carried through data, an f-string of a list"]}
 
 # === PATH-2a abstain-only overlay: END ===
+
+
+# === PATH-2c: R-101c (papers/closed-model-frontier/PREREG_path2c_git_door_2026_11_19.md) ===
+# The overlay above withholds a tests_added or symbol_added claim where a changed test or definition may be counted
+# as added (#101), and decides none. R-101c decides some of them at the git door alone, by reading the base and head
+# files of the two commits with CPython's `ast` against the plan's truth (its section 2). It runs after the overlay
+# and outside its block, so the block stays abstain-only; a claim moves only from UNCHECKABLE to VERIFIED, with a
+# reason ending "(#101)", and no CONTRADICTED is written. The text door, the Action, the port and the bookmarklet
+# are not touched: a diff that stops before the end of a file cannot show a set of qualified names
+# (NOTE_path2b_g_p4_2026_11_19: 174 false of 2,519 decided there).
+_P2C_PHRASES = ("tests", "split", "redefined", "symbol", "again")
+_P2C_READING = re.compile(r"diff adds ([0-9]+) test functions, claim says ([0-9]+)")
+_P2C_TESTS = re.compile(r"^\s*(?:async[ \t\f]+)?def test_", re.M)             # main's count
+_P2C_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+_P2C_KINDS = {"function": "function", "method": "function", "class": "class"}
+_P2C_UNREAD = (SyntaxError, ValueError, RecursionError, MemoryError, OverflowError)
+
+
+def _p2c_defs(path: str, source: bytes):
+    """The plan's truth for one file: {(path, enclosing class names, name): {"function", "class"}} for every `def`,
+    `async def` and `class` CPython's `ast` reads in it; None where it does not parse."""
+    try:
+        tree = ast.parse(source, filename=path)
+    except _P2C_UNREAD:
+        return None
+    out: dict = {}
+    todo = [(tree, ())]
+    while todo:
+        node, classes = todo.pop()
+        for ch in ast.iter_child_nodes(node):
+            if isinstance(ch, ast.ClassDef):
+                out.setdefault((path, classes, ch.name), set()).add("class")
+                todo.append((ch, classes + (ch.name,)))
+            elif isinstance(ch, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                out.setdefault((path, classes, ch.name), set()).add("function")
+                todo.append((ch, classes))
+            else:
+                todo.append((ch, classes))
+    return out
+
+
+def _p2c_truth(repo, base: str, head: str):
+    """(base definitions, head definitions) over the .py and .pyi paths of `git diff --name-status -z --no-renames`,
+    read from the two commits' blobs; None where such a path's status is not A, D or M, a blob cannot be read, or a
+    file does not parse."""
+    def run(*args):
+        r = subprocess.run(["git", *args], cwd=repo, capture_output=True, timeout=120)
+        return r.stdout if r.returncode == 0 else None
+    listed = run("diff", "--name-status", "-z", "--no-renames", f"{base}..{head}")
+    if listed is None:
+        return None
+    parts = listed.split(b"\0")
+    if parts and parts[-1] == b"":
+        parts.pop()
+    if len(parts) % 2:
+        return None
+    sides: tuple = ({}, {})
+    for st, raw in zip(parts[0::2], parts[1::2]):
+        try:
+            path = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            return None
+        if not path.endswith(_PY_SUFFIXES):
+            continue
+        if st not in (b"A", b"D", b"M"):
+            return None
+        for side, rev, has in ((0, base, b"DM"), (1, head, b"AM")):
+            if st not in has:
+                continue
+            blob = run("cat-file", "blob", f"{rev}:{path}")
+            defs = None if blob is None else _p2c_defs(path, blob)
+            if defs is None:
+                return None
+            sides[side].update(defs)
+    return sides
+
+
+def _p2c_python_only(diff_text: str, rx) -> bool:
+    """The guard: every `+++` section whose added lines `rx` (main's own pattern) reads lies in a .py or .pyi path."""
+    return all(p.endswith(_PY_SUFFIXES) for p, added in _diff_sections(diff_text) if rx.search("\n".join(added)))
+
+
+def _p2c_withheld(c) -> bool:
+    """Whether the overlay withheld `c` for #101 with one of the phrases R-101c reads."""
+    if c.kind not in ("tests_added", "symbol_added") or c.verdict != "UNCHECKABLE":
+        return False
+    return any(c.why.startswith(f"{v} withheld by PATH-2a (#101): {_P2A_PHRASES[k]}. main's reading: ")
+               for v in ("VERIFIED", "CONTRADICTED") for k in _P2C_PHRASES)
+
+
+def _p2c_decide(g: DiffGate, strict: bool, diff_text: str, repo, base: str, head: str) -> DiffGate:
+    """R-101c at the git door, on what the overlay returned."""
+    todo = [c for c in g.claims if _p2c_withheld(c)]
+    if not todo:
+        return g
+    try:                       # a repository that cannot be read, or a git that answers otherwise, decides nothing
+        truth = _p2c_truth(repo, base, head)
+    except Exception:
+        return g
+    if truth is None:
+        return g
+    was, now = truth
+    moved = False
+    for c in todo:
+        reading = c.why.split(" main's reading: ", 1)[1]
+        if c.kind == "tests_added":
+            m = _P2C_READING.fullmatch(reading)
+            if (m is None or (c.detail.get("noun") or "").lower() not in ("", "function", "functions")
+                    or int(m.group(2)) != int(c.detail["n"]) or not _p2c_python_only(diff_text, _P2C_TESTS)):
+                continue
+            got, n = int(m.group(1)), int(m.group(2))
+            new = sum(1 for q, k in now.items() if q[2].startswith("test_") and "function" in k
+                      and "function" not in was.get(q, ()))
+            if new == n and n <= got:
+                c.verdict = "VERIFIED"
+                c.why = (f"the base and head files define {n} new test functions, the added lines count {got}, "
+                         f"claim says {n} (#101)")
+                moved = True
+        else:
+            name, kind = c.detail.get("name", ""), c.detail.get("kind", "")
+            want = _P2C_KINDS.get(kind.lower())
+            if want is None or not _P2C_NAME.fullmatch(name):
+                continue
+            rx = re.compile(r"^\s*(?:async[ \t\f]+def|def|class)\s+" + re.escape(name) + r"\b", re.M)  # main's
+            if not _p2c_python_only(diff_text, rx):
+                continue
+            if any(q[2] == name and want in k and q not in was for q, k in now.items()):
+                c.verdict = "VERIFIED"
+                c.why = f"the head files define {kind} {name!r} where the base files do not (#101)"
+                moved = True
+    if moved:
+        contradicted = any(c.verdict == "CONTRADICTED" for c in g.claims)
+        uncheckable = any(c.verdict == "UNCHECKABLE" for c in g.claims)
+        g.verdict = "FAIL" if (contradicted or (strict and uncheckable)) else "PASS"
+    return g
+# === PATH-2c: END ===
 
 
 _DEMO_SUMMARY = ("Refactored src/retry.py for resilience. Adds function backoff with "
