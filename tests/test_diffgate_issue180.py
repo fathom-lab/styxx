@@ -97,6 +97,22 @@ def test_changed_test(previous):
     check("Added function ｔest_x.", diff, "UNCHECKABLE", "ｔest_x", "#101")
 
 
+@pytest.mark.parametrize("keyword", ["def", "class"])
+def test_bare_keyword_before_indented_definition(keyword):
+    diff = new_file("README.md", keyword) + new_file("a.py", "    def foo(self): pass\n")
+    check("Added function foo.", diff, "VERIFIED", "foo")
+    check("Added 1 test.", new_file("test_a.py", f"{keyword}\n    def test_x(self): pass\n"), "VERIFIED")
+
+
+@pytest.mark.parametrize("prefix", ["class Café:", "def ﬁnd(): pass;"])
+@pytest.mark.parametrize("marker", ["-", " "])
+def test_inline_test_after_bound_name(prefix, marker):
+    count = 2 if marker == " " else 1
+    diff = (f"--- a/test_a.py\n+++ b/test_a.py\n@@ -1 +1,{count} @@\n"
+            f"{marker}{prefix} def test_x(): pass\n+def test_x(): return 1\n")
+    check("Added 1 test.", diff, "UNCHECKABLE", reason="#101")
+
+
 @pytest.mark.parametrize("name", ["\u0301cafe", "a²"])
 def test_invalid_identifier_in_declaration(name):
     check(f"```styxx\nadds_symbol: {name}\n```", new_file("a.py", "def a(): pass\n"),

@@ -59,8 +59,9 @@ FIXTURE = ROOT / "tests" / "fixtures" / "path2a_repros.json"
 # changed the reader outside the block and outside any reading path: `fetch_pr` sends its token as an unredirected
 # header and follows a redirect only within the API's origin. main's port did not move, and no figure below was
 # measured again.
-MAIN_PY_SHA = "6227343086241ec022ef14c023657a6d0aeb144118cb12c80decdf2db422e4bb"
-MAIN_JS_SHA = "e32bb9ddb2e52118576c3512330e2f16bf76e7f8ae9a932adc07bc9df3bb60f3"
+# #180 changed both readers to compare complete Python identifiers under NFKC.
+MAIN_PY_SHA = "7077e686dca5cceefc4452f88928e2867b0e1f6c85c7ca29ee82bfe419c22c5b"
+MAIN_JS_SHA = "76ca8461ebc05527f4c24ac3ff46942714a2848f71b198c559e877b1b19637b6"
 FUZZ_SHA = "2e80cd1d5a42e867d2a2581619976580a1f492820cbfc6d446618cbb8202b91f"      # corpus_fuzz.json, never committed
 
 _MARK = "=== PATH-2a abstain-only overlay: "
@@ -174,8 +175,8 @@ def main_port_path(tmp: Path) -> Path:
 
 # The moves files, in the order check_pairs.js and tests/test_port_is_current.py apply them: the overlay's moves of
 # main's pinned claims (PATH-2a), then the pinned claims main's line reading moved (#205, fix/diffgate-205-206), then
-# those main's reading of a rename's old path moved (#174, fix/diffgate-174-175).
-MOVES_FILES = ("path2a_moves.json", "issue205_moves.json", "issue174_moves.json")
+# those moved by a rename's old path (#174) and by complete Python identifiers (#180).
+MOVES_FILES = ("path2a_moves.json", "issue205_moves.json", "issue174_moves.json", "issue180_moves.json")
 
 
 def moved_expect(name: str, pair: dict) -> dict:

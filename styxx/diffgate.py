@@ -692,16 +692,19 @@ _SEAM_APART = re.compile("[\x1c-\x1f\x85\ufeff]")      # the white space one por
 _SEAM_EDGE = re.compile("[" + _SEAM_WS + "]")
 _SEAM_TEST = re.compile("[" + _SEAM_WS + "]*(?:async[ \t\f]+)?def test_")
 _SEAM_DEF = "(?:def|class|async[ \t\f]+def)"
-_DEF_HEAD = re.compile("^[" + _SEAM_WS + "]*" + _SEAM_DEF + "[\n" + _SEAM_WS + "]+", re.M)
+# Look ahead so a split header cannot consume the start of another definition.
+_DEF_HEAD = re.compile("^(?=([" + _SEAM_WS + "]*" + _SEAM_DEF + "[\n" + _SEAM_WS + "]+))", re.M)
 _TWICE = re.compile("[" + _SEAM_WS + "]*(async[ \t\f]+)?def ")
 
 
-def _identifier_at(text: str, start: int) -> str:
+def _identifier_at(text: str, start: int, *, pairing: bool = False) -> str:
     """Read XID_Start (or underscore), then XID_Continue, retaining the spelling."""
     if start >= len(text) or not text[start].isidentifier():
         return ""
     end = start + 1
-    while end < len(text) and ("_" + text[end]).isidentifier():
+    # Keep #101 pairing consistent with the port on older Python tables for
+    # the Katakana middle dot (Unicode 15.1) and Cyrillic Tje (Unicode 16).
+    while end < len(text) and (("_" + text[end]).isidentifier() or (pairing and text[end] in "\u30fb\u1c89\u1c8a")):
         end += 1
     return text[start:end]
 
@@ -718,11 +721,11 @@ def _definition_blob(blob: str) -> str:
     """
     headers = []
     for m in _DEF_HEAD.finditer(blob):
-        name = _identifier_at(blob, m.end())
+        name = _identifier_at(blob, m.end(1))
         if name:
-            end = m.end() + len(name)
+            end = m.end(1) + len(name)
             edge = blob[end:end + 1]
-            headers.append(m.group() + _bound_name(name) + ("" if edge.isascii() else edge))
+            headers.append(m.group(1) + _bound_name(name) + ("" if edge.isascii() else edge))
     return "\n".join(headers)
 
 
@@ -1928,8 +1931,8 @@ def _definition_bindings(views, extra, unchanged) -> dict:
             if line.isascii():
                 continue
             m = _DEF_HEAD.match(line)
-            if m and (raw := _identifier_at(line, m.end())) and not raw.isascii():
-                bindings[line] = (m.group(), _bound_name(raw))
+            if m and (raw := _identifier_at(line, m.end(1), pairing=True)) and not raw.isascii():
+                bindings[line] = (m.group(1), _bound_name(raw), m.end(1) + len(raw))
     return bindings
 
 
@@ -2610,10 +2613,10 @@ def _p2a_test_defs(groups: list, nfkc: bool = True, bindings=None) -> tuple:
     for lines in groups:
         for line in lines:
             if bindings and line in bindings:
-                head, name = bindings[line]
+                head, name, end = bindings[line]
                 if "def" in head and name.startswith("test_"):
                     names.add(name)
-                continue
+                line = line[end:]  # Later inline definitions still need pairing.
             for j, r in _p2a_sites(line, "def"):
                 e = _P2A_WORD_RUN.match(line, r).end()
                 if _p2a_wide_name(line, j, r, e):

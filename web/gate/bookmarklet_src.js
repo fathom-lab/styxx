@@ -548,7 +548,8 @@ const _SEAM_APART = new RegExp("[\\u001c-\\u001f\\u0085\\ufeff]");
 const _SEAM_EDGE = new RegExp("^[" + _SEAM_WS + "]$");
 const _SEAM_TEST = new RegExp("^[" + _SEAM_WS + "]*(?:async[ \\t\\f]+)?def test_");
 const _SEAM_DEF = "(?:def|class|async[ \\t\\f]+def)";
-const _DEF_HEAD = new RegExp("^[" + _SEAM_WS + "]*" + _SEAM_DEF + "[\\n" + _SEAM_WS + "]+", "gm");
+// Look ahead so a split header cannot consume the start of another definition.
+const _DEF_HEAD = new RegExp("^(?=([" + _SEAM_WS + "]*" + _SEAM_DEF + "[\\n" + _SEAM_WS + "]+))", "gm");
 const _TWICE = new RegExp("^[" + _SEAM_WS + "]*(async[ \\t\\f]+)?def ");
 const _IDENTIFIER = /[_\p{XID_Start}]\p{XID_Continue}*/uy;
 
@@ -562,11 +563,11 @@ function _identifierAt(text, start) {
 function _definitionBlob(blob) {
   const headers = [];
   for (const m of blob.matchAll(_DEF_HEAD)) {
-    const start = m.index + m[0].length;
+    const start = m.index + m[1].length;
     const name = _identifierAt(blob, start);
     if (name) {
       const edge = blob.codePointAt(start + name.length);
-      headers.push(m[0] + name.normalize("NFKC") + (edge >= 0x80 ? String.fromCodePoint(edge) : ""));
+      headers.push(m[1] + name.normalize("NFKC") + (edge >= 0x80 ? String.fromCodePoint(edge) : ""));
     }
   }
   return headers.join("\n");
@@ -1070,8 +1071,8 @@ function _definitionBindings(views, extra, unchanged) {
     for (const line of lines) {
       if (!_NON_ASCII.test(line)) continue;
       const m = head.exec(line);
-      const raw = m && _identifierAt(line, m[0].length);
-      if (raw && _NON_ASCII.test(raw)) bindings.set(line, [m[0], raw.normalize("NFKC")]);
+      const raw = m && _identifierAt(line, m[1].length);
+      if (raw && _NON_ASCII.test(raw)) bindings.set(line, [m[1], raw.normalize("NFKC"), m[1].length + raw.length]);
     }
   }
   return bindings;
@@ -1107,7 +1108,7 @@ function _p2aFactsRaw(diffText, summaryText) {
 // data; code that reaches around its argument (an inherited method patched, a function built from a string) is not
 // covered
 // (NOTE_path2a_eleventh_pass_2026_10_05).
-// The port's half of the PATH-2a block in styxx/diffgate.py (sha256 d6cf5781f0da14b43bb668f5a21fda38d0f55c747ea0d358f1ef1717a9e3152a, LF). Everything outside this block is
+// The port's half of the PATH-2a block in styxx/diffgate.py (sha256 838f08c451a377fe1310fb1313a276b45fcc46f598740706316be5d20c006983, LF). Everything outside this block is
 // main's port (sha256 8cc040c5..., LF: 1cde8b82's 06688702... with #205's abstention of the `def` counts and of the
 // compatibility reading and its two header patterns read as the Python reads them, and #206's count,
 // fix/diffgate-205-206, d74cc729...; then #179's `async def` read, #178's abstention and the abstention where #205's
@@ -1591,11 +1592,11 @@ function _p2aTestDefs(groups, nfkc = true, bindings = null) {
   // (NOTE_path2a_fifth_pass_2026_09_30, B-2), skipping ambiguous unchanged lines.
   const names = new Set();
   for (const lines of groups) {
-    for (const line of lines) {
+    for (let line of lines) {
       if (bindings && bindings.has(line)) {
-        const [head, name] = bindings.get(line);
+        const [head, name, end] = bindings.get(line);
         if (head.includes("def") && name.startsWith("test_")) names.add(name);
-        continue;
+        line = line.slice(end);  // Later inline definitions still need pairing.
       }
       for (const [j, r] of _p2aSites(line, "def")) {
         const e = _p2aRunEnd(line, r, _p2aWordUnit);

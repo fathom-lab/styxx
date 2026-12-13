@@ -1,0 +1,4 @@
+{"note": "#180 compares whole Python identifiers under NFKC. The removed test name ends with U+30FB, so it differs from test_a. Both ports now read the complete accented symbol name.", "moves": [
+{"file": "path2a_pairs.json", "id": "path2a:101-name-ends-early", "claim": 0, "from": ["tests_added", "UNCHECKABLE", "VERIFIED withheld by PATH-2a (#101): a test the added lines count is also defined in the removed lines, and a changed test is not an added one. main's reading: diff adds 1 test functions, claim says 1"], "to": ["tests_added", "VERIFIED", "diff adds 1 test functions, claim says 1"], "verdict": "PASS"},
+{"file": "path2a_pairs.json", "id": "path2a:xport-symbol-name-with-an-accent", "claim": 0, "from": ["symbol_added", "UNCHECKABLE"], "to": ["symbol_added", "VERIFIED"], "verdict": "PASS"}
+]}

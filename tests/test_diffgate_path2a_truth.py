@@ -378,7 +378,7 @@ PY_PLANTS = [
      "                if False:"),
     ("extract off for scopes", "    if _p2a_scope_doubt(f, d):", "    if False:"),
     ("extract off for symbols",
-     '    if _P2A_WIDE.search(name) or (not c.detail.get("declared") and _p2a_in_runs(f, name, "name")):',
+     '    if not _P2A_WIDE.search(name) and not c.detail.get("declared") and _p2a_in_runs(f, name, "name"):',
      "    if False:"),
     ("odd reads every drive letter",
      '    return q == "." or q.endswith("/.") or (len(q) >= 2 and q[1] == ":" and (len(q) == 2 or q[2] != "/"))',

@@ -235,9 +235,10 @@ def flavour(mod) -> str:
 # path2:v4-a-dotdot-after-a-named-segment-could-hold-anything (`../src/../docs`, which V121 reads with its `../`);
 # and one VERIFIED main keeps is withheld (`only`): path2:121-a-pure-rename-to-a-dotted-name claim 1, whose old path
 # V121 reads outside `.eslintrc.json`. So `decided` -96, `shape` -1, `only` +1 (+2 and -1); the same under POSIX.
+# #180 compares complete identifiers, changing symbol and test pairings.
 ABSTENTIONS = {
     "windows": {
-        "decided": 12050, "main raises": 6,
+        "decided": 12055, "main raises": 6,
         "file_created:case": 3, "file_created:dir": 65, "file_created:divergent": 15, "file_created:dot": 20,
         "file_created:dot_earliest": 4, "file_created:dot_tier": 11, "file_created:extract": 43, "file_created:odd": 1,
         "file_created:tier": 9,
@@ -250,33 +251,32 @@ ABSTENTIONS = {
         "files_changed_count:count": 375, "files_changed_count:divergent": 227, "files_changed_count:extract": 4,
         "files_changed_count:seam": 6,
         "only_touches:divergent": 108, "only_touches:extract": 154, "only_touches:only": 33, "only_touches:shape": 28,
-        "symbol_added:again": 3, "symbol_added:extract": 15, "symbol_added:symbol": 186,
-        "tests_added:redefined": 17, "tests_added:tests": 443,
+        "symbol_added:again": 3, "symbol_added:extract": 9, "symbol_added:symbol": 184,
+        "tests_added:redefined": 14, "tests_added:tests": 440,
     },
 }
 # Under the POSIX flavour main reads `c:x.py` as a bare name not in the diff, so three decided drive-like claims are
 # UNCHECKABLE on main to begin with: path2a:guard-drive-like-path claim 0, and fuzz 20260930:1033 and :1590.
-ABSTENTIONS["posix"] = {**ABSTENTIONS["windows"], "decided": 12047, "file_touched:odd": 4}
+ABSTENTIONS["posix"] = {**ABSTENTIONS["windows"], "decided": 12052, "file_touched:odd": 4}
 del ABSTENTIONS["posix"]["file_created:odd"], ABSTENTIONS["posix"]["file_deleted:odd"]
 # main's own reading depends on the interpreter's Unicode tables where the inputs probe letters added in Unicode 14 and
 # 16 (#161's k2, x1 and y3 cases). Measured on CPython 3.12 (Unicode 15.0) and 3.14 (16.0); for Unicode 13.0 and 14.0
 # (CI's 3.9 to 3.11) by re-reading the inputs with the five Unicode 14 letters present mapped to code points no
-# version assigns (NOTE_path2a_second_pass_2026_09_30, I-10): no figure moved. On 16.0 main reads the y3 name
-# `fo` + U+105C0 whole and CONTRADICTS it, so it is not a VERIFIED symbol the overlay withholds; since review 3 of fix
-# batch 1 it also reads x1's claimed name `foo` + U+1C89 + `bar` whole and decides it (VERIFIED, withheld by
-# `extract`), where on 15.0 the claimed name is `foo`, run on into U+1C89, and main abstains (#205's seam after a name):
-# one more decided claim and the same count withheld. Unicode 15.1 (CPython
-# 3.13; NOTE_path2a_seventh_pass_2026_09_30, I-5): the committed inputs hold no code point assigned in 15.0 or 15.1
-# (the sixth integration review's inventory: 99 distinct code points from 0x80 up, whose only letters added after 13.0
-# are the five of Unicode 14, and whose unassigned ones are Unicode 16's), so its figures are 15.0's.
-UNICODE_SAME = ("13.0.0", "14.0.0", "15.0.0", "15.1.0")
+# version assigns (NOTE_path2a_second_pass_2026_09_30, I-10): no figure moved.
+# #180 reads U+30FB, U+200C and U+200D in names from Unicode 15.1. On 16.0
+# main also decides x1's U+1C89 name and reads y3's U+105C0 name in full,
+# leaving one fewer VERIFIED symbol for the overlay to withhold.
+UNICODE_SAME = ("13.0.0", "14.0.0", "15.0.0")
 
 
 def pinned_abstentions(fl: str) -> dict:
     v = unicodedata.unidata_version
     pin = dict(ABSTENTIONS[fl])
     if v == "16.0.0":
-        pin["decided"] += 1
+        pin["decided"] += 4
+        pin["symbol_added:extract"] -= 1
+    elif v == "15.1.0":
+        pin["decided"] += 3
     else:
         assert v in UNICODE_SAME, f"Unicode {v}: measure the PATH-2a abstention figures on it and pin them here"
     return pin
@@ -351,8 +351,9 @@ def test_abstain_only_port(work):
         # name defined twice, one line after `async`, as the Python's does. (11863, 2482) before the one-sided #178,
         # where the port's main decides the 88 test counts that claim more tests than any count it takes. (11951, 2482)
         # before #174 and #175 (fix/diffgate-174-175), where the port's main no longer decides the 96 scope claims the
-        # Python's main leaves (ABSTENTIONS), and the overlay withholds as many as before
-        assert (rep["counts"]["decided"], rep["counts"]["abstained"]) == (11855, 2482), rep["counts"]
+        # Python's main leaves (ABSTENTIONS), and the overlay withholds as many as before.
+        # #180 adds 14 decisions and removes 13 abstentions.
+        assert (rep["counts"]["decided"], rep["counts"]["abstained"]) == (11869, 2469), rep["counts"]
 
 
 def test_lockstep_python(M, inputs):
@@ -2725,12 +2726,13 @@ BAR_C = {
     # on 1 input (8 before) and the overlay's on 1 (9), and y2 leaves the inputs where only the overlay's part (main
     # abstains on its claims in both ports). #174 and #175 (fix/diffgate-174-175): on every row one input on the equal
     # side no longer holds a withheld claim (1161 -> 1160 on CPython 3.12's rows), since main abstains itself where
-    # the overlay withheld; no other column moved. Measured on CPython 3.12.10 and 3.14.2, Node 24.13.0
+    # the overlay withheld; no other column moved. #180 brings more descriptions into agreement
+    # by reading the whole identifier in both ports.
     "committed": {
-        ("15.0.0", "windows", "16"): (6672, 3, 6176, 1160, 478, 15, 1, 1, 0, 0, 12, 4, 2, 10),
-        ("15.0.0", "posix", "16"): (6672, 3, 6179, 1160, 478, 12, 1, 1, 0, 0, 11, 4, 2, 9),
-        ("16.0.0", "windows", "16"): (6672, 3, 6177, 1161, 480, 12, 2, 2, 0, 0, 14, 4, 2, 12),
-        ("16.0.0", "posix", "16"): (6672, 3, 6180, 1161, 480, 9, 2, 2, 0, 0, 13, 4, 2, 11),
+        ("15.0.0", "windows", "16"): (6672, 3, 6183, 1156, 471, 15, 1, 1, 0, 0, 8, 5, 2, 5),
+        ("15.0.0", "posix", "16"): (6672, 3, 6186, 1156, 471, 12, 1, 1, 0, 0, 7, 5, 2, 4),
+        ("16.0.0", "windows", "16"): (6672, 3, 6191, 1160, 466, 12, 0, 0, 0, 0, 6, 4, 2, 4),
+        ("16.0.0", "posix", "16"): (6672, 3, 6194, 1160, 466, 9, 0, 0, 0, 0, 5, 4, 2, 3),
     },
     # every input of this shape where main's two ports decide the symbol claim apart parts the gate verdicts under the
     # overlay, since the tests or count claim that made both of main's gates FAIL is withheld in both ports. Before
@@ -2876,6 +2878,15 @@ D_CAFE = ("diff --git a/docs/résumé/index.md b/docs/résumé/index.md\n--- a/d
 # removed it (NOTE_path2a_ninth_pass_2026_10_04), and a CONTRADICTED is decided by its kind's rule like any other
 # claim: where main's two lists are the same the ports still agree (C(ii)); where they differ the gate verdicts may.
 XPORT_CASES = [
+    # #180 resolves complete identifiers. U+00B2 cannot continue an identifier,
+    # so these sites still exercise #101's fallback in both ports.
+    ("180-unresolved-removed-name", "Added 1 test. Added function test_x.",
+     "--- a/t.py\n+++ b/t.py\n@@ -1 +1 @@\n-def test_y\u00b2(): pass\n+def test_x(): pass\n",
+     [("UNCHECKABLE", "tests"), ("UNCHECKABLE", "symbol")],
+     [("UNCHECKABLE", "tests"), ("UNCHECKABLE", "symbol")], "PASS"),
+    ("180-unresolved-added-name", "Added 1 test.",
+     "--- a/t.py\n+++ b/t.py\n@@ -1 +1 @@\n-def test_y(): pass\n+def test_x\u00b2(): pass\n",
+     [("UNCHECKABLE", "tests")], [("UNCHECKABLE", "tests")], "PASS"),
     ("R1-bom-joined-sentences", "Modified src/app.py." + chr(0xFEFF) + "Tidied up.", D_MOD,
      [("VERIFIED", None)], [("VERIFIED", None)], "PASS"),
     # the sentence holds `only` and U+0085, where the two templates may read the prefix apart: withheld in both ports
@@ -3160,6 +3171,8 @@ XPORT_CASES = [
 # main's own reading of each cross-port case, pinned beside the overlay's: one letter per claim (V, C, U; `?` where the
 # verdict moves with the runtime's Unicode version) for the Python and for the port, then the two gate verdicts.
 XPORT_MAIN = {
+    "180-unresolved-removed-name": "VV/VV PASS/PASS",
+    "180-unresolved-added-name": "V/V PASS/PASS",
     "R1-bom-joined-sentences": "V/V PASS/PASS", "R4-nel-after-only-prefix": "C/C FAIL/FAIL",
     "E1-emoji-release-note": "V/V PASS/PASS", "X5-fullwidth-digit-before-the-count": "C/C FAIL/FAIL",
     "X5b-arabic-digit-before-the-count": "C/C FAIL/FAIL", "X2-nel-and-cjk-counts": "C/C FAIL/FAIL",
@@ -3414,8 +3427,8 @@ def test_bar_c_on_the_seeded_sets(name, M, tmp_path):
         # into a letter outside ASCII (U+00E9, and U+105C0 where the interpreter knows it as a letter), which only the
         # Python's \b reads as part of the name (#182's neighbourhood); no separator #205 reads alike parts them now.
         # Review 3 of fix batch 1 (fix/diffgate-178-179): main's two ports abstain on the symbol claim where those
-        # seams sit (#205's seams before and after a name), on 88 inputs under either interpreter, so none of the shape
-        # is on the diff side
+        # seams sit (#205's seams before and after a name). #180 reads combining marks as part of the name,
+        # leaving 76 of the original 88 inputs under either interpreter.
         by_id = {it["id"]: it["diff"] for it in items}
         apart = [r["id"] for r in rows if not r.get("raises")
                  and R.how_lists_differ(r["a"]["claims"], r["ja"]["claims"]) == "diff"]
@@ -3424,7 +3437,7 @@ def test_bar_c_on_the_seeded_sets(name, M, tmp_path):
             x["kind"] == "symbol_added" and x["why"].startswith("an added line that would") and "(#205)" in x["why"]
             for x in r["a"]["claims"])]
         assert apart == [] and counts["lists differ, diff side"] == 0, apart
-        assert len(seamed) == 88 and all(chr(0xFEFF) in by_id[i] or runs_on.search(by_id[i]) for i in seamed), seamed
+        assert len(seamed) == 76 and all(chr(0xFEFF) in by_id[i] or runs_on.search(by_id[i]) for i in seamed), seamed
 
 
 # The port's decisions on #161's reproductions where its main alone counts a `def test_` after U+FEFF, a vertical tab, a

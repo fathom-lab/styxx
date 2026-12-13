@@ -3,7 +3,7 @@
 The instrument is `styxx/diffgate.py`. Two browser surfaces cannot import it: the paste-in
 preview page and the bookmarklet. They run `diffgate.js`, a JavaScript transliteration of one
 specific file — `styxx/diffgate.py` on this branch, sha256
-`80d0e79e2639eb8c1602c60594cfea91b48fcdcb9b66900299f3b83b5e018362` (LF line endings; a wheel
+`838f08c451a377fe1310fb1313a276b45fcc46f598740706316be5d20c006983` (LF line endings; a wheel
 built on Windows carries CRLF and hashes differently, so `py_side.py` normalises before it
 compares) — and this directory is the receipt for that port: the differential test that holds
 it to the Python's output, and the build that turns it into the bookmarklet people drag into
@@ -35,7 +35,9 @@ abstention narrowed to a claim at or below the larger count, the one-sided #178,
 prefixes, and resolves a prefix's `.` and `..` segments as git resolves a pathspec, abstaining where it cannot, sha256
 `6944190cd9c52f81d04dbd3628a14ac11dbb2ed4d2b5eb2a1a9f348f224c3305`; and then one change outside any reading path:
 `fetch_pr` sends its token as an unredirected header and follows a redirect only within https://api.github.com, sha256
-`6227343086241ec022ef14c023657a6d0aeb144118cb12c80decdf2db422e4bb`) — plus the PATH-2a block (an
+`6227343086241ec022ef14c023657a6d0aeb144118cb12c80decdf2db422e4bb`. With #180 the reader compares complete
+Python identifiers under NFKC, sha256
+`7077e686dca5cceefc4452f88928e2867b0e1f6c85c7ca29ee82bfe419c22c5b`) — plus the PATH-2a block (an
 overlay that only abstains, not yet released; see *PATH-2a* below), and a committed test cuts the
 block out and gets that reader back byte for byte, in both languages. The port's record carries the
 eleven content keys and no identity: the differential compares named fields, so a Python record of
@@ -48,7 +50,8 @@ and a declared count in ASCII digits with a reason that names any other characte
 Python's, in the same change: the port with the block cut hashed to
 `ba76562ce173d148eee719b56f35bcc73239fca2f4613b7413e5a2c0c9f3fb14`, and with the one-sided #178 to
 `1097d2fb6a2484e64aeb5a5d3cd3c554a8b42d6ef11e9c204a8c53d981d35324`; #174 and #175 moved it with the Python's, in the same change, and it
-hashes to `e32bb9ddb2e52118576c3512330e2f16bf76e7f8ae9a932adc07bc9df3bb60f3`.
+hashed to `e32bb9ddb2e52118576c3512330e2f16bf76e7f8ae9a932adc07bc9df3bb60f3`. With #180 it hashes to
+`76ca8461ebc05527f4c24ac3ff46942714a2848f71b198c559e877b1b19637b6`.
 
 The port was first cut from the 7.47.0 wheel (`fb2d9b3e…`) and re-cut on 2026-09-16 for issue
 #110: the 7.47.0 templates count Python `def` lines and accuse a TypeScript commit that says
@@ -79,8 +82,8 @@ and the never-read count to the page.
 `terser -c -m --format ascii_only`, writes `bookmarklet.min.js` and `bookmarklet.href.txt`.
 `--check` rebuilds and compares against the committed files. The shipped bookmarklet is
 
-    bookmarklet.min.js    sha256 fe38f4b71b922a02d7aac270c08abd4521f136f9daf86236b77d8aaf27f13457   64,919 chars
-    bookmarklet.href.txt  sha256 9da2e2ced16fa36e07c8d06dd0f2b59406f12ca88ac99dea24622d150fbeccd1   64,930 chars
+    bookmarklet.min.js    sha256 b842260490e452ff51ba9f5aeeed8fe69dd3c82e9966bd1a5d4c1570f85963b4   66,330 chars
+    bookmarklet.href.txt  sha256 8e3f4df84cc1dc71b8928b3d1a47af32726732ea5d838e8a9c4030e8cb0527b5   66,341 chars
 
 (Earlier builds: `b04d14dc…`, 11,437 chars, from the 7.47.0 file — accuses outside Python;
 `9ea8f572…`, 17,686 chars, the BC-2 + COMPAT-1 re-cut — cannot see a binary file;
@@ -118,10 +121,10 @@ reason, or reads one sentence more or less, is a disagreement.
     cd web/gate/differential             # on a checkout whose styxx/diffgate.py is the file named above
     python build_corpus.py               # 176 real pairs, pinned to shas (below)
     python fuzz_corpus.py                # 3,000 synthetic pairs, seeded
-    python py_side.py                    # refuses to run unless styxx/diffgate.py hashes to 80d0e79e…
+    python py_side.py                    # refuses to run unless styxx/diffgate.py hashes to 838f08c4…
     node js_side.js
     python differential.py
-    node check_pairs.js                  # the 190 pinned pairs against their expect blocks (+ path2a_moves.json, issue205_moves.json, issue174_moves.json)
+    node check_pairs.js                  # the 190 pinned pairs against their expect blocks (+ path2a_moves.json, issue205_moves.json, issue174_moves.json, issue180_moves.json)
 
 The pin moved twice between the last two runs of this differential, and one of those moves is a
 finding rather than a routine bump. COMPAT-2 (#124) changed the compat reading and the port had to
@@ -449,6 +452,8 @@ line holds U+0085, so `main` abstains in both ports (#205) and the overlay's `sp
 `git mv docs/x.md .github/workflows/x.md`), whose VERIFIED the pinned note calls false and the overlay withheld
 (`shape`). `main` now reads the old path `docs/x.md` outside the prefixes and abstains itself (#174): the verdict stays
 UNCHECKABLE and the gate PASS, and the reason is `main`'s.
+`issue180_moves.json` records two claims that now read VERIFIED. In `101-name-ends-early`, U+30FB distinguishes
+the removed test name from the added one. In `xport-symbol-name-with-an-accent`, both ports read `backoffé` in full.
 
 ### Measured at this head
 

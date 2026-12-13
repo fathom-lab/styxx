@@ -28,7 +28,6 @@ import shutil
 import subprocess
 import sys
 import types
-import unicodedata
 from pathlib import Path
 
 import pytest
@@ -411,12 +410,9 @@ MOVED_BY_178_179_SHA = "f354668fa9dfac0d65f02e31915dcd9764c971aa8c13ff0c2c0afbf7
 # shapes above, that holds U+FEFF or a `def` or `class` name running on into such a code point.
 _MOVED_BY_SEAMS = re.compile("\ufeff|(?:def|class)[ \t\f]+[A-Za-z0-9_]*[\x80-\U0010ffff]")
 HOLD_SEAMS = 123
-# Of those, the inputs whose content moved in either strict mode, and the sha256 of their ids, as above. One input more
-# on CPython 3.12.10 than on 3.14.2: path2:x1's claimed name runs on into U+1C89, a letter only from Unicode 16, so on
-# Unicode 15 and older the claimed name is `foo` and the seam abstains, and on 16 it is the whole run, as the parent
-# reads it.
-MOVED_BY_SEAMS = {"16.0.0": (39, "baa927861d5a3e73f48fcd9529c62e478c58a44299edf221d3dc794f778c6cb4")}
-MOVED_BY_SEAMS_BEFORE_16 = (40, "2863a90eed5ddcf028759dcb0f2323cc1e9e4a25c5f7fdc2fc0039f2b8028d23")
+# #180 changes which names are read in full. The same inputs now differ
+# from the parent on Unicode 15.0, 15.1 and 16.0.
+MOVED_BY_SEAMS = (49, "a690bda64a9891135b260090f81938acd9e07ed446cccce6573616c1767f470d")
 
 # #174 and #175 (fix/diffgate-174-175) moved the reading of an `only_touches` claim, by design: it reads a rename's old
 # path beside the status keys, and resolves a prefix's `.` and `..` segments as git resolves a pathspec. The predicate
@@ -434,8 +430,15 @@ def _moved_by_174_175(summary: str, diff: str) -> bool:
 HOLD_174_175 = 1507
 # Of those, the inputs whose content moved in either strict mode, and the sha256 of their ids, as above. Measured on
 # CPython 3.12.10 and 3.14.2, the same set. The git-door fixtures with a listing move none.
-MOVED_BY_174_175 = 27
-MOVED_BY_174_175_SHA = "cb25c31c794139bcb949952068a0d74c0f690dbf5576683088122d7febb26d62"
+# #180 adds z2's Devanagari sign after a test name to this set.
+MOVED_BY_174_175 = 28
+MOVED_BY_174_175_SHA = "74d4a5659b9fe245df2150bdaadc7dad6be75c67520b76ce1dc68796b3aa8ead"
+
+# The two other #180 changes are in the claimed names alone.
+MOVED_BY_180 = {
+    "path2:x1-a-claimed-name-that-runs-past-the-identifier-names-none",
+    "path2:x1-a-claimed-name-ending-in-a-middle-dot-names-none-for-certain",
+}
 
 
 def _same_or_raised(a, b, run) -> str | None:
@@ -461,6 +464,7 @@ def test_content_keys_are_byte_for_byte_the_parents_on_every_committed_input(par
     held_new, moved_new = 0, []
     held_seam, moved_seam = 0, []
     held_b2, moved_b2 = 0, []
+    moved_names = set()
     for row in R.inputs():
         holds = bool(_MOVED_BY_205.search(row[3] or ""))
         held += holds
@@ -483,6 +487,9 @@ def test_content_keys_are_byte_for_byte_the_parents_on_every_committed_input(par
             moved_seam.append(R.uid(0, row))
         elif any(whys) and holds_b2:
             moved_b2.append(R.uid(0, row))
+        elif row[0] == "path2a_repros" and row[1] in MOVED_BY_180:
+            assert whys == ["content moved", "content moved"], row[1]
+            moved_names.add(row[1])
         elif any(whys):
             bad.append((R.uid(0, row), whys))
     git_runs = 0
@@ -512,8 +519,8 @@ def test_content_keys_are_byte_for_byte_the_parents_on_every_committed_input(par
     assert hashlib.sha256("\n".join(moved_new).encode("utf-8")).hexdigest() == MOVED_BY_178_179_SHA, moved_new[:5]
     assert held_seam == HOLD_SEAMS, held_seam
     moved_seam.sort()
-    want = MOVED_BY_SEAMS.get(unicodedata.unidata_version, MOVED_BY_SEAMS_BEFORE_16)
-    assert (len(moved_seam), hashlib.sha256("\n".join(moved_seam).encode("utf-8")).hexdigest()) == want, moved_seam[:5]
+    assert (len(moved_seam), hashlib.sha256("\n".join(moved_seam).encode("utf-8")).hexdigest()) == MOVED_BY_SEAMS
+    assert moved_names == MOVED_BY_180
     assert held_b2 == HOLD_174_175, held_b2
     moved_b2.sort()
     assert len(moved_b2) == MOVED_BY_174_175, (len(moved_b2), moved_b2[:5])
