@@ -53,7 +53,7 @@
   },
   "cli": {
    "file": "vectors/cli.json",
-   "sha256": "f41dbf2a433cdca39f35e51353ea0907948d47d3030bef2696033ca32d429796",
+   "sha256": "6a3c7eef764a83618a065f16040e2de0bf2b1983a0aa4573364952577a021ae5",
    "count": 9
   },
   "coverage": {
@@ -78,7 +78,7 @@
   },
   "gaming": {
    "file": "vectors/gaming.json",
-   "sha256": "d3c7992bda0593ba9c99f7f5699f114579b838ddc8992d7e4b2984dc314d62fb",
+   "sha256": "c0c115935683405d93ac376b99af0c428245d91939b495dd2245dc65a6c5fe32",
    "count": 51
   },
   "invariants": {
@@ -108,7 +108,7 @@
   },
   "receipt_v1": {
    "file": "vectors/receipt_v1.json",
-   "sha256": "0e97345903bd626b69edacd5f2915135b72dcfcbe2f57148b7e323386f79f043",
+   "sha256": "160340e16ed1f5cf756926989975ee1b7d16f16c5f0e48b05bbd4bd2fad51742",
    "count": 5
   },
   "receipts": {
@@ -118,7 +118,7 @@
   },
   "rules": {
    "file": "vectors/rules.json",
-   "sha256": "54a0315301f748477529cfd187a26c095903b1e0f4be6cc110e06a2d91ba19cb",
+   "sha256": "542da95b2fddd849e6456cabbc1ce1e5739a50d9574c5d5565ebc28aa3e16f50",
    "count": 22
   },
   "sidecar_hardening": {
@@ -144,7 +144,7 @@
  },
  "blobs": {
   "file": "blobs.json",
-  "sha256": "69ad5850162db11343ff12a74f4fb775399b345a587b5b348e38868350352bf8",
+  "sha256": "34bd6e72c6d5feb85739ae8d9cf7947762a735f4678fea3c5904451fef072fd4",
   "count": 3981
  },
  "observer": {
@@ -444,7 +444,7 @@
  },
  "provenance": {
   "note": "outside set_sha256: which bytes generated the set, not what the set pins (C7)",
-  "sworn_sha256": "3f32da0fdd69d2f448c54d87fc9bfdb07917c3fc076c86d591ba771ec2267fcb",
+  "sworn_sha256": "c09a5f5b842c103acb6e37645690a4406391e7b49767437ef9a1495ef20ac173",
   "sources_sha256": {
    "tests/test_sworn.py": "3a14e4ff3f0ca67a9a98965e2154cdf71dcec0e5839de35a7649c88659fdc05c",
    "tests/test_sworn_attacks.py": "60f8f8aecb10b4ba025249a0113e9ae9c63404879430750ac28df8fc073618a9"
@@ -454,5 +454,5 @@
   "styxx_version": "8.0.3",
   "pytest_summary": "350 passed"
  },
- "set_sha256": "d056e2be0d0346c40a0f91d0ff31a03e07bb3280a6c58d7a11eb50105ecdcfd9"
+ "set_sha256": "58d3a7be65ee9ea2cd54f34d3d0c1548ce90c5362db59e21ca89532cae135fd4"
 }

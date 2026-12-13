@@ -321,7 +321,36 @@ def _strict_json(data):
         return seen
     if isinstance(data, bytes):
         data = data.decode("utf-8")
-    return json.loads(data, object_pairs_hook=hook)
+    try:
+        return json.loads(data, object_pairs_hook=hook)
+    except json.JSONDecodeError as e:
+        neutral = _version_neutral(e)
+        if neutral is e:
+            raise
+        raise neutral from None
+
+
+_JSON_WS = " \t\n\r"
+
+
+def _version_neutral(e: "json.JSONDecodeError") -> "json.JSONDecodeError":
+    """The refusal Python 3.9-3.12 give for a trailing comma, on every Python.
+
+    CPython 3.13 names a trailing comma itself ("Illegal trailing comma before end of object",
+    at the comma); 3.9-3.12 report the token after it ("Expecting property name enclosed in
+    double quotes", or "Expecting value" in an array, at the byte that ends the white space
+    after the comma). The message is printed in refusals and pinned in conformance vectors, so
+    the same bytes must be refused in the same words on every Python the package supports.
+    Only that one message is rewritten; every other error passes through unchanged."""
+    prefix = "Illegal trailing comma before end of "
+    if not e.msg.startswith(prefix):
+        return e
+    pos = e.pos + 1
+    while pos < len(e.doc) and e.doc[pos] in _JSON_WS:
+        pos += 1
+    msg = ("Expecting property name enclosed in double quotes" if e.msg == prefix + "object"
+           else "Expecting value")
+    return json.JSONDecodeError(msg, e.doc, pos)
 
 
 def _pointer(obj, ptr: str) -> Tuple[Any, Optional[str]]:

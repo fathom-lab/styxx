@@ -42,17 +42,17 @@
  "families": {
   "check_v0": {
    "file": "vectors/check_v0.json",
-   "sha256": "33f123e044b7218c539a5ce03c58558f56f1e7768165af99f9d0284000f4bbd8",
+   "sha256": "9a9f65fff55f9af57dd5afe8672c248490a477ccd02ff43b6cae9b6c256d94f8",
    "count": 5
   },
   "check_v1": {
    "file": "vectors/check_v1.json",
-   "sha256": "c9f0e779d861199377ac11b473fb8457d78d2a6684dc3caafca49a934876d23c",
+   "sha256": "667d5ea8fc409968a1e66c1288f091c7374d45204c99c4a5c7d329cfae36da2b",
    "count": 5
   },
   "check_v2": {
    "file": "vectors/check_v2.json",
-   "sha256": "667e86e900b8a634471b4a261a5c32ca27ba8f1322c4566eebff58fe933af1ce",
+   "sha256": "133a7058f6493a161dd4b452b1174787d21b58c7773c5d99b9e8aed0adde4b6d",
    "count": 4
   },
   "core_v2": {
@@ -63,7 +63,7 @@
  },
  "blobs": {
   "file": "blobs.json",
-  "sha256": "96e5d66a19e8d83cb754524c905ca38aade29577f23a29144adf93cfb0a17a58",
+  "sha256": "dfadaed02ba6f5e52dff53851755d77999285130f91915e9b7812f9983ec82c8",
   "count": 92
  },
  "observer": {
@@ -276,7 +276,7 @@
  },
  "provenance": {
   "note": "outside set_sha256: which bytes generated the set, not what the set pins (C7)",
-  "sworn_sha256": "3f32da0fdd69d2f448c54d87fc9bfdb07917c3fc076c86d591ba771ec2267fcb",
+  "sworn_sha256": "c09a5f5b842c103acb6e37645690a4406391e7b49767437ef9a1495ef20ac173",
   "sources_sha256": {
    "tests/test_sworn_receipt_v2.py": "3557b24c4a0badc9d89488e5248f0502a6ffadd621d6c4f275937fa6405e9f14"
   },
@@ -285,5 +285,5 @@
   "styxx_version": "8.0.3",
   "pytest_summary": "32 passed"
  },
- "set_sha256": "2ac828f634a66b8b3bbfeee05fdf538e743b9e6b89f680514191bd2e083bae95"
+ "set_sha256": "89f79fcc6a7a0cb042bafd59da9ea4ac10b50a221082d1498572c3b8c240c6fe"
 }
