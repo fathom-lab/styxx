@@ -5,7 +5,8 @@ description: >-
   verifies the pull request body and every changed sworn document against it at the head commit,
   and writes a job summary with the rung and the harness string on every row. Exits 0 on every
   verdict. On a pull request from a fork the minting job is the claimant's, so the manifest
-  declares L1, never L2. No network; nothing is committed; no input can fail the job.
+  declares L1, never L2. The verification opens no network connection (the install step, when
+  styxx-source is non-empty, runs pip); nothing is committed; no input can fail the job.
   Built to papers/sworn/SPEC_sworn_action_v01_2026_09_05.md.
 author: "Fathom Lab"
 branding:
@@ -60,9 +61,10 @@ inputs:
     default: ""
   styxx-source:
     description: >-
-      What to pip install to get styxx.sworn and styxx.harness. Default: the action's own checkout
-      (styxx.sworn is not in any release yet, so the plan says clone at a pinned commit, not pip
-      install). Empty skips the install because the job already installed it.
+      What to pip install to get styxx.sworn and styxx.harness. Default: the action's own checkout,
+      so the verifier is the bytes at the commit the action is pinned to (the plan's cold-start rule:
+      clone at a pinned commit). styxx.sworn is on PyPI from styxx 7.48.0, so `styxx==7.48.0` installs
+      that release instead. Empty skips the install because the job already installed it.
     required: false
     default: "${{ github.action_path }}/.."
 

@@ -1,6 +1,5 @@
 # Citation metadata for styxx — see https://citation-file-format.github.io/
-# GitHub renders a "Cite this repository" widget on the repo home page when
-# this file is present and valid.
+# GitHub's "Cite this repository" prompt renders preferred-citation below (the position paper), not this entry.
 cff-version: 1.2.0
 message: "If you use styxx in research, please cite both the software and the position paper that motivates it."
 title: "styxx: a drop-in cognitive-vitals monitor and cognometric guardrail for LLM agents"
@@ -10,12 +9,13 @@ authors:
     affiliation: Fathom Intelligence
 type: software
 license: MIT
+version: "8.0.3"
+date-released: "2026-11-20"
 repository-code: "https://github.com/fathom-lab/styxx"
-url: "https://fathom.darkflobi.com/cognometry"
+url: "https://github.com/fathom-lab/styxx"
 keywords:
   - cognometry
   - cognitive-fingerprint
-  - hallucination-detection
   - refusal-detection
   - tool-call-drift
   - sycophancy-detection
@@ -27,11 +27,11 @@ keywords:
   - llm-observability
   - ai-safety
 
-# Concept DOI — always resolves to the latest software release
+# Concept DOI: resolves to the latest version deposited on Zenodo (7.50.0; 8.0.0 is not deposited)
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.19758619"
-    description: "styxx software (concept DOI — latest version)"
+    value: "10.5281/zenodo.19758618"
+    description: "styxx software (concept DOI — resolves to the latest version; 7.48.0 is 10.5281/zenodo.23042251)"
 
 # Preferred citation: the position paper that called for the
 # 9 instruments shipped in this repo.

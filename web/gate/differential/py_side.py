@@ -25,8 +25,28 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-PINNED = "397624d583edc3a147c74bf8791e5356f26a946c7f905d851e453b5297dc40a1"  # styxx/diffgate.py, #113 + #115 + BIN-1 (LF)
-CORPORA = ("corpus_real.json", "corpus_fuzz.json", "bc1_pairs.json", "compat_pairs.json", "bin1_pairs.json")
+PINNED = "6cebd2991608753bd84ddb06deccae2672a9a2972b05a82fd133b9cbc73cd560"  # styxx/diffgate.py: 80d0e79e + R-101c (PATH-2c), which reads at the git door alone, after PATH-2a. 80d0e79e2639eb8c1602c60594cfea91b48fcdcb9b66900299f3b83b5e018362 is main's 62273430 reader (6944190c + fetch_pr's token as an unredirected header and its redirects kept to the API's origin, outside any reading path; 6944190c is 969abb0d +#174's old path and #175's segments in `only_touches`, on reading paths; 969abb0d is 91d45e3a + the one-sided #178, on a reading path; 91d45e3a is e1441f18 + #179's async read and #178's abstention, on reading paths; e1441f18 is f457d2e4 + the front door's docstring, --help and WITHHOLD comment wording, outside any reading path; f457d2e4 is 4eb3d6f0 + #205's line cut and abstention; 4eb3d6f0 is 68873068, which is 9b620e00 + the demo's CONTRADICTED label, + the record naming its instrument) + the PATH-2a block (LF)
+# #174 and #175 (fix/diffgate-174-175) moved reading paths in both files at once: `only_touches` reads a rename's old
+# path beside the status keys and abstains where only it lies outside the prefixes, and resolves a prefix's `.` and
+# `..` segments as git resolves a pathspec, so the differential compares the new reading on both sides.
+# #179 and #178 (fix/diffgate-178-179) moved reading paths in both files at once: both read `async def` where they read
+# `def`, and both abstain on the `def` counts where a counted line sits in a file not read as .py or .pyi or after an
+# odd number of triple quotes in the added lines of its `+++` section, where #205's seams part the two readers (a
+# header's edge, before a `def`, after a name), and where two lines of one `+++` section define one test name, one
+# after `async`, so the differential compares the new reading on both sides.
+# #205 (fix/diffgate-205-206) moved reading paths in both files at once: the Python cuts git output where the port
+# always did, and both abstain on the `def` counts over a line holding a character of _READ_APART, so the differential
+# compares the new reading on both sides. #206 moved styxx/declare.py, which this pin does not hold.
+# The record naming its instrument (identity phase 2) appends `build` and `runtime` to every record and moves no
+# content key, so the differential, which compares named fields only, compares what it compared before.
+# The pin moved twice in one step and both moves are deliberate. COMPAT-2 (#124) changed the
+# compat reading, so the port had to follow it; and `fetch_pr` landed on main after the previous
+# pin was written, which is why this script has been REFUSING TO RUN on main ever since -- the
+# check that guards the two-implementation claim was itself disabled, which is how the port fell
+# a whole cycle behind without anything failing. `fetch_pr` fetches a pull request over the
+# network and is not part of the reading the port transliterates; it moves this whole-file hash
+# without changing a single verdict, and that is recorded here rather than worked around.
+CORPORA = ("corpus_real.json", "corpus_fuzz.json", "bc1_pairs.json", "compat_pairs.json", "bin1_pairs.json", "compat2_pairs.json", "path1_pairs.json", "declare1_pairs.json")
 
 
 def _digest(path: Path) -> str:

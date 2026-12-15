@@ -4,7 +4,7 @@ styxx — nothing crosses unseen.
 
 a fathom lab product.
 
-The first drop-in cognitive vitals monitor for LLM agents. Reads an
+A drop-in cognitive vitals monitor for LLM agents. Reads an
 agent's internal state in real time using signals available on any
 LLM with a logprob interface (entropy, logprob, top-2 margin),
 calibrated cross-architecture on the Fathom Cognitive Atlas v0.3.
@@ -70,7 +70,7 @@ except ImportError:  # pragma: no cover — Python < 3.8
 
 __author__ = "flobi"
 __license__ = "MIT"
-__url__ = "https://fathom.darkflobi.com/styxx"
+__url__ = "https://github.com/fathom-lab/styxx"
 __tagline__ = "nothing crosses unseen."
 
 
@@ -426,7 +426,7 @@ def verify_seal(*args, **kwargs):
 
 
 def gate_diff(*args, **kwargs):
-    """The zero-receipt diff gate — an agent's summary cannot lie about its diff
+    """The zero-receipt diff gate — an agent's summary read against its diff
     (lazy, see styxx.diffgate for the closed template set and ceilings)."""
     from .diffgate import gate_diff as _g
     return _g(*args, **kwargs)
@@ -452,7 +452,7 @@ from .forecast import CognitiveForecaster, ForecastResult, ForecastGate, horizon
 from .intercept import CognitiveIntercept, should_intercept, simulate_intercept, InterceptReport
 from .temperature import measure_temperature, aggregate_temperature, TruthMap, demo_temperature
 from .verify import verify, Verdict
-from .critique import critique_detector, CritiqueDetector  # 7.7.10: first-PASS detector
+from .critique import critique_detector, CritiqueDetector  # 7.7.10: Baseline-019, passed the gauntlet's v3 bars
 from .audit import audit_claim, ClaimAudit  # 7.7.13: productized single-call honesty audit
 from .audit import audit_session, SessionAudit  # 7.7.13: multi-claim session-level audit
 from .audit import retrieval_check, RetrievalVerdict  # 7.7.15: retrieval arm (external-grounding lever)
@@ -674,7 +674,7 @@ from .thought import (
     ATLAS_VERSION,
 )
 
-# 3.1.0a1 — the first dynamical-systems model of LLM cognition.
+# 3.1.0a1 — a dynamical-systems model of LLM cognition.
 # Once you have a measurable state vector (Thought), you can fit a
 # dynamical system to it and predict / simulate / control cognitive
 # trajectories. CognitiveDynamics is the linear-Gaussian v0:
@@ -703,7 +703,7 @@ from .dynamics import (
 # for backward compatibility — they're just not in ``__all__``, so
 # ``from styxx import *`` and tab-completion stay focused on the real
 # product surface.
-# 7.1.0: cognometric reward signal for RLHF — first reward calibrated
+# 7.1.0: cognometric reward signal for RLHF — a reward calibrated
 # against cognitive failure modes instead of human approval.
 from .reward import (
     fathom_reward,
@@ -850,7 +850,7 @@ __all__ = [
     # synthetic preference-pair generation via inverse cognometry (7.1.0+)
     "craft_preference_pair", "generate_preference_pairs",
 
-    # 7.7.10: critique-mode misconception detector (Baseline-019 first-PASS)
+    # 7.7.10: critique-mode misconception detector (Baseline-019, passed the gauntlet's v3 bars)
     "critique_detector", "CritiqueDetector",
 
     # 7.7.13: productized single-call honesty audit (spellchecker for AI output)

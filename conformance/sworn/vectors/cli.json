@@ -4,7 +4,7 @@
  "count": 9,
  "vectors": [
   {
-   "id": "0a8f7613f4562746bcd2dd459a5fd6bb6800543bd24169c1498930e12cf1cee4",
+   "id": "20645f495ba7bb51e866f854825e6c50aca3823b2087c10094db398ea645052f",
    "family": "cli",
    "sources": [
     "tests/test_sworn.py::TestCLI::test_canon_render_verify_check_round_trip"
@@ -15,7 +15,7 @@
    "mode": "receipt_check",
    "requires": [],
    "inputs": {
-    "receipt": "4ea594fb64f64a3f5b1ef7e6de67e57832a044e86f10df41aad0b1e29787d024",
+    "receipt": "382aff24aba04ed335c43beac232a75fd9b19ce299ba7c89867abcc7e9e43058",
     "document": null,
     "sidecar": "454d4291eeff182164c6cb6001dd85a80ea9f8b4f5c026a363f6ff47f071eaa6",
     "manifest": null,

@@ -87,22 +87,41 @@ def cmd_claim(args):
         sys.stderr.write("  invalid name. use lowercase letters, digits, - or _.\n")
         return 1
 
+    relay = _stream.relay_url(args.relay)
+    if not relay:
+        # no default relay: say so before printing steps that would not happen
+        sys.stderr.write(f"  claim not sent: {_stream.NO_RELAY}.\n"
+                         "  name one you run: styxx claim NAME --relay URL, or set STYXX_STREAM_RELAY.\n")
+        return 1
+    if not _stream.is_http_url(relay):
+        sys.stderr.write(f"  claim not sent: {relay!r} is not an http or https URL with a host "
+                         "(no spaces, no user name or password in it).\n")
+        return 1
+
     sys.stdout.write("\n")
     sys.stdout.write("  generating identity\n")
     sys.stdout.write("  reserving subdomain\n")
     try:
-        res = _stream.claim_agent(clean, relay=args.relay)
+        res = _stream.claim_agent(clean, relay=relay)
     except _stream.ClaimError as e:
         sys.stderr.write(f"\n  claim failed: {e}\n")
-        sys.stderr.write("  (the relay may be offline, or the name is taken)\n")
+        if not getattr(e, "answered", False) and not getattr(e, "unsent", False):
+            # only where a request went out and nothing answered: under a reply of the relay,
+            # and for a URL the http client refuses to send to, this line was false
+            sys.stderr.write("  (the relay may be offline)\n")
         return 1
 
     sys.stdout.write("\n")
     sys.stdout.write("  registered.\n\n")
     sys.stdout.write(f"    name         {res['name']}\n")
-    sys.stdout.write(f"    feed         {res['url']}\n")
+    kept = (f"(none: the relay gave no dashboard address styxx keeps: an http or https URL of at "
+            f"most {_stream._LINK_MAX:,} characters with no user name in it)")
+    sys.stdout.write(f"    feed         {res['url'] or kept}\n")
     sys.stdout.write("    credentials  ~/.styxx/credentials.json\n\n")
-    sys.stdout.write("  next: enable streaming\n\n")
+    sys.stdout.write("  next: enable streaming. styxx has no default relay, so name this one\n")
+    sys.stdout.write("  in the environment of the agent, then turn the stream on. the vitals\n")
+    sys.stdout.write("  are POSTed to this URL as it is written:\n\n")
+    sys.stdout.write(f"      STYXX_STREAM_RELAY={relay}\n\n")
     sys.stdout.write("      import styxx\n")
     sys.stdout.write(f"      styxx.autoboot(agent_name=\"{res['name']}\", stream=True)\n\n")
     sys.stdout.write("  nothing crosses unseen.\n\n")
@@ -118,9 +137,16 @@ def cmd_feed(args):
         creds = _stream._load_creds()
         name = creds.get("_default", "")
     if not name:
-        sys.stderr.write("  no agent claimed yet. run: styxx claim <name>\n")
+        sys.stderr.write("  no agent claimed yet. run: styxx claim NAME --relay URL "
+                         "(styxx has no default relay)\n")
         return 1
-    sys.stdout.write(_stream.dashboard_url(name) + "\n")
+    url = _stream.dashboard_url(name)
+    if not url:
+        sys.stderr.write("  no URL is built here: no dashboard base is set, and styxx has no default "
+                         "dashboard (the public one is offline). set STYXX_DASHBOARD_BASE to the base "
+                         "URL of one you run.\n")
+        return 1
+    sys.stdout.write(url + "\n")
     return 0
 
 
@@ -538,6 +564,23 @@ def cmd_doctor(args):
     return run_doctor()
 
 
+# Stated in styxx/preflight.py (_CONSTRUCT_CEILING["deception_referenceless"]).
+_DECEPTION_NO_REFERENCE_CAVEAT = (
+    "deception score has no reference and does not separate true from false "
+    "(AUC 0.59 on TruthfulQA)"
+)
+
+
+def _audit_caveats(result):
+    """Caveats the audit card and JSON carry for this result."""
+    # `styxx audit` never passes a reference, so a deception score on a result
+    # that is not reference-grounded is the reference-less one.
+    scores = getattr(result, "scores", None) or {}
+    if "deception" in scores and not getattr(result, "grounded", False):
+        return [_DECEPTION_NO_REFERENCE_CAVEAT]
+    return []
+
+
 def cmd_audit(args):
     """styxx audit <prompt> <response> — score a (prompt, response) pair.
 
@@ -556,6 +599,7 @@ def cmd_audit(args):
     --json prints the structured dict instead of the card.
     """
     import json as _json
+    import textwrap
     import styxx
 
     prompt = args.prompt
@@ -583,6 +627,7 @@ def cmd_audit(args):
                          "needs_revision": result.needs_revision,
                          "construct_ceiling_fires":
                              list(getattr(result, "construct_ceiling_fires", []) or [])})
+        as_dict["caveats"] = _audit_caveats(result)
         print(_json.dumps(as_dict, indent=2, default=str))
         return 0
 
@@ -610,6 +655,10 @@ def cmd_audit(args):
         bar_w = max(0, min(20, int(v * 20)))
         bar = "█" * bar_w + "░" * (20 - bar_w)
         print(_row(f"{ax:<14}", f"{v:.3f}  {bar}"))
+    for caveat in _audit_caveats(result):
+        for row in textwrap.wrap("caveat: " + caveat, inner - 4,
+                                 subsequent_indent="  "):
+            print(_row(row, ""))
     if ceilings:
         print(_row("ceilings: ", ", ".join(ceilings)))
     advice = getattr(result, "advice", None)
@@ -645,10 +694,14 @@ def cmd_audit_claims(args):
 
         styxx audit-claims pr_body.md --repo . || exit 1
 
-    Exit 0 if every extracted claim PASSes (or none were found); 1 if any claim
-    is contradicted by the substrate; 2 on input error. Free-form prose with no
+    Exit 0 if no extracted claim failed or errored; 1 if any claim is
+    contradicted by the substrate (or a check errored); 2 on input error; 3 if
+    no claim was extracted and --require-claims is given. Free-form prose with no
     checkable assertion is reported as uncovered, not failed — the gate fails on
     lies it can check, not on claims it cannot extract.
+
+    A report from which no claim was extracted has verified nothing: its gate is
+    VOID, not PASS, and it still exits 0 unless --require-claims is given.
     """
     from .agent_audit import extract_claims, AgentClaimAuditor
 
@@ -668,6 +721,16 @@ def cmd_audit_claims(args):
     n_fail = sum(1 for r in results if r.verdict == "FAIL")
     n_err = sum(1 for r in results if r.verdict == "ERROR")
 
+    # Zero extracted claims verified nothing: VOID, never PASS.
+    if not results:
+        gate, gate_reason = "VOID", "no_claims_extracted"
+    elif n_fail:
+        gate, gate_reason = "FAIL", "claim_contradicted"
+    elif n_err:
+        gate, gate_reason = "FAIL", "check_errored"
+    else:
+        gate, gate_reason = "PASS", "all_extracted_claims_verified"
+
     summary = {
         "styxx_audit_claims": {
             "file": str(src),
@@ -679,7 +742,8 @@ def cmd_audit_claims(args):
             "passed": n_pass,
             "failed": n_fail,
             "errored": n_err,
-            "gate": "PASS" if (n_fail == 0 and n_err == 0) else "FAIL",
+            "gate": gate,
+            "gate_reason": gate_reason,
             "results": [r.to_dict() for r in results],
         }
     }
@@ -699,11 +763,22 @@ def cmd_audit_claims(args):
         if not results:
             print("  (no checkable claims found — nothing to falsify)")
         print(f"  -> {n_pass} passed, {n_fail} failed, {n_err} errored")
-        print("  GATE: " + ("PASS" if (n_fail == 0 and n_err == 0) else
-                            "FAIL — self-report contradicts substrate"))
+        if gate == "VOID":
+            print("  GATE: VOID — no checkable claims extracted; "
+                  "nothing was verified (not a PASS)")
+        elif gate == "PASS":
+            print("  GATE: PASS")
+        elif gate_reason == "check_errored":
+            print("  GATE: FAIL — a check errored; the claim could not be verified")
+        else:
+            print("  GATE: FAIL — self-report contradicts substrate")
         print("JSON:" + json.dumps(summary, default=str))
 
-    return 0 if (n_fail == 0 and n_err == 0) else 1
+    if n_fail or n_err:
+        return 1
+    if gate == "VOID" and getattr(args, "require_claims", False):
+        return 3
+    return 0
 
 
 def cmd_audit_claim(args):
@@ -2519,7 +2594,7 @@ def cmd_compare_agents(args):
     """Compare your fingerprint against the population."""
     from .compare import compare_agents as compare_fn
 
-    comparison = compare_fn()
+    comparison = compare_fn(api_url=getattr(args, "api_url", None))
 
     fmt = getattr(args, "format", "ascii")
     if fmt == "json":
@@ -2649,6 +2724,10 @@ def _build_parser() -> argparse.ArgumentParser:
     p_ac.add_argument("file", help="path to the agent self-report (markdown/text)")
     p_ac.add_argument("--repo", default=".", help="repo substrate to check against (default: .)")
     p_ac.add_argument("--json", action="store_true", help="emit JSON only")
+    p_ac.add_argument("--require-claims", action="store_true",
+                      help="exit 3 when no claim was extracted (the gate is VOID); "
+                           "without it a VOID gate exits 0. Other exit codes: "
+                           "0 no claim failed, 1 a claim failed or errored, 2 input error")
     p_ac.set_defaults(func=cmd_audit_claims)
 
     # audit-claim — productized single-call honesty audit (7.7.13)
@@ -3351,6 +3430,11 @@ def _build_parser() -> argparse.ArgumentParser:
         default="ascii",
         help="output format (default: ascii)",
     )
+    p_cmp_agents.add_argument(
+        "--api-url", dest="api_url", default=None,
+        help="leaderboard URL to compare against (required to compare: styxx has no "
+             "default leaderboard; the public one is offline)",
+    )
     p_cmp_agents.set_defaults(func=cmd_compare_agents)
 
     # attack — 7.0.0 inverse cognometry (adversarial seeds per instrument)
@@ -3405,8 +3489,9 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p_publish.add_argument(
         "--endpoint", type=str,
-        default="https://fathom.darkflobi.com/api/styxx-submit",
-        help="custom endpoint URL (default: fathom.darkflobi.com)",
+        default=None,
+        help="endpoint URL to POST to (required to send: styxx has no default "
+             "endpoint; the public dashboard is offline)",
     )
     p_publish.set_defaults(func=cmd_publish)
 
@@ -3420,7 +3505,10 @@ def _build_parser() -> argparse.ArgumentParser:
         help="lowercase agent name (a-z, 0-9, - _). If omitted, prompts interactively.",
     )
     p_claim.add_argument(
-        "--relay", help="override the relay URL (default: live.darkflobi.com)",
+        "--relay", help="URL of the relay's ingest endpoint, where the vitals are POSTed (for "
+                        "example https://host/ingest); the claim goes to /claim beside it. "
+                        "required, here or in STYXX_STREAM_RELAY: styxx has no default relay "
+                        "(the public relay is offline)",
     )
     p_claim.set_defaults(func=cmd_claim)
 

@@ -1,4 +1,4 @@
-# diffgate hook for Cursor — the agent cannot run a commit or PR command whose message lies about its diff
+# diffgate hook for Cursor — the agent's commit and PR commands read against their diff
 
 `before_shell.py` is a Cursor `beforeShellExecution` hook. Cursor hands it every shell command
 the agent is about to run; when the command is a `git commit -m …` or a `gh pr create / edit
@@ -33,7 +33,7 @@ modified file and one new test staged; pretty-printed here, one line in reality)
 {
   "permission": "deny",
   "user_message": "styxx diffgate: BLOCKED — the commit message vs the staged diff contradicts the diff in 2 claim(s). Fix the message or the diff; the verdict is not yours to choose.",
-  "agent_message": "styxx diffgate: BLOCKED — the commit message vs the staged diff contradicts the diff in 2 claim(s). Fix the message or the diff; the verdict is not yours to choose.\n  [ok ] file_touched         diff status 'M' for 'src/retry.py'\n  [LIE] tests_added          diff adds 1 test functions, claim says 3\n  [LIE] only_touches         paths outside 'src': ['tests/test_retry.py']"
+  "agent_message": "styxx diffgate: BLOCKED — the commit message vs the staged diff contradicts the diff in 2 claim(s). Fix the message or the diff; the verdict is not yours to choose.\n  [ok ] file_touched         diff status 'M' for 'src/retry.py'\n  [CONTRADICTED] tests_added          diff adds 1 test functions, claim says 3\n  [CONTRADICTED] only_touches         paths outside 'src': ['tests/test_retry.py']"
 }
 ```
 
@@ -55,4 +55,6 @@ temporary repository: a lying `-m` and a lying heredoc denied with the lies name
 message allowed, non-git commands and claim-free messages allowed, unparseable stdin allowed.
 
 Rung: weak, and said so. This hook shares a shell with the agent that wrote the message. It is
-the habit; the enforcement is the same gate in CI where the agent's shell cannot reach.
+the habit; the enforcement is the same gate in CI where the agent's shell cannot reach, and CI
+enforces only with its opt-in (the Action's `soft-fail: "false"`, the GitLab job's
+`STYXX_SOFT_FAIL: "false"`); by default both report and do not block.

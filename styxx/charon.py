@@ -22,10 +22,23 @@ WHAT THE LINE CARRIES.
     the line so a HELD bought with volume is visible. For OATH lines a larger set makes HELD
     strictly easier; for sworn lines ``n`` is the count of distinct receipts the spans named; for
     diffgate lines it is the count of bindings (summary, diff, gate).
-  * ``verifier.modules`` — every module on the derivation path, Charon itself included, each with
-    its bytes' sha256, digested into ``verifier.digest``. ``verify`` can then tell SKEW (the line
-    moved and the instrument's bytes moved) from DRIFT (the line moved under the same build).
-    SKEW detection is bounded by the hashed set; a change outside it reads as DRIFT.
+  * ``verifier`` — scheme ``styxx.charon/verifier/v1``
+    (``papers/charon/AMENDMENT_charon_verifier_names_its_runtime_2026_10_12.md``): ``modules``,
+    every module on the derivation path, Charon itself included, each with the sha256 of its bytes
+    with CRLF read as LF (E15 extended to module bytes), and ``runtime``, the interpreter's
+    implementation, version and Unicode database (``styxx.instrument.runtime``), both digested
+    into ``verifier.digest``. ``verify`` can then tell SKEW (the line moved and the verifier moved:
+    its module bytes, its runtime or both) from DRIFT (the line moved under the same module bytes
+    and the same runtime), and each row names what moved. SKEW detection is bounded by the hashed
+    set; a change outside it reads as DRIFT. A line with no scheme is legacy: raw-byte shas, no
+    runtime, a digest over the module list alone, which no fresh digest can equal, so it reads
+    MOVED_VERIFIER or SKEW and never SAME_LINE or DRIFT. ``sys.version`` is written nowhere.
+    One compared value is read apart
+    (``papers/charon/AMENDMENT_charon_same_verifier_build_flag_2026_10_25.md``): a sworn line whose
+    only moved value is ``counts.receipt_check.same_verifier_build``, recorded true and read false,
+    reads MOVED_VERIFIER when the styxx.sworn sha the line names is not the installed one and the
+    receipt still names the line's sha; under the same build it stays DRIFT, and beside any other
+    moved value it reads what SPEC E5 reads. The row says so in ``read_apart``.
   * ``prev`` — the previous line's ``entry_id``; the line after the header names the header's
     domain-separated digest, so the header is chained too.
 
@@ -87,10 +100,10 @@ import importlib
 import json
 import re as _re
 import sys
-import tempfile
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+from styxx import instrument as _instrument
 from styxx.attestation import jcs
 
 __all__ = ["LOG_SCHEMA", "ENTRY_SCHEMA", "KINDS", "STATUSES", "derive", "make_entry",
@@ -99,6 +112,7 @@ __all__ = ["LOG_SCHEMA", "ENTRY_SCHEMA", "KINDS", "STATUSES", "derive", "make_en
 LOG_SCHEMA = "styxx.charon/log/v1"
 ENTRY_SCHEMA = "styxx.charon/entry/v1"
 VERIFY_SCHEMA = "styxx.charon/verify/v1"
+VERIFIER_SCHEME = "styxx.charon/verifier/v1"
 KINDS = ("sworn", "capsule-oath", "capsule-diffgate", "oath-certificate")
 STATUSES = ("SAME_LINE", "MOVED_VERIFIER", "SKEW", "DRIFT", "UNRESOLVED", "HEAD_MISMATCH", "TAMPER")
 HELD_CLASSES = ("HELD", "OATH-HELD", "PASS")
@@ -109,14 +123,22 @@ _COMPARED_KEYS = ("subject", "at", "receipts", "verdict", "verdict_class", "coun
                   "reproduced")
 _REQUIRED_ENTRY_KEYS = ("schema", "seq", "prev", "entry_id") + _CORE_KEYS
 _HEADER_DOMAIN = b"styxx.charon/log/v1\n"
-# every module on the derivation path, per kind, Charon itself first: a change to any of them is a
-# change to the instrument that wrote the line
+# every module on the derivation path, per kind, Charon itself leading: a change to any of them is a
+# change to the instrument that wrote the line. capsule-diffgate's last three joined with verifier
+# scheme v1: the identity the capsule reader compares, DECLARE-1's reading (imported by diffgate at
+# module level) and the jcs of the gate binding
 _MODULES = {
     "sworn": ("styxx.charon", "styxx.sworn", "styxx.attestation", "styxx.claimdetect"),
     "capsule-oath": ("styxx.charon", "styxx.capsule", "styxx.certify"),
-    "capsule-diffgate": ("styxx.charon", "styxx.capsule", "styxx.diffgate", "styxx.evidence", "styxx.claimdetect"),
+    "capsule-diffgate": ("styxx.charon", "styxx.capsule", "styxx.diffgate", "styxx.evidence", "styxx.claimdetect",
+                         "styxx.instrument", "styxx.declare", "styxx.attestation"),
     "oath-certificate": ("styxx.charon", "styxx.corpus_audit", "styxx.certify"),
 }
+# what verify_log says moved in the verifier, one key per value of a row's verifier_moved
+_VERIFIER_PARTS = ("same", "modules", "runtime", "modules+runtime", "legacy", "unattributed", "not_compared")
+# the one compared value verify_log reads apart from SPEC E5's whole-core rule, and only under the
+# conditions of _read_apart (AMENDMENT_charon_same_verifier_build_flag_2026_10_25)
+_BUILD_FLAG = "counts.receipt_check.same_verifier_build"
 _CERTIFIES = ("every line is a verdict re-derived from bytes by the named verifier modules — at the "
               "named commit where one is named, over the working tree otherwise — chained to the line "
               "before it, with the size and digests of the receipt set it was reproduced against; NOT "
@@ -142,7 +164,9 @@ def _content_sha256(b: bytes) -> str:
     read as moved on the other platform.
 
     Applied to: the document an OATH certificate certifies, the receipt bytes handed to that
-    certification, and a capsule file. NOT applied to a sworn document: the sworn format refuses
+    certification, a capsule file, and, since verifier scheme v1, each module file the verifier
+    names (``_module_pair``, which ``styxx.research_capsule``'s own verifier record reads too).
+    NOT applied to a sworn document: the sworn format refuses
     newline normalisation by design, its bytes are pinned by `.gitattributes`, and its digest is
     an identity claim about exact bytes. Digests that come from git plumbing or from embedded
     base64 are already platform-stable and are used as they are.
@@ -167,18 +191,129 @@ def _rel(path: Path, root: Path) -> str:
 
 
 def _module_pair(name: str) -> Tuple[str, Optional[str]]:
+    """The module's name and the sha256 of its file with CRLF read as LF (E15 extended to module
+    bytes by verifier scheme v1): a Windows checkout and a Linux checkout of one commit name one
+    build. Null when the module is absent or its file cannot be read."""
     try:
         mod = importlib.import_module(name)
-        return name, _sha256(Path(mod.__file__).read_bytes())
+        return name, _content_sha256(Path(mod.__file__).read_bytes())
     except Exception:                                  # noqa: BLE001 - an absent optional module is recorded as such
         return name, None
 
 
+def _verifier_runtime() -> dict:
+    """The runtime part of the verifier: the three fields the capsule reader compares, and nothing
+    else (no case-table label, no sys.version: the operator's O9)."""
+    rt = _instrument.runtime()
+    return {k: rt.get(k) for k in _instrument.RUNTIME_COMPARED}
+
+
+def _verifier_digest(modules, runtime) -> str:
+    return _sha256(jcs({"modules": modules, "runtime": runtime}).encode("utf-8"))
+
+
 def _verifier(kind: str) -> dict:
+    """Verifier scheme v1: the module shas and the runtime, both inside ``digest``; the scheme and
+    the version string are on the line and outside it."""
     from styxx._version import __version__
     modules = [list(_module_pair(m)) for m in _MODULES[kind]]
-    return {"styxx_version": __version__, "modules": modules,
-            "digest": _sha256(jcs(modules).encode("utf-8"))}
+    runtime = _verifier_runtime()
+    return {"scheme": VERIFIER_SCHEME, "styxx_version": __version__, "modules": modules, "runtime": runtime,
+            "digest": _verifier_digest(modules, runtime)}
+
+
+def _verifier_scheme(recorded) -> str:
+    """``legacy`` (no scheme on the line), ``v1``, or ``unknown`` (a scheme this verifier does not read)."""
+    rec = recorded if isinstance(recorded, dict) else {}
+    if "scheme" not in rec:
+        return "legacy"
+    return "v1" if rec.get("scheme") == VERIFIER_SCHEME else "unknown"
+
+
+def _verifier_moved(recorded, fresh: dict) -> Tuple[str, List[str]]:
+    """(scheme, moved): which reading of the recorded verifier applies, and what moved between it
+    and the fresh one. ``[]`` for the same digest; ``modules``, ``runtime`` or both for a scheme-v1
+    line, by comparing each part; ``legacy`` for a line with no scheme (raw shas, no runtime, a
+    digest no fresh verifier can equal); ``unattributed`` when the digests differ and no part does
+    (a hand-edited digest), or when the line names a scheme this verifier does not read. Never
+    raises on a recorded verifier that is not what a writer writes."""
+    rec = recorded if isinstance(recorded, dict) else {}
+    scheme = _verifier_scheme(rec)
+    if rec.get("digest") == fresh.get("digest"):
+        return scheme, []
+    if scheme == "legacy":
+        return scheme, ["legacy"]
+    if scheme == "unknown":
+        return scheme, ["unattributed"]
+    moved = [part for part in ("modules", "runtime") if rec.get(part) != fresh.get(part)]
+    return scheme, moved or ["unattributed"]
+
+
+def _module_sha(verifier, name: str) -> Optional[str]:
+    """The sha a verifier record names for one module, or None. Never raises on a record that is not
+    what a writer writes."""
+    mods = verifier.get("modules") if isinstance(verifier, dict) else None
+    for pair in mods if isinstance(mods, list) else []:
+        if isinstance(pair, list) and len(pair) == 2 and pair[0] == name and isinstance(pair[1], str):
+            return pair[1]
+    return None
+
+
+def _receipt_build(sidecar: Path) -> Optional[str]:
+    """The build a sworn document's verdict receipt names as its issuer (``verifier.sworn_sha256``),
+    read from the receipt beside the sidecar, or None when there is none or it cannot be read."""
+    if not sidecar.name.endswith(".sworn.json"):
+        return None
+    path = sidecar.with_name(sidecar.name[: -len(".sworn.json")] + ".sworn-receipt.json")
+    try:
+        rec = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    ver = rec.get("verifier") if isinstance(rec, dict) else None
+    sha = ver.get("sworn_sha256") if isinstance(ver, dict) else None
+    return sha if isinstance(sha, str) else None
+
+
+def _read_apart(entry: dict, fresh: dict, changed: List[str], same_build: bool, art: Path) -> List[str]:
+    """``[_BUILD_FLAG]`` when the line's move is the advisory build flag alone and the installed sworn.py
+    moved it, else ``[]`` (AMENDMENT_charon_same_verifier_build_flag_2026_10_25). Every condition holds:
+
+      * a sworn line, re-derived as a sworn line, and the verifier moved (``same_build`` is false);
+      * the only compared key that moved is ``counts``, and with the fresh flag put back to the recorded
+        one the fresh counts equal the recorded counts;
+      * the line recorded the flag true and the fresh reading is false;
+      * the styxx.sworn sha the line's verifier names is not the installed one;
+      * the receipt beside the sidecar still names, as its issuer, the styxx.sworn sha the line names.
+
+    The flag is whether the receipt's issuing build is the installed sworn.py. Recorded true, the receipt
+    named the build the line names; read false with the receipt naming that build still, the installed
+    sworn.py is not that build, and nothing else on the line moved. A flag that moved under the same
+    build, false to true, beside any other moved value, outside styxx.sworn, or with the receipt naming
+    another build is not read apart: SPEC E5 reads it. The receipt names a raw-byte sha, a legacy line
+    raw-byte shas and a scheme-v1 line LF shas; sworn.py is pinned -text, so on a checkout of this
+    repository the three are one string. Where sworn.py carries CRLF bytes a scheme-v1 line is never
+    read apart, and on a legacy line a sworn.py whose line endings alone moved reads as moved. The
+    receipt is read only when every cheaper condition holds. Never raises."""
+    if same_build or changed != ["counts"] or entry.get("kind") != "sworn" or fresh.get("kind") != "sworn":
+        return []
+    rec_counts, new_counts = entry.get("counts"), fresh.get("counts")
+    if not (isinstance(rec_counts, dict) and isinstance(new_counts, dict)):
+        return []
+    rec_rc, new_rc = rec_counts.get("receipt_check"), new_counts.get("receipt_check")
+    if not (isinstance(rec_rc, dict) and isinstance(new_rc, dict)):
+        return []
+    if rec_rc.get("same_verifier_build") is not True or new_rc.get("same_verifier_build") is not False:
+        return []
+    try:
+        if jcs(dict(new_counts, receipt_check=dict(new_rc, same_verifier_build=True))) != jcs(rec_counts):
+            return []
+    except (TypeError, ValueError):
+        return []
+    named = _module_sha(entry.get("verifier"), "styxx.sworn")
+    installed = _module_sha(fresh.get("verifier"), "styxx.sworn")
+    if named is None or installed is None or named == installed:
+        return []
+    return [_BUILD_FLAG] if _receipt_build(art) == named else []
 
 
 def _ascii_keys(obj) -> bool:
@@ -187,6 +322,21 @@ def _ascii_keys(obj) -> bool:
     if isinstance(obj, list):
         return all(_ascii_keys(x) for x in obj)
     return True
+
+
+def _utf8_text(obj):
+    """The derived line with every lone surrogate written as its escape. JSON can write one (an
+    artifact's verdict, a problem quoting a capsule's field) and UTF-8 cannot, so the line could
+    be derived and then neither digested nor written (#196). Text without one is unchanged."""
+    if isinstance(obj, str):
+        if any(0xD800 <= ord(c) <= 0xDFFF for c in obj):
+            return obj.encode("utf-8", "backslashreplace").decode("utf-8")
+        return obj
+    if isinstance(obj, list):
+        return [_utf8_text(x) for x in obj]
+    if isinstance(obj, dict):
+        return {_utf8_text(k): _utf8_text(v) for k, v in obj.items()}
+    return obj
 
 
 def _write_lines_lf(path: Path, lines: List[str], append: bool) -> None:
@@ -271,21 +421,46 @@ def derive_sworn(sidecar_path: Path, repo: Path) -> dict:
 
 def _capsule_payload(path: Path) -> Optional[dict]:
     from styxx import capsule as _cap
-    html = path.read_text(encoding="utf-8")
+    try:
+        html = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:                         # not UTF-8 text: no payload to read
+        return None
     try:
         i = html.index(_cap._BEGIN) + len(_cap._BEGIN)
         j = html.index(_cap._END, i)
-        return json.loads(html[i:j])
-    except (ValueError, json.JSONDecodeError):
+        payload = json.loads(html[i:j])
+    except (ValueError, json.JSONDecodeError, RecursionError):
+        return None
+    # a payload that is not an object is no payload (a JSON list here ended derive in a traceback),
+    # and neither is one nested deeper than the capsule verifier reads (#196)
+    if not isinstance(payload, dict) or _cap._payload_depth_problem(payload):
+        return None
+    return payload
+
+
+def _b64_sha256(s) -> Optional[str]:
+    """The sha-256 of base64 text's bytes, or None when it is not base64 text."""
+    try:
+        return _sha256(base64.b64decode(s))
+    except (ValueError, TypeError):                    # binascii.Error is a ValueError
         return None
 
 
 def _capsule_live_v01(payload: dict) -> Tuple[Optional[str], Optional[dict]]:
     """The same pure function the capsule verifier runs: certify_doc over the embedded bytes."""
     from styxx.certify import certify_doc
+    from styxx.capsule import _rerun_dir, _unsafe_names
+    try:
+        unsafe = _unsafe_names(payload)
+    except (AttributeError, TypeError):                 # a document or receipt that is not an object
+        return None, {"live_error": "malformed_payload"}
+    if unsafe:                                          # never write where the capsule points
+        return None, {"live_error": "unsafe_embedded_name"}
     try:
         doc_bytes = base64.b64decode(payload["document"]["b64"])
-        with tempfile.TemporaryDirectory() as td:
+        # the directory the capsule verifier writes in: on Windows under the extended-length
+        # prefix, so a long name the rule allows is written there as on POSIX (#196)
+        with _rerun_dir() as td:
             d = Path(td) / payload["document"]["name"]
             d.write_bytes(doc_bytes)
             rps = []
@@ -293,7 +468,9 @@ def _capsule_live_v01(payload: dict) -> Tuple[Optional[str], Optional[dict]]:
                 rp = Path(td) / r["name"]
                 rp.write_bytes(base64.b64decode(r["b64"]))
                 rps.append(rp)
-            live = certify_doc(d, rps)
+            from styxx import receipt_binding as _receipt_binding
+            with _receipt_binding.no_repository("a re-run of embedded bytes asks no repository"):
+                live = certify_doc(d, rps)
         return live["verdict"], dict(live.get("counts") or {})
     except Exception as e:                             # noqa: BLE001 - recorded on the line, never raised
         return None, {"live_error": type(e).__name__}
@@ -326,18 +503,30 @@ def derive_capsule(path: Path, repo: Path) -> dict:
     spec = payload.get("spec")
     if spec not in (_cap.SPEC, _cap.SPEC_V02):
         return _unresolved("capsule-oath", path.name, rel, "unknown_capsule_spec: %r" % spec, raw_id)
-    rep = _cap.verify_capsule(path)
     kind = "capsule-diffgate" if spec == _cap.SPEC_V02 else "capsule-oath"
+    try:
+        rep = _cap.verify_capsule(path)
+    except Exception as e:                             # noqa: BLE001 - recorded on the line, never raised
+        # verify answers hostile bytes with problems; should it raise, the line says so (#196)
+        return _unresolved(kind, path.name, rel, "capsule_verify_raised: %s" % type(e).__name__, raw_id)
     problems = [str(x) for x in (rep.get("problems") or [])]
     binding_broken = any(("!=" in p and "binding" in p) or "bytes !=" in p or "ambiguous" in p for p in problems)
+    # Parts that are not what a minter writes (a receipt list that is text, a certificate that is a
+    # number, base64 that is not) are read as absent: they ended derive in a traceback until review
+    # round 4, and verify has already failed the capsule on them.
+    obj = lambda k: payload.get(k) if isinstance(payload.get(k), dict) else {}  # noqa: E731
     if spec == _cap.SPEC_V02:
-        gate = payload.get("gate") or {}
-        binding = payload.get("binding") or {}
-        shas = sorted({v.get("value") for v in binding.values() if isinstance(v, dict) and v.get("value")})
+        gate = obj("gate")
+        binding = obj("binding")
+        # a value that is not text (a list, NaN) ended derive in a TypeError until #196
+        shas = sorted({v.get("value") for v in binding.values()
+                       if isinstance(v, dict) and isinstance(v.get("value"), str) and v.get("value")})
         recorded = str(gate.get("verdict"))
     else:
-        cert = payload.get("certificate") or {}
-        shas = sorted({_sha256(base64.b64decode(r["b64"])) for r in payload.get("receipts") or [] if r.get("b64")})
+        cert = obj("certificate")
+        recs = payload.get("receipts") if isinstance(payload.get("receipts"), list) else []
+        shas = sorted({h for r in recs if isinstance(r, dict) and r.get("b64")
+                       for h in [_b64_sha256(r["b64"])] if h})
         recorded = str(cert.get("verdict"))
     if binding_broken:
         out = _unresolved(kind, path.name, rel, "capsule_binding: " + problems[0][:160], raw_id,
@@ -354,7 +543,10 @@ def derive_capsule(path: Path, repo: Path) -> dict:
     counts["recorded_verdict"] = recorded
     counts["problems"] = len(problems)
     counts["problems_detail"] = [p[:160] for p in problems[:3]]
-    counts["pinned_verifier_version"] = (payload.get("verifier") or {}).get("styxx_version")
+    # the version as stated, when it is text: an object there could carry a key outside ASCII,
+    # which ended derive in a refusal (#196), and a number NaN, which no line can canonicalise
+    pinned = obj("verifier").get("styxx_version")
+    counts["pinned_verifier_version"] = pinned if isinstance(pinned, str) else None
     klass = live if spec == _cap.SPEC_V02 else verdict_class(live)
     if spec == _cap.SPEC_V02 and live not in ("PASS", "FAIL"):
         klass = "UNRESOLVED"
@@ -419,6 +611,7 @@ def derive(path: Path, repo: Path) -> dict:
         d = derive_certificate(path, repo)
     else:
         raise SystemExit("REFUSED: %s is not a sworn sidecar, a capsule or a certificate" % name)
+    d = _utf8_text(d)
     if not _ascii_keys(d["counts"]):
         raise SystemExit("REFUSED: a count key outside ASCII cannot be canonicalised (%s)" % name)
     return d
@@ -631,16 +824,22 @@ def verify_log(log: Path, repo: Path, expect_head: Optional[str] = None) -> dict
     tampered_lines = {p["line"] for p in problems + chain}
     lines = []
     by_status: Dict[str, int] = {s: 0 for s in STATUSES}
+    by_part: Dict[str, int] = {p: 0 for p in _VERIFIER_PARTS}
+    by_apart: Dict[str, int] = {_BUILD_FLAG: 0}
     builds: Dict[str, set] = {}
     for e in entries:
+        ver = e.get("verifier") if isinstance(e.get("verifier"), dict) else {}
+        digest = ver.get("digest") if isinstance(ver.get("digest"), str) else ""
         row = {"line": e.get("_line"), "seq": e.get("seq"), "kind": e.get("kind"),
                "name": (e.get("subject") or {}).get("name") if isinstance(e.get("subject"), dict) else None,
                "recorded_class": e.get("verdict_class"),
                "fresh_class": None, "status": None, "fields_changed": [], "subject_moved": None,
                "receipts_moved": None,
-               "verifier_recorded": ((e.get("verifier") or {}).get("digest") or "")[:12]
-                                    if isinstance(e.get("verifier"), dict) else "",
-               "verifier_now": None}
+               "verifier_recorded": digest[:12],
+               "verifier_now": None,
+               "verifier_scheme": _verifier_scheme(ver), "verifier_moved": None,
+               "runtime_recorded": ver.get("runtime") if isinstance(ver.get("runtime"), dict) else None,
+               "runtime_now": None, "read_apart": None}
         if e.get("_line") in tampered_lines or not _well_formed(e):
             row["status"] = "TAMPER"
         else:
@@ -653,27 +852,41 @@ def verify_log(log: Path, repo: Path, expect_head: Optional[str] = None) -> dict
                 fresh = _unresolved(e["kind"], e["subject"]["name"], e["subject"]["path"], str(ex.code))
             row["fresh_class"] = fresh["verdict_class"]
             row["verifier_now"] = fresh["verifier"]["digest"][:12]
-            same_build = fresh["verifier"]["digest"] == e["verifier"]["digest"]
+            row["runtime_now"] = fresh["verifier"].get("runtime")
+            row["verifier_scheme"], row["verifier_moved"] = _verifier_moved(ver, fresh["verifier"])
+            same_build = fresh["verifier"]["digest"] == ver.get("digest")
             changed = [k for k in _COMPARED_KEYS if jcs(fresh[k]) != jcs(e[k])]
             row["fields_changed"] = changed
             row["subject_moved"] = fresh["subject"]["sha256"] != e["subject"]["sha256"]
             row["receipts_moved"] = fresh["receipts"]["sha256"] != e["receipts"]["sha256"]
+            row["read_apart"] = apart = _read_apart(e, fresh, changed, same_build, art)
+            for key in apart:
+                by_apart[key] += 1
             if fresh["verdict_class"] == "UNRESOLVED" and e["verdict_class"] != "UNRESOLVED":
                 row["status"] = "UNRESOLVED"
                 row["reason"] = fresh["counts"].get("reason")
             elif not changed and same_build:
                 row["status"] = "SAME_LINE"
-            elif not changed:
+            elif not changed or apart:
+                # fields_changed still names counts: the row says what moved and what was read apart
                 row["status"] = "MOVED_VERIFIER"
             elif not same_build:
                 row["status"] = "SKEW"
             else:
                 row["status"] = "DRIFT"
         by_status[row["status"]] += 1
-        if isinstance(e.get("verifier"), dict):
-            for pair in e["verifier"].get("modules") or []:
-                if isinstance(pair, list) and len(pair) == 2:
-                    builds.setdefault(pair[0], set()).add((pair[1] or "absent")[:12])
+        moved = row["verifier_moved"]
+        by_part["not_compared" if moved is None else ("+".join(moved) or "same")] += 1
+        # a scheme-v1 sha is over LF bytes and a legacy one over raw bytes, and a sha under a scheme this
+        # verifier does not read follows a rule it does not know: prefixed, no two are read as one build.
+        # A pair that is not [name, text or null] is a line no writer wrote; it is not counted, and it
+        # must not end verify in a traceback
+        prefix = {"v1": "lf:", "unknown": "unknown:"}.get(row["verifier_scheme"], "")
+        mods = ver.get("modules")
+        for pair in mods if isinstance(mods, list) else []:
+            if isinstance(pair, list) and len(pair) == 2 and isinstance(pair[0], str) \
+                    and (pair[1] is None or isinstance(pair[1], str)):
+                builds.setdefault(pair[0], set()).add(prefix + pair[1][:12] if pair[1] else "absent")
         lines.append(row)
     head = head_of(entries)
     head_matches: Optional[bool] = None
@@ -684,15 +897,31 @@ def verify_log(log: Path, repo: Path, expect_head: Optional[str] = None) -> dict
     rep = {"schema": VERIFY_SCHEMA, "log": log.name, "head": head, "head_expected": expect_head,
            "head_matches": head_matches, "file": facts, "header": header,
            "chain_broken_at_line": (min(p["line"] for p in chain if p["line"] is not None) if chain else None),
-           "chain_problems": problems + chain, "by_status": by_status,
+           "chain_problems": problems + chain, "by_status": by_status, "by_verifier_part": by_part,
+           "read_apart": by_apart,
            "verifier_builds_recorded": {k: sorted(v) for k, v in builds.items()},
            "lines": lines, "certifies": _CERTIFIES,
-           "note": ("SAME_LINE = the fresh core equals the recorded core under the same verifier build; "
-                    "MOVED_VERIFIER = same core, the instrument's bytes moved; SKEW = the core moved and the "
-                    "instrument's bytes moved; DRIFT = the core moved under the same build (the bytes changed); "
-                    "UNRESOLVED = bytes unavailable now, never an accusation; HEAD_MISMATCH = the head is not "
-                    "the one you expected — a truncated or rebuilt log; TAMPER = the chain broke. Without "
-                    "--expect-head this report establishes internal consistency only.")}
+           "note": ("the verifier is its module bytes and its runtime (implementation, version, Unicode "
+                    "database), both inside its digest. SAME_LINE = the fresh core equals the recorded core "
+                    "under the same verifier; MOVED_VERIFIER = same core, the verifier moved; SKEW = the core "
+                    "moved and the verifier moved, and a verdict the interpreter moved under the same module "
+                    "bytes reads SKEW with runtime, or UNRESOLVED with runtime when the capsule reader's "
+                    "problems hold a word charon reads as a broken binding, never DRIFT; DRIFT = the core "
+                    "moved under the same module bytes and the same runtime: the artifact's bytes or receipts "
+                    "moved, or an input outside the hashed set did; a legacy line names no runtime. "
+                    "read_apart: a sworn line whose only moved value is " + _BUILD_FLAG + ", recorded "
+                    "true and read false, while the styxx.sworn sha it names is not the installed one and "
+                    "its receipt still names that sha, reads MOVED_VERIFIER with fields_changed naming "
+                    "counts; under the same build it reads DRIFT, and beside any other moved value what "
+                    "the whole-core rule reads. "
+                    "verifier_moved names what moved: modules, runtime, "
+                    "both, legacy (a line written before the verifier named its runtime, whose digest no "
+                    "fresh verifier can equal, so it never reads SAME_LINE) or unattributed (the digests "
+                    "differ and no part does, or a scheme this verifier does not read). UNRESOLVED = bytes "
+                    "unavailable now, or a capsule whose reader's problems charon reads as a broken binding; "
+                    "never an accusation; HEAD_MISMATCH = the head is not the one you "
+                    "expected — a truncated or rebuilt log; TAMPER = the chain broke. Without --expect-head "
+                    "this report establishes internal consistency only.")}
     rep.update(_summaries(entries))
     return rep
 
@@ -843,13 +1072,18 @@ def main(argv=None) -> int:
               % (log.name, rep["entries"], rep["distinct_subjects"], (rep["head"] or "none")[:16],
                  "" if rep["head_matches"] is None else ("  expected head %s" % ("MATCHES" if rep["head_matches"] else "MISMATCH"))))
         print("  " + "  ".join("%s=%d" % kv for kv in rep["by_status"].items()))
+        print("  verifier moved: " + "  ".join("%s=%d" % kv for kv in rep["by_verifier_part"].items()))
+        print("  read apart: " + "  ".join("%s=%d" % kv for kv in rep["read_apart"].items()))
         print("  " + "  ".join("%s=%d" % kv for kv in sorted(rep["by_kind"].items())))
         print("  eol=%s file_sha256=%s" % (rep["file"]["eol"], rep["file"]["file_sha256"][:16]))
         for r in rep["lines"]:
             if r["status"] != "SAME_LINE":
-                print("  %-14s line %-4s seq %-4s %-17s %-46s recorded=%s now=%s changed=%s %s"
+                print("  %-14s line %-4s seq %-4s %-17s %-46s recorded=%s now=%s changed=%s verifier=%s%s %s"
                       % (r["status"], r["line"], r["seq"], r["kind"], (r["name"] or "")[:46], r["recorded_class"],
-                         r["fresh_class"], ",".join(r["fields_changed"]) or "-", r.get("reason", "")))
+                         r["fresh_class"], ",".join(r["fields_changed"]) or "-",
+                         ",".join(r["verifier_moved"] or []) or "-",
+                         (" read_apart=" + ",".join(r["read_apart"])) if r.get("read_apart") else "",
+                         r.get("reason", "")))
         if a.out:
             with open(a.out, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(json.dumps(rep, indent=1, ensure_ascii=False) + "\n")

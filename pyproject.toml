@@ -8,7 +8,7 @@ name = "styxx"
 # via [tool.setuptools.dynamic] below, so pyproject and the runtime __version__
 # can never drift. To cut a release, bump styxx/_version.py only.
 dynamic = ["version"]
-description = "Cognitive observability for LLM agents. @styxx.profile returns a per-step cognometric readout: drift, confabulation, refusal, sycophancy, phase transition, low trust, incoherence. Calibrated AUC: 0.998 hallucination (HaluEval-QA), 0.976 refusal (XSTest-GPT-4), 0.943 tool-call drift (BFCL v3) — register instruments with documented construct ceilings. Reference implementation of the Cognometric Fingerprint Spec v1.0. No torch, no GPU, no LLM in the loop; base install is numpy + scikit-learn."
+description = "Instruments that check what AI agents claim against committed bytes. diffgate reads an agent's PR summary against its diff and reports by default: the claim \"an agent's PR summary cannot lie about its diff\" is not yet true of this instrument on real-world data (EXTERNAL-1: precision 0.23, 23 of 100 sampled accusations upheld, styxx 7.47.0, against a 0.95 floor). OATH certificates check the numbers they extract from a document against committed receipts. Base install: numpy, scikit-learn."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [
@@ -21,20 +21,16 @@ requires-python = ">=3.9"
 keywords = [
     "llm",
     "agent",
-    "agent-observability",
-    "cognitive",
-    "cognitive-profiler",
-    "cognometric-fingerprint",
-    "hallucination-detection",
-    "refusal-detection",
-    "tool-call-drift",
-    "sycophancy-detection",
-    "interpretability",
+    "ai-agents",
+    "verification",
+    "pull-request",
+    "diff",
+    "github-action",
+    "receipts",
+    "preregistration",
+    "reproducibility",
     "ai-safety",
-    "langsmith",
-    "datadog",
     "fathom",
-    "spec-v1.0",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -47,6 +43,8 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     # NOTE: "Typing :: Typed" intentionally removed — the package ships no
     # py.typed marker and mypy still reports real errors in core modules, so the
@@ -161,13 +159,17 @@ test = [
     "matplotlib>=3.7",
     "langchain-core>=0.1",
     "psutil>=5.9",
+    # GitHub's Markdown parser, for tests/test_diffgate_action_summary_renders.py, which skips
+    # without it and so ran in no CI job. An exact pin: the file's assertions are about one
+    # parser's rendering. The marker keeps the extra installable on a system PyPI has no wheel of
+    # this release for (it has none for macOS on x86_64 or Windows on arm64).
+    "cmarkgfm==2025.10.22; sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64')",
 ]
 
 [project.urls]
-Homepage       = "https://styxx-org.netlify.app"
-Documentation  = "https://styxx-org.netlify.app"
-"Fathom Lab"   = "https://fathomlab-io.netlify.app"
-"Telegram"     = "https://t.me/STYXX_COMM"
+Homepage       = "https://github.com/fathom-lab/styxx"
+Documentation  = "https://github.com/fathom-lab/styxx#readme"
+"Fathom Lab"   = "https://github.com/fathom-lab"
 "Research Paper" = "https://doi.org/10.5281/zenodo.19326174"
 "@fathom_lab"  = "https://x.com/fathom_lab"
 "Source"       = "https://github.com/fathom-lab/styxx"
@@ -206,6 +208,7 @@ packages = [
     "styxx.fonts",
     "styxx._data",
     "styxx.harness",
+    "styxx.prereg_ci",
 ]
 
 [tool.setuptools.package-data]

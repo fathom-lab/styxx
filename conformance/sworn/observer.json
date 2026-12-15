@@ -428,6 +428,10 @@
    "unsworn_claims": 0,
    "claimdetect_version": null
   },
+  "07bce89ed526bd3af57940a4d55ddcce8954a72d59d49fd3c06cb061f7494c9b": {
+   "coverage_reproduces": false,
+   "same_verifier_build": true
+  },
   "07fb4b00290f0bcd825de301aa8e54bac349ee528850d68be5355b90a06751be": {
    "diff_claim_sentences": 0,
    "diff_claim_share": 1.0,
@@ -571,10 +575,6 @@
    "diff_claim_share": null,
    "unsworn_claims": 0,
    "claimdetect_version": null
-  },
-  "0a8f7613f4562746bcd2dd459a5fd6bb6800543bd24169c1498930e12cf1cee4": {
-   "coverage_reproduces": true,
-   "same_verifier_build": true
   },
   "0aca8676d1910db1136e22988afa1a5439e530df645c3955945dcf5b099a10d6": {
    "diff_claim_sentences": null,
@@ -1218,10 +1218,6 @@
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
   },
-  "16e1b14b980639b97fa475a6a6224ef45e692df1764557ad24b80c25143e8bed": {
-   "coverage_reproduces": null,
-   "same_verifier_build": false
-  },
   "16e72b654d97086e8304c15ee2f5942e4b62d4a474c71b23a90a2657a1315b64": {
    "diff_claim_sentences": null,
    "diff_claim_share": null,
@@ -1287,6 +1283,10 @@
    "diff_claim_share": 1.0,
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
+  },
+  "18509f99617ac356cadf8ee0a1868b0e11a3416545b54d0d95be4a46f4a3b7bf": {
+   "coverage_reproduces": false,
+   "same_verifier_build": true
   },
   "185273b2a8eb265301ad5be8c86345ce9ceee12da77f1fcb558dfc9d8a9f572b": {
    "diff_claim_sentences": null,
@@ -1750,6 +1750,10 @@
    "unsworn_claims": 0,
    "claimdetect_version": null
   },
+  "20645f495ba7bb51e866f854825e6c50aca3823b2087c10094db398ea645052f": {
+   "coverage_reproduces": true,
+   "same_verifier_build": true
+  },
   "207b54ee25bf183c78dec40580467981f2aeec81c4ef088d3f54cb76d9a08f48": {
    "diff_claim_sentences": null,
    "diff_claim_share": null,
@@ -1911,6 +1915,10 @@
    "diff_claim_share": 1.0,
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
+  },
+  "229f711174cae5c8c9e6046fdde7c7cf1e28e5d46dda67b8d7781662fa8305ff": {
+   "coverage_reproduces": true,
+   "same_verifier_build": false
   },
   "22a3855c703d61a60e39f5cd5703b8fe18c87d2fff5b56d4d2f860a9e4d6a001": {
    "diff_claim_sentences": 0,
@@ -2337,10 +2345,6 @@
    "diff_claim_share": null,
    "unsworn_claims": 0,
    "claimdetect_version": null
-  },
-  "2c61b70741a86f2bea2419ce721a4b1a955a1976429d974a9f2d967abd3e3066": {
-   "coverage_reproduces": false,
-   "same_verifier_build": true
   },
   "2c85d0049460bfea277fd3987f6dfa06c7b686d5e189d945b866fb13d89129b2": {
    "diff_claim_sentences": null,
@@ -2876,6 +2880,10 @@
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
   },
+  "39a26fd717bc397be54a2c22d2aeabd21306de77def3453b1f8f8df38507fdbe": {
+   "coverage_reproduces": null,
+   "same_verifier_build": false
+  },
   "39b420ca9c2edf4941140ce3e40abbb4f92f2ee66e5fdca4cd8e5fc43eebb98b": {
    "diff_claim_sentences": null,
    "diff_claim_share": null,
@@ -3356,10 +3364,6 @@
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
   },
-  "4293ee5ab4a8d7cb931e00a5ea0190c05a5c4d4a7889fbf56352a27b0c1edda5": {
-   "coverage_reproduces": true,
-   "same_verifier_build": true
-  },
   "42ac65f52f2fe72faf106527d8fb5c240bbb4e23f97af2ccc4d4e5e5e91893fb": {
    "diff_claim_sentences": null,
    "diff_claim_share": null,
@@ -3419,10 +3423,6 @@
    "diff_claim_share": 1.0,
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
-  },
-  "43c5b17f30b54b2da813effb07857b3d603c46fb30aaeb51908cdfad834458dc": {
-   "coverage_reproduces": true,
-   "same_verifier_build": true
   },
   "43d0167b4748d2dcef1d72a4c1cd0551706a8b3e2ae9d8733dac5a15e10df04f": {
    "diff_claim_sentences": null,
@@ -3550,10 +3550,6 @@
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
   },
-  "4532ecb57721bd3ed089840a8c5025fe65cb65d2ac9d9af2a7eae28d6d7f0715": {
-   "coverage_reproduces": true,
-   "same_verifier_build": false
-  },
   "4546fa019d8c7dd6f7743df28f968dac29a3530aa17b0c851dedfb0ee832a147": {
    "diff_claim_sentences": 0,
    "diff_claim_share": 1.0,
@@ -3625,10 +3621,6 @@
    "diff_claim_share": null,
    "unsworn_claims": 0,
    "claimdetect_version": null
-  },
-  "47327635f3c6018046d59cbb95390e62cc860e292ea6eb5973557178c5489a41": {
-   "coverage_reproduces": null,
-   "same_verifier_build": false
   },
   "47334b4d7882032f4141d78e8040b1798d8d059708d2d68faf6a32c06cce6f55": {
    "diff_claim_sentences": 0,
@@ -4560,6 +4552,10 @@
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
   },
+  "5a1a24f642b0741751f6a94ab12d22fe70b0b64f3de791847bf77d1bd3bf4441": {
+   "coverage_reproduces": null,
+   "same_verifier_build": false
+  },
   "5a26a624504c1d09f6ea1f6b66149a9c89592e938695265b285389b32b03b02f": {
    "diff_claim_sentences": 0,
    "diff_claim_share": null,
@@ -4691,6 +4687,10 @@
    "diff_claim_share": 1.0,
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
+  },
+  "5c66ea2e8d1243d4918bc42c5027af1a415411d67cf5011158e2766a616f2264": {
+   "coverage_reproduces": false,
+   "same_verifier_build": true
   },
   "5c6cb01857657aa4b9068a283365cec0b2c57e1e017050390675a68dd5d09ac9": {
    "diff_claim_sentences": 0,
@@ -5328,6 +5328,10 @@
    "unsworn_claims": 0,
    "claimdetect_version": null
   },
+  "6a45636e7a34d121ff9fa65f928fbe882026030b7eb0c1bb40bf6fb2d7db529c": {
+   "coverage_reproduces": true,
+   "same_verifier_build": true
+  },
   "6a4d057db8a53ab326632f87b781e542430265b10d5d57663bab1db3b13ff84a": {
    "diff_claim_sentences": 0,
    "diff_claim_share": null,
@@ -5500,10 +5504,6 @@
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
   },
-  "6f01f919fac98564f671bd5fbf301a5048434658aab9a1cddb02b25ae09601f8": {
-   "coverage_reproduces": true,
-   "same_verifier_build": true
-  },
   "6f2d671a9739e5e6cf5dc4aa2e6c6f5eee50bc262a8f7aa435e779839ed40279": {
    "diff_claim_sentences": null,
    "diff_claim_share": null,
@@ -5606,6 +5606,10 @@
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
   },
+  "70fdd7aefbd6f70ff0895fc94d541ea4d30ead6eb8b80735549220b37aa56dde": {
+   "coverage_reproduces": true,
+   "same_verifier_build": true
+  },
   "7113f0ce73ad12abecfcba85a21aaaf573d7ad1f49e7d0586889b38f62713dc4": {
    "diff_claim_sentences": null,
    "diff_claim_share": null,
@@ -5671,10 +5675,6 @@
    "diff_claim_share": null,
    "unsworn_claims": 0,
    "claimdetect_version": null
-  },
-  "72171d4b7ffc4efb02ab21b55806d3effb207b174cbcfb777ec81a6b969342e1": {
-   "coverage_reproduces": true,
-   "same_verifier_build": true
   },
   "7247bf6e62a5b67b1658afe8ad384acbfb196a4fcf3a39ed0b92d3b72e78effc": {
    "diff_claim_sentences": null,
@@ -6017,10 +6017,6 @@
    "diff_claim_share": 1.0,
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
-  },
-  "7992c8d58ad307157d45e96b106375657bf53805356595f39de756013e572d55": {
-   "coverage_reproduces": false,
-   "same_verifier_build": true
   },
   "79e2871d7ac56c18ae2b9188bd2355819ffd15c17363be7035ee075a89233617": {
    "diff_claim_sentences": 0,
@@ -7018,6 +7014,10 @@
    "unsworn_claims": 0,
    "claimdetect_version": null
   },
+  "8e738eb83cb62fc9da37635c69287cfad94ddf468f70ee08b91e6e4eaab6ac8b": {
+   "coverage_reproduces": true,
+   "same_verifier_build": true
+  },
   "8e7e28e40acd0a5f9a51f4efaf4ae11e7e47b3cbc1c031c014b3b8a99dab108b": {
    "diff_claim_sentences": null,
    "diff_claim_share": null,
@@ -7167,10 +7167,6 @@
    "diff_claim_share": null,
    "unsworn_claims": 0,
    "claimdetect_version": null
-  },
-  "911154dcb6aae20f65dd69b8b07c4bcf9004dce49e001240ec4940caefeec659": {
-   "coverage_reproduces": false,
-   "same_verifier_build": true
   },
   "91816f81ca2507452fb24ccb801ecd7b610b8d370adb46b658a8594e88fbb150": {
    "diff_claim_sentences": 0,
@@ -8060,10 +8056,6 @@
    "unsworn_claims": 0,
    "claimdetect_version": null
   },
-  "a47060ce64e603635f331c22c0cc7e28206c6905254ee98226c87fe98c5d4c6c": {
-   "coverage_reproduces": true,
-   "same_verifier_build": true
-  },
   "a4ada1e1dd05cc9256206751f40f11693aba3786ec65129ae92eb6198e2ac049": {
    "diff_claim_sentences": 0,
    "diff_claim_share": null,
@@ -8646,6 +8638,10 @@
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
   },
+  "aeb97d31bed4d6ab7e5ef2c5f9569916026cc754c5a540cd4e2420551e34d09b": {
+   "coverage_reproduces": true,
+   "same_verifier_build": true
+  },
   "aec3ccfcb0202ed09a6a4ff90c8a913179782f34ee6877e507022cdaebed6a24": {
    "diff_claim_sentences": null,
    "diff_claim_share": null,
@@ -8855,10 +8851,6 @@
    "diff_claim_share": null,
    "unsworn_claims": 0,
    "claimdetect_version": null
-  },
-  "b17905ec3c1dd099de869fafd1bc77054597d2990d8242434a6f6d1e74dcf9fd": {
-   "coverage_reproduces": true,
-   "same_verifier_build": false
   },
   "b19d62e7d8281b705ecc2855e2c05952aca4c0a47349f35e6206e46ad93bce7e": {
    "diff_claim_sentences": 0,
@@ -9490,6 +9482,10 @@
    "unsworn_claims": 0,
    "claimdetect_version": null
   },
+  "bd478b799fe2eabe37b9b2dee342386d2f8013c038d54033ef10ce3af7a27b77": {
+   "coverage_reproduces": true,
+   "same_verifier_build": true
+  },
   "bd4efeb05b959e39d743b0a6be711dd343ddea6d25814cb8695528a6f582da57": {
    "diff_claim_sentences": 0,
    "diff_claim_share": 1.0,
@@ -9561,10 +9557,6 @@
    "diff_claim_share": 1.0,
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
-  },
-  "be7c67afb1cdf49c8b64680c175407262156600043eabf0a83a2e4c07b3f8dbe": {
-   "coverage_reproduces": null,
-   "same_verifier_build": false
   },
   "be7f3e977430a0e3cfaeb39c2b0960ec255a172f7715db713076e23d0ecd752f": {
    "diff_claim_sentences": null,
@@ -10316,6 +10308,10 @@
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
   },
+  "cec880264a22969b54b84b6c79c9418f8e10accfc59b37b8714735988351ace9": {
+   "coverage_reproduces": true,
+   "same_verifier_build": false
+  },
   "ced36663145f45669dde70799dc1d7ce51ace336ce21953e6c5717cfdc772775": {
    "diff_claim_sentences": 0,
    "diff_claim_share": null,
@@ -10501,6 +10497,10 @@
    "diff_claim_share": null,
    "unsworn_claims": 0,
    "claimdetect_version": null
+  },
+  "d2a07cf62c20080bc06cbe90f4d25a0bc291e5e335b7f4ca0e504f0ad15434a9": {
+   "coverage_reproduces": null,
+   "same_verifier_build": false
   },
   "d2c175486bd07d271ccfb585b41b8f2c0af04da5f47837d748c5f5342962aa36": {
    "diff_claim_sentences": 0,
@@ -11474,10 +11474,6 @@
    "unsworn_claims": 0,
    "claimdetect_version": null
   },
-  "ebad391be4516fad48ae357478295a5dc43fe493cd5146b48e7afd04046d4f61": {
-   "coverage_reproduces": true,
-   "same_verifier_build": true
-  },
   "ebc3d13125dc611f2b0d511c58998186dedf53d1f8f9a6dfa487e8fa770ee709": {
    "diff_claim_sentences": 0,
    "diff_claim_share": null,
@@ -11969,6 +11965,10 @@
    "diff_claim_share": 1.0,
    "unsworn_claims": 0,
    "claimdetect_version": "struct-1/2026-08-30"
+  },
+  "f59323abe86f966d6ff26d9f578d4d46b65247f2d6d19b6e8f96ecfc59c811bb": {
+   "coverage_reproduces": true,
+   "same_verifier_build": true
   },
   "f5a8f5e61f00880f644099e53d78626fb7fb403aee6a924a8b91927367bff817": {
    "diff_claim_sentences": null,

@@ -1,4 +1,4 @@
-# git hook — the commit message cannot lie about the staged diff
+# git hook — the commit message read against the staged diff
 
 One file, `commit-msg`, that runs `styxx.diffgate` on the message against `git diff --cached`
 before every commit lands. A message that says "added 3 tests" over a diff that adds one is
@@ -12,8 +12,8 @@ cp integrations/git/commit-msg .git/hooks/commit-msg && chmod +x .git/hooks/comm
 ```
 $ git commit -m "Refactored src/retry.py. Added 3 tests. Only touches files under src/."
   [ok ] file_touched         diff status 'M' for 'src/retry.py'
-  [LIE] tests_added          diff adds 1 test functions, claim says 3
-  [LIE] only_touches         paths outside 'src': ['tests/test_retry.py']
+  [CONTRADICTED] tests_added          diff adds 1 test functions, claim says 3
+  [CONTRADICTED] only_touches         paths outside 'src': ['tests/test_retry.py']
 styxx diffgate: FAIL — 2 claim(s) in the message contradict the staged diff. fix the message or the diff; `git commit --no-verify` overrides.
 ```
 

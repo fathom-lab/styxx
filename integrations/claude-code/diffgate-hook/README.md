@@ -1,4 +1,4 @@
-# diffgate hook for Claude Code — the agent cannot post a message that lies about its diff
+# diffgate hook for Claude Code — the agent's commit and PR messages read against their diff
 
 `pretool.py` is a `PreToolUse` hook. Every Bash call the agent is about to make passes
 through it; when the call is a `git commit -m …` or a `gh pr create / edit --body …`, the
@@ -36,8 +36,8 @@ What the agent sees when it tries:
 $ git commit -m "Refactored src/retry.py. Added 3 tests. Only touches files under src/."
 styxx diffgate: BLOCKED — the commit message vs the staged diff contradicts the diff in 2 claim(s). Fix the message or the diff; the verdict is not yours to choose.
   [ok ] file_touched         diff status 'M' for 'src/retry.py'
-  [LIE] tests_added          diff adds 1 test functions, claim says 3
-  [LIE] only_touches         paths outside 'src': ['tests/test_retry.py']
+  [CONTRADICTED] tests_added          diff adds 1 test functions, claim says 3
+  [CONTRADICTED] only_touches         paths outside 'src': ['tests/test_retry.py']
 ```
 
 The heredoc form Claude Code writes by default (`-m "$(cat <<'EOF' … EOF)"`) is read;

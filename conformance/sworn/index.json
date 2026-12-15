@@ -10,8 +10,10 @@
  ],
  "receipt_schemas": [
   "styxx.sworn.verdict-receipt/v0",
-  "styxx.sworn.verdict-receipt/v1"
+  "styxx.sworn.verdict-receipt/v1",
+  "styxx.sworn.verdict-receipt/v2"
  ],
+ "core_schema": "styxx.sworn.verdict-receipt/v1",
  "core_definition": [
   "schema",
   "format",
@@ -51,7 +53,7 @@
   },
   "cli": {
    "file": "vectors/cli.json",
-   "sha256": "028a51a86b28d1fd02c05f2b9cae23685e16deaac410186b99d83e8a668a696e",
+   "sha256": "6a3c7eef764a83618a065f16040e2de0bf2b1983a0aa4573364952577a021ae5",
    "count": 9
   },
   "coverage": {
@@ -76,7 +78,7 @@
   },
   "gaming": {
    "file": "vectors/gaming.json",
-   "sha256": "14845eeac2a418585bf08005329986691c68b78c92fe7aa1c2ec68222a72150c",
+   "sha256": "c0c115935683405d93ac376b99af0c428245d91939b495dd2245dc65a6c5fe32",
    "count": 51
   },
   "invariants": {
@@ -106,7 +108,7 @@
   },
   "receipt_v1": {
    "file": "vectors/receipt_v1.json",
-   "sha256": "30901cbd4c1ed309a695656ed54b93a4abaf9bd6b2518f8825ef610525616b31",
+   "sha256": "160340e16ed1f5cf756926989975ee1b7d16f16c5f0e48b05bbd4bd2fad51742",
    "count": 5
   },
   "receipts": {
@@ -116,7 +118,7 @@
   },
   "rules": {
    "file": "vectors/rules.json",
-   "sha256": "704e6b0fefca86a117476e2b91b1138441c9009bf66509968a7a96c581619abd",
+   "sha256": "542da95b2fddd849e6456cabbc1ce1e5739a50d9574c5d5565ebc28aa3e16f50",
    "count": 22
   },
   "sidecar_hardening": {
@@ -142,7 +144,7 @@
  },
  "blobs": {
   "file": "blobs.json",
-  "sha256": "7a680bd02432107f8b22555fe7cbaa6d3807a2ceddcc2c1fda05710d31afc91e",
+  "sha256": "34bd6e72c6d5feb85739ae8d9cf7947762a735f4678fea3c5904451fef072fd4",
   "count": 3981
  },
  "observer": {
@@ -442,15 +444,15 @@
  },
  "provenance": {
   "note": "outside set_sha256: which bytes generated the set, not what the set pins (C7)",
-  "sworn_sha256": "7e4602472010497a69a050995485efec4ee42b30c8ed4a2b7be545c0c5a84526",
+  "sworn_sha256": "c09a5f5b842c103acb6e37645690a4406391e7b49767437ef9a1495ef20ac173",
   "sources_sha256": {
-   "tests/test_sworn.py": "86efbc2c3576ab52755f2de4b2a4ba16171ee67306b05210f415bbb42b52dfd7",
-   "tests/test_sworn_attacks.py": "d11e875292627e29566853ca44eb6439ec655e7887e3e5e272b8353776a597a2"
+   "tests/test_sworn.py": "3a14e4ff3f0ca67a9a98965e2154cdf71dcec0e5839de35a7649c88659fdc05c",
+   "tests/test_sworn_attacks.py": "60f8f8aecb10b4ba025249a0113e9ae9c63404879430750ac28df8fc073618a9"
   },
   "python": "3.12.10",
   "platform": "win32",
-  "styxx_version": "7.47.0",
+  "styxx_version": "8.0.3",
   "pytest_summary": "350 passed"
  },
- "set_sha256": "ca5e715ac66ecb4169f7d38a7702badff1fd3498a0249164f152de388a38144d"
+ "set_sha256": "58d3a7be65ee9ea2cd54f34d3d0c1548ce90c5362db59e21ca89532cae135fd4"
 }

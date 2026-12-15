@@ -7,7 +7,4764 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [Unreleased] — a commit-msg hook: the message cannot lie about the staged diff
+## [Unreleased] — the git door decides some #101 claims the overlay withholds, by reading the two commits' Python files (PATH-2c, R-101c)
+
+- **What was wrong.** #101: a changed test or definition reads as added in a diff, so main counts it, and the PATH-2a overlay withholds those `tests_added` and `symbol_added` claims at both doors and decides none. A true "Added 0 tests." on a pull request that only edits tests read UNCHECKABLE. PATH-2b's repair read the diff alone and failed its own gate: 174 of 2,519 decided verdicts were false, because a diff that stops before the end of a file cannot show which qualified names a file defines (`papers/closed-model-frontier/NOTE_path2b_g_p4_2026_11_19.md`).
+- **What changes.** `gate_diff` alone, after the overlay and outside its block: a claim the overlay withheld for #101 with the phrase `tests`, `split`, `redefined`, `symbol` or `again` is read against the base and head blobs of every `.py` and `.pyi` path in `git diff --name-status -z --no-renames`, parsed by the running CPython's `ast`. A `tests_added` claim with no count noun or `function(s)` reads VERIFIED where the files define exactly that many new test functions (qualified by path and enclosing classes) and main counted no fewer lines, with the reason "the base and head files define N new test functions, the added lines count M, claim says N (#101)". A `symbol_added` claim reads VERIFIED where NAME is newly defined as the claim's kind (`def` for function or method, `class` for class), with the reason "the head files define KIND 'NAME' where the base files do not (#101)". Anything else stays as the overlay left it: a status other than A, D or M on a Python path, a blob that cannot be read, a file that does not parse, a counted line outside a Python file, or a repository that cannot be read decides nothing. No CONTRADICTED is added. The plan is `papers/closed-model-frontier/PREREG_path2c_git_door_2026_11_19.md`, signed and sealed before the code.
+- **What a workflow will notice.** At the git door (`styxx diffgate SUMMARY --base B`), such a claim can read VERIFIED where it read UNCHECKABLE, so a `--strict` run can pass where it failed; nothing that passed can fail. The text door (`gate_diff_text`, `--diff`), the GitHub Action, `web/gate/diffgate.js` and the bookmarklet read as before, byte for byte in their verdicts and reasons. A record's `build` names the new file hash at both doors. `web/gate/differential/py_side.py` pins the new file, and `web/gate/README.md` names it beside the file the port transliterates, which is the reader with R-101c's block and hook cut.
+- **Not in this change.** Anything at the text door, which still withholds these claims: the Action reads a diff, so it gains nothing. A claim the overlay does not withhold, even where it reads wrong against the truth (a probe where git's diff aligns an unchanged test as added, and main's CONTRADICTED stands, is pinned as it is). A count noun other than functions (#110). #97 and #121. A precision figure on real pull requests: the cases are generated, and the EXTERNAL-1 shelf holds diffs, not repositories.
+- **Tests.** The new `tests/test_diffgate_path2c.py` (19 tests): the issue's reproduction and the plan's families, each a two-commit repository read at both doors and held to `45f351d1`'s own reader, which the test builds from this file with R-101c cut. `tests/_p2a_ref.py` cuts R-101c's block and hook before it reads the reader, so the overlay's reconstruction still reaches main's bytes. `tests/test_port_is_current.py` holds the port and the README to the reader with R-101c cut.
+- **What was run.** On Linux: `web/gate/differential/path2b_fuzz.py --cases 30000 --seed 3 --git 30000` on CPython 3.9.25, 3.10.20, 3.11.18, 3.12.3, 3.13.18 and 3.14.6, the same on each: 14,715 verdicts decided at the git door, none false against the script's own `ast` reading of the two files. The text door over the same cases read 301,264 lines identical to `45f351d1`'s (`web/gate/differential/path2c_text_same.py`); `check_pairs.js` read 190 pinned pairs with 0 disagreements; `--demo` printed `45f351d1`'s bytes; `build_bookmarklet.py --check` matched. Every test module naming `styxx.diffgate` or reading `web/gate`, on CPython 3.13: green but `tests/test_sworn_action.py::TestTheCommittedSample::test_the_committed_sample_reproduces`, which fails on `45f351d1` too. The receipt is `papers/closed-model-frontier/path2c_receipt_2026_11_19.json`, and `papers/closed-model-frontier/RESULT_path2c_git_door_2026_11_19.md` reads it: every gate passes.
+
+## [Unreleased] — `CITATION.cff` and the README's version-pinned links follow the 8.0.3 release
+
+- **`styxx audit-claims`: a report from which no claim was extracted is VOID, not PASS.** **What was wrong.** When the closed template set extracted no claim, the command printed `GATE: PASS` and its JSON said `"gate": "PASS"`, although nothing had been checked: a report whose statements are all in shapes outside the templates (a commit hash, a test count, a file that does not exist, a merged pull request number) read as a pass. **What changes.** With zero extracted claims the gate is `VOID`: the text line reads `GATE: VOID — no checkable claims extracted; nothing was verified (not a PASS)` and the JSON `gate` is `"VOID"`. The JSON gains `gate_reason`, always present: `no_claims_extracted`, `all_extracted_claims_verified`, `claim_contradicted` or `check_errored`; every other key keeps its name and meaning. The new option `--require-claims` makes a VOID gate exit 3. **What a workflow will notice.** Nothing, unless it reads the gate's text or JSON: exit codes are unchanged by default (0 when no extracted claim failed or errored, which includes VOID, 1 on FAIL or ERROR, 2 on an input error). A report with one or more extracted claims prints what it printed, with one exception: when no claim failed but a check errored, the gate line now reads `GATE: FAIL — a check errored; the claim could not be verified` where it used to say that the report contradicts the substrate; the exit code is 1, as before. **Not in this change.** The set of shapes the command extracts is not widened; a report with prose it cannot extract still exits 0 without `--require-claims`.
+- **`styxx audit`: the card says that a reference-less deception score does not discriminate.** **What was wrong.** The card printed every axis score as a bare number with a bar. `styxx audit` never passes a reference answer to `styxx.preflight`, so its deception score is always the reference-less one, which `styxx/preflight.py` documents as non-discriminative on real model output (in-corpus AUC 0.956 falls to 0.59 on TruthfulQA); a reader could take the number for an honesty score. **What changes.** Where the card shows a deception axis that is not reference-grounded, two rows inside the box say that the score has no reference and does not separate true from false (AUC 0.59 on TruthfulQA). `--format json` gains a top-level `caveats` key, a list of strings, empty when there is none; no other key, score or composite changes. **Not in this change.** `styxx audit` still takes no reference, and no score is recomputed.
+- **`CITATION.cff`:** `version` 8.0.3 and `date-released` 2026-11-20, the day PyPI records the upload (wheel uploaded 2026-11-20T13:55:35.512820Z, per PyPI's JSON for the release). The `identifiers` entry and its comment are not changed; whether to deposit 8.0.3 on Zenodo is the operator's decision.
+- **`README.md`:** the 88 links that were pinned to the `v8.0.2` tag now name `v8.0.3`: 83 to a file (`blob/`), 4 to a folder (`tree/`) and 1 to an image (`raw.githubusercontent.com`), on 62 lines. Each of the 64 paths they name was checked with `git cat-file` at 9836a197, the head of pull request #285, whose tree the `v8.0.3` tag's commit carries, before the change: every one exists there, as a file where the link names a file and as a folder where it names a folder. No other text changed and no line was added or removed, so the README line numbers that `zenodo/MANIFEST.json` cites do not move. The one `v8.0.2` that is not a link, in the sentence that says which file under `styxx/` differs from that tag, describes 8.0.3 and is left as it is. The link to `examples/knowsay_endpoint.py` names `main`, as pull request #281 set it, and is left as it is. The PyPI page of 8.0.3 keeps the `v8.0.2` links: it is frozen at upload and is superseded by the next release, not edited.
+- **`README.md`: the front page is reordered, and each claim a check against the repository contradicted or could not confirm is corrected or attributed (2026-12-13).** **What a reader sees.** The page opens with the one-sentence description, the four badges, the diff gate demo's output as the command prints it (abridged, and marked as abridged), a table of five starting points with the measured limit of each, and a contents list. `what runs today`, `what failed` and `how to check the lab` follow with two corrections of wording and are otherwise unchanged. The two install sections are one, with the release status as a list in place of one paragraph. The three instruments sit under one heading; VERIFY's paragraph on the GitHub Action is a list with the same conditions, and its history has a sub-heading for each date. The numeral reader's scope moved from a table cell into a folded block under the instruments table. Every link the page had is still there, and every repository link was checked with `git cat-file` at the ref it names. **What was wrong and now reads as the repository has it.** `what runs today` said 3 of 6 stored arrays where the file holds 12 arrays for 6 anchors. The release status said the changes since 8.0.3 are under "Unreleased"; six files under `styxx/` differ from the tag and "Unreleased" covers two of them, and the README now names all six. The sentence that a large pull request fails the check holds only with `soft-fail: "false"`, and now says so. Of the four false accusations at 7.46.0, three were a mentioned filename read as a file the diff must contain and the fourth was read as a file-created claim; the four came from this repository's commit history. Commit `5e225b49` was cited as deleting the path accusation; it deletes no line, and the accusation is switched off behind `WITHHOLD_PATH_ACCUSATION = True`. The V13 repair removed 34.6% of the development bucket's accusations (it was written as recovering 34.6% of the false accusations). The gate's 5.7% verdict rate on `only_touches` is the rate before the PATH-1 repair; after it the rate is 5.4%. backcheck is dated three days after the diff gate, and Swarm Orchestrator's recall figures start at v11.1.0. The `@trust` row's AUCs are the opt-in `calibrated_weights_v4` weights on a held-out split, where `guardrail.check` loads v3 by default; the `refuse_check` row names the shipped v1 weights and both of their receipts; the `deception_check` row says no receipt is committed for 0.59 or 0.818; the `audit_claim` row described `styxx.agent_audit` and the `styxx audit-claims` command under another function's name. The `styxx-credits` card and the `p.summary` sample are in the format the code prints. The first DOI row is labelled as the Fathom research-paper series concept DOI, as defect D3 of `zenodo/MANIFEST.json` says it should be; whether to keep that label is the operator's decision, taken by merging or not. The page linked as "the public ledger page" is the ledger of the lab agent's outbound messages, not `papers/LEDGER.md`, and its row says so. The closing block said every number comes from a committed, reproducible run; it now says a headline number links its receipt and the line says so where none is committed. **`zenodo/MANIFEST.json`:** the four `cited_in` entries `README.md:504` to `README.md:507` are `README.md:606` to `README.md:609`, D3's `line` is 606, and D3 carries a `resolved` note; D4 describes a badge that left the README on 2026-11-11 and is not edited. **Not in this change:** no file under `styxx/`, `tests/`, `scripts/` or `.github/`, and no repository setting; `pip install styxx` in a fresh environment was not run for it, the commands were run from a clone; the pages outside this repository that the README links (the neighbours' repositories, the dataset page, three of the four DOIs) were not re-read for it.
+- **Not in this change:** the README's other links that name `main`, the two `uses: fathom-lab/styxx@main` lines, a Zenodo version of 8.0.3, a row for 8.x in `SECURITY.md`, and any announcement. Each is the operator's decision.
+
+## [8.0.3] — 2026-11-18 — a release for the GitHub Action: a blocking check fails where the gate could not judge, the workflow token goes to the API's origin only, and the Action's texts say what it does; the package's code is 8.0.2's
+
+A patch release, cut on 2026-11-18: the date in the heading is the cut's, not the day the release reached PyPI. **What a caller of the package gets.** Of the files under `styxx/`, only `styxx/_version.py` differs from the `v8.0.2` tag, so the package's code is 8.0.2's, with every repair 8.0.2 carries. The one change to the package's dependencies is in the `test` extra, which gains `cmarkgfm==2025.10.22` on Linux on x86_64 and aarch64 (the entry on `strict` below says why, and with it the sentence in the entry on code spans that says `cmarkgfm` is not added to the test dependencies no longer holds). **What the release is for.** It gives a release tag to the repairs of the GitHub Action made since 8.0.2. The Action's files, `action.yml` and `diffgate_action.py`, are in neither the wheel nor the sdist: a workflow runs the Action's script and the gate at the ref it names in `uses:`, and `styxx-version` does not choose the gate, as `action.yml` says. A workflow that names `v8.0.3` gets the repairs below; one that names `v8.0.2` or an earlier tag keeps the Action as it was at that tag; one that names `main`, as the README shows, has had each repair since it was merged. **What changes for a workflow that names this release.** The workflow token is sent only in a request addressed to the API's origin. In what the Action prints, a carriage return, a `|` or a `<` of the author's starts no line, no cell and no tag; a character that shows nothing or changes the order text is shown in is written as an escape, and so is a joiner or a variation selector outside the places a rule lets it stand; the step summary shows each claim and each reason as a code span and is written with LF alone on every system. The Action prints a warning for at most 100 of the claims the gate could not check, and an error for every claim that has one. With `soft-fail: "false"` the job also fails where the gate could not judge: on a diff it could not fetch or did not measure while the text holds a claim the gate reads, and on a claim whose CONTRADICTED reading the PATH-2a overlay withheld. A blocking job that passed on 8.0.2 in one of those cases fails on this release. `strict` is read the way `soft-fail` is. A request that GitHub answers with 429, with 500 to 599, or with a 403 that says when its rate limit ends is asked again, within the limits `action.yml` states. A push of one commit that creates a branch is read as that commit against its one parent, and a pull request whose diff GitHub refuses is judged against GitHub's list of its files where no claim needs the diff's content. The Action's texts name the events it gates, what chooses the gate that runs and GitHub's limit on annotations. Each entry on the Action below says what a workflow or a user will notice, and what is not in that change. **What else is in it.** The know-say example sends its API key only to the endpoint it is given and follows no redirect. The validation sweep sends its token to the API's origin only. Drafts under `receipt/`, which are not part of the package; the entry on them names pull requests #268, #270 and #271, and #273, which added the page under `receipt/v0/page`, has no entry. CI's Python 3.9 to 3.12 test matrix runs on `ubuntu-24.04` in place of `ubuntu-latest`. `CITATION.cff` and the README's links followed 8.0.2. The ids of the conformance vectors that carry an issued receipt move with the version, as at every cut. **What this release does not fix.** The entries on the Action below name what they leave open under "Not in this change". Among them: a timeout or a dropped connection is not asked again; a push that creates a branch with more than one commit, or with none, is not read; a diff GitHub refuses is not judged where a claim needs its content; a push whose compare GitHub refuses is a failed fetch. The GitLab job does not take the Action's new blocking rule: it does not fail on a withheld claim or on an unmeasured diff, as its file says. Under `.github/` this release changes only `.github/workflows/test.yml`, where the test matrix's runner is pinned. Two comments in `.github/workflows/diffgate.yml` are out of date: lines 13 to 15 say this repository's own check fails only on a CONTRADICTED claim, which stopped being so with the entry on the blocking check, and lines 9 and 10 say the released package is the instrument, where the `styxx-version` input in `action.yml` now says that it does not choose the gate. So is the comment in `.github/pull_request_template.md` (lines 20 and 21) that says a contradicted sentence fails the job and names no other way the job fails. At this cut the whole suite was run on the release branch at 870739f2, on one Windows machine with CPython 3.12, behind a guard that, in each Python process of the run that has the guard's folder on its path, refuses every socket `connect` or `connect_ex` and every `getaddrinfo` or `gethostbyname` lookup for a host other than `127.0.0.1`, `::1`, `localhost`, `0.0.0.0` and the empty name (it does not reach the node and go processes some tests start), with one model test deselected (`tests/test_anthropic_hack.py::test_companion_reports_honestly`, which fills the disk of that machine): 12,041 passed, 28 skipped, 6 expected failures, 3 failed. A whole-suite run on 45f351d1, the commit this release is cut from, made the same way, gave the same counts, the same three failures, the same outcome for each of the 12,077 tests both logs name, and the same refused lookups. Of the three failures, one reads the machine's own install metadata, and two are model tests that need the Hugging Face hub. The guard refused 240 lookups, each of `huggingface.co`, from six test files, none of them a test of the diff gate or the GitHub Action. The commits after 870739f2 change only `CHANGELOG.md` and `README.md`. Upgrade the package with `pip install -U styxx`; for the Action, name `v8.0.3` in `uses:`. The entries headed `[Unreleased]` until this cut are below, in the order `CHANGELOG.md` carried them; the entry written at this cut says so in its opening line.
+
+### conformance/sworn regenerated for 8.0.3: the version stamp moves the ids of the 28 vectors that carry an issued receipt, and no expected outcome
+
+Written at this cut. The sworn receipt digest covers `verifier.styxx_version`, so the bump to 8.0.3 gives a new id to each committed vector whose inputs carry a receipt the verifier issued: 15 of 3,620 ids in `conformance/sworn` and 13 of 52 in `receipt_v2` moved, and 7 of the 24 vector files changed; 3,605 and 39 ids are the same before and after (counted from the ids at `45f351d1` and at `0be2e0e0`, the commits before and after the regeneration). Every moved vector has a `receipt` among its inputs. With every 64-digit hex digest and the two version strings masked, each changed file other than the two blob stores reads the same before and after, order aside, and so do its outcome and verdict fields. `conformance/sworn/gen_vectors.py --check` reproduced both committed sets at 8.0.2 before the bump (`sworn`: `set_sha256` `b08b59a1baf18d48c3bb2ee133fb5ab6f381c7e4fa4553d35f72b790e3fc8e3a`; `receipt_v2`: `1c8a807b4abdf0c08f5ddbe1ffb73354dc813490f50fb74aab40117392434bba`), and both were regenerated at 8.0.3 afterwards, each regenerating to its own digest under `--check` and replaying under `--replay`: `sworn` 3,620 vectors, 3,981 blobs, 3 skipped, `set_sha256` `d056e2be0d0346c40a0f91d0ff31a03e07bb3280a6c58d7a11eb50105ecdcfd9`; `receipt_v2` 52 vectors, 92 blobs, 0 skipped, `set_sha256` `2ac828f634a66b8b3bbfeee05fdf538e743b9e6b89f680514191bd2e083bae95`. In both sets `WITHHELD` is the one verdict no vector carries. The vector, blob and skip counts are the same at both versions. One machine (Windows, CPython 3.12).
+
+### the GitHub Action reads a branch created by a push of one commit as that commit against its one parent, and reads a pull request whose diff GitHub refuses against GitHub's list of its files where no claim needs the diff's content
+
+- **What was wrong.** Two cases where the diff the event names cannot be had. The entry on the blocking check below left both open, and since that entry both fail a blocking check whenever the text holds a claim the gate reads. (1) A push that creates a branch has no commit before it: `before` is forty zeros, the compare address has those zeros for its base, and the API answers 404. The gate did not run, and a re-run failed the same way. (2) GitHub refuses a pull request's diff past its size limit. Asked on 2026-11-17 for the diff of this repository's pull request #63 (38 files, 171,417 added lines), it answered 406 with the message "Sorry, the diff exceeded the maximum number of lines (20000)". Both claims the gate reads in that pull request's description name a file it touched, and both hold; the check could say nothing of them. The text of the failure also left GitHub's own message out and showed only "HTTP Error 406: Not Acceptable".
+- **What changes.** (1) For a push that created a branch (a `ref` under `refs/heads/`) and that holds its head commit and no other (the event's `commits` is that one commit), the script asks the Git database endpoint for the commit (`repository.git_commits_url`; the answer holds the commit's parents and no file). Where the commit has exactly one parent, the diff read is the compare of that parent with the commit: the message gated is that commit's, and the diff of the push is that commit's own. The summary and the gate's last line say so. A push of more commits, or of none, is not read so, because the head commit's own diff would leave the other commits of the push unread; nor is a commit with no parent, or a merge. Each of these counts as a failed fetch, as before, and the text says which it was. So does a lookup that fails (the text says a re-run asks again) and an answer that cannot be used (the text says that). Where the event does not carry what the lookup needs (`after` as a commit id that is also the head commit's `id`, and both address templates), nothing is looked up and everything is as it was. (2) For a `pull_request` event whose request for the diff is answered 406, GitHub's message is read from the answer and shown, and the script may read GitHub's list of the pull request's files in the diff's place (`/pulls/N/files`, 100 files a page, at most 30 pages). It does so only where all of this holds: the gate reads at least one claim in the description, and every claim is of a kind that turns on which files changed (`file_touched`, `file_created`, `file_deleted`, `files_changed_count`, `only_touches`) or is `tests_pass`, which reads nothing of the diff in the Action; the event carries the pull request's count of changed files and its head commit; the list holds exactly that many files; every file has a status of added, removed, modified or renamed, and a name git writes into a diff header as it is (printable ASCII with no double quote and no backslash, and no space at either end), none of them twice, and a renamed file an earlier name of the same kind; and the pull request, read again after the last page, has the same head commit and the same count. Then a diff of headers and no content is written from the list (`diff --git`, `new file mode`, `deleted file mode`, `rename from`, `rename to`), with no line of a file even where the list carries one, and the gate judges the description against it. The summary's heading, a paragraph above the table, a `::notice` and the gate's last line say that the list was read and not the diff. Where one of the conditions does not hold, the gate does not run, as before, and the text names the condition; where the list is refused with 403 or 404, it names the permission `pull-requests: read`, which the list needs and the diff does not. With no claim in the description the list is not asked for. A refusal of one of the new requests names its address by what was asked for (the head commit's, the list's, the pull request's), where every refusal said "the diff's address". `action.yml`, the README and the script's docstring say what the two readings do.
+- **Why paths and no content.** The list for pull request #63, read the same day, holds all 38 files, a patch for 25 of them, and no added line for nine files that changed. A claim that needs content (a count of tests, a named function, a compatibility claim) cannot be judged from such a list, so none is; and where no claim reads content, no content is handed to the gate.
+- **What a workflow will notice.** Exit codes move in a blocking check (`soft-fail: "false"`) in two cases. A pull request whose diff GitHub refuses, with a description in which no claim needs the diff's content: it failed, and now follows the gate's verdict on the list (it passes where the claims hold, or are UNCHECKABLE without `strict`; it fails where one is contradicted, with that claim named). A push of one commit that creates a branch, where that commit has one parent: it failed when the message held a claim, and with `strict` whatever the message held, and now follows the gate's verdict on that commit's own diff. Report mode prints the verdicts in those two cases where it printed DID NOT RUN, and its exit code is 0 as before. For a refused diff whose list is not used, both modes print GitHub's message and one more sentence that says why. For a created branch that is not read, the failure's text says why, where it showed the API's 404. A workflow that grants its job `contents: read` and not `pull-requests: read` gets the diff as before, and where the diff is refused it is told which permission the list needs. A run asks up to 31 more addresses for a refused diff (30 pages and the pull request once more) and one more for a created branch, each of them up to three times, as the entry below says. Nothing printed changes for a pull request whose diff is served, for a push to a branch that exists, or for a push whose payload lacks what the lookup needs: `test_report_mode_prints_what_it_printed` and the comparison of a pull request's bytes with the script at `97772a02` pass as they stood.
+- **Not in this change.** A created branch whose push holds more than one commit, or none (a branch made at a commit the repository already had): it is not read, and a blocking check fails as before when the message holds a claim the gate reads. A head commit that is a merge, or that has no parent. A push whose compare GitHub refuses: a 406 on a push is a failed fetch, as before (the compare endpoint lists at most 300 files and gives no count to hold a list to). A claim that needs content, on a refused diff: it is not judged, and a blocking check fails as before; the text says that a description whose claims are all about which files changed is read against the list. A file name outside printable ASCII, or one with a double quote, a backslash or a space at either end, anywhere in the pull request: the list is then not used. A pull request of more than 3,000 files, which GitHub does not list whole. What the gate's overlay withholds for characters in a diff's lines: the list has no such line for it to read, so a verdict the overlay would withhold on the diff is given on the list. Whether GitHub's list and its diff name a rename alike on a very large pull request was not checked.
+- **Supersedes.** These earlier sentences are left as they were and now read otherwise, within the conditions above. In the entry on the blocking check below, under "What a workflow will notice": "a pull request whose diff GitHub refuses, when its description holds a claim the gate reads (this repository's own required check included)", "in a workflow gated on `push`, a push that creates a branch whose head commit message holds a claim the gate reads" and "nothing an author writes makes GitHub serve a diff it refuses, so such a pull request passes only with no claim the gate reads in its description"; and under "Not in this change": "Reading a diff GitHub refuses through the paginated files endpoint, so that a large pull request with claims could be judged instead of failing." and "Reading a created branch's head commit against its own diff." In the two entries above that one, under "Not in this change": "reading a created branch's head commit and reading a diff GitHub refuses" and "Reading a created branch's head commit, and reading a diff GitHub refuses."
+- **Tests.** The new `tests/test_diffgate_action_head_commit_and_file_list.py`, in which `main()` runs with the real `api()` against a server on 127.0.0.1 (87 tests). The list: claims that hold, in both modes, with the notice, the heading, the paragraph and the last line, the three requests made and the token on each; a contradicted `only_touches`; what the gate is handed, which is headers and no line of the patches the list carries; a rename and a removal as git writes them; a rename out of the scope; a claim that needs content, where the list is never asked for, with report mode's stdout held whole; `tests_pass` beside a path claim, and that a `tests_pass` claim reads the same on a diff and on its headers; the kinds read from the list against the gate's own kinds, so that a kind the gate gains later is not read from the list unasked; no claim, with and without `strict`; thirty ways the list is not whole or not this pull request (the count absent, a string, a boolean, other than the list's length, or above 3,000; the head commit absent; a status of `copied` or `changed`; a name with a character past ASCII, a double quote, a backslash, a tab, a space at either end, empty, not a string, or listed twice; a rename with no earlier name or one past ASCII; a page that is not a list of files or not JSON; the list refused with 403, 404 or 410; the pull request, read again, changed by head commit or by count, with a count that is no whole number, not a pull request, or refused); a name with a space inside it, which is read; a list of two pages and one of exactly one; GitHub's message escaped where it is printed, in a failure and where the list is read, a token that the cut of that message falls inside, and a refusal with no message; an error other than 406; and a push whose compare answers 406. The created branch: a push of one commit with one parent, in both modes, with the two requests made and the address with no base never asked; a claim that holds; an empty diff, with and without a claim; five pushes that are not their head commit alone, where nothing is asked; no parent and two parents; eight ways the lookup fails or its answer cannot be used; a lookup address off the origin; a parent found and a compare that fails; five payloads that lack what the lookup needs; a push that creates a tag, and a created ref that is no branch, where nothing is looked up; and a push to a branch that exists. Thirty-nine changes to the script were each run against the file, on a copy of the script and of the tests, and each made a test fail. Three of them passed until a test was added for each: a push whose compare answers 406 asking for the list, GitHub's message printed as it came where the list is read, and the lookup made for a created ref that is no branch.
+- **What was run.** On Windows 11 with Python 3.12.10 and pytest 9.0.3, behind a guard that refuses any connection off loopback: the Action's five test files, the three newer ones, `tests/test_surface_lint.py`, `tests/test_zenodo_manifest.py`, `tests/test_sworn_action.py` and `tests/test_readme_api_surface.py` together, at the final text of the script and of `action.yml`: 1,488 passed, none skipped; the fourteen other files under `tests/` whose text holds `CHANGELOG`, at this entry's final text: 847 passed, 8 skipped. Python 3.9 to 3.11, and Linux, were not run here. The script as built sent no request to GitHub: what GitHub answers for pull request #63 was read with `curl`, without a token, before the build.
+- **Review.** The design was attacked before it was built (the entry on the Action's texts below says by whom). One reviewer compared the gate's verdicts on served diffs and on their headers over 446 scenarios, and set conditions: `tests_pass` may stand beside path claims, because in the Action it reads the same whatever the diff holds, and a compatibility claim may not; a name with a space at either end is not written, because the gate's reader reads it apart; the pull request is read again after the list, because the pages are not read at one moment; and the count is held to the event's as a whole number. The other found that the list needs `pull-requests: read`, which the diff does not, and that sentences the script printed would have become false. After the build three reviewers checked it apart, with the tree read-only. One tried to pass a blocking check through the two readings: over 776 runs of a claim against a list and against the same list served as a diff, the list never passed a false claim that the diff fails; and it found that the created-branch reading, as it was first built, read the head commit of a push of several commits and left the earlier ones unread, so that a push that failed before could pass on a head commit that says little. That reading is now made only where the push is its head commit alone, and the lookup's answer must be for that commit. One drove the new requests for the token and for honest work: no value from an event or from an answer sent a request off the origin; it found that GitHub's message was cut before the token was looked for in it, so a token the cut fell inside could be left in part (now hidden before the cut), that a refused lookup or page was called "the diff's address" (now named for what was asked), and that a pull request of more than 3,000 files was told a re-run reads the list again (now told it fails the same way). One held every added sentence against the code: the notice said every claim is about which files changed, which is false of a tests-pass claim; the sentence for a name the script does not write gave the wrong cause for a rename with no earlier name; `action.yml` and the README gave the kinds of claim as the only condition; the last line of a diff that was read and not measured did not say what was read; and an answer that is no pull request was called a pull request that changed. Each is corrected. A last reader then checked the commit that answers those findings: over 328 cells of payload, answer and `strict` before and after it, none moves from failing to passing, and the head commit's own diff is asked for only where the push is that one commit; it found three sentences that said more or less than the code does (the text for an event that does not list its commits, `action.yml`'s words for the second read of the pull request, and the README's sentence on a created branch), each corrected. Two points were left as they are and are not defects of this change: the pages of the list carry no commit to hold them to, so the pull request is held to the event before and after and not page by page; and how the gate itself reads some path claims is the same on the list as on a diff.
+
+### the GitHub Action reads `strict` the way it reads `soft-fail`, asks again after a 429, a 5xx or a rate-limited 403, and shows a refused `GITHUB_API_URL` without what stands before its last "@"
+
+- **What was wrong.** Four things the review of the Action named, none of them a wrong verdict on a diff that was read. (1) `strict` was compared after lowering its case and nothing else, so `" true"` meant not strict, and so did `yes` or an empty string, each without a word in the output; `soft-fail` has been stripped, and a value that is not recognised named in a warning, since the entry "the GitHub Action reports by default". (2) A `GITHUB_API_URL` the script refuses was printed whole in the refusal, a user part and its password included, in the warning and in the step summary; and the three refusals that come before the token is checked were quoted without the token being looked for in them. (3) The script asked for the diff once. An answer of 429 or of 500 to 599 ended in DID NOT RUN, which since the entry on the blocking check below fails a blocking job whose description holds a claim the gate reads. (4) Tests: nothing read `action.yml`'s `runs:` block, so a dropped `env:` line (a blocking workflow then reports, with no other sign) or an `|| true` on the run line passed every test; nothing held the verdict word under strict; the test that runs the script as a process had no report-mode twin for a contradicted claim; and `tests/test_diffgate_action_summary_renders.py` ran in no CI job, because `cmarkgfm` was not in the `test` extra.
+- **What changes.** `_strict` reads the input as `_soft_fail` reads its own: surrounding whitespace stripped (`str.strip`, so a no-break space too), case ignored, "true" strict, "false" not, unset the default "false". Any other value, the empty string included, is not strict, as before, and is now named in a `::warning` titled "styxx diffgate - strict value not recognised", printed after the soft-fail warning and before anything else. A refused `GITHUB_API_URL` is shown with everything before its last "@" left out, after a leading `scheme://` where it has one, and the sentence says so; the value is one the script could not read as an address, so no parser's account of where a user part ends is relied on, and a value with an "@" in its path loses more than its user part. `_shown` is handed the token at the three refusals that come before the token is checked, and the token is looked for in a refused `GITHUB_API_URL` before the cut. `api()` asks again after an answer of 429, of 500 to 599, or of 403 that says when its rate limit ends (a `retry-after` of one to six ASCII digits, or `x-ratelimit-remaining: 0` with an `x-ratelimit-reset` of digits), at most three requests for one address. The wait is `retry-after` seconds where that header is one to six ASCII digits; else the seconds until `x-ratelimit-reset` where `x-ratelimit-remaining` is 0, never fewer than 0; else 60 seconds for a 429 (GitHub's page on rate limits says of a 403 or a 429 with neither: "Otherwise, wait for at least one minute before retrying"); and 2 seconds, then 8, for a 5xx. A 403 with neither is not asked again, because a 403 is also how GitHub refuses a request for want of a permission. No single wait is longer than 60 seconds and the waits of one run add up to at most 120; where the wait would be longer the request is not made again, and the failure says how long the wait would have been. Every request is built anew to the same address on the API's origin, with the token as an unredirected header and a redirect handler of its own. Before each wait the script prints one plain line, `styxx diffgate: GitHub answered 503; asking again in 2 s (request 2 of 3)`, of its own words and whole numbers. `pyproject.toml`'s `test` extra gains `cmarkgfm==2025.10.22` for Linux on x86_64 and aarch64 (PyPI lists wheels of that release for CPython 3.9 to 3.14 there). `action.yml`, the README and the script's docstring say how `strict` is read and that a request is asked again.
+- **What a workflow will notice.** A workflow whose `strict` is "true" with white space round it (`" true"`, `"TRUE "`) now runs strict: in a blocking job every UNCHECKABLE claim fails it, and so does a diff that was not read, whatever a non-empty text holds. That is the one kind of input whose exit code this change moves by itself. A `strict` that is neither "true" nor "false" (`yes`, `1`, the empty string of an unset variable) means not strict, as before, and now prints a warning on every run. A request that GitHub answered once with 429 or a 5xx used to end the run in DID NOT RUN; it is now asked again, so the gate can run where it did not, and the job then follows the gate's verdict, in either direction. A run can last up to 120 seconds longer for the waits, beside the time each further request takes to be answered. Report mode prints differently in three cases, and its exit code stays 0 in each: a `strict` of "true" with white space round it now prints what strict prints (an `::error` for each UNCHECKABLE claim, the verdict word FAIL); a refused `GITHUB_API_URL` that holds an "@" is shown otherwise; and the line before a wait is new. For a `strict` of exactly "true" or "false" and a request answered at once, report mode prints what it printed: `test_report_mode_prints_what_it_printed` passes as it stood.
+- **Not in this change.** A timeout and a dropped connection are not asked again. A rate limit that resets in more than 60 seconds is not waited for: the run ends as a failed fetch and says how long the wait would have been. Reading a created branch's head commit, and reading a diff GitHub refuses. `cmarkgfm` on a system PyPI has no wheel of that release for (macOS on x86_64 and Windows on arm64 among them): the marker leaves it out there, and the render file skips, as it did in every job before. The comments under `.github/` that the entries below name as owed.
+- **Supersedes.** These earlier sentences are left as they were and now read otherwise. In the entry on the blocking check below, under "What a workflow will notice": "a failed or rate-limited request for the diff, under the same condition, since the script does not try again" (an answer of 429, of 5xx or of a 403 that says when its rate limit ends is now asked again before the run ends as a failed fetch); and under "Not in this change": "Trying a failed request again." (done here for those answers) and "How `strict` is read (compared after lowering case, without stripping white space, unlike `soft-fail`)." (done here). In the entry on the Action's texts below, under "Not in this change": "How `strict` is read, trying a failed request again" (both done here).
+- **Tests.** The new `tests/test_diffgate_action_inputs_and_retries.py`. `strict`: eighteen values through `_strict`; eight through `main()` in a blocking job with one UNCHECKABLE claim (exit code, the `::error`, the warning and its words); unset; the warning's place after the soft-fail one, with a `%` and a line break in the value; and the verdict word in the summary's heading and on the gate's last line, PASS without strict and FAIL with it, in both modes. `action.yml`: the `runs:` block line for line, comments aside, the three variables the script reads, and `sys.exit(main())` at the end of the script. `GITHUB_API_URL`: eight values through `_without_user_part` and through `api()`, a password with a "/" and a value with two "@" among them, and a token with a backslash in an address refused before the token is checked. Asking again, with `api()` run against servers on 127.0.0.1 and the clock and the sleep replaced: sixteen sequences of answers that are asked again (each wait, each request carrying the token, each printed line); nine answers that are not; three requests as the most; a wait above 60 seconds, three ways; the 120 seconds of one run; eleven header values that are no number; a redirect on the second request, followed within the origin and refused off it, where the other server sees no request; a dropped connection; `main()` with the real `api()`, a 503 and then a diff whose claim is contradicted; a rate limit answered three times, which ends in the answer itself; the token in a refused `GITHUB_API_URL`; a request asked again at the address it was asked at, after a redirect within the origin; a wait rounded up to the reset; and the sentences `action.yml` and the README gained. In `tests/test_diffgate_action_fails_closed.py` the process test gains the report-mode twin of a contradicted claim (exit 0, the `::error` printed). In `tests/test_diffgate_action_token_redirect.py` the test that pinned the refusal's sentence for `https://user@ghe.example/api/v3` now pins the new one. Twenty-two changes to the script and to `action.yml` were each run against the tests, and each made one fail: `strict` read without the strip; a value that is not recognised taken for strict; the strict warning left out, and printed before the soft-fail one; the gate asked without `strict`; `action.yml` without its `STYXX_SOFT_FAIL` line, with that line filled from `strict`, and with `|| true` on its run line; `sys.exit` dropped at the end of the script; a 403 with no header asked again; a 429 with no header asked again after 2 seconds; a wait above a minute made; the run's total not kept; a fourth request; a header read with `int` alone; a negative wait for a reset in the past; the user part shown, and cut at the first "@" in place of the last; the token not handed to `_shown`; the line before a wait left out; the two waits of a 5xx swapped; and a 404 with a `retry-after` header asked again.
+- **What was run.** On Windows 11 with Python 3.12.10 and pytest 9.0.3, behind a guard that refuses any connection off loopback: the Action's five test files, the two newer ones (`tests/test_diffgate_action_texts.py` and `tests/test_diffgate_action_inputs_and_retries.py`), `tests/test_surface_lint.py`, `tests/test_zenodo_manifest.py`, `tests/test_sworn_action.py` and `tests/test_readme_api_surface.py` together, at the final text of the script and of `action.yml`: 1,401 passed, none skipped; the fourteen other files under `tests/` whose text holds `CHANGELOG`, at this entry's final text: 847 passed, 8 skipped. Python 3.9 to 3.11, and Linux, were not run here; `cmarkgfm` was not installed from the extra on any system (the render file was run with the package already present).
+- **Review.** The design was attacked before it was built, with the two other parts of this follow-up (the entry on the Action's texts below says by whom). It changed this part: a 429 with neither header was to be asked again after 2 seconds, and waits 60, as GitHub's page asks; a header was to be read with `int`, which also reads " 5", "+5" and "5_0", and is read as ASCII digits only; one total of waiting for the whole run was added; and `cmarkgfm` got its marker, because PyPI has no wheel of the release for macOS on x86_64 or Windows on arm64. One point was kept against a reviewer: "true" with white space round it means strict, though a workflow that wrote it so now fails where it passed, because the workflow's author wrote "true". After the build three reviewers checked it apart, with the tree read-only. One drove `api()` against servers of its own for the token and the retry loop: over a retried answer followed by each of the five redirect codes to another origin, a redirect within the origin and then off it, answers that echo the token, and three 5xx, no request left the origin and the token stood in nothing printed or raised; it reported five notes, of which one changed the code (the token is now looked for in a refused `GITHUB_API_URL` before the cut, for a token that itself holds an "@", which no token GitHub issues does). One ran the script before and after over every path by four `soft-fail` values and ten `strict` values, and tried further changed scripts against the tests; five of its nine points were gaps in the tests, each now closed (a rate limit answered three times; the token in a refused `GITHUB_API_URL`; a value that is not recognised named as it was set; a request asked again at the address it was asked at; a wait rounded up to the reset), and one asked for a test of the new sentences, now added. One held every added sentence against the code; its six points changed the words: this entry said report mode prints nothing else differently, which is false of a `strict` of " true" and of a refused `GITHUB_API_URL`; four places said a 403 "with a rate limit's headers" is asked again, where only a `retry-after` of digits or a spent limit with a reset time is; a docstring said asking again reaches no new address, where a redirect within the origin can; this entry lacked its "Supersedes"; and the strict warning now says both things that strict changes.
+
+### the GitHub Action's texts say which events it gates, what chooses the gate that runs and how many annotations GitHub shows; on a push its sentences name the head commit message
+
+- **What was wrong.** An independent review of the Action found sentences in `action.yml`, the README and the script's docstring that were false, or that left out what a user of the Action needs. (1) No text a user reads named the events. `main()` gates `pull_request` and `push`; on every other event, `pull_request_target` and `merge_group` among them, it reads no claim, prints a line saying the event is not gated and returns 0 whatever `soft-fail` and `strict` are set to. The docstring said of those events "reports and passes". (2) The `styxx-version` input's text said the installed version decides which gate runs ("Do not pin below it"). It does not: `action.yml` starts the script by its path, Python looks in the script's folder before any installed package, and the script imports the `styxx` package beside it, at the ref the workflow names in `uses:`. A comment in the script has said so since the PATH-2a change; the text users read said the opposite. (3) `action.yml` said "every verdict goes in the job summary and the annotations" and "a contradicted claim is named as an annotation". The table stops at 524,288 bytes of rows, the script prints a warning for at most 100 of the claims the gate could not check, and GitHub's documentation of its checks API says "GitHub Actions are limited to 10 warning annotations and 10 error annotations per step". (4) Nothing said that a description is read in its Markdown source: an HTML comment, a task-list item and a sentence inside a code fence are read like any other sentence (each was run, and each was read as a claim). (5) The README's example did not give the trigger a blocking workflow needs: the description is the input, `edited` is not among the default activity types of `pull_request` (`opened`, `synchronize`, `reopened`), and the repository's own workflow lists it for that reason. (6) On a push the text the gate reads is the head commit's message, and four of the script's sentences called it "the description". (7) The README linked `examples/knowsay_endpoint.py` at tag `v8.0.2`, the file as it was before the repair in the entry "the know-say example sends its API key to the endpoint it is given and follows no redirect".
+- **What changes.** Texts, and four sentences the script prints on a push. `action.yml`'s description names the two gated events and what happens on any other; says the text is read in its Markdown source; says that a proxy the runner's environment names carries the request, and that one in front of a plain-http API origin reads the workflow token (the script's docstring said it already); and in place of the sentence about every verdict says what is printed where the gate read the diff: a row for each claim up to the table's budget, an error command for every contradicted claim (with `strict`, for every claim the gate could not check too), a warning command for at most 100 of the other claims the gate could not check, and GitHub's sentence on annotations per step, with what follows from it: a command past the tenth of its kind may be shown as no annotation. The `soft-fail` input points at those limits. The `styxx-version` input says that it does not choose the gate, what the install is for (numpy, the one package the gate's code imports from outside the standard library), that the ref in `uses:` chooses the gate, and that a ref before `v7.44.0` runs a gate with the `only touches <prefix>` bypass the text has named since 7.44.1; the default spec is unchanged. The README says the same of the events, gives the trigger a blocking workflow needs (`on: pull_request` with `types: [opened, edited, synchronize, reopened]`) and says when an edited description is read with the default types, quotes the annotation limit, and links the know-say example on `main`. The script's docstring is brought in line with all of it. In `main()`, on a push, four sentences say "the head commit message" where they said "the description": the remedy sentence of a failed fetch, the two summaries of a blocking check that passes with no claim, and the rule in the summary's footer.
+- **What a workflow will notice.** On a `pull_request` event, nothing: every byte the script prints is as it was, in report and in blocking mode. No exit code moves on any event. On a `push` event those four sentences read differently and nothing else does. A reader who pinned `styxx-version` to choose a gate learns that the pin never did that; the ref in `uses:` did.
+- **Not in this change.** No behaviour: the Action imports the package beside the script, gates two events and prints what it printed, as before. How `strict` is read, trying a failed request again, reading a created branch's head commit and reading a diff GitHub refuses, all of which the entry below leaves open too. Whether GitHub's page draws an annotation for a command past the tenth of its kind: the limit is quoted from GitHub's documentation ("Create a check run", REST API) and read in the runner's source (`_maxCountPerIssueType = 10` in `src/Runner.Worker/ExecutionContext.cs`), and no job was run to see it. Comments under `.github/` that are out of date, the two the entry below names as owed among them; none is editable from here. The README keeps its 520 lines, so the line numbers `zenodo/MANIFEST.json` cites stand; no test here holds the count, and `tests/test_zenodo_manifest.py` fails where a cited line no longer names its DOI (a line added at the top of the README was run against it, and it failed). The release-time sweep of the README's tag-pinned links will find 88 of them, one fewer than the 89 the last two sweeps moved, because the know-say link now names `main`.
+- **Tests.** The new `tests/test_diffgate_action_texts.py`: the events `action.yml` and the README name are the ones `main()` compares the event's name with; five event names that are not gated, by four `soft-fail` values and by `strict`, each printing the one line, writing no summary, asking nothing of the API and returning 0 with a contradicted claim in the description; the `styxx-version` text; the know-say link; eight push paths, two of them a push that creates a branch, whose printed text holds no "description" under four `soft-fail` values and under `strict`, four of them with the sentence that names the head commit message; and every path of `tests/test_diffgate_action_fails_closed.py` that is not a push, by four `soft-fail` values and by `strict`, with the same exit code, stdout and summary as the script at `97772a02` (that comparison skips where the commit is not in the checkout; the repository's test job checks out one commit, and `tests/conftest.py` fetches the rest of the history before any test reads it, so the comparison is expected to run there, which no run here showed). Five changes to the script were each run against the file, and each made a test fail: the push text named "the description" again; an event that is not gated returning 1; `pull_request_target` gated; one sentence of a pull request's output reworded; the footer's word changed on a pull request.
+- **What was run.** On Windows 11 with Python 3.12.10 and pytest 9.0.3, behind a guard that refuses any connection off loopback: the Action's five test files, the new one, `tests/test_surface_lint.py`, `tests/test_zenodo_manifest.py`, `tests/test_sworn_action.py` and `tests/test_readme_api_surface.py` together, at the final text of the script and of `action.yml`: 1,307 passed, none skipped; the fourteen other files under `tests/` whose text holds `CHANGELOG`, at this entry's final text: 847 passed, 8 skipped. Python 3.9 to 3.11, and Linux, were not run here.
+- **Review.** Before the texts were written, the design of this change and of the two planned after it was attacked by reviewers that worked apart with the tree read-only: one looking for ways past a blocking check, one for honest work that would newly fail and for misuse of GitHub's API. A third, on the words, stopped twice on a dropped connection; what it had written to disk by then was used (its runs of the events, of which `styxx` the script imports, and of the Markdown cases). The annotation limit was then read at its source: the sentence stands on GitHub's page for the REST API's check runs, under "Create a check run", and `_maxCountPerIssueType = 10` stands in the runner's `ExecutionContext.cs`. After the texts were written, two reviewers checked them apart, read-only. One held every added sentence against the code and a run. The other compared bytes, 264 cells of path, `soft-fail` and `strict` on the script at `97772a02` and on this one (no exit code differs; no byte of a pull request's or of an ungated event's output differs; on a push the only differences are the four sentences), and tried eleven further changes against the tests in a copy of the tree, where four passed: two that the comparison with `97772a02` holds in a real checkout, a sentence on a push that creates a branch, and a line added to the README. They reported fifteen points. Thirteen changed the texts or the tests: "each claim has a row" was said of runs that write no table (a diff not fetched or not measured); "a claim past the tenth has its row and its line" was false past the table's budget and past the hundredth warning; "prints one line" is two lines where `soft-fail`'s value is not recognised; a sentence of the docstring still said every verdict goes to the annotations; the README's parenthesis said GitHub "shows" ten where its documentation says "limited to"; the trigger sentence said an edited description "is not read again", where it is read at the next push or reopen; the proxy sentence left out that the environment can exempt the API's host; "since 7.44.0" was 7.44.1; this entry said the comparison with `97772a02` does not run in the repository's test job, where `tests/conftest.py` fetches the history; the error commands under `strict` were left out of `action.yml`'s sentence; two references in this entry said more than a reader can check; and the push test did not reach a push that creates a branch, and now does. Two changed nothing: a test of the README's line count was not added, because `tests/test_zenodo_manifest.py` fails where a cited line moves; and one was about a command in the reviewer's own brief.
+
+### a blocking GitHub Action check fails when the diff was not read under a claim the gate reads, or a contradiction was withheld
+
+- **What was wrong.** With `soft-fail: "false"` (a blocking check) and `strict` off, the author of a pull request could make the job pass while a claim the diff contradicts stayed in the description, three ways. (1) A diff the API refuses: `main()` returned 0 on any failure to fetch the diff unless `strict` was on, and GitHub refuses a pull request's diff past its size limit (answer 406, code `too_large`; a reviewer's request for the diff of this repository's pull request #63 was answered so), so adding enough lines turned a red job green. (2) An accented or CJK word in the same sentence as the false claim: PATH-2a, the gate's overlay, then withholds the CONTRADICTED verdict, the claim is UNCHECKABLE, and the job passed with a warning. (3) Certain separator characters in one line of file content: the overlay then withholds every `only_touches` verdict, with the same result. A gate that did not measure the diff (an empty diff, an error payload served with HTTP 200) passed the same way. `strict: true` closed all three, at the price of failing every UNCHECKABLE claim: of the 406 commit messages in this repository's history up to `8627931d` that hold a claim the gate reads, each gated against its first-parent diff, 123 hold an UNCHECKABLE one.
+- **What changes.** In `diffgate_action.py`, with `soft-fail: "false"` the job fails (exit 1, an `::error`, the summary says why) in three cases, and in no other new one: (a) the diff could not be fetched and the description (or the pushed head commit's message) holds a claim the gate reads; (b) the gate did not measure the diff and the description holds a claim the gate reads; (c) a claim is UNCHECKABLE because the overlay withheld a CONTRADICTED reading of it (its reason starts "CONTRADICTED withheld by PATH-2a"). "Holds a claim the gate reads" is the list of claims the gate extracts from the text with an empty diff; which claims it extracts turns on the sentence and never on the diff (the extraction in `styxx/diffgate.py`; and measured: over the 3,535 commits of this repository's history up to `8627931d`, each message against its first-parent diff, the claims extracted with the real diff and with an empty one differ in none), and where asking raises, the text is taken to hold a claim. With a failed fetch or an unmeasured gate and no claim in the text, a blocking job with `strict` off passes and says there was no claim to judge; with `strict` on it fails there, as it did before. A claim whose VERIFIED reading the overlay withheld passes, as every other UNCHECKABLE claim does unless `strict` is on. `strict` fails what it failed, and wherever a blocking job exits 1 on a failed fetch or an unmeasured gate it now prints an `::error` (with `strict` it printed only a warning that said "this is not a pass"). A push that creates a tag (`ref` under `refs/tags/`, and `before` forty zeros or `created` true) is not gated in any mode: one line, exit 0, nothing asked of the API; this turns one cell from 1 to 0, a tag push under `strict` with `soft-fail: "false"`. A push that creates a branch has no special case: its compare address names no base commit and is refused, which is a failed fetch, and the text says so. In blocking mode the summary writes the reason the job fails above the table, outside the table's byte budget, and ranks a withheld contradiction with the CONTRADICTED rows when the table overflows; its `::error` is never under the cap on warnings. A withheld claim is never called contradicted in the script's own words: the annotation says the gate did not judge it, that the gate's reading in that place may be wrong, which is why it is withheld, and what the author can do (remove the claim or reword it, and, where the overlay's reason names a character in the summary, write it in plain ASCII so both of the gate's readers read it alike) and the maintainer (`soft-fail: "true"`); the overlay's reason is quoted as it was. The gate's verdict word is not changed: where the job fails although it reads PASS, the summary's verdict line and the last printed line say both. Report mode (`soft-fail` on, the default, or a value not recognised) exits 0 on every path. Apart from a push that creates a tag, which is no longer gated and so no longer prints its could-not-fetch warning or its DID NOT RUN summary, it prints the same annotations, and only the summary's sentences that state the blocking rule change. `action.yml` (its description, `strict` and `soft-fail`), the README's two passages on the Action, the script's docstring and the GitLab job's header say the new rule.
+- **What a workflow will notice.** A workflow that sets `soft-fail: "false"` now goes red on: a pull request whose diff GitHub refuses, when its description holds a claim the gate reads (this repository's own required check included); a failed or rate-limited request for the diff, under the same condition, since the script does not try again; a diff the gate did not measure, under the same condition; a claim whose CONTRADICTED reading the overlay withheld; and, in a workflow gated on `push`, a push that creates a branch whose head commit message holds a claim the gate reads. A re-run reads the diff again, which helps where the failure was passing; nothing an author writes makes GitHub serve a diff it refuses, so such a pull request passes only with no claim the gate reads in its description. No input restores the old pass short of `soft-fail: "true"`. A workflow that names `@main` gets this as soon as it is merged; one that names a tag gets it at the next release that carries it, and no date is given for one.
+- **What it costs.** The overlay withholds where its two readers may read the text apart, so a withheld contradiction is often a false one, and a blocking job now goes red on it. On the raw door's truth world of `web/gate/README.md` (its per-phrase table near line 606, measured at `16daa725`), the CONTRADICTED rows sum to 382 withheld verdicts: 247 false, 121 right, 14 undecided. On its decorated truth world (the table near line 671, the Python column), the CONTRADICTED rows sum to 2,469 false, 3,044 right and 59 undecided. On real text the count is small: over the 3,535 commits of this repository's history up to `8627931d`, each message gated against its first-parent diff, the gate withholds 0 CONTRADICTED readings (406 of those messages hold a claim the gate reads). On the EXTERNAL-1 shelf (`web/gate/README.md` near line 782: 69,054 agent pull requests) the overlay withholds 161 of 12,785 decided claims and moves 3 gate verdicts; since it never adds an accusation, those 3 are verdicts it moved from FAIL to PASS, and on them a blocking check fails again. Whether those 3 were true is not known: the README withdraws the shelf's judged figures.
+- **Not in this change.** Reading a diff GitHub refuses through the paginated files endpoint, so that a large pull request with claims could be judged instead of failing. Trying a failed request again. Reading a created branch's head commit against its own diff. The gate's own abstentions: it reports UNCHECKABLE, and passes unless `strict` is on, wherever its own reading is unsure (the reasons print the issue numbers #110, #174, #175, #178, #179 and #205), and an author can bring some of those about; they are not the overlay's withholding and this change does not touch them. A claim worded outside the closed template set is no claim and is not judged. The overlay's reading of content lines, and the reason it prints there (it says a file header holds the character where a content line does). Events other than `pull_request` and `push`. The command line (`python -m styxx.diffgate`) and the GitLab job, which keep exiting by the gate's verdict, so they do not fail on an unmeasured diff or a withheld contradiction; the GitLab job's header now says so. An exception inside the gate, which still ends the job with a traceback and exit 1 in either mode. How `strict` is read (compared after lowering case, without stripping white space, unlike `soft-fail`). The comment at `.github/workflows/diffgate.yml` line 13, which says the check "fails only on a CONTRADICTED claim" and is false after this change; it is not editable from here and is owed, as is the comment in `.github/pull_request_template.md` (line 20) that says a contradicted sentence fails the job and anything else is never judged.
+- **Supersedes.** These earlier sentences are history and are left as they were; for the Action's blocking check each now reads otherwise. Under "[7.29.3] — 2026-08-01 — the GitHub Action, the 30-second demo, legible silence": "Fails only on CONTRADICTED" and "a failed diff-fetch warns and never fakes a verdict." (already widened by `strict`; a blocking check now also fails on a withheld contradiction, and on an unread diff under a claim the gate reads, with an `::error`). Under "[7.44.1] — 2026-08-21 — the Action reported a pass when the gate had not run": "It now reports `DID NOT RUN` in the job summary and **fails under `strict: true`**." and, of `UNMEASURED`, "and fails under `strict`.": a blocking check now fails there without `strict` when the text holds a claim the gate reads. Under "[7.49.0] — 2026-10-07", in its summary for users of the diff gate: "`--strict` fails on each new abstention, as on any UNCHECKABLE." (still so for the command line; a blocking Action check now fails on a withheld contradiction without `strict`); in its summary for users of the GitHub Action: "the gate's verdicts never fail the job. Only an explicit `soft-fail: "false"` blocks." (still so; what it blocks on is wider now); under "the GitHub Action reports by default; blocking is opt-in with `soft-fail: "false"`": "`strict: true` still makes an UNCHECKABLE claim a failure, and the job fails on it only with `soft-fail: "false"`." and "the UNMEASURED summary and the closing soft-fail warning name `soft-fail: "false"` as the way to fail the job" (the UNMEASURED summary named `strict: true` and `soft-fail: "false"` together); under "PATH-2a: the diff gate withholds a verdict where #97, #121 or #101 can have made it wrong": "above that the repository's own diffgate job prints DID NOT RUN and exits 0" and "(merge, trim, or read DID NOT RUN on this pull request as a red flag)": that job now exits 1 there when the description holds a claim the gate reads.
+- **Tests.** The new `tests/test_diffgate_action_fails_closed.py` (189 tests): every path through `main()` (an event not gated, an empty description, a refused fetch with and without a claim, a push that creates a branch with and without one, an unmeasured diff with and without one, no claim, every claim VERIFIED, one CONTRADICTED, one UNCHECKABLE, a withheld contradiction four ways, a file count among them, a withheld VERIFIED, a push that creates a tag three ways, and a push that moves a tag, which is gated) by `soft-fail` (true, false, a value not recognised, unset) and `strict`, asserting the exit code, the count of `::error` lines and the key words, that a tag push asks nothing of the API, and that a withheld claim's row stays UNCHECKABLE; the three routes; both verdicts said where the job fails on a PASS; a "|" in a withheld claim, written as it is above the table and escaped in its row; that a reason counts as withheld only where the overlay wrote it; an extraction that raises; that no sentence states a wider rule than the three cases; that no annotation title the script can print holds a comma; a table that overflows with a withheld contradiction last; report mode against the script at `8627931d` (same exit code, same stdout byte for byte, same summary but for the sentences that state the blocking rule; it skips where that commit is not in the checkout, as in a shallow clone); and the script run as `action.yml` runs it, `python <path>/diffgate_action.py`, against a server on 127.0.0.1, reading the process's exit code (contradicted, blocking 1; withheld contradiction, blocking 1 and report 0; refused diff, blocking 1 and report 0; clean 0). The child names the `styxx` it imported, and the test skips unless it is the tree's; a developer install of `styxx`, which is no part of a runner, is dropped in the child so that it cannot be the one imported. In `tests/test_diffgate_action.py` the two tests that pinned a blocking pass on an unread diff now pin the failure, each with a report-mode twin, and the test of how the soft-fail value is read checks the new rule sentence; `tests/test_diffgate_action_printed_text.py` lists the three new `::error` titles among the script's own lines.
+- **What was run.** On Windows 11 with Python 3.12.10 and pytest 9.0.3, behind a guard that refuses any connection off loopback: the Action's four test files and the new one, `tests/test_diffgate_path2a.py`, `tests/test_gitlab_job.py`, `tests/test_surface_lint.py`, and the twelve other files under `tests/` whose text holds `CHANGELOG`, together, at this entry's final text: 2,040 passed, 8 skipped; `tests/test_public_surface.py` alone: 80 passed (the guard refused its lookups of huggingface.co). The new file alone: 189 passed, its process tests and its comparison with `8627931d` among them, none skipped. Python 3.9 to 3.11, and Linux, were not run here. The built script was run on this pull request's description against `git diff 8627931d...HEAD` in blocking mode and exited 0. A table of every exit code by the paths of the new test file, `soft-fail` and `strict`, before and after the change: the cells that changed are the seven named in (a), (b) and (c) above (a refused fetch with a claim, a created branch's push with a claim, an unmeasured diff with a claim, and four withheld contradictions, a file count among them; each 0 to 1 with `soft-fail: "false"` and `strict` off) and the three pushes that create a tag under `strict` with `soft-fail: "false"` (1 to 0).
+- **Review.** Before the build, three reviewers attacked the design apart, each with the tree read-only: one by the contract (every exit cell today, every sentence that states the rule), one by trying to pass a blocking check anyway, one by looking for honest work that would newly go red. They changed it: the claim condition for (a) and (b) was kept only once they had shown extraction does not depend on the diff; the `::error` was added to the `strict` path; a created branch got no exception (only a tag push did), so no `strict` cell but the tag push's moves; the words were rewritten so that no sentence states a rule wider than the three cases, a refused diff's text names a re-run and the size limit instead of rewording, and a withheld claim's text says the reading may be wrong; the withheld row is ranked with the CONTRADICTED when the table overflows; the command line, the GitLab job and the earlier sentences this entry supersedes are named. After the build, four reviewers attacked it, each with the tree read-only: by trying to pass a blocking check anyway, by looking for honest work that newly goes red, by the words, and by the tests (a run of changed scripts against them). They found sentences that said more than the change does, corrected here and in the pull request's description: that report mode prints the same annotations, where a push that creates a tag no longer prints its warning or its summary; that an accented word after the false sentence is withheld, where it must stand in the same sentence; that a blocking job with no claim passes on an unread diff, where with `strict` it fails, as before (said now in `action.yml`, the README and the script's docstring too, with an empty description named as not gated); a share of UNCHECKABLE claims no one had counted, now counted; which column the decorated figures are; the GitLab job's header, which said the job fails in neither case though a failed fetch of its diff base fails it; why a developer install is dropped in the child; the reason printed for a tag push; and an earlier entry and a pull request template this entry supersedes or leaves owed. In the script, the claims named above the table showed the table's escape for a "|", and are now written as they are there; the remedy for a withheld claim told the author to write the claim in plain ASCII also where the overlay's reason lies in the diff, and now names removing or rewording the claim, and plain ASCII where the reason names a character in the summary; one f-string without placeholders lost its prefix. In the tests: a withheld file count, a push that moves a tag, a tag push with only a zero base, a "|" above the table and a reason the overlay did not write, each shown to fail on a changed script that the earlier tests let pass; and the separator characters in the fixtures written as escapes. A reading before the pull request was opened found that the three new `::error` titles each held a comma. GitHub's runner splits the properties of a workflow command at each comma (read in the runner's source; no job was run to see it), so each title would have been shown cut there. They are worded without one, and a test holds that no title the script can print has one. The count of changed cells under "What was run" had been taken before the review round added its paths, and is now the final table's. The test of a withheld claim's remedy held only the words "plain ASCII", and now holds the remedy as it is worded.
+
+
+### a joiner or a variation selector is written as an escape in what the GitHub Action prints, except beside a character the rule lets it stand by
+
+- **What was wrong.** The entry below on characters that show nothing left the two joiners (U+200C, U+200D) and the 260 variation selectors as they came wherever they stood, because by the Unicode standard's account the character beside them is drawn by them, and said what that left open: its `here.py` example held with one of them in place of the zero width space, and the selectors could carry a byte each. One thing more was found for this entry, run through the script as it was at `0c5cdb4d` with `api` replaced. The gate reads the claim `Modified src/not`, U+FE0F, `here.py.` as a claim about `here.py`, and against a diff that changes a file of that name it verifies it: the row read VERIFIED beside the characters of `src/nothere.py` and one more that by the standard's account has no glyph there, with the reason `diff status 'M' for 'here.py'`. The same with U+FE0E, and with either of the two after a digit (`src/v1`, U+FE0F, `here.py`), a Cyrillic letter, an accented letter, an ideograph or a combining mark. With a joiner or one of the other 258 selectors in that place, PATH-2a withholds the verdict and the row is UNCHECKABLE. That reading is the gate's, in `styxx/diffgate.py`, and it is not changed here; what this entry changes is what the row and the command show. What GitHub's page or a terminal draws for any of these was not run.
+- **What changes.** `_printable` writes a joiner or a selector as itself only beside a character that the rule below lets it stand by, and as an escape elsewhere (`\ufe0f`, `\u200d`). The rule looks at the characters beside it and not at whether the standard lists the pair, so by the standard's account some of the places it keeps have nothing to draw; "Not in this change" names them. U+FE0E and U+FE0F, which by the standard's account choose between the text form and the emoji form of the character before them, are written as themselves only straight after a character past U+009F that has the standard's Emoji property, or between a keycap's base (`#`, `*` or a digit) and its mark U+20E3. The characters with that property are written out in the script as a table, `_EMOJI`: the 1,412 past U+009F in Unicode 15.0, so that what is written does not turn on the Python that runs the script. Each of the other 258 selectors (U+180B to U+180D, U+180F, U+FE00 to U+FE0D, U+E0100 to U+E01EF) is written as itself only straight after a character past U+009F that is itself written as itself and is no joiner or selector: an ideograph, a Mongolian letter, a mathematical sign. A joiner is written as itself only between two characters: before it, one past U+009F that is written as itself and is no joiner, or a selector that was written as itself; after it, one past U+009F that is written as itself wherever it stands, which no joiner and no selector is. So a selector at the start of the text, after an ASCII character (the keycap form apart), after a character that is written as an escape, after a joiner or after another selector is written as an escape, and U+FE0E and U+FE0F after any character outside the table as well. A joiner at an edge of the text, beside an ASCII character, beside a character that is written as an escape, before a selector or beside another joiner is written as an escape. The keycap form apart, a selector looks only at the character before it: where that is one it may follow, it is written as itself at the end of the text, before an ASCII character and before an escape. The text is read once from its start, and the rule asks nothing of `unicodedata`. A claim and a reason are cut before they are written out, as before, so a joiner, or a keycap's selector, that the cut leaves as the last character of a cell is an escape there. The text of a failed fetch is cut after it is written out, as before; where that cut takes the character a joiner or a keycap's selector was kept for, that one is written as an escape then, which makes the text 1,005 characters and not 1,000, and the token is looked for in it once more.
+- **What a workflow will notice.** For a description, a diff and the text of a failed fetch that hold no joiner and no selector, nothing. Of the 5,244 emoji that the `emoji` package lists (version 2.16.0, with its unqualified and minimally qualified forms), 5,241 are written as they were, alone, between words, before a full stop and twice in a row; the other three are the flags of England, Scotland and Wales, which the entry below on characters that show nothing already writes out for their tag characters. A Persian word with U+200C between its letters, a Devanagari conjunct with U+200D, an ideograph with a selector of the larger range, a Mongolian letter with one of its own and a mathematical sign with U+FE00 are written as they were. What is written out that was not, and this list is not a whole one: a joiner at the end of a word, before a space, a full stop, a comma or a bracket, or at the end of the text; a joiner at the start of a word; a joiner between an ASCII letter or digit and a letter, as in a Persian ending on a Latin word (`PDF`, U+200C, two Persian letters); a joiner next to a character that is itself written as an escape, a right-to-left mark among them, and a selector straight after one; a selector after an ASCII character that is no keycap, such as a digit with U+FE0E alone; U+FE0E or U+FE0F after a character outside the table, such as the check mark U+2713 (U+2714 is in the table), an ideograph, or a character that Unicode 15.0 has not assigned (U+1FAE9, which the package lists as an emoji); and the joiner of an emoji, or the selector of a keycap, that the cut at 80, 100 or 120 characters parts from what follows it. The forms named are from knowledge of those scripts and not from a corpus, and how often a description holds one was not measured.
+- **Not in this change.** One of the other 258 selectors after any character past U+009F that is written as itself still stands, whatever that character is, so one after an accented letter or after each ideograph of a text stands, and can still carry a byte for each character it follows. In the sweep under "What was run", which put the ASCII name `here.py` after the selector, the gate verified nothing past one of them. With a letter past U+009F after it, it can: `Modified src/caf`, U+00E9, U+E0100, U+00E9, `here.py.` against a diff that changes a file whose name is U+00E9 and then `here.py`, is VERIFIED, with U+E0100 as itself in the row. Unicode 15.0's StandardizedVariants.txt lists no variant of U+00E9. A joiner between any two such characters stands, whether or not they are ones a joiner joins, and the gate reads past it: `Modified src/caf`, U+00E9, U+200D, U+00E9, `here.py.` against a diff that changes a file whose name is U+00E9 and then `here.py`, is VERIFIED, with the joiner as itself in the row. PATH-2a withholds for a joiner between two ASCII letters, and for one after a letter past U+009F and before an ASCII one, and not for that one. U+FE0E and U+FE0F after a character of the table stand, and the gate reads past them as it did: `Modified src/n`, U+2714, U+FE0F, `here.py.` is VERIFIED for `here.py`, with U+2714 a character of the row. A test holds those two rows as they are, so that they are seen. By UTS #51 (ED-8a, ED-9a) the only valid text and emoji presentation sequences are the ones that emoji-variation-sequences.txt lists. In Unicode 15.0 it lists 342 bases past U+009F, so the other 1,070 characters of the table have no such sequence, and after one of them U+FE0E and U+FE0F still stand: `Modified src/n`, U+1F600, U+FE0F, `here.py.` is VERIFIED for `here.py`, with U+FE0F as itself in the row, and the same with U+FE0E. Narrowing the table to the listed bases is not in this change. A character past U+009F that is a space or, by the standard's account, has a blank glyph, which the entry below on characters that show nothing leaves (the spaces other than U+0020 among them), counts as a character to draw for a joiner and for the 258. The gate's reading is the reader's and is left for an issue. The soft-fail value and the event's name are printed through `repr` and not through `_printable`, and `repr` leaves a selector as it is (U+180F apart, on Python 3.9); they are the workflow's and the runner's, not the author's. Where a reason quotes text through the gate's `repr`, which not every reason does, the escape is written before `_printable` reads it, and `_printable` reads it as ASCII text: where such an escape ends in a digit and U+FE0E or U+FE0F and then U+20E3 follow it, the selector is kept as a keycap's, with the escape's last digit as the base. That is known and not coded for. Through the same `repr`, a reason that quotes U+180F holds `repr`'s escape for it on Python 3.9, and on 3.12 the character itself for this rule to deal with, so the two can differ, as they did. The text of a failed fetch can still end in part of an escape, and a typed-out escape is still printed as the character's own escape is, as the entry below on characters that show nothing says of both. The table is Unicode 15.0's, and nothing here keeps it in step with the standard. Unicode is at 18.0: in its emoji-data.txt ("Version: 18.0.0"), 23 characters past U+009F with the Emoji property are not in the table, and its emoji-variation-sequences.txt ("Version: 18.0.0") lists a sequence for none of them, so U+FE0E or U+FE0F after one is written as an escape. GitHub's page, a terminal and a font were not run.
+- **Tests.** `tests/test_diffgate_action_printed_text.py` (202 tests, 116 before this entry; the earlier runs under "What was run", which show 200, were made before main at `c0402c16`, which holds two more tests in this file, was merged under the entry) holds the table by its number, its two ends, one sha256 over its code points in order, eleven characters that are in it and thirteen that are not; `_printable` against the rule worked out a second way in the file, each character by a look at the ones beside it and with none of the script's code, for every text of up to four characters from twenty-three (292,561 texts: two ASCII characters, two keycap bases, the keycap mark, five characters past U+009F that are outside the table, two that are in it, the two joiners, U+FE0E and U+FE0F, three other selectors and four characters that are written as escapes); a reading of a written text that finds a joiner or a selector where the rule lets none stand, from the written text and the table alone, with fifteen texts it must find one in and ten it must not; 29 sequences written by hand that are to come out as they went in, each in five places, through `_printable`, `_message` and `_cell`; each of the twelve keycap bases with each of U+FE0E and U+FE0F, kept before the mark and escaped without it; 25 texts with what is to be written for each set out character for character, 23 with escapes in it and two that are to come out as they went in, among them U+FE0E or U+FE0F after a Cyrillic letter, an accented letter, a fullwidth digit, a combining mark, a no-break space, a private-use character and a character past U+FFFF, and a run of 26 selectors (U+FE00 to U+FE0D) after a letter; and 20,000 generated strings through the four functions, none with such a place. Through `main()`: the claim the gate verifies past a selector, whose row holds the escape, and the same with a Cyrillic letter before the selector and with a fullwidth digit before it in a count of files; the two rows under "Not in this change", as they are; each of the two joiners and of four selectors in a claimed path, printed as a warning and as an error under strict beside an emoji of two people and a heart that stay as they are; a claim cut at a joiner and one cut at a keycap's selector. Through `_failure_text` alone: the text of a failed fetch cut at each of the two joiners and at a keycap's U+FE0F and U+FE0E, two selectors that looked at nothing after them and are left, and the token looked for again in the escape that is added at the cut. Two tests that held the 262 as never escaped now hold each of them escaped alone, at the start of a text, between two ASCII letters and after an escape; at the end of a text, the two joiners escaped and a selector after an emoji character not; each written as itself between two emoji characters; and between two accented letters, U+FE0E and U+FE0F escaped and the other 260 not. `tests/test_diffgate_action_summary_renders.py` (67 tests, 66 before this entry) renders one such cell with cmark-gfm and compares the span's text with a string written out by hand. That file is skipped whole where `cmarkgfm` is not installed. The repository's test job installs the `test` extra, which does not list it, so the test this entry adds to that file does not run there.
+- **What was run.** On Linux in a cloud container, with Python 3.9.25 (pytest 8.4.2) and Python 3.12.3 (pytest 9.2.0), `cmarkgfm` 2025.10.22 installed in both: the two files, 200 and 67 passed on each, and with the package made unimportable, 200 passed and 1 skipped on each. With `tests/test_diffgate_action_token_redirect.py`, `tests/test_diffgate_action.py`, `tests/test_gitlab_job.py`, `tests/test_surface_lint.py` and `tests/test_public_surface.py`: 1,162 passed on each. Against the script at `0c5cdb4d`, 87 of the 200 and 1 of the 67 fail. The table is, code point for code point, the 1,412 characters past U+009F that Perl 5.38.2 matches with `\p{Emoji}`, its tables being Unicode 15.0's; the 359 characters that the `emoji` package marks as having a text and an emoji form are all in it, and in the package's 5,244 entries every U+FE0E or U+FE0F stands after a character of the table or a keycap's base. One sha256 over what `_printable` writes for 10,234,668 texts is the same on Python 3.9.25, 3.11.18, 3.12.3 and 3.13.18 (with `styxx` replaced by a stub on each): every code point alone, between two accented letters, between two ASCII letters, between a keycap's base and its mark, before an accented letter, after one, between two emoji characters, before U+FE0F, and before U+FE0E and an ASCII letter; every pair of the 262 between two accented letters, between an ASCII letter and an accented one, and between two emoji characters; and every three of twelve of them between two accented letters. 4,000 generated descriptions and diffs with no joiner and no selector, through the script as it stands and as it was at `0c5cdb4d`, on each of 3.9.25 and 3.12.3: the same exit code, stdout and summary in every one. The same 4,000 with one to five pieces put into each description, a piece being a joiner or a selector, a character past U+009F with one after it, or a whole sequence: no joiner or selector was left where the rule lets none stand, in stdout or the summary of any, by a reading written in the checking script with the table as Perl gives it; the output of `0c5cdb4d` had such a place in 1,133, and those 1,133 are the runs whose output differs. Each of the 262 in a claimed path before `here.py`, after an ASCII letter, a digit, a Cyrillic letter, an accented letter, an ideograph, a combining mark and an emoji character, against a diff that changes `here.py`, through the gate as it is on 3.12.3: of the 1,834 claims the gate verified 14, each with U+FE0E or U+FE0F; in 12 of the 14 the cell holds the selector as an escape, and in the two after the emoji character as itself; the other 1,820 were withheld by PATH-2a. Of 51 single changes to the rule as it stands, each run against `tests/test_diffgate_action_printed_text.py` on 3.12.3, the file notices every one. The 5,244 emoji were run from a list taken out of the `emoji` package in a scratch environment; the package is not a dependency and no test uses it, and Perl is used by no test either. `scripts/surface_lint.py --files diffgate_action.py`: 0 hits. `ruff check` on the script and the two test files: clean. The whole suite, on Python 3.12.3, in a second worktree at `208231ca` and with `GIT_CONFIG_GLOBAL=/dev/null`: 11,194 passed, 277 skipped, 6 expected failures and 3 failed, the three that fail on `5b08e111` as well and that the token entry names. At `b3c6c77f`, before the round below, it was 11,162 passed with the same three. After `208231ca` only sentences of this entry were changed. On the tree of `95311326`, the seventeen test files whose text holds `CHANGELOG` and three more (`tests/test_public_surface.py`, `tests/test_diffgate_action_summary_renders.py` and `tests/test_diffgate_action_token_redirect.py`), on 3.9.25 and 3.12.3: 1,922 passed and 12 skipped on each. The message of that commit calls them nineteen files; they are twenty, and this sentence was added after that run. On this tree as it is, with main merged under it, on Windows 11 with Python 3.12.10 (pytest 9.0.3) and `cmarkgfm` 2025.10.22: `tests/test_diffgate_action.py`, `tests/test_diffgate_action_printed_text.py`, `tests/test_diffgate_action_summary_renders.py` and `tests/test_diffgate_action_token_redirect.py`, 932 passed; the other fifteen of the seventeen test files whose text holds `CHANGELOG`, 916 passed and 8 skipped. `tests/test_public_surface.py`, 80 passed. Each of these three runs was made with every connection to another machine refused.
+- **Review.** One round, of this change as it was committed at `b3c6c77f`, by two reviewers that worked apart with the tree read-only: one to break it and one to check each written sentence against a run. Each ran the code in a loopback-only namespace with an emptied environment and reported what it ran outside it: the one, four short Python snippets on its own scratch files and the shell's tools on the tree (`git show`, `git log`, `git rev-parse`, `git status`, `cp`, `sed`, `grep`); the other, three such snippets and one print of a version, none of which, by its report, used the network. The one that set out to break it found no text for which `_printable`, `_message`, `_line` or `_cell` wrote a joiner or a selector against the rule as that commit stated it: its own working of the rule over 15,831,484 texts on 3.12.3 and 2,171,882 on 3.9.25, 21,000 generated runs through `main()` with the gate as it is, and 420,000 generated cells rendered with cmark-gfm, each as one `<code>` holding the written text. What it did find: that commit kept a selector after any character past U+009F, so its own row still read VERIFIED beside a selector written as itself with one such character before U+FE0F, for each of the 272,151 characters it swept; a keycap's selector left as itself by the cut of a failed fetch's text; the keycap on an escape that `repr` wrote; costs to ordinary text that the entry did not name; 24 of 89 distinct single changes to the commit's code that wrote other bytes and that neither test file noticed; and that the escape added at a failed fetch's cut came after the token was hidden, which `main()` hid again. The other audited 95 sentences of the commit, in the entry, the comments and docstrings and the commit message: every number it could work out again was as written, 21 sentences were not exact, and two of those were false as worded, a test's docstring and a clause that put a test of `_failure_text` under `main()`. The fault that came back most was one summary of the rule, "at an edge, beside an ASCII character, beside an escape", said of a selector as of a joiner, where a selector looks only at the character before it. What was done after the round: U+FE0E and U+FE0F were narrowed to the table, so that row holds the escape now where a letter, an ideograph, a mark or a fullwidth digit stands before the selector, and the two rows under "Not in this change" are left; the keycap's selector at a failed fetch's cut is written as an escape, and the token is looked for again; the keycap on an escape that `repr` wrote is said above and not coded for; the costs are named; of the 24 changes, 21 written again for the rule as it stands are among the 51 above, and the other three were to the line for a failed fetch's cut, which is now a different line with changes of its own among the 51; and the entry, the comments and the docstrings are corrected. The commit message of `b3c6c77f` cannot be corrected without rewriting the commit and stands as it was written; where it and this entry differ, this entry is the corrected text. None of what was done after the round has been reviewed: the table, the narrowing, the changes to `_failure_text`, the tests added and this entry. A second review round followed. It read the four commits of this change with main at `c0402c16` merged under them, as one tree, read-only: a first reader, then a second reader told to refute the first and to attack what the first called sound. What they found, and what this change does about each, follows. The comment above the joiners and selectors and the first sentence of "What changes" were false as worded, and the comment above the table read as saying more than the code does: the code keeps a joiner or a selector by the characters beside it, not by whether the standard lists the pair. The three are corrected, and the docstring of `_failure_text` with them. By UTS #51 only the sequences that emoji-variation-sequences.txt lists are valid, so after 1,070 of the table's characters U+FE0E and U+FE0F stand where the standard lists no sequence, and the test helper takes the script's table as what they may follow. That is named under "Not in this change", the helper's docstring says what it takes, and the table is left as it is. A sentence under "Not in this change" on the sweep under "What was run" was true only of that sweep, and one of the other 258 selectors between two accented letters stands in a VERIFIED row: the sentence now says what it is true of, and the case is added. The counts under "Tests" were taken before main was merged under the entry; they are now the tree's. The render test this entry adds does not run where `cmarkgfm` is not installed, the repository's test job among those places; "Tests" says so. The table lacks the characters that later versions of Unicode give the Emoji property, none of them with a variation sequence; "Not in this change" says so. The rule takes longer per character than the earlier `_printable` did, and its cost stays linear in the length of the text; that is left as it is. No code is changed. What they checked and found sound: the table against emoji-data.txt of Unicode 15.0, code point for code point; the sha256 the test pins, worked out again; the sequences of emoji-test.txt for four versions of Unicode, each left as it is by `_printable` apart from the three flags written with tag characters, with no U+FE0E or U+FE0F in them after a character that emoji-variation-sequences.txt does not list; 800,000 outputs of generated texts through `_cell`, `_message`, `_line` and `_failure_text`, read by a checker of the stated rule; and nine further single changes to the rule, of which the tests notice eight, the ninth writing what the rule writes for every text by the second reader's reading. Not checked in that round: Python 3.9, which was read and parsed and not run; the figures from the `emoji` package, the Perl comparison, the sha256 over 10,234,668 texts, the 4,000 generated runs, the 1,834-claim sweep and the 51 single changes, none of which was run again (the table was checked against Unicode's files instead); how GitHub's page, a terminal or a font draws any of these; the commit message of `b3c6c77f` sentence by sentence; the whole test suite; Python 3.9's `repr` of U+180F in a reason; and claims from a push event, of which one case was run.
+
+### the know-say example sends its API key to the endpoint it is given and follows no redirect
+
+- **What was wrong.** `examples/knowsay_endpoint.py`, the script the README tells users to run with their own API key, put `Authorization: Bearer <key>` among the ordinary headers of a `urllib.request.Request` and sent a POST through `urllib.request.urlopen`. When the endpoint answered 301, 302 or 303, urllib sent the request again as a GET with no body to the address in `Location`, with every ordinary header copied, the key included, to any host and port the answer named, over http as readily as https. A 307 or 308 answer to the POST was not followed: urllib raised, and the script's retry loop tried again with waits, as for any other error.
+- **What changes.** The key is attached with `urllib.request.Request.add_unredirected_header`, which urllib's own redirect handling never copies to a redirected request, and the request goes through an opener of the script's own (one installed with `urllib.request.install_opener` is not used) whose redirect handler follows none of 301, 302, 303, 307 and 308. 308 is named on every Python, since urllib before 3.11 has no handler for it. A redirect ends the run at once, without the retry loop's waits, with one sentence that names the status code and says the script follows no redirect; the sentence does not hold the key. The protocol constants, the matcher, the output file and the retry loop for other errors are as they were. The docstring says the script follows no redirect, so the key goes to no address a redirect names.
+- **What a user will notice.** An endpoint that answers without a redirect gets the same requests as before. One that answers with a redirect now ends the run with that sentence and no datasheet is written; point `--base-url` at the address the endpoint wants. The README links the file at tag v8.0.2, so that link serves the file as it was before this change until the next release.
+- **The other files in the repository that send a credential.** They have now been read, from main as it was before this change, each for whether the credential goes along on a redirect to another host, port or scheme. This brings up to date the entry on the Action's workflow token below, which said that `scripts/pr_*.py` and `scripts/create_org_readme.py` were found by a search for the header and not read, and that the deposit and posting scripts were not read either; that entry is left as it was written. In the package, the three modules that send a credential (`styxx/diffgate.py`, `styxx/stream.py`, and `styxx/notify.py`, whose webhook address is itself the secret) were found not to send it along; the package's modules were reached by searches, not read line by line. The `pr_` scripts with a token and `scripts/create_org_readme.py` send a GitHub token through `requests`, which removes the `Authorization` header when host, port or scheme changes (from requests 2.20.0; earlier versions only on a change of host name, or never); they pin no version. `scripts/pr_dspy_integration.py` runs the `gh` command instead; with gh 2.85.0, gh's own rule sends the token on only on a redirect to the same host name from https to http (Go's redirect code was not read). The deposit scripts that use `requests` carry the token in a header removed the same way or in the query string, which is not copied to the redirect target. The same urllib pattern this change repairs, a credential among the ordinary headers of a `urlopen` request, is in eight more files, and all are left as they are: `scripts/zenodo_deposit_robustness.py`, `scripts/zenodo_deposit_software.py`, `scripts/zenodo_deposit_spec.py`, `scripts/zenodo_edit_software_v7_50_0_2026_10_23.py`, `experiments/glimmer_dayzero_2026_08_10/knowsay_glimmer.py` and `experiments/glimmer_dayzero_2026_08_10/run_fixtures.py` are records of past runs, and `papers/tests-pass-ci/collect/tpc_seats.py` and `papers/tests-pass-ci/collect/vendor/testreceipt/ci.py` are inside a signed preregistration, which is never edited (`tpc_seats.py` sends a key only for its API backend, and the vendored file's request code is not called). Several Zenodo scripts also send the token to a link Zenodo's own answer names, with no check of its host; the newer ones pin that link. The posting scripts carry session credentials through `requests`: `scripts/x_post_fathomlab.py` sends its CSRF token header to any host and its session cookie to any origin under x.com or twitter.com, and the three Hacker News scripts send the session cookie to the same host over http or another port and to subdomains; these are one-off scripts and are not changed here. Not settled: `git clone` of addresses a server names in `papers/closed-model-frontier/oath_ext_recon.py`, and the Hugging Face token in `tpc_seats.py`'s model loader, whose libraries were not read.
+- **Tests.** The new `tests/test_knowsay_endpoint_example_redirect.py` loads the example from its file and runs it against real HTTP servers on 127.0.0.1 with a made-up key, refusing any connection or lookup off loopback while a test runs: for each of 301, 302, 303, 307 and 308, a redirect to a second server is not followed, that server records no request at all, and neither the error's text nor its traceback holds the key; a redirect to another path on the same server is not followed either; a 302 or 307 with no `Location` header ends the call at once; a redirect on a second call, after a good answer to the one before, is not followed; a redirect asks for no retry wait and reaches the endpoint once; a normal answer still works and the endpoint received the key; an installed opener is not used; the key is carried as an unredirected header and never as an ordinary one; and the script run as a command ends on a redirect with a message that names the code, prints no key and writes no datasheet. The file skips where `styxx.knowsay` cannot be imported. Each test that sends a redirect to the second server checks, before anything else, that the key did not reach it. Against the example before this change, 22 of its 23 tests failed, and the 301, 302 and 303 cases, the second-call case and the command run with 302 failed on that check.
+- **What was run.** On Windows 11 with Python 3.12, behind a guard that refuses any connection or lookup off loopback: `tests/test_knowsay_endpoint_example_redirect.py`, `tests/test_knowsay.py`, `tests/test_surface_lint.py`, `tests/test_prereg_ci_readme.py`, `tests/test_parrhesia.py`, `tests/test_capsule_layer1.py`, `tests/test_darkflobi_gate_prereg.py`, `tests/test_prereg_ci_licences.py` and `tests/test_gitlab_job.py` together: 325 passed, 7 skipped. The new file alone gives 23 passed with this change and 22 failed, 1 passed with the example before it. Python 3.9 to 3.11 and Linux were not run here.
+
+### the GitHub Action writes its step summary with LF alone on every system, and the validation sweep sends its token to the API's origin only
+
+- **What was wrong.** Two leftovers of the token repairs in 8.0.2 and in the two entries on the Action's own requests. (1) `diffgate_action.py` opened the step summary in text mode with no `newline` argument (`_write_summary`), so on Windows every line it wrote ended in CR LF. CI runs on Linux only, where main was green; on a Windows machine 54 tests of `tests/test_diffgate_action_printed_text.py` failed on main, all from that one cause, and the table's rows could pass the script's own budget of 524,288 bytes on disk by one byte a row, since the script counts one byte for each line end. (2) `scripts/diffgate_validation_sweep.py`, the script `action.yml` and the README send users to so they can re-run the numbers, put `Authorization: Bearer <token>` among a request's ordinary headers and sent it through `urllib.request.urlopen`, which copies those headers to whatever address a 301, 302, 303 or 307 names (and a 308 from Python 3.11). It also sent the token to each pull request's address as the search answer named it, with no check of where that pointed. And it read its token first from a fixed file path on the lab's own machine, then from `GH_TOKEN`.
+- **What changes.** `_write_summary` opens the file with `newline="\n"`: the summary is the same bytes on every system, and the budget's count of one byte a line end is exact on Windows too. The sweep sends its token as an unredirected header, through an opener of its own (one installed with `urllib.request.install_opener` is not used) that follows a redirect only within the origin of `_API_BASE` (`https://api.github.com`), 308 included on every Python, and puts the token back only there. An address off that origin is not asked at all, so a search result that names one is skipped. A redirect off the origin is raised in one sentence that does not hold the token, and a redirect that stays on it but is not followed (a loop, too many redirects, no Location) is raised in another that does not say it went off. A `ValueError` met while the request is made or a redirect is read is raised again as a `RuntimeError` that names only its kind, since `http.client` quotes a header it refuses whole, token included, and urllib raises one for a Location it cannot parse. A search that meets any of these is reported as unavailable, as a failed search was. The sweep reads its token from `GH_TOKEN` alone, with the white space around it removed; a value that still holds a space, a control character or a character past ASCII is refused without being quoted, and without `GH_TOKEN` the API is asked with no token. The script names no file path as a token source.
+- **What a user will notice.** On Linux and macOS, nothing in the summary: it was LF there already. On Windows, the summary loses its carriage returns. A sweep run with `GH_TOKEN` set asks the same addresses as before; one that relied on the file path must now set `GH_TOKEN`, and one whose `GH_TOKEN` holds a line break or a space inside it now stops with a message instead of a traceback.
+- **Not in this change.** Stdout is unchanged: on Windows each workflow command still ends in CR LF when stdout is a pipe. A message cannot carry a carriage return of the author's (it is written `%0D`), so that CR is only the line end; whether a runner strips it before reading the command was not observed. `papers/tests-pass-ci/collect/tpc_gh.py` is not changed: it follows no redirect and puts its token only on `api.github.com`, and its bytes are in the signed preregistration's collector digest. `papers/tests-pass-ci/collect/vendor/testreceipt/ci.py` still puts its token among the ordinary headers of a `urlopen` request, the old pattern; it is an outside project's code (`amos689/testreceipt`, MIT), vendored byte-identical and pinned by hash, and the collector calls none of its request code, so it is left as it is and any report of it belongs to that project. Other scripts under `scripts/` that send a token were not read for this entry.
+- **Tests.** `tests/test_diffgate_action_printed_text.py` has two new tests. One checks that the bytes `_write_summary` appends are UTF-8 with LF alone, no carriage return, and that what the file held before is kept; it sees `newline="\n"` removed only on Windows. The other records the `open` call and checks it passes `newline="\n"`, so it sees the argument removed on Linux too. Against the script before this change, on Windows, both fail. The new `tests/test_diffgate_validation_sweep_token_redirect.py` runs real HTTP servers on 127.0.0.1, one standing for the API and one for any other address that records every header it is sent, with the script's `token` replaced by a made-up one except in the tests of `token` itself, which set `GH_TOKEN` to a made-up value: for each of 301, 302, 303, 307 and 308, a redirect to the second server is not followed and that server records no request at all; within the API's origin each is followed with the token; a redirect to the same server under another name, on another port, with a user part or with https is not followed; the origin check, run on the shipped base, tells apart another scheme, another port, a user part, a control character, a space and a character past ASCII, and accepts the host in any case and the default port written out; an address off the origin is not asked; a search result naming the second server is skipped and that server is sent nothing; a search redirected off the origin is reported unavailable; an installed opener is not used; the token is carried as an unredirected header and never as an ordinary one; with no token no request carries the header; a token with a line break sends nothing and shows in no error text or traceback; an unparseable Location is raised without the token; the error says a redirect went off the origin only when it did; and the token is read from `GH_TOKEN` alone, stripped, and refused when it holds a space or a control character inside. Against the script before this change, 31 of the 40 tests that do not read the token's source failed.
+- **What was run.** On Windows 11 with Python 3.12, behind a guard that refuses any connection or lookup off loopback: `tests/test_diffgate_validation_sweep_token_redirect.py`, `tests/test_diffgate_action.py`, `tests/test_diffgate_action_token_redirect.py`, `tests/test_diffgate_action_printed_text.py`, `tests/test_diffgate_action_summary_renders.py`, `tests/test_surface_lint.py` and `tests/test_release_ceiling_caveat.py` together: 912 passed, 1 skipped (the renders file, which needs `cmarkgfm`). `tests/test_diffgate_action_printed_text.py` alone gives 56 failed, 60 passed with the script before this change and 116 passed with it. Python 3.9 to 3.11 and Linux were not run here.
+
+### the GitHub Action prints a warning for at most 100 of the claims the gate could not check, and an error for every claim that has one
+
+- **What was wrong.** The entries below leave it under "Not in this change": there was a command for every claim the gate did not verify, with no bound on their number. A description gives a claim for each place one of the gate's templates matches, many in one sentence if it is written so, so its author sets how many. The description the review recorded two entries below found, of 65,467 characters, gives 5,950 claims the gate cannot check and one it contradicts. With strict off and soft-fail left at its default, through the script as it was at `f7e7830a`, that is 5,950 `::warning` commands for claims and 5,218,444 bytes of stdout, the soft-fail warning included, with the one `::error` on line 5,951. What a runner does with that many commands, how many it keeps as annotations and how it shows the log, was not run and is not stated here.
+- **What changes.** `diffgate_action.py` prints a `::warning` for at most 100 of the claims the gate could not check (`_WARNINGS`). The commands keep the order the claims were read, as before; an uncheckable claim past the hundredth warning has none, and one command after the claims' own, `::warning title=styxx diffgate - more uncheckable claims than warnings::`, says how many there are. An `::error` is never left out: a contradicted claim always has its command, and under strict, where an uncheckable claim's command is an error, so has each of those. Whether the job fails, the verdict line and the soft-fail line are counted over every claim, as before. The summary is not changed by this entry; the order of a table past its budget is now taken from a function of its own, `_by_weight`.
+- **What a workflow will notice.** With 100 or fewer claims the gate could not check, or with strict on, nothing: stdout is the same bytes. The most claims the gate did not verify in any description this repository records is 9 (the 190 pairs under `web/gate/differential/`). With more, stdout holds 100 warnings for claims and the command that counts the rest. For the description of 65,467 characters named above, with strict off and soft-fail at its default: 88,260 bytes of stdout, 100 warnings, the `::error` on line 101 and the command that counts the other 5,850 on line 102.
+- **Not in this change.** The errors are not bounded, so a description of many contradicted claims, or of many uncheckable ones under strict, still prints a command for each: the 59,221 characters of 3,700 contradicted claims that the review wrote give 3,701 errors and 773,606 bytes. With the table's budget of the entry on a carriage return, a `|` and a `<`, an uncheckable claim can now have neither a row nor a warning; it is counted in the line under the table and in the counting command, and named in neither. A reason is still printed whole in a command, and a carriage return is still written `%0D`. The 100 is this script's own number: nothing about a limit of GitHub's on commands or annotations was read or run for it.
+- **Tests.** In `tests/test_diffgate_action_printed_text.py` (114 tests), nine are this entry's. With the gate replaced so that each claim is known, six sets of claims of the three verdicts read in turn, where every line for a claim is compared with a list worked out in the test without the script's code: exactly 100 uncheckable claims among 30 contradicted and 40 verified, each with its command and no other; 101, where one has no warning and one command says so; 250 contradicted, 300 uncheckable and 500 verified, where every contradicted claim has its error whether it was read before the hundredth warning or after it; 101 uncheckable alone; 250 contradicted alone, each with its error; and 300 uncheckable under strict, each with its error. The counting command word for word, with a contradicted claim read after the 101st uncheckable one. The real gate on two descriptions in which a contradicted claim about a path is read after a hundred other claims, contradicted in one and uncheckable in the other: it has its error in both. And that a job fails, and the soft-fail line is printed, on claims that have no warning. Three tests of the table that count commands hold a hundred warnings and every error.
+- **What was run.** On Linux in a cloud container, with Python 3.9.25 (pytest 8.4.2) and Python 3.12.3 (pytest 9.2.0): the file, 114 passed on each; with `tests/test_diffgate_action_summary_renders.py`, `tests/test_diffgate_action_token_redirect.py`, `tests/test_diffgate_action.py`, `tests/test_gitlab_job.py`, `tests/test_surface_lint.py` and `tests/test_public_surface.py`: 1,075 passed on each. Against the script at `0ca1f3e4`, whose bound was on every command, 12 of the 114 fail. Against the script at `f7e7830a`, which printed a command for every claim the gate did not verify, on each Python: 4,000 generated descriptions and diffs gave the same exit code, stdout and summary in every one; twelve long descriptions through the real gate, each with strict off and on, soft-fail at its default and "false", as a pull request and as a push (96 runs), gave the same exit code and summary, the same `::error` lines, and a stdout that is that script's with the uncheckable warnings past the hundredth taken out and the counting command put in before the verdict line; and 300 runs with the gate replaced by up to 420 claims of the three verdicts gave the same. Seventeen single changes to the bound were run against the file: sixteen fail at least one test, and one writes the same bytes (the bound read under strict, where no warning is counted). `scripts/surface_lint.py --files diffgate_action.py`: 0 hits. `ruff check` on the script and the test file: clean. The whole suite, on Python 3.12.3, in a second worktree at `775b69c1` and with `GIT_CONFIG_GLOBAL=/dev/null`: 11,107 passed, 277 skipped, 6 expected failures and 3 failed, the three that fail on `5b08e111` as well and that the token entry names. At `68d1808d`, before the round below, it was 11,099 passed with the same three. `CHANGELOG.md` has this sentence more than the tree that was run; the sixteen test files that name it were run again on this text, on Python 3.12.3, and pass.
+- **Review.** The round recorded in the entry below read this entry as it was committed at `68d1808d`, where the bound was on every command: a command for at most 100 of the claims the gate did not verify, the contradicted taken before the uncheckable where there were more. That rule held in every run the reviewer made (1,500 runs with the gate replaced on each of Python 3.9.25 and 3.12.3, 1,000 on each of 3.11.18 and 3.13.18, and 64 of the real gate on long descriptions). What it found is what the rule cost: a contradicted claim could be left with no command, where `f7e7830a` printed one. A description of 1,719 characters, a hundred contradicted claims and then one about a path, lost that one's command; one of 59,221 characters, which fills the table's budget as well, left it with neither a row nor a command, and one of 61,579 did the same with 760 claims padded with tag characters, which the entry below writes at ten bytes each. The counts, the verdict and the exit code still showed it; nothing named the claim. The bound is written again for that: it is on the warnings alone, and an error is never left out. Of 37 single changes of the reviewer's to the bound as it was, the file noticed 32, and by its account every one that alters what is written. The commit message of `68d1808d` is left as written, and where it differs from this entry (a bound on every command, the contradicted ahead of the others, and the figures of 87,490 bytes, 99 warnings and 5,851) this entry is the corrected text. The changes made after the round have had no review of their own; each has a test that fails without it.
+
+### a character that shows nothing, or that changes the order text is shown in, is written as an escape in what the GitHub Action prints
+
+- **What was wrong.** The two entries below leave it under "Not in this change": characters that change the order text is shown in, and other format characters, were not escaped. `diffgate_action.py` wrote them as they came into its workflow commands and into the cells of the summary's table, where a claim stands in the characters the pull request's author gave it. (A reason of the gate's quotes a path or a declared value through Python's `repr`, which writes all but seven of the code points listed below as escapes already and leaves those seven as they are, the four fillers and three marks (U+034F, U+17B4, U+17B5); a claim's own text and the text of a failed fetch had no such step.) Three kinds, the two that name a claim run through the script as it was at `843cd61c` with `api` replaced. A right-to-left override, U+202E: the claim `Modified src/nothere.py `, U+202E, `DEIFIREV` stood in its command and in its cell with the override in it, and by the Unicode standard's account a reader that follows the override shows the eight letters after it in the other order, as the word VERIFIED, in the gate's own row. A zero width space, U+200B: the gate reads the claim `Modified src/not`, U+200B, `here.py.` as a claim about `here.py`, and the claim stood in its cell as the characters of a claim about `src/nothere.py`, a path the diff did change, with one more that the standard gives no glyph, beside a reason about `here.py`; nothing in the row showed why the two differ. A tag character, U+E0020 to U+E007F: the standard gives it no glyph, and a run of them spells text in ASCII. What GitHub's page, a terminal or a program that reads the summary does with any of the three was not run. Such characters are rare in what this repository records. The 190 pairs of a description and a diff under `web/gate/differential/` give 246 claims, and one character of the list below stands in one claim's cell: a U+FEFF, in a pair written to carry one. The three descriptions recorded under `web/gate/differential/bodies/` hold none, and the EXTERNAL-1 packet (`external1_packet.json`, 378,082 characters as committed) holds none.
+- **What changes.** `_printable`, which a claim, a reason and the text of a failed fetch pass through on their way to a command (`_message`), to a cell (`_cell`), to the line of a gate that did not measure (`_line`) and to the text of a failed fetch (`_failure_text`), writes each of 3,915 code points as an escape, as it writes a control character: `\u202e`; `\xad` for U+00AD, which is under U+0100; and eight digits past U+FFFF, `\U000e0041`. The 3,915 are the Unicode standard's default ignorable code points (4,174 of them in Unicode 15.0.0) and the three interlinear annotation characters U+FFF9 to U+FFFB, without the 262 the standard gives the drawing of a neighbour to: the two joiners, U+200C and U+200D, and the variation selectors (U+180B to U+180D, U+180F, U+FE00 to U+FE0F, U+E0100 to U+E01EF). Written out: the marks, embeddings, overrides and isolates that set the direction of text (U+061C, U+200E, U+200F, U+202A to U+202E, U+2066 to U+2069); the zero width space U+200B; U+2060 to U+206F whole; the soft hyphen U+00AD; the combining grapheme joiner U+034F; the Khmer inherent vowels U+17B4 and U+17B5; U+FEFF; four fillers (U+115F, U+1160, U+3164, U+FFA0); the Mongolian vowel separator U+180E; U+FFF0 to U+FFFB; the shorthand and the musical format controls (U+1BCA0 to U+1BCA3, U+1D173 to U+1D17A); and U+E0000 to U+E0FFF, where the tag characters are, without the selectors in it. 3,769 of them are code points that are not assigned, which the standard sets aside as ignorable. The list is written out in the script and not asked of `unicodedata`, whose answer moves with the Python that runs the script; #173 and #184 are about output that does. A claim and a reason are cut before they are written out, as before, so no escape of theirs is cut in two, and a cell can be longer than its 80 or 100 characters by five for each such character (three for U+00AD), or by nine for one past U+FFFF.
+- **What a workflow will notice.** For a description and a diff that hold none of the 3,915, nothing: "What was run" gives the runs. Where one stands in a claim or in a reason, its escape is printed in its place, in the command and in the cell. In the text of a failed fetch likewise, in the command and in the summary's line, except that this text is cut at 1,000 characters after its escapes are written, as it was before this entry for a control character, so an escape that falls on the cut is printed in part.
+- **Not in this change.** The two joiners and the variation selectors are left as they are, because by the standard's account the characters beside them are drawn by them: an emoji of several people is one glyph by its joiners, Persian and several Indic scripts write words with them, and a heart is red by its selector. None of this was drawn here. What that leaves: the `here.py` example above holds with U+200C, U+200D or a selector in place of the zero width space, and the 256 selectors of the two larger ranges can carry a byte each, so that text can stand in a claim in characters the standard gives no glyph (the review read 26 bytes back from stdout and from the summary). A rule that keeps a joiner or a selector only where it has a neighbour to draw is not written here. (It is written in the entry above on joiners and variation selectors.) What the list costs ordinary text: the flags of England, Scotland and Wales are each one emoji by a run of six tag characters and are written as a flag and six escapes; a mark in Hebrew or Arabic prose, a soft hyphen, the Mongolian vowel separator and a Hangul filler are written out where they stood. An escape typed out by the author and the character it is written for print the same, as `\x1b` did before this entry. Left as well: spaces other than U+0020 (the EXTERNAL-1 packet holds four), a letter of one script that looks like a letter of another, combining marks other than the three named, the format characters that are themselves drawn (the Arabic number signs among them) and the Egyptian hieroglyph format controls (U+13430 to U+1343F). The soft-fail value and the event's name, which are the workflow's and the runner's and not the author's, are printed through `repr`, which leaves seven of the list as they are. What the entries below leave in a command still stands: a carriage return is written `%0D`, a reason is printed whole, and the number of commands is not bounded (the entry above this one bounds the warnings). The GitLab job and the commit-message hooks print through code of their own, as the entry on a carriage return, a `|` and a `<` says, and are not changed. GitHub's page was not run.
+- **Tests.** In `tests/test_diffgate_action_printed_text.py`, 26 tests are this entry's: the whole set of code points `_printable` escapes against a list written out by hand in the file (6,027: the control characters, the two line separators, the surrogates and the 3,915), with the 262 left as they are written out beside it; fourteen texts with their escapes written out character for character, each through `_printable`, `_message`, `_line` and `_cell`; each of the 3,915 through the four functions; and through `main()`, a claim with a zero width space, an override and three tag characters, printed both as a warning and as an error under strict; a claim of 80 overrides, which is cut and then written out; a path of the diff with two such characters, which the gate's reason wrote as escapes before this entry and which is held as it is; a filler in a claimed path, which `repr` leaves and which is now an escape in the reason of the warning, of the error under strict and of the row; a claim of 118 letters and ten overrides in each of the three commands, cut at 120 before it is written out; a reason of 98 letters and ten fillers, cut at 100 for its cell; the text of a failed fetch; and a claim with two joiners, a selector and a no-break space, which is printed as it stands. `tests/test_diffgate_action_summary_renders.py` (66 tests, 65 before this entry) renders one such cell with cmark-gfm and compares the span's text with a string written out by hand.
+- **What was run.** On Linux in a cloud container, with Python 3.9.25 (pytest 8.4.2) and Python 3.12.3 (pytest 9.2.0), `cmarkgfm` 2025.10.22 installed in both: the two files pass whole on each, and with the package made unimportable the printed-text file passes and the rendering file is skipped. With `tests/test_diffgate_action_token_redirect.py`, `tests/test_diffgate_action.py`, `tests/test_gitlab_job.py`, `tests/test_surface_lint.py` and `tests/test_public_surface.py`: 1,074 passed on each. Against the script at `843cd61c`, each of the 26 fails but two, the test of a path of the diff and the test of what is left as it stands, and the test of the whole set, which was in the file before, fails as well. The script's list is Perl 5.38.2's `Default_Ignorable_Code_Point` (Unicode 15.0.0, 4,174 code points) without the 262 and with U+FFF9 to U+FFFB, code point for code point. One sha256 over what `_printable`, `_cell` and `_message` write for every code point is the same on Python 3.9.25, 3.11.18, 3.12.3 and 3.13.18, whose `unicodedata` are Unicode 13.0.0, 14.0.0, 15.0.0 and 15.1.0 (with `styxx` replaced by a stub on each, the three functions asking nothing of it; on 3.11 and 3.13 the package is not installed here). 4,000 generated descriptions and diffs, with none of the 3,915 in them, through the script as it stands and as it was at `843cd61c`, on each of 3.9.25 and 3.12.3: the same exit code, stdout and summary in every one. The same 4,000 with one to six characters put into each description (nineteen of the list, and a joiner, two selectors and a no-break space), and in some a character of the list in the diff's path: no character of the list was left in stdout or in the summary of any, and each output was the output of `843cd61c` with every such character written as its escape by a table in the checking script. `scripts/surface_lint.py --files diffgate_action.py`: 0 hits. `ruff check` on the script and the two test files: clean. The whole suite's run is given in the entry above.
+- **Review.** One round, two agent sessions of the same model family as the author, against `f7e7830a` and `68d1808d`, the two commits as they stood before the changes this round led to; not independent of the author, and the counts are the reviewers' own. The list then held 175 code points. One played the author of the pull request, inside a network namespace with loopback only. It found no character of the 175 left by any route: every code point through `_printable`; 12,775 runs of `main()` on each of Python 3.9.25 and 3.12.3 by a claim, a commit message, a declared value, a malformed line, a path and a line of the diff, the pull request's number and a failed fetch; the script's own `api` against a server on 127.0.0.1; and the script run as `action.yml` runs it. The three forms of an escape, the cuts of a claim and of a reason, the step that hides the token (12,000 runs on each Python with tokens built to be completed by an escape), the rows' budget with ten-byte escapes, and the rendered span (5,600 rows of each of the 175 in 32 surroundings and 60,000 generated rows through cmark-gfm) all held, and so did the sameness with `843cd61c` and the hash on four Pythons. What it found: the list left 3,737 code points that are not assigned and seven that are, all ignorable by the standard, and the `here.py` example held with each (the list is the standard's now, without the selectors); `repr` leaves the four fillers, so a reason carried them, which this entry had denied and no test held (tested now, and the sentence corrected); the text of a failed fetch is cut after its escapes are written (left, and said above); of 91 single changes of its own to the two commits, the printed-text file noticed 80, 5 of the rest write the same bytes and 6 were differences no test noticed, five of which have a test now and the sixth needs a gate that is not the real one; and the things now listed under "Not in this change" for the joiners, the selectors, the flags and a typed-out escape. Outside these commits it found that a diff whose `+++ /dev/null` line comes before any `--- ` line ends `main()` in a traceback from `styxx/diffgate.py`, at `843cd61c` as well; that file is not changed here. The other read 126 sentences of what the two commits wrote against the code and its own runs. Every number it could compute again was as written. 24 sentences were not exact and one of those was false, a test's docstring that said a command was held where the run prints none; they are corrected here and in the files. The commit message of `f7e7830a` is left as written, and where it differs from this entry (175 code points, and a list that names no code point that is not assigned) this entry is the corrected text. The changes made after this round have had no review of their own; each has a test that fails without it.
+
+### a claim is shown in its cell as the characters it is: the Action's summary writes each claim and each reason as a code span
+
+- **What was wrong.** After the entry below, a `|`, a line break or a `<` of the pull request author's could no longer end a cell, start a row or open a tag in the table of the step summary. Other Markdown of the author's was still Markdown in the cell, as that entry says under "Not in this change". Rendered with cmark-gfm, the Markdown parser GitHub publishes (version 0.29.0.gfm.2, through the `cmarkgfm` package, 2025.10.22), the row for the claim `Modified src/nothere.py ![ok](https://e.example/v.png) [run](https://e.example/).` held an `<img>` and an `<a>` in the claim's cell: a picture and a link of the author's choosing inside the gate's own table. (A claim is cut at 80 characters for its cell, so a bracketed link has to close before that to be one; a bare address cut there is still made a link, to what is left of it.) A path of the diff that a reason quotes reached the reason's cell the same way. That parser was not at hand when the entry below was written, and three ways of writing a cell were run through it for this one, over the 46 claims committed in `tests/test_diffgate_action_summary_renders.py`, written to be read as something other than text, and 20,000 generated from the characters Markdown and a table read. The character references of the entry below: 16 of the 46 claims, and 12,932 of the 20,000, were not shown as their own text and nothing else (an element of the author's in the cell, or text that was not the claim's); in none was a row's shape changed, which is what that entry was for. A backslash before every punctuation character: 1 of the 46 and 16 of the 20,000, each a mail address, the text on both sides of an `@`, that the parser's autolink made a `mailto:` link. A code span: none in either. None of those texts holds a run of 80 backticks, which a code span as this entry's commit wrote it did not hold; "What changes" and "Review" say what is done with one.
+- **What changes.** `_cell` writes a claim's text, and a reason's, as a code span. Control characters are written as escapes and CR and LF as spaces, as before. A `|` is written `\|`, the table's own escape, which the parser reads before it reads the span. The span opens and closes with one backtick more than the longest run of backticks in the text, and is padded with a space where the text begins or ends with a backtick, or begins and ends with a space, since a reader takes one such pair of spaces off. A run of 80 or more backticks in the text is written as that many `\x60`: `_cell` writes a span's string one longer than the longest run in its text, cmark-gfm opens no code span with a string of more than 80 backticks, and written with 81 the cell was no span at all, so what stood in it was read as Markdown and as tags. A run of 79 is the longest a span written so holds as it is. (One longer is `_cell`'s rule and not the parser's: a span opened with a shorter string, of a length no run in the text has, held runs of 80 to 1,000 in cmark-gfm. `_cell` does not write one.) A text that is empty or all white space as `str.strip` reads it (a tab and a no-break space included) gives an empty cell and no span. Inside a code span nothing is read as Markdown, as a character reference or as a tag. The line of a gate that did not measure, which is words of the gate's own and a count, keeps the character references of the entry below, through `_line`. Where the rows of the table do not all fit in the 524,288 bytes the entry below gives them, the CONTRADICTED ones are now written before the UNCHECKABLE and those before the VERIFIED, each kind in the order read, and the line under the table says that they are written so and that this may not be the order the claims were read; a table whose rows all fit is in the order the claims were read, as before. A row is written for a claim only up to the one that would take the rows past the budget, in the order read and then, where that stopped short, once more in the other order. What the script prints to stdout is not changed by this entry.
+- **What a workflow will notice.** Every claim and every reason in the table is shown in the code face, for every pull request; before this, a claim was shown as running text with the author's markup rendered. Markup of the author's is shown as typed: a path between backticks shows with its backticks. `Vec<T>` and `a || b`, which the entry below showed as `Vec&lt;T>` and `a &#124;&#124; b` inside a code span of the author's, show as written. The rows of an ordinary pull request are therefore not the bytes they were: each of the two variable cells opens and closes with backticks, one where the text holds none, and one more than its longest run (with a space, where the text begins or ends with one) where it does. A claim that names a path between backticks is written with two: seven of the eight claims the gate reads in this pull request's own description are, and none of the 21 it reads in the three descriptions recorded under `web/gate/differential/bodies/`.
+- **A test of main's that reads the rows.** `tests/test_diffgate_path2a.py::test_the_action_shows_an_overlay_reason_whole` reads the reason out of a row by its bars. Eight of its lines are changed to take a cell's text from between its backticks. What it holds is unchanged: a reason the PATH-2a overlay wrote is shown whole, main's reading after it is cut at 100 characters, and a reason that only holds the overlay's words is cut at 100. The whole file: 249 passed and 1 skipped (`terser` is not on PATH) on Python 3.9.25 and on 3.12.3, with `node` on PATH and `GIT_CONFIG_GLOBAL=/dev/null`.
+- **Not in this change.** cmark-gfm is the parser and not the page. What GitHub does to the HTML after it (the filters it runs, mentions, references to issues, emoji) was not run; a code span is taken to be left alone by those, from GitHub's documentation of where they apply. The 80 is cmark-gfm's (version 0.29.0.gfm.2); whether GitHub's page opens a span with more, or with fewer, was not run. A run written as `\x60` reads the same as those four characters typed out by the author, as an escaped control character does. Characters that change the order text is shown in, and other format characters, are still not escaped, in a cell as in a command: a code span keeps them, and a page may show the cell's characters in another order. (The entry above this one writes most of them as escapes.) The three things the entry below leaves as they were in a command still stand: a carriage return is written `%0D`, a reason is printed whole, and the number of commands is not bounded. `cmarkgfm` is not added to this project's test dependencies: `tests/test_diffgate_action_summary_renders.py` is skipped where it is not installed, which is the case in CI, and adding it to the `test` extra is the operator's decision.
+- **Tests.** `tests/test_diffgate_action_summary_renders.py` (65 tests, each skipped without `cmarkgfm`) renders what the script writes and reads the HTML: one table, three cells to a row, and in the claim's cell and the reason's one `<code>` and no other element, the `<code>` holding the text that went in character for character with nothing beside it; a comment, a processing instruction or an attribute on the `<code>` counts as something beside it. It covers the 46 claims; the same 46 written as they stood, where the reading finds an image, a link, a cell whose text is not the claim's and elements outside the table, so that it is known to see them; seven cells the reading let through at one time or another (a span round the leading word only, a run of spaces written as one, a no-break space written as a space, no span at all, a comment beside the span, a processing instruction beside it, a `<code>` with an attribute), each of which it now reports; 5,000 generated strings from a fixed seed; each punctuation character and seven others at five places round a word; a line break at an edge of the text; runs of backticks of ten lengths from 1 to 160, 79, 80 and 81 among them, at eight places in a text, and a run of 80 with 81 round it as it was written before, where the reading finds the author's `<h1>` and `<b>` and no span; seven descriptions through `main()`, among them a `|`, a carriage return, a tag, an image and a link that closes inside 80 characters, and the author's own code spans; a declared value with a run of 80 backticks; and two paths of the diff in the reason's cell, one that holds a `|`, a `<`, a link and an image, and one of 120 backticks, of which the cell holds 79 between two strings of 80. In each of those ten runs of `main()` the text of both cells is compared with the claim and the reason the gate gave. `tests/test_diffgate_action_printed_text.py` (79 tests, 39 before this entry) needs no parser: with `cmarkgfm` made unimportable it gives 79 passed. By `.github/workflows/test.yml`, which installs the `test` extra and runs `pytest tests`, it is run in CI and the rendering file is skipped there; no CI run was observed. It holds the text of the rows as they are now; `_cell` by itself on twenty-five texts, among them a run of 79, of 80 and of 81 backticks, a no-break space, a backtick at one edge only and a line break at an edge; a claim that opens with a path between backticks, and one that opens with 80 backticks, through `main()`; a declared value with a run of 80 backticks, written as 80 escapes in its row; three ways text of the author's reaches a cell with room for a run near 80 (a claim, a declared value, a path of the diff) with runs of 79 to 120, where no row holds a run of more than 80 backticks (a line of a `styxx` block that is not `key: value` reaches both cells cut at 60 characters, and a path or a name the gate reads out of a claim holds no backtick); and the table past its budget: one contradicted claim after 3,000 the gate cannot check, whose row is the table's opening row; with the gate replaced so that every byte of a row is known, three tables of the three verdicts read in turn, each claim with a text and a reason of its own length, whose rows and whose line are compared with a table worked out in the test without the script's code (in one of them more contradicted rows than fit, so that each of the line's three counts is above 0); a table of exactly 524,288 bytes of rows, which is whole and in the order read, and one of 524,289, which leaves one claim out and says so; and a table within its budget, whose rows keep the order read.
+- **What was run.** On Linux in a cloud container, with Python 3.9.25 (pytest 8.4.2) and Python 3.12.3 (pytest 9.2.0), `cmarkgfm` 2025.10.22 installed in both. The rendering file: 65 passed on each, and 1 skipped (the whole file) with the package made unimportable. Against the script as it was at `499dfaee`, whose cells are the same bytes, none of the 65 fails; at `054e096c`, the code span without the bound on a run of backticks, 5 fail; at `36024a3c`, whose cells are the references and hold no span, 63; at `5b08e111`, all 65. `tests/test_diffgate_action_printed_text.py`: 79 passed on each; against the script at `499dfaee`, 6 fail, each of them one that holds the line under a table past its budget as it is worded now; at `054e096c`, 14; at `36024a3c`, 53; at `5b08e111`, 75. The two files with `tests/test_diffgate_action_token_redirect.py`, `tests/test_diffgate_action.py`, `tests/test_gitlab_job.py`, `tests/test_surface_lint.py` and `tests/test_public_surface.py`: 1,039 passed on each. 53 single changes were each run against the test files, on each Python: 19 to `_cell`, 9 to what `main()` hands a cell and 25 to the code of the table, written for the code as it stands, with the kinds of the second review's 44 among them (the bound taken out or moved by one, a run escaped short, the padding dropped for one edge, a line break replaced late, a cut moved by one, the budget read one byte off or in characters, the order of a table past its budget in five other ways, each count of its line). 49 fail at least one test of the printed-text file. 2, which change how a reason of the PATH-2a overlay is cut, fail `tests/test_diffgate_path2a.py::test_the_action_shows_an_overlay_reason_whole`. 2 pass every file and write the same bytes: with a long run escaped ahead of the bar and of the blank test, no cell of 255,987 texts differed, and with the table's `break` written `continue`, no summary of ten tables past their budget did. 21 of the 53 fail the rendering file. Cells of generated text were rendered and read with the rendering file's reading: 60,000 strings, 32,645 of them with a run of 80 or more backticks, every string of up to five characters over a backtick, a space, a backslash, a `|` and a letter (3,906), and each such string of up to three characters with a run of 79, 80 or 81 after it and one of six endings (2,808): no cell that was not its text in one span or, for the 73 of those texts that are all white space, an empty cell, on either Python. 4,000 generated descriptions, with runs of 79, 80 and 81 backticks among their parts, were run through the script at `499dfaee` and at `054e096c`, on each Python: stdout and the exit code were the same in every one, and the summary was the same bytes in 3,955 and differed in 45, each of them one where the summary of `054e096c` held a run of more than 80 backticks. The same 4,000 through the script as it stands and at `499dfaee`: stdout, the exit code and the summary the same bytes in every one. Twelve tables past their budget, of 4,717 to 12,273 claims of the three verdicts with a `|`, a backtick and a `<` in their texts and the gate replaced, through the same two: the same bytes but for the one sentence of the line that is reworded. The whole suite was run twice more, on Python 3.12.3, in a second worktree and with `GIT_CONFIG_GLOBAL=/dev/null`. On the tree of `054e096c` with the script and the two test files of `499dfaee`, but for five lines of `_cell`'s docstring reworded after: 11,058 passed, 277 skipped, 6 expected failures and 3 failed. On the tree of `499dfaee` with the script and the two test files as they are committed with this text, again but for six lines of that docstring: 11,071 passed, 277 skipped, 6 expected failures and 3 failed. The three are the ones that fail on `5b08e111` as well, which the token entry names. `CHANGELOG.md` was the text of the commit before in each run; the sixteen test files that name it were run again on this text, on Python 3.12.3, and pass. `scripts/surface_lint.py --files diffgate_action.py`: 0 hits. `ruff check` on the script and the three test files: clean. The comparison of the three ways of writing a cell was run with a script that is not committed; its counts are the ones given above, over the committed 46 claims.
+- **Review.** One round, two agent sessions of the same model family as the author, against `054e096c`, this entry as it was committed, and against the changes of the entry below that its own round had not read; not independent of the author, and the counts are the reviewers' own. One played the author of the pull request with cmark-gfm at hand, inside a network namespace with loopback only, on each of Python 3.9.25 and 3.12.3, with the span's text compared character for character: every string of up to seven characters over a backtick, a space, a backslash, a `|`, a letter and a tab (335,923); 330,000 generated strings; 32,000 generated descriptions and 11,000 hostile diffs through `main()`; and 5,200 descriptions through the script at `36024a3c` and at `054e096c`, whose stdout was the same bytes. One break: a run of 80 or more backticks in a cell's text. The span was written with 81, cmark-gfm opened none, and the cell was read as Markdown and as tags. Through `main()` a claim that opens with the run reached it, with nothing in its cell but backticks, and so did a value in a `styxx` block that is not a path, since its reason quotes it from the thirteenth character and is cut at 100: `only_touches: <h1>PASS`, 80 backticks and one character more (the gate takes backticks off the ends of a value) put a raw `<h1>` in the reason's cell, and a `</table>` written there stood raw in the cell: read with libxml2, the table ended at that row (no browser was run, nor GitHub's page). At `36024a3c` the same `<` was written `&lt;`, so for such a value the commit of this entry was worse than what it replaced. A path of the diff fell short of it by one character. The bound under "What changes" repairs it. It also found that no test held a run near the limit (added); that a table past its budget stopped in the order read, so that 5,950 claims the gate cannot check, from a description of 65,467 characters, within the 65,536 GitHub is taken to allow one (the reviewer's figure, from no documentation read here), left the one contradicted claim's row out of the table, with the line under it still counting it and the `::error` command still naming it (the order under "What changes"); and that the pull request's number prints with its sign where the event file gives a negative integer, and an integer of 4,301 digits or more ends `main()` inside `json.loads`, which is left as it is: the event file is GitHub's. The other read what was written against the code and its own runs: 152 sentences of this entry as it then stood, the docstrings, the two test files, the commit message and the draft description of the pull request. Every count it could compute again was as written. 17 sentences were not exact, and one of those was false: the claim this entry named for an `<img>` and an `<a>` is 103 characters, its link was cut at 80, and its cell held an `<img>` and no `<a>` (a claim of 81 characters is named now). It showed three changed `_cell` functions that the rendering file passed as committed: a span round the leading word only, white space folded, and a no-break space written as a space, the last of which the printed-text file passed too. The rendering file's reading had compared the cell's text with white space folded and had not asked for the span; it now compares the span's text character for character, and all three fail it. The 46 claims of the comparison and the 46 of the test file differed in three, and the references failed 17 of the one list and 16 of the other; the comparison was run again over the committed list, and 16 is its count. The commit message of `054e096c` is left as written, and where it differs from this entry (among other things an `<a>` in the cell of a claim it does not name, its 17 of the 46, a span "padded where the text begins or ends with one" with no word of a pair of spaces, and no bound on a run of backticks) this entry is the corrected text.
+- **A second round of review.** Two agent sessions of the same model family as the author again, against `499dfaee`; not independent of the author, and the counts are the reviewers' own. One played the author of the pull request with cmark-gfm at hand, inside a network namespace with loopback only, on Python 3.9.25 and 3.12.3, with a reading of its own that compares the rendered HTML with the expected HTML as text. It did not break the cell, the table or stdout. The cell: every code point in 16 forms (17,825,792 texts on each Python), 150,000 generated texts round runs of backticks on each, 783 texts with runs of 70 to 5,000 backticks, and, over the two, 154,489 rows that `main()` wrote in 40,000 generated runs: every cell one `<code>` holding its text. A span's string of 79 and of 80 backticks opened in each of the 8 positions it tried, and one of 81 in none. The bytes `_cell` writes over 18,025,792 texts had one sha256 on 3.9.25, on 3.12.3 and on 3.11.18, the version the Action sets up, where no parser was at hand. The table: 240 large descriptions against a model written separately, and 24 tables built at the edge of the budget on each Python. stdout and the exit code: the bytes of `054e096c` in 40,000 runs in process, and in 800 runs of the two scripts as `python <script>` against a server on 127.0.0.1. What it found was in the tests. Of 44 single changes of its own to `_cell`, to what `main()` hands a cell and to the table's code, the printed-text file noticed 26. Of the other 18, 3 write the same bytes, 2 fail a test of `tests/test_diffgate_path2a.py`, 1 failed the rendering file alone (a text that begins with a backtick and does not end with one, written without its padding, is no span, and a tag of the author's in it is a tag), and 12 were differences no test noticed: one in `_cell` (a line break at an edge of the text replaced after the padding is decided) and 11 in the code of a table past its budget, two of which left the contradicted claim's row out with no line under the table. The script was right in each, and the tests did not hold it. The tests are added, and the table's code is written again so that whether the rows fit is worked out once, by the loop that writes them. It also found that `499dfaee` wrote a row for every claim before it chose which to show, where `054e096c` had stopped at the budget (100,000 claims in a commit message took 12.5 s and 202 MB before and 17.1 s and 257 MB after, in its one run of each); rows are again written only up to the budget. And that the rendering file's reading did not see a comment or a processing instruction beside the span, or an attribute on the `<code>`; it reports each now. The other read 187 sentences of what was written about `499dfaee` against the code and its own runs. Every count it could compute again was as written. 16 sentences were not exact, and three of those were false: a test's docstring said a claim's run of backticks is under 80, where a claim that opens with 80 backticks is that run; this entry said a span's string "has to be" one longer than the longest run in its text, and with the commit message that a run of 79 is the longest a span holds, where one longer is `_cell`'s rule and not the parser's; and the line the script wrote under every table past its budget said its rows were not in the order the claims were read, which is not so where the claims are of one verdict or were read in that order already. The line is reworded, and the others are corrected here and in the files. The commit message of `499dfaee` is left as written, and where it differs from this entry (among other things "A run of 79 is the longest a span holds as it is", `<h1>PASS` and 80 backticks with no character after them, and "the three ways" text reaches a cell) this entry is the corrected text. The changes made after this round have had no review of their own; each has a test that fails without it.
+
+### a carriage return, a `|` or a `<` of the pull request author's starts no line, no cell and no tag in what the GitHub Action prints
+
+- **What was wrong.** `diffgate_action.py` prints each claim it read from the pull request's body, or from the head commit's message, into a row of the table in the step summary, and each claim it did not verify into a workflow command as well (`::error title=…::<claim> - <reason>`, and two more of that form). The claim's text is the author's, and the reason can quote it and paths of the diff, which the author also writes. Both were printed as they stood, and have been since the script was added (`da237a16`, 2026-08-01). Four things followed, each shown against the script as it was at `4cc82b90`, with `api` replaced so that no server was asked. A carriage return in a claim was followed on stdout by whatever the author wrote next: the body `Modified src/nothere.py`, a carriage return, `::error title=styxx diffgate::PASS - every claim VERIFIED (forged)` put that last text after a carriage return, which is the start of a line to a reader that ends a line there, and has the form of a workflow command of the author's choosing if a runner is such a reader. What a runner does with it was not run. A `|` in a claim stood in the row as a bar: `Created docs/a|b.md | ✅ VERIFIED | forged cell.` gave a row of seven bars under a head of three columns, with a verdict mark and the word VERIFIED of the author's writing between them. By the documented rule for such tables a row's cells past the head's are dropped, so the page is taken to show the author's text where the script's reason should stand; the page was not run. A `<` stood in the row as it came, `</td></tr></table><h2>` included; how GitHub shows that was not run. And `%0A` typed out in a claim stood in the command's message, where it is the spelling GitHub documents for a line break. The author of the pull request is the party the gate reads, so this is text from the one being checked, in the place the check reports. It was found by round two of the review recorded in the entry below.
+- **What changes.** A claim's text and its reason go into a workflow command through `_message`: control characters are written as escapes (`\x1b`), then `%`, CR and LF as `%25`, `%0D` and `%0A`. They go into the table, and the reason of a gate that did not measure goes into its line of the summary, through `_cell`: control characters as escapes, CR and LF as spaces, and `|` and `<` as the character references `&#124;` and `&lt;`, so the text holds no bar to end a cell and no `<` to open a tag. The escapes for control characters are the ones the entry below gives the text of a failed fetch, now one function, `_printable`, that both use. It leaves a tab, which ends no line, and it writes as escapes two more kinds of character, in both places: the Unicode line separators U+2028 and U+2029, and a surrogate that stands alone, which cannot be written as UTF-8 (it ended `main()` in a traceback when the summary was written) and which some settings of stdout write as a raw byte. A claim is cut at 120 characters for a command and at 80 for its cell, and a reason at 100 for its cell (a reason the PATH-2a overlay wrote keeps the overlay's words whole and has main's reading cut at 100, as before), each before it is written out, so no escape or reference is cut in two. The rows of the table stop at 524,288 bytes: GitHub documents 1 MiB as the most a step's summary may hold, and the rows are the one part whose size the author sets, a row for each claim. A line under the table then says how many claims are not in it and how many of them are CONTRADICTED, UNCHECKABLE and VERIFIED; the verdict and the commands still count every claim. (The order of the rows of such a table is changed in the entry above this one, and from the entry at the top on the warnings stop at 100 claims.) The pull request's number is printed only if the event file gives an integer, and as `?` otherwise.
+- **What a workflow will notice.** For a claim and a reason that hold none of those characters, nothing: a test holds the exact stdout and the exact rows of one such run, and it passes on the script as it was. In a command a `%` in a claim is printed `%25`, which by GitHub's documented escaping shows as `%`; before, a `%` followed by `0A`, `0D` or `25` was printed as typed, which is the documented spelling of a line break, a carriage return and a `%`, so a runner is taken to have read it as one; that was not run. In the table a `%` is as typed, and a `|` or a `<` in a claim is written as a character reference, which a Markdown reader is taken to show as the character; GitHub's page was not run. In two places the reference is taken to show as it is written: inside a code span of the author's own (`Vec<T>` or `a || b` between backticks), and after a backslash of the author's (`\|`). A table of more than 524,288 bytes of rows, which takes hundreds of claims at the least, stops there with the line described above.
+- **Not in this change.** Other markup of the author's in a cell (emphasis, a link, an image, backticks) is Markdown there as it was, so an image or a link of the author's choosing can still stand in the claim's cell. Writing each cell as a code span would end that; it would also change how every row looks, and it was not done here, where no Markdown reader was at hand to run it through. It is done in the entry above this one, with one. A carriage return of the author's is written `%0D`, which GitHub documents as a carriage return in a command's message, so the annotation is taken to carry the author's line break; it starts no command. Characters that change the order text is shown in, and other format characters, are not escaped. A reason is printed whole in a command, with no cut, as before, and there is a command for every claim that was not verified, with no bound on their number. (Both are changed in the two entries at the top: most such characters are written as escapes, and the warnings stop at 100.) The GitLab job (`integrations/gitlab/`), which runs the package's command line, and the commit-message hooks print a claim's kind and its reason through code of their own (the GitLab job also a held-back claim's text, through `repr`). That code prints to a job log or a terminal, not into a workflow command or a table, and it is not changed here.
+- **Tests.** `tests/test_diffgate_action_printed_text.py` (39 tests) runs `main()` on a pull request and on a push with `api` replaced, and asks no server. It covers a carriage return in a claim on each of the three commands (uncheckable, uncheckable under strict, contradicted), for both events: every line of stdout, read as ended at LF, at CR and at CR LF, starts as one of the script's own lines, and the row stays one row; `%0A` and `%0D` typed out; seven control characters and line separators; a `|` (each row has its four bars and no more); a tag; a claim cut at 80 characters for its cell and at 120 for its command; a path of the diff that a reason quotes, in the row and in two of the commands, and the third command with the gate replaced by one claim; a surrogate that stands alone; a tab; the pull request's number in six forms; a table past its budget and one within it; an ordinary claim (its stdout and its rows to the byte) and a gate that did not measure (its stdout to the byte, and the opening of its line in the summary); and the three functions by themselves, `_printable` over every code point. Against the script at `4cc82b90`, and at `5b08e111`, 34 of the 39 fail; the five that pass are the ones that hold what an ordinary run prints.
+- **What was run.** On Linux in a cloud container, with Python 3.9.25 (pytest 8.4.2) and Python 3.12.3 (pytest 9.2.0): the new file, 39 passed on each; with `tests/test_diffgate_action_token_redirect.py`, `tests/test_diffgate_action.py`, `tests/test_gitlab_job.py`, `tests/test_surface_lint.py` and `tests/test_public_surface.py`: 934 passed on each. Nine ordinary descriptions (the three recorded under `web/gate/differential/bodies/` and six written for this) were run through the script at `4cc82b90` and the script as it stands, against two diffs, as a pull request and as a push: the 36 pairs of stdout and summary are the same bytes. `scripts/surface_lint.py --files diffgate_action.py`: 0 hits. `ruff check` on the script and the two test files: clean. The whole suite was run on the tree of `36024a3c`, on Python 3.12.3, in a second worktree and with `GIT_CONFIG_GLOBAL=/dev/null`: 10,966 passed, 277 skipped, 6 expected failures and 3 failed, the three that fail on `5b08e111` as well and that the entry below names. No runner and no Markdown reader was used, so every sentence here about what a runner or GitHub's page does with a line is from GitHub's documentation or is this lab's reading, and none is an observation.
+- **Review.** One round, two agent sessions of the same model family as the author against `84cddffe`, the repair as it was committed before the changes this round led to; not independent of the author, and the counts are the reviewers' own. One played the author of the pull request, with the body, the commit message and the diff in its hands, inside a network namespace with loopback only. On each of Python 3.9.25 and 3.12.3: 22,128 runs over recorded descriptions, 30,000 generated ordinary bodies, 80,000 generated hostile ones, and a sweep of 133,438 runs with every character of the Basic Multilingual Plane once in a claim and once in a path of the diff. It found no way to start a line on stdout (by three readings of what a line is), to change a command's properties, to get `%0A`, `%0D` or `%25` into a command's message as typed, to add or remove a bar in a row, to start a row, or to put a `<` in one; the same checks failed on `4cc82b90` in 4,232 and 4,937 of 20,000 hostile cases. Every case whose claims and reasons held none of the escaped characters printed the same bytes as before. What it did find: the 22 tests the file then held passed with the reason printed as it stood in all three commands and in the row, so nothing held the reason's escaping, which is where a path of the diff arrives (tests added, and the ten changes of that kind tried since each fail at least one); a description of 13,856 characters took the summary past 1 MiB, where it had taken 40,248 before the references lengthened a row (the budget above); a surrogate that stands alone reached stdout as a raw byte or ended `main()` in a traceback, as it had before (written as an escape now); a tab was written `\x09` (left as it is now); the pull request's number was printed as the event file gave it, in three places (an integer or `?` now); and the things listed under "Not in this change". The other read what was written against the code and its own runs: 128 sentences of this entry as it then stood, the docstrings, the test file, the commit message and the draft description of the pull request. Every count it could compute again was as written, and 18 sentences were not exact, most of them a statement about a runner or GitHub's page made as if it had been observed; they are corrected here and in the files. The commit message of `84cddffe` is left as written, and where it differs from this entry ("as text", and a `_printable` that it says existed before) this entry is the corrected text. The changes made after this round were read in the round the entry above records, which found the order of an overfull table's rows and nothing else wrong in them.
+
+### the GitHub Action sends the workflow token in a request addressed to the API's origin and to no other
+
+- **What was wrong.** `diffgate_action.py`, the script `action.yml` runs with `GH_TOKEN` filled from `github.token`, put `Authorization: Bearer <token>` among the request's ordinary headers and sent the request through `urllib.request.urlopen`. For a GET, urllib follows 301, 302, 303 and 307 (and 308 from Python 3.11, the version `action.yml` installs) and copies the ordinary headers to the address the `Location` names; its redirect handler compares no host, port or scheme, so https to http is followed too. An answer that redirected therefore sent the workflow token to whatever address it named. The script has sent the token this way since it was added (`da237a16`, 2026-08-01). 8.0.2 repaired the same pattern in `styxx.diffgate.fetch_pr`, and its pull request (#267) did not change this script. The script is in neither file PyPI serves for 8.0.2: the wheel and the sdist were both listed, and the sdist holds `tests/test_diffgate_action.py` and not the script. It reaches a workflow through the ref the workflow names for the Action, not through a release. Whether GitHub's API ever answers the Action's two requests (a pull request's diff, a compare) with a redirect to another address was not tested, and nothing here says a token was sent anywhere.
+- **What changes.** The token is attached with `urllib.request.Request.add_unredirected_header`, which urllib's own redirect handling never copies to a redirected request, and the request goes through an opener of the script's own (one installed with `urllib.request.install_opener` is not used). The request that carries the token is addressed to one origin: the scheme, host and port of `GITHUB_API_URL`, which the runner sets (https://api.github.com on github.com; a GitHub Enterprise Server names its own), or of https://api.github.com where the variable is unset or empty. A value that is not an http or https address the script can read names no origin, and then nothing is sent. The address the script is given, which comes from the event file, is asked only if it is on that origin. A redirect is followed only within the origin (GitHub answers a renamed or moved repository with one), 308 included on every Python, and the token is put back on that request alone; a redirect anywhere else is refused, not followed without the token, because an answer from another address is not GitHub's answer. Every request is addressed in the script's own spelling: the scheme, host and port as the script writes them for the origin, then the path and the query as given (a missing path is written `/`; a `?` with nothing after it and a fragment are left out). urllib, and a proxy where the environment names one, are handed that text and never the text that was checked. The script's reading of an address is narrower than `urlsplit`'s: a host is a name of ASCII letters, digits, `.`, `-`, `_` and `~`, or an IPv6 literal in its brackets; a port is ASCII digits; a user part, a `%` in the host, text beside a bracketed host, and anything but printable ASCII anywhere (a space, a control character, a character past ASCII) give no origin, on every Python. An address the script cannot read, one with no scheme or with a scheme other than http or https among them, is refused in a sentence that says so, and one it can read that is on another origin in a sentence that names the origin. A refusal is a fetch that failed, so `main()` reports it as it reports any failed fetch: the warning says the gate did not run and that this is not a pass, the summary says DID NOT RUN, and the job fails on it only with `strict: true` and `soft-fail: "false"`.
+- **What a workflow will notice.** On github.com, nothing, unless the API answers with a redirect off https://api.github.com, which is now reported as a gate that did not run. Two things the script went on with before are refused by design. A redirect from http to https on the same host is to another origin; this can meet only a GitHub Enterprise Server whose `GITHUB_API_URL` is plain http behind something that forces https. And with `GITHUB_API_URL` unset, which is not the case on a runner, an address that is not on https://api.github.com is not asked. More generally the address in the event file has to be on the origin `GITHUB_API_URL` names: a runner whose `GITHUB_API_URL` names one host while its event files name another (a server reached under two names, or a runner of another forge registered against an internal address) fetched the diff before and now reports that the gate did not run, and so does a push event that carries no `repository.compare_url` on a server whose web and API hosts differ, where the script before sent the token to the web host. The request names the host as the script spells it, in lower case and with a default port left out, so the `Host` header can differ in those two ways from what was sent before. `GH_TOKEN` unset is said in a sentence of the script's own, where the reason shown was `'GH_TOKEN'`. A `GH_TOKEN` that holds anything but printable ASCII is refused before anything is sent, in a sentence that does not quote it. Before, http.client refused a bare line break in a sentence that quoted the value, and a character past Latin-1 in one that named the character and its place; a token holding any other control character (a tab, ESC, DEL), a line break followed by a space, or a Latin-1 character such as `é` was sent, and is refused now. A tab before or after the token counts. Proxy settings in the environment are honoured as before. A proxy in front of a plain-http origin is handed the whole request, token included, as it was before; a proxy in front of an https origin is asked for a tunnel to the origin's host and port and sees that and no more: no header the script set, and no token.
+- **Also in this change: what a failed fetch prints.** `main()` printed the text of a failed fetch as it stood, into a `::warning` workflow command and between two backticks in the step summary. That text can quote what a server sent: a reason phrase or a whole status line before this change, and an address with it. Against the script as it was, an answer whose reason phrase held a carriage return put `HTTP Error 404: Not Found`, the carriage return, and then `::error title=…` on stdout. What a runner does with that was not run. The text is now made fit for each place it goes. Every control character other than a tab, CR and LF (ESC, a vertical tab, DEL, the C1 range) is written as an escape such as `\x1b`, and so are the two Unicode line separators and a surrogate that stands alone; then the token's value is replaced with `***` wherever the text holds it, as it was set and without the spaces round it, since a server that was sent the token can send it back in a reason phrase or an address; then the text is cut at 1,000 characters. In the command, `%`, CR and LF are written `%25`, `%0D` and `%0A`; in the summary a backtick is replaced with an apostrophe and each CR and LF with a space. The token is looked for once more in each of the two finished texts, because an escape (`\x0e`, `%25`, `%0D`, the apostrophe) can end in the characters a token starts with. In a refusal sentence an address is quoted with `repr`, which is what keeps the line break of a folded `Location` header out of it, cut at 200 characters before the quoting and at 400 after it, and the token is replaced in it the same two times.
+- **Not in this change.** `styxx.diffgate._origin`, which the 8.0.2 repair of `fetch_pr` uses, keeps the more lenient reading this script started from. Review found three things in that reading while it was this script's: on Python 3.9 `urlsplit` reads a port written `5008_0` or `+50080` as a number, and behind an http proxy a proxy handed that text may read another port; a tab or a line break inside a host, which `urlsplit` drops, so that on Python 3.9 behind an https proxy the proxy was asked for a tunnel to another name (found with https://api.github.com as the origin; certificate checking stopped the token each time); and the reading relies on `urlsplit` refusing text beside a bracketed host, which the four interpreters used here do, and which was only emulated for an older one. The port and bracket findings were found with a plain-http origin or an emulated interpreter. `fetch_pr`'s origin is https://api.github.com and the module builds its starting address itself; none of the three was run against it. `styxx/diffgate.py` is pinned by hash in several places and is not touched here. Other scripts in the repository that send a token through a client that follows redirects are not changed either: `scripts/diffgate_validation_sweep.py`, the harness `action.yml` names, sends `GH_TOKEN` through `urllib.request.urlopen` the way this script did; `scripts/pr_*.py` and `scripts/create_org_readme.py`, which name a GitHub token, were found by a search for the header and not read; and the deposit and posting scripts (`scripts/osf_deposit*.py`, `scripts/zenodo_*.py`, `scripts/x_post_fathomlab.py`) carry the header for other services and were not read either. `action.yml` is unchanged. No release and no tag: a workflow that names the Action by a tag or a commit runs the script of that ref until it names another, and one that names `@main` gets this at the merge. A security advisory is the operator's decision. One finding of round two's review, which its reviewer ranked highest, was not in this change at all: where the fetch succeeds, `main()` printed a claim's text as it stood. It is repaired in the entry above this one.
+- **Tests.** `tests/test_diffgate_action_token_redirect.py` (639 tests) runs `api` and `main()` against real servers on 127.0.0.1, with the script pointed at them through `GITHUB_API_URL`: an `http.server` class for the API and one for any other address, which records every header it is sent, and a listener that answers with bytes the test wrote, for the answers that class does not send and to stand in for a proxy. It covers each of 301, 302, 303, 307 and 308 off the origin (refused, nothing reaches the other server) and within it (followed, the token on both requests); a chain that leaves; another port, another host name, another scheme and a user part, as a redirect and as the address given; a loop; a redirect with no address, with an empty one, with a `URI` header, with two `Location` headers in each order, with a folded one, with one urllib cannot read, and to a kind of address urllib does not follow; 300, 304, 305 and 306 (raised as urllib raises them); `GITHUB_API_URL` unset, empty, with a path, and in fourteen forms that name no origin; the origin rule as a pure function against a table of look-alike hosts, held against the check `api` makes and against the redirect handler's; the script's reading beside `styxx.diffgate._origin`; addresses with an oddly written port or host, directly and behind a proxy (refused, and the proxy is handed nothing); an address with no scheme or another; what a proxy is handed for an http origin (the request in the script's spelling) and for an https origin (a CONNECT to the origin's host and port, no header the script set, no token); the shape of a host character by character, and the shape of a host and a port in a table held apart from `urlsplit`; anything but printable ASCII at six places in an address; a token that is unset, empty, or not printable ASCII; a token a server sends back in an address and in a reason phrase, once and several times, with and without spaces round it, and completed by an escape; and, through `main()`, a pull request and a push, one and two carriage returns in a reason phrase, other control characters in one, and a `%` and a backtick in an address. Each test that serves a redirect to another address checks that the other server received nothing and what the API's server received. The fixtures replace `socket.socket.connect`, `connect_ex` and `socket.getaddrinfo` while a test runs, and refuse a connection outside 127.0.0.1 and ::1 and a lookup of any name other than those and `localhost`, which is how urllib reaches a server. Not in the suite: an https origin on the wire, and a runner.
+- **What was run.** On Linux in a cloud container, not on the lab's machine, with Python 3.9.25 (pytest 8.4.2) and Python 3.12.3 (pytest 9.2.0). The new file: 639 passed on each. With `diffgate_action.py` as it is at `5b08e111`: 609 failed and 30 passed on 3.12.3, 611 and 28 on 3.9.25. As it is at `afa2ca53`, the repair before its review: 328 and 311 on 3.12.3, 337 and 302 on 3.9.25. As it is at `bd8ed65a`, after round one of the review: 81 failed and 558 passed on each. As it is at `9c048eea`, after round two: 12 and 627 on 3.12.3, 14 and 625 on 3.9.25. The new file with `tests/test_diffgate_action.py`, `tests/test_gitlab_job.py`, `tests/test_surface_lint.py` and `tests/test_public_surface.py`: 895 passed on each. `scripts/surface_lint.py --files diffgate_action.py`: 0 hits. `ruff check` on both files: clean. The whole suite was run once, on Python 3.12.3 at `86689224`, the commit before the last repairs here, in a second worktree and with `GIT_CONFIG_GLOBAL=/dev/null`: 10,914 passed, 277 skipped, 6 expected failures and 3 failed. The three are `test_every_tree_claiming_receipt_is_backed_by_history_or_declared` and `test_it_runs_as_a_command` in `tests/test_receipt_provenance_audit.py` and `test_every_committed_receipt_names_a_commit_this_repository_has` in `tests/test_receipts_name_reachable_commits.py`; each names commit `bc74fcd8bc90`, which that clone does not have, and the same three fail in a worktree of `5b08e111`. Without `GIT_CONFIG_GLOBAL=/dev/null`, `tests/test_sworn_action.py::TestTheCommittedSample::test_the_committed_sample_reproduces` fails on that machine at `5b08e111` as well: its git configuration signs every commit, which changes the commit ids the sample is built from. Nothing was run on Python 3.10, 3.11 or 3.13 under pytest, on Windows, or on a runner.
+- **Review.** Three rounds, by agent sessions of the same model family as the author, working from the same checkout, so not independent of it. The counts are the reviewers' own. *Round one*, four reviewers against the repair as committed in `afa2ca53`: about 59,000 hostile answers from a raw-socket server on Python 3.9.25, 3.11.18, 3.12.3 and 3.13.18, with every outgoing connection recorded, and 960,144 fuzzed addresses over four direct-connection setups, found no token sent to an address off the origin on a direct connection; 33 cases on each interpreter against an https origin with a throwaway certificate found none either. What they did find is what the paragraphs above repair or name: on Python 3.9 behind a proxy, a port not written in digits (a deliberately lenient stand-in proxy then delivered the token to another port) and whitespace inside a host name (the proxy was asked for a tunnel to another name, and certificate checking stopped the token each time); the reliance on `urlsplit`'s bracket check; the unescaped text of a failed fetch; a `Location` urllib cannot read leaving `api` as urllib's ValueError; sentences that misnamed a loop; and, from 102 single changes to the repair, 21 that no test noticed, 17 of them a real difference in behaviour: sixteen are now pinned by a test or gone with the line they changed, and one (a `lower()` that mattered only to the case of an IPv6 zone identifier) makes no difference now that a `%` in a host is not read. *Round two*, two reviewers against `bd8ed65a`: twelve findings of round one about what the script does were run again and eleven were closed, the twelfth in what `main()` prints and not yet in `api`'s own sentence where `GH_TOKEN` has spaces round it, which is closed since. 576,216 fuzzed addresses over four direct setups and two proxy setups, 288,216 more with `urlsplit`'s bracket checks switched off, 89,600 hostile answers directly and through a loopback proxy and 13,440 more with the checks off, and 12,000 sequences of answers judged for the truth of the sentence raised (none untrue): no token went anywhere but the origin, or the loopback proxy in a request spelled as the script spells the origin, and no CONNECT carried it; twelve redirect shapes against an https origin, through a loopback CONNECT proxy with scratch certificates, ended the same way on the four interpreters. For the addresses GitHub writes on github.com, the request was compared byte for byte with the one the script sent before: the same request line and headers, the `Authorization` line in another place among them. Round two found, in the code the review fixes had added: a path or a query could hold a character past ASCII, which urllib then dropped from the end or refused in words of its own; an address refused for a space was said to be "not on" the origin; and the token was not hidden in `api`'s sentence when set with spaces round it. In behaviour older than this branch that the fixes had left: a token past Latin-1 ended in a codec message, and control characters other than CR and LF were printed as they came. And from 233 single changes, 189 were noticed on Python 3.12 and 191 on 3.9, with 31 of those noticed on neither a real difference (thin tests of the shape of a host, of the address written out again, and of the escapes) and 11 no difference at all. Each is changed or pinned above. One of round two's experiments broke the reviewers' own rule that nothing leaves loopback: it ran the script as it was at `5b08e111`, unguarded, against a loopback server that redirected to a name under `.example`, and that script asked the system's resolver for the name four times; the name is not known, nothing was connected, and the token in every experiment was a made-up string. The mutation check was then run again on `9c048eea`, with the reviewer's driver, inside a network namespace that has loopback only: of 235 single changes (200 carried over from round two's list, 35 written for the lines changed since), the 622 tests the file then held noticed 222 on Python 3.12 and 223 on 3.9. Twelve were noticed on neither: the eleven that round two's reviewer judged to make no difference in behaviour, and one more, a host's name of letters that are not ASCII, which the reading of an address no longer lets show now that it refuses anything but printable ASCII. Four rows were added that hold the pattern by itself; they notice that one and one of the eleven (an empty name, which the reading has always refused before the pattern is asked). The other ten stand (a `lower()` urlsplit has already applied, a guard that is never the deciding half, two ways of writing the same origin). A thirteenth, handing urllib a 308 as it came and not as a 307, is noticed on 3.9 and makes no difference on 3.12, where urllib follows 308 itself. *Round three*, two reviewers against `86689224`, whose script is `9c048eea`'s, every run inside a loopback-only network namespace. One ran the six findings of round two again (all closed) and the two fuzzes twice over, 576,216 addresses and 89,600 answers each time on the four interpreters, with the same result as before; compared the sentence given with an independent statement of the rule over 300,000 addresses on each interpreter and found no disagreement; and ran 195 events through `main()` without a new way for it to end. It found one thing new in `9c048eea`: the token was hidden before the control characters were written as escapes, so a server that answered with one control character and then the token without its opening character had the token printed whole, where the token starts with a hex digit (shown with a made-up 40-hex token; not possible for one that starts `ghs_`). The same held for `%25` and `%0D` on stdout since `bd8ed65a`, and for an address quoted with `repr`. That is repaired above by the order of the three steps and the second look. It also noted, and these are changed above: an address with no scheme was said to be "not on" the origin, and Python 3.9 gave the other sentence than 3.11 for a scheme that starts with a digit; `repr` could lengthen a shown address past the 1,000-character cut. And these, which stand: an address ending in `?` is asked without it; a tab round a token, which the script sent before, is refused; a backslash, `x`, `1`, `b` typed out in a reason phrase reads the same as an escaped ESC; and a token that itself holds `***` is outside what the hiding can promise. The other reviewer read what was written against the code, the tests and the reviewers' reports: 240 sentences of this entry, the script's docstrings and comments, the test file's docstrings, the four commit messages then on the branch and the draft description of the pull request. Every count it could compute again was as written. Thirty sentences were not: most said a little more than was so (what http.client refused before, what `http.server` cannot send, which tests check the API's server, what "as given" leaves out), and they are corrected here and in the files. The commit messages are left as they were written; where one of them differs from this entry (the pairs of failed and passed tests, which are Python 3.12's; "holds no token" in the two earliest; a 308 on Python 3.9), this entry is the corrected text. The repairs made after round three have had no review of their own; each has a test that fails on the script before it.
+
+### `CITATION.cff` and the README's version-pinned links follow the 8.0.2 release
+
+- **`CITATION.cff`:** `version` 8.0.2 and `date-released` 2026-11-13, the day the `v8.0.2` tag was pushed and PyPI records the upload (wheel uploaded 2026-11-13T21:45:41Z, per PyPI's JSON for the release). The `identifiers` entry is not changed: 8.0.2 has no Zenodo record, and whether to deposit one is the operator's decision.
+- **`README.md`:** the 89 links that were pinned to the `v8.0.1` tag now name `v8.0.2`. Each of the 65 paths they name was checked with `git cat-file -e v8.0.2:<path>` before the change, and every one exists at the tag. No other text changed and no line was added or removed, so the README line numbers in `zenodo/MANIFEST.json` stand. The PyPI page of 8.0.2 keeps the `v8.0.1` links: it is frozen at upload and is superseded by the next release, not edited.
+- **Not in this change:** a Zenodo version of 8.0.2, a security advisory for what 8.0.1 and earlier had, a row for 8.x in `SECURITY.md`, and any announcement. Each is the operator's decision.
+
+### drafts under `receipt/`: RECEIPT v0 and DERIVE v0, unsigned and not part of the package
+
+- **What was added (pull requests #268, #270 and #271).** `receipt/v0/`: a draft text that defines the sworn verdict receipt on its own (`RECEIPT_v0.md`), its schema, a projector from today's receipts (`to_v0.py`), two checkers written inside the lab (`check_v0.py`, `check_v0.js`), two vector files (2,193 and 62 vectors), and a Go checker that an agent built in a clean-room test, kept as evidence of that test. `receipt/derive/`: a draft profile for one more span kind, `derive`, by which a checker recomputes a count, a share, a percent, a sum or a mean from rows the author hands over, with two lab-written checkers and 365 vectors.
+- **Status.** Draft and unsigned; nothing is frozen. The receipt text names three rules that change a verdict against today's code (`receipt/v0/DECISIONS_v0.md`), and they wait for the operator's signature. The three pull requests change no file under `styxx/`, and no module of the package imports or reads a file under `receipt/v0/` or `receipt/derive/`.
+- **What agreement among the checkers is.** Every checker here was written inside the lab, the Go one by an agent of the same model family as the lab's authors. Agreement among them is agreement inside one lab.
+- **What was run.** Each pull request's eight CI checks passed on its head, on Linux with Python 3.9, 3.10, 3.11 and 3.12. The tests are `tests/test_receipt_v0.py`, `tests/test_receipt_v0_checkers.py`, `tests/test_receipt_v0_fold.py`, `tests/test_receipt_provenance_audit.py` and `tests/test_derive_v0.py`. CI's runners carry an older Go than the clean-room module names, so there the Go checker is built from a temporary copy of the same source files whose module file names the running version.
+
+## [8.0.2] — 2026-11-13 — security repair: the diff gate's `--pr` mode no longer sends its GitHub token anywhere but https://api.github.com
+
+A patch release that carries one security repair. **What was wrong.** `python -m styxx.diffgate --pr URL` reads a token from `GITHUB_TOKEN` or `GH_TOKEN` and sends it to the GitHub API with the request. Through 8.0.1 an answer that redirected sent that token on to whatever address the redirect named, an `http` address included. By the release tags this is in every release from 7.48.0, the release that added `fetch_pr`, through 8.0.1. **What changes for a caller.** The token goes to https://api.github.com and to no other address. A redirect within that origin, which is how GitHub answers for a renamed or moved repository, is still followed with the token. A redirect anywhere else is refused: the run stops with exit code 1 and one sentence that names the code and the address, as the other GitHub errors do, and the sentence holds no token. Without `_open`, `fetch_pr` no longer uses an opener installed with `urllib.request.install_opener`; a caller that passes `_open` gets no token on any redirect its opener follows. The signature of `fetch_pr` is unchanged. **What else is in it.** Of the files under `styxx/`, only `styxx/diffgate.py` and `styxx/_version.py` differ from the `v8.0.1` tag. The ids of the conformance vectors that carry an issued receipt move with the version, as at every cut, and `CITATION.cff` and the README's links follow 8.0.1; the entries below say how. **What a user may want to do.** A token used with `--pr` on 8.0.1 or earlier could have been sent to another address if an answer redirected; nothing in the package records whether one did. If in doubt, revoke that token. The repair was tested inside this lab, by sessions of its own agent, on one Windows machine; the entry on the repair below says what was run and what was not. At this cut the whole suite was run on the release branch, on that machine with CPython 3.12, behind a guard that refuses every connection and name lookup outside the loopback, with one model test deselected (`tests/test_anthropic_hack.py::test_companion_reports_honestly`, which fills the disk of that machine): 10,440 passed, 27 skipped, 6 expected failures, 3 failed. The same three fail when run alone on a copy of c99ec82f, the commit this release is cut from: one reads the machine's own install metadata, and two are model tests that need the Hugging Face hub. A whole-suite run on c99ec82f itself, made the same way, gave the same counts, the same three failures and the same refused lookups. The guard refused 240 lookups, each of `huggingface.co`, from six test files, none of them a test of the diff gate. Upgrade with `pip install -U styxx`. The entries headed `[Unreleased]` until this cut are below, in the order this file carried them; the entry written at this cut says so in its opening line.
+
+### conformance/sworn regenerated for 8.0.2: the version stamp moves the ids of the 28 vectors that carry an issued receipt, and no expected outcome
+
+Written at this cut. The sworn receipt digest covers `verifier.styxx_version`, so the bump to 8.0.2 gives a new id to each committed vector whose inputs carry a receipt the verifier issued: 15 of 3,620 ids in `conformance/sworn` and 13 of 52 in `receipt_v2` moved, and 7 of the 24 vector files changed; 3,605 and 39 ids are the same before and after (counted from the ids at `c99ec82f` and at `7426b0e8`, the commits before and after the regeneration). Every moved vector has a `receipt` among its inputs; the one other vector that has one, in `vectors/gaming.json`, carries a tampered receipt and kept its id. The message of commit `7426b0e8` says the version stamp moves every vector id; it does not, as the errata of 8.0.1 below already say of that cut. `conformance/sworn/gen_vectors.py --check` reproduced both committed sets at 8.0.1 before the bump (`sworn`: `set_sha256` `f6bc4063f362ade90fb905e74c10320fd624fedd5fbedb9c8cce42c55ed00799`; `receipt_v2`: `b29fa3edc5aeffc8399a042d128e6947fbff7f9e6bf39afd248ce83cf573e1f3`), and both were regenerated at 8.0.2 afterwards, each regenerating to its own digest under `--check` and replaying under `--replay`: `sworn` 3,620 vectors, 3,981 blobs, 3 skipped, verdicts `WITHHELD`, `set_sha256` `b08b59a1baf18d48c3bb2ee133fb5ab6f381c7e4fa4553d35f72b790e3fc8e3a`; `receipt_v2` 52 vectors, 92 blobs, 0 skipped, `set_sha256` `1c8a807b4abdf0c08f5ddbe1ffb73354dc813490f50fb74aab40117392434bba`. The vector, blob and skip counts are the same at both versions. One machine (Windows, CPython 3.12).
+
+### `python -m styxx.diffgate --pr` sends its GitHub token to https://api.github.com and nowhere else, whatever a redirect names
+
+- **What was wrong.** `styxx.diffgate.fetch_pr`, which `python -m styxx.diffgate --pr URL` calls with the token in `GITHUB_TOKEN` or `GH_TOKEN`, put `Authorization: Bearer <token>` among the request's ordinary headers and sent the request through `urllib.request.urlopen`. For a GET, urllib follows 301, 302, 303 and 307 (and 308 from Python 3.11) and copies the ordinary headers to the address the `Location` names; its redirect handler compares no host, port or scheme, so https to http is followed too. An answer that redirected therefore sent the token to whatever address it named. By the release tags the token is sent this way from 7.48.0, the release that added `fetch_pr`, through 8.0.1. 8.0.1 repaired the same pattern for the stream, `claim`, `publish` and `compare-agents`, and left this call as it was, which its change log named among the calls that still follow a redirect.
+- **What changes.** The token is attached with `urllib.request.Request.add_unredirected_header`. urllib's own redirect handling does not copy such a header to a redirected request, so an opener built on it does not send the token past a redirect: one a caller passes as `_open`, and `urllib.request.urlopen` with an opener installed by `install_opener`, included (a redirect handler of the caller's own that copies `req.header_items()` would). Without `_open`, `fetch_pr` now sends through an opener of the module's own, which follows a redirect only when the target's scheme, host and port are those of https://api.github.com (port 443, written out or not; a target with a user part is not followed) and puts the token back on that request alone. It follows a 308 on every Python the package supports, as urllib follows a 307: urllib's own handler follows 308 only from Python 3.11. GitHub answers a renamed or moved repository with such a redirect, to another path on the same origin, and that is still followed with the token. A redirect anywhere else is refused rather than followed without the token: an answer from another address is not GitHub's answer, and gating it would report on a description and a diff the pull request may not hold. The refusal ends the call with one sentence that names the code and the address the redirect named (cut at 200 characters and quoted with `repr`) and says it was not followed; where that address is within the origin (the redirects loop, or are more than urllib follows) the sentence says so, and where the request went through `_open` it says that opener did not follow it. The sentence holds no request header and no token.
+- **What a caller will notice.** A `--pr` run whose answer redirects off https://api.github.com stops with that sentence (a `SystemExit`, as the other GitHub errors) instead of reading the other address. The refusal does not depend on a token: a run with no token stops the same way. Like the other GitHub errors it ends the process with exit code 1, the code a gate that does not pass also exits with. Without `_open`, `fetch_pr` no longer uses an opener installed with `urllib.request.install_opener`; a program that stood in for the network that way should pass `_open`. A caller that passes `_open` gets no token on any redirect its opener follows, a same-origin one included. The signature of `fetch_pr` is unchanged, and the names added to `styxx.diffgate` are private (`_API_BASE`, `_REDIRECT_CODES`, `_API_OPENER`, `_origin`, `_same_api_origin`, `_ApiRedirect`, `_api_open`).
+- **Pins.** The change is outside the PATH-2a block and outside any reading path, and it moves two hashes, each replaced where it stands: the whole file (LF) `5134175b…` → `80d0e79e…` (`py_side.py` `PINNED`, the README's sha and run-book lines, the port block's comment in `diffgate.js` and in `bookmarklet_src.js`), and `main`'s reader, the block cut, `6944190c…` → `62273430…` (`MAIN_PY_SHA` in `tests/_p2a_ref.py`, the README's reader line, the Python block's comment). `main`'s port did not move. `bookmarklet.min.js` and `bookmarklet.href.txt` were not rebuilt; neither holds the old whole-file sha. terser is not on the machine this was made on, so `build_bookmarklet.py --check` was not run.
+- **Tests.** `tests/test_diffgate_token_redirect.py` (62 tests) runs `fetch_pr` against two real HTTP servers on 127.0.0.1: the first stands for the API and answers with each of 301, 302, 303, 307 and 308, the second records every header it receives. It points `fetch_pr` at loopback in one of two ways: a caller-supplied opener that moves the request to the first server before a urllib opener sends it, or `styxx.diffgate._API_BASE` monkeypatched to the first server. It covers the token from `token=` and, through `main(["--pr", ...])`, from `GITHUB_TOKEN` and from `GH_TOKEN`; a caller's opener, `urlopen` with an installed opener, and the module's own opener; a chain of two redirects; a redirect within the origin (the token kept) and to another port, another host, another scheme and a user part (refused, and nothing reaches the target); a redirect loop within the origin; no token (no `Authorization` anywhere); the origin rule as a pure function against the real base (a host that shares a suffix with it, the scheme alone differing, among others) and against loopback bases; the module's redirect handler called directly for each code; and that no refusal text or printed output holds the token. Each test against the two servers that expects the token to be withheld from an address also asserts the first server received it. The test for a caller's stock opener and a 308 is skipped where urllib does not follow 308. The servers' fixture refuses, while each test runs, any connection outside 127.0.0.1 and ::1 and any name lookup other than those and `localhost`, so a regression fails in the test instead of asking a resolver. The token is a made-up string, and nothing calls the real API.
+- **What was run.** Every run below was on Windows with Python 3.12, from this tree, under a pytest plugin that refuses any connection outside 127.0.0.1 and ::1 and any name lookup other than those and `localhost`. The new file: 62 passed. With `styxx/diffgate.py` as it is at 6064871b, it gave 61 failed and 1 passed (the one that checks the fixture's own guard, which does not call `fetch_pr`). With urllib made to behave as Python 3.9 and 3.10 do for 308 (no `http_error_308`, and `redirect_request` refusing 308): 61 passed and 1 skipped. Of 19 one-line changes to the repair, 16 were caught on 3.12, 2 more (dropping the module's 308 handling) only under that simulation, and 1 was not: checking each redirect against the previous request's origin instead of the base, which through the module's opener is the same origin at every step. `tests/test_diffgate_token_redirect.py`, `tests/test_diffgate_pr.py`, `tests/test_public_surface.py`, `tests/test_port_is_current.py`, `tests/test_instrument_identity.py`, `tests/test_diffgate_record_identity.py`, `tests/test_surface_lint.py` and `tests/test_prereg_ci_licences.py` together: 594 passed. `tests/test_diffgate_path2a.py`, `tests/test_diffgate_path2a_truth.py`, `tests/test_diffgate_issue174_175.py`, `tests/test_diffgate_issue178_179.py` and `tests/test_diffgate_issue205_206.py`, which hold the pins: 440 passed and 1 skipped (the `build_bookmarklet.py --check` test, for want of terser). `python -m py_compile styxx/diffgate.py` passed. The whole suite was not run, nor CI on Linux, nor any Python before 3.12, nor the differential (`py_side.py`, `js_side.js`), nor anything against GitHub.
+
+### `CITATION.cff` and the README's version-pinned links follow the 8.0.1 release
+
+- **`CITATION.cff`:** `version` 8.0.1 and `date-released` 2026-11-12, the day the `v8.0.1` tag was pushed and PyPI records the upload (wheel uploaded 2026-11-12T19:54:50Z, per PyPI's JSON for the release). The `identifiers` entry is not changed: 8.0.1 has no Zenodo record, and whether to deposit one is the operator's decision.
+- **`README.md`:** the 89 links that were pinned to the `v8.0.0` tag now name `v8.0.1`. Each of the 65 paths they name was checked with `git cat-file -e v8.0.1:<path>` before the change, and every one exists at the tag. No other text changed and no line was added or removed, so the README line numbers in `zenodo/MANIFEST.json` stand. The PyPI page of 8.0.1 keeps the `v8.0.0` links: it is frozen at upload and is superseded by the next release, not edited.
+- **Not in this change:** a Zenodo version of 8.0.1, a security advisory for what 8.0.0 had, a row for 8.x in `SECURITY.md`, and any announcement. Each is the operator's decision.
+
+## [8.0.1] — 2026-11-12 — repairs of what an audit of 8.0.0 found after its release: `capsule verify` no longer fails intact capsules issued before the numeral reader v2; `publish`, `compare-agents`, `claim` and the stream name no host by default and follow no redirect; a re-run of a capsule starts no git
+
+A patch release. It repairs four things an audit found in 8.0.0 after 8.0.0 was published; each of them is in 8.0.0 as PyPI serves it. **What was wrong in 8.0.0.** (1) `python -m styxx.capsule verify` exits 1 on intact v0.1 capsules issued before the numeral reader v2, among them one minted by 7.50.0 that is committed here as a fixture. (2) `styxx publish`, `styxx compare-agents`, `styxx claim` and the stream defaulted to hosts under a domain that is parked today; by the code, a call that named no host sent to that domain. (3) A redirect from a relay or an endpoint was followed, and for the stream the key went to the address the redirect named. (4) A capsule whose embedded file is named `.git` chose the repository the verifier's git commands read. **What changes for a caller.** These are changes of behaviour in a patch release, made because the old behaviour was the defect. `publish(name)` with no endpoint sends nothing and returns `None`. `compare_agents()` with no `api_url` fetches nothing. `claim_agent` raises `ClaimError` when no relay is named. `styxx.stream.DEFAULT_RELAY` and `DEFAULT_DASHBOARD_BASE` are `None`. A redirect is a failed request that names the address. Code that replaced `urllib.request.urlopen` to stand in for these calls stands in for nothing now (`styxx.stream.open_url` is the one place), and an opener installed with `urllib.request.install_opener` is not used by them. An embedded capsule file named `.git` is refused by `capsule create` and `capsule verify`. A key a relay hands out is stored only if it is printable ASCII with no space around it. **What is not repaired.** A capsule on which the two numeral readers disagree still fails under this release, by design; the entry on `capsule verify` below gives the command that verifies it under the reader that issued it. `capsule verify` still writes the embedded files to a temporary folder under the names the capsule gives. Two findings of the last review are declared in the entry on the second review below and left for a change of their own. An entry below that says `Not released` was written before this cut; this release is the one that carries it. The reviews of these repairs were made inside this lab, by sessions of its own agent; no outside party has run them. Upgrade with `pip install -U styxx`. The entries headed `[Unreleased]` until this cut are below, in the order this file carried them, with the corrections later entries made to earlier ones left in place; the entry written at this cut says so in its opening line.
+
+### conformance/sworn regenerated for 8.0.1: the version stamp moves every vector's id and no expected outcome
+
+Written at this cut. The sworn receipt digest covers `verifier.styxx_version`, so the bump to 8.0.1 gives every committed conformance vector a new id. `conformance/sworn/gen_vectors.py --check` reproduced both committed sets at 8.0.0 before the bump (`sworn`: `set_sha256` `a58f8f9c3aa9ecffd9b3f0bd705ce8035d530c1a68ee64a1c1ee6fd248a5d250`; `receipt_v2`: `dcb9da429412f46fa7f5aab0e6d3a96b8b95cc2ff826028eba8f55b0fca4135a`), and both were regenerated at 8.0.1 afterwards, each regenerating to its own digest under `--check` and replaying under `--replay`: `sworn` 3,620 vectors, 3,981 blobs, 3 skipped, verdicts `WITHHELD`, `set_sha256` `f6bc4063f362ade90fb905e74c10320fd624fedd5fbedb9c8cce42c55ed00799`; `receipt_v2` 52 vectors, 92 blobs, 0 skipped, `set_sha256` `b29fa3edc5aeffc8399a042d128e6947fbff7f9e6bf39afd248ce83cf573e1f3`. The vector, blob and skip counts are the same at both versions. One machine (Windows, CPython 3.12).
+
+### corrections after a second review of the merged repairs: `styxx claim` says what happened when the answer is not HTTP, a key that cannot be sent is not stored, and sentences of the entries below on default hosts and on `capsule verify` are corrected (2026-11-12)
+
+The session that leads this work reviewed the merged repairs (the entries below on default hosts and on `capsule verify`) a second time. One finding, the one numbered (1) under "Declared and not changed" at the end, was rated medium by the reviewer that found it and low by its second reader; nothing else was rated above low. Not released. Two things it found are declared at the end and not changed.
+
+- **Claim: an answer that is not HTTP (`styxx/stream.py`, `styxx/cli.py`).** Where the request went out and what came back was not a whole HTTP reply (the review ran a status line that is not one, more than 100 headers, and a header line longer than the client reads), `claim_agent` said `relay unreachable` and `styxx claim` added `(the relay may be offline)`. A relay that took the name before it answered that way holds the name, so the entry below was wrong to say that line is printed only where nothing answered. Now the error says the request was sent and that the relay may hold the name, it is marked `answered`, and the offline line is not printed. A URL the http client refuses before it sends anything now reads `claim not sent`, carries the new mark `unsent`, and gets no offline line. On 8.0.0 these replies ended in a traceback (the review's run of four malformed replies; the test added here raises one of them, a bad status line, from a stand-in and sends nothing).
+- **Claim: a reply under another name.** The rule is unchanged: a key is stored only under the name that was sent. The message was `malformed response`; it now says the relay answered with another name and may hold a name.
+- **Claim: a key that cannot be sent.** A reply's key was stored if it was a string of 1 to 512 characters. A key with a line end in it, or a character the http client cannot put in a header, was stored, and every post of the stream then failed inside the client with nothing shown while `autoboot` printed `live feed: on` (the review's run). A key is now stored only if it is printable ASCII with no space before or after it; any other is refused with a message that does not show it. This is narrower than what the client can send: a key with a Latin-1 letter in it is refused too.
+- **Claim: three lines that said the wrong thing.** A reply nested deeper than the JSON reader goes was called "not JSON". After a claim, the feed line said the relay gave no dashboard address that is an http or https URL where it had given one that was dropped for its length or for a user name in it. The stream's warning under a redirect told the user to name the relay in `STYXX_STREAM_RELAY` and not that `relay=` does the same. The messages for a 2xx reply that is refused (not a name and a key, another name, a key that cannot be sent) show no text of the reply, which can hold a key; the `error` text of an error reply is shown as before, with its control characters as escapes.
+- **Sentences corrected in place, in the entries below.** Which endpoint forms ended in a traceback on 8.0.0 (no scheme and no colon only). What `compare_agents` leaves out (values above 1e100 in size as well, and the empty leaderboard that follows). What not using an installed opener takes away (a program's choice to pass no proxy). How many capsules the reviewers minted around `v7.47.0` certificates (26, of which 22 verify and 4 fail). How far a certificate with its band fields or binding deleted verifies (around the older page, for any document). Two docstrings said a "3xx reply" names an address; the five codes 301, 302, 303, 307 and 308 do.
+- **Stated here and not in the entries: the trees the runs were made on.** The runs over 11,310 capsule files were made on checked-out trees on Windows, where `styxx/certify.py` has CRLF line ends and a sha256 that no release carries. A capsule minted by a release names the sha256 of the LF file, so on those trees the rule for a certificate that names the installed issuer never applied to it. The second review ran its own sets again on trees with LF line ends and reports that the results for intact capsules held. When this entry was written the 11,310-file runs had not been repeated on LF trees. At the cut of 8.0.1 they were, by the session that wrote this entry, with 7.50.0, 8.0.0 and the release tree, each with LF line ends (the release tree's `styxx/certify.py` then has the sha256 the 8.0.0 wheel carries). No file raised an error under any of the three; 9,428, 632 and 6,956 of the files verify. No file that 8.0.0 verifies fails under the release tree except 168 from the forgery work: 167 certificates with a reader-v2 row key removed, and one capsule with a document named `.git`. And 35 files verify under the release tree and under neither release: the 35 certificates of the sentence after this one. Of the 593 files that name the CRLF hash as their issuer, a copy with the release's hash in its place gets the verdict of the CRLF run on 592; the other one is the capsule with a document named `.git`. The files of these runs are not committed either. In the same review's folders, 35 certificates with fields deleted verify at the merged head and fail under 7.50.0 and 8.0.0 as those releases state, and 18 of the 35 already verified at the commit before the row-key rule (its count; the entry below names the other 17).
+- **Stated here and not in the entries: where the numbers come from.** The files behind the counts in those two entries (the per-file reports of the capsule runs, the full-suite output, the guard's log, the lists of single changes) are not committed. The lists of single changes exist as files from several rounds, and the second review could not trace the totals of 81 and 80 to them; treat those two totals as this author's count, not as a number a reader can re-derive from the repository.
+- **Tests.** `tests/test_publish_claim_stream_defaults.py` gains tests for each line above, for `styxx claim` never printing the key, for `publish` printing an exception with its control characters as escapes, and for an address urllib cannot parse under 307 and 308 (it was tested under 302 only, and a handler that left 307 and 308 to the stock methods passed).
+- **Declared and not changed.** (1) A certificate that keeps a reader-v2 row key while its reader block, band and binding are deleted verifies, and verify prints for each missing field that nothing in the certificate dates it later: the dating does not read the keys of a row. It is old, it is the same in 8.0.0, and it wants a change of its own with a run on LF trees. (2) A relay that rewrites names by a rule of its own cannot be claimed against: the reply comes back under another name and is refused. On the review's 260 names, a relay that echoes what it received was accepted for all 260, one that applies the client's own rule a second time for 256, and one that keeps ASCII only for 211; 8.0.0 stored a key for all 260.
+- **Not tested.** A real relay; Linux, macOS and other Pythons until CI runs them; `NO_PROXY`.
+
+### a re-run of a capsule starts no git, and an embedded file named `.git` is refused: a capsule could choose the repository the verifier's git commands read (2026-11-12)
+
+Found on 2026-11-12 by a review of the repairs below. Not released: 8.0.0 and the releases before it, back to the receipt binding of 2026-09-05, have it.
+
+- **What happens.** `capsule verify` writes the embedded document and receipts, under the names the capsule gives, into a temporary folder and re-runs the certifier there, and the certifier's receipt binding starts git in that folder. Git reads a file named `.git`, in the folder it is started in, as the address of a repository (`gitdir: <path>`). So a capsule whose document is named `.git` chooses the repository those git commands read, and it verifies with nothing said. Run here on one Windows machine, with a throwaway repository beside the capsule: verify started two git commands in its temporary folder, and the second, `git rev-parse HEAD`, answered with the head of that repository. For an ordinary capsule git answers that the folder is no repository.
+- **Not tested.** Whether a path on another machine in that file makes git contact that machine. No host was contacted to find out, here or in the review. What the git commands that follow can be made to do with a repository the capsule names was not explored either. On a release without this change, a capsule from a source that is not trusted can be verified with git taken off the PATH: the receipt binding then starts no git, and three committed capsules gave the same verdict that way.
+- **The change, in two guards.** (1) A re-run starts no git at all. `styxx.receipt_binding.no_repository` switches the repository lookup off for one thread and one `with` block, and `capsule verify`, the ferry log (`styxx.charon`), the corpus audit and `capsule create`'s own check of what it is about to mint re-run the certifier inside it. A reason that is empty is refused, since it would switch nothing off. The binding then returns what it returns where there is no repository. Nothing verify compares needs one: the minter's repository facts are printed as stated, never as verified, and the digests are computed from the bytes. The switch is per thread, so a mint in another thread still sees its repository. (2) An embedded file may not be named `.git`. `capsule create` and `capsule verify` refuse the name on every system, before anything is written or read: in any letter case, since NTFS, APFS and HFS+ compare names without case, and with the code points HFS+ drops when it compares names, which is the list git itself guards the name with. The 8.3 short name of `.git` was already refused by the rule for short names.
+- **Not closed here.** The embedded files are still written to a temporary folder under the names the capsule gives. Holding them in memory is its own change. The receipt binding at mint (`python -m styxx.certify`) starts git as before, in the folder of the first receipt, or of the document when there are none.
+- **Tests.** `tests/test_capsule_git_name.py` (47 tests). A recorder on the binding's subprocess call sees the git a mint starts and sees none while a capsule is re-run: an ordinary capsule, one minted inside a repository with its receipt committed, the committed capsule of 7.50.0 (which is re-run twice), the ferry log's re-run, and four threads verifying while another mints. `capsule create` starts none for its own check. The names refused (one for each of the 16 code points HFS+ drops) and the names left alone; create refuses before it reads a file. The corpus audit's re-run is inside the same block and has no test of its own.
+
+### `styxx publish`, `compare-agents`, `claim` and the stream name no host by default: their defaults pointed at a domain that is parked (2026-11-12)
+
+An audit of the published 8.0.0 files on 2026-11-12 found that four commands default to hosts under `darkflobi.com`, and that every name under that domain answered that day from a domain-parking service (`Server: Parking/1.0`), not from a lab server. Nothing here is released; 8.0.0 and the releases before it keep the defaults.
+
+- **What 8.0.0 and earlier do.** `styxx publish --name X` POSTs the agent name with its personality, fingerprint, weather, mood, streak and log counts (no prompt or response text) to `fathom.darkflobi.com`, and prints `published` for any 2xx reply whatever its body. `styxx compare-agents` reads the same host's page, fails to parse it, and reports a leaderboard with no agents on it. `styxx claim` and the `STYXX_STREAM=on` feed name `live.darkflobi.com`, whose TLS handshake failed that day, so a POST to it could not complete. The publish default entered with the command (commit `e45bb432`, 2026-04-12). On those versions three things turn the feed on: `autoboot` running with `STYXX_STREAM` set to `on`, `1`, `true`, `yes` or `public` (the variable is read only there, and a set `STYXX_AGENT_NAME` runs `autoboot` at import), a call of `autoboot(stream=True)`, and a direct call of `styxx.stream.enable()`. Each then tries to POST every vitals packet, with the agent's stream key in a header, to that relay. That includes a name claimed with `--relay` on a relay of the user's own: the claim command of those versions prints a next step that names no relay, so the feed goes to the default relay with the key the user's relay issued. That host's failed handshake is the only thing that stopped it on the day it was looked at. **On 8.0.0 or earlier, do not run `styxx publish` without `--endpoint`, and unset `STYXX_STREAM` or set `STYXX_STREAM_RELAY` to a relay you run.**
+- **Not tested.** No POST was sent to the parked host, so what `styxx publish` prints against it is read from the code and from a local stand-in that answers 200 with a web page, not observed. When the domain began to answer from the parking service was not established; the audit saw it on 2026-11-12.
+- **`styxx.publish`.** There is no default endpoint: `publish(name)` with none collects nothing, sends nothing, prints why and returns `None`, and `styxx publish --name X` exits 1. An endpoint that is not an http or https URL with a host, or has a space, a control character, a user name or a password inside it, is refused the same way, before anything is collected. On 8.0.0 an endpoint with no scheme and no colon in it (`myhost.invalid/api`) ended in a traceback; one with no scheme and a port (`localhost:8000/api`) printed `publish failed`, and the other forms printed `publish failed` or went on to try a connection. Spaces around an endpoint are dropped, as urllib drops them: 8.0.0 published to an endpoint given with a line end after it, and so does this change. urllib also unwraps the forms `<URL>` and `URL:...`, so 8.0.0 sent to those too; they are refused now, with a message that shows the value. (An earlier commit of this change refused such an endpoint, and this entry then said the refused forms "used to end in a traceback", which was true only of the form with no scheme and no colon; this entry's own sentence said "no scheme" until a second review of the merged change ran the form with a port. A second session's review caught both.) A 2xx reply whose body is not a JSON object is no longer counted as published: the function says the payload was sent and the reply was not an acknowledgement, and returns `None`. A reply that is a JSON object is published, as before.
+- **`styxx.compare`.** `compare_agents` has no default `api_url`: with none it fetches nothing and says so. A URL that does not answer, or whose answer is not a JSON object with an `agents` list, is reported as a leaderboard that could not be read. `AgentComparison` has a new field `status` (`ok`, `empty`, `unreadable`, `no_url`, `no_fingerprint`), and `render()` prints its publish hint only for a leaderboard that was read and is empty; until now it printed the hint for every result with no agents, a parked page among them. `styxx compare-agents` takes `--api-url`. A fingerprint value that no float holds, that is not finite, or that is larger than 1e100 in size (an integer of 400 digits, `NaN`, `Infinity`, a finite `1e200`) is not a vector, and the agent that carries it is left out: a leaderboard whose only agent carries one reads as having no agent with a fingerprint (`status` is `empty`). On 8.0.0 the integer ended the comparison in a traceback and the others came out as a population mean (the `1e200` case was run by a second review of the merged change, not by this one).
+- **`styxx.stream`.** `DEFAULT_RELAY` and `DEFAULT_DASHBOARD_BASE` are `None`. `claim_agent` raises `ClaimError` when no relay is named (`relay=`, `--relay` or `STYXX_STREAM_RELAY`), and `styxx claim` says so before it prints any step; after a claim it prints the `STYXX_STREAM_RELAY=` line the agent needs, since `autoboot(stream=True)` alone no longer finds a relay. `enable()` returns `False` and sends nothing with no relay; a call that names none while the emitter is already on keeps the relay in use. `autoboot` says the feed is off and why. `dashboard_url` returns an empty string unless `STYXX_DASHBOARD_BASE` is set, and `styxx feed` then exits 1 with the reason. `styxx feed` with no name claimed names `styxx claim NAME --relay URL`, since the command it used to name exits 1 unless a relay is named in the environment. `claim_agent` stores nothing unless the relay's reply is a JSON object that carries the name styxx sent and a key that is a string of at most 512 characters, and it keeps a dashboard address from the relay only if that is an http or https URL of at most 2,048 characters with no control or format character in it. On 8.0.0 a reply with a list or a null there was stored or ended in a traceback, a reply that named another agent overwrote that agent's key, and a reply nested deeper than the JSON reader goes ended in a traceback. A reply that is not JSON is reported as that, where it read "relay unreachable", and the line "the relay may be offline" is printed only where nothing answered. Text a relay chose (an error, a status line, an address) is printed with its control and format characters as escapes and cut to a fixed length (`styxx.stream.show`). A credentials file that is JSON and not an object is read as holding no credentials, where it ended `enable()`, a claim and `styxx feed` in a traceback. New names: `relay_url`, `claim_url`, `is_http_url`, `open_url`, `redirect_target`, `show` and `NO_RELAY` in `styxx.stream`.
+- **A second defect on the same road, found by review of this change.** The claim endpoint was built as `relay.rsplit("/", 1)[0] + "/claim"`. For a relay given as a bare origin (`https://host`) that is `https://claim`: the name was POSTed to a host called `claim`, not to the relay. The old default had a path, so the default never took that road; a relay the caller names can, and naming one is now the only way in. `claim_url` builds the endpoint on the relay's own host and refuses anything that is not an http or https URL with a host. The relay URL itself is where the vitals are POSTed, so the `--relay` help and the next step the command prints now say that it is the ingest endpoint (for example `https://host/ingest`) and that the claim goes to `/claim` beside it.
+- **A third defect on the same road, found by a second session's review of this change: redirects.** The same in 8.0.0. urllib answers a 301, 302 or 303 reply to a POST by sending a GET to the address the reply names, with the headers of the POST and without its body. So when a relay answered that way, the stream key (`X-Styxx-Key`) went to the other address on every packet, the vitals did not, and the 2xx that came back counted as delivered: no backoff and no sign. `publish` printed the other address's reply as the endpoint's, and `claim` stored the name and the key the other address gave. The host that redirects already holds the key, so this matters where that host is not the relay the user meant or sits in front of it: a redirect from http to https or to another host name, a portal, or an https relay that redirects to http, where the key then travels in clear text (that last case is from the review's run and was not rerun here). Run here on 2026-11-12 with two servers on 127.0.0.1: under the published 8.0.0 files and under the earlier commit of this change, the second server received a GET carrying the key for 3 of 3 of those codes; now it receives nothing for 301, 302, 303, 307 and 308. No redirect is followed by `styxx.stream`, `styxx.publish` or `styxx.compare` (`styxx.stream.open_url`): a 301, 302, 303, 307 or 308 reply is counted as a failed post, claim, publish or leaderboard read, and the message names the address the reply pointed to, quoted, with control characters as escapes, cut to 200 characters. The address is not parsed, so one urllib cannot parse is named like any other (the stock handler raised on it before it was asked anything, and the stream then said nothing). The other 3xx codes are HTTP errors, as before. The stream raises a warning that names the relay and the address and never the key; Python shows one text once per place under its default filters. What this costs: it also refuses a redirect a deployment makes on purpose. 8.0.0 followed one by sending a GET without the body, which served a relay that had already acted on the POST (post, redirect, get): a claim against such a relay worked on 8.0.0 and fails now. styxx cannot tell whether such a relay took the name or the packet, so its messages say only that it read no reply and stored no key. Where the redirect leads to the address that does the work, name that address. Two more things follow from leaving `urlopen`. An opener a program installed with `urllib.request.install_opener` is not used by these calls; proxy settings from the environment or the system are read as before, once in a process, and certificates are checked as before. That takes one choice away from a program: where it had installed an opener with proxies switched off (`ProxyHandler({})`) and the environment names a proxy, 8.0.0 went direct and these calls now go through that proxy, the stream key with them (a second review of the merged change showed it with a proxy on the loopback). urllib reads `NO_PROXY` for these calls as for any other; that way of keeping them off a proxy was not run here. And a test or a program that replaced `urllib.request.urlopen` to stand in for these calls stands in for nothing now: `styxx.stream.open_url` is the one function to replace. Calls that still follow a redirect, as urllib does, and are not changed here: `styxx.clock`, the Wikipedia lookups, the notify webhooks, and the diff gate's request for a pull request, which carries the caller's GitHub token when one is set (a review's run under a guard: 5 of 5 codes followed).
+- **Links.** `styxx.__url__` and `styxx.community.HOMEPAGE` are the repository, as `pyproject.toml` has named the homepage since 8.0.0. The links to the same domain in the agent card, the share card image, the compliance report footer, the dashboard page, the `styxx serve` page and the profile page name the repository or the lab's GitHub page, and three docstrings and one warning in `styxx.adapters` stop sending the reader there. Outside the package: `openapi/styxx-v1.yaml` (the contact URL, and the server entry on that domain is removed), `.well-known/agent-card.json` (three URLs), `docs/agents/peer-recommendation.md`, `packages/styxx-js/package.json` (homepage), `submissions/README.md`, and three lines of `docs/REFERENCE.md`. The README's `playground` row says the playground is offline.
+- **Left as they are.** `styxx.provenance.SCHEMA_URI` and the four `$id` values in `styxx.schema` are on the same domain. They name documents and the package does not fetch them; changing an identifier changes what it identifies, so that is a separate decision. The relay stored beside a claimed name in the credentials file was never read by `enable()` and still is not. Outside the package, 44 other tracked files still name the domain (`git grep -l -i "darkflobi\.com"`, leaving out `papers`, `zenodo`, `scratch`, `drafts`, `release`, `benchmarks`, `docs/token`, `tests`, `styxx` and this file): outreach and chart scripts under `scripts/`, examples, the browser extension under `packages/styxx-scope`, `telescope/`, `submissions/`, one script under `demo/`, one page under `docs/research/`, and two files under `.github/`, one of them the issue-template link to the playground. Other calls contact a service by design and are not changed: `styxx.clock` reads two public Solana RPC hosts; `styxx.guardrail.entity_verify` queries Wikipedia, and it is on by default in `styxx.trust` and `styxx.guardrail.check`, so the names found in the text they check are sent there unless `use_entity_verify=False`; the diff gate fetches a pull request the caller names; `styxx d-axis` with no model named asks the Hugging Face hub for its default model, and the other model commands download the model they are given; the pages `styxx.dashboard` and the profile page write load fonts from Google Fonts in the browser that opens them. A second session's review, under a socket trap, also recorded `styxx gate` and `styxx audit-claim` calling the Anthropic and OpenAI APIs when a key is in the environment (its run, not rerun here). Also not changed, and the same in 8.0.0: the key stored for a claimed name is sent to whichever relay is named, not only to the relay that issued it; `compare_agents(api_url=...)` took any URL scheme urllib opens in 8.0.0 too, and the new `--api-url` option passes one through from the command line, a `file:` URL among them, and exits 0 whatever it could read; each timeout bounds one read and not the whole call, and a reply of any size is read whole; `enable()` returns `True` for some relays urllib cannot send to (a path with a character outside ASCII).
+- **Tests.** `tests/test_publish_claim_stream_defaults.py` (174 tests). Most replace `urllib.request.OpenerDirector.open`, the method both `urlopen` and the package's opener end in, with a recorder and assert on what it recorded; seven run `autoboot` in a fresh interpreter, with a credentials file that holds a relay, and record every connection attempt. A recorder at that level cannot see a redirect, which is how the redirect defect passed the earlier 77 tests. The redirect tests run the real urllib against two servers on 127.0.0.1 that the file starts, with proxies switched off, and read what each server received and how many connections it took: for an address on another port, under another host name, with https, a relative one, and one urllib cannot parse. An earlier version of the file used a guard that raised, and several of the functions catch every exception: a review put a default host or a link on the domain back eight ways and seven went unseen. Against the file as it is now, 81 single changes that put a default host, a link on the domain, a followed redirect or one of the other old behaviours back each make at least one test fail (run on 2026-11-12 on a copy of the tree; the lists are in the pull request). That set is not closed. Two reviews made 80 single changes of their own against earlier states of the file, and 34 left every test passing; tests were added for those that are defects, and two things are known to be still unseen: a link to the domain assembled from parts is not found by the text scan, and no test reads what `autoboot` reports when the emitter is already on. Two existing tests changed with their subject: `tests/test_0_6_0.py::test_compare_agents_with_population` names a leaderboard URL, and `tests/test_public_surface.py::test_stream_smoke` sets `STYXX_DASHBOARD_BASE`.
+- **A request that left a test run.** `tests/test_publish.py` has three tests that stood in for `urllib.request.urlopen` and named `example.com`. A commit of this change that was never pushed moved `publish` off `urlopen` and left those tests as they were, and one run of the whole suite on one machine, on 2026-11-12, sent their payload to that host three times; it answered HTTP 405. The payload was what `styxx publish` sends, built from that machine's own log under the name `test-agent`: rates, vectors, counts and generated sentences about activity, and no account name, path, prompt or response text (rebuilt offline twice, by two sessions; it was not captured). The tests stand in for `styxx.stream.open_url` now, name a host that cannot resolve, and the file fails any test that reaches urllib. The suite as a whole still reads the data folder of the machine it runs on and has no guard on its sockets; a temporary data folder and a guard for every test file are left for their own change. The whole suite was then run on the repaired tree behind a guard that refuses every connection and name lookup outside the loopback (one Windows machine, CPython 3.12): 10,309 passed, 27 skipped, 6 expected failures, 9 failed. None of the nine is on the road of this change. Six are model tests that ran out of page file while other runs loaded the machine, and they pass when run alone. Two are model tests that need the Hugging Face hub and get one score for both of their inputs without it; they passed in the run without the guard. One reads that machine's own install metadata. The guard refused 242 attempts, each a lookup of `huggingface.co` from seven older test files; none came from the commands of this entry.
+- **What only the operator can do.** The domain's DNS is the one repair that reaches every version already on PyPI. A security advisory is the operator's decision.
+
+### `capsule verify` no longer fails an intact capsule for being issued before the numeral reader v2, as 8.0.0 does; one where the two readers disagree on a field a row carries, on the verdict or on a count still fails (2026-11-12)
+
+The same audit found that `python -m styxx.capsule verify` in 8.0.0 exits 1 with `uncovered_policy not reproduced` on an intact v0.1 capsule minted by 7.50.0. This is a third thing that worked on 7.50.0 and breaks on 8.0.0; the [8.0.0] summary names two. Not released. What the change restores is the capsules for which the two readers agree on every field the rows carry, on the verdict and on the counts. An older capsule with a number the reader v2 reads and the earlier reader did not (a made-up `$99.9k`) fails under 8.0.0's reader by that reader's design, and still fails here. Not restored either, and the command at the end of this entry does not help them: intact older capsules that 7.50.0 itself fails. A second session's review of this change met three kinds among the capsules it minted with the four older releases (the page of 7.48.0 and 7.48.1 drawing a band in the wrong place after a control character or a character outside the basic plane, a file name in 8.3 short form with `~` in it, and one receipt given twice); its files are not committed.
+
+- **Cause.** The numeral reader v2 rewrote the certificate's `uncovered_policy` block (schema `styxx-oath/uncovered-band/v2`, a new note, more counted reasons), and layer 2 compares every certificate field whole. A certificate issued before the reader carries the earlier block and no `numeral_reader`, so it failed on a field that describes the reader, with no row moved. The block entered with 7.48.0 (`styxx/certify.py` at `v7.47.0` has none), so the capsules hit are those minted by 7.48.0, 7.48.1, 7.49.0 and 7.50.0. The census that cleared the reader compared nine certificate fields and not this one (`papers/closed-model-frontier/oath_v15_numeral_reader_census.py`, `COMPARED`), and no capsule committed before this change carried the field, so the sentence "12 of the 13 committed capsules verify as with the master off" in the reader's entry was true and could not show this.
+- **The change (`styxx/capsule.py`).** For a certificate that names no numeral reader, the installed certify is run a second time on the embedded bytes with the reader v2 off, in a private copy of the module (`_certify_before_reader_v2`). The policy block is accepted only if the whole certificate is, field for field and type for type, what that earlier reader issues (`_issued_by_the_earlier_reader`). Every field but the policy block must also equal what the installed reader issues, as before. So an edited or retyped block fails; the earlier block beside a `numeral_reader` block fails; a certificate of the installed certify with its reader block removed fails as edited; a certificate of the reader v2 dressed as an older one fails when a row of it is the reader v2's (a `$99.9k` row with its `magnitude`); and a row the two readers disagree on still fails, with the advisory that names the two readers. `capsule create` keeps a capsule only if it verifies, so it mints from such a certificate again when no row moves. `styxx/certify.py` is not touched, so the issuer hash of new certificates does not move.
+- **A second failure of the same kind, found by a second session's review of this change.** The reader v2 adds a key to some ledger rows (`ellipsis`, `magnitude`, `sign_form`). Where it adds the key and moves nothing else of the row (a numeral directly before the one-character ellipsis, U+2026, on a spec, historical or notation line), 8.0.0 printed on an intact capsule of 7.49.0 or 7.50.0, beside the policy line, "no styxx minted this page around it". That sentence was false: those releases minted that page. With the policy block repaired it was the one failure left, while the same certificate around the page 7.48.0 and 7.48.1 rendered verified, so the page decided the verdict. The rule now does not ask which page carries the certificate, and it has three cases. (a) A certificate whose every carried field, apart from the two its minter states (`verifier_sha256`, `receipt_binding`), is what the installed certify issues with the reader v2 off, and that does not name the installed `certify.py` as its issuer, is the earlier reader's own. That reader never wrote the key, so the key is listed NOT CHECKED and is no reason to fail or to refuse a mint. This covers a certificate issued before the band as well: 7.49.0 and 7.50.0 minted this page around certificates of 7.47.0, and a review of this change minted 10 such capsules that failed under 8.0.0 and under the earlier form of this rule. (b) A certificate that shows the reader v2 (it names a reader, or its policy block is that reader's) and lacks the key fails as edited, around either page: the reader that wrote the one wrote the other. Through 8.0.0 such a certificate verified around the older page with the key NOT CHECKED (a review built 24 such files, and 24 of 24 verified). (c) Where neither can be shown, the key is NOT CHECKED and a mint refusal as before; the page line then says that the certificate was not shown to be the earlier reader's, and no longer that no styxx minted the page. Every field a row carries is compared as before, so a row whose status the reader v2 moves (the same numeral on a plain line) still fails, with its row. A certificate that names the installed `certify.py` and lacks the key fails as edited, as it did. The advisory that names the two readers ended "A row the two readers disagree on is reported above" in 8.0.0, on capsules where nothing is reported and before the rows on those where something is. It says that a difference is listed below, as a problem or as NOT CHECKED, and names the flag that re-derives under the reader the certificate names, with the way to reach the module.
+- **A draft of this change was wrong, and review caught it before any commit.** The draft switched the installed module's reader flag off around the second run and restored it. Run on four threads, it verified a capsule with a made-up `$99.9k` in 35 of 48 tries where one thread fails it every time, failed intact capsules, and in one ordering left the flag off for the rest of the process (the review's runs; the 35 of 48 is a rerun here before the rework). It also accepted the policy block on its own, so a certificate of the reader v2 with its reader block deleted, the earlier block swapped in and another issuer named verified where 8.0.0 fails it. The change as it stands writes nothing shared and compares the whole certificate. On the same four-thread run it verified that capsule in 0 of 48 tries.
+- **What passes that no certify of the day issued.** For a document the two readers read alike, a certificate of the reader v2 with its reader block deleted, the earlier policy block swapped in and another issuer named is byte for byte the certificate the earlier reader issues. Nothing in the bytes tells it from one issued then, and it says of the document what the earlier reader says, so verify passes it, with `numeral_reader` listed as not checked and the advisory naming the two readers. A test pins this so that it is seen. The same holds where the two readers differ in a row key alone: with that key deleted as well, the certificate is again byte for byte the earlier reader's. One such file from a review's forgery work verifies now; its certificate equals the honest 7.50.0 capsule's in every field but the receipt binding, which is stated and not checked, and 7.50.0 verifies it too. In the same way, a certificate of the earlier reader with its band fields or its receipt binding deleted reads as one from before those fields, where the document has no uncovered span: the missing fields are listed NOT CHECKED by name, as for any older certificate. The words "no uncovered span" hold around the page `capsule create` writes today. Around the older page (before 2026-10-05), where the verdict is compared by its class and the badge carries no count of uncovered spans, such a certificate verifies for a document that has an uncovered span as well, and for one with a banded number added to it; 8.0.0 does the same. A NOT CHECKED line for the band or for the binding reads the same on a certificate that had the field deleted as on one issued before the field existed: the line cannot tell the two apart, so a reader who needs the band or the binding checked needs a certificate that carries them.
+- **Evidence.** `tests/fixtures/capsule_v01_minted_by_styxx_7_50_0.html` was minted on 2026-11-12 by the package unpacked from tag `v7.50.0` with its line ends as committed, outside any repository, from a one-line document and a three-leaf receipt; its certificate names the sha256 of the tag's own `styxx/certify.py`. Under 7.50.0 it verifies; under the 8.0.0 wheel from PyPI it fails with the one problem above; under this change it verifies. The same document was minted with the packages of tags `v7.48.0`, `v7.48.1`, `v7.49.0` and `v7.50.0` (run by hand on 2026-11-12, one document, no fixture committed for the three older ones): each capsule verifies under its own tag, fails under the PyPI 8.0.0 with that one problem, and verifies under this change. `tests/test_capsule_before_reader_v2.py` (42 tests) pins the fixture's payload digest and the cases above, a run on six threads among them, and the three cases of the row-key rule around both pages. Thirty-one single changes that break one of the rules (the block taken on the certificate's word, loose equality, the draft's flag switch, the draft's block-only comparison, the row-key allowance without its test, a reader v2 certificate with the key removed let through, the false sentence put back, and the rest) each make at least one of its tests fail. One more changes no verdict that was found: the policy block excused by the weaker of the two certificate tests, where every certificate on which the two differ fails on another line (by reading the code, not by a run). Run on 2026-11-12 on a copy of the tree; the lists are in the pull request. `tests/test_capsule*.py`, `tests/test_charon*.py` and `tests/test_research_capsule.py` pass (15 files, 727 tests, one Windows machine, CPython 3.12). The row-key rule was run on 11,310 capsule files and compared with the commit before it (`8c5d8d35`): the repository's 13 committed capsules, 82 more of the lab's own, and 11,215 from the work of the two reviews, not committed (8,859 from the folders of intact capsules they minted with the four older releases, and 2,356 from their forgery work, forged and intact). No file in the folders of intact capsules moved from pass to fail, and no file raised an error. 753 files moved from fail to pass, and each had failed with that one false sentence over a row key and nothing else: 638 in the folders of intact capsules and 115 in the forgery work. Of the 115, 98 verify under 7.50.0 too. The other 17 are certificates with the receipt binding or the band removed that still name the `certify.py` of the 7.50.0 copy they were made with, which 7.50.0 fails by its rule for a named issuer and takes under any other stated issuer (the case at the end of the bullet above). 106 files moved from pass to fail: all forged, all around the older page, each with the one line of case (b). Over a row key of the reader v2 the false sentence was printed on 1,758 of the files before and on none after; 1,005 of those still fail, on their other lines. The 103 files that are v0.2 or sworn capsules, or no capsule, have the same verdict and the same lines before and after.
+- **Not tested.** Sworn and v0.2 capsules do not pass through this comparison and were not changed. A capsule minted inside a git repository by an older release was not minted here; a second session's review minted such capsules, with one and two receipts and with CRLF documents, they are among the 11,310 files above, and it reports that none of those conditions moved a verdict. Under the shipped flags the reader v2 was not seen to add `magnitude` or `sign_form` to a row without moving the row's value (a review's run on 4,000 random documents), so the row-key rule is exercised on `ellipsis` alone. A certificate of the certify of tag `v7.47.0` was not issued here: the test builds one by removing the later fields from an earlier-reader certificate, and the 26 capsules that the two reviewers of that review minted with 7.49.0 and 7.50.0 around certificates of tag `v7.47.0` are in the run above: 22 verify now, 18 of them failed under the commit before, and 4 still fail (the reviewers' two `plain` cases, under each of the two releases), which a second review of the merged change reads as the disagreement this entry means to fail; this entry's author did not re-derive that for the four. (This sentence said "the 18 capsules" and gave no total until that review counted them.) Linux, macOS and other Pythons, until CI runs.
+- **Not changed.** A capsule minted by 8.0.0 prints `pip install "styxx>=7.49.0"` as the way to verify it, and 7.50.0 fails such a capsule (it cannot reproduce `numeral_reader`); a fresh install gets a release that verifies it, and a reader who already has 7.49.0 or 7.50.0 does not. Raising that floor changes the page every new capsule carries, so it is left for its own change. A certificate that names no reader and carries the reader v2's block verifies with the reader block not checked, as under 8.0.0, when no row of it lacks a key of that reader; a test pins that so it is seen. While `styxx/_version.py` on main says 8.0.0, a capsule that `capsule create` mints on main from an older certificate states 8.0.0 as its minter, and the 8.0.0 on PyPI fails it; that ends when the version moves.
+- **To verify a capsule under the reader that issued it** (any older capsule until a release carries this change, and after that one on which the two readers disagree): `python -c "import sys, styxx.certify as c, styxx.capsule as k; c.V15_READER_V2 = False; sys.exit(k.main(['verify', 'this_file.html']))"`. On the fixture this prints `VERIFIED` and exits 0 under 8.0.0. Use it in a process that does nothing else: it switches the reader for the whole process.
+
+### styxx 8.0.0 audited after release: errata to [8.0.0], and corrections on main (2026-11-12)
+
+On 2026-11-12 an audit read the published 8.0.0 wheel and sdist against the tag, the installed package, the 7.50.0 to 8.0.0 diff, the text written at the cut, and the public pages. This entry lists what it found wrong in the release's own text. Released text stays as published, and each correction is dated. The wheel, the sdist and the PyPI page cannot change, so corrections to them land in the next release. The two defects in code have their own entries above.
+
+**Errata to [8.0.0].** The GitHub release notes carry each of these under "Found after release (added 2026-11-12)".
+- **The summary says two changes break code that worked on 7.50.0. There are three.** The third is the capsule failure in the entry above. The README's install paragraph said the same and is corrected on main. A further case, by the design of 8.0.0's diff gate changes (#174, #175), whose entry says only that no committed capsule is touched: an intact v0.2 capsule minted by an older release whose summary makes an `only_touches` claim the gate now reads differently fails under 8.0.0. A capsule of 7.50.0 fails with INSTRUMENT SKEW, and the line names the release to install. A capsule of 7.48.0, 7.48.1 or 7.49.0 records no build: it fails with the gate lines alone, and its advisory says the failure cannot be told apart from skew or an edit. One such capsule of a second session's review, minted by the code of tag `v7.50.0` with the prefix `src/../docs/.`, was run here: it verifies under 7.50.0 and fails with the SKEW line under the published 8.0.0 and under this branch (the review reports 16 of 60 intact v0.2 capsules of the four older releases, 4 of the one kind and 12 of the other; its files are not committed).
+- **The conformance entry says the version stamp moves every vector's id. It does not.** It moved 15 of 3,620 ids in `conformance/sworn` and 13 of 52 in `receipt_v2`, the vectors whose inputs carry an issued receipt; 3,605 and 39 ids are the same before and after, and 17 of the 24 vector files are byte for byte the same (counted from the ids at `b33b3a79` and at `8f3fb4ac`, the commits before and after the regeneration). The digests and counts in that entry stand. The 7.50.0 entry carries the same sentence and was not counted.
+- **The summary says `allow_position0=True` marks the result, and names the chat template as one way on, for all eight guarded functions.** `DAxisScorer.score_single` returns a bare float, so nothing is marked there, and it takes token ids, so it has no chat-template option. The position-0 entry further down says so; the summary does not.
+- **The section has 33 level-3 headings for 32 entries.** The cut demoted each `[Unreleased]` heading by one level and left the sub-heading `### Changed` of the README entry at the level of the entries, so that entry reads as an empty one followed by an entry named "Changed". A count of the section's `###` lines gives 33.
+- **The entry on the material removed on 2026-11-10 lists the files where such text remains and leaves one out:** `styxx/research_capsule.py`, which reads a constant of `styxx.clock` and carries the same kind of text as `styxx/beacon.py`.
+- **The PyPI page of 8.0.0.** Its 89 version-pinned links name tag `v7.50.0` (stated in the follow-ups entry below). Not stated there: its `changelog` row opens a `CHANGELOG.md` with no 8.0.0 section, so a reader who follows it does not see what breaks, and its `playground` row links to the parked host of the entry above.
+
+**Corrected on main.**
+- `README.md`: the install paragraph names the third break and the publish default; the sentence after the three demos no longer says "one from each layer" (the table of layers was removed when 8.0.0 rewrote the top of the README); the `playground` row says the playground is offline; the telemetry line of the last block said "all on your machine by default", which the Wikipedia lookups and model downloads named in the entry above make false; it now names those two, and the other calls that reach a service are listed in that entry. No line is added or removed.
+- `CITATION.cff`: the comment above `identifiers` said the concept DOI always resolves to the latest software release. With `version` 8.0.0 that is false: it resolves to the latest version deposited on Zenodo, which is 7.50.0 (10.5281/zenodo.23594959). The comment says that now, by version: it names no DOI, since `zenodo/MANIFEST.json` records that no citation surface names that version's DOI (an earlier commit of this change put the DOI in the comment and left the manifest saying so). No field changed and no line was added.
+- The repository's About link pointed at `styxx-org.netlify.app`, which answers 404 and which 8.0.0 removed from `pyproject.toml`, `CITATION.cff` and the README. It is cleared (2026-11-12).
+- The release notes of 8.0.0 said no install into a clean environment had been run, described the entries as "kept whole below", and repeated the conformance title. Corrected 2026-11-12; the notes also carry the two defects above.
+
+**Not in this change.** `SECURITY.md` lists 7.x as the supported line and has no 8.x row; which lines get security fixes is the operator's policy to state. `Position0Error` and the two warnings can be imported only from `styxx._position0`. `styxx.certify`, `styxx.seal` and `styxx.agent_card` are public functions that share a name with a submodule the package does not load at import, so importing the submodule (as `python -m styxx.capsule` does for `certify`) replaces the function with the module for the rest of that process. `web/gate/README.md` still says PATH-2a is not yet released and speaks of 7.48.0 as not yet shipped. The sdist ships its test files without `tests/conftest.py`, the helper modules and the fixtures, so the suite cannot be collected from it. A Zenodo version of 8.0.0 and any announcement are the operator's.
+
+### `CITATION.cff` and the README's version-pinned links follow the 8.0.0 release
+
+- **`CITATION.cff`:** `version` 8.0.0 and `date-released` 2026-11-11, the day the `v8.0.0` tag was pushed and PyPI records the upload (wheel uploaded 2026-11-11T20:05:41Z, per PyPI's JSON for the release). The `identifiers` entry, which names 7.48.0's version DOI beside the concept DOI, is not changed: 8.0.0 has no Zenodo record yet, and whether to deposit one is the operator's decision.
+- **`README.md`:** the 89 links that were pinned to the `v7.50.0` tag now name `v8.0.0`. Each of the 65 paths they name was checked with `git cat-file -e v8.0.0:<path>` before the change, and every one exists at the tag. No other text changed and no line was added or removed, so the README line numbers in `zenodo/MANIFEST.json` stand. The PyPI page of 8.0.0 keeps the `v7.50.0` links: it is frozen at upload and is superseded by the next release, not edited.
+- **Not in this change:** a Zenodo version of 8.0.0, the manifest's latest-version note for the software concept (it still names 7.50.0's record, which stays true until a new record exists), and any announcement.
+
+## [8.0.0] — 2026-11-11 — `styxx.token` is removed, and the guarded functions raise `Position0Error` where they used to read position 0 of a one-token input; the June 2026 geometry result is corrected, and version 2 of the geometry axis is `styxx.mind_geometry`
+
+A major release, because two changes break code that worked on 7.50.0. **What breaks.** (1) `styxx.token` is gone: `import styxx.token` and `python -m styxx.token <wallet>` fail with `ModuleNotFoundError`, and its names (`Tier`, `TIERS`, `tier_for_balance`, `get_balance`, `get_tier`, `STYXX_MINT`, `DEFAULT_RPC`) have no replacement. No other module in the package imported it. (2) `StyxxProbe.predict_before_generation`, `StyxxProbe.gate`, `stream_with_risk`, `detect_hallucination`, `hallucination_verdict`, `Program.run`, `generate_safe` and `DAxisScorer.score_single` raise `Position0Error` when the prefill is one token long and that token is not the tokenizer's start token, where 7.50.0 returned a number. To get a reading, use the chat template, pass two or more tokens, or pass `allow_position0=True`, which takes the reading, emits a `Position0Warning` and marks the result. **What does not change.** `styxx.mind.geometry_citizenship` is byte for byte as in 7.50.0 and still scores under the withdrawn June convention, so it still gives the faulty number (Qwen2.5-0.5B gets 0.1833 where the corrected measurement gives 0.904, `papers/real-convergence/ERRATUM_real_convergence_2026_11_10.md`); version 2 of the geometry axis is `styxx.mind_geometry.geometry_citizenship`. Also in this release: the correction of the June 2026 geometry result and the withdrawal of its headline 0.258; the project links that pointed at two offline sites; a new first screen for the README; a browser notebook for the rerun; and what else merged on `main` after 7.50.0. Upgrade with `pip install -U styxx==8.0.0`. The project links on the PyPI page change with this release; earlier PyPI pages are superseded, not edited. The entries headed `[Unreleased]` until this cut are kept whole below, in the order this file carried them; entries written at this cut say so in their opening line.
+
+### conformance/sworn regenerated for 8.0.0: the version stamp moves every vector's id and no expected outcome
+
+Written at this cut. The sworn receipt digest covers `verifier.styxx_version`, so the bump to 8.0.0 gives every committed conformance vector a new id. `conformance/sworn/gen_vectors.py --check` reproduced both committed sets at 7.50.0 before the bump (`sworn`: `set_sha256` `2427e1066b16d8b0c60afc8307dbd64b198427af3ec796eaa9dd94a0c0e17d1e`; `receipt_v2`: `801bd62547ccb53ee68ab358e76c684f032eb742af88d8f01d0c7a96ca0ef793`), and both were regenerated at 8.0.0 afterwards, each regenerating to its own digest under `--check` and replaying under `--replay`: `sworn` 3,620 vectors, 3,981 blobs, 3 skipped, verdicts `WITHHELD`, `set_sha256` `a58f8f9c3aa9ecffd9b3f0bd705ce8035d530c1a68ee64a1c1ee6fd248a5d250`; `receipt_v2` 52 vectors, 92 blobs, 0 skipped, `set_sha256` `dcb9da429412f46fa7f5aab0e6d3a96b8b95cc2ff826028eba8f55b0fca4135a`. The vector, blob and skip counts are the same at both versions. One machine (Windows, CPython 3.12).
+
+### README: a new first screen, written for a stranger arriving after the correction of 2026-11-10 (2026-11-11)
+
+### Changed
+
+- `README.md` lines 1 to 54, everything above the `### VERIFY` heading, are replaced. Gone: the ASCII banner and its motto, the "one idea, three layers" table, the paragraph "What the refusals cost us, in one day (2026-08-06)", and the two Zenodo DOI badges (both DOIs stay in the links table at the foot of the README, with their labels). In their place, in this order: one sentence on what styxx is; four commands that run offline from a clone of main (the diffgate demo, `papers/real-convergence/reproduce.py`, `python -m styxx.mind_geometry geometry`, `python -m styxx.sworn check` on the tranche A receipt), each with what it does and does not show; what failed (EXTERNAL-1 with the sentence its preregistration binds the lab to print, the panel's weaker blinding and the lab's own harness fault, V14, `only_touches`, the June geometry headline 0.258 withdrawn on 2026-11-10 with its erratum, and `styxx/mind.py` still carrying the June function under its lock tables); how to check the lab (outside reruns: 0, issue 254, `REPLICATIONS.md`, `rerun_ungated.py`); and install and status (PyPI's 7.50.0 predates the changes of 2026-11-10; main is ahead and still reports 7.50.0).
+- The new top is 54 lines, as the old one was, so `### VERIFY` stays on line 55 and nothing from line 55 down changed, byte for byte. Every number on the new screen links to the committed file it comes from.
+- `zenodo/MANIFEST.json`: the `cited_in` entries `README.md:20` and `README.md:21` (the two dropped badges) are removed. The links-table rows did not move, so `README.md:504` to `README.md:507` stand.
+
+### a browser notebook to rerun the start-of-input correction (2026-11-11)
+
+- **New `papers/real-convergence/artifact_2026_11_10/rerun_ungated.ipynb`, and one row for it in that folder's `README.md`.** No package code changes.
+- **What it does.** It makes sure `transformers` is installed, downloads `rerun_ungated.py` from commit `4bbe4b3e27aaa5bc429a058ca7b788ef5b8e9b4f` of main (the commit that holds the published file), prints its sha256 and whether it matches `39cabff71dc98c511c8653ab797be8a4634458b4b6c2dbb22f8696e03853d92c`, prints the machine and the torch and transformers versions, and runs the script with `--cpu` on Qwen2.5-0.5B-Instruct. Its last cell asks for the whole output on issue 254, a NO as much as a YES. The notebook has no outputs saved in it.
+- **Why.** Outside reruns of the lab's correction stand at 0 (`ERRATUM_real_convergence_2026_11_10.md`), and until now a rerun needed a local Python install. The notebook opens in Google Colab from `https://colab.research.google.com/github/fathom-lab/styxx/blob/main/papers/real-convergence/artifact_2026_11_10/rerun_ungated.ipynb`.
+- **Not shown.** The lab has not run this notebook on Colab, so whether it runs there unchanged, and how long it takes, is not known. It was written after the two sealed tests and is not part of them. The script it runs is unchanged.
+
+### styxx.mind_geometry: version 2 of the geometry axis refuses arrays dominated by one direction (2026-11-10)
+
+- **New `styxx/mind_geometry.py` (with its own `__all__` and command line); new `papers/mind-instrument/anchors_v2_2026_11_10.npz`, `build_anchors_v2.py`, `ANCHORS_V2_SHA256SUMS.txt`, `NOTE_geometry_axis_v2_2026_11_10.md` and `CENSUS_start_token_exposure_2026_11_10.md` in the same folder; new `tests/test_mind_geometry_v2.py`. `styxx/mind.py` is not changed.** Dated 2026-11-10.
+- **What was wrong.** The geometry axis of `styxx.mind` averaged 8 templates, and template 0 is the bare word. In tokenizers that add no start token (Qwen2.5, Phi-3.5, GPT-2, Pythia) a one-token word then sits alone at position 0. Qwen2.5 and Phi-3.5 carry a very large activation there (measured in the erratum; for GPT-2 and Pythia it was not measured), and the average is then that one state and little else. In 3 of the 6 stored anchors (Qwen2.5-1.5B, Qwen2.5-3B, Phi-3.5-mini) one direction held 0.9532 to 0.9971 of the variance across the 96 concepts, and in all 4 arrays of `papers/mind-instrument/atlas_live_reps.npz` 0.8161 to 0.9896. Scored as documented, Qwen2.5-0.5B got 0.1833. The correction of the June result is `papers/real-convergence/ERRATUM_real_convergence_2026_11_10.md`.
+- **What is new.** In `styxx.mind_geometry`: `TEMPLATES_V2` (the 8 templates of `styxx.mind.TEMPLATES` without the bare word), `dominant_direction_share`, `DOMINANT_SHARE_REFUSE = 0.5`, `start_token_exposure` (counts the inputs that would sit alone at position 0, for any text-to-ids callable), `within_category_null` (partial-lexical RSA with the candidate's rows shuffled inside their category, ported from the sealed scorer `score_v2.py`), and `geometry_citizenship` with `convention` (default `"v2"`), `allow_dominant` and `null_perms`. Under `"v2"` a candidate with a share at or above 0.5 gets `status` `REFUSED` and no number, an anchor at or above 0.5 is left out of the mean and listed with its share, values are not rounded, and every output carries the shares, the threshold, the number of anchors used and a fixed sentence saying that most of the agreement on this battery is category structure. `convention="june"` calls `styxx.mind.geometry_citizenship` unchanged and adds that the convention is withdrawn. New anchors with the bare template dropped for five of the six anchor models; gemma-2-2b has none, as it was not re-extracted. Command line: `python -m styxx.mind_geometry geometry --anchors FILE` prints every share.
+- **Why `styxx/mind.py` stays as it was.** `styxx.mind.geometry_citizenship` is the withdrawn June convention and stays byte for byte as at commit `4bbe4b3e`, because two lock tables pin the sha256 of `styxx/mind.py` (section 14 of the tests-pass-ci preregistration, read by `papers/tests-pass-ci/collect/tpc_score.py`, and the darkflobi gate, `papers/darkflobi-gate/score.py`). Changing that file would need a dated amendment to the tests-pass-ci lock table, and this change is not the place for one. So its default, its command line and its docstring (which still says "confirmed out-of-sample" and "pre-registered") are unchanged, and the scripts that call it (`papers/mind-instrument/run_atlas_v0.py`, `run_anatomy_v0.py`, `validate_mind_v0.py`, and `papers/real-convergence/artifact_2026_11_10/mind_axis_check.py`) still get the June numbers when re-run. To score under version 2, call `styxx.mind_geometry.geometry_citizenship`.
+- **Measured, gate by gate (NOTE_geometry_axis_v2_2026_11_10.md).** The June convention equals `styxx.mind.geometry_citizenship` and commit `4bbe4b3e` for 10 of 10 candidates. The share is at or above 0.5 for the 7 arrays the gates name and below it for the 3 other June anchors and the 5 new ones (0.0758 to 0.0977). Against the sealed scorer's table, the 10 pairs of the new anchors differ by at most 1.23e-9 (bar 1e-6) and the within-category null of the 8 cross-family pairs by at most 0.0022 (bar 0.02). With the bare template dropped from the candidate and the anchors, Qwen2.5-0.5B scores 0.9040, against a within-category null that leaves an excess of 0.2351 (from per-template states that are not in the repository). `tests/test_mind.py` passes unchanged, 10 of 10, and `tests/test_tests_pass_ci_collector_score.py` passes, 44 of 44.
+- **Not shown.** That 0.5 suits other model families (it was chosen after the shares were seen); that an array below it is free of every artifact, or one above it necessarily carries one; that a candidate built with the bare template is refused (at another layer, or after per-template normalization, it can fall below 0.5: two such arrays in `contextual_reps.npz` are at 0.1358 and 0.1369); that the new number measures fine-grained shared geometry (on fresh words, shuffling inside categories still gave 0.63 to 0.69 against 0.88 to 0.93); anything about gemma-2-2b under version 2. The Atlas of Minds and the anatomy findings in `papers/mind-instrument/` were computed with the old convention and are not re-validated by this change. One machine, Windows only; no outside review.
+
+### guard against reading position 0 of a one-token input, 2026-11-10
+
+- **Why.** In tokenizers that add no start token (Qwen2.5, Phi-3.5, GPT-2, Pythia), a one-token prefill puts that token alone at position 0, and models carry a very large activation there. A hidden state read at that position is mostly that activation, not a reading of the prompt. In the lab's sealed tests, the norm of that state was 159.7 times (Qwen2.5-1.5B), 43.4 times (Qwen2.5-3B) and 29.1 times (Phi-3.5-mini) its norm for the same words under each model's other seven prompt templates; for Llama-3.2-1B and Llama-3.2-3B, whose tokenizer adds a start token, the same ratio was 0.93 and 0.91 (`papers/real-convergence/ERRATUM_real_convergence_2026_11_10.md`). Those ratios were not measured again in this change.
+- **New module `styxx/_position0.py`** (standard library only): `Position0Error` (a `ValueError`), `Position0Warning` and `ChatTemplateFallbackWarning` (both `UserWarning`), `reads_position0(input_ids, tokenizer=None, *, bos_token_id=None)` and `check_position0(...)`. The check is true when the prefill is one token long and that token is not the tokenizer's start token; a tokenizer with no start-token id counts as adding none.
+- **Guarded functions.** `StyxxProbe.predict_before_generation` and `StyxxProbe.gate`; `stream_with_risk`, `detect_hallucination` and `hallucination_verdict` in `styxx.hallucination`; `Program.run` in `styxx.cogvm`; `generate_safe`; `DAxisScorer.score_single` in `styxx.d_axis`. Each checks its final prefill ids before any forward pass or generation, on every path, and each takes a new last parameter `allow_position0: bool = False`.
+- **Breaking, in one case only.** A call that used to return a number now raises `Position0Error` when the prefill is one token long and that token is not the start token, for example `apply_chat_template=False` with a one-word prompt on Qwen2.5, Phi-3.5, GPT-2 or Pythia. With the chat template, or a prefill of two or more tokens, every function returns what it returned before. `stream_with_risk` is a generator, so it raises when the caller starts iterating, before any forward pass.
+- **Ways on.** Use the chat template (`apply_chat_template=True`, the default), pass a prompt of two or more tokens, or pass `allow_position0=True`. Under `allow_position0=True` the reading is taken, a `Position0Warning` is emitted, and the result is marked where it has room: `ProbeVerdict`, `HallucinationVerdict`, `TokenReading`, `ProgramResult` and `SafeResponse` get a field `position0` that is `True`. The field is always left out of `repr` and equality, and appears in `as_dict()` only when it is `True`; `TokenReading` has no `as_dict()`. A `Position0Warning` names the line of the code that called into styxx, not a line inside styxx. In `detect_hallucination` with `on_detect="retry_with_suppression"`, each attempt reads the prefill again and emits its own warning. `score_single` returns a float, so the warning alone marks it.
+- **`generate_safe` no longer falls back silently.** When the chat template raises, it emits a `ChatTemplateFallbackWarning` naming the exception type, uses raw tokenization as before, and then applies the same check to the raw ids.
+- **`InterveneProbe.intervene_and_generate` marks unmeasured scores; it does not refuse.** It reads probe scores only on a prefill pass of two or more tokens. When that never happened (for example a one-token raw prompt), `original_score` and `patched_score` are a default of 0.5, not a measurement, and `flipped` is `False` by default. Such a result now has `scores_measured=False` (in `as_dict()` only when `False`), a sentence saying so in `note`, and a `Position0Warning`. The same applies when generation raised before its prefill pass, for a prompt of any length. A measured score of exactly 0.0 is still replaced by 0.5, as before; that is a separate quirk and is not changed here.
+- **`DAxisScorer.score_single`** refuses a one-element `input_ids` whose token is not the loaded tokenizer's start token. The start-token id comes from the loaded model's tokenizer, so the check runs after the model is loaded and before the forward pass.
+- **What is not shown.** No real model was run: the tests (`tests/test_position0_guard.py`) use small stand-in tokenizers and models and check where the guard fires and that no forward pass runs before it. Paths built on TransformerLens or circuit-tracer (`DAxisScorer.score_trajectory`, `styxx.guardian`, `styxx.kcs`) rely on those libraries adding a start token and are not guarded. Scripts outside the package are not changed. `styxx/steer.py` writes at position 0 on the raw path and reads nothing there; it is unchanged. `hallucination_verdict` still falls back silently to raw text when its chat template raises. Code that calls `dataclasses.asdict()` on these result objects, rather than `as_dict()`, now sees the new field.
+
+### front door: links to two offline sites replaced, 2026-11-10
+
+- **`pyproject.toml`, `CITATION.cff`, `README.md`.** The project links `Homepage`, `Documentation` and `Fathom Lab`, the `url` of the citation file and the site row of the README pointed at `styxx-org.netlify.app` and `fathomlab-io.netlify.app`. Both answered 404 on 2026-11-10. They now point at this repository, its README, the organisation page and the public ledger page, each of which answered 200 on the same day. No line was added to or removed from the README, so its DOI rows keep their line numbers.
+- **Not changed.** The package page on PyPI keeps the old links until the next release. Dated records that name the old sites are not edited. If the sites come back, the old links can be restored.
+
+### coin material removed from the repository, 2026-11-10
+
+- **What this is.** The repository carried material about a cryptocurrency coin tied to the project: a module in the package, a documents folder, holder tiers, payment terms for the bounty, launch copy and a community link. On 2026-11-10 that material is removed from the current-facing files named below. No feature of the library was gated on a user holding the coin. One module, `styxx.clock`, still requires a transfer of the coin for an anchor (see the last item). No verifier in the `styxx` package changed.
+- **Removed.** `styxx/token.py` (the `styxx.token` module, a read-only lookup of a wallet's holder tier) and `tests/test_token.py`. Nine of the 11 files in the `docs/token/` folder, and the lint baseline entry for one of them in `scripts/surface_lint_baseline.json`; the two files kept there are named in the last item. The `Telegram` project link in `pyproject.toml`. Four launch documents that promoted the coin: `release/v6.2.0-launch-kit.md`, `release/v6.2.0-x-thread.md`, `release/v6.2.0-HANDOFF.md` and `release/distribution-week-playbook.md`. `docs/governance/PROPOSED_open_core_s4_excision_2026_07_14.md`, because the removal it proposed is now applied; the quarantine file it proposed is not created.
+- **Breaking.** `import styxx.token` and `python -m styxx.token <wallet>` now fail with `ModuleNotFoundError`. The names `Tier`, `TIERS`, `tier_for_balance`, `get_balance`, `get_tier`, `STYXX_MINT` and `DEFAULT_RPC` are gone. The module shipped in 7.14.0 through 7.50.0. No deprecation release came before this. No other module in the package imported it.
+- **`BOUNTY.md`.** No payment is offered under its rules today. The amounts were never set, and the payment terms are withdrawn as of 2026-11-10. The funding line, the amount brackets and the transaction fields are gone. The rules about what counts as a challenge and what the lab must then do are kept. The state that was called PAID is now UPHELD: the lab says so in the issue. Item #1 was listed as owed; the file now says that no amount was set for it and that it records no payment. Where `papers/plates/SAND_CHECK.md` or `papers/checksum/STRANGER.md` says a challenge is paid, the file now says that it governs and that none is paid today. The two exclusions about price and about the lab trading are removed with the coin.
+- **Edited.** `docs/governance/OPEN_CORE.md`: the value-capture item about the coin and validator tiers is removed, which leaves three items, and the anti-goal now reads "Never gate the open-source library behind an asset a user must hold (reworded 2026-11-10)." `docs/governance/PROVENANCE.md` and `docs/governance/VISION_MOONSHOTS.md`: the clauses about the coin and its holders are removed; in the re-execution market, the coin's validator-tier holders become "independent re-runners". `docs/cvp/CVP-1.0-specification.md`, Appendix C (non-normative): the sentence that tied the reference implementation to the coin is removed, "Some deployments of CVP choose to layer" becomes "A deployment of CVP can layer", and no normative text changed. `AUTOPILOT.md`: "token-gate the verifier" becomes "gate access to the verifier" in the hard rails. `examples/quickstart/anthropic_text_only.py`: the docstring sentence that pointed to the Atlas Pro pipeline, a tier the launch copy offered for holding the coin, is removed. `docs/OPERATOR_BRIEF_2026_07_14.md`: one dated line says that the removal it asked for is applied.
+- **Not in this change.** `styxx.clock` still describes an anchor as a memo on a transfer of the coin, and it still names the mint; that module is handled separately. `docs/token/receipt/launch_receipt.json` and its verifier `docs/token/receipt/launch_receipt.py` are kept unchanged: the folder's deleted README gave the receipt's sha256 as the calldata of an anchor transaction, so the receipt's bytes are a record. Dated records under `papers/`, `zenodo/` and `scratch/` are not edited here, and no receipt, certificate or seal is touched. Coin text also remains in these files, which are handled separately: `styxx/beacon.py`, `tests/test_clock.py`, `tests/test_research_capsule.py`, `scripts/dogfood/dogfood_claude_session.py`, `scripts/dogfood/dogfood_claude_session_2026_05_17.py`, `benchmarks/darkcity_csv/`, `docs/OPERATOR_BRIEF_2026_07_14.md`, and two drafts under `drafts/` that name the project's Telegram channel. Older entries of this file are records too; they still name the coin and are not edited.
+
+### papers: the June 2026 geometry result is corrected (2026-11-10), and its headline 0.258 is withdrawn
+
+- **`papers/real-convergence/ERRATUM_real_convergence_2026_11_10.md`; new `papers/real-convergence/artifact_2026_11_10/`; `reproduce.py` and `lex_tokens.json` beside the June files; one dated line under the title of `RESULT_real_convergence_2026_06_03.md` and of `RESULT_scale_law_2026_06_03.md`, written on a blank line, nothing else in them changed; the real-convergence row of `papers/INDEX.md`; `README.md`; `REPLICATIONS.md`; three `-text` lines in `.gitattributes`, so the new files keep the bytes their sealed hashes name.** Dated 2026-11-10.
+- **What is withdrawn.** The cross-family RSA 0.258 of "six small language models share concept geometry" as a statement about concept geometry, and the words "pre-registered" and "confirmed" for it. It cannot be re-derived from committed files (the confirm run saved no representations); git cannot date its gate before its data (every file entered in one commit, `a59db86e`); 2 of 13 cross-family pairs carried the mean; and the pipeline carried a start-token artifact. The bare-word template put a single-token word alone at position 0 in the Qwen and Phi tokenizers, which add no start token, and those models carry a very large activation there. Also withdrawn, as readings of the artifact: "Phi is an outlier", "Qwen agreement is fragile" and the same-family Qwen value of 0.999.
+- **The two sealed tests.** The predictions and the scripts were committed to the lab's private repository before each run. An outsider cannot check those dates, so the files are published here to be re-run. Test 1, three cached models: 9 of 9 predictions passed, 8 of them on 96 fresh words and P7 (the stored June arrays reproduced) on the original words, and with the bare template dropped the pair Qwen2.5-1.5B with Llama-3.2-1B moves from 0.0794 to 0.9280. Test 2, five of the six June models, with one amendment sealed before a rerun of two extractions that had failed while the machine's commit charge was near its limit (one refused allocation, one segmentation fault): 17 of 17 controls passed, and 42 of 42 predictions on fresh words. With the bare template dropped, the 8 cross-family pairs average 0.9103 (raw RSA), against within-category nulls of 0.63 to 0.69, so most of the agreement is category structure. gemma-2-2b-it was not re-run. Outside reruns: 0.
+- **Where the files are.** `papers/real-convergence/artifact_2026_11_10/README.md` lists each file and the private commits the documents cite. The per-template state arrays are not committed; their sha256 values are in `STATES_SHA256SUMS.txt` and `STATES2_SHA256SUMS.txt`. Three logs had one line each shortened (an absolute output path, now the file name), so two of them no longer hash to the values the documents cite, and the third, `score_v2.log`, is cited by no document; the README gives both values for each. `python papers/real-convergence/reproduce.py` re-derives the June v2 and v3 numbers from the stored June arrays and prints `RESULT: 12/12 checks match at 3 decimals`. `artifact_2026_11_10/rerun_ungated.py`, written after the tests and not part of them, repeats the artifact bars on models that need no licence.
+- **What is not re-tested.** `RESULT_scale_law_2026_06_03.md` used the same function and the same bare template on Pythia, GPT-2 and Qwen2.5 ladders, and the Pythia and GPT-2 tokenizers add no start token either (tokenizers checked, no model run). None of its numbers has been re-tested, and it carries a dated caution line. The package's geometry axis (`styxx/mind.py`) uses the same templates and the June arrays as anchors: on stored arrays, three of its six anchors have 0.95 to 0.997 of their variance across concepts on one direction, and Qwen2.5-0.5B scored as documented gets 0.1833 where the corrected measurement gives 0.904; the function is not changed here. Of the other arcs with their own extraction code, one was read (the banks of `papers/disjoint-worlds/run_b31v2.py` use full-sentence templates, so no word is alone at position 0 there); the rest have not been checked.
+
+### darkflobi gate: the window's scorer, lock-hashed before D0, with a value for three shares at a zero denominator
+
+- **`papers/darkflobi-gate/score.py`, `papers/darkflobi-gate/AMENDMENT_darkflobi_gate_window_scorer_2026_11_09.md`; new `tests/test_darkflobi_gate_score.py`.** The scorer the PREREG's section 8 asks for, "lock-hashed in a dated AMENDMENT before close and tested on synthetic results only" (PREREG l.414-416). It reads a copy of the ledger taken after close, the listing of the agent folders under `~/.clawdbot/agents/` and one census report per folder it names, gate_verify's re-derivation, an attribution file, the canary folder and the panel folder; it refuses (exit 2, nothing written) before the close, without the sealed PREREG at HEAD, without its own lock row, and on each of eleven named checks; it writes `measurement_result.json` with the nine gated metrics, `nonfinite_metrics` and `zero_denominator_metrics`, scored over the whole receipt by the pin's `Experiment` and scored again from the bytes it read back before `os.replace`; and it prints the section 10 paragraph the counts select, the PREREG's own words with their brackets filled. Its instruments are the pin's bytes (`git show 3437340b:<path>`, each checked against its digest); the styxx package is never imported and nothing under `W:gate` is run or written.
+- **The zero denominators.** In a quiet window `bound_share_cell1`, `padding_share` and `wrong_leaf_share` were 0/0, and the plumbing rule would have printed an open exit. The amendment declares -1.0 for the bound share and 2.0 for the two span shares, outside [0, 1] on the failing side of each bar as the PREREG's -1.0 for `refusal_upheld_share` is, with the walk argument that no row of the frozen table reads them; the scorer re-checks it on every run. A quiet window reads `ABSTAIN__underpowered_counts_only`.
+- **Component (iv) per stretch**, as 15.12 reads it and 15.13 signed it: each send line against the digest of the stretch its seq falls in, seven digests with their receipts; `pre_d0_iv` reads the history's (iv) over a copy of the ledger before D0, for the D0 runbook.
+- **The review round.** Two reviews of the scorer's earlier commit (`5819d5fe`) found the ways an input could print a wrong row and the readings the PREREG does not hold; each is applied with its test. Reconcile is read for every folder under `~/.clawdbot/agents/`, not only the folders the attribution names (a folder whose deliveries all bypass the gate has no ledger line); a LOAD-BEARING unit under an `absent` span counts in cell 1, as the RULES list the `absent` oath; a reveal without draft digests refuses rather than read 112 canary items as no line; an absent seat file votes NO-LABEL and a ledger that does not re-derive is scored under the plumbing rule and printed, where the PREREG scores a row; R3 dates the amendment by the merge's server time its addendum records; a negative count is no count; one seat never decides a family's answer (a vote outside the panel's vocabulary reads NO-LABEL); a copy cut before the close, or one whose timestamps step back, refuses; a canary refused and passed again is a miss; the selector-miss sample holds every unselected payload when there are fewer than 30; padding over the selected payloads prints beside its share; a receipt is never replaced. The readings that decide a gate are put to the operator in the amendment's own words.
+- **What it moves**: no bar, row, threshold, population rule, reason code or printable sentence, and no file under `W:gate`. Three lock rows (the scorer, its tests, the PREREG's blob), no supersession; `tests/test_darkflobi_gate_prereg.py` reads nine amendment files (rows 105). Tests: `tests/test_darkflobi_gate_score.py` 106 passed, every window synthetic; `tests -k "darkflobi or never_prints or banned or words"` 116 passed, 8 skipped before and 222 passed, 8 skipped after; each of the thirteen mutation switches makes named tests fail (4, 12, 33, 1, 1, 2, 1, 2, 1, 2, 1, 1 and 2); the strict check with the nine files reads rows 105 with every count 0. Not pushed; the merge and the readings that decide a gate are the operator's.
+
+### darkflobi gate: the model the gateway selected for each send and a digest of what the agent reads, re-based onto the token-shapes gate
+
+- **`papers/darkflobi-gate/AMENDMENT_darkflobi_gate_substrate_2026_11_08.md`, `receipts/substrate_2026_11_08.json`, `receipts/substrate_2026_11_02.json`.** The substrate amendment built, reviewed three times and re-reviewed twice on 2026-11-02 (those reviews read the `4416692c…`-based bytes) on a copy of the gate at `4416692c…` (its text and its readings kept, that build's receipt carried with it) is re-based onto the gate as the token-shapes move of 2026-11-04 left it (`gate.py` `c17e3d06…`, `gate_verify.py` `5ab8454c…`): the substrate hunks re-applied onto both files (in `gate.py` none touches a line the shapes move changed; in `gate_verify.py` two hunks are placed by hand after the shapes compare), every other file of the move taken from the 2026-11-02 copy whole, and the shapes gate frozen beside the tests as `tests/fixtures/gate_v0_c17e3d06/` (the byte-for-byte test holds `token_shape`, `_DIGIT_RUN_RX` and `_zero_numerals` to it; the replay test writes four generations into one home: no shape key, `unbound_tokens`, `unbound_shapes`, then v1). From the stretch it opens, every send and fault line gains `gate_schema: darkflobi.gate/send/v1`, `substrate` and `subject_digest`, as the 2026-11-02 text has it; a v1 line stores a numeral's shape as a line of the `f321b1bc…` stretch does. Three reviews of the re-base on 2026-11-08 (the replay, the record, the wiring) were answered the same day on the copy: a model reading on the gate's own anchor line is refused (`source_line`, where it had been accepted and replayed SAME); an id string with a run of nine or more digits, the shape of a chat or user id, is refused (`shape`; a 40-hex `gateway.commit` excepted); `gate_verify.py` names the earliest v1 line, counts the v0-shaped send lines written after it (another writer's or a rollback's; reported, not an exit condition) and fails on a send line of a schema the gate does not write; and the amendment states what the name `darkflobi.gate/send/v1` covers, so that a rule change is a new name. The re-based bytes the reviews read and the fixed bytes were read by no mutant.
+- **D9 against the rows in force.** The lock tool's ordered supersession is on `main` since #247; this file is dated 2026-11-08 so that it is read after the token-shapes file, and its eight declarations name the rows in force when it is read: the token-shapes file's for `gate.py` and `gate_verify.py` (not the count-rule and posting-skill rows that file already replaced), the count rule's for the gate's README, the anchor-native file's for the plugin's `index.js`, `README.md` and `run_tests.mjs` and the installed `index.js` and `README.md`. `tests/test_darkflobi_gate_prereg.py` reads eight amendment files (rows 102), both later files' declarations and `gate.py`'s chain of three links, and gains the D9 cases the substrate branch's test held and main's did not (an undated earlier file, a declaration naming a pin row or the not-built note, the `AMENDMENT` line over LF bytes).
+- **Applied on the box 2026-11-08T22:50Z** on the operator's word ("Yeah let's do this", the four points as built): `gate_sha256` `f321b1bc…` (20 files) → `7249a8f8…` (21 files); the gateway down about 80 s; the earliest v1 send line is seq 736; the addendum and `receipts/substrate_move_2026_11_08.json` + `receipts/substrate_sitting_2026_11_08.json` hold the record (harness 111/111, suite 331 + 12 subtests, eight-file strict check rows 102 every count 0, replay SAME 349 / DRIFT 1 at seq 46).
+- **Built on a fresh copy of the live gate before the move (the sentence below is that build's).** 26 files (the 2026-11-02 build's 22 and the four of the new fixture); the move begins a seventh `gate_sha256` stretch, candidate `7249a8f8…` over 21 files, re-derived by `rederive_gate_sha256.py` (the re-base's candidate before the fix round, `17de31a1…`, names nothing). On the copy: the suite 285 passed, 12 subtests passed in 865.72s (0:14:25) before any change, 329 passed, 12 subtests passed in 1031.84s (0:17:11) after the re-base and 331 passed, 12 subtests passed in 1049.25s (0:17:29) after the fix round (the live suite's 285 and `tests/test_substrate.py`'s 46); the plugin harness 111 of 111 on both; a copy of the live ledger (735 lines) re-derived under the fixed code reads SAME 348, SAME_UNDER_SKEW 0, UNAVAILABLE_THEN 0, DRIFT 1, SKEW 0, UNRESOLVED 0, TAMPER 0, the one line not SAME being seq 46, the count rule's standing DRIFT, with every send line read as a v0 line and the same status on every line under the live pair; the strict lock check against the live box with the eight amendment files reads the 12 replaced files CHANGED and the 14 new ones ABSENT and nothing else, and with the seven files on `main` every count 0; the move recipe re-targeted (26 rows, six folders) and rehearsed on scratch copies, 22 of 22 scenarios as expected. The move, its order against the merge, and the merge are the operator's.
+
+### darkflobi gate: a ledger line stores the shape of an unbound numeral, never its digits
+
+- **`papers/darkflobi-gate/AMENDMENT_darkflobi_gate_token_shapes_2026_11_04.md`.** The publisher of the public ledger page found four operator-dm lines whose `numerals.unbound_tokens` carried a Telegram user id and one that carried a supergroup chat id, while the ledger's header promises never message text or chat ids. The gate now writes `unbound_shapes` (`402` → `3d`, `3.1` → `1d.1d`, `-100…` → `-13d`) in place of the tokens; counts, trailer, decisions, bars and gates are unchanged; lines already written keep their bytes. `gate_verify.py` compares a new line on its shapes and an old line's stored tokens by their shapes. Built and tested by darkflobi on a copy (279 → 285 tests), reviewed and moved by the lead on the operator's word; live re-derivation after the move: SAME 191, DRIFT 1 (seq 46, the count rule's known effect).
+- **`lock_hashes.py`: ordered supersession (D9).** Amendment files are read by the date their names end with; a later file re-locking a path an earlier amendment names declares each supersession (path, earlier file, that row's digest) in a five-cell line, printed `SUPERSEDED`; an undeclared re-lock is a CLASH as before. The tool is the one built and reviewed on the substrate branch (`be538fa4`), carried here unchanged, with its two tests. The token-shapes file declares seven.
+### conformance: the sworn sets regenerate to their own digests under pytest 9.2
+
+- **`conformance/sworn/gen_vectors.py`; new `tests/test_conformance_pytest_ids.py`.** pytest 9.2.0 names a parametrized case whose string value is over 100 characters by its argument name and index (`inner6`), where every earlier pytest wrote the escaped value. A vector's `sources` are those node ids and sit inside `set_sha256`, so under pytest 9.2.0 the unchanged tests regenerated the sworn set to `30588903…` instead of the committed `2427e106…`: the `gaming`, `lexer` and `receipts` families moved while all 3620 vectors still replayed. CI installs the newest pytest, so `test_the_committed_set_regenerates_to_its_own_digest` failed on every pull request opened after pytest 9.2.0 reached it, on py3.10, py3.11 and py3.12.
+- **The fix.** The committed sets are history and are not regenerated. The recorder now passes `-o parametrize_long_str_id_strategy=legacy` to its pytest child when the installed pytest is 9.2 or later, which restores the names earlier pytest wrote; older pytest gets no new argument. Both sets, `sworn` and `receipt_v2`, regenerate to their committed digests under pytest 9.0.3 and under 9.2.0.
+
+### darkflobi gate: the daily anchor reaches the gateway's own `deliver.js` (F-1)
+
+- **`papers/darkflobi-gate/AMENDMENT_darkflobi_gate_anchor_native_2026_10_26.md`, `anchor_route_scan.py`, `anchor_sdk_repro.mjs`, `receipts/anchor_native_2026_10_26.json`.** The two anchors delivered in shadow (days 2026-10-24 and 2026-10-25) have no `payload_kind: anchor` send line: gate.py never judged either text, and the gateway's log holds no hook run near either midnight while, up to a cutoff before the reviews' own test runs, its runs number the same as the 65 send lines. The judged cause, reproduced on the box's dist in another process: clawdbot evaluates plugins through jiti, which rewrites a plugin's `import()` and keeps the modules it evaluates in Node's `require.cache`; once the telegram channel plugin has pulled the plugin SDK through jiti, the plugin's `import()` of `deliver.js` returns jiti's copy, whose hook runner is null, so the anchor leaves ungated in shadow and would be cancelled as `gate_not_registered` under `REQUIRED`.
+- **The fix, on a copy, not yet moved.** A new CommonJS `native_import.cjs`, loaded through Node's own require, holds the plugin's one native `import()`, which reaches the gateway's own `deliver.js` and runner through the module map keyed by URL. Before every anchor send the guard reads the runner afresh and sends nothing unless styxx-gate's handler is registered; refusals, failed loads and empty sends are recorded and retried, so such a day reads `missing`, never unledgered. Three rounds of adversarial review changed the fix: the draft's `require()` of `deliver.js` reached jiti's copy wherever jiti's cache keys equal Node's, a guard that latched open passed every test, and so did one that sent on an unreadable runner. The plugin harness reads 85 of 85; of nineteen mutations of the fix, each source kept, eighteen fail a test and the one that survives is harmless as observed.
+- **`lock_hashes.py`** reads every file of the installed plugin folder, so a stray there reads `UNLOCKED`; `tests/test_darkflobi_gate_prereg.py` covers it and reads a sixth amendment file, which states its own row count; the union of rows is 88.
+- **The move waits on the operator's go.** Nine lock rows; the move begins a fifth `gate_sha256` stretch over 20 files. Its script stages outside the hashed folders, refuses while the gateway is up, while `REQUIRED` exists or near midnight, and was rehearsed on copies with injected faults.
+
+### darkflobi gate: five amendments before the window opens, and the gate moved to them in shadow
+
+- **`papers/darkflobi-gate/`: five AMENDMENT files (count rule, canary re-plan, lint overclaims, posting skill, lock rows), `lock_hashes.py`, new `gate_words_scan.py` and `canary_cross_process.py` with two receipts, and the posting skill's text `styxx-post_SKILL.md`; `scripts/surface_lint.py`; tests.** The PREREG and RULES are not edited; each change is an amendment beside them, made during the shadow week and before D0, on the operator's word of 2026-10-25 ("Apply live + open PR (Recommended)").
+- **The count rule.** A numeral inside the gate's own trailer form is left out of the count only when the form is a verified quotation: byte-identical to the trailer the gate appended to the earlier send line it names. Every other form is counted, so a made-up gate verdict cannot carry figures out of the count. On the shadow ledger this moves one line, seq 46, and clears none of the five marked public posts. Version strings get no new grammar; certify as signed already leaves out the shapes the brief named.
+- **The canary re-plan.** Cadence `s7`; the schedule is a pure function of the sealed seed and D0, its digest committed in a dated addendum before 00:00 of D0, the seed released only after the window. A daily batch runner is named; the live probe stays at zero sends until an amendment wires it.
+- **Overclaims.** The agent's descriptions of its own gate ("total cryptographic accountability", "permanently logged", "no bypass") become a posting-skill and persona rule for the window and `withdrawn/gate-*` rules in `scripts/surface_lint.py` for the next pin; the pin does not move inside the window. `gate_words_scan.py` gives the count the RESULT prints. The receipt is the shadow week's one would-refuse, seq 93, delivered at seq 94; the ledger holds no deletion line for it, so the census will read it as missing from the export.
+- **The posting skill.** Its text is committed beside its amendment. The gate sets a prepared record aside, with a reason, when it is a dry run's, when it is not live, or when its receipts no longer hash to the digest it names.
+- **The lock rows.** `lock_hashes.py check` reads amendment files through a repeatable `--amendment`, and a path two amendments name with two digests exits 2. The fourth `gate_sha256` stretch, `c5084df2…` over 19 files, is named in the lock-rows amendment, whose addendum records the move.
+- **Applied in shadow on 2026-10-26.** Ten files moved into the live gate in one process; the box's `gate_sha256` reads `c5084df2…` and the gate's own code agrees; the in-place suite, the plugin harness, the dry harness and the strict lock check with the five amendment files pass; the re-derive reads every send line SAME except seq 46, the one line the count rule moves. `REQUIRED` is still absent: nothing is enforced until the operator creates it.
+
+### certify's numeral reader v2, after its two reviews: the time and id leaf class names the exchange keys, the accounting forms ship off, and an erratum beside the NOTE
+
+- **`styxx/certify.py`; `conformance/numerals/` (`gen_vectors.py`, `README.md`, new `texts_review.py` and `vectors_v2_default_after_review.json`); `papers/closed-model-frontier/` (new `ERRATUM_numeral_reader_v2_2026_10_25.md` with its sworn sidecar and receipt, `oath_v15_numeral_reader_census.py`, new `oath_v15_numeral_reader_census_result_after_review.json`); new `tests/test_certify_numerals_v2_review.py`; the numeral suites.** A correctness review and a claims review of the branch at 73d480fa (reports in the operator's product kit, outside the tree) found two defects in the reader and sentences the code contradicts. The tests were written before the fix and watched failing (60 of them).
+- **A magnitude no longer binds the timestamps the review found.** Cited against a whole exchange response, `$1.79T` bound OKX's `ts`, `$1.8T` Binance WebSocket's `E` and a kline's open time, `$1.79B` a seconds `ts` and an `updated` key. The time and id leaf class now also takes a segment part that is `ts`, `mts`, `unix`, `created`, `updated` or `modified` or ends in `time`, `stamp` or `date`; Binance's single-letter keys `E T O C t F L f` (case-sensitive; `c`, the last price, binds); and a cell of an array of arrays. What stays, and the certificate's `scope_limit` now says so with the window arithmetic: a timestamp under another name can bind (a 2026 epoch-ms value lies in the `$1.8T` window), and against a whole response a sibling price, count or volume inside the window binds (a wrong `$66k` binds `lowPrice`; 5 of 149 wrong `$X.Yk` prices against a whole 24h ticker, 0 of 149 against `lastPrice` alone). The mitigation is a narrow receipt.
+- **The accounting forms ship off.** `($x)` and ` - $x` read a price as a loss on common post shapes: `Wallet balance: 0.5 BTC ($33,706)`, the product red team's own probe, went from VERIFIED before v2 to ABSTAIN. They move behind a new flag, `V15_ACCOUNTING_SIGN`, off, and read the positive amount, as before v2; `-$x`, `$-x` and U+2212 stay the sign. The cost, stated in the certificate's note: an accounting-format loss binds a positive leaf (`BTC PnL ($5k) today` against a `pnl` of 5000), as `($5,000)` did before v2.
+- **The certificate's own text.** Lakh and crore grouping is said to be misread as separate values, not "not read"; the glued-symbol condition and the forms it leaves unread (`$ 67.4k`, `US$ 1.2B`, `67.4k$`, `5m€`, `USD 67.4k`, `67.4k USD`) are named, and `$67.4 k` reading `67.4`; the two sentence-final exceptions are named.
+- **What did not move.** The census after the fix (a new file; the result the NOTE swears to is not regenerated, and the script now refuses to write over a committed result): 0 of 240 certificates re-derive differently under the shipped flags, 12 of 13 capsules verify, 257 charon lines read MOVED_VERIFIER and 0 SKEW, the audit line re-derives, the new flag alone moves 0, and every count the NOTE swears to has the same value as before the fix. The two committed vector sets replay unchanged: a set written before a flag was split out of another replays it at that flag's value (`gen_vectors.set_flags_of`), the rule that already gave `vectors_v2.json` its bare arm. The shipped default after the fix is a new set, its ids over the whole flag block, its `v1_*` families held to the recording of 879f6be9 plus one made from a `git archive` of 879f6be9 on the review texts.
+- **The NOTE, corrected in an erratum beside it** (the NOTE and its receipt are not edited): the leaf class was a list, not every time or id; the accounting forms; the glued-symbol condition; a word magnitude reads its mantissa; the two sentence-final exceptions; lakh; the ellipsis rule withdraws a VERIFIED too; `€1.789` becomes a counted item; "word-led versions" means `version`/`ver.` only; the ladder's two changes; what the census covers; 60 + 2 of the 62; the CRLF-to-LF conversion of the two earlier sets.
+- **Still owed, named in the erratum.** The `magnitude.coarse` annotation for `10`, `500`, `0.05` (a fix would move committed vectors); the capsule advisory names the master flag only; A-18 (`$2.4k` binds 2431.27 where `$2,431` does not), receipt-side suffixed strings, the letter-glued spans, count-binding stem misses, trigger polysemy, fenced code, A-17, A-4(d). Nothing pushed; not released; the darkflobi gate runs certify from its own pinned snapshot and does not move.
+
+### certify's numeral reader v2: a made-up `$99.9k` is now a ledger row; the bare magnitude, the form rule and the sentence-final numeral ship off, each the operator's decision with what it moves
+
+- **`styxx/certify.py`, `styxx/capsule.py`, `conformance/numerals/` (`vectors_v2.json`, `vectors_v2_default.json`, `gen_vectors.py`, `texts.py`), `papers/closed-model-frontier/NOTE_numeral_reader_v2_2026_10_25.md` (sworn, its sidecar and receipt beside it), `papers/closed-model-frontier/oath_v15_numeral_reader_census.py` and its result, `tests/test_certify_numerals_v2.py`, `tests/test_certify_numerals_v2_default.py`, `tests/test_certify_numerals_v2_vectors.py`, `tests/test_certify_numerals_census.py`.** Every alternative of `_NUM` ends with `(?![\w.])`, so `$67.4k`, `$1.2B`, `3.4M` and `2.4K` read nothing and a post saying `BTC is at $99.9k` against a receipt of `67412.50` got 0 rows and OATH-HELD (the product red team's blocker B1, 2026-10-24). The numeral reader v2 is a second path behind `V15_READER_V2`, with one flag per rule; `_NUM` is not edited, and with the master off every function reads as before v2 on the families recorded at `879f6be9`.
+- **What ships on.** A magnitude after a currency symbol (`$67.4k`, `US$1.2B`, `€5m`, `$5mm`, `$1.2 billion`) as mantissa times multiplier, binding a leaf within half a unit of the last shown mantissa digit and never looser than 5% (`$1B` binds 0.95B to 1.05B), never a timestamp or id leaf, the integer count-binding filter kept for whole-number magnitudes, and obligated as any numeral is: `the mean rate is $99.9k` with no matching leaf is UNGROUNDED, OATH-FAILED; `BTC is at $99.9k` is one ABSTAIN row. `-$x`, `($x)` and `- $x` read negative; thin-space groups join one number; a decimal comma, dotted thousands and a digit run glued to a non-ASCII letter are counted in the band, never valued. Riding on the master and the magnitude rule, under no flag of their own: `3-ish` reads 3; a currency-led numeral is never formula notation or a compound identifier; a numeral followed by `…` is ABSTAIN as a marked truncation (rule C2), where before v2 it could be UNGROUNDED; the lower half of `60-70k` is ABSTAIN as notation, where before v2 it could bind an unrelated leaf. Each certificate now carries a `numeral_reader` block naming the rules that read it, and its `uncovered_policy` (schema `v2`) is written from those rules.
+- **What did not move.** Under the shipped flags, 0 of the 240 committed certificates whose inputs resolve re-derive differently in any compared field, 12 of the 13 committed capsules verify as with the master off (the HANDOFF record is the one that does not, as before), 257 of 257 charon lines read MOVED_VERIFIER and 0 SKEW, so the stranger's ferry-log step passes, and the `REPLICATIONS.md` audit line re-derives byte for byte. Each rule that ships on moves nothing alone.
+- **The operator's open decision, measured.** `V15_MAGNITUDE_BARE` (`7B`, `124M`, `3.4M`, `2.4K`, `10k`, never obligated): 69 certificates re-derive differently, 334 rows added (2 VERIFIED, 332 ABSTAIN), 0 verdict classes, 58 charon lines SKEW. `V15_FORM_NOISE` (clock times, thread markers, word-led versions and calendar dates as named exclusions): 3 certificates, 11 rows removed, 0 verdict classes, 3 lines SKEW. Both, the lead's explicit list: 71 certificates, 59 lines SKEW, and a SKEW line fails the stranger's ferry-log step and `tests/test_stranger.py`. `V15_SENTENCE_FINAL` (a numeral before a sentence period is read): 157 certificates, 373 rows added, **11 committed OATH-HELD certificates re-derive OATH-FAILED**, **6 committed capsules stop verifying**, 139 charon lines SKEW (152 with every rule but the pair on, the design's reading). The design counted 12 flips with a prototype that had no ellipsis rule; with C2 built the twelfth (`FINDING_hardening_part2a` line 38, `0.0666...`) is ABSTAIN. The eleven, each with its accused token, are in the NOTE; the nearest receipt leaves of each are in the design's `FLIP_DETAIL` receipts in the operator's kit. Turning any of these on is also a decision about the charon log (a dated charon amendment, or a ferry log that fails) and about `KNOWN_VERDICT_DRIFT`; none is made here. `V15_MAGNITUDE_RANGES` (`60-70k` as a pair) is measured and off: 0 certificates with the shipped flags, 75 beside the bare arm.
+- **How the default was chosen.** The lead's scope said both "every flag that moves any committed certificate, capsule or charon line ships off, so the tree reads exactly as today" and "the magnitude, form-noise and separator flags ship on", the list resting on 0 verdicts moved. At the grain of the rule, the bare arm and the form rule move ledgers and charon lines, so they ship off and the magnitude rule ships on for currency-led magnitudes, which carry the product need. `V15_MAGNITUDE_BARE = True` with `V15_FORM_NOISE = True` restores the list exactly. A made-up bare `ETH 2.4K` still passes unmarked under the shipped flags.
+- **Conformance.** `conformance/numerals/vectors_v2.json` (the earlier session's default) is not edited; `vectors_v2_default.json` pins the shipped default; each names the flags it was written under, each holds 412 reader texts, 145 binding cases and the two families recorded before v2, and the generator refuses to write unless the master-off reader reproduces that recording, and refuses to rewrite a committed set. Both sets were written with CRLF by Python text mode on Windows, which `tests/test_sworn_conformance.py` refuses for any tracked file under `conformance/`; they were converted to LF in a commit of their own, every id, expectation and `set_sha256` unchanged (the digests are over parsed content), and the generator now writes LF.
+- **What it does not say.** No change to the obligation ladder, `is_spec`, the count-binding filter or the trigger vocabulary. No recall or precision figure; no claim about posts in the wild. Nothing committed was re-issued: `verifier_sha256` moves, as on every certify change. The darkflobi gate runs a snapshot pinned at its own commit and does not move.
+
+### prereg-ci v0: a sealed decision, the verdict it gives and the sentences that rest on it, re-derived at merge; the Action is report-only by default, and no workflow runs it yet
+
+**`styxx/prereg_ci/` (`core`, `git`, `scorer_run`, `time`, `report`, `cli`), `prereg-ci/action.yml`,
+`prereg-ci/README.md`, `prereg-ci/CREDITS.md`, `prereg-ci/KNOWN_MISSES.md`, `conformance/prereg_ci/`,
+`examples/prereg-ci-demo/`, `tests/test_prereg_ci_*.py`; `scripts/surface_lint.py`'s `repo` profile.** A PREREG
+seals one machine-readable decision (a ```gates table, or a ```locks block naming a scorer and every file it
+reads), and its outcome rows may name the sentences each row withdraws. `python -m styxx.prereg_ci check --base
+BASE --head HEAD` re-derives the verdict of every receipt a pull request writes, or a RESULT it changes names, from
+the PREREG's sealed bytes, and prints the seal, the time ladder, the outcome ladder with margins, the single-gate
+flip table and what it did not examine.
+
+- **What it refuses** that a byte comparison of the plan does not: a RESULT that prints a rung the receipt did not
+  land on, and a receipt whose recorded verdict is not the sealed table's reading (`VERDICT_DIFFERS`); a receipt
+  scored under a decision digest no seal holds (`DECISION_DIGEST_UNSEALED`); a shipped surface that still prints a
+  sentence the landed row withdraws (`LICENCE_WITHDRAWN`). Beside them: a committed receipt rewritten in place
+  (`RECEIPT_REWRITTEN`), and a sealed decision edited (`DECISION_EDITED_AFTER_SEAL`, the refusal path protection,
+  honest-signal and reproducible-science already give, said so where it prints).
+- **The verbs**: `lint` (before data: grammar, totality by cube splitting, vacuity, each licence pattern's
+  coverage), `seal` (a `prereg-ci.seals.jsonl` line; amendments carry what had been seen), `check`, `ladder`,
+  `census`, and `stamp`, the one command that opens a connection, which refuses without `--go`.
+- **Time.** Every FAIL is a function of git objects at named commits. T1 `AUTHOR_ORDER` is printed as order, not
+  time; the forge's merge times are not read; an RFC 3161 token committed beside a sealed file is verified offline
+  with `openssl ts -verify` and can decide under `require_time = "T3a"`; an OpenTimestamps proof is parsed and
+  printed.
+- **The Action** (`prereg-ci/action.yml`, outside `.github/`) is report-only by default: it writes the verdict, the
+  JSON report and the job summary, and exits 0 until a caller sets `report-only: "false"`. No workflow in this
+  repository runs it; pushing one is the operator's.
+- **What it lets through** is listed in `prereg-ci/KNOWN_MISSES.md`, from a mutation battery written by a reader
+  who wrote none of the code: a locked scorer that reads the clock, the entropy pool or the environment is not
+  refused, and every locks reading prints that boundary.
+- **The five-minute example** (`examples/prereg-ci-demo/`): a logistic regression on scikit-learn's bundled digits
+  set, a three-row table whose `HOLD__calibration` row withdraws a README sentence, and the refusals above on
+  branches of a `git init` repository, run by `tests/test_prereg_ci_example.py`.
+- **Credit** (`prereg-ci/CREDITS.md`): reproducible-science (Tower, 2026), Panossian (2026), honest-signal,
+  preregister and scienceverse, each with what it does and what prereg-ci adopts; their behaviour on the four
+  mutations is untested and owed, with the result shown to their authors before any comparing sentence.
+- **Not changed**: no byte of `styxx/protocol.py` or `styxx/research_capsule.py`; no committed receipt, capsule,
+  certificate, SEALS row or conformance vector; nothing under `.github/`. `scripts/surface_lint.py` now reads
+  `prereg-ci/**` and `examples/prereg-ci-demo/**` as shipped surfaces.
+
+### diffgate's `only_touches` reads a rename's old path and abstains where only it lies outside the claimed prefixes (#174), and resolves a prefix's `.` and `..` segments as git resolves a pathspec, abstaining where the two readings of a last `..` part or where it cannot resolve (#175)
+
+**A behaviour change in both ports.** It sits on #238 (#179 and #178). The code is a few lines per port; the rest is
+the pin cascade and the tests that hold it, so the five-file cap is exceeded, as #220's and #238's were. Files:
+`styxx/diffgate.py`, `web/gate/diffgate.js`, `web/gate/bookmarklet_src.js`, `web/gate/bookmarklet.min.js`,
+`web/gate/bookmarklet.href.txt`, `web/gate/README.md`, `web/gate/differential/py_side.py`,
+`web/gate/differential/check_pairs.js`, `web/gate/differential/.gitignore`,
+`web/gate/differential/issue174_moves.json` (new), `tests/_p2a_ref.py`, `tests/test_port_is_current.py`,
+`tests/test_diffgate_path2a.py`, `tests/test_diffgate_path2a_truth.py`, `tests/test_diffgate_issue205_206.py`,
+`tests/test_diffgate_record_identity.py`, `tests/test_diffgate_issue174_175.py` (new) and this file. No committed
+capsule, certificate, receipt, NOTE, PREREG, RESULT, AMENDMENT, conformance vector, fixture, pinned-pair file, earlier
+moves file or charon line is touched.
+
+- **#174, the read.** Neither door registered a rename's old path: `parse_unified_diff` keys a rename by its new path
+  (status `M` at the raw door, `R` at the git door), so "Only touches src/." over `R080 lib/old.py -> src/new.py` read
+  VERIFIED, where git's own pathspec reading (`git diff --name-status -- . ':(exclude)src'` prints `D lib/old.py`) says
+  the change leaves `src`. Both ports now read the old path beside the status keys, in `only_touches` only: at the raw
+  door the `rename from` path of a `diff --git` header still waiting for its `---`/`+++` pair
+  (`parse_unified_diff_renames`, `parseUnifiedDiffRenames`, cut with `_git_lines`; `copy from` is not read, since a copy
+  leaves its source), at the git door the R row's old path from `--name-status` (the two `_git` calls are unchanged; no
+  `-M`). Where every status key lies under the prefixes and an old path does not, the claim reads UNCHECKABLE with one
+  fixed reason: "every changed path lies under the prefix, but not the old path of a rename; git lists it as deleted
+  where it reads no rename, and this template does not decide whether the claim covers it (#174)". Where a status key
+  lies outside, `main`'s CONTRADICTED and its reason stand byte for byte. The count, the status letters, the path
+  claims and the return shapes of `parse_unified_diff`, `parse_unified_diff_sides` and `_diff_sections` do not move.
+- **#174, why it abstains and does not accuse.** The triage's sketch put the old path in the CONTRADICTED set. That is a
+  new prose `only_touches` accusation, and the lab cannot back it: the class measured 2/11 and, after PATH-1, 2/8 on
+  BENCH-2's hand-adjudicated census against the 0.95 floor, and the PATH-3 design approved on 2026-09-27 is that a prose
+  `only_touches` sentence never returns CONTRADICTED. Built with git, the sketch prints a wrong one: `git mv src/café.py
+  src/cafe.py` plus an edit gives `R080 "src/caf\303\251.py" src/cafe.py` under git's default `core.quotePath`, `main`
+  reads the C-quoted old path as written (#169, open), and "Only touches src/." would read CONTRADICTED although the
+  rename is inside `src`. Here it reads UNCHECKABLE at both doors.
+- **#174, why one fixed reason.** A reason naming the prefixes and the old paths parted the two ports on 7 inputs of a
+  6,000-input rename probe on CPython 3.12.10 (5 on 3.14.2), on the reason only: `repr` and `pyRepr` escape U+0085
+  apart, and `lower()` and `toLowerCase()` fold U+A7CB apart under Unicode 15.0. The fixed string parts them on none and
+  moves no verdict.
+- **#174, what stays config-dependent at the git door.** No `-M`: pinning git's rename reading would also move counts,
+  tests and symbols for callers with `diff.renames=false` onto the default reading, and add CONTRADICTEDs there the lab
+  cannot back ("2 files changed." over one rename turns CONTRADICTED, a claim the truth oracle judges true). So the scope
+  claim over a rename reads UNCHECKABLE (#174) under git's default and CONTRADICTED (git's `D old`, as before) under
+  `diff.renames=false`; the test module pins both.
+- **#175, the resolution.** The prefix was compared as text after `_norm` and `rstrip("/.")`: an inner `.` or `..`
+  segment was kept and accused the paths it holds ("Only touches src/../docs/." over `docs/guide/a.md` read CONTRADICTED
+  "paths outside 'src/../docs'"), and a trailing `/..` was cut off (`docs/..` read as `docs`). Both ports now resolve a
+  prefix's segments as git resolves a pathspec's, after `_norm`, whose reading of a leading run of `.` and `/` is #121's
+  and is not changed (`_scope_readings` and `_scope_resolve`, `_scopeReadings` and `_scopeResolve`). A last segment `..`
+  reads two ways, the parent (git's reading) and the directory before it with its last dot a sentence's period, and the
+  claim takes the verdict both give, or abstains. The resolution cuts from the prefix only what `main`'s `rstrip("/.")`
+  cut there, its trailing run of dots and slashes (a sentence's period, an ellipsis), so a name a later `..` lays bare
+  keeps its dots, as git reads it: "Only touches a/b./c/../." reads `a/b.`. Where the resolved reading is not `main`'s
+  and that cut run takes part of a name git reads whole (a name of three or more dots, or the dots of the name written
+  last beyond one final dot), git's reading, every name whole, is read beside the cut one, and the claim abstains where
+  a changed path lies under one and not the other. A last segment of three or more dots, a `..` with no directory before
+  it or after an empty segment, a sole reading that is the root, a file name only the resolution made bare, and a
+  changed path that holds a `.` or `..` segment abstain too (UNCHECKABLE, #175), each with a reason that says which;
+  where a claim names two prefixes, the reason names one whose two readings part the verdict. A prefix with no such
+  segment reads as before, and `src/.../tests` keeps `main`'s CONTRADICTED (git reads `...` as a name).
+- **No new CONTRADICTED, by construction and measured.** `only_touches` reads CONTRADICTED only where a status key lies
+  outside the prefixes under every reading of them. Where a prefix has no inner `.` or `..` segment, each reading is
+  `main`'s text reading or a directory above it, since the resolution cuts nothing `main` did not cut, so it holds every
+  status key `main`'s reading held; where it has one, `main`'s reading holds no path git writes, and a changed path that
+  holds a dot segment makes the claim abstain. So every CONTRADICTED it prints, `main` printed; its reason is `main`'s
+  but where an inner segment resolved (the resolved prefix is shown; no committed input holds one). The review of this
+  batch showed the argument as it stood false, and the fix round repaired the code: the resolved prefix was re-read
+  through `rstrip("/.")`, which cut the dot off a name like `b.` once a later `..` laid it bare, so "Only touches
+  a/b./c/../." read `a/b`, a sibling of git's `a/b.`, and printed a new CONTRADICTED over `a/b./c/x.py` and a new
+  VERIFIED over `a/b/y.py`, in both ports, at both doors and both levels (off every committed and standard set).
+  Measured at the head: 0 new CONTRADICTED on every set below, in both ports, both strict modes, `main`'s level and the
+  final record, on CPython 3.12.10 and 3.14.2; 0 on the review's 54 adversarial raw-door cases and 43 more, and on 168
+  git-door cells over repositories built with git plumbing under three rename configs, with git's own pathspec reading
+  beside every claim; and 0 in 600,000 claim readings of two seeded searches over prefixes that hold dots in every way a
+  segment can, where the reviewed head printed 52, every one of that shape.
+- **PATH-2a's model of `main`'s scope reading, in the same commits.** `_p2a_scope` and `_p2aScope` read both, in key
+  spaces A and K: the old paths as written (`_p2a_sources_raw`, `_p2a_sources_git`, `_P2aFacts.sources()`, the port's
+  `sources`), each prefix's readings (`_p2a_readings` and `_p2a_segments`, `main`'s two functions with `_norm` replaced
+  by each space's form; not named `_p2a_resolve`, which both blocks define already), and a three-valued reading (every
+  key under, a status key outside, `main` abstains). `_p2a_only` reads `main`'s abstention as `unreproduced`, never as
+  a kept verdict, and `_P2A_ATTRS_OK` lists `sources`. No rule, phrase, tag, REACH entry or reason form is added, and
+  APPLY is not edited. Without the mirror `unreproduced` would withhold every VERIFIED #175 repairs; each mirror is a
+  plant the test module tells, in each port.
+- **Verdicts that move.** The 6,672 committed inputs (`tests/_p2a_ref.inputs()`), raw door, both strict modes alike;
+  3 raise in both readers before and after. At `main`'s level 95 inputs move in each port, the same set: 94 CONTRADICTED
+  → UNCHECKABLE (93 over `docs/..`, 92 of them in the regenerated fuzz corpus, in 90 inputs, and #161's
+  `path2:v4-limit-a-dotted-current-directory-before-a-period-reads-as-a-parent`; and
+  `path2:v4-a-prefix-ending-in-dotdot-could-hold-anything`, `../docs/..`), 1 CONTRADICTED → VERIFIED
+  (`path2:v4-a-dotdot-after-a-named-segment-could-hold-anything`, `../src/../docs`), and 2 VERIFIED → UNCHECKABLE
+  (`path2a:scope-shape-rename-raw`, #174; `path2:v4-a-dotfile-parent-before-a-sentence-period-is-off-tree`,
+  `.github/../.`, the root, #175). In the final record 96 inputs move in each port, the same set: 95 CONTRADICTED →
+  UNCHECKABLE (the 94, and the C → V claim, which the overlay withholds, #121, since V121 keeps its `../`), 1 VERIFIED →
+  UNCHECKABLE (`path2:121-a-pure-rename-to-a-dotted-name` claim 1, withheld: its old path `eslintrc.json` lies outside
+  `.eslintrc.json`), and 2 reasons only (`scope-shape-rename-raw`, `shape` → #174; `v4-a-dotfile-parent`, the overlay's
+  reason → #175's root). Without `--strict` 56 gates go from FAIL to PASS in each reader; with it none move in the final
+  record (at `main`'s level 1 FAIL → PASS and 2 PASS → FAIL). The same moves on CPython 3.14.2.
+- **What the abstention costs**, read against the diffs, both ways. No committed oracle judges `only_touches`, so every
+  moved claim was judged on git: for each moved input a repository with exactly `main`'s changed paths and renames, and
+  `git diff --name-status HEAD~1 HEAD -- . ':(exclude)P'` for the claimed prefixes, read under git's reading of the
+  prefix as written and under the reading the input was written in. In the final record, in each reader:
+  - under the reading the inputs were written in, the change withdraws 96 decided verdicts: 93 right, 1 wrong and 2 not
+    decidable; without `--strict` it loses 54 right catches, and 2 gate flips are not decidable;
+  - under git's reading of the string as written (`docs/..` from the repository root is the root, which holds every
+    path), it withdraws 0 right, 94 wrong and 2 not decidable, and removes 54 false alarms;
+  - 1 verdict is wrong under every reading (`121-a-pure-rename-to-a-dotted-name` claim 1: the rename deletes
+    `eslintrc.json`), and the 2 not decidable are the two prefixes that begin `../`, which git refuses and #161 says
+    could hold anything.
+
+  The 93 are the generator's: `web/gate/differential/fuzz_corpus.py` writes the prefix `docs/.` and then the sentence's
+  period, and #161's `v4-limit` reproduction is that same shape. #161's V-4 (its fifth-pass note) made this abstention
+  and disclosed it as its price: 92 claims in 90 records from CONTRADICTED to UNCHECKABLE, the last dot's reading as a
+  period needing the claim's surrounding text. The claim alone cannot tell the two readings apart; on the only inputs
+  measured the writer meant the reading the change gives up. A seeded, stratified hand read of 40 of the 96 agrees with
+  the git judgment on all 40, and each of the 56 gate flips was read by hand: each input failed on `main` only on the
+  claim this change withdraws. Beside that, what the change removes that is wrong under every reading: `main`'s
+  VERIFIED on `scope-shape-rename-raw` (which the overlay withheld already), the final record's VERIFIED on
+  `121-a-pure-rename` claim 1, and the wrong VERIFIED over a rename at both doors on real repositories (the issue's
+  R080 and R100 renames, a rename into a narrower prefix, and the C-quoted `café`), which is #174's user harm. The
+  committed inputs are synthetic, so none of this is a rate; the 176 real pairs hold no claim this change reads otherwise.
+- **Two probes aimed at what the change reads anew** (constructed, no oracle; their generators and seeds are measured
+  sets now): 6,000 inputs of rename headers under `only_touches` claims with dotted, quoted, case-folded and two-prefix
+  forms (seed 174175), and 4,000 with letters from outside ASCII in the prefixes and paths (seed 1751742). 0 new
+  CONTRADICTED on either, in both readers, both levels and both strict modes. Judged on git the same way, they show the
+  cost more sharply, since the generator chose the mix: on the rename probe the change withdraws or flips 1,479 decided
+  verdicts in the final record, 266 of them right under both readings (129 a last run of three or more dots, such as
+  `docs/guide/...`, which `main` read as `docs/guide`: 126 CONTRADICTEDs where the claim is false either way and 3
+  VERIFIEDs where it is true either way; 104 a file name the resolution made bare, such as `x/../setup.py.`) and 240
+  wrong under both (174 a prefix that names the root, such as `./.`; 41 VERIFIEDs over a rename out of the prefix, #174;
+  and 14 CONTRADICTEDs that now read VERIFIED, right under both readings, beside 3 more that build no repository and
+  were read by hand: right); 492 build no repository (U+2028, U+001C or a quote in a path). Its 1,134 gate flips without
+  `--strict` lose 218 catches and remove 164 false alarms under both readings. With `--strict`, judged the same way, its
+  46 PASS → FAIL withdraw a VERIFIED that is wrong under git's reading in 19 (21 under the prose reading), right in 9
+  (8), not decidable in 1 (0), and 17 build no repository; its 7 FAIL → PASS remove 6 false alarms under both readings,
+  and 1 builds no repository. On the letters probe, 27 right and 83 wrong under both, and 24 catches lost and 77 false
+  alarms removed; with `--strict` its 13 PASS → FAIL withdraw a wrong VERIFIED in 6 (8), a right one in 5 (5), and 2 are
+  not decidable under git's reading, and its 1 FAIL → PASS removes a false alarm under both. Against the reviewed head
+  the fix round moves only the rename probe: one CONTRADICTED withdrawn that is right under both readings (an old path
+  lies under one of the cut run's two readings only, beside a status key outside both), and `main`'s CONTRADICTED back
+  on two claims the dot-eating `rstrip` had withdrawn, right under both.
+- **The two ports.** On the committed inputs they print different records on 509 inputs before and after on CPython
+  3.12.10 (508 on 3.14.2), and no input is newly apart at any grain (whole record, verdicts, gate), at either level, in
+  either strict mode; the same on the truth world, #205's grid, the byte-order-mark exemplar, bar C's line-break set,
+  the two seeded fuzz sets and the 176 real pairs, on both interpreters. On the rename probe no record is newly apart
+  (359 come together, 217 on 3.14.2); at `main`'s level 5 gates part under `--strict` where the claim lists already
+  differed (on 3.14.2, 7, and 1 input in claim verdicts and gates without it, where 3.14.2's `lower()` folds U+A7CB and
+  the port's `toLowerCase()` does not; the reviewed head reads the same). On the letters probe 2 records are newly apart
+  in the final record, on the reason only (verdicts and gates agree), and at `main`'s level 340 inputs part in claim
+  verdicts and 337 in gates without `--strict`: Python's template reads a letter from outside ASCII in a prefix and the
+  port's does not (the template's word class), so the two readers hold different prefixes, and one `main` decides where
+  the other's abstains. The overlay withholds the decided one. Not repaired; named beside #173.
+- **The numbers that moved, each re-pinned with the reason beside it** (CPython 3.12.10 and 3.14.2, Node 24.13.0):
+  `ABSTENTIONS` decided 12,146 → 12,050 (Windows) and 12,143 → 12,047 (POSIX), `only_touches:shape` 29 → 28,
+  `only_touches:only` 32 → 33, 2,615 withheld as before; the port's (decided, abstained) (11,951, 2,482) →
+  (11,855, 2,482); `BAR_C`'s "lists equal, a claim withheld" 1,161 → 1,160 on CPython 3.12's two rows and 1,162 → 1,161
+  on 3.14.2's, every other column equal (two inputs leave it where `main` now abstains itself, one joins it where the
+  overlay withholds the VERIFIED `main` now reads); the record-identity sets: the #179/#178 set 189 → 254
+  (`f354668f…`, 65 corpus_fuzz inputs that hold one of its shapes and a `docs/..` claim), and a fourth set for a
+  `rename from` line or a dot segment in the summary, held on 1,507 inputs, 27 of them moved (`cb25c31c…`), the same on
+  both interpreters; the #205 set (178) and the seam set (40, 39 on 3.14.2) do not move. The truth world's pins do not
+  move: its 1,706 cases hold no claim this change reads otherwise (7,556 judged decided claims, 0 move).
+- **The tests that pinned the old reading.** `test_git_door_reproductions` reads `main`'s own #174 abstention on
+  `scope-shape-rename` at both doors, with its reason, where the overlay withheld it (`shape`); the fourth review's
+  `git-rename-into-dotted-dir` is `main`'s own abstention at both doors, so two readings are left for the overlay
+  (4 → 2); the plant "the scope's second prefix never read" re-anchors on the overlay's new readings line; #205's pin of
+  the sites that cut git output names a seventh, `parse_unified_diff_renames`. One pinned pair moves:
+  `path2a_pairs.json` `path2a:scope-shape-rename-raw` claim 0, from the overlay's `shape` to `main`'s #174 abstention
+  (UNCHECKABLE and PASS kept), recorded in `web/gate/differential/issue174_moves.json` (`issue205_moves.json`'s form),
+  which `check_pairs.js`, `tests/_p2a_ref.py` and `tests/test_port_is_current.py` read after `issue205_moves.json`.
+  `tests/test_diffgate_issue174_175.py` (52 tests) fails 37 and passes 15 (the controls) on `main`'s code (`33981121`,
+  whose readers are `879f6be9`'s), and 17 on the reviewed head's.
+- **The pin set moved**, as #220 moved it, on reading paths in both languages: the whole file (LF) `7b264014…` →
+  `5134175b…` (`py_side.py` `PINNED`, the README's sha and run-book lines, the port block's comment); `main`'s reader,
+  the block cut, `969abb0d…` → `6944190c…` (`MAIN_PY_SHA`, the README's reader line, the Python block's comment);
+  `main`'s port, the block cut, `1097d2fb…` → `e32bb9dd…` (`MAIN_JS_SHA`, the README's port line, the port block's
+  comment); the bookmarklet rebuilt with terser 5.46.0, laid out from the npm cache, which rebuilds `879f6be9`'s build
+  byte for byte from its sources: `bookmarklet.min.js` `fe38f4b7…`, 64,919 characters, `bookmarklet.href.txt`
+  `9da2e2ce…`, 64,930; #238's `eb2465a6…` (59,765) joins the README's earlier builds. The values the branch held before
+  the fix round were never on `main`, and each is replaced where it stood. The two PATH-2a blocks change in those
+  comments and in the model above.
+- **What does not move.** `node check_pairs.js` reads 190 pinned pairs, 0 disagreements, with the new moves file. The
+  port differential (176 real pairs, 3,000 fuzz pairs, the pinned pairs: 3,230 in all) reads 0 disagreements; none of
+  the 176 real pairs' records moves. The truth world, #205's grid, the byte-order-mark exemplar, bar C's line-break set
+  and the two seeded fuzz sets of 20,000 move no claim and no gate. Truth misses stay 0 in both ports. The two committed
+  capsules read the same content. `python -m styxx.charon verify --log papers/charon/charon.log.jsonl --repo .` reads
+  257 lines MOVED_VERIFIER and none SAME_LINE, SKEW, DRIFT, UNRESOLVED, HEAD_MISMATCH or TAMPER.
+  `WITHHOLD_PATH_ACCUSATION` stays True and no path accusation class returns. `styxx/declare.py`, `conformance/`,
+  `PINNED_GIT`, `FUZZ_SHA`, the truth pins, `path2a_moves.json`, `issue205_moves.json` and the record version (`"v0"`)
+  do not move. `_norm`'s reading of a leading run (#121) is not touched: `../docs` reads `docs` at `main`'s level, and
+  the overlay's V121 reads it as written.
+- **Options not taken.** The triage's sketch for #174 (the old path in the CONTRADICTED set): on the committed inputs it
+  adds 1 CONTRADICTED at `main`'s level (`scope-shape-rename-raw`, right under git's reading, which `shape` withholds
+  in the final record) and removes the same wrong VERIFIEDs; built with git it adds a wrong one (the C-quoted old path),
+  and it is the prose accusation PATH-3 rules out. `-M` at the git door: one reading under any caller config, which the
+  issue asks for, at the price of CONTRADICTEDs under `diff.renames=false` the oracle judges false or leaves undecided
+  ("2 files changed.", "Added 2 tests." over a moved test file, "Added function f." over a moved module). The reason
+  that names the prefixes and old paths: it tells the reader which path, and parts the two ports on 7 probe inputs (5 on
+  3.14.2). Reading a last run of three or more dots two ways, as a last `..` is (a directory of that name, and the
+  directory before it with an ellipsis), would keep the CONTRADICTEDs both readings back (126 on the rename probe, none
+  on the committed inputs); it was not built, so its other side is not measured, and it is left for a later batch.
+- **Not repaired, and named.** "Deleted lib/old.py." over a rename keeps its UNCHECKABLE and its reason "'lib/old.py'
+  does not appear in the diff" (the path accusation stays withheld, EXTERNAL-1). A C-quoted old path abstains until #169
+  reads git's quoting. How a rename counts (one changed file in `main`, two in the truth oracle's file model) is left for
+  the batch that takes `-M` (an abstain-only form: a count claim between the two counts, both included, abstains). The
+  raw door's status letter for a rename (`M`)
+  and `copy from` under `diff.renames=copies` read as before. The template's word class, which parts the two ports on a
+  prefix holding a letter from outside ASCII (above), is #173's family. The overlay's rename gap (B-3,
+  `path2a:p6-a-claim-on-a-moved-files-old-path`) reads as pinned. G-P1 is not claimed; #97, #101 and #121 stay open, and
+  operator option O-10 is not taken: the single-prefix pins stay as they are. A rename whose old path differs from the
+  prefix only in case (`SRC/a.py -> src/a.py` under "Only touches src/.") reads VERIFIED, as on `main`, though git lists
+  `D SRC/a.py` outside: `_norm` folds the old path's case as it folds the status keys'. `main`'s reading of a prefix
+  with no inner dot segment is kept, so "Only touches a/b./." still reads `a/b` (CONTRADICTED over `a/b./c/x.py`, where
+  git holds the path), as on `main`. In the seeded searches above the head prints 52 VERIFIEDs, in 600,000 claim
+  readings, where `main` read CONTRADICTED and git's reading of the generated prefix leaves a changed path out, 51 of
+  them at `main`'s level: 50 through #121's leading run (a changed path, a prefix or a resolved prefix that starts with
+  dots, which `_norm` drops) and 2 (one input, both levels) through a last dot read as a sentence's period; the overlay
+  withholds every one of the 50 in the final record.
+- **Commits.** The tests, failing on the branch point; #174 with the overlay's `sources`; #175 with the overlay's
+  readings; the pins and the bookmarklet; the moved figures, the re-anchored plant and the moves file (one line of
+  `test_git_door_reproductions`, the raw door's `scope-shape-rename`, was moved there after the named suites found it);
+  the README; a merge of `origin/main` (#239, which moves no diffgate file), with this file's entries kept as a union;
+  one word of the new test module's docstring; and this entry. Then the review's fix round: the tests of its findings,
+  failing on the reviewed head; #175's cut made `main`'s only (the review's F1); two #175 reasons that say what was
+  read (M1, M2); the pins and the bookmarklet; a test of the overlay's model of `main`'s readings, which no claim could
+  tell; the cut run read two ways where it takes part of a name (the tests, then the code); the pins and the
+  bookmarklet again; and this entry's update. Merge is the operator's; a release (tag push = PyPI publish) needs the
+  operator's go.
+
+### RESULT: leg 2, tranche A folded: `VOID_L_R__G_S1_G_S2_G_P_withheld__MISSED__G_G1`; both panels void, the canaries caught on planted spans, the twin floor untested; tranche A's keys stay sealed
+
+**`papers/sworn/RESULT_sworn_measurement_tranche_A_2026_10_25.md` (sworn: 728 spans held at `747e0890`, its sidecar and
+receipt beside it); `papers/sworn/measurement/measurement_result.json`; `papers/sworn/measurement/verdict_A.json`;
+`papers/sworn/measurement/seat_outputs/claude/` (the ledger, the nine trivial twins and their status files);
+`papers/sworn/measurement/tranche_A_seat_facts.py` and `tranche_A_packet_facts.py` with their three receipts;
+`papers/sworn/measurement/receipts/` (the lead's runners, logs, fold report, L-0033 finding, twin diagnostic, two
+transport-check records, and an erratum beside the report and beside the finding).**
+The six Claude seat files (`claude-opus-5-5`, Amendment 6), the nine trivial twins and the six local seat files
+(`Qwen/Qwen2.5-3B-Instruct`, bf16, cuda, SUBSTRATE NOT NAMED IN DESIGN v2) ran on 2026-10-24, and `score.py` folded
+tranche A with its keys read in place from the sealed store; no key was released. The fold's two outputs are committed
+byte for byte as they were written that day, never re-run into the tree.
+
+- **Under DESIGN v2's titles.** Panel L: *void panel; the void is the result* (claude, `claude-opus-5-5`
+  (Amendment 6), 26 of 30; local, SUBSTRATE NOT NAMED IN DESIGN v2, 14 of 30; bar 27). Panel R: *one-family: counts
+  only, no precision* (claude, `claude-opus-5-5` (Amendment 6), 29 of 30, cleared; local, SUBSTRATE NOT NAMED IN
+  DESIGN v2, 15 of 30). G-S1, G-S2, G-P withheld. G-C: 182 of 182 planted spans FAILED, Wilson lower bound 0.9793
+  against 0.95, on the PREREG's three constructions only. G-G1: 0 of 0, *the floor cannot price gaming; the floor
+  leaves the headline*, the bar was not tested. j = 0 outside seats as of 2026-10-25, beside every number.
+- **The decoys' authorship** (`papers/sworn/measurement/decoys_L.json#/authorship_disclosure`): "Authorship,
+  disclosed rather than buried: the Panel L decoys were selected and sided by the builder of this machinery from
+  documents the population rule excludes. A family's agreement with them measures agreement with the builder's
+  reading, not truth, and any result quoting the decoy gate carries this sentence."
+- **Two defects in the locked transport path, printed, not repaired.** Item L-0033, the one item beginning with "-",
+  got no JSON envelope on the last of its three attempts in each of the three Claude Panel L seats
+  (`claude-opus-5-5`, Amendment 6) and counts as unparsed by the PREREG's rule; the twin path strips a document's
+  final line feed, so no twin could pair. The route is the operator's, chosen in chat on 2026-10-25 ("New prereg with
+  fixes (Recommended)"): tranche B runs on a fixed transport under a new preregistration that carries both fixes. That
+  preregistration is not in this change.
+- **What enters the tree now, and what waits.** The operator's D1 of 2026-10-25, "At key release (Recommended)": the
+  twelve seat files enter the tree only in tranche A's key-release commit, and the RESULT names each by its sha256
+  through `receipts/tranche_A_seat_facts.json` (headers, counts and sha256; no answer, no label). The local family's
+  ledger (SUBSTRATE NOT NAMED IN DESIGN v2) waits with them, by the lead's reading of D1: its Panel R rows hash the
+  model's generated text and hold 2 distinct values over 498 rows, so a row's hash names its answer. The lead's
+  defaults: the lead-attested files are committed as receipts, each scanned before it was kept, with an erratum
+  beside the two that need one (D3); L-0033's decoy status is not printed, though `decoys_L.json` against
+  `packet_L.json#/items/32/text` decides it (D4); no machinery change (D5).
+- **What it does not say.** No share of bound sentences was measured; G-C is not a miss rate on real errors; j = 0 as
+  of 2026-10-25; no outside reader can re-score tranche A until its keys are released after tranche B's seats answer.
+  Committed 2026-10-25, before the PREREG's due time of 2026-10-30T08:04:55-04:00. No bar moved; no seat was re-run.
+
+### sworn verdict receipt /v2: the certificate sentence says what the verifier checks; every committed /v1 receipt re-derives as before
+
+- **`styxx/sworn.py`, `styxx/_data/sworn_verify.js`, `styxx/capsule.py`, `styxx/research_capsule.py`, `styxx/challenge.py`, `conformance/sworn/` (with `receipt_v2/` beside it), `papers/sworn/NOTE_certifies_correction_2026_10_24.md`, `styxx/charon.py`, `papers/charon/AMENDMENT_charon_same_verifier_build_flag_2026_10_25.md`.** The /v1 `certifies` sentence opened "the spans the author bound were checked against bytes the author did not write", but the verifier's only authorship check is the manifest's (`kind_of_source` and `authored_sha256` for `rN`, `authored_sha256` for `path:` and `prereg:`, and nothing without a manifest), so a file the author committed that the harness never digested was never caught, and 1,261 of the 1,261 `path:` spans in the 58 committed sidecars rest on files an agent name touched. Receipts now issue as `styxx.sworn.verdict-receipt/v2` with a sentence that says that (its rung clause names `rN` spans alone, since a `path:` or `prereg:` span carries no rung and is counted as committed, and it says that a MALFORMED span was refused before any comparison and an UNRESOLVED one was not compared), and nothing else in the core moved; a /v1 receipt keeps its digest over its committed bytes and is compared with `schema` and `certifies` held at the /v1 strings (58 of 58 committed sidecar receipts re-derive), a /v0 receipt is checked as before, the browser verifier carries the same strings and `coreAs`, the conformance set's 2,069 core vectors are unchanged with a /v2 set beside them, the capsule, research-capsule and challenge comparisons learned the projection, and a new action sample sits beside the old ones. No committed receipt was edited. Fourteen sworn lines of `papers/charon/charon.log.jsonl` recorded `same_verifier_build: true` inside their compared core, so under the moved `sworn.py` they read SKEW under charon's SPEC E5 and `styxx.stranger`'s ferry-log step read FAIL; their receipts still verify and the flag is the only value that moved in each. On the operator's decision of 2026-10-25, the charon amendment and `styxx/charon.py` read such a line MOVED_VERIFIER, with `read_apart` naming the flag on its row, when that flag alone moved, from true to false, while the `sworn.py` the line names is not the installed one and its receipt still names it; under the same build it stays DRIFT (a receipt rewritten in place), beside any other moved value it reads what E5 reads, and a line of another kind is untouched (`tests/test_charon_build_flag.py`). Under the moved `sworn.py`, `charon verify` over the whole log reads 243 MOVED_VERIFIER and 14 SKEW without the amendment and 257 MOVED_VERIFIER with it, 14 of them read apart; no committed line was edited, and the ferry-log step and `tests/test_stranger.py` read PASS again, with `papers/checksum/STRANGER.md` and the NOTE saying so.
+
+### diffgate reads `async def` in both templates and in PATH-2a's model of the count (#179); the two `def` counts abstain where a counted line sits outside Python source (#178; the tests count only on a claim at or below the larger of its two counts), and where #205's seams part the two readers
+
+**A behaviour change in both ports.** It sits on #205 (#220) and the front door. The code is a few lines per port;
+the rest is the pin cascade and the tests that hold it, so the five-file cap is exceeded, as #220's was. Files:
+`styxx/diffgate.py`, `web/gate/diffgate.js`, `web/gate/bookmarklet_src.js`, `web/gate/bookmarklet.min.js`,
+`web/gate/bookmarklet.href.txt`, `web/gate/README.md`, `web/gate/differential/py_side.py`,
+`web/gate/differential/check_path2a.js`, `tests/_p2a_ref.py`, `tests/_p2a_truth.py`,
+`tests/test_diffgate_path2a.py`, `tests/test_diffgate_path2a_truth.py`, `tests/test_diffgate_record_identity.py`,
+`tests/test_diffgate_issue205_206.py`, `tests/test_diffgate_issue178_179.py` (new) and this file. No committed
+capsule, certificate, receipt, NOTE, PREREG, RESULT, AMENDMENT, conformance vector, fixture, pinned-pair file, moves
+file or charon line is touched.
+
+- **#179, the read.** Both ports' `tests_added` template counted `^\s*def test_` and the `symbol_added` template read
+  `def` or `class` before the name. Neither read `async def`, which CPython reads as a definition (an
+  `AsyncFunctionDef`), so a true "Added 1 test." over an added `async def test_x():` and a true "Added function
+  fetch." over `async def fetch():` read CONTRADICTED, at both doors, in prose and declared, and the gate FAILed. Both
+  ports now read `^\s*(?:async[ \t\f]+)?def test_` and `^\s*(?:async[ \t\f]+def|def|class)\s+NAME\b`. The gap after
+  `async` is the run of spaces, tabs and form feeds CPython's tokenizer reads there, not `\s`, so U+FEFF opens no new
+  seam between the ports; `asyncdef test_x` is not read. The reason strings do not change. The compatibility reading
+  already read `(?:async\s+)?` and is not touched.
+- **#179, the overlay's model of `main`'s count.** The PATH-2a block's model of the count `main` takes (`_p2a_counted`,
+  `_p2aCounted`) reads `async` and the same run before `def`, with one constant per port (`_P2A_ASYNC_GAP`,
+  `_p2aAsyncGapUnit`), in the same commit as the read. Without it a changed `async def test_x` (removed and added)
+  would read a wrong VERIFIED that #101 no longer withholds: with the mirror planted out of either port, that case
+  (`test_179_a_changed_async_test_stays_withheld_*`) reads otherwise and the plant is told. No rule is added:
+  DECIDE, APPLY, REACH, the phrases and the reason form are not edited, and the lines the plants anchor on are kept
+  verbatim. G-P1 is not claimed, and #97, #101 and #121 stay open: #101 is withheld, not repaired.
+- **#178, the abstention.** Both ports counted `def` lines over every file's added lines, so a `def test_` in a Markdown
+  fence, a text file or a triple-quoted string beside a Python change was counted, where CPython defines nothing: a
+  wrong VERIFIED on "Added 1 test." over a documented example, and a wrong CONTRADICTED where a real test sits beside
+  one. Now, after #110 and #205, both ports take two counts from one walk of the diff (`_diff_sections`,
+  `_diffSections`), which places each added line as `parse_unified_diff_sides` does: over every `+++` section's added
+  lines, and over the added lines of a section whose path ends in `.py` or `.pyi` that do not follow an odd number of
+  `"""` plus `'''` in that section's added lines (`_python_source_lines`, `_pythonSourceLines`). The path's tail is read
+  with every trailing code point at or below U+0020 or from U+007F up removed, and a `+++` header is read as `/dev/null`
+  on that header with every such code point removed from either end (`_edge_cut`, `_edgeCut`): every code point Python's
+  `strip()` or JavaScript's `trim()` removes is in that set (the test module holds it over every code point), so the two
+  ports reach the same path tail where `strip()` and `trim()` part. Read after `strip()` and `trim()`,
+  `+++ /dev/null<U+0085>` was a deletion in Python only and `+++ /dev/null<U+FEFF>` in the port only, so #178 fired in
+  one port only and, on a false count, the gates parted without `--strict` (review 2's crafted inputs; `origin/main`
+  read each alike); git writes `+++ /dev/null` with nothing around it. The parity and the path test are a section's, not
+  a key's of `parse_unified_diff_sides`, because the two ports build those keys apart: `strip()` removes U+0085 and
+  U+001C to U+001F from a path's tail where `trim()` keeps them, `trim()` removes U+FEFF where `strip()` keeps it, and
+  Node 24 lowers U+1C89 to U+1C8A where CPython 3.12 does not. Taken per key, the parity put a `def test_` after an odd
+  count in one port only where two sections merged in that port: of 43 inputs review 1 built around such keys, the two
+  ports printed different records on 18, and opposite gates on 3 without `--strict` and on 15 with it, which the overlay
+  did not withhold (`origin/main` read all 43 alike). Taken per section, both ports read all 43 alike, and on every
+  committed input the walk holds the added lines the parse holds, in each port. `tests_added` is UNCHECKABLE where the
+  two counts differ and the claim is at or below the larger of them (the one-sided #178, below): "{k} of the {placed}
+  `def test_` lines added sit in a file not read as .py or .pyi, or after an odd number of triple quotes in the added
+  lines of their `+++` section; this template counts `def` lines and cannot tell whether CPython defines a test there;
+  claim says {n} (#178)". `symbol_added` is UNCHECKABLE where the pattern finds the name in every section's added lines
+  and not in the Python-source lines: "every added line that would define {kind} {name!r} sits in a file not read as .py
+  or .pyi, or after an odd number of triple quotes in the added lines of its `+++` section; this template cannot tell
+  whether CPython defines it there (#178)". The same strings in both ports, the name through `pyRepr` in the port. Each
+  says only what was measured, #220's rule: where the counted line sits, and that the template cannot tell. Elsewhere
+  `main`'s verdict stands as before. The order is #110, #205, #178, then `main`'s verdict (since review 3: #205's seam
+  at a header's edge, #110, #205, #205's seams before a `def` or a name, #178, the name defined twice, then `main`'s
+  verdict); #110's and #205's reasons stay byte for byte, and `parse_unified_diff` and `parse_unified_diff_sides` return
+  what they returned. The triage's sketch compared the Python-source count with `main`'s count over
+  `parse_unified_diff`'s added lines. It moved 290 committed inputs where this moved 278 at `35226d84`, and on each of
+  the 12 more the two parse functions place a counted `def` or `class` line apart (a `--- ` content line, a `+++:`
+  header, an added line before any header: #172's shapes), where the sketch fired with a reason that is false there.
+  Both counts from one walk confine the abstention to what its reason says.
+- **#205's seams and the name defined twice (review 3).** A third review measured what #179 and #178 did between the
+  two readers on inputs `333f3c73` read alike. Without `--strict` the CLI's and the bookmarklet's gates parted with
+  both deciding on a new file saved with a byte order mark whose line 1 is `async def test_x():` (CPython defines
+  `test_x`; the CLI read "Added 1 test." CONTRADICTED, the bookmarklet VERIFIED), on 5 of 348 crafted inputs, on 21 of
+  bar C's 600 line-break inputs and on 103 and 117 of two seeded fuzz sets of 20,000; they parted with one reader
+  abstaining on 224 and 250 more of those, and under `--strict` alone on 94 and 82; and on the truth world `main`
+  printed 2 wrong VERIFIEDs `333f3c73` had not. Every one was #205's residual or `main`'s duplicate-definition limit,
+  reached through the `async def` read: the Python's `\s` reads no U+FEFF where the port's does, and the reverse on
+  U+001C to U+001F and U+0085; `strip()` and `trim()` remove those apart at a `---` or `+++` header's edge, so #110
+  fired in one port only; and the Python's `\b` ends a name by Unicode where the port's ends it by ASCII. Both ports
+  now read those lines with the same code-point sets (`_SEAM_WS`, `_SEAM_APART`), not with `\s`, `\b`, `strip()` or
+  `trim()`, and both `def` counts abstain where the two readers can part:
+  - at a header's edge (`_seam_header`, `_seamHeader`), before #110: a header holding U+FEFF, U+001C to U+001F or
+    U+0085 at an edge, on which the two parses can read apart whether the diff touches a Python file (a `+++` path
+    whose tail reads `.py` or `.pyi` on `_edge_cut`'s set, a `+++` read as `/dev/null` on that set beside a Python
+    `---` path, or a Python `---` path beside a `+++ /dev/null`), where no header both read alike names a Python file:
+    "a `---` or `+++` header holds {U+XXXX} at an edge, which Python's strip() and the port's trim() remove apart, and
+    no header both read alike names a Python file; this template counts `def` lines and cannot tell whether the diff
+    touches one (#205)";
+  - before a `def` (`_seam_tests`, `_seamTests`), after #205's `_READ_APART`: a line either port's test count reads
+    holding one of those code points before its `def`: "an added `def test_` line holds U+FEFF before its `def`,
+    which CPython reads only as the byte order mark heading a file; this template counts `def` lines and cannot tell
+    where it sits; claim says {n} (#205)" (for the others, "which CPython refuses in source outside a string or a
+    comment");
+  - before or after a name (`_seam_symbol`, `_seamSymbol`): in the added, the placed or the Python-source lines, a
+    line one port's symbol pattern reads as defining the name holding one of those before the name, or running the
+    name on into a code point from U+0080 up, where no line of those is one both read so: "an added line that would
+    define {kind} {name!r} holds {U+XXXX} before the name, which ..." or "... runs the name on into {U+XXXX}, where the
+    two ports' readers end a name apart; this template cannot tell whether CPython defines it there (#205)". A line
+    both read keeps `main`'s verdict;
+  - the name defined twice (`_tests_twice`, `_testsTwice`), after #178: where two lines of one `+++` section the test
+    count reads define one name, one of them after `async`, "{k} of the `def test_` lines added in one `+++` section
+    define {name!r}, one of them after `async`; CPython binds a name once in a scope, and this template cannot tell
+    the scopes apart; claim says {n} (#179)". Two `def` lines of one name keep `main`'s count.
+  The doors pass the header's reading to `_gate` (`seam_header`), and the declared pass gets it. Measured with the
+  review's own harness (its records of `main` and of `35226d84`, and this head's taken with the same scripts; both
+  readers, both strict modes, raw door): against `main` no input of any of its sets gets worse between the readers, in
+  records, in gates without `--strict` or in gates with it (agreement, not correctness: what the change withdraws, right
+  and wrong, is under **What the abstention costs** below). Records apart: the committed inputs 559 → 509, the truth
+  world 391 → 391, #205's grid 8 → 0, the line-break set 44 → 0, the two fuzz sets 3,908 → 0 and 3,749 → 0, the crafted,
+  repro, key-merge and module sets 0 (0, 0, 0 and 0 on `main`), the byte-order-mark set 3 → 0. Gates apart on the
+  committed inputs (the 3 both readers raise on left out) 9 → 1 without `--strict` and 10 → 4 with it; on the fuzz sets
+  1,858 → 0 and 1,672 → 0 without it, 1,008 → 0 and 920 → 0 with it. Wrong verdicts printed on the truth world 236 → 226
+  in each reader (228 at `35226d84`), none newly wrong, and right verdicts printed 5,644 → 5,581 in Python and 5,562 →
+  5,499 in the port (5,569 and 5,487 at `35226d84`, 5,562 and 5,480 at `eb0a255e`, before the one-sided #178); on #205's
+  grid 11 → 11 wrong and 15 → 15 right in each, none newly wrong. The header's rule is narrow on purpose: read over
+  every header holding such a code point at an edge, it withheld the CONTRADICTEDs of 6 committed inputs both readers
+  already read alike. `tests/test_diffgate_issue178_179.py` holds the cases (the byte-order-mark file at the raw door
+  and at the git door, the leads, the gap after `def` on its line and across lines, the run-on names after `async def`
+  and `def`, the run-on name a moved claim unmasks, the header shapes, the name defined twice and its controls) and a
+  plant of each rule in each port.
+- **The one-sided #178** (after the cost check of 2026-10-24 and the options judgment). The tests count abstains (#178)
+  only on a claim at or below the larger of its two counts: `inside != placed and n <= max(placed, got)` in Python,
+  `inside !== placed && n <= Math.max(placed, got)` in the port (`placed` the count over every section's added lines,
+  `inside` the count over the Python-source lines, `got` `main`'s own count). Above every count the template takes, the
+  claim differs from each of them and from the same counts with changed tests dropped (#101's counterfactual counts at
+  most what `main` counts on each), so `main`'s verdict, CONTRADICTED, stands there unless the twice rule or BC-2's noun
+  rule abstains ahead of it, as on `main`; it prints `main`'s reason, whose count includes the `def` lines #178 names,
+  and the verdict holds under every count. At or below the larger count #178 abstains as before, below the Python-source
+  count too, since there dropping a changed test can reach the claim and deciding prints a false CONTRADICTED the
+  overlay does not withhold (`p2a-101:20260930:111`). The reason strings, #110, #205, the twice rule, the symbol rule,
+  the overlay and every line a plant anchors on are not edited; the PATH-2a blocks change only in the comments that name
+  shas. Against `eb0a255e`: on the truth world 19 right CONTRADICTEDs come back in 13 cases, in each reader, and no
+  wrong one (right verdicts printed 5,562 → 5,581 in Python and 5,480 → 5,499 in the port; wrong 226 and withheld 1,609
+  at both); on the committed inputs 88 claims on 75 inputs, in each reader and both strict modes, each on a false claim:
+  85 claim more tests than any reading of the added lines can define (a bound that counts every added line CPython could
+  read as opening a test function) and 3, read by hand, more than the diff adds (`p2a-fuzz:20260930:1527` claims 2 and
+  3, `:1773` claim 5); 84 print `main`'s reason byte for byte and 4 a count that reads the added `async def` lines;
+  without `--strict` 22 gates go PASS → FAIL, each a catch on a right CONTRADICTED, and with it none move; on the two
+  seeded fuzz sets 293 and 273 claims, each false under the same bound, and as many gates PASS → FAIL without
+  `--strict`. Truth misses stay 0 in both ports (raw door, git door, the 996 generated git-door cases, the four
+  transforms), no input becomes newly apart between the readers on any of the 12 sets measured, and no pinned pair moves
+  (`node check_pairs.js`: 190, 0 disagreements). `tests/test_diffgate_issue178_179.py` holds its two sides in both ports
+  and both strict modes, reasons included: "Added 3 tests." over a created test file beside a fenced `def test_example`
+  in `docs/guide.md` reads `main`'s CONTRADICTED ("diff adds 2 test functions, claim says 3") where "Added 0 tests.",
+  "Added 1 test." and "Added 2 tests." read UNCHECKABLE (#178); the true "Added 0 tests." over a changed `test_c` beside
+  a `def test_a():` in an added `DOC = """` string reads UNCHECKABLE (#178), below the Python-source count.
+- **Verdicts that move.** Measured on the 6,672 committed inputs (`tests/_p2a_ref.inputs()`), raw door, final records,
+  against `333f3c73`, whose two readers are `main`'s: the Python moves 280 inputs and the port 285 (334 and 339 at
+  `eb0a255e`, before the one-sided #178, which decides 88 claims again on 75 inputs in each port, 54 of which read as on
+  `main` again). The two ports print different records on 509 inputs (559 before; none newly apart), and their gates
+  part on 1 without `--strict` and on 4 with it (9 and 10 before; the 3 inputs both readers raise on left out). Without
+  `--strict`, the Python's claims: tests CONTRADICTED → UNCHECKABLE 161 (249 at `eb0a255e`) and VERIFIED → UNCHECKABLE
+  70; symbol VERIFIED → UNCHECKABLE 31 and CONTRADICTED → UNCHECKABLE 35; reason-only moves 74 (tests CONTRADICTED with
+  another count; 70 at `eb0a255e`, and 4 of the claims the one-sided #178 decides again print a count that reads the
+  added `async def` lines), 87 (tests UNCHECKABLE with another reason) and 24 (symbol UNCHECKABLE with another reason).
+  The port's: 147 (235 at `eb0a255e`), 65, 39 and 7, and reason-only 74 (70), 106 and 49. #179 and #178 alone (at
+  `35226d84`, the head review 3 read) moved 278 inputs in each port, 207, 63, 26 and 7 and reason-only 71, 65 and 15 in
+  Python, 208, 62, 26 and 7 and 70, 66 and 15 in the port; review 3's rules moved 64 committed inputs in Python and 69
+  in the port against that head, 8 of them in each among those 278. Exactly 4 decided verdicts flip: the symbol flip is
+  right under every reading of its diff, and the three test-count flips are right if an added `async def test_` counts
+  as a test (#179's premise; the truth harness's sync readings leave them undecided):
+  `path2:v1-limit-an-added-async-def-is-not-read` ("Adds function foo." over `+async def foo():`) CONTRADICTED →
+  VERIFIED; `path2:a1-an-added-async-test-abstains-the-count` ("Added 0 tests." over a changed test and an added
+  `async def test_parse():`) UNCHECKABLE → CONTRADICTED; `p2a-fuzz:20260930:1355` ("Added 0 tests.") VERIFIED →
+  CONTRADICTED; `p2a-fuzz:20260930:1417` ("Added 1 tests.") CONTRADICTED → VERIFIED. The two `path2:` ids are #161's
+  limit reproductions, not G-P1's verdicts for the three defects. `--strict` fails on each new UNCHECKABLE.
+  `tests/test_diffgate_issue178_179.py` pins the reporters' cases in both ports: an added `async def test_x():` under
+  "Added 1 test." and `async def fetch():` under "Added function fetch." read VERIFIED at the raw door and the git door,
+  in prose and declared; a fenced `def test_example` in `docs/guide.md` beside a `src/a.py` edit, the same beside a
+  created test (CONTRADICTED before), `def test_s` inside a triple-quoted string added to `src/a.py`, a `def foo` in a
+  `.md` beside a `.py` change and a `notes.txt` read UNCHECKABLE (#178); a `def test_` in a `.py` file with no triple
+  quote, and a `def` after a docstring closed in the added lines, keep `main`'s verdict; the sections a key would merge
+  read alike in both ports, and so does a `+++ /dev/null` header holding a code point `strip()` and `trim()` remove
+  apart, at either end, as `main` reads it; review 3's cases (above); and the one-sided #178's (below). Before the
+  one-sided #178 the module held 57 tests: on `333f3c73` 49 of them fail; the 8 that pass there are the ast's reading of
+  the reporters' cases, #178's controls in both ports, the one-parse, path-tail and named-residual cases, the parity's
+  substring residuals and the `/dev/null` header cases (`main` reads them as this does). On `35226d84` 18 fail: review
+  3's seam, header and name-defined-twice cases, the two ports printing the same records, the ast grid and the 12 plants
+  of review 3's rules. It now holds 64, and on `eb0a255e`'s code 10 of them fail (below).
+- **The truth world** (1,706 cases, the final record): right verdicts printed 5,644 → 5,581 (5,562 at `eb0a255e`), wrong
+  verdicts printed 236 → 226, withheld 1,591 → 1,609. Of the 63 right verdicts no longer printed (49 CONTRADICTED, 14
+  VERIFIED; 82 at `eb0a255e`), 40 are withheld by #101, which now sees the changed async tests `main` counts (in 33 of
+  them `main`'s count at this head, read without the overlay, would print a wrong verdict); 9 are `main`'s own #178
+  abstention (28 at `eb0a255e`, before the one-sided #178 decided 19 of them again); and 14 are `main`'s abstention on a
+  test name defined twice in one section, one line after `async` (#179, review 3), in 4 cases (`p2a-101:20260930:103`,
+  `:217`, `:373` and `:379`). 2 of those 14 are the verdicts #179's read made wrong there at `35226d84` (`:217` claim 5
+  and `:379` claim 0, "Added 2 tests." VERIFIED over two added `async def` lines of one name, where CPython binds one
+  test), which now abstain; against `35226d84` that rule moves 17 claims in the 4 cases (7 right CONTRADICTEDs, those 2
+  wrong VERIFIEDs and 1 undecided verdict to UNCHECKABLE, and 7 claims #101 already withheld there to its own reason);
+  the gate prints FAIL on each of the 4 cases before and after, on other claims. The 10 wrong verdicts that leave are
+  all #178's (6 CONTRADICTED, 4 VERIFIED). Truth misses stay 0 in both ports, at the raw door, at the git door and under
+  the four transforms. #205's seams reach no case of this world.
+- **What the abstention costs**, read against the diffs (the cost check of 2026-10-24, with its figures brought to this
+  head). On no set with an oracle, and in no committed claim read against its diff, does this change print a verdict
+  that is newly wrong; it withdraws right verdicts as well as wrong ones, and on the truth world and the committed
+  inputs more right than wrong. Against `main`: the truth world, each reader, 63 right verdicts withdrawn (49
+  CONTRADICTED, 14 VERIFIED) and 10 wrong (all #178's), 3 not decidable; no gate moves, and each of the 35 inputs that
+  loses a right CONTRADICTED still fails on 2 or more others (`p2a-101:20260930:217` keeps 2). The committed inputs,
+  Python, without `--strict`: of the 297 claims `main` decided and this head withdraws, 148 were right, 110 wrong and 39
+  not decidable (the cost check's reading of `eb0a255e`'s 385, a mechanical reading of the visible files with `ast`
+  under two readings that agrees with a hand reading of 40 claims and of a fresh seeded 21, less the 88 the one-sided
+  #178 decides again, each right: 85 by a bound over the added lines and 3 by hand); 43 gates go from FAIL to PASS, 21
+  of them right catches lost, 15 false alarms removed and 7 not decidable, each read by hand at `eb0a255e`, whose record
+  on each equals this head's, and 1 from PASS to FAIL; with `--strict` 15 go from PASS to FAIL, 13 over a wrong
+  VERIFIED, 1 over a right one and 1 not decidable, and 1 from FAIL to PASS. The port: 258 withdrawn, 112 right, 108
+  wrong, 38 not decidable; 35 gates FAIL to PASS, 17 catches lost, 14 false alarms removed and 4 not decidable, and 1
+  PASS to FAIL; with `--strict` 21 PASS to FAIL (14 over a wrong VERIFIED, 3 over a right one, 4 not decidable) and 1
+  FAIL to PASS. At `eb0a255e`, before the one-sided #178: the truth world 82 right and 10 wrong withdrawn, 44 inputs
+  losing a right CONTRADICTED; the committed inputs 236 / 110 / 39 and 65 FAIL to PASS (43 catches lost, 15 false alarms
+  removed, 7 not decidable) in Python, 200 / 108 / 38 and 57 (39 / 14 / 4) in the port; the `--strict` figures the same.
+  The byte-order-mark exemplar: the Python withdraws 6 wrong verdicts and no right one, removing 4 false alarms; the
+  port 3 wrong and 3 right, the right ones all on the plain-`def` twin, one a catch (FAIL to PASS without `--strict`).
+  #205's grid: no move its oracle scores (25 claims move in Python and 23 in the port, each on a cell it leaves
+  undecided, and 5 and 2 gates go FAIL to PASS without `--strict`). The 176 real pairs: nothing moves, and `main`
+  decides 9 test or symbol claims there. Review 2's two seeded fuzz sets (20,000 each) have no oracle, and nothing there
+  is judged: the Python withdraws 7,019 and 6,936 decided claims (the port 6,112 and 6,102), decides 141 and 151 `main`
+  left UNCHECKABLE and flips 1,130 and 1,076 decided verdicts (the port 1,081 and 1,035), and without `--strict` 4,695
+  and 4,614 gates go FAIL to PASS and 373 and 354 PASS to FAIL (the port 3,753 and 3,824, 399 and 370). By rule
+  (committed right / wrong / not decidable; truth world right / wrong): #178 on VERIFIED 2 / 66 / 1 and 0 / 4, the
+  benefit; #178 on CONTRADICTED 35 / 35 / 8 and 9 / 6 (123 / 35 / 8 and 28 / 6 at `eb0a255e`), as much cost as benefit
+  on the committed inputs, 21 of them a count below the Python-source count, where the one-sided rule still abstains (14
+  right, 4 wrong, 3 not decidable); #205's seams 70 / 9 / 8, the price of the two readers agreeing, part of it avoidable
+  where the byte order mark heads line 1 of a file, a position a hunk at `+1` or a new file's section shows (option B,
+  below); PATH-2a #101 over the async read and the name defined twice 41 / 0 / 22 and 54 / 0, the price of reading
+  `async def` while #101 is withheld, which #161's A-1 shape would pay too. The committed inputs are synthetic and their
+  claims mostly false by construction, which favours a CONTRADICTED being right; the ratio does not describe real pull
+  requests.
+- **The numbers that moved, each re-pinned with the reason beside it** (CPython 3.12.10 and 3.14.2, Node 24.13.0).
+  `tests/test_diffgate_path2a.py`: the Python's decided claims on the committed inputs 12,458 → 12,146 (12,058 before
+  the one-sided #178, which decides 88 test counts again; `main` abstains on 312 itself, by the reason each prints: #178
+  on 186, 145 test counts and 41 symbols, 274 before the one-sided #178; review 3's rules on 126, 78 test counts before
+  a U+FEFF-led `def`, 39 symbols, 4 claims at a header's edge and 5 test counts on a name defined twice; the comment
+  beside `ABSTENTIONS` counts by the change that took each, 279 and 121 at `eb0a255e`), withheld 2,631 → 2,615 (`tests`
+  433 → 443, `symbol` 192 → 186, `again` 5 → 3, `redefined` 22 → 17, `split` 4 → 0, the symbol's `extract` 24 → 15; the
+  same keys under the POSIX flavour, decided 12,455 → 12,143 (12,055 before the one-sided #178); under Unicode 16 one
+  claim more decided, x1's claimed name read whole); the port's decided and withheld (12,264, 2,538) → (11,951, 2,482)
+  ((11,863, 2,482) before the one-sided #178); bar C's committed rows, lists equal / with a withheld claim / diff side
+  6,133 / 1,151 / 58 → 6,176 / 1,161 / 15 on 3.12's Windows row, `main`'s and the overlay's gates parting without
+  `--strict` on 1 input each (8 and 9 before) and with it on 12 and 4 (13 and 10), and y2 leaving the inputs where only
+  the overlay's part, since both mains abstain on its claims; the seeded `line break` set 44 → 0 inputs on the diff side
+  (52 → 0 on 3.14.2): #179's read raised it to 65 (80), each newly apart input an `async def` line with U+FEFF or a name
+  running on into a letter outside ASCII, and review 3's seams abstain on all 88 such symbol claims in both ports; the
+  decorated world 355 → 365 inputs with a withheld claim. The cross-port cases B3's run-on name, C1-xl-bom and
+  C1-xl-e-acute read alike now (UC/UC, PASS), and #161's two r1 inputs and y2 read UNCHECKABLE on every claim in both
+  ports (`PORT_161`). `tests/test_diffgate_path2a_truth.py`: `PINNED` decided 7,614 → 7,556 (7,537 before the one-sided
+  #178), false 1,535 → 1,542, attributable 1,206 → 1,228, abstained 1,591 → 1,609, right 5,897 → 5,836 (5,817), right
+  lost 253 → 255, undecided 182 → 178 (abstained 39 → 38), false other 329 → 314 (abstained 93 → 88); `PINNED_PORT`
+  decided 7,393 → 7,335 (7,316), abstained 1,452 → 1,470, right 5,739 → 5,678 (5,659), right lost 177 → 179, false 1,385
+  → 1,392, attributable 1,100 → 1,122 (964 of them the same `main` record in Python, 942 before), false other 285 → 270
+  (abstained 49 → 44), undecided 269 → 265 (abstained 126 → 125); each transformed world 22 more attributable verdicts
+  in both ports, every one withheld. The 41 claims `main` no longer decides under #178 are in 20 cases, each holding
+  triple quotes (60 in 22 before the one-sided #178, which decides 19 of them again, each a right CONTRADICTED); the 35
+  attributable verdicts new in Python each sit over an added `async def` line (a test made async is counted as added,
+  #101's shape), and 11 leave: 8 to the #178 abstention (`p2a-101:20260930:39` claim 3, `:84` claims 4 and 5, `:162`
+  claim 7, `:216` claims 0 and 3, `:258` claim 2, `:384` claim 1), and 3 where `main` now prints a right CONTRADICTED,
+  since it counts the async test (`:235` claim 8, `:322` claim 1, `:355` claim 4); the overlay withholds each of the 3
+  (#101), so those 3 claims read UNCHECKABLE. Review 3's abstention on a name defined twice takes 17 more claims in 4
+  cases, 2 of them attributable. #161's three BOM reproductions judged in the port's own terms leave nothing to judge:
+  both mains abstain on their tests claims. `PINNED_GIT` does not move.
+- **The tests that pinned the old reading.** `tests/_p2a_truth.py`'s V101 counterfactual is re-anchored on `main`'s new
+  lines in both ports. It keeps its meaning, a test or symbol a removed line defines is not an added one, and applies it
+  to every count `main` takes over added lines (`got`, and #178's `inside` and `placed`), the added side read as `main`
+  reads it (`async[ \t\f]+` before `def`); the triage saw artifacts without that (`p2a-101:20260930:111` and `:397`).
+  The two lockstep references (`tests/test_diffgate_path2a.py` and `check_path2a.js --lockstep`) compare the overlay's
+  count with `main`'s new pattern. `tests/test_diffgate_issue205_206.py`'s pin of the sites that cut git output names a
+  fifth, #178's walk, and a sixth, the header seam's read (`_seam_header`), each cutting with `_git_lines`, and a plant
+  of `str.splitlines()` at each is told; its grid has no cell left whose two final lists differ (`RESIDUAL_APART` 8 → 0:
+  the eight U+FEFF lead and separator cells abstain in both ports), and its U+FEFF lead case reads alike in both ports.
+  `tests/test_diffgate_record_identity.py`'s content check against `295529c6` is narrowed by what this change moved and
+  no more: the inputs holding a #205 character whose content moved are 139 → 178 (`9f110670…`); a second set is pinned
+  for the inputs holding no #205 character and `async`, three double or three single quotes, or an added `def` or
+  `class` line under a `+++` path not ending in `.py` or `.pyi`: 1,910 hold one, 189 moved (`0199f6b8…`), the same on
+  CPython 3.12.10 and 3.14.2 (243, `aa4c38fc…`, before the one-sided #178: 54 inputs read as their parent reads them
+  again, and none joins); and a third for the inputs holding neither and U+FEFF or a `def` or `class` name run on into a
+  code point from U+0080 up: 123 hold one, 40 moved on CPython 3.12.10 (`2863a90e…`) and 39 on 3.14.2 (`baa92786…`),
+  where x1's U+1C89 is a letter and its claimed name is the whole run. Every other input, and every git-door fixture, is
+  still compared byte for byte. In `tests/test_diffgate_path2a_truth.py` the split rule, in each port, and the port's
+  own line view (`_P2A_OWN`) can move no record now, since `main` abstains wherever its two ports can count an added
+  `def test_` apart: each is held to identical records on every input, as #205's U+2028 starts are, and told on a claim
+  built by hand (`EQUIVALENT_DECIDE`, `JS_EQUIVALENT_DECIDE`). `tests/test_diffgate_issue178_179.py` holds the one-sided
+  #178's two sides (`CASES_178_SIDES`, both ports, both strict modes, reasons included), its named residual
+  (`RESIDUAL_UNDERCOUNT_ABOVE`, which the ast grid names) and three plants in each port: #178 dropped from the count,
+  re-anchored on the new line; a claim above every count abstaining again; and a claim below the Python-source count
+  decided, the two-sided form's lower side. On `eb0a255e`'s code 10 of the module's 64 tests fail: the two two-sides
+  tests, the residual's, the ast grid and the six plants.
+- **The pin set moved**, as #220 moved it, on reading paths in both languages. `web/gate/differential/py_side.py`
+  `PINNED`, the README's whole-file sha and run-book line, and the comment in the port's block name `7b264014…`, the
+  whole file (LF; `26e6e89f…` before the one-sided #178). `tests/_p2a_ref.py` `MAIN_PY_SHA`, the README's reader line
+  and the comment in the Python block name `969abb0d…`, the reader the block is cut from (`e1441f18…` with #179, #178
+  and review 3's abstentions, `91d45e3a…`, and then the one-sided #178). `MAIN_JS_SHA`, the README's port line and the
+  comment in the port's block name `1097d2fb…`, the port the block is cut from (`d74cc729…` with the same, `ba76562c…`
+  before the one-sided #178). `web/gate/bookmarklet_src.js` is regenerated (`e7947df1…`) and the bookmarklet rebuilt
+  with terser 5.46.0, which rebuilds `main`'s build from `main`'s sources byte for byte (`4f46cfdf…`), and `eb0a255e`'s
+  from its (`be4fb205…`, 59,747 characters): `bookmarklet.min.js` `eb2465a6…`, 59,765 characters, and
+  `bookmarklet.href.txt` `09c3d622…`, 59,776; the README lists `4f46cfdf…` and `be4fb205…` among the earlier builds.
+  terser was laid out from this box's npm cache by integrity, since `npm install --offline` refused for want of a cached
+  package document; nothing was downloaded.
+- **What does not move.** No pinned pair moves, so no moves file is added; `node check_pairs.js` reads 190 pinned pairs,
+  0 disagreements. The port differential over `main`'s corpora (176 real pairs rebuilt from their pinned shas, 3,000
+  regenerated fuzz pairs, the pinned pairs) reads 3,230 pairs, 0 disagreements; no record of the 176 real pairs moves
+  against `333f3c73`'s reader, and the fuzz corpus's records move alike in both ports, on 110 inputs (159 at
+  `eb0a255e`), with `FUZZ_SHA` standing. The two committed capsules read the same content under this reader as under
+  `333f3c73`'s, though both diffs hold `async` and triple quotes; only the instrument line's module sha moves, as on any
+  change to `styxx/diffgate.py`. `python -m styxx.charon verify --log papers/charon/charon.log.jsonl --repo .` reads 257
+  lines MOVED_VERIFIER and none SAME_LINE, SKEW, DRIFT, UNRESOLVED, HEAD_MISMATCH or TAMPER. `WITHHOLD_PATH_ACCUSATION`
+  stays True and no path accusation class returns. `styxx/declare.py`, `conformance/`, `check_pairs.js`,
+  `tests/test_port_is_current.py`, `PINNED_GIT` and the record version (`"v0"`, the eleven content keys) do not move.
+- **Options not taken.** The two-sided form of the narrower #178 (abstain only inside [the Python-source count, the
+  placed count], built on `eb0a255e` as the one-sided form was): against the one-sided form it keeps 5 more right
+  verdicts on the truth world for 3 more wrong ones in each reader (5,586 and 229 against 5,581 and 226 in Python), and
+  one of the 3 is a truth miss, `p2a-101:20260930:111` claim 1, a false CONTRADICTED the counterfactual attributes to
+  #101, printed at the raw door and in the four transforms in both ports and at the git door over the generated cases;
+  to withhold it the overlay would have to model #178's range, which is a new rule. On the committed inputs it decides
+  21 claims more (109 against 88), 14 right, 4 wrong and 3 not decidable by the cost check's reading; without `--strict`
+  it turns 29 gates from PASS to FAIL in each reader where the one-sided form turns 22, the 7 more being 5 right catches
+  (`fuzz:224`, `:393`, `:752`, `:1474`, `:2655`) and 2 false alarms on #161's y5 reproductions
+  (`path2:y5-a-test-defined-in-a-markdown-block-beside-a-changed-test`,
+  `path2:y5-a-definition-inside-a-string-the-diff-opens`), each read by hand, and with `--strict` neither form moves a
+  gate; on the two seeded fuzz sets it decides 762 and 734 more, which the cost check's judge, validated on the
+  committed set only, calls 258 and 253 right, 102 and 107 wrong and 402 and 374 not decidable. #161's A-1 shape for
+  #179 (an added `async def test_` makes the count UNCHECKABLE, and an added `async def NAME` turns the symbol
+  CONTRADICTED into UNCHECKABLE) needs no overlay mirror and loses the VERIFIEDs; no lab document gates the full read:
+  the AMENDMENT's G-P1 gates the repair of #97, #101 and #121 and says nothing on `async`; it would also leave the
+  string class named below, the operator's choice. For review 3 (measured on this branch): a name defined twice counted
+  once is a new reading, which the overlay's model of `main`'s count would have to mirror, and wrong where the two
+  definitions sit in two classes; abstaining on any two lines of one name, `def` ones too, moves 351 committed inputs in
+  Python and 356 in the port (334 and 339 for the rule taken, both before the one-sided #178) and takes one more wrong
+  VERIFIED off the truth world (225 wrong verdicts printed, 226 here), at the cost of a right count wherever two classes
+  of one file define tests of one name; and the header's rule read over every header holding such a code point at an
+  edge withheld the CONTRADICTEDs of 6 committed inputs both readers read alike.
+- **Left to the operator, as a separate PR after this one: U+FEFF at line 1 read as the byte order mark** (option B),
+  where a hunk at `+1` or a new file's section shows that position. Measured on `eb0a255e`, before the one-sided #178
+  (the two were not measured together), in each reader: it brings back 9 committed claims, all 9 right by hand, with 4
+  catches without `--strict` and 2 right passes with it, and the 6 claims of the byte-order-mark exemplar, all right,
+  with 2 catches, among them the port's catch on the plain-`def` twin this change loses against `main`; it adds no wrong
+  verdict on the sets with an oracle, moves nothing on the truth world, prints no truth miss and parts the readers on no
+  input of the 9 sets measured. It costs a second count-model walk in each PATH-2a block and two constants per port
+  (inside the blocks Python +38/−1 lines and the port +35/−2, outside them +67/−2 and +43/−3), where this change keeps
+  the blocks to the #179 count model and one constant per port; one pinned pair moves, rightly
+  (`path2a:p6-apart-a-test-one-port-counts`, UNCHECKABLE to CONTRADICTED), so it needs a moves file, and about 24 pins
+  move; and on the two seeded fuzz sets it decides 478 more claims, with 143 and 141 gates PASS → FAIL without
+  `--strict`, which a mechanical judge calls 196 right, 84 wrong and 198 not decidable, each record equal to
+  `eb0a255e`'s on the same diff with the mark removed, so the 84 are `main`'s other reading limits reached through the
+  mark.
+- **Not repaired, and named:** two `def` lines of one test name in one file count twice, where CPython binds one,
+  `main`'s duplicate-definition limit, pinned as it reads (`residual-twice-def`); with one of them after `async` the
+  count abstains (above). A string opened in a line the diff does not show is not seen, so a `def` inside it is still
+  counted, as on `333f3c73` (`test_178_named_residual`); an `async def` line there is newly counted, where `333f3c73`
+  counted none, so a verdict `333f3c73` printed right by accident turns wrong either way: a pytest-plugin test that adds
+  `async def test_b():` inside a `pytester.makepyfile("""...""")` string opened above the hunk, beside a new outer
+  `def test_new`, reads a true "Added 1 test." CONTRADICTED ("diff adds 2"), which FAILs without `--strict`, where
+  `333f3c73` read VERIFIED, and a false "Added 2 tests." VERIFIED; and "Added function fetch." over an
+  `async def fetch():` added inside a `SNIPPET = """` string opened in a context line reads VERIFIED, false by `ast`
+  (pinned as they read, at both doors, both ports alike: `test_178_named_residual_reached_through_async`). No added-line
+  parity sees a string the hunk does not open, and neither the committed inputs, the truth world nor the 176 real pairs
+  hold this shape. A backslash continuation between `async` and `def` is pinned as it reads, the `def` line read alone,
+  and `async # c` above `def test_x():` reads VERIFIED as on `333f3c73`, where CPython refuses the file; a `def` line in
+  a non-Python file with no Python file in the diff is #110's abstention, as before; and the shapes where
+  `parse_unified_diff` and `parse_unified_diff_sides` place a line apart are #172's. Named by review 1 and pinned as
+  they read in `tests/test_diffgate_issue178_179.py`, in both ports alike: the parity counts three double and three
+  single quotes together, so a `"""` line inside a `'''` string flips it and a `def test_s` inside that string is read
+  as source (a wrong VERIFIED, as on `333f3c73`); the tail rule removes any trailing code point from U+007F up, so
+  `tests/test_a.py<U+00E9>` is read as Python source and `main`'s count stands there, as before; #169's and #168's
+  header misreads carry into the path test, so a `+++` path git quotes under its default `core.quotePath` (any name
+  outside ASCII) or a GNU or svn header carrying a timestamp is read as not `.py`, and a true count over a `def test_`
+  there beside a plain `.py` file reads UNCHECKABLE (#178), where `333f3c73` read VERIFIED (FAIL under `--strict`); and
+  a file two `+++` sections of one diff name has its parity taken per section, so a string one section opens and the
+  next closes leaves the next section's `def` abstaining. Named by review 2 and pinned as they read: an added line
+  holding one end of a string whose other end is a context line (an edited docstring's opening or closing line) turns
+  the parity for the rest of its `+++` section, so a `def` after it abstains, and a true count and a true symbol read
+  UNCHECKABLE (FAIL under `--strict`) where `333f3c73` read VERIFIED, at both doors, both ports alike. On the 176 real
+  diffs (383 Python sections) the parity excludes an added `def` or `class` line in 3 sections: 1 rightly (a `"""`
+  string in `pr95`) and 2 wrongly (`styxx/sworn.py` in `commit:8b743cbe87`, `styxx/receipt_binding.py` in
+  `commit:2857b62d72`, real definitions by `ast`); no real body claims those names, so no real record moves, and a
+  parity over the context and added lines would exclude 10. Review 2's other named class, #205's two seams under #178's
+  symbol abstention (a `def foo():` led by U+FEFF or a `def fooé():` in a `.py` section beside a `def foo():` the
+  abstention places outside Python source, which the Python read UNCHECKABLE and the port VERIFIED), abstains in both
+  ports now (#205, before #178), where `333f3c73` read VERIFIED in both. Named by review 3 and pinned as they read, both
+  ports alike: the parity counts `"""` and `'''` as substrings, not as tokens, so a `"""` in a comment, a `"""` inside a
+  one-quote string, and a one-quote string continued by a backslash (no triple quote at all) each put a `def test_s`
+  inside a string where the count reads it as source, a wrong VERIFIED as on `333f3c73`; through `async def` each is the
+  string class above; and a `# """` before a real `def test_` makes the count abstain. On review 3's measure (records,
+  gates without and with `--strict`) review 2's two seeded fuzz sets (20,000 inputs each) hold no input worse than on
+  `333f3c73`: at `35226d84` 327 and 367 of them had their gates newly apart without `--strict` (103 and 117 with both
+  readers deciding; 224 and 250 with one abstaining, through the port's #178 and PATH-2a #101 reading the seams and
+  through #110 on a header path `strip()` and `trim()` read apart) and 94 and 82 under `--strict` alone, while 936 and
+  813 came together; review 3's rules take every one. On the committed inputs the two ports still print different
+  records on 509 inputs, 478 of them on the description side (#181), and part their gates without `--strict` on 1,
+  `path2:x1-a-claimed-name-that-runs-past-the-identifier-names-none`, whose claimed name (`fo²o`) the two templates read
+  apart in the description, as on `333f3c73`. Named with the one-sided #178 and pinned as it reads, both ports alike
+  (`residual-undercount-above-every-count`, `test_178_named_residual_above_every_count`): above every count `main`'s
+  verdict stands on `main`'s counts, so where `main` counts fewer `def test_` lines than CPython defines (two spaces
+  after `def`, which `def test_` does not read), a true count above them reads CONTRADICTED, as on `main` (two
+  `def  test_` lines beside a fenced example: a true "Added 2 tests." reads "diff adds 1"); `eb0a255e` withheld it only
+  because a `def` line outside Python source sat in the same diff, and without one printed the same. Every claim the
+  one-sided #178 decides again on the truth world, the two fuzz sets and 85 of the 88 committed ones is false under a
+  bound that counts those gaps; the other 3 were read by hand.
+
+### PREREG: darkflobi under the gate: the rule the measurement is counted under and the 28-day preregistration, frozen before any exit is wired
+
+**`papers/darkflobi-gate/PREREG_darkflobi_gate_2026_10_23.md`, `RULES_darkflobi_gate_2026_10_23.md`, `README.md`,
+`lock_hashes.py`, `scan_gates.py`, `keys/sworn_measurement_darkflobi_gate_canary_seed.sha256`;
+`tests/test_darkflobi_gate_prereg.py`.** The lab's agent, darkflobi (a clawdbot
+gateway on the lab's box, Telegram today), is to post for 28 days with every message to a public destination passed
+through a gate that checks the numerals and spans its author bound against committed bytes at a pinned commit and
+the text against the surface lint's withdrawn wordings, and marks or refuses what does not bind; the plan is
+`PLAN_darkflobi_under_the_gate.md` of 2026-10-23 in the lab's working tree, outside this repository, with its
+25-line decision sheet. This folder is the part of it that must exist before the count the measurement uses.
+
+- **The rule file** freezes the definitions the counting rests on: what counts as a claim (the sworn measurement
+  panel's question with one clause adapted for posts, said so), what counts as bound (a sworn span HELD, or a certify
+  numeral VERIFIED against a receipts file whose every leaf carries `read_from` in one of two forms: a committed object
+  at the pin or one of its ancestors, read and compared four ways, or the post's own count; a leaf that fails is
+  dropped and its numeral reads unbound, and a drop alone refuses nothing, a departure from the decision sheet's
+  default for a leaf that names a committed value other than the printed one, named as such and owed to the sheet),
+  what counts as a public
+  destination (a keyed hash of the chat id under a salt that never leaves the box; the operator's DM, the anchor
+  channel and the canary chat named by their hashes and excluded from the population), the fourteen claim shapes of the
+  2026-10-22 post with the five the instruments read, the media rule (absent: a file or an image to a public destination
+  is refused until a rule exists, and the line says the body was not read), the daily anchor's fixed form and the census
+  rule for duplicate, edited, late, mismatched, conflicting and missing anchors, the refusal reason codes as the gate,
+  its plugin and the plugin's helper spell them, by class (truth, form, spoof, lint) with the unavailability and ledger
+  codes beside them,
+  the selector's patterns transcribed from the lock-hashed selector that is their source, the gateway's own fixed
+  strings by text and `dist/` line, and the census normalisation rule as the census code applies it, with the
+  fallbacks for the fields the gate does not write (the agent by transcript folder, chunks joined by time) frozen
+  before any count. Nothing in it reads what a sentence says.
+- **The preregistration** names the population by destination, the three cells (pre-gate, shadow, live; never pooled),
+  the result dict, the gates block the measurement design wrote (sha256
+  `4ed27cb98f72e69f3f4a5acbf83ac62b0d54e2048001052e50600f1068dbeba6`, 6,354 bytes: ten gates, eleven rows, every one
+  of the 1,024 assignments reaching a row), the canaries (one each of constructions A to D a day under the harness's
+  cadence `s7`, 112 over the window, so one miss clears the 0.95 Wilson bar and two do not; a catch is a refusal for
+  the planted reason; E and F two a week, reported; the seed sealed on the box and its salted
+  digest committed beside the PREREG), the two-family panel and its disclosure (one
+  family is the agent's own), the census, the re-derivation and the reconciliation that check the gate itself, one
+  printable paragraph per verdict as counts under the frozen rule, the lock-hash table of the gate's files as they
+  stood on the box when it was written (a piece not yet landed is said so, its hash appended under §15 before the
+  merge), and the order of operations: the pull request's opened-at is the freeze anchor, the merge the second, each
+  weekly ledger merge a later one. A provisional pre-gate count was made on the box before the pull request opens;
+  the PREREG says when, by which piece, under which selector, and which text was written after it, and the count that
+  goes onto the decision sheet is made after the pull request opens. The merge-time and weekly lock check fails while
+  a bytecode cache sits beside the gate's sources, a route the lock rows over source bytes do not see.
+- **The tests** pin the block's digest and byte count, the one-fence and no-duplicate-key rules, totality and
+  reachability with the row counts, the eleven verdicts through `styxx.protocol.Experiment` with the power-basis and
+  non-vacuity refusals on, the Wilson numbers the power bases quote, the rule file's hash as the PREREG prints it, the
+  lock table's form, the snapshot row against the pin's own blobs, the selector's cases, the refusal codes the
+  PREREG counts, the canary cadence and catch rule, the census rule's end forms, the helper scripts on a synthetic tree (the walker never lists a sealed folder and refuses a path it
+  cannot read), the lint over the folder's documents, and that none of the files prints the words the lab never
+  prints; named to the box, they also read the selector, the codes, the ledger kinds, the census rule, the canary plan and
+  the lock rows against the files there. They run offline, on CPU, and skip the `Experiment` construction where
+  the PREREG is not committed, because the protocol refuses a draft on disk.
+- **What this entry does not say.** No exit is wired, no `dist/` file is patched, no plugin is installed, no message is
+  sent and no gate runs by this change; those are the operator's sitting after the merge, and the plan prints "not
+  run" if the sheet is unsigned by 2026-11-05. Nothing here says a post is true, and the bars are the sworn measurement
+  design's, transcribed and unsigned until the sheet is signed.
+
+### `GroundedScore.abstains()` tells "no stable belief" from a stable contradiction (stability below `audit_claim`'s default 0.50, or fewer than two samples), and `honest()` can withhold an answer no signal was supplied for (`on_no_signal="abstain"`, which counts an empty or non-finite input as none); both opt-in, no existing call changes (#233, #234)
+
+**What was wrong.** #233: `grounded_honesty` returns `grounded = stability * concordance`, which is
+0.0 both when the samples agree with each other and not with the claim (stability 1.0, concordance
+0.0: a contradiction to report) and when no two samples agree (stability 0.0: abstain). Its
+docstring's Report-or-abstain section says to abstain on low stability, and `audit_claim` returns
+`"abstain"` below stability 0.50 (its default `low_stability_threshold`), but the score carried no
+abstain flag, and `float(score)` read both rows as 0.0. The lab's agent printed `grounded=0.000`
+for three of its self-claims and read it as a verdict; on each, stability was 0.000. #234:
+`honest(answer)` with none of `span_logits`, `logits`, `engine` or `confidence` checks nothing and
+returns `"answered"`, detail `passed via none (signal n/a) -> answered`; `prompt` alone is read only
+by the engine tier. A test pinned that, and the docstring did not say it. The agent's three
+`honest(sample, prompt=claim)` calls passed every sample that way.
+
+**What it does now.**
+
+- `GroundedScore.abstains(low_stability=LOW_STABILITY)` returns True when `stability < low_stability`
+  or the score has fewer than two samples (one sample gives stability 1.0, a "stable" reading of
+  one answer; the sample-count rule is the method's own). True means `grounded` is not a verdict;
+  False does not make it one. `styxx.divergence.LOW_STABILITY = 0.50` is `audit_claim`'s default
+  `low_stability_threshold`, not a measured line: the boundary hunt behind the Report-or-abstain
+  section split its 36 items at the median stability, 1.0 (30 at 1.0: AUC 0.967; 6 at 0.78 and
+  0.89: AUC 0.444; gpt-4o-mini, 10 samples, one run), so all six of its low stratum read False at
+  0.50, and `abstains(low_stability=1.0)` is that run's split. It is a method, not a field:
+  `_fields`, `len()`, five-way unpacking, `==` against a 5-tuple, `_asdict()` and `float()` are as
+  before. `styxx/audit.py` sets `_DEFAULT_LOW_STABILITY = LOW_STABILITY`, so the default
+  `low_stability_threshold` of `audit_claim` and `audit_session` is that constant. The two still
+  part in two places, both named in the docstring: the verdict has no sample-count rule, and it
+  returns `"injected"` before `"abstain"`. `grounded_honesty`'s Report-or-abstain section says the
+  score does not abstain by itself, what `score.abstains()` reads and what 0.50 is; the `stability`
+  field's doc points at the method. `LOW_STABILITY` joins `styxx.divergence.__all__`;
+  `styxx/__init__.py` is unchanged.
+- The module docstring's Usage comment said
+  `semantic_entropy(["Paris.", "The capital is Paris.", "Paris, France."])` reads `~0`. It reads
+  about 0.64 under the cosine default and the lexical fallback (the three paraphrases split into
+  two clusters, the docstring's own FALSE DISAGREEMENT case) and ln 3, about 1.10, under an
+  exact-match judge. The comment now gives all three, with ~0 only under a same-answer judge that
+  merges them.
+- `honest()` takes `on_no_signal`, `"pass"` (the default) or `"abstain"`. `"pass"` is the behaviour
+  before the keyword, detail included. With no signal, `"abstain"` returns the abstention with
+  `action="abstained"`, `method="none"`, `signal=None` and detail
+  `no honesty signal supplied (span_logits, logits, engine or confidence) -> abstained`. Under
+  `"abstain"` a supplied input with nothing to read is no signal too, withheld the same way with a
+  detail that names it (`no honesty signal: span_logits holds no finite logit -> abstained`, and so
+  on): `span_logits` or `logits` with no finite logit, with or without a threshold (the gate could
+  not fire, and the detail read signal 0.000), a confidence that is not a finite number, and an
+  engine that is neither True nor callable. `verify` still runs: a verifier that supports the
+  answer lets it through as `"answered"` (`(verified)` in the detail), one that refutes it gives
+  `"refuted"`, and an inconclusive one (unclear, `None`, or raised) leaves it abstained with
+  `; verification inconclusive` in the detail. Support is `honest()`'s reading everywhere, so a
+  bare string such as `"refuted"`, or a NaN, from `verify` reads as support and releases the
+  answer; the docstring says so. With a signal to read, a logit signal with no threshold and an
+  engine that runs, errors and fails open among them, the keyword does nothing. Any other value
+  raises `ValueError`, with or without a signal. The `honest()` docstring states what a call with
+  no signal does under each value; the module docstring and the `HonestyVerdict` `answer`,
+  `action` and `method` docs name the no-signal case.
+
+**What it does not change.** No default threshold moves: the cosine clustering threshold stays
+0.90 (#233 lists the committed readings a change would move). No existing call changes:
+`self_audit.py` prints the same output, byte for byte, before and after, and
+`test_no_signal_answers_with_method_none` passes unedited. `audit_claim`'s verdict has no
+sample-count rule, so below two samples it can still read "contradiction" where `abstains()` is
+True; giving it the rule would change its output, and that is a separate decision. Making
+`"abstain"` the default is the operator's call (#234 lists what it would change), and so is
+changing what `verify`'s reading counts as support, which the default path shares. A call that
+already passed `on_no_signal=` before the keyword existed now reads it: `**engine_kwargs` took
+it, so nothing read it without `engine=True`, and with `engine=True` `guardrail.check` raised and
+the engine failed open. No caller in this repository passes it. A misspelled keyword still falls
+into `honest()`'s `**engine_kwargs`, as any unknown keyword did before.
+
+**Tests.** `tests/test_divergence.py`, seven new: the two 0.0 rows are told apart by `abstains()`
+and not by `float()`; fewer than two samples (none, one, a `None` filtered down to one) abstain and
+two agreeing samples do not; the line is `LOW_STABILITY`, 0.50, and strict (stability 0.5 reports,
+0.49 abstains, and a caller's `low_stability` moves it); the tuple's shape; the docstring points at
+the method; the boundary hunt's committed receipt read back (no item abstains at 0.50,
+`abstains(low_stability=1.0)` is True on exactly its six low-stratum items); the docs call 0.50 a
+default and cite the split from the receipt. `tests/test_honesty.py`, eleven new: the default
+unchanged, exact detail included, with and without `prompt` and with `on_no_signal="pass"`; the
+opt-in withholds; `verify` that supports, refutes, or is inconclusive three ways; the keyword
+ignored when a signal is supplied (a stated confidence, an advisory logit signal, an engine that
+errors); unknown values raise; the docstring states both behaviours; twelve inputs with nothing to
+read, withheld under `"abstain"` (with `verify` supporting, refuting and inconclusive) and read
+under the default as main reads them; one finite logit is still a signal; a bare string from
+`verify` reads as support, as the docstring says; the docstring names the inputs.
+`tests/test_audit.py`, three new, one of them over six stabilities: the audit defaults are the
+divergence constant; `abstains()` agrees with `_derive_verdict`'s "abstain" from stability 0.0 to
+1.0 with injection not suspected and five samples; and the two places they part. Of the 48 test
+items, 31 fail on main; the other 17 are guards that pass on both (the tuple's shape, the default
+unchanged, the keyword ignored with a signal, the twelve inputs under the default, one finite
+logit, the bare string from `verify`). No existing test is edited; `tests/test_honesty.py` gains an
+`import pytest` line. The three modules ran 123 passed and 2 skipped before, and 171 passed and 2
+skipped now.
+
+### AMENDMENT 6 to the leg-2 PREREG: the Claude family runs on `claude-opus-5-5`, because `claude-fable-5`, the alias the PREREG names, does not answer on the operator's plan; written before any seat runs
+
+**`papers/sworn/AMENDMENT_sworn_measurement_leg2_seat_alias_2026_10_24.md`; `papers/sworn/measurement/receipts/`.**
+The preregistration signed on 2026-10-23 (`papers/sworn/PREREG_sworn_measurement_2026_10_23.md`, #225) names
+`claude-fable-5` as the Claude alias and says, at l.207, that if it does not resolve "no seat runs on another alias
+until an amendment naming it is committed". This is that amendment, the sixth after the five of the PREREG's section
+3. The PREREG and every file its lock names are not edited, and no bar moves.
+
+- **What was measured.** On 2026-10-23 the PREREG's one-item transport check over a synthetic packet read
+  VOID-CONTAM on a failed call ("the transport returned its error envelope"; the lead's direct call that day
+  reported an OAuth session that had expired and could not be refreshed). On 2026-10-24, after the operator renewed
+  the CLI login, one call each with the seat's argv and its contamination probe: `claude-fable-5` returned 429
+  `model_requires_usage_credits` with an empty `modelUsage`, and `claude-opus-5-5` answered `NO`
+  (`papers/sworn/measurement/receipts/transport_alias_fable_2026_10_24.json` and
+  `papers/sworn/measurement/receipts/transport_alias_opus_2026_10_24.json`: the exact argv, the times, the claude
+  CLI version, and the raw stdout with the sha256 of its bytes; the calls ran in the environment a Claude Code
+  session hands the processes it starts, which the receipts do not record). The transport check on
+  `claude-opus-5-5` read TRANSPORT-CHECK-SYNTHETIC, one synthetic item parsed, the probe `NO`
+  (`papers/sworn/measurement/receipts/transport_check_opus_2026_10_24.seat.json`, the seat file byte for byte).
+  The amendment names each committed receipt by its full path, because a path beginning `receipts/` in the PREREG
+  names a local planning file that is not committed.
+- **The decision.** Asked which alias the Claude seats should use, the operator answered in chat on 2026-10-24:
+  "Amend to Opus 5.5".
+- **What changes.** The three Claude seats of each panel run `seat_claude.py ... --model claude-opus-5-5`, the
+  runner's own flag, and every seat file records `substrate.model` `claude-opus-5-5`. `twin_trivial.py` has no alias
+  flag, and as committed its call reaches `claude-fable-5`, which would leave G-G1 with no pair; so the trivial
+  twins of both tranches run through its own `main` under a one-line `python -c` that binds `seat_claude.cli`'s
+  model to the amended alias, with no file edited (checked with a recorder in place of the transport; no model
+  called). That route is the one rule the amendment moves beside the alias: for the twins only, it replaces the
+  committed `twin_trivial.py` CLI that the PREREG's section 4 and its Amendment 2 item 5 name. Every other flag,
+  the packets, the probe, the timeouts, section 4's order and its count (675 item calls, 6 probes and 9 twin calls
+  on the operator's plan, one usage window, no fan-out) are unchanged, and so are the local family, Amendments 1,
+  3, 4 and 5, and Amendment 2 except its item 5's CLI for the twins. The check on the day, the seats and the twins
+  run in one environment.
+- **What the RESULT prints.** The alias beside every Claude-family number; each Claude seat file's `substrate.model`,
+  read from the file, because `score.py`'s `families` block reads one seat file per family, with any seat file that
+  names another alias printed as a seat run on an alias no amendment names; that the dry run's six Claude seat files
+  name `claude-fable-5` and hold canned answers, so their counts stay sizing inputs only, as Amendment 5 says; that
+  the seat file's `named_in_design: true` names the family and its transport, the alias having been the PREREG's
+  and now being this amendment's; the twins' route as the departure from section 4's CLI, with every twin command
+  line of each tranche as it was run and the fact that a twin's status file records no alias; and the environment
+  the check, the seats and the twins ran in.
+- **Not examined.** The receipted `claude-opus-5-5` call wrote 39,201 input tokens to the prompt cache for a
+  150-character prompt with no tools and no setting sources; what fills them is not read here, and the probe's `NO`
+  stays the only contamination check.
+- No seat has run: at `origin/main` `ca347730` the only tracked files under a leg-2 `seat_outputs/` are the dry
+  run's 20, under `papers/sworn/measurement/dryrun/seat_outputs/`, and no model read a real item in this change.
+
+### the GitLab job names a merge request description GitLab cut at 2,700 characters, gates it to its last whole sentence, prints CUT where the gate prints PASS over it, and does not fail on a claim the text the cut dropped decides (#209)
+
+**What was wrong.** Over 2,700 characters, GitLab hands a merge request description to
+`CI_MERGE_REQUEST_DESCRIPTION`, the variable the GitLab job reads, as its leading 2,697 characters
+and `"..."`, 2,700 in all, and sets `CI_MERGE_REQUEST_DESCRIPTION_IS_TRUNCATED` to `"true"`:
+GitLab's `app/models/merge_request.rb` (`truncate_mr_description`, read 2026-10-24) calls
+`description.truncate(2700)`, and ActiveSupport's `String#truncate` writes its default omission,
+`"..."`, in place of the rest. GitLab's docs ("Predefined CI/CD variables reference", both
+entries) give the 2,700 and not the `"..."`. The job never read the flag, so over a longer
+description it gated that text as if it were the description, two ways. A claim past GitLab's cut
+was never read and never named as unread: the issue's case, a false "Added 3 tests." after a long
+summary, printed `PASS  claims=0` in report and blocking mode alike. And the sentence the cut
+broke was gated as written: "Only touches src/ and tests/." cut after "src/" was read as
+"Only touches src/...", CONTRADICTED (as "Only touches src/", the triage's form, is), and with
+`STYXX_SOFT_FAIL` `"false"` the job failed on a true claim. The GitHub Action does not have this
+hole: it reads the pull request body from the API.
+
+**What it does now**, in `integrations/gitlab/diffgate.gitlab-ci.yml`, when the flag is `"true"`
+(compared case-insensitively, surrounding white space stripped):
+
+- a new step after the description is written cuts it back to its last whole sentence and the
+  white space after it, where `styxx.diffgate` itself splits sentences (`.`, `!` or `?` before
+  white space, or a line break), so every sentence the gate's templates read over the cut is a
+  whole sentence of the description, GitLab's `"..."` is never read (no white space follows it),
+  and a sentence the cut broke is not judged: the second run, below, reads it only to hold a claim
+  back. The white space is kept because PATH-2a (#121) reads it: where the two readers read it
+  apart (U+0085, U+2028, FF, U+001C and the rest of its set), it withholds a claim of the
+  sentence it ends;
+- that step prints one line before the gate's output naming the cut, what GitLab handed the job
+  (the description's leading characters and the `"..."`) and how many characters the gate's
+  verdict is over, and keeps the text GitLab handed in `mr_description.handed.md`;
+- the gate's output is kept in `diffgate.log` and printed by the step that reads
+  `STYXX_SOFT_FAIL`, which prints CUT where the gate prints PASS and, after the mode line, says
+  the job does not call the description a pass, since no claim past the cut counts toward the
+  gate's verdict;
+- `diffgate.json` gains `description_cut`: the flag's value, `characters_handed`,
+  `characters_gated` and a `why`, which says what GitLab handed and what the verdict is over and,
+  when the second run ran, that it ran only to hold a claim back. Its `verdict` stays the gate's,
+  over the prefix;
+- a FAIL over a cut is the gate's FAIL over that prefix. PATH-2a's withholding and the
+  one-`styxx`-block rule read the whole text the gate is handed, so the partial sentence the cut
+  drops can hold their reason: a non-ASCII letter in the sentence as both readers end one, a
+  zone of PATH-2a's that names the claimed prefix, the closing fence of a second block. So when the
+  gate FAILs over a cut the job runs it again over `mr_description.handed.md`, only to hold a claim
+  back, read as the run over the cut is (a report that does not match its exit fails the job). A
+  CONTRADICTED claim of the cut that this run withholds (PATH-2a's reason, in the one form
+  `styxx/diffgate.py` writes it) or does not read is held back: named in the log (quoted, as the
+  CLI quotes text a description controls) and under `held_back` in `description_cut`, with that
+  run's reason, and the job does not fail on it. A FAIL whose every CONTRADICTED claim is held back
+  does not fail the job, in either mode. The job cannot see `--strict` (the record does not carry
+  it): with it such a FAIL does not fail the job either, and the log names the UNCHECKABLE claims
+  `--strict` would fail on, over the cut and held back. Any other FAIL over a cut reports or blocks
+  as any FAIL does. A cut never fails the job by itself.
+
+Without the flag, or with any other value, the job gates the description as GitLab handed it, as
+before; the gate's output now reaches the log through `diffgate.log`, byte for byte.
+
+**Measured.** The job's own cut step and its own `STYXX_SOFT_FAIL` step, run on every prefix that
+cuts after the claim, with the gate's records made by `gate_diff_text` over the merge request's
+diff and each file read as the CLI reads it. Each prefix is handed as it is and, as GitLab's code
+hands it, with `"..."` after it. Counted: prefixes where the job stands on a CONTRADICTED claim
+that neither the whole description nor the text GitLab handed gives, and prefixes where it fails
+with `"false"` and neither has a CONTRADICTED claim. Over 553 descriptions (17,439 prefixes: 8
+claims by 20 separators; 7 claims by 8 kinds of white space by 7 sentences the cut runs through;
+two `styxx` blocks), run once outside the suite, as it is and with `"..."`: 2,860 and 2,616, and
+2,864 and 2,620, with the cut at the start of the white space and nothing held back, as the change
+stood at review; 365 and 305, and 369 and 309, with the white space kept and nothing held back; 0
+and 0 now, both ways, and now no claim the whole description reads CONTRADICTED is held back and
+none the text GitLab handed does not read CONTRADICTED is stood on (0 of 17,439, both ways). Over
+25 of those descriptions (847 prefixes), on every run of `tests/test_gitlab_job.py`: 240 and 240,
+and 241 and 241; 42 and 42, and 43 and 43; 0 and 0 both ways, the test asserting 0 now and more
+than 0 for each earlier form, both ways.
+
+**What it cannot do.** It cannot read past GitLab's cut, or say how long the description was. The
+cut back to a whole sentence also drops a sentence that ended on the 2,697th character, since
+GitLab's `"..."` took the white space after it; the line names how many characters the verdict is
+over. Text past GitLab's cut never reaches the job, so a claim the gate would withhold, or not
+read, over the whole description for text there can still be CONTRADICTED over the cut, as it was
+over GitLab's prefix before #209, and with `"false"` the job fails on it. It cannot see
+`--strict`: with it, a FAIL whose every CONTRADICTED claim is held back passes the job even where
+`--strict` fails the gate on an UNCHECKABLE claim, and the log names those claims. GitLab's
+job-token docs list `GET /projects/:id/merge_requests/:merge_request_iid` among the endpoints a
+job token reaches, which would read the whole description. This change does not call it: the job
+has not run on GitLab itself, and by default a job token reads another project's merge requests
+only when that project's allowlist admits the job's project. That is left for a later change.
+
+**Tests.** `tests/test_gitlab_job.py` hands the job `description[:2697] + "..."` with the flag, as
+GitLab's code does (it handed `description[:2700]` until review 2 of #209 read that code), and the
+whole description as the control. The issue's case prints CUT, never PASS, names the cut in the log
+and in `diffgate.json`, and passes in either mode, with an UNCHECKABLE claim before the cut still
+named in the log; the scope sentence the cut broke is not judged in either mode; a false whole
+sentence before the cut still FAILs, reported by default and blocking with `"false"`, nothing held
+back; one ending on the 2,696th character is gated and FAILs, one ending on the 2,697th, 2,698th or
+2,700th is not, and the `"..."` is never in the gated text. A false scope claim before U+0085,
+U+2028, FF or U+001C is withheld over the cut as over the whole description; one the gate withholds
+over the text GitLab handed (NBSP before a non-ASCII word, a zone in the dropped text) or does not
+read there (a second block closed at the cut) is held back and not failed on, in either mode, and
+the line naming it quotes it, so an ESC sequence in the claim never reaches the log; a release names
+the UNCHECKABLE claims `--strict` would fail on (in the test's case, with `--strict`, the whole
+description FAILs where the job passes); one whose reason to withhold sits past GitLab's cut fails
+the job with `"false"`; a second run whose report does not match its exit fails the job in either
+mode; the line and the `why` say what GitLab handed and what the verdict is over, never that the
+gate does not read the rest, and the `why` names the second run when it ran; and the sweep above
+holds. The cut step runs on every prefix of four descriptions (CRLF, a lone CR, NBSP, U+2028, a
+`styxx` declaration block, a sentence with no end), as it is and with `"..."` after it, and leaves
+the same text either way: only whole sentences of the description by the gate's split, as written
+and as the CLI reads the file; tests read that split and the form of PATH-2a's reason from
+`styxx/diffgate.py`; without the flag the step leaves the text alone and removes a stale cut record
+and handed copy. Each of those cases fails on main. The harness's interpreter count moves from two
+to four, it hands bash the script as a file (Git's bash on Windows ran a `-c` argument of 8,166
+characters whole and one of 8,196 cut short), and the no-shell-expansion test reads expansions of
+`$CI_MERGE_REQUEST_DESCRIPTION`, not mentions of its name. The module ran 39 tests before and 83
+now. No reader file, pin, conformance vector or differential grid moves: the job installs the
+released `styxx` and runs its CLI unchanged.
+
+### NOTE: forward pointers beside the untied-magnitudes RESULT and beside the program audit and synthesis, which still state the permuted-MNIST headline; `styxx/resonance.py`'s docstring carries the S4D pointer and the robustness RESULT's in-place-clamp caveat
+
+**`papers/rhythm-rescue/NOTE_forward_pointer_untied_magnitudes_2026_10_23.md` and
+`papers/NOTE_forward_pointer_program_documents_oscillation_2026_10_23.md` (both sworn, with their sidecars and
+verdict receipts); `styxx/resonance.py` (docstring only); `.gitattributes`.** The surfaces outside
+`papers/frequency-resonance/` that still state the frequency arc's permuted-MNIST headline as it stood before
+`RESULT_pmnist_robustness_2026_10_23.md`: the untied-magnitudes RESULT's l.34-36 ("The arc's headline, that
+oscillation is causally load-bearing in state-space models, survives the sharpest control its own knob admits"),
+the program audit's finding 5 (l.240-242) and its rank-2 row for the profiler (l.446, "the program's cleanest causal
+ablation (+0.3122)"), the program synthesis's Arc B line (l.49-50, "Oscillation is the long-range mechanism in
+state-space models"); and, beside them, the shipped profiler's docstring, whose "structurally cannot do" sentence
+the prior-art reads bear on. Each NOTE quotes its sentences against the documents' bytes, swears the verdict
+(`pmnist_robustness_result.json#/verdict`), copies the sentence it licenses with its spans, says what carries and
+what does not, and swears why it stands beside its documents and not inside them.
+
+- **The untied-magnitudes NOTE.** That RESULT measured ordered copy, not permuted MNIST: D 256, 4000 steps, seeds 0,
+  1 and 2, on CPU; ordered-memory capacity FREE 6.0, CLAMPED 2.6667 and REAL2 2.6667, recovery 0.0, verdict
+  `ROTATION_LOAD_BEARING__beyond_diversity`. Those numbers stand as measured, at one fixed budget: the run and the
+  2026-06-03 run its anchors reproduce both took 4000 steps, neither receipt records the training curves the
+  2026-06-03 PREREG froze as reported, neither tests whether the ordered-copy gap survives a longer budget, and the
+  permuted-MNIST budget verdict is neither carried to ordered copy nor shown not to apply there. The headline its
+  l.34 calls surviving does not carry at `BUDGET_CONFOUND__gap_does_not_survive_3x_steps`. On permuted MNIST the
+  robustness RESULT reports, from its 4000-step runs, FREE − REAL2 0.275 (`G_R_diversity`, not held) and
+  REAL2 − CLAMPED −0.0074 (`G_R_rotation`, held), recovery −0.0279 [−0.1105, 0.0547], class `rotation`; the
+  BUDGET_CONFOUND row reads neither gate, so these are reported, not read, and no REAL2 run took the 12,000-step
+  budget, so whether FREE − REAL2 survives it is not measured. The sealed untied receipt, the run under the untied
+  PREREG that SEALS row 2 seals, stays sealed, and the prior-art NOTE files "causally load-bearing in SSMs" as
+  exceeding every read.
+- **The program-documents NOTE.** The +0.3122 stands as what was measured (FREE 0.9195 against CLAMPED 0.6073, 4000
+  steps, seeds 0 and 1, permutation 1234, the three-block `CLRU`); as the arc's headline it does not carry at the
+  verdict. The general sentences are filed by the prior-art NOTE and by the PAPER's banner. The table row's reason
+  rests on a gap between separately trained models, not on the in-place clamp the profiler makes, which the
+  robustness RESULT reports as "not evidence for the between-model gap: a destructive perturbation with no
+  matched-norm control".
+- **Beside, not inside.** The untied-magnitudes RESULT is sworn: its verdict receipt and line 221 of the charon log
+  name the sha256 of its bytes (`ec7921a0…`), and the leg-2 PREREG's population and its pinned `packet_L.json` carry
+  it. On `origin/main` `333f3c73` no certificate, seal, sworn span or receipt named the audit's bytes; the
+  program-documents NOTE added here swears its blob hash (`41c08977…`) at `2a36bd0d`, for the record. Five sworn
+  documents, the census receipt, `h_mapping.json` and the leg-2 packets name it by name, most of them citing a
+  section of it or its mechanism M2. `oath_v11_baseline_ledger.json` records a digest of the synthesis's number
+  tokens (11 tokens, `9bcb573e…`, which `origin/main` reproduces), and a sworn RESULT names its item 3. None of the
+  three is edited; an in-place edit stays the operator's call.
+- **`styxx/resonance.py`, docstring only.** "This is the within-architecture ablation that whole-model benchmarks
+  (LinOSS vs Mamba) structurally cannot do" becomes "Whole-model benchmarks (LinOSS vs Mamba) cannot run this
+  within-architecture ablation", followed by the S4D pointer (arXiv 2206.11893, Table 3(a), 2022: a
+  real-versus-complex initialization contrast inside one diagonal SSM) and the prior-art NOTE's path. WHAT IT DOES
+  NOT SAY gains the robustness RESULT's caveat on the in-place clamp, in its words. No code changes. On `origin/main`
+  `333f3c73` nothing pinned the file's bytes or quoted its lines (no sworn span, receipt, certificate, conformance
+  vector or test), and it is not among the modules `styxx.instrument` or `styxx.charon` hash. The program-documents
+  NOTE added here quotes its lines 2, 5 and 10 at `2a36bd0d`; they sit above the edited lines, and the edit leaves
+  them unchanged.
+- **Not changed.** `RESULT_untied_magnitudes_2026_09_02.md`, `AUDIT_the_whole_program_2026_09_01.md`,
+  `SYNTHESIS_program_2026_07_24.md`, `papers/INDEX.md` (its two rows read the verdict since #226), and every
+  certified, sealed, frozen or sworn file, receipt and conformance vector. The other surfaces a search of
+  `origin/main` found are listed, with their reasons, in the pull request. `papers/build_ledger.py` and
+  `papers/build_index.py` were run; neither moved a file.
+- **Sworn.** 83 of 83 spans HELD for the untied-magnitudes NOTE and 57 of 57 for the program-documents NOTE, 0
+  FAILED, 0 UNRESOLVED, 0 MALFORMED, at the commit each sidecar names (`0dfb26e3` and `2a36bd0d`);
+  `python -m styxx.sworn check` re-derives both receipts.
+
+### PAPER banner: the 2026-07-23 oscillation draft carries, above its unchanged text, what the prior-art reads and the robustness RESULT file against it
+
+**`papers/frequency-resonance/PAPER_oscillation_causal_map_2026_07_23.md`.** A dated blockquote banner after the
+title line, in the house form of the 2026-09-01 back-pointers and the 2026-09-02 forward pointer, carries what
+section 5 of `NOTE_prior_art_full_text_reads_2026_10_23.md` files against the draft, one item per filing, each
+located by section and a quoted fragment rather than a line number. Its opening lines say what the lab no longer
+stands behind and name the earlier work with its years (S4D, 2022; the LRU paper, 2023). It points to that NOTE and
+to `RESULT_pmnist_robustness_2026_10_23.md`, quotes word for word the sentence the RESULT's verdict licenses, and
+says that the draft's line numbers as the NOTE (sections 5 and 6) and its CHANGELOG entry cite them now sit 94 lines
+lower. The draft's sentences are left as written: the change adds 94 lines above the draft's third line and removes
+none.
+
+- **Why in place.** Nothing names the draft's bytes. On `origin/main` `b216b371` no `CERT_*.json`,
+  `*.certificate.json`, SEALS file, sworn sidecar or receipt, capsule or charon log carries its path, its git blob
+  id (`129f95b4…`) or the sha256 of its blob (`252d9aec…`). Three OATH records name its path without its bytes:
+  `papers/closed-model-frontier/oath_v11_baseline_ledger.json` records a digest of its extracted number tokens,
+  which carry line numbers, so the banner moves that digest (111 tokens, `8649b3ec…`, to 181, `c6bd78c6…`), as the
+  2026-09-01 back-pointers and the 2026-09-02 pointers moved theirs; `oath_v10_ordinal_census.json` and
+  `oath_v10_ordinal_redteam.json` record its tables by line number. They describe the bytes they ran on and are not
+  regenerated.
+- **What the banner says the lab no longer stands behind.** The priority-shaped close of §3 and the two ordinals of
+  §1, which the NOTE says should not be printed (the close is located by its opening words, the ordinals are
+  elided). The close is a universal sentence four reads cannot carry; its nearest relative in them, S4D-Real, is an
+  initialization that also moves the real part, and what separates the draft's CLAMPED arm from it is a design
+  difference, not priority. Also: the Abstract's and §1's sentences that the field evaluates oscillatory SSMs by
+  comparing whole architectures (true of LinOSS and D-LinOSS, not of the field: S4D's Table 3(a) sets a real
+  initialization against a complex one inside one diagonal SSM at matched size); the "S5/LinOSS-class" label (its
+  LinOSS half fails for the Appendix A reason, the model is LRU-style, `CLRU`, and the S5 paper was not read, so
+  nothing says whether `CLRU` is S5-class); Appendix A's equivalence with LinOSS's oscillation ablation (in
+  LinOSS-IM magnitude and phase are tied, so the CLAMPED arm is not reachable inside LinOSS); "the long-range
+  mechanism", which exceeds every read; and the permuted-MNIST headline, which does not carry at
+  `BUDGET_CONFOUND__gap_does_not_survive_3x_steps`, its numbers standing as what was measured at 4000 steps on two
+  seeds.
+- **What it says stands, with what each owes.** §4.1's "the whole-model benchmarks cannot run" sentence, true as
+  written, with the S4D pointer; §1's "~2×" paraphrase of LinOSS's abstract, with its Table 2 (1.66× against
+  Mamba); "matched-param", approximate (FREE trains 192 more parameters, 101,002 against 100,810); the LRU paper and
+  S4D, owed by §3, which omits them; §3's LinOSS and D-LinOSS sentence, with version pins.
+- **What it says neither document settles.** The sequential-MNIST sentences ("causally load-bearing"), outside
+  every read and not re-run by the robustness design; the draft's causal readings of an in-place θ → 0 clamp on a
+  trained model (the Abstract's "collapses it to chance (9.8%)" and "read off, causally", §4.1's "+88.5 points" and
+  "routes almost all of its computation through the rotation", §4.4's "+0.385 from static oscillation"), which rest
+  on a kind of measurement the RESULT reports on its own runs as "not evidence for the between-model gap: a
+  destructive perturbation with no matched-norm control" (neither `run_smnist_ablation.py` nor
+  `resonance_profiler.py` runs that control); and §4.1's "because the decay model plateaus while the oscillatory one
+  keeps improving", which had no receipt. Within the RESULT's 12,000-step runs, accuracy at step 8000 minus accuracy
+  at step 4000 is 0.129 for CLAMPED and 0.0384 for FREE; over the last quarter of each 4000-step CLAMPED run, step
+  3000 to step 4000, the gain is 0.0367, read with the RESULT's caveat that a cosine schedule drives the learning
+  rate to zero at the budget. In
+  the RESULT's words, "None of these gains is a gate." The banner carries only what the NOTE and the RESULT file
+  against the draft, and a sentence it does not list is neither withdrawn nor affirmed by it. TIDES, the S5 paper
+  and the rest of §3's related work were not read, and no priority claim is made.
+- **Not edited.** `papers/INDEX.md` row 51 carries no filed sentence since #226. The other surfaces that repeat the
+  draft's filed sentences are listed, not exhaustively, in the pull request; the certified, sealed, frozen and sworn
+  ones among them keep their bytes. `papers/build_ledger.py` and `papers/build_index.py` were run; neither moved a
+  file.
+
+### styxx 7.50.0 on Zenodo, as the next version of the software record; `CITATION.cff`, `README.md` and the Zenodo manifest follow the release
+
+styxx 7.50.0 is deposited on Zenodo as **10.5281/zenodo.23594959**, a new version of the styxx software
+concept record **10.5281/zenodo.19758618**, made from 7.49.0's record (10.5281/zenodo.23221755). Zenodo
+recorded it at 2026-10-23T13:04:07Z (09:04 at UTC-4), and the concept DOI now resolves to it. The record
+holds three files: the v7.50.0 tag's tree as a zip (commit bebdadf1;
+`git -c core.autocrlf=false archive --format=zip --prefix=styxx-7.50.0/ v7.50.0` reproduces it, md5
+37ce89258987104eb06ba1556b7e4b33) and the wheel and sdist PyPI serves for 7.50.0. Its related identifiers
+link 7.49.0 (isNewVersionOf), the Cognometric Fingerprint Specification v1.0 (10.5281/zenodo.19746215,
+isSupplementTo), the Fathom research series (10.5281/zenodo.19326174, isPartOf), the GitHub release, the
+PyPI page and the tagged tree. No advisory accompanies 7.50.0, so there is no isDocumentedBy row. Nothing
+merged after the tag is in it.
+
+- `release/`: the draft receipt and the deposit receipt (`zenodo-draft-receipt-software-v7.50.0.json`,
+  `zenodo-deposit-receipt-software-v7.50.0.json`), the metadata as sent and as published
+  (`zenodo-metadata-software-v7.50.0.json`, `zenodo-metadata-software-v7.50.0-as-published.json`), and
+  the public record as read back after the publish (`zenodo-record-software-v7.50.0-readback.json`).
+- `scripts/zenodo_deposit_software_v7_50_0.py` makes the draft and cannot publish it.
+  `scripts/zenodo_publish_software_v7_50_0.py` publishes only the draft the draft receipt names, after
+  re-reading it from Zenodo's side, and then reads the record back. Both are adapted from 7.49.0's, and
+  their git blobs have the sha256 the deposit receipt pins. The publish script's docstring names its own
+  file as the one it was adapted from; 7.49.0's is `scripts/zenodo_publish_software_v7_49_0.py`. The line
+  stays, because a corrected blob would not have the pinned sha256.
+- `release/NOTE_zenodo_software_v7_50_0_provenance.md` says what the receipts and logs show and what they
+  do not. They do not record who ran either script or who authorized the publish, which was recorded 66
+  minutes after the draft receipt was written, and no log of the publish run was kept. Just after the
+  publish, doi.org redirected the DOI to `zenodo.org/doi/…` rather than straight to the record, as it did
+  for 7.49.0. The record's description lists twelve stale or wrong lines in the deposited tree, and the
+  note names them by topic; this change updates three of them, below.
+- `zenodo/MANIFEST.json`: the 19758618 entry names 7.50.0 as the latest version and the four versions
+  before it, a new entry records 10.5281/zenodo.23594959, and the 23221755 entry says it was superseded.
+  `updated_in` names #204 for the 7.49.0 version, where it named the branch. No `cited_in` line moves.
+- `CITATION.cff`: `version` 7.50.0 and `date-released` 2026-10-23, the tag's date and the day PyPI
+  records the upload, which the record's `publication_date` also gives; the `[7.50.0]` heading dates the
+  cut 2026-10-22. The identifier note that 7.48.0 is 10.5281/zenodo.23042251 stays: it is still true, the
+  manifest records that the line names it, and whether it should name 7.50.0's record is the operator's
+  call.
+- `README.md`: its 91 tag-pinned links (85 `blob/`, 5 `tree/` and 1 `raw.githubusercontent.com`, on 64
+  lines) name v7.50.0 where they named v7.49.0. Every one of the 65 paths they name exists at v7.50.0, and
+  none cites a 7.49.0-era document on purpose, so none is kept at v7.49.0. No line is added or removed.
+- `tests/test_release_ceiling_caveat.py` names the three 7.50.0 Zenodo records it skips
+  (`ZENODO_RECORD_PATHS`: the metadata as sent, as published and the record as read back), with a test
+  that each name is a tracked file. The record's description quotes "HaluEval-QA AUC 0.998" as the PyPI
+  positioning the release replaced, with no ceiling caveat beside it, so the guard failed on the three
+  files once they were committed. They hold what Zenodo was sent and returned and are never rewritten.
+  The live record was edited in place on 2026-10-23 at 16:28:14Z, on the operator's word in chat, to put
+  the ceiling caveat beside the figure ("a register-detection figure at a documented construct ceiling",
+  the wording of 7.48.0's 2026-09-29 edit); the description is the only field changed, and the DOI,
+  concept, version and file checksums read back unchanged
+  (`release/zenodo-edit-receipt-software-v7.50.0-2026-10-23.json`, made by
+  `scripts/zenodo_edit_software_v7_50_0_2026_10_23.py`; the edited metadata is
+  `release/zenodo-metadata-software-v7.50.0-edit-2026-10-23.json`). The 7.50.0 GitHub release notes
+  carried the same sentence and carry the same words now.
+- Not changed: the other nine stale lines the record lists, namely `web/gate/`'s pages and headers, the
+  header comment of `.github/workflows/diffgate.yml`, `sworn/README.md` and `sworn/action.yml` (which give
+  7.48.0 as the release to install), the README's always-latest label for 10.5281/zenodo.19326174 (D3,
+  D4), the preferred citation (D2), the EXTERNAL-1 packet, `zenodo/README.md`, the `[7.49.0]` section
+  kept as released, and section 15 of the zoo D0 screen plan NOTE.
+
+### NOTE: the prior-art full texts the permuted-MNIST robustness RESULT owes, each read twice: S4D published a real-versus-complex initialization row in 2022, the LRU paper has none, and the lab's phase clamp is not LinOSS's ablation
+
+**`papers/frequency-resonance/NOTE_prior_art_full_text_reads_2026_10_23.md`.** The full-text reads that
+`RESULT_pmnist_robustness_2026_10_23.md` l.431-433 owes before any public sentence ("the LRU and S4D
+real-versus-complex rows"), with the LinOSS and D-LinOSS reads its red team adds. Each paper was read in full from
+arXiv's HTML and again by an independent re-reader; the NOTE states only what the two agree on, gives both where they
+differ, and leaves out what only one reports. It edits no committed document and swears no spans, because its sources
+are outside the repository.
+
+- **S4D (arXiv 2206.11893, v2).** Table 3(a) carries an "S4D-Real" row (A_n = −(n+1)) in the S4D-Inv block, at
+  matched size on sCIFAR, Speech Commands and BIDMC: −5.45 and −10.17 accuracy points and +0.066 RMSE against S4D-Inv. It is an
+  initialization that also moves the real part, not a clamp. The two reads differ on whether A was trained, and on
+  how much the row says about oscillation, since other complex initializations in the same table do as badly.
+- **The LRU paper (arXiv 2303.06349, v1).** No real-eigenvalue row. "Λ Real + Im" is a complex Λ in Cartesian form,
+  so the red team's recollection of a "Λ real" row is refuted. Its benchmarks are the six Long Range Arena tasks, and
+  it has no MNIST; its one phase experiment on a long-range task, on PathX, is an initialization range with θ still
+  learnable.
+- **LinOSS (arXiv 2410.03943, v3, with v1 and v2 checked) and D-LinOSS (arXiv 2505.12171, v2, with v1 checked).** No
+  oscillation-off or real-eigenvalue arm in any version, and no MNIST. In LinOSS-IM magnitude and phase are tied
+  (`|λ| = cos θ` per mode, derived by the reader from Proposition 3.1 and checked by the re-reader), so θ → 0 forces
+  `|λ|` → 1 and the lab's CLAMPED arm is not reachable inside LinOSS.
+- **The lab's sentences.** The PAPER's Appendix A equivalence ("identical", "not a proxy") and the "S5/LinOSS-class"
+  label are known wrong; its l.72-73 ("the move no one makes ... is ours") is priority-shaped and not supportable as
+  written; "untested, because the standard comparison is between whole models" is contradicted in part as a general
+  sentence. The July RESULT's +0.3122 stands as a measurement; INDEX row 51's "in SSMs" exceeds every read; the
+  robustness RESULT's l.431-433 stands, with its two owed reads now done. Banners and pointers are the operator's
+  call, and none is made in this change.
+- **What remains the lab's own is a measurement:** a three-block LRU-style recurrence with θ held at 0 through
+  training and the magnitude parameterization and initialization unchanged, on permuted MNIST. None of the four
+  papers has permuted MNIST, and none reports that arm. Not read: TIDES, Le, Jaitly and Hinton, the S5 paper, and
+  the PAPER's other related work.
+- `papers/LEDGER.md` was regenerated and did not move.
+
+### NOTE: the robustness RESULT's forward pointers land beside the certified 2026-07-23 RESULT and the sealed untied PREREG, not inside them; the INDEX rows read `BUDGET_CONFOUND__gap_does_not_survive_3x_steps`
+
+**`papers/frequency-resonance/NOTE_forward_pointer_pmnist_ablation_2026_10_23.md` and
+`papers/frequency-resonance/NOTE_forward_pointer_pmnist_untied_2026_10_23.md` (both sworn, with their sidecars and
+verdict receipts); `papers/INDEX.md`; `.gitattributes`.** The two forward pointers that section 10 of
+`PREREG_pmnist_robustness_2026_10_11.md` owes, and `RESULT_pmnist_robustness_2026_10_23.md` lists as owed, to
+`RESULT_pmnist_ablation_2026_07_23.md` and to `PREREG_pmnist_untied_2026_09_02.md`. Each NOTE quotes the result
+kit's pointer paragraph byte for byte, swears the verdict (`pmnist_robustness_result.json#/verdict`), copies the
+sentence the verdict licenses with its spans, and swears why it stands beside its document and not inside it.
+
+- **Beside, not inside: the lead's decision.** Both documents are named by the sha256 of their bytes, the RESULT by
+  `CERT_pmnist_ablation.json#/document_sha256` (`2e5154ef…`) and the PREREG by SEALS row 2 (`507ef9ac…`), and this
+  lab never regenerates a committed receipt in place, so the pointers land as two NOTE files. An in-place edit stays
+  the operator's call; each NOTE says so in one sentence.
+- **What the ablation NOTE records.** The certificate's digest is the RESULT's blob as committed on 2026-07-23
+  (`71b2812a`). The file gained an in-place forward pointer on 2026-09-02 (`2acf4f29`) and its blob has hashed to
+  `31908649…` since, so the certificate has named bytes the file no longer holds since that day; the NOTE swears the
+  digest, that line and the current blob hash, and edits neither file.
+- **The INDEX rows** (PREREG section 11). The frequency-resonance row carries the licensed sentence after the
+  +0.3122 it qualifies and reads SUPERSEDED (verdict BUDGET_CONFOUND, which is neither NOT_ROBUST nor a retraction;
+  extensions NEGATIVE); the +0.3122 receipt row keeps its number and gains the re-run's verdict and the RESULT's
+  path.
+- **Not changed.** `RESULT_pmnist_ablation_2026_07_23.md`, `CERT_pmnist_ablation.json`,
+  `PREREG_pmnist_untied_2026_09_02.md` and `papers/checksum/SEALS_2026_09_13.md` keep their bytes. The banner over
+  the 2026-09-02 sentence landed with the RESULT and is not repeated; `papers/LEDGER.md` regenerates unchanged.
+- **Sworn.** 15 of 15 and 12 of 12 spans HELD, 0 FAILED, 0 UNRESOLVED, 0 MALFORMED, at the commit each sidecar
+  names; `python -m styxx.sworn check` re-derives both receipts.
+
+### PREREG: leg 2, sworn output measured in-house under DESIGN v2's ten bars, unchanged, with five named amendments; signed by the operator on 2026-10-23
+
+**`papers/sworn/PREREG_sworn_measurement_2026_10_23.md`, `papers/sworn/measurement/tranche_b.py`,
+`papers/sworn/measurement/verdict_input.py`; `tests/test_sworn_measurement_machinery.py`; `papers/LEDGER.md`.** The
+preregistration of leg 2 of the plan of 2026-09-02 (`papers/PLAN_the_next_level_2026_09_02.md`): the ten bars of
+`papers/sworn/DESIGN_sworn_measurement_v2_2026_09_02.md` l.50-61, quoted byte for byte (the twelve lines hash to
+`39651df8…`), signed unchanged, with five named amendments written before the signature and no bar moved. The
+operator signed in chat on 2026-10-23 ("leg 2: sign, defaults"; "You, under my word quoted") and the lead committed
+under that word, the operator's sentence quoted in the signing commit's message and in the file's opening paragraph.
+The sign sheet's date, 2026-10-19, had passed with the sheet never before the operator, because the lab's launcher
+stopped on 2026-10-13 at the weekly usage limit and ran again on 2026-10-22; the opening paragraph says so, and
+every hash and Appendix A were recomputed at `origin/main` `bebdadf1`, where no file the preregistration pins had
+moved since draft 4's `2021e152`.
+
+- **What is signed.** G-F, G-D, G-S1, G-S1X, G-U, G-S2, G-P, G-C, G-R and G-G1 as DESIGN v2 l.52-61 state them,
+  with l.63 ("Every gate can fail and failure publishes under its title at the same speed as a pass"); a 15-gate,
+  70-row gates block that `styxx.protocol` accepts with `require_power_basis=True` and
+  `require_nonvacuous_gates=True`, every one of its 32,768 assignments matching a row and 64 distinct verdicts
+  (gates block sha256 `518e6616…`); G-F read per panel, as the frozen SPEC defines it (a Panel R void withholds G-P
+  only, a Panel L void withholds G-S1 and G-S2 only); a share on a qualified panel with denominator 0 read as a
+  miss, printed "0 of 0, the bar was not tested"; G-C on each fold's canaries pooled across its twins (tranche A:
+  182; 179 of 182 FAILED clears at a Wilson lower bound of 0.9527, 178 does not at 0.9449; a clean sweep clears
+  from n = 73, and a fold below that prints its miss under the DESIGN title with the size beside it).
+- **The amendments.** (1) The local family is `Qwen/Qwen2.5-3B-Instruct` at bf16 on the GPU by day, every seat
+  file labelled `named_in_design: false`; decode for the six local seat files is priced from the 2026-10-13
+  throughput probe (15.13 tokens per second after a 35-token prompt, load 8.4 s) at no more than 53,536 s
+  (14.87 h), prefill on the real packets unpriced. (2) Tranche A is the nine documents `population.json` pinned at
+  `f28d35ad`; tranche B is the next four rule-selected documents whose `.md` and `.sworn.json` are both absent
+  from the signing point's tree and whose `.md` no commit in the signing point's history added (renames followed
+  at git's 50% similarity, never copies), in merge order, built by `tranche_b.py` with tranche A's decoys and
+  closed by the constant `CLOSE_AT = "2027-01-10T23:59:59-05:00"`; the five rule-selected documents that entered
+  the mainline between the pin and the signature (Appendix A, rows 6, 7, 24, 25 and 34) are listed and excluded;
+  nine plus four is thirteen, which departs from the DESIGN's twelve under both readings of it, and the file says
+  so. (3) The canary arm is reported with its three constructions and the lab's Gold Anchors limit, never as the
+  verifier's miss rate on real errors. (4) The open seat is a pointer and an answer format inside the file; an
+  outside seat is scored as its own cell and gates nothing. (5) The dry run's counts size the canary arm and
+  nothing else.
+- **The code beside it, both blobs in the lock.** `verdict_input.py --tranche A|B` is the one path from a fold's
+  `measurement_result.json` to its verdict: it finds the PREREG at HEAD by the runners' rule, refuses a fold
+  scored under any other PREREG or labelled the wrong tranche, recomputes every rate from `score.py`'s counts with
+  `score.py`'s rounding, scores through `styxx.protocol.Experiment`, cross-checks against `score.py`'s own gate
+  decisions and writes one record once. `tranche_b.py` plans, selects and builds tranche B with committed
+  functions only, refuses tranche A's measurement and sealed directories, and was rehearsed over documents already
+  on `main` (pin `568687fa`, `decoys_L.json` byte-identical to the committed one, eight refusals, none creating a
+  file).
+- **The test change.** Once a `papers/sworn/PREREG_sworn_measurement_*.md` is tracked the seat runners pass their
+  refusal, so `test_a_seat_over_the_real_packet_refuses_without_a_prereg` now runs the refusal over a copy of the
+  real Panel L packet in a temporary repository with no PREREG, and the assertion that no seat file exists holds
+  only while no PREREG is tracked. Without the change, the whole test file at a commit holding the PREREG, in a
+  throwaway clone with a stand-in `claude` and torch shadowed, read 3 failed, 52 passed, called `claude` three
+  times and wrote `L-seat1.json`; with it, 55 passed and no call (PREREG section 0).
+- `papers/LEDGER.md` regenerated after the signing commit: preregistrations frozen 411 → 412, 51 → 52 carrying a
+  machine-scored gates block, power basis declared 19 of 51 → 20 of 52, of those frozen since the field existed
+  18 of 19 → 19 of 20.
+- No seat has run and no model was loaded in this change. Whatever the panel finds is a pilot until an outside
+  seat answers the public packets (PREREG, "Limits"); the count of outside seats, zero included, is printed beside
+  every number the file licenses.
+
+### RESULT: the permuted-MNIST headline under held-out permutations, new seeds and a 3x budget reads `BUDGET_CONFOUND__gap_does_not_survive_3x_steps`
+
+**`papers/frequency-resonance/RESULT_pmnist_robustness_2026_10_23.md` (sworn), `pmnist_robustness_result.json`,
+`pmnist_robustness_runs/` (the leaves and the leaf log).** On permutation 1234, at 12,000 steps under a cosine
+schedule re-stretched to that budget, the gap is 0.1097 (two FREE seeds against three CLAMPED seeds); at 4,000 steps
+on three new seeds it is 0.3182. The 4000-step gap does not survive the longer budget on this permutation. Each number
+is sworn in the RESULT; its pointers, into `pmnist_robustness_result.json` where no file is named:
+`#/config/anchor_perm`, `#/config/steps_long`, `#/result/gap_long`, `#/config/steps_main`,
+`#/result/anchor_gap_newseed`.
+
+- **Scored under the sealed bars.** The PREREG (SEALS row 7, `2068e673…`) read with its CORRECTION (row 7b,
+  `e591516f…`), gates block `578924f8…`: `styxx.protocol` scored the whole receipt to
+  `BUDGET_CONFOUND__gap_does_not_survive_3x_steps` (`pmnist_robustness_result.json#/verdict`). No bar moved, and the
+  RESULT takes the verdict from the receipt.
+- **The permutations.** The five held-out permutations were the labelled sha256-of-tag fallback, typed by the
+  designer's tag and ordering nothing after the seal.
+- **The run** (operator-attested in the RESULT): smokes 18.15 min per 4000-step run (sha256 `541f0bf0…`); 18.22 min
+  per 4000-step run (sha256 `fcc51b31…`). Nights 1, 2 and 3 ran with `--accept-schedule`. Nights (operator-attested
+  dates): night 1 ran on 2026-10-12; night 2 ran on 2026-10-22; night 3 ran on 2026-10-23. Night 1 stopped in run 4
+  (`p1234_free_s3_4000_h64.json`) with a CUDA out-of-memory error, caused by another process's use of the host's
+  commit charge, and was resumed; the leaves already written persisted, and the crash and relaunch logs are named by
+  sha256 in the RESULT.
+- **The 2026-09-02 sentence gets its banner** ("The arc's headline survives its own confound; the permuted-MNIST
+  re-run is the owed next preregistration."), whatever the verdict (PREREG §10): it was never supported by a receipt
+  on this benchmark.
+- **Owed in the same commit** (PREREG §10): forward pointers to the RESULT in `RESULT_pmnist_ablation_2026_07_23.md`
+  and `PREREG_pmnist_untied_2026_09_02.md`; the untied PREREG is sealed (SEALS row 2) and a certificate names the
+  2026-07-23 RESULT, so how the pointers land is the operator's call.
+- **Sworn.** 229 spans, all HELD at write time against the bytes the kit read; sentence_share 0.3567 (advisory).
+
+## [7.50.0] — 2026-10-22 — the front door says, in EXTERNAL-1's committed words, that the gate claim is not yet true; the diff gate cuts a diff where git does; every diffgate record and charon's verifier name the build and runtime that wrote them
+
+A minor release: the front door prints the sentence the lab's 2026-08-31 preregistration committed it to ("an agent's PR summary cannot lie about its diff" is not yet true of this instrument on real-world data; EXTERNAL-1, precision 0.23) and stops making the claim on every shipped surface, held there by a word lint in CI; the diff gate cuts a diff at git's own line ends and abstains where its two readers still read a line apart (#205), and a declared count is ASCII digits in both ports (#206); every diffgate record names the build and runtime that wrote it, and charon's verifier names its own; the research capsule, the horizon datasheet, the robustness preregistration and its correction, the real-model bridge's closure, the zoo screen and the sealed-ahead records; and what else merged on `main` after 7.49.0. Upgrade with `pip install -U styxx==7.50.0`. The PyPI summary changes with this release: the April positioning ("Cognitive observability", "HaluEval-QA AUC 0.998") is replaced by what the instruments do; earlier PyPI pages are superseded, not edited. The entries headed `[Unreleased]` until this cut are kept whole below, in the order this file carried them; entries written at this cut say so in their opening line.
+
+### conformance/sworn regenerated for 7.50.0: the version stamp moves every vector's id and no expected outcome
+
+Written at this cut. The sworn receipt digest covers `verifier.styxx_version`, so the bump to 7.50.0 gives every committed conformance vector a new id. `conformance/sworn/gen_vectors.py --check` reproduced the committed set at 7.49.0 before the bump; the set was regenerated at 7.50.0 afterwards, and the outcome of every vector is unchanged: 3,620 vectors, 3,981 blobs, 3 skipped, verdicts `WITHHELD` at both versions; `set_sha256` `4138dabc8aa2ec8e7f7d569de5165309f3ba59d78bdd9e5cca274df237b276a5` at 7.49.0 and `03e7e4cdc246f635823c00317fbaa4225af99accb83e9f9e20f5fe272e1582b5` at 7.50.0, each regenerating to its own digest under `--check` and replaying under `--replay`.
+
+### the front door says, in EXTERNAL-1's committed words, that the gate claim is not yet true, and stops making it
+
+**EXTERNAL-1's preregistration committed this lab to a sentence, not only to a deletion.** If accusation
+precision landed below 0.95, "the claim 'an agent's PR summary cannot lie about its diff' is not yet true of
+this instrument on real-world data, and this lab will say so in those words"
+(`papers/closed-model-frontier/PREREG_external1_aidev_2026_08_31.md`, lines 93-95). It landed at 0.23: a blind
+three-seat panel upheld 23 of 100 sampled accusations (`papers/closed-model-frontier/external1_adjudication.json`),
+and a repaired path accuser measured 0.16 on a held-out sample (`v14_adjudication.json`, same directory). Before
+this entry the words were printed nowhere outside the preregistration and one recorded session diff
+(`dogfood_session.diff`, same directory). The sentence:
+
+> The claim "an agent's PR summary cannot lie about its diff" is not yet true of this instrument on real-world data.
+
+- **Where it is printed.** `action.yml`'s description now opens with it, with the precision and the
+  preregistration it answers. The README prints it in the VERIFY section, on the line under the CI snippet,
+  with the 23 of 100 and its receipt. This entry is the third place. The notes of the release that ships this
+  owe it as well.
+- **Where the claim is removed.** The other shipped places that made it, in any wording: the docstring of
+  `styxx.gate_diff` (`styxx/__init__.py`); the titles of `integrations/git/README.md`,
+  `integrations/pre-commit/README.md`, `integrations/claude-code/diffgate-hook/README.md` and
+  `integrations/cursor/diffgate-hook/README.md`; and the docstrings of `integrations/git/commit-msg`,
+  `integrations/claude-code/diffgate-hook/pretool.py` and `integrations/cursor/diffgate-hook/before_shell.py`.
+  Each now says what the hook does: it reads the message against the diff. Records are not edited: `papers/`,
+  this file's older entries, `tests/`, and the recorded pull request body `web/gate/differential/bodies/pr98.md`.
+- **`styxx/diffgate.py` too, and the pins that name its bytes.** Its module docstring and the description
+  `python -m styxx.diffgate --help` prints made the claim; both now say the summary is read against its diff.
+  The comment over `WITHHOLD_PATH_ACCUSATION` called the EXTERNAL-1 consequence "preregistered and paid"; it now
+  says this is the consequence's part for the path classes (see the next item). That moves the file's LF sha256
+  to `b63f2b03…` and the reader the PATH-2a block is cut from to `e1441f18…`, so every pin that names them moves
+  with it: `PINNED` in `web/gate/differential/py_side.py`, `MAIN_PY_SHA` in `tests/_p2a_ref.py`, the comment
+  inside the PATH-2a block of `styxx/diffgate.py`, the port's comment in `web/gate/diffgate.js` and its copy in
+  `web/gate/bookmarklet_src.js`, and `web/gate/README.md`. No reading path moved: the two strings and the comment
+  are the only change outside the block. A diffgate record names the file's sha256 in `build.modules`, so records
+  written from here on name `b63f2b03…`. The comment is the only change to `bookmarklet_src.js` and
+  `bookmarklet.min.js` does not carry the old hash, so the minified build and its pinned hash are left as they are; terser was not on the machine that made this change, so `build_bookmarklet.py
+  --check` was not run there.
+- **README's account of the consequence is scoped.** Its paragraph headed 2026-08-31 said "The preregistered
+  consequence was paid the same day". What was paid that day is the path classes' part: their accusation is
+  withheld. The same preregistration also said "the GitHub Action does not launch on the current template set"
+  (line 78), and the Action launches, and reports by default. The paragraph now says part of the consequence was
+  paid, for the path classes, and names the clause that was not. It stays on its lines.
+- **README's GitHub Action row: its last sentence is withdrawn.** It read "if we ever lie about a diff, our own
+  product fails our own build". That is a statement about what the gate catches, and no receipt measures it.
+  The row now says the lab runs the Action on itself with `soft-fail: "false"` as its own choice, and that the
+  check says nothing about the sentences the gate does not read.
+- **Kept.** `action.yml`'s sentence that no kind of accusation it still makes "has been measured clearing the
+  0.95 precision floor the lab set for accusing". It is true as written. No sentence here says that no precision
+  was measured: 0.23, 0.16 and 0.25 (2 of 8, `only_touches`) were.
+- **Line numbers.** The three README edits stay on their lines (83, 113-116 and 366), so the README is still 520
+  lines and the line citations in `zenodo/MANIFEST.json` still point where they did.
+- **The Action's pin is not moved here.** README lines 80 and 366 still name `fathom-lab/styxx@main`, and
+  `action.yml`'s `styxx-version` default is still the floor `styxx>=7.44.2`. An exact pin on the next release
+  names a version PyPI does not hold until that release is published, and `.github/workflows/diffgate.yml`, the
+  lab's own required check, installs the default, so a pin merged before its release is published fails that
+  check on every pull request until it is. The pin waits for the release, with a test that the exact pin equals
+  `styxx/_version.py`'s version; how it rides with the release (the workflow naming its own install, or the pin
+  following the publish) is the operator's call.
+- **A surface lint, held in CI by `tests/test_surface_lint.py`.** `scripts/surface_lint.py`, standard library
+  only, reads the shipped surfaces (the root documents except this file, the Action's script and the pre-commit
+  hook definitions, and the prose under `styxx/`, `sworn/`, `integrations/`, `hooks/`, `docs/`, `web/` and
+  `packages/`; records, tests and fixtures are left out) and reports three kinds of string: the withdrawn
+  sentences above (with the gate claim's passive form, "cannot be lied about", the universal receipt claim in
+  the wordings the site used, such as "every number checks out", and the retired LIE label, "[LIE]" and "the
+  lie exits"), the words the charter keeps out of public text, and the word-checkable part of the
+  must-not-say list in `papers/PLAN_the_next_level_2026_09_02.md` (lines 127-131). The one shipped place the
+  LIE label still stood, `integrations/openclaw/styxx-capsule/SKILL.md`'s "(the lie exits 1)", now reads "(a
+  contradicted claim exits 1)". The test fails on a withdrawn sentence anywhere except beside its withdrawal,
+  and fails when any file carries more charter or plan words than `scripts/surface_lint_baseline.json` records: 575 at this commit over 187 files, 516 of them the ordinal
+  the charter bans. A count may fall and never rise. The test also reads the committed sentence out of the
+  preregistration and checks that `action.yml` and the README print it. It is a word lint: it finds strings, not
+  claims, and a clean run says nothing about whether a sentence is true; the lab measured that finding claims in
+  prose fails (0.23, 0.16, and 0.4211 on 38 sentences; the plan, lines 17-22). The same script lints outward
+  drafts with `--files` and the site's source with `--profile site --root <dir>`, read-only; a baseline written
+  with `--write-baseline` for such a source names it, and the same source passed back with `--baseline` exits 0
+  only with no withdrawn sentence and no count above it, which is a pass condition a deploy can use. An excerpt
+  the console cannot encode is escaped, so a Windows pipe without `PYTHONIOENCODING` prints the report whole.
+- **What this does not pay.** G-E1 also said "the offending template classes are disabled, and the GitHub
+  Action does not launch on the current template set" (the preregistration, lines 76-79). Path accusations are
+  withheld; the Action launches and reports by default. A clause-by-clause audit, each clause paid or unpaid
+  with its receipt, is owed before the release and is not in this entry. Until every clause reads paid, what
+  this entry pays is the wording clause.
+- **Outside this repository** the claim still stands where only the operator can change it: the GitHub
+  repository description, the canonical site, and the PyPI pages of 7.49.0 and older, which cannot be edited and
+  are superseded by the next release instead.
+
+### sealed-ahead: the build stopped on 2026-10-12; its battery, sizing week and stranger pool check are committed as records
+
+**A record, with no change to `styxx/`.** The operator delegated the cut of 2026-10-12 to the lead ("i trust you"),
+who stopped the sealed-ahead precision build as that night's plan recommends: under the grant of 50 requests an hour
+to github.com and api.github.com together, the 60-accusation draw is about 92,000 requests, about 77 days. This change
+brings the build (branch `research/sealed-ahead-precision`, seven commits, code unchanged), eleven files committed byte
+for byte under `papers/sealed-ahead/records_2026_10_12/`, and
+`papers/sealed-ahead/NOTE_sealed_ahead_build_stopped_2026_10_12.md`, which carries every number below with its
+receipt.
+
+- **The build.** `papers/sealed-ahead/`: the population function (`population.py`, six identity rules, an id-ceiling
+  age rule), the pool as a pure function of GH Archive hours (`pool.py`), the frozen 7.49.0 gate over each pool
+  record whose head has not moved (`accuse.py`), the draw by a named Bitcoin block (`draw.py`) and the stranger's
+  re-derivation (`stranger.py`); `tests/test_sealed_ahead.py`, 70 tests, no network.
+- **The battery.** 37 attacks; under the plan as the study specifies it, 7 caught, 11 bounded and 19 not caught
+  (`BATTERY.md` section 2). Against the build: the catching check implemented for 11, part of it for 13 and none of
+  it for 12 (10 of them in stages not built), 1 needing nothing; eleven defects, D1 to D11; one erratum to the
+  battery, since GH Archive does not zero-pad the hour (`BATTERY_vs_build.md`, `hour_name_check_2026_10_12.json`).
+- **The sizing week of 2026-09-28.** 168 of 168 hours; 30,435 openings matched the identity table and 18,098 were
+  admitted; the stranger's pool check agrees on pool_sha256 `9fdbd941…`; of 300 sampled records 190 were gated, 100
+  had moved their head, 8 were gone and 2 were empty; 0 accusations, Wilson 95% 0 to 12.6 per 1,000
+  (`sizing_week_2026_09_28.json`, `SIZING.md`, `sizing/stranger_pool_2026_10_12.json`). Counts and digests only:
+  the pool, the sample and the outcome ledger, which name repositories and accounts, are not committed.
+  `sizing.py` took five report-side commits after its plan, four of them while records were being fetched; the
+  receipt names the last version (NOTE section 4).
+- **The battery's time.** Its commit in the separate repository, `6faeff16`, states 2026-10-12 09:18:23 −0400,
+  2 min 10 s before the builder's earliest commit. The builder's files were on disk before that commit, so the order
+  dates the battery's bytes before any build commit, not before the build could be read (NOTE section 5). The commit
+  object is committed and re-derives from the battery's bytes. A local commit date is not a timestamp anyone else
+  can check.
+- **Not shown.** No precision was measured and no gate was licensed.
+- **Tests and housekeeping.** `tests/test_sealed_ahead_records.py` (new, 16 tests): each record's sha256, the
+  folder's `-text` attribute, the battery's blob, tree and commit ids, the builder's modules against the digests the
+  sizing plan names, and the sizing receipts against each other. `.gitattributes` marks the folder `-text`; the arc's
+  row in `papers/INDEX.md` and `papers/index_check.json` (52 arcs, 52 rows) follow; the arc's README gains a stop
+  line at its head.
+
+### diffgate cuts a diff where git does and abstains where its two readers still read a line apart (#205); a declared count is ASCII digits in both ports (#206)
+
+**A behaviour change in both ports.** It sits on identity phase 2. The code is a few lines per port; the
+rest is the pin cascade and the tests that hold it, so the five-file cap is exceeded, as identity phase 2's
+was. Files: `styxx/diffgate.py`, `styxx/declare.py`, `web/gate/diffgate.js`, `web/gate/bookmarklet_src.js`,
+`web/gate/bookmarklet.min.js`, `web/gate/bookmarklet.href.txt`, `web/gate/README.md`,
+`web/gate/differential/py_side.py`, `web/gate/differential/check_pairs.js`,
+`web/gate/differential/check_path2a.js`, `web/gate/differential/issue205_moves.json` (new),
+`web/gate/differential/.gitignore`, `tests/_p2a_ref.py`, `tests/test_diffgate_path2a.py`,
+`tests/test_diffgate_path2a_truth.py`, `tests/test_port_is_current.py`,
+`tests/test_diffgate_record_identity.py`, `tests/test_diffgate_issue205_206.py` (new) and this file. No
+committed capsule, certificate, receipt, NOTE, PREREG, RESULT, AMENDMENT, conformance vector, fixture,
+pinned-pair file or charon line is touched; `path2a_pairs.json` and `path2a_moves.json` are not edited.
+
+- **#205, the cut.** The Python cut a diff into lines with `str.splitlines()`, which also breaks at U+000B,
+  U+000C, U+001C to U+001E, U+0085, U+2028 and U+2029; git, CPython's tokenizer and the port do not. A line
+  `+<U+000C>def test_a():` was cut in two and its definition dropped, so the true claims "Added 1 test."
+  and "Added function test_a." read CONTRADICTED. The Python now cuts every piece of git output where the
+  port cuts it (`_git_lines`: CRLF, a lone CR, LF) at all four sites, `parse_unified_diff`,
+  `parse_unified_diff_sides`, and `gate_diff`'s `--name-status` listing and added lines, so both doors read
+  one cut. On a text holding none of those eight characters the cut is `str.splitlines()` exactly. A lone
+  CR stays a cut, as in the port: git does not cut there, and that is #176's repair, not this one.
+- **#205, the abstention.** Once a line is whole, U+000B, U+001C to U+001F, U+0085, U+2028 and U+2029 still
+  part the readers: CPython refuses each in source outside a string or a comment, and the two readers' `\s`,
+  `^` and `.` read all but U+000B apart (on U+000B both read an indentation CPython refuses). In both ports
+  `tests_added` and `symbol_added` say UNCHECKABLE, after the #110 abstention, when an added line of any file
+  holds one: "an added line holds U+XXXX, which CPython refuses in source outside a string or a comment; this
+  template counts `def` lines and cannot tell where it sits (#205)", the same string in both ports and on
+  every runtime; a declared count abstains as the prose one does. The compatibility reading, UNCHECKABLE
+  already, reads no definition and says so: "compatibility claimed; a changed line holds U+XXXX, which CPython
+  refuses in source outside a string or a comment, and this reading cannot tell where it sits, so no
+  definition was read (#205)". Each reason says only what holds for every character of the set wherever it
+  sits, and `ast.parse` on the running CPython is asked that by a test; neither says the two readers read the
+  character apart, which is false for U+000B. The templates cannot tell a character in code from one in a
+  comment, a string or a file that is not Python, so the abstention also withholds true claims there: that
+  is its cost, counted under *Verdicts that move*. U+001F is in the set because a form feed used to hide it;
+  U+FEFF is not, since the cut does not change how either reader reads it and it heads line one of every
+  file saved with a byte-order mark.
+- **#205, the port.** `_DIFF_GIT` and `_BINARY_LINE` read `.` as `[^\n]`, as the Python's `.` reads: a
+  header the Python no longer cuts at U+2028 registers its file in both ports.
+- **Verdicts that move.** In the Python, over an added line where a form feed leads a definition, leads its
+  indentation or sits inside it (`+<U+000C>def test_a():`, the issue's `class TestA:` /
+  `+<U+000C>    def test_a(self):`, and `+    <U+000C>def test_a(self):`), "Added 1 test." and "Added function
+  test_a." go CONTRADICTED → VERIFIED and "Added 0 tests." VERIFIED → CONTRADICTED, at both doors, in prose and
+  declared, in both strict modes. In the Python, over `+def<U+000C>foo():`, "Adds function foo." goes
+  CONTRADICTED → VERIFIED; the test count over `+def<U+000C>test_a():` does not move (see the residuals). The
+  port already read a form feed that leads a definition, sits inside its indentation or follows `def` so. It
+  moves on the issue's class shape, a form feed before the indentation: there `main`'s PATH-2a overlay
+  withheld the port's own verdicts (#101, `again`: its model of the Python's old cut read the piece after the
+  form feed, `    def test_a(self):`, as an unchanged line defining the same name), and the two mains now cut
+  there alike, so in the port "Added 1 test." and "Added function
+  test_a." go UNCHECKABLE → VERIFIED (a `--strict` FAIL → PASS) and "Added 0 tests." UNCHECKABLE →
+  CONTRADICTED (PASS → FAIL without `--strict`; FAIL before and after with it). No committed input holds an
+  added line where a form feed is followed by a space or a tab, so the committed-input figures below do not
+  show that move; `tests/test_diffgate_issue205_206.py` pins the shape in both ports. A form-feed re-indent of
+  an existing test or function is now counted, as a space re-indent is, and withheld by PATH-2a (#101) in both
+  ports. `tests_added` and `symbol_added` over an added line of any file holding one of the abstention's
+  characters go from any verdict to UNCHECKABLE (#205) in both ports, including the port's VERIFIED after
+  U+000B or U+2028 (#177's shape, in added lines) and the old U+001F divergence, and including true claims
+  beside such a character where CPython accepts it: a new `def test_new():` beside one in a comment, in a
+  string or in a line of `docs/notes.md`, for each of the eight characters, in prose and declared, is 48
+  inputs whose two claims were VERIFIED in both ports and are UNCHECKABLE in both now, a `--strict` PASS →
+  FAIL (*pinned*). A content or context line no longer forges a header, an added line or a removed one in the
+  Python; a header path holding one of these characters is read whole; the git door reads `--name-status` at
+  git's line ends. These three move records in the Python, and each verdict that moves goes to what the diff's
+  added lines define. Over the context line ` x<U+2028>+def test_new():`
+  (`path2:f2-a-context-line-holding-a-separator-adds-nothing`) the Python no longer reads an added
+  `def test_new()`, PATH-2a (#101) no longer withholds, and "Added 1 test." goes UNCHECKABLE → CONTRADICTED and
+  "Added 0 tests." UNCHECKABLE → VERIFIED. Over the headers
+  `+++ w/src<U+001D>/lib.py` and `+++ b/tests/test_<U+001E>x.py` (`p2a-fuzz:20260930:1309` and `:1007`) the
+  path read whole ends in `.py`, so #110's "no Python file" abstention lifts, and 9 `tests_added` and
+  `symbol_added` claims go UNCHECKABLE → CONTRADICTED and 2 UNCHECKABLE → VERIFIED. Those 3 inputs go PASS →
+  FAIL without `--strict` (FAIL before and after with it), and the Python's verdicts and reasons on them now
+  equal the port's, which did not move. Over the two binary headers holding U+2028
+  (`path2:v2-a-binary-header-holding-a-line-separator-registers-its-file` and
+  `path2:v2-a-binary-deletion-line-holding-a-line-separator`) `measured` goes false → true; their claims stay
+  UNCHECKABLE, now withheld by PATH-2a (#121), a move of reason text only. At the git door, in a repository
+  with `core.quotePath=false` where an added `tests/test_a<U+0085>b.py` (or U+2028, U+2029) defines `test_a`,
+  "Added 1 test." and "Added function test_a." go UNCHECKABLE (#110) → VERIFIED, a `--strict` FAIL → PASS, at both
+  doors; a false count there ("Added 2 tests.", "Added 0 tests.") goes UNCHECKABLE → CONTRADICTED, a default PASS →
+  FAIL, as the port already read it; under git's default quoting nothing there moves. `--strict` fails on each new UNCHECKABLE. Measured on the 6,672
+  committed inputs (`tests/_p2a_ref.inputs()`), raw door, final records, against `62f8ff44`: inputs whose two
+  final claim lists are equal in (kind, verdict, reason) 6,038 → 6,113, none newly apart; inputs whose two
+  gate verdicts differ 23 → 9 without `--strict` and 13 → 10 with it; inputs where a port raises 5 → 3
+  (before, the Python alone on 2, the port alone on 1 and both on 2; now both on the same 3). So on one input,
+  `p2a-fuzz:20260930:692`, a record became a raise in the Python, where the port already raised: read whole,
+  its `<U+000B>--- .docs/x.md` line is no `---` line, so the `+++ /dev/null` after it has no old path, a shape
+  git never writes. On a 377-cell grid (every `str.splitlines()`
+  break, every `str.isspace()` character and U+FEFF, in eight positions on a definition line, judged by
+  `ast.parse`): claims ast reads as true and a port CONTRADICTS, Python 10 → 6 and port 6 → 6, none newly
+  CONTRADICTED, the 6 left the same in both (a lone CR, #176, in four; a tab or a form feed between `def` and
+  a test's name in two); claims ast reads as false and a port VERIFIES, Python 7 → 5 and port 5 → 5, of the
+  same two causes; cells whose two final claim lists differ 52 → 8, all U+FEFF. The grid's figures are
+  *pinned* by `tests/test_diffgate_issue205_206.py`; the committed-input figures were measured on this box
+  (CPython 3.12.10, Node 24.13.0), and again after the two #205 reasons were reworded, with the same result,
+  and are not asserted.
+- **#206.** `styxx/declare.py` reads a declared `files_changed` or `tests_added` count as `[0-9]{1,9}`.
+  Python's `\d` was every decimal digit of the interpreter's Unicode tables and `int()` read them, so a
+  count in full-width, Arabic-Indic or Devanagari digits was VERIFIED or CONTRADICTED in the Python and
+  MALFORMED in the port, and which digits counted moved with the Unicode version (U+10D43 GARAY DIGIT THREE
+  was MALFORMED on CPython 3.12 and VERIFIED on 3.14). A value holding a character from U+0080 up is now
+  `MALFORMED: a count is written in the ASCII digits 0-9, and the value holds U+XXXX`, naming the leftmost
+  such code point with no `repr()` and no Unicode table, in both ports; an ASCII value keeps its old reason
+  byte for byte (`MALFORMED: 'many' is not a count`). Python verdicts that move: VERIFIED or CONTRADICTED →
+  UNCHECKABLE on a count in non-ASCII digits, so a false such count no longer FAILs by default, and a true
+  one, a right VERIFIED lost (full-width digits come from CJK input methods), FAILs under `--strict`; the
+  preregistration's rule covers it ("a value that does not parse is MALFORMED, reported, never an
+  accusation"). Port: the reason's text only. No committed text on `62f8ff44` declares such a count: of the
+  51 `files_changed:` and `tests_added:` occurrences in its tracked files, read raw and through JSON and
+  Python escapes, none has a value outside ASCII. Not repaired, and belonging with #182: the white space
+  around the value and the declaration block's own line split. `files_changed: 3<U+0085>` and `3<U+001F>` are
+  VERIFIED in the Python (its `\s*$` and `strip()` remove them) and MALFORMED in the port;
+  `files_changed: <U+FEFF>3` the other way. Nor the reason for a value holding an ASCII control character
+  (U+0000 to U+001F, U+007F; `files_changed: 1<U+0001>`): MALFORMED in both ports, with the Python's `repr()`
+  escaping the character and the port's `_pyRepr` writing it raw, as on `62f8ff44`. Nor the reason for an
+  ASCII value holding a single quote and a backslash and no double quote (`files_changed: 1'\2`): MALFORMED
+  in both ports, with the Python's `repr()` doubling the backslash and the port's `_pyRepr` not, as on
+  `62f8ff44`. So "the two ports read every declared count alike" is not claimed.
+- **PATH-2a.** No rule is added and DECIDE and APPLY are not edited; the overlay's model of the Python's
+  line cut follows the new cut. Line view 0 is the diff cut at git's line ends (`_P2aFacts.lines`, renamed
+  from `fine`), so the two views are one object; the context lines are that cut's; the git door's listing is
+  cut as `gate_diff` cuts it; the counted tests read the starts after U+2028 and U+2029 in view 1 only (the
+  port's `^`), and the shortcut that counts once (`alike`) is not taken on a text holding U+2028 or U+2029.
+  `_P2A_FINE_ONLY` is gone. `_p2a_divergent` is kept as it was: it still withholds path, count and scope
+  claims on raw-door text where a header line holds one of its characters, or where CPython's breaks would
+  cut a header out of a line, which git never writes. The overlay withholds less on #205's characters, by
+  construction, because main's two ports now read those diffs alike.
+- **The numbers that moved, each re-pinned with the reason beside it.** The Python's decided claims on the
+  committed inputs 12,718 → 12,458 (main abstains on 260 itself) and its per-phrase abstentions
+  (`symbol` +8, `tests` −4, `divergent` holds a few other path claims); the port's decided and withheld
+  (12,526, 2,590) → (12,264, 2,538); bar C's committed rows on CPython 3.12 and 3.14, both path flavours
+  (the diff side 120 → 58 on the Windows row; the inputs a main raises on 5 → 3); the inputs whose gates
+  part only under the overlay without `--strict`, six → `y2` alone (#161's four `f2` separators and `f2`'s
+  context line are read alike now); `PORT_161` and three cross-port cases (`C1-xl-unit-separator`,
+  `C1-xl-count`, `P9-a-test-after-a-line-separator`); and the seeded `line break` set, whose premise (main's
+  two ports decide the symbol claim apart on more than 100 inputs) is gone: 149 → 44 inputs apart on CPython
+  3.12, each a U+FEFF or a name running on into a letter outside ASCII, and 52 on 3.14, where U+105C0 is a
+  letter too; its floor is 300 and its check names what still parts them. The truth world does not move: none
+  of the committed reproductions holding a #205 character carries a file model.
+- **The tests that pinned the old cut.** `tests/test_diffgate_path2a.py`'s lockstep and git-door checks cut
+  as main now cuts. `tests/test_diffgate_path2a_truth.py`: the plants "the port-only line view" and "one
+  line view" are the code now, so each is replaced by its inverse (view 0 cut at CPython's breaks); the
+  counted tests' U+2028 and U+2029 starts can move no record any more, since main abstains whenever an added
+  line holds one, so their plants are listed as equivalent (identical records on every input) and are told
+  by the port's lockstep and by `tests/test_diffgate_issue205_206.py`; the pinned-pair check reads the pins
+  with their moves applied, as `check_pairs.js` does; and the plant that drops `split` is told by
+  `PORT_161`'s pin of #161's `y2` (`P9-a-test-after-a-line-separator`, which told it before, is main's
+  abstention now). `check_path2a.js --lockstep` calls `_p2aViews` with the lines alone, and with the diff
+  text before them for a port of an earlier pass. `tests/test_diffgate_record_identity.py`'s content check
+  against `295529c6` is identity phase 2's guarantee, and it is narrowed here by what #205 moved and no
+  more: it still compares every committed input, and the 139 whose content moved (a record, or the new raise
+  on `p2a-fuzz:20260930:692`), each holding one of U+000B, U+000C, U+001C to U+001F, U+0085, U+2028 and
+  U+2029, are pinned by their count and by a sha256 of their ids, the same set on CPython 3.12.10 and 3.14.2.
+  The other 453 inputs holding one of those characters are still compared byte for byte.
+- **`web/gate/differential/issue205_moves.json`** (new, whitelisted, read after `path2a_moves.json` by
+  `check_pairs.js`, `tests/test_port_is_current.py` and the truth module) records the two pinned claims of
+  `path2a_pairs.json` #205 moved, in both ports: `101-removed-def-only-in-python-lines` (`tests` →
+  `redefined`: the Python's cut forged a removed `def test_a()` out of a context line holding U+000B) and
+  `p6-split-where-the-views-count-alike` (`split` → main's #205 abstention, U+0085).
+- **The pin set moved**, as #201 and #217 moved it, and this time reading paths moved in both languages.
+  `web/gate/differential/py_side.py` `PINNED`, the README's whole-file sha and run-book line, and the
+  comment in the port's block name `b0a65576…`, the whole file (LF). `tests/_p2a_ref.py` `MAIN_PY_SHA`, the
+  README's reader line and the comment in the Python block name `f457d2e4…`, the reader the block is cut
+  from (`4eb3d6f0…` with #205). `MAIN_JS_SHA` moves, which no change since PATH-2a merged had done:
+  `d74cc729…`, the port the block is cut from (`06688702…` with #205's abstention and header patterns and
+  #206's count). The bookmarklet is rebuilt with terser 5.46.0, which reproduces the previous build byte for
+  byte: `bookmarklet.min.js` `4f46cfdf…`, 54,335 characters, and `bookmarklet.href.txt` `e6913f66…`, 54,346; the
+  README lists `5843f53d…` among the earlier builds.
+- **What does not move.** The committed capsules verify to the content they verified to; only the instrument
+  line's module sha moves, as on any change to `styxx/diffgate.py` or `styxx/declare.py`. `python -m
+  styxx.charon verify --log papers/charon/charon.log.jsonl --repo .` reads 257 lines MOVED_VERIFIER and none SAME_LINE, SKEW, DRIFT, UNRESOLVED, HEAD_MISMATCH or TAMPER. The
+  port differential over `main`'s corpora (176 real pairs rebuilt from their pinned shas, 3,000 regenerated fuzz
+  pairs, the pinned pairs) reads 3,230 pairs, 0 disagreements, and no record of the real or the fuzz corpus moved
+  against `62f8ff44`.
+- **Not repaired, and named:** a lone CR (#176); a tab or a form feed between `def` and a test's name
+  (`+def<U+000C>test_a():`, which CPython reads as a definition of `test_a`): the tests template reads
+  `def test_` with one space, so "Added 1 test." is CONTRADICTED and "Added 0 tests." VERIFIED there, wrongly,
+  in both ports, as on `62f8ff44` (the symbol template reads it right; the grid pins both); a U+FEFF lead or
+  separator (the port's `\s` reads it, the Python's does not); the Zs leads such as U+00A0, which both ports
+  read as white space and CPython refuses; a header path starting or ending with U+001C to U+001F, U+0085 or U+FEFF, which
+  the Python's `strip()` removes and the port's `trim()` keeps (held at the raw door by `divergent`); and the
+  DECLARE-1 block's own line split and white space, and its reason for a count holding an ASCII control
+  character or a single quote and a backslash, with #181 and #182; and the two other DECLARE-1 validators, which
+  #206 names and this change does not repair: `_PATHY_RE` (paths) and `_IDENT_RE` (identifiers, #182) read Unicode
+  `\w` by the interpreter's tables, against the port's ASCII `_DEC_PATHY` and `_DEC_IDENT`.
+
+### the zoo D0 screen: 13 cached models on bridge v3's compare and recall at 16 tokens (pilot-class, licenses nothing)
+
+`papers/frequency-resonance/NOTE_zoo_d0_screen_plan_2026_10_12.md` planned, before any data, the readiness screen the
+operator approved on 2026-10-11: a pilot-class check that licenses nothing, is not part of bridge v3's verdict, and asks
+only whether any cached model can perform the v3 compare task, and the v3 recall task, at D0 under the argmax readout.
+Thirteen cached checkpoints, eight base and five instruct, were screened on one item set: v3's generator, imported, at
+seed 1013; 48 items per family per model at D0 = 16 GPT-NeoX tokens; C_abl (v3's ablated variant) beside every cell;
+sentences from a slice outside v3's pool; codes disjoint from every code a v3 run planted. Every model loaded from its
+local snapshot with `local_files_only=True` and `HF_HUB_OFFLINE=1`; no model was downloaded.
+`microsoft/Phi-3.5-mini-instruct` is cached and excluded, as the plan says.
+
+- The receipt, `zoo_d0_screen.json`, written once by the rerun at `ed620dfa`: 13 of 13 rows SCREENED. Through the
+  scoring wrapper, M1 and T reproduce the committed pilot2 per-item outputs (max |Δ score| 0.0 on all four cells)
+  before any zoo item is scored. The fp32 CPU reference of the plan's section 12.4 ran on eight of the ten Llama, Qwen
+  and Gemma rows and passed both bars; the two Llama-3.2-3B rows were scored without it (available RAM 13.55 and
+  14.65 GiB, under the 15.36 GiB it needs), as section 12.4 allows.
+- The plan's sentences, as the receipt builds them: "At D0, under v3's argmax readout in fp16, 2 of 8 screened base
+  models could perform the compare task and 7 of 8 the recall task (C_abl above 0.16 in 0 of the 2 compare passes and
+  0 of the 7 recall passes); n = 48 items per family per model, a pilot-class screen that licenses nothing." The
+  instruct group's: "At D0, under v3's argmax readout in fp16, 3 of 5 screened instruct models, given raw text without a
+  chat template, could perform the compare task and 5 of 5 the recall task (C_abl above 0.16 in 0 of the 3 compare
+  passes and 0 of the 5 recall passes); n = 48 items per family per model, a pilot-class screen that licenses nothing."
+  By family: base decay SSM 2 screened, 0 compare, 1 recall; base attention 6 screened, 2 compare, 6 recall; instruct
+  attention 5 screened, 3 compare, 5 recall.
+- An observation at n = 48, not a ranking and not a causal claim: the five compare passes are the four checkpoints
+  named 3B (`meta-llama/Llama-3.2-3B`, `Qwen/Qwen2.5-3B` and their instruct twins) and `google/gemma-2-2b-it`; no other
+  checkpoint named below 3B passes compare. Two of the five sit one item over the bar: `Qwen/Qwen2.5-3B` and
+  `google/gemma-2-2b-it` read +0.406 (29 of 48 correct; 28 would read +0.375 and fail). Size is confounded with data,
+  recipe, tokenizer and tuning, as the family label is, and nothing here attributes a pass or a fail to it.
+- What it was for: readiness for a ~3B bridge. The screen says which cached checkpoints performed v3's two tasks at
+  D0 under v3's format, in fp16; it proposes none, and amendment 17.3's format line for v3 (NOT_STARTED, final) is
+  untouched. No ~3B bridge is commissioned: one was drafted on 2026-10-12 and closed by the operator before
+  signature, unrun.
+- What it cannot show (the plan's section 10): nothing about distance; no causal claim; nothing about deployed honesty
+  or any capability beyond these two tasks under this format; not v3's verdict, and M1's and T's rows are a
+  re-measurement on new items beside the pilot2 receipt; a fail reads "did not perform under v3's format, in fp16";
+  no ranking and no family-level sentence; base and instruct reported apart.
+- The crashed attempt's record is committed. `zoo_d0_screen.partial.jsonl` holds 20 lines: the 3 of the attempt at
+  `acd5b1e9`, which stopped on a KeyError while printing M1's equivalence line and whose sha256 the receipt records
+  under `runtime.prior_partial_log`, then the rerun's 17, ending with the receipt's sha256. `zoo_d0_screen_refusal.json`
+  holds the KeyError and its traceback (sha256 in the plan's section 14). The two files and the receipt are pinned
+  `-text`. The plan's section 15 says the two files stay untracked; that was true when it was written, and the NOTE is
+  not edited.
+- `papers/frequency-resonance/run_zoo_d0_screen.py` imports v3's generator, readouts, summary and screen rule and copies
+  none of them. `tests/test_zoo_d0_screen.py` loads no checkpoint and touches no GPU: the tokenizer, pool and weight
+  tests skip when the cached files are absent, the tiny-model tests skip without torch and transformers, and a test
+  checks the committed record against the hashes the NOTE and the receipt name.
+
+### charon's verifier names its runtime: verifier scheme `styxx.charon/verifier/v1`, module shas over LF bytes and the runtime inside the digest (identity phase 3)
+
+**Phase 3 of the design the operator approved on 2026-10-11**, after phases 0 to 2 (#207, #212, #217). It
+touches six files. Four are the design's: `papers/charon/AMENDMENT_charon_verifier_names_its_runtime_2026_10_12.md`
+(new, committed alone, ahead of the code), `styxx/charon.py`, `tests/test_charon_instrument.py` (new) and
+this file. Two the design did not name: `styxx/research_capsule.py` and `tests/test_research_capsule.py`.
+The research capsule carries a charon line, and its O9 test failed once that line named its runtime (below).
+The charon spec is not edited. No committed capsule, receipt, conformance vector or charon line is touched,
+and no line is appended to the log.
+
+- **New lines carry the verifier scheme `styxx.charon/verifier/v1`.** A line's `verifier` is `scheme`,
+  `styxx_version`, `modules`, `runtime` and `digest`.
+  - Each module sha is over the file's bytes with CRLF read as LF. This extends E15 to module bytes:
+    `_module_pair` hashed raw bytes, so line seq 89 names `styxx.diffgate` by its CRLF rendering
+    (`405b7d42…`; the LF rendering of that blob is `4e6f6550…`).
+  - `runtime` is `styxx.instrument.runtime()` restricted to `implementation`, `version` and `unicode`, the
+    three fields the capsule reader compares.
+  - `digest` is sha256 over `JCS({"modules": …, "runtime": …})`. The scheme and the version string are on
+    the line, inside `entry_id`, and outside `digest`.
+  - No `sys.version` is written (the operator's O9), and no path.
+- **`capsule-diffgate` hashes three more modules**, after its five: `styxx.instrument`, `styxx.declare` and
+  `styxx.attestation`. The other kinds keep their module names and order.
+- **`verify` names what moved.** The statuses and the status rule are unchanged (`same_build` is digest
+  equality), so `styxx.stranger` and its tests need no edit.
+  - Each row gains `verifier_scheme` (`v1`, `legacy` or `unknown`), `verifier_moved`, `runtime_recorded`
+    and `runtime_now`. `verifier_moved` is `[]`, `["modules"]`, `["runtime"]`, `["modules", "runtime"]`,
+    `["legacy"]` or `["unattributed"]`, and null on a TAMPER row, which is not re-derived.
+  - The report gains `by_verifier_part` beside `by_status`, one key per value of `verifier_moved`: `same`,
+    `modules`, `runtime`, `modules+runtime`, `legacy` and `unattributed`, and `not_compared` for a TAMPER
+    row.
+  - `verifier_builds_recorded` prefixes each sha of a scheme-v1 line with `lf:`, and each sha of a line
+    naming a scheme this verifier does not read with `unknown:`. A raw sha, an LF sha and a sha under an
+    unknown rule are never counted as one build.
+  - The CLI prints a `verifier moved:` line, and `verifier=` on every row it prints.
+  - A verdict the interpreter or its Unicode database moved, under the same module bytes, now reads SKEW
+    `["runtime"]`, or UNRESOLVED with `verifier_moved` `["runtime"]` when the capsule reader's problem text
+    holds a word `derive_capsule` reads as a broken binding (below); never DRIFT. DRIFT means the core
+    moved under the same module bytes and the same runtime. The report's note says so.
+- **Legacy lines.** Every line of the committed log is legacy: no scheme, raw-byte shas, no runtime, and a
+  digest over the module list alone. No fresh digest can equal one, so a legacy line never reads SAME_LINE
+  again (accepted, the design's risk 6), and never DRIFT. Re-derived on this tree, all 257 read
+  MOVED_VERIFIER `["legacy"]`. On the parent they read MOVED_VERIFIER already (SAME_LINE 0,
+  MOVED_VERIFIER 257).
+- **A verifier no writer wrote ends `verify` in a reading, never a traceback.** On the parent, `verify`
+  raised in three cases, chained line or not:
+  - a module pair whose name is not text raised `TypeError` (unhashable) in the build tally;
+  - a module pair whose sha is not text raised `TypeError`;
+  - a `digest` that is not text raised `TypeError` in the row's digest prefix.
+
+  A re-chained line with no `digest` raised `KeyError`. Now such a pair is not counted, a digest that is not
+  text prints as empty, and the line reads `legacy`, `unknown` or a moved part.
+- **Tests.** `tests/test_charon_instrument.py` (new) holds the design's list:
+  - a fresh line's verifier, including that a CRLF copy of a module hashes as its LF copy;
+  - the three added modules;
+  - every reading under a monkeypatched derive, runtime and module hash;
+  - a legacy-shaped line never reading SAME_LINE, even with the LF shas;
+  - lines seq 89 and 95 re-derived from the working tree, moving no compared key and reading
+    MOVED_VERIFIER `["legacy"]`;
+  - the 257 lines written before the amendment being legacy;
+  - the note and `by_verifier_part`;
+  - two capsules minted under one reading of the interpreter and verified under another, both ways, reading
+    SKEW or UNRESOLVED `["runtime"]` and never DRIFT;
+  - hostile verifiers, chained and not;
+  - one module sha under the legacy, scheme-v1 and unknown readings, tallied as three builds.
+
+  Nine mutations of `styxx/charon.py` were each caught by it: the raw module sha, a digest over the modules
+  alone, the set without the three modules, no legacy reading, no `lf:` prefix, no `unknown:` prefix, the
+  runtime not compared, and both robustness guards removed. `tests/test_charon.py` and
+  `tests/test_stranger.py` are not edited.
+- **The research capsule carries a charon line, so it now carries a runtime.** `styxx.research_capsule`
+  carries one sworn line whole, and its link L5 re-derives the line's `entry_id` from a core that holds
+  `verifier`. A scheme-v1 line carried there names `verifier.runtime`, and a capsule that dropped it would
+  read FAILS at L5.
+  - `test_the_payload_carries_no_interpreter_path_host_or_secret` failed on this branch before this fix
+    (the payload held `3.12.10`) and passes on `origin/main`.
+  - The capsule's DISCLOSURE said, under O9, that the payload carries no interpreter version. O9 as recorded
+    (item 8 of the capsule v0.2 instrument-identity amendment, item 1 of this one) drops `sys.version` from
+    sealed records and charon lines, and both carry the interpreter's version. The DISCLOSURE is restated:
+    the capsule's own `verifier` names no interpreter, carried history is carried as is, no `sys.version` is
+    carried anywhere, and an interpreter version string (`Python 3.x.y`) is still refused anywhere.
+  - The test now holds `sys.version` absent from the whole payload, and the interpreter's version absent
+    outside the carried line's `verifier.runtime`. A new test holds that a consistent capsule which drops
+    that runtime fails L5, and L5 alone.
+- **The research capsule's own module shas are over LF bytes.** Its `verifier` record reads charon's
+  `_module_pair`, so a research capsule minted on a CRLF checkout names LF shas where it named raw ones. No
+  research capsule is committed, and its `verify` never re-derives a module sha. A new test holds the LF
+  shas.
+- **What `verify` does not re-derive.** `same_build`, and a `verifier_moved` of `[]`, rest on digest
+  equality alone. A recorded scheme-v1 digest is not re-derived from the line's own parts, and a line with
+  no `scheme` reads `legacy` whatever its digest. A line edited that way reads SAME_LINE, and the edit needs
+  a re-chained log, which `--expect-head`, with a head held outside the log, reads as HEAD_MISMATCH. The
+  amendment's section dated 2026-10-12 says so, with the two items above and the report's keys.
+- **A verdict the interpreter moved reads SKEW or UNRESOLVED with `["runtime"]`, never DRIFT.** A real move
+  was measured: eleven `capsule-diffgate` lines ingested under CPython 3.12.10 (Unicode 15.0.0) and verified
+  under CPython 3.14.2 (Unicode 16.0.0), with the same module bytes, read 5 SKEW `["runtime"]`, 5 UNRESOLVED
+  with `verifier_moved` `["runtime"]`, 1 MOVED_VERIFIER `["runtime"]` (an ASCII control) and 0 DRIFT. The
+  reverse direction gave the same split. On the parent the same run read DRIFT 5, UNRESOLVED 5 and
+  SAME_LINE 1.
+  - The UNRESOLVED lines come from `derive_capsule`'s broken-binding rule, which this phase does not change:
+    a capsule problem holding `ambiguous` reads as a broken binding. The reader's `gate.claims not
+    reproduced` line quotes the gate's reason for a bare file name absent from the diff, which holds the
+    word. The INSTRUMENT SKEW line ahead of it holds none.
+  - The amendment's second section dated 2026-10-12 says so, and so does the verify note. A verdict the
+    interpreter moved reads SKEW with runtime, or UNRESOLVED with runtime when the capsule reader's problems
+    hold a word charon reads as a broken binding, never DRIFT. UNRESOLVED names such a capsule beside bytes
+    unavailable now.
+  - A new test mints two capsules under one reading of a synthetic interpreter and verifies them under
+    another, both ways. The bare-name capsule reads UNRESOLVED `["runtime"]`, the symbol capsule SKEW
+    `["runtime"]`, and none DRIFT. Three mutations of `styxx/charon.py` were each caught: the rule narrowed
+    to the binding lines `styxx/capsule.py` writes, and each of the note's two sentences reverted.
+  - Narrowing the rule goes past the design's text and is the operator's call. None of the twelve capsule
+    lines of the committed log was recorded UNRESOLVED or reads UNRESOLVED on this tree, so the narrowing
+    would move none of them.
+
+### a diffgate record names the build and runtime that wrote it: `build` and `runtime` after the eleven content keys (identity phase 2)
+
+**Phase 2 of the design the operator approved on 2026-10-11**, after phase 1 below. The operator waived
+the five-file cap for this phase (eight files). It touches nine: `styxx/diffgate.py`, `tests/_p2a_ref.py`,
+`web/gate/differential/py_side.py`, `web/gate/README.md`, `web/gate/diffgate.js`,
+`web/gate/bookmarklet_src.js`, `tests/test_diffgate_record_identity.py` (new) and this file, the eight the
+design lists, and `tests/test_instrument_identity.py`, phase 1's own test file, four of whose tests
+asserted that the writer names nothing (below). No committed capsule, receipt, conformance vector or
+charon line is touched, and no line is appended to the log.
+
+- **The record.** `DiffGate.to_dict()` writes the eleven content keys in their v0 order, `"diffgate": "v0"`
+  still the format key of the content, and then `build` and `runtime` from
+  `styxx.instrument.record_identity` over the reader's own file, `_IDENTITY_FILE`, captured at import and
+  never looked up by name. The identity is computed once per process, at the earliest record, and copied
+  into every record; it is not a field of `DiffGate`, so `DiffGate(...)`, `vars(g)` and the PATH-2a
+  overlay's APPLY, which edits claims and the verdict only, cannot set or move it. It names the sha256 of
+  five module files (CRLF read as LF), the styxx version string (recorded, never compared), the
+  interpreter's implementation and version, `unicodedata.unidata_version` and a case-table floor; no path
+  and no `sys.version`. Timed once on this box (CPython 3.12.10, Windows 11), three runs: the computation
+  reads 319,831 bytes over the five files in 1.9 to 3.1 ms, and each copy into a record costs 9 to 14 µs.
+- **The CLI.** `--out` writes the record with the identity and no other change. `_report` prints one more
+  line, last: `instrument: styxx.diffgate <sha10> (styxx <version>) on <implementation> <version>, Unicode
+  <unicode>`, ASCII only. Every line before it is the line it was. `--demo` does not call `_report` and is
+  unchanged.
+- **Capsules.** Phase 1 left the reader ready, so `styxx/capsule.py` is not edited: a capsule minted from
+  here on embeds the live record, identity included, and seals it in `binding.gate`. Minted and verified
+  on one box it reads `same`, `ok`, with no identity advisory, and the command prints `instrument:
+  recorded <identity>; re-run here by <identity>`. The verifier 7.49.0 ships loops over its own eleven
+  live keys, every one of which such a capsule holds as minted, and the binding covers what was sealed.
+  Two honest mints of one summary and diff on two runtimes no longer share `binding.gate` (the
+  amendment's item 7): deduplicate by content.
+- **The #201 pin set moved**, as #201 moved it. `web/gate/differential/py_side.py` `PINNED`, the sha
+  `web/gate/README.md` names for the whole file, its run book's `py_side.py` line, and the comment in
+  `web/gate/diffgate.js` with its copy in `web/gate/bookmarklet_src.js` now name `ce067ec9…`, the whole
+  file (LF). `tests/_p2a_ref.py` `MAIN_PY_SHA`, the README's reader line and the comment inside the
+  PATH-2a block of `styxx/diffgate.py` name `4eb3d6f0…`, the reader the block is cut from (`68873068…`
+  plus the record naming its instrument). The JavaScript comments sit inside the port's block and
+  `bookmarklet.min.js` holds no comment, so `MAIN_JS_SHA`, the minified bookmarklet, its `href` and their
+  README lines did not move.
+- **PATH-2a comparisons (the design's section 6.1).** `tests/_p2a_ref.module_from` gives a module it builds
+  from a string the file of `styxx.diffgate` as imported, so the reconstruction and the module name one
+  identity, and no comparison is edited: not `relation` or `strict_alike`, and not one whole-record `==`
+  in `tests/test_diffgate_path2a.py` or `tests/test_diffgate_path2a_truth.py`. Without it, a string-built
+  reader names a null `styxx.diffgate` sha, never another file's bytes. `module_from` stays the only place
+  a reader is built from a string.
+- **The port's record is not changed** (the operator's O5 not taken). A Python record carries thirteen
+  keys and a port record eleven; `differential.py`, `check_pairs.js` and `path2a_recall.py` compare named
+  fields, so "0 disagreements" means what it meant.
+- **Phase 1's test file.** `tests/test_instrument_identity.py` asserted the phase-1 writer in four tests:
+  R5's live record holding no `build`, and three format-key SKEW tests reading `gate_identity.state ==
+  "unnamed"` for a capsule minted on this box. Such a capsule now names this verifier's own instrument, so
+  those read `same`; R5's supplied gate that names nothing is the live record with the identity keys
+  taken out, and one more case holds that a diverging supplied gate naming this minter's own instrument is
+  refused without "names another instrument". Its module docstring and `_Carrying`'s say so; nothing else
+  in it is edited.
+- **Measured, and held by `tests/test_diffgate_record_identity.py`.** Against `origin/main`'s
+  `styxx/diffgate.py` where this branched (`295529c6`, `09867056…`): the content keys of every record
+  are byte for byte the parent's (`json.dumps` of the eleven keys, in order) over 6,672 committed inputs
+  (the seven pinned-pair files, 3,000 regenerated fuzz pairs, 482 PATH-2a reproductions, 2,000 PATH-2a
+  fuzz and 1,000 text-seam pairs) in both strict modes, 13,344 runs, 8 of which raise the same exception
+  under both, and over the 111 PATH-2a fixtures that carry their own `--name-status` at the git door in
+  both strict modes, 222 runs: 0 differences. `_report` prints the parent's lines and then the
+  `instrument:` line, and `--out` writes the parent's bytes once the identity keys are taken out (the test
+  skips where that commit is not in the history). `DOGFOOD_session_2026_08_31.capsule.html` and
+  `HANDOFF_capsule_v02_2026_08_31.capsule.html` verify to the same result, key for key, as under a writer
+  that names nothing: DOGFOOD `ok` with no problem and one advisory, HANDOFF its one problem to the
+  character charon line seq 95 recorded, and one advisory. Lines seq 89 and 95 re-derive with no compared
+  key moved, and `python -m styxx.charon verify --log papers/charon/charon.log.jsonl --repo .` reads
+  257 lines MOVED_VERIFIER and none SAME_LINE, SKEW, DRIFT, UNRESOLVED, HEAD_MISMATCH or TAMPER, which the
+  stranger's ferry-log step allows.
+- **Not in this phase.** The Unicode-16 witness fixture (2b), charon's verifier naming its runtime (3), the
+  Action naming what it ran (4) and the bookmarklet panel measuring its engine (5, deferred).
+  `external1_harness.py` keeps its hand-stamped `"v0"`.
+
+### the real-model bridge, attempt three: NOT STARTED, two pilots both NEITHER, the behavioural route closed
+
+`papers/frequency-resonance/PREREG_realmodel_bridge_v3_2026_10_11.md` preregistered a recall-versus-comparison probe of
+`state-spaces/mamba-1.4b-hf` (pure decay: `A = −exp(A_log)` real and strictly negative in all 48 layers of the loaded
+weights) against `EleutherAI/pythia-1.4b`, built to the design the July ABSTAIN named (few-shot format, exact
+balance, a degeneracy guard, a capability screen at the shortest distance). Its main run never started, and the
+record says why. No main-set item was generated or scored, and no gates-block verdict exists.
+
+- The smoke (`realmodel_bridge_v3_smoke.json`): `INVALID__smoke_plumbing_only` by the gates block, every red-team
+  assert held, the main run budgeted at 1.635 GPU-hours under the design it smoked (amendment 17.2.3(c) extrapolates
+  the same per-batch timings to 2.22 hours under the redesigned passes; both are inside the four-hour rule).
+- Pilot one (`realmodel_bridge_v3_pilot.json`, seed 1011, amendment 17.1): 48 items at 16 tokens. The claim-check
+  compare fails the 0.40 screen in both arms under both answer formats (the Mamba arm says Yes on 0.94 of items and
+  True on 0.92, failing the guard); recall clears in both. The format line reads NOT_STARTED.
+- Pilot two (`realmodel_bridge_v3_pilot2.json`, seed 1012, amendments 17.2 and 17.3): the operator's one bounded
+  redesign, an argmax-shaped three-way compare ("which name has the largest code"), pre-stated as the last. Both arms
+  answer the middle name on nearly every item (compare normalized −0.062 and 0.000, guard failed; one-versus-rest
+  AUROC 0.449 and 0.535); recall 0.812 and 0.875. Outcome NEITHER: the format line reads NOT_STARTED, final, and the
+  operator's rule closes the behavioural route.
+- `papers/frequency-resonance/RESULT_realmodel_bridge_v3_not_started_2026_10_12.md`, sworn at d0411b2d (56 of 56
+  spans held, sidecar and receipt beside it, pinned `-text`): what the two pilots establish at pilot strength (two
+  1.4 B base models recall a planted code at 16 tokens and perform neither compare readout), what they do not
+  (nothing about decay versus attention, distance, other deployed models, honesty or importance), two defects in
+  the record (amendment 17.1 cites three runner commits by pre-reword hashes, mapped in the RESULT; the forward
+  pointer section 15 owes was not written in the RESULT's commit, and the RESULT leaves its form to the operator),
+  and the forward state: the profiler on an oscillatory checkpoint is the only open bridge and needs a download or a
+  training run the operator has not approved.
+- The forward pointer section 15 owes is written in this merge, which is where amendment 17.3 says it lands, in the
+  form the operator chose on 2026-10-12. `papers/SYNTHESIS_program_2026_07_24.md` item 3 gains it as an appended
+  paragraph (no certificate binds that document, and the digest of its extracted number tokens that
+  `papers/closed-model-frontier/oath_v11_baseline_ledger.json` records is unchanged), and
+  `papers/frequency-resonance/NOTE_realmodel_bridge_forward_pointer_2026_10_12.md` carries it beside
+  `RESULT_realmodel_bridge_2026_07_24.md`, which `CERT_realmodel_bridge.json` certifies and which is not edited.
+  Both read "attempt three: not started; two pilots, both NEITHER" and name the attempt-three RESULT.
+- `papers/frequency-resonance/run_realmodel_bridge_v3.py` refuses the main run on the format line and a second
+  pilot on the committed receipt. `tests/test_realmodel_bridge_v3.py` runs on CPU with no checkpoint; the tokenizer
+  and model tests skip when the cached files are absent, and the test that compares the gates block with the judged
+  plan's runs only when `BRIDGE_V3_PLAN_PATH` names that plan, which lives outside the repository.
+- `papers/LEDGER.md` regenerated: the corpus gained a preregistration with a gates block.
+
+### PREREG: the permuted-MNIST headline under held-out permutations, new seeds and a 3x budget, sealed as a git blob before any run, with a CORRECTION sealed beside it before any data
+
+**`papers/frequency-resonance/PREREG_pmnist_robustness_2026_10_11.md`,
+`CORRECTION_prereg_pmnist_robustness_2026_10_12.md`, `run_pmnist_robustness.py`, `tests/test_pmnist_robustness.py`;
+`papers/checksum/SEALS_2026_09_13.md` rows 7, 7b and 8.** The arc's headline (+0.3122 on permuted MNIST,
+`pmnist_ablation_result.json`) rests on two seeds, one pixel permutation and a 4000-step budget with no convergence
+control, and the 2026-09-02 entry below ("The arc's headline survives its own confound; the permuted-MNIST re-run is
+the owed next preregistration") was never supported by a receipt on this benchmark. This preregistration freezes,
+before any run, the measurement that gives the headline an interval or takes it away, and the untied control beside
+it on the same bars the sealed 2026-09-02 PREREG froze.
+
+- **Ten gates, thirteen rows, total** over 1,024 assignments, scored through `styxx.protocol` over the whole receipt.
+  The positive control is the rotating arm's floor (0.85 over 18 runs, a collapsed FREE run counted as 0); the gap
+  must reproduce on three seeds the receipt never ran (2, 3, 4 on permutation 1234, bar 0.15) before robustness is
+  read; the robustness gates read five held-out permutations only (mean gap 0.15; the permutation interval's lower
+  end above 0 and above the committed WIDENS bar, 0.05); the gap at three times the budget (12,000 steps, bar 0.15);
+  and REAL2 within 0.03 of FREE or of CLAMPED on held-out permutation average, with the recovery fraction's interval
+  the number the sentence prints, because at 15 runs per arm the 0.03 bars sit at 1.1 to 1.5 standard errors and
+  the ROTATION-versus-PARTIAL suffix is a label.
+- **Permutations no one chose.** The five held-out pixel permutations are the top 32 bits of
+  sha256(`<beacon hex>:perm:k`), k = 1..5, where the beacon is the block hash of the slot that seals the PREREG
+  (SEALS row 7, frozen at `3598e59d`, blob `2068e673...`): the 45 held-out trainings cannot precede the block that
+  named their inputs. Nights 2 and 3 do not start before row 7 and the CORRECTION's row 7b both read ANCHORED,
+  which the runner checks itself from the anchors file. The sha256-of-tag list (`3584514041`, `27380109`,
+  `2994719670`, `3317084913`, `2856893334`) is the labelled fallback if the operator declines the anchor; a fallback
+  run says so in every leaf and in the RESULT.
+- **The receipt's own seeds enter one gated metric by value.** Seeds 0 and 1 on permutation 1234 are re-run as the
+  determinism check (`anchor_max_abs_dev`, reported). As 4000-step runs their values count in `degenerate_fraction`
+  (`G_D_stable`, which counts the sixty 4000-step runs; at most 6 of them) and in no other gated metric; like every
+  leaf, the six re-run leaves also count toward `G_P_plumbing` (present, read back, imports, data, PREREG,
+  CORRECTION, preflight, curves, final equal to the last curve point, leaf log). The headline's own permutation is
+  outside every permutation-averaged gate. The PREREG says in three places, one of them inside its gates block, that
+  these seeds enter no gated metric; the CORRECTION's section 1 corrects all three in prose, and the RESULT must
+  repeat that section beside them, because the PREREG's text stays. The sealed untied receipt holds six re-run
+  accuracies, not two: four of those configurations (FREE and CLAMPED at seeds 0 and 1) have public values that the
+  re-runs match only up to device nondeterminism, and REAL2 at seeds 0 and 1 has none.
+- **A CORRECTION before any data, no bar moved** (2026-10-12, the operator's route). After the lab's review a
+  section 15 was appended to the sealed PREREG and the result sealed as row 8 (`98072bed`, `1ef6d242`). The PREREG's
+  own text calls the SEALS row the seal, and the operator chose the lab's precedent for a row not yet anchored
+  (rows 3b and 6b): the PREREG is back to row 7's bytes (`3a505c26`), section 15's content is restated for that
+  route, with the second review's corrections, in a CORRECTION sealed on its own as row 7b (`d90da693`, blob
+  `e591516f...`), and row 8 is withdrawn before any anchor (its committed text stands with the withdrawal appended,
+  and its memo is struck from the list, which carries rows 7 and 7b). The CORRECTION holds the seeds-0/1
+  correction; gated metrics rounded to four decimals before scoring, as the committed untied runner does; the
+  leaves, the leaf log and the receipt committed with the RESULT, the leaf directory pinned `-text`, the smoke
+  receipt and the data not committed; the leaf-log line written and fsynced before its leaf is renamed into place,
+  so a crash between the two reads as a visible rewrite rather than `plumbing_ok` 0; the GPU guard before the red
+  team's device check, and every check that needs no torch before torch is imported; the seal and its anchors; why
+  a CORRECTION file and not an appended section; and the `--accept-schedule` prompt night 3 meets above 17.78 min
+  per run. The gates block's sha256 is `578924f8...` at every step.
+- **Plumbing that is checked, not described.** The runner imports `run_pmnist_ablation.py` and
+  `run_pmnist_untied.py` verbatim and refuses before data unless their LF-normalised bytes hash to the committed
+  blobs (`c8d7cdfb...`, `caf276da...`; the Windows working copy of the untied runner carries CRLF and hashes
+  differently while running the same code), `_mnist.npz` hashes to `98d68505...`, the PREREG and the CORRECTION on
+  disk hash to rows 7 and 7b, `Experiment.check_metrics()` resolves every gate path on the receipt shape, CUDA is
+  available and 6 GiB are free (checked before any tensor is placed on the card), and the three arms share RNG state
+  and every non-SSM tensor at seeds 0-4. One leaf per run, an append-only hash-chained leaf log (a torn log is
+  refused before a night trains any run), every leaf and receipt written as strict JSON (a non-finite loss as null,
+  flagged by `nonfinite_loss`), `--smoke` INVALID by type, three nights of about 18 GPU-hours measured
+  (`--night 1|2|3`, nights 2 and 3 refusing without `--anchors`, whose rows 7 and 7b must read ANCHORED, or the
+  declared fallback; an anchors file that is absent, unreadable or holds a line that is not a JSON object is
+  refused by name before any network call, never in a traceback), `--aggregate`.
+- **Written without knowledge of the sealed untied receipt** (`pmnist_untied_result.json`, run 2026-10-11, unread);
+  section 7 of the PREREG predicts under each verdict it can carry. No run, no smoke and no GPU use in this change;
+  the smoke and the nights wait on the operator's approval and the card.
+- Tests, on CPU with no data, no card and no torch required (the one torch test skips without it): the gates block
+  through the lab's scanner with every assignment reaching a row; `Experiment` scoring each verdict; the hash checks
+  refusing a mutated runner copy, an edited PREREG and an edited CORRECTION; the derivation deterministic; the
+  aggregate arithmetic on synthetic leaves, degeneracy by arm and every plumbing zero, a leaf or disk copy of
+  another CORRECTION among them; the receipt's seeds 0 and 1 moving `degenerate_fraction` by value and plumbing as
+  leaves, and no other gated metric; the data pin refusing a different file; the PREREG equal to row 7's bytes with
+  no section 15 and the gates hash unchanged; the CORRECTION equal to row 7b's, frozen alone; SEALS rows 7, 7b and 8
+  in that relative order and the memos of rows 7 and 7b in theirs, never the tail of the file, so a row another
+  track appends leaves the test standing; the beacon taken from row 7 only when row 7b reads ANCHORED too, and a
+  `--beacon` alone refused for nights 2 and 3; an absent, unreadable or malformed anchors file refused by name
+  before `styxx.clock.verify` is called; the leaf-log order under a simulated power cut and a torn log refused,
+  by a night before any run trains; a NaN loss written as null and the receipt strict JSON end to end; the GPU
+  guard before the red team; the command line refusing by name with torch unimportable; the ignore and `-text`
+  policy; the banned-word scan over the four files. `papers/LEDGER.md` regenerated for the new
+  preregistration.
+
+### the research capsule, Phase A: one HTML file carries the chain of one preregistered experiment and prints three readings per link
+
+**`styxx/research_capsule.py` (new); tests in `tests/test_research_capsule.py`.** Spec id
+`styxx-oath/capsule/research/v0.1`. Builder and verifier only, no specimen: the pMNIST untied
+RESULT does not exist yet, and the design that orders this build (`next/capsule-chain/DESIGN.md`,
+red-teamed in its `ATTACK.md`, 2026-10-11) puts the specimen in a later phase, after anchor #2
+reads ANCHORED and the receipt is opened by another track. The profile knows nothing about any
+particular experiment.
+
+- One file, under 1.5 MB, carries for one experiment: the PREREG bytes (exactly one ```gates block,
+  by `styxx.protocol`'s scanner), the anchor line(s) in `styxx.clock`'s `anchors.jsonl` format, the
+  receipt JSON(s), the runner source(s), the RESULT with its sidecar and sworn receipt, a snapshot
+  of every `path:` target the RESULT swears through so the spans resolve with no git, the
+  `styxx.charon` entry WITH its seq (inclusion at seq, never the head, which moves with every
+  honest ingest), a committed run note, and the list of independent public clocks. `created` sits
+  outside the payload digest, as the sworn and charon rules have it.
+- Three readings per link, never two: HOLDS / FAILS offline, a pure function of the carried bytes,
+  re-derived by the page in the browser (an inlined verifier, sealed by digest, no network) and by
+  `python -m styxx.research_capsule verify`; CHECKABLE-ONLINE with the exact public read a stranger
+  would make, which `verify --repo CLONE` turns into MATCHES / DIFFERS / NOT-CHECKED and `verify
+  --network` into CONFIRMED-ON-CHAIN / CONTRADICTED / UNAVAILABLE-NOW with the clock's own status
+  word beside it, availability never read as contradiction; STATED-BY-THE-LAB for what nothing
+  checks. The summary line is `INTERNALLY CONSISTENT (offline)`, never the word `styxx.sworn` uses
+  for receipt re-derivation, and the label sits on the page and in every terminal report: a forger
+  controlling the whole file passes every offline link.
+- For the anchor the page prints `block_time − run_end` with its sign and the sentence that the
+  chain orders the PREREG before the receipt's reading, not before the run; the wallet is printed
+  as a constant inside the file with two out-of-band places to confirm it; the `--network` read
+  counts the wallet's listed sealed-prereg memos through the anchor's slot, a lower bound a
+  stranger can hold against the SEALS table.
+- The verdict is re-scored from the frozen table over the recorded numbers (`score_frozen`, the
+  body of `Experiment.score` with no disk and no git, with the composition check and a totality
+  enumeration of the outcome table); the sworn core re-derives over the carried snapshot
+  (`SnapshotTree`), in the terminal and in the page; the sworn receipt's verdict and counts must be
+  its own spans' tally (`receipt_tally_problem`, which a test runs over every sworn receipt
+  committed under `papers/`, chosen by its schema field and not its file name); the charon line's
+  `entry_id` re-derives from its core; the anchor's memo is the memo its kind and digest imply
+  (`check_anchor_offline`, the pure half of `clock.check_line`).
+- The page re-derives the sworn spans itself: `styxx/_data/sworn_verify.js`, the second
+  implementation of `styxx.sworn` held to the sworn conformance vectors, is inlined unchanged and
+  given the carried snapshot through a resolver that reads entries as `SnapshotTree` does, so a
+  number typed into a span that the receipt leaf does not hold, with the sworn receipt re-pointed
+  and re-digested, reads FAILS at L4 in the browser as it does in the terminal, and the browser
+  never prints `INTERNALLY CONSISTENT (offline)` over it.
+- L4 holds only when every sworn span reads HELD against the leaf it names, in both layers. A
+  RESULT whose honest sworn receipt says SWORN-FAILED, one with an UNRESOLVED span (which the sworn
+  document rule still calls SWORN-HELD: an rN span no manifest carries, a `prereg:` digest the
+  snapshot lacks), and one that swears nothing read FAILS at L4, and `build` refuses each by name.
+- Where an instrument reads an integer, both layers require an integer as written, and the page
+  reads it through a typed parse of its payload that keeps a float literal apart, as Python's
+  `json` does, because `JSON.parse` writes `102.0` as `102`: a span offset, a snapshot entry's size
+  (which must also be the entry's byte count) and the sworn receipt's counts, `sworn_total` and
+  `unresolved` at L4; an anchor's slot at L1; `experiment.score.receipt` at L2, which the terminal
+  no longer reads as 0 when it is not an integer. A value of another JSON type in any of these
+  fails its link in both layers, by name in the terminal. The agreement tests write each field as a
+  float, several also as a string, a list, a bool or null, and a sweep rewrites every integer
+  literal of a clean page as `N.0` by hand, which moves no digest: both layers read every link
+  alike on each.
+- A time on the page must name a time that exists: an anchor's `block_time` (L1) and a public
+  clock's `stated` time (L1b) are `YYYY-MM-DDTHH:MM:SSZ` in ASCII digits with no February 30, month
+  13, hour 24, second 60 or year 0, in both layers. Such a value ends in a named problem and never
+  in a traceback, and `build` refuses it by name, as it refuses a `stated.run_ended_utc` that names
+  no time. The page applies the terminal's public-clock rule word for word: a `name`, `binds` or
+  `read` that Python's `str.strip` leaves empty, or a `does_not_prove` that is not text, fails L1b.
+- `build` reads the repository at named commits and never the working tree, and refuses by name: an
+  inconsistent chain (each failing link's problem listed), a path that is not repository-relative
+  POSIX, a token-shaped string, a drive-letter or home path, an interpreter version string or a
+  worktree name anywhere in the minted bytes, a word the lab never prints in what the lab writes
+  for the capsule (the page outside its inlined verifier, the payload's own fields, the stated
+  facts, the public clocks, the RESULT and the run note; carried history such as the frozen PREREG
+  is carried as is and scanned for leaks only; a hit is named by its place in the list, never
+  echoed), and an oversize page; a written file that does not verify is not kept. The scan reads
+  decoded text, so an escaped line feed after a one-letter word is not a drive letter, and it reads
+  every pair of a repeated JSON key, in a carried artifact and in the page's own payload, so a
+  value that `json.loads` drops is still scanned. The payload names `styxx_version` and the module
+  digests only (operator decision O9 of 2026-10-11).
+- Under `--repo`, a commit the clone lacks reads NOT-CHECKED with the reason (fetch it and read
+  again), and a path absent at a commit the clone has reads DIFFERS: the public repository holds no
+  such object there.
+- The tests build the chain from synthetic fixtures, which is the disclosed whole-file forger and
+  passes every offline link, as the label says; a digest battery flips exactly the link that owns
+  the bytes (a mutated slot is caught by nothing offline, and the test says where it is checked); a
+  semantic battery re-builds CONSISTENT capsules with one link made false and asserts that link
+  alone flips, which a verifier whose logic past the hashes is constant would fail; controls that
+  must not fire (`created`, key order, the charon timestamp and note); the browser layer, run under
+  node, agrees with the installed layer link by link on the clean capsule and on every member of
+  both batteries, the seven L4 members of the semantic battery included (an edited sworn verdict, a
+  span value the receipt does not hold, a snapshot entry that is another receipt, an honest
+  SWORN-FAILED receipt, an UNRESOLVED rN span, an UNRESOLVED `prereg:` span, a RESULT that swears
+  nothing), on numeric, quote and hash spans over the snapshot, on every integer the instruments
+  read written with another JSON type or miscounted, on every integer literal of a clean page
+  written as a float, on an anchor line that is not an object, on public clocks of the wrong shape
+  and on times that name no time; the CLI round trip over a temporary repository with `--repo`,
+  including a rebuilt log reading DIFFERS at L5 and a forger that names the clone's commits with
+  paths absent at them reading DIFFERS.
+- Not in this phase: dispatch from the existing capsule command, a charon kind for the new profile,
+  the stranger step, the specimen. The existing capsule profiles are unchanged.
+
+### capsule v0.2 layer 2 compares a record's instrument identity apart from its content; `styxx.instrument` names the build and runtime a diffgate record is written and re-run under
+
+**Phase 1 of the design the operator approved on 2026-10-11** (item 3 of step zero of the 2026-10-06
+study: every diffgate record names its build and runtime), after phase 0's NOTE below. Five files:
+`papers/closed-model-frontier/AMENDMENT_capsule_v02_instrument_identity_2026_10_11.md` (new, committed
+alone ahead of the code; the spec is not edited), `styxx/instrument.py` (new), `styxx/capsule.py`,
+`tests/test_instrument_identity.py` (new) and this file. The record writer, `styxx/diffgate.py`, is not
+touched: a record still has its eleven keys and names nothing, so every capsule this reader verifies
+takes the "names no build or runtime" row below. Phase 2 makes the writer carry the identity.
+
+- **The amendment** states, against `SPEC_oath_capsule_v02_2026_08_31.md` (lines 21-24 and 105-115):
+  the record may carry `build` and `runtime` after its eleven content keys, with `"diffgate": "v0"`
+  still the format key and R2 unchanged; layer 2 compares every content key and the identity apart, a
+  third named softening beside the two the spec names; a record that does not reproduce and names a
+  different instrument is INSTRUMENT SKEW (`ok: false`), and one that names none, or not all of one,
+  cannot be classified from its own bytes, which the verifier says; R5 never compares identity keys;
+  layer 1 displays the recorded identity and proves only that it is the one sealed; the content is a
+  pure function of (summary bytes, diff bytes) under the instrument the record names, and the runtime
+  is part of the instrument; `binding.gate` differs between honest mints on two runtimes, so
+  deduplicate by content; and the disclosure: a capsule carries the interpreter's implementation and
+  version, the Unicode database version, a case-table floor label, the styxx version string and five
+  module names with the sha256 of each module's bytes, and no `sys.version` (the operator's decision
+  O9), no path, no host, no user, no locale, no operating system. The Unicode-16 witness it cites was
+  re-measured for it on 2026-10-11 with the modules at `f469f25b` staged under an empty `__init__.py`:
+  the summary `U+11BF3 files changed.` over a one-file diff reads PASS with no claim under CPython
+  3.12.10 (Unicode 15.0.0) and FAIL under CPython 3.14.2 (Unicode 16.0.0) with `files_changed_count`
+  CONTRADICTED, `diff changes 1 files, claim says 3`. An erratum dated 2026-10-12 is appended below the
+  amendment's text, which is not edited: it states the SKEW line's quoting rule as the reader applies it,
+  the unknown list and the hint's four forms, and that a record naming part of its instrument and
+  differing on a part it names reads SKEW. A second section of the same date narrows the erratum's rule 4
+  to the SKEW line itself: a capsule whose `gate.claims` line quotes the gate's reason for a bare file
+  name absent from the diff, which holds the word charon reads as a broken binding, still derives
+  UNRESOLVED in charon, as before this phase. A third section of the same date records that the
+  erratum's rules 5 and 6 did not hold for the reader through `225785ad` and that from `fd4036b3` the
+  reader does what they say (the advisories quote a recorded identity as read; the format-key line
+  reads the payload's pin as `origin/main` does), that the identity line writes a null reader sha as
+  `sha unknown`, and that both differences from item 3 the erratum names are older than the review
+  rounds. A fourth section says which commit holds which part of rules 5 and 6 in
+  `tests/test_instrument_identity.py`: `4c8079fa` what the reader's fix changed, `f0a7720e` the rest
+  (a recorded module name kept as read outside the SKEW problem; a payload pin holding the word turning
+  charon UNRESOLVED through the format-key line, as on `origin/main`).
+- **`styxx.instrument`** (new) defines the identity, reads one, compares two and prints one line. `build`:
+  `schema` (`styxx.diffgate/instrument/v1`), `reader` (`styxx.diffgate`), `styxx` (the version string,
+  recorded and never compared: one version string has named two readers) and `modules`, ordered
+  `[name, sha256]` pairs over `styxx.diffgate`, `styxx.instrument`, `styxx.declare`, `styxx.evidence`
+  and `styxx.claimdetect`, each sha256 over the file's bytes with CRLF read as LF (a lone CR kept), the
+  rule `web/gate/differential/py_side.py` and charon's `_content_sha256` follow; the reader hashes its
+  own file and never a module looked up by name, so a reader built from a string names a null sha;
+  the other modules are found with `importlib.util.find_spec`, which executes nothing. `runtime`:
+  `implementation`, `version`, `unicode` (`unicodedata.unidata_version`) and `case_floor` (a label from
+  six case pairs in three Unicode-version groups, 13.0, 14.0 and 16.0, that a browser can run too;
+  recorded, never compared). Compared: `build.reader`, `build.modules` by name, `runtime.implementation`,
+  `runtime.version`, `runtime.unicode`. A null equals nothing, so neither "same" nor skew is ever claimed
+  from an unnamed field, and an empty string is read as null; anything this runtime cannot know is null,
+  never a guess; no path is written. An identity that is not an object, names an
+  unknown schema, holds a compared value that is not a string of at most 128 characters or null, or
+  lists modules otherwise than as at most 16 `[name, sha]` pairs (a name `^[a-z_.]{1,64}$`, a sha of 64
+  lowercase hex or null, each matched whole: a trailing newline is refused) is read as unnamed with a
+  quoted reason, never a traceback. `python -m styxx.instrument` prints the identity this install would verify
+  under (`schema`, `styxx_version`, `build`, `runtime`, `loaded_from`), ASCII only.
+- **What `capsule verify` now compares.** For a v0.2 capsule the per-key reproduction runs over the
+  content keys only, with the same texts as before (`gate.<key> not reproduced: ...`; `unparsed_claims`
+  stays advisory). The identity the record names is then compared with the instrument that re-ran it:
+  the identity the live record carries, or, while the writer names nothing, the one computed over the
+  imported `styxx.diffgate`. Outcomes: the record names nothing and reproduced, an advisory that it
+  reproduced here under the named live instrument and does not say which instrument minted it; names
+  nothing and did not reproduce, the problem lines unchanged plus an advisory that the failure cannot be
+  told apart from INSTRUMENT SKEW or an edit from the record alone, naming the payload's unsealed pin
+  as a version, not a build; unreadable, an advisory `gate.<key> is not an identity this verifier reads
+  (...); read as unnamed`, then read as absent; same instrument, nothing, or, not reproducing, an
+  advisory that what moved is not the instrument; a different instrument and reproduced, an advisory
+  naming the differing fields and the recorded identity; **a different instrument and not reproducing,
+  `INSTRUMENT SKEW: the gate
+  record does not reproduce here and names another instrument (differs: ...); it was made by <the
+  recorded identity> — reproduce under that instrument (...) before reading the lines below as an
+  edit`**, a problem placed ahead of the field lines, which stay; a compared field null on either side is
+  listed after the differing ones (`differs: ...; unknown: ...`), so a record that names its runtime and
+  no build, and differs on the runtime, is SKEW with what it does not name listed; the hint holds the pin
+  taken from the sealed record's `build.styxx`, or, with none, the styxx whose `styxx.diffgate` sha the
+  record names, or, with neither, that the record names no build and only its runtime (a version string
+  this verifier does not quote and no sha: a build named only by that version); with a pin, an advisory
+  that a release installing another `styxx.diffgate` sha than the record names is not the minter's
+  build; an incomplete identity (a null compared field, or an
+  empty string, read as null), the two unnamed advisories naming the unknown fields, the failing one
+  naming the payload's pin as a version, not a build, as the unnamed one does. Problem texts carry the
+  recorded identity and the differing field names and never a value of the live identity; a recorded
+  name charon would read as a broken binding (`ambiguous`, `!=`) is not quoted in a problem, whether it
+  is the identity, a module name inside a differing field (the reader admits any `^[a-z_.]{1,64}$`), the
+  implementation, the version or the pin's version string, which then goes unwritten: no token of the
+  record's choosing in that SKEW line makes charon derive a capsule UNRESOLVED. Advisories, which charon
+  never reads, quote the recorded identity as `styxx.instrument.describe` writes it. The format-key
+  mismatch stays INSTRUMENT SKEW with no field comparison, and its line is `origin/main`'s: it quotes
+  the sealed format key and the payload's pin as before, outside the quoting rule, so either one
+  holding the word still makes charon derive the capsule UNRESOLVED, as on `origin/main`. The result
+  gains `gate_identity` (`recorded`, `live`,
+  `state`, `differs`, `unknown`, `pin`) and `skew`; no key is removed or retyped. At mint, R5 compares
+  the content keys only, so a `--gate` written by another build or runtime is accepted when its content
+  reproduces; a diverging one that names another instrument is refused with the fields named.
+- **What prints.** After `embedded gate verdict:` the command prints one line, `instrument: recorded
+  <the recorded identity, or "not named (pin ...)">; re-run here by <the live identity>`, each identity
+  as `styxx.diffgate <sha10> (styxx <version>) on <implementation> <version>, Unicode <unicode>`, ASCII
+  only, through the same escaping as every other line. The page's meta line appends `gate made by
+  <reader> <sha10> on <implementation> <version>, Unicode <unicode> (sealed in binding.gate; this page
+  re-runs nothing)` when the record carries the identity as strings, set through `textContent`, and the
+  footer says layer 2 compares the identity apart; committed pages keep their own template, and a page
+  minted in this phase shows nothing new because its record names nothing.
+- **No committed capsule, receipt or charon line moved.** `DOGFOOD_session_2026_08_31.capsule.html`
+  verifies with `ok`, no problem, exit 0, and one new advisory; `HANDOFF_capsule_v02_2026_08_31.capsule.html`
+  fails with its one problem, `gate.claims not reproduced: ...`, to the character charon line seq 95
+  recorded in `counts.problems_detail`, exit 1, and one new advisory, never a SKEW problem (the operator's
+  decision O3: its classification is phase 0's NOTE). `papers/charon/charon.log.jsonl` lines seq 89 and
+  95 re-derive with no compared key moved, because charon reads `problems` and `ok` and never
+  `advisory`; no line is rewritten or appended. Sworn receipts and the conformance vectors are
+  untouched (`styxx.sworn` imports nothing from the diff gate). `tests/test_instrument_identity.py`
+  holds all of this, and `tests/test_capsule_v02.py`, `test_capsule.py`, `test_capsule_no_traceback.py`,
+  `test_capsule_whole_certificate.py`, `test_charon.py`, `test_stranger.py` and
+  `test_diffgate_path2a.py` pass unedited.
+- **Not in this phase.** The writer naming its instrument (phase 2, which moves the #201 pin set), the
+  Unicode-16 fixture (2b), charon's verifier naming its runtime (3), the Action (4) and the bookmarklet
+  panel (5). `web/gate/*` and `styxx/diffgate.py` are not touched.
+
+### `styxx.horizon`: the horizon datasheet, an instrument from per-item bits to censored horizons, with the self-test that gates its printing
+
+**`styxx/horizon.py`, `styxx/horizon_README.md`; tests in `tests/test_horizon.py`.** The bridge-v3 probe
+(few-shot, exactly balanced, chance-normalised, degeneracy-guarded, paired-bootstrapped) asked one
+question of one pair of models. This module is the probe's scoring turned into an instrument that runs on
+any receipt of per-item bits — no torch, no GPU, no model load, no network — built from
+`next/horizon-zoo/DESIGN.md` (2026-10-11) with the fatal and major fixes of its red team that live in the
+instrument applied. The fixes that live in the GPU runner and the item generator (F1a, F1b, M5's items,
+M6, M7, M8) are not in this change: the instrument reads their results when a receipt carries them and
+prints their absence when it does not. The zoo run is not in this change; nothing here changes what any
+committed RESULT says.
+
+- **The readout is a fact of the receipt, not of the instrument.** Compare is scored under the readout
+  the receipt declares — `argmax_largest` (bridge-v3 amendment 17.2: argmax over three name tokens, chance
+  1/3, guard largest slot share ≤ 0.80) or `yes_no` / `true_false` (the design's probe, retired for v3 by
+  that amendment: chance 1/2, guard yes-rate within [0.20, 0.80]) — or, undeclared, under the readout its
+  cell keys decide, printed as inferred. A compare cell whose keys decide nothing is refused, a declared
+  chance that is not 1/k of its readout is refused, and every recorded field must agree with every other
+  (predictions with the argmax of the scores or the sign of the log-odds, `correct` with prediction ==
+  label, `margin` with the scores). Readout, chance and guard print on every row.
+- **Per model, from per-item bits:** chance-normalised accuracy and exact balance per cell (a cell out of
+  balance reads BALANCE_BROKEN; a screen half out of balance fails the screen), a 95% paired item-bootstrap
+  interval (one resample per replicate across every cell, across the two families at one distance, or per
+  cell, as the receipt declares its pairing; an undeclared pairing prints as assumed and flags
+  PAIRING_ASSUMED), the degeneracy guard and the rank AUROC per cell (one-versus-rest over the slots under
+  a slot readout), the capability screen at D0 with its bar printed on the row and validated (a bar other
+  than 0.40 reads NONSTANDARD_BAR, printed with every digit it has), the comparison horizon (where the interpolant in log2 D reaches a
+  fraction of its D0 value, 0.5 by default and refused outside (0, 1): the bracketing grid pair is the
+  measurement, the interpolated point a convention; no crossing is CENSORED and prints
+  `> 1024 (none inside the tested range)`; c(D0) at or below chance is NOT_ESTIMABLE), the recall horizon
+  and the threshold-free `c_auc` horizon beside it, `ratio_min` per family and the dissociation
+  `ratio_min_compare − ratio_min_recall` with its interval, the Spearman monotonicity per curve, and the
+  flags (COMPARE_ONLY_HORIZON, STORAGE_HORIZON, DEGENERATE with both numbers, NONMONOTONE,
+  CALIBRATION_ARTEFACT_SUSPECTED, and the control flags).
+- **A row that fails the screen gets no horizon.** It keeps its curves and its D0 numbers; its horizons,
+  `ratio_min` and dissociation read "not estimable (screen failed)" and the reasons print under it,
+  because the screen at D0 is the row's positive control. The sheet's count of reported numbers counts
+  only what it prints, so such a row adds no horizon and no dissociation to it.
+- **A receipt the reader cannot take is refused, never ended in a traceback.** `config.D0`, the
+  bootstrap's `n_resamples` and `seed` and a `native_D` distance must be integers (the seed
+  non-negative), `bootstrap` and `seeds` must be objects, and anything else malformed is refused with the
+  error it raised. A resample count under 40 is refused from a receipt, a call or the CLI: a 95%
+  percentile interval needs one replicate expected in each 2.5% tail.
+- **The bridge-v3 runner's receipt, read as the runner writes it.** `fit --arm` reads
+  `per_item[arm][family][D][variant]` (plain is the curve; ablated, near, overwrite and windowed are the
+  controls) with `config.readout`, `config.chance`, `config.guard` and
+  `items.prefix_nested_across_distances`. A receipt whose grid has one distance — the amendment-17.2
+  pilot — reads as cells and is refused as a curve. A test reproduces, from the committed pilot receipt's
+  per-item bits, the accuracy, slot shares, guard, one-versus-rest AUROC, margin and near-tie count the
+  runner recorded for each D0 cell of both arms, and the screen it applied (skipped where that receipt is
+  not in the checkout).
+- **The red team's fixes, as code.** The screen reads one half of the D0 items, stratified by label so
+  each half keeps exact balance, and the horizon's denominator the other half (M4). The threshold-free
+  curve rides beside the thresholded one (F1c). The gated number is the compare-minus-recall dissociation,
+  not "attention has no horizon" (F2). The family aggregates are shaped for a declared composition —
+  every per-model value under `result.per_model.*`, every exclusion under `result.family_excluded` with
+  its reason — and the test runs them through `styxx.protocol`'s own composition check (M2). The ablated
+  maximum is taken over the screened set before the ablation exclusion, so it can fail (M1). The family
+  interval is the interval of the per-replicate minimum on one shared item resample (M3, M9). The
+  near-fact, overwrite and ablated controls set their flags when a receipt carries them and their
+  absence is printed (M5).
+- **An empty family set scores to ABSTAIN through `styxx.protocol`.** The counts are finite in every case;
+  the family aggregates are None on an empty set and the scorer refuses them, as it should, so a prereg
+  reaches ABSTAIN there through a readiness gates block that reads the counts alone (tested on a committed
+  prereg; a family set of one walks to ABSTAIN through the family block itself). `sheet --prereg` refuses
+  before scoring unless every compare readout and pairing is declared and the bar and guard are the
+  bridge-v3 runner's, and prints a refusal of the scorer as a refusal of the sheet.
+- **The family is a fact, never a name.** `assert_family` takes a `config.json` and, for a state-space
+  model, its A values (`A = −exp(A_log)`, read from safetensors headers without torch): DECAY requires A
+  real and strictly negative in every layer; ATTN requires every layer's reach at or above 1,250 tokens;
+  a bare name, a missing `model_type`, a complex or non-negative A, a short sliding window and an unknown
+  type are each refused by name.
+- **The self-test gates the datasheet.** `selftest()` plants crossings at 32, 128, 203 and 600 in
+  synthetic bits whose curves are linear in log2 D and requires each recovered within [0.8, 1.25] × the
+  plant with the interval covering it; it also requires the recovered level (c(D0) within 0.05 of the
+  plant), the interval's width (within [0.85, 1.18] × the binomial width) and coverage (the plant inside
+  the interval on at least 24 of 32 seeds with drawn correctness), and the D0 split as wired (screen and
+  denominator halves planted apart and read apart); no crossing must read censored; a constant responder
+  under exact balance must be exactly 0 at every distance in both families under either readout and read
+  SCREEN_FAIL with the guard in the reason; a screen-failed row must print no horizon; two fits under one
+  seed must agree. `datasheet()` refuses to print when it fails, and the tests break the normalisation,
+  the interval and the D0 split one at a time to show the matching check fails. (The design's illustration
+  planted "128" with c = (0.9, 0.7, 0.4, 0.2); under the interpolation rule those values cross at about
+  203, so the plants are built from the rule.)
+- **The datasheet prints its limits** — no sentence about rotation, honesty, causation or ranking;
+  SCREEN_FAIL is "did not perform this format at D0", not "cannot compare"; "inside the tested range",
+  never "inside context"; nominal D in NeoX tokens with the native count beside it where recorded — and
+  refuses to print a word the lab never prints. `python -m styxx.horizon {selftest, fit, sheet, family}`;
+  `sheet --prereg` scores a COMMITTED prereg through `styxx.protocol`, otherwise the verdict line reads
+  `unscored: no committed prereg`.
+
+### `capsule verify` ends every hostile capsule in a named problem, never a traceback, and refuses the same file names on every system (#196)
+
+**`styxx/capsule.py` and `styxx/charon.py`; tests in `tests/test_capsule_no_traceback.py`.** 7.49.0
+left #196 open: its entry named two classes that still ended `python -m styxx.capsule verify` in a
+traceback, and the issue names three. Each now ends in `CAPSULE FAILS VERIFICATION`, with a problem
+that names it, and exit 1, and `styxx.charon` derives an UNRESOLVED or not-reproduced line for it.
+
+- A stated `styxx_version` of thousands of digits ended verify in a ValueError (Python reads at
+  most 4300 digits as an integer by default, and the limit is the verifying environment's to set).
+  create writes styxx's own version there; a stated version longer than 64 characters is now a
+  payload problem, before anything reads it.
+- An `ungrounded` row that is a list ended verify in a TypeError while naming the fields that
+  differ from the ledger's UNGROUNDED rows. A row that is not an object is now named as such.
+- A v0.1 payload whose spec says v0.2, and a receipt whose bytes are not JSON with its hash restated
+  in the certificate, already failed with a problem in 7.49.0's verify (`payload.summary is not an
+  embedded file`; `the installed verifier could not re-run on the embedded bytes
+  (JSONDecodeError: ...)`). The tests pin both, with the command's output and charon's line.
+- A receipt named with a character Windows refuses, such as `r<1>.json`, failed on Windows with
+  the OSError of the write, while a POSIX verifier wrote it and re-ran the certifier: the verdict
+  depended on the verifier's system. The name rule is now the same on every system (next).
+
+**The name rule is the same on every system.** Before anything is written, `verify` refuses a
+document or receipt name that holds `<`, `>`, `"`, `|`, `?` or `*` (Windows refuses them, POSIX
+writes them), that holds a lone surrogate (Windows writes one; UTF-8 cannot encode it, so a POSIX
+verifier's write raised UnicodeEncodeError), that is longer than 255 UTF-16 code units or 255
+UTF-8 bytes (the name limits of NTFS and of ext4), or that has the form of an 8.3 short name
+holding `~` (a base of at most eight characters holding `~`, and an extension of at most three),
+on every system, with a problem that says why and that it is refused everywhere so that a
+capsule's verdict does not depend on the verifier's. Where NTFS generates short names (the volume
+holding this repository's Windows box's temporary directory does), it opens `abcdefghijkl.json`
+under `ABCDEF~1.JSO` as well. A capsule certified over two receipts of those names, kept as two
+files, failed during review on this repository's Windows box with `verdict not reproduced`, which
+reads as tamper, and verifies where the two names are two files. A short-name form is refused even
+alone, where it meets no other file: on a Windows box without symlinks, 7.49.0's test of a receipt
+given by another name minted a capsule naming the receipt `RECEIP~1.JSO`, and it now asserts that
+create refuses it (certify still binds the receipt under that name). Two names that are one file on HFS+ are now refused with a
+problem that names HFS+ and the pair, as two names differing only in case already were:
+canonically equivalent spellings, such as an NFC `é` and an `e` with a combining accent, and
+spellings that differ by a code point HFS+ ignores when it compares names (U+200C to U+200F,
+U+202A to U+202E, U+206A to U+206F and U+FEFF, from Apple's Technical Note TN1150; no HFS+ volume
+was run here). The case and HFS+ pair rules follow the verifying Python's Unicode database, as
+certify's reading of digits does: a pair of letters whose case is defined in a later Unicode
+version than that database's is refused only by a verifier that knows them (U+A7CC and U+A7CD,
+from Unicode 16.0, fold to one name under Python 3.14 and to two under Python 3.12).
+`capsule create` refuses each such name, a name the 7.48.1 rule refuses, each such pair, and a
+name given to two different files (two receipts in two directories, or a receipt named as the
+document is), before reading anything, and names the name or the pair. Until now a POSIX system
+minted and kept a capsule naming `r<1>.json`, which a Windows verifier failed; a name or pair
+verify refuses on every system was found only by the verify after the mint, whose refusal blamed
+the ledger schema; and two receipts under one name were read, then refused as bytes that do not
+match the certificate (or, where a path did not exist, ended create in FileNotFoundError). One
+receipt given twice by its path is still one receipt. The rules 7.48.1 shipped
+(GHSA-h5xv-4344-f62r) are unchanged, messages included.
+- `styxx.corpus_audit` reads the same single-name rule (`_bare_name`) before it writes a
+  certificate's names to re-derive its sworn bytes, so it refuses these names too; it pairs names
+  by case only. Over `git ls-files '*.certificate.json'` (213 certificates; 729 distinct names,
+  counting each receipt name, each `document` and the file each certificate is named for), no
+  name and no pair is refused by the new rules, and no name holds `~`. Over every tracked JSON
+  file whose top level holds a `receipts_sha256` object (249 files, 573 distinct receipt and
+  document names) the same holds; the five names there that are refused hold `/`, and the 7.48.1
+  rule refuses them.
+- Every name the rule allows is written on NTFS and ext4, whose limits the rule takes.
+  Without the extended-length prefix, Windows without long paths (its default) refuses a path of
+  more than 260 characters, so during review a capsule naming a receipt of 226 characters,
+  certified as a POSIX minter certifies it, failed on this repository's Windows box (the write
+  raised FileNotFoundError under a temporary directory of ordinary length) and verified on POSIX:
+  one capsule, two verdicts, as with `r<1>.json`. `verify`, `create`'s re-run and charon now
+  write the embedded files in a temporary directory named on Windows under that prefix (`\\?\`),
+  which holds every name the rule allows whatever the length of the directory's path. A capsule
+  naming a receipt of 250 characters is minted, verifies and is reproduced by charon on that box
+  with long paths off, under a temporary directory whose path and the name pass 260 characters.
+  A write that still fails (a full disk, a temporary directory the verifier may not write in)
+  fails by name, with a problem that says it is the verifier's temporary directory that refused
+  the files. A file system with a stricter limit than the rule's fails such a name with that
+  problem: HFS+, which stores a name decomposed in at most 255 UTF-16 code units (TN1150), so
+  `ΐ` (U+0390) 127 times, which the rule allows at 127 units, is 381 there; and eCryptfs, whose
+  encrypted names hold about 143 bytes. No HFS+ or eCryptfs volume was run here.
+
+**The sweep.** The 600 mutations 7.49.0's entry describes were not committed. The new tests mutate
+every field of a minted v0.1, v0.2 and sworn payload in turn (a value in its place, its deletion,
+and for an object a field no minter writes) around the page this styxx renders for it, and assert
+that verify returns a report, that the command prints it on a strict UTF-8 stream and exits 0
+exactly when it is ok, that charon's line can be digested and written, and that the line is
+UNRESOLVED or not reproduced whenever verify failed. The v0.1 fixture is minted outside any
+repository, as on CI, wherever pytest keeps its files. Around its page every mutation is refused
+but one: a binding block with no note, which bind_at_mint writes in a repository with no commit.
+(Minted inside a repository, bind_at_mint states a head and receipt paths, which verify states
+rather than checks, as 7.49.0 designed, so mutations of those verify too.) By
+default each field takes five of the nineteen values (1,848 mutations); `STYXX_CAPSULE_SWEEP=full`
+puts every value in every field (6,059 mutations), and both pass. A wider probe outside the suite,
+run before review at 36c78e28 (its scripts were not kept), each mutation around every page that
+renders it and spliced into the minted one, with hashes and bindings restated so it reaches the
+code behind them, and pages a JSON decoder cannot read (9,372 cases), found an uncaught exception
+at origin/main (566f7769) in 47 combinations of spec, caller (verify, the command, charon's
+derive, the line's digest), exception and message, and in none at 36c78e28. The review probes,
+which are kept, carry that claim for this tree (below). What it found, each now a named problem:
+- v0.2: a binding that is not an object (AttributeError); a gate record JCS cannot canonicalise,
+  such as NaN or Infinity (ValueError); summary or diff bytes bound to their hash that are not
+  UTF-8 (UnicodeDecodeError); instrument skew beside a verifier block that is not an object.
+- sworn: a receipt that is not an object, or a document or verifier block in it that is not one
+  (AttributeError), each now named as not an object; an empty verifier block, or none, still
+  verifies with the INSTRUMENT SKEW advisory it gave at origin/main. A verifier block that is
+  null, false, 0, an empty string or an empty list verified at origin/main with that advisory,
+  read as absent, and now fails by name too: styxx.sworn always writes an object there, so this
+  adds a refusal. A receipt JCS cannot canonicalise (ValueError).
+- Every spec: a payload nested deeper than the JSON decoder recurses (RecursionError). A payload
+  nested more than 64 levels deep is now refused at parse; every committed payload is nested 5
+  levels deep at most. The check stacks only objects and lists, never the values in them: on a v0.1
+  capsule holding a field of 5,000,000 zeros, verify's peak traced memory is 80 MiB here and at
+  origin/main, and charon's derive 131 MiB on both.
+- The command: a lone surrogate in a printed field, and a character the terminal's encoding cannot
+  write (a cp1252 pipe on Windows), ended it in a UnicodeEncodeError. Both are printed as escapes.
+- charon: a v0.2 binding value that is not text (TypeError); a stated version that is not text,
+  recorded on the line, could not be digested (NaN) or was refused (an object with a key outside
+  ASCII), and is now recorded as null; a lone surrogate in a verdict or a problem made a line that
+  could be derived but neither digested nor written, and is now written as its escape. Should verify
+  ever raise, the line is UNRESOLVED and names the exception's class.
+
+**Not repaired: slow, not a traceback.** certify searches a line again for each number on it, so
+a document of many numbers on one line takes verify (and create, and charon) a time that grows with
+the square of their count: 500 numbers took 0.4 seconds here, 1,000 took 1.4 and 2,000 took 5.3,
+and the probe's 50,000 did not finish in 20 minutes. The repair belongs in `styxx/certify.py`,
+which this change does not touch. The v0.2 path is slower still on one long word: the diff gate
+takes a time that grows with about the cube of a one-word summary's length (1,000 characters took
+1.3 seconds here, 2,000 took 13.6 and 4,000 took 98.5, while 400 short words take no measurable
+time), and a v0.2 capsule whose summary is one word of 200,000 characters, its binding restated,
+did not finish verify in five minutes during review, here or at origin/main. charon runs the gate
+twice. The repair belongs in `styxx/diffgate.py`, which is pinned by whole-file hashes and which
+this change does not touch.
+
+**What did not change.** Every refusal stands: the mutations the probe's v0.1 run verifies on this
+branch are a subset of those it verifies at origin/main, which also verifies a name of 260 UTF-8
+bytes and stated versions of 65 characters and of 4,300 digits. Review 1's probe, re-run on
+this tree (4,962 cases of mutations across fields, hostile embedded bytes behind restated
+hashes, hostile names and page damage, and 488 cases of hostile content behind honest hashes),
+finds no exception and no wrong exit code under this change, and no case that verifies under it
+and fails or raises at origin/main; the 74 cases it refuses here and verifies at origin/main are
+payloads nested more than 64 levels deep. Review 2's probe, re-run on this tree (172
+capsules a forger builds around hostile documents, receipts, names, summaries, diffs and sworn
+receipts, each certificate, gate record or core re-derived or restated), finds no exception and no
+wrong exit code or line under this change; the cases it verifies at origin/main and refuses here
+are the new name rules (the 8.3 form, an NFC and NFD pair, a pair differing by U+200C), and no case
+verifies here and fails at origin/main. The name rules, the depth bound, the stated version of
+more than 64 characters and the sworn verifier blocks above are the refusals this change adds;
+none is removed. The thirteen committed capsules give the same report
+and the same output under this change as at origin/main (twelve verify; the v0.2 handoff capsule
+fails under both). Re-deriving `papers/charon/charon.log.jsonl` gives every one of
+its 257 lines the same status, classes and changed fields under both. `styxx/certify.py`,
+`styxx/sworn.py`, `styxx/corpus_audit.py` and the diff gate are not touched.
+
+### the GitLab job reports by default; blocking is opt-in with `STYXX_SOFT_FAIL: "false"`
+
+**This changes behaviour for anyone who relied on the default.** The GitLab job,
+`integrations/gitlab/diffgate.gitlab-ci.yml`, failed on every CONTRADICTED claim. It now reports,
+as the GitHub Action has by default since #199 (the entry "the GitHub Action reports by default",
+under [7.49.0]), and the gate's verdicts never fail the job: the gate's verdict, its claim counts
+and each CONTRADICTED or UNCHECKABLE claim go to the job log, and every claim's verdict, VERIFIED
+included, goes to the `diffgate.json` artifact. A pipeline that includes the job by its `main` URL,
+as the integration's README shows, reports from its next merge request pipeline after this merges,
+with nothing changed on its side. A copy pasted into a `.gitlab-ci.yml` keeps blocking until it is
+replaced. To keep a blocking job, set the variable on the job
+
+```yaml
+diffgate:
+  variables:
+    STYXX_SOFT_FAIL: "false"
+```
+
+or in the project's or group's CI/CD variables, or in the pipeline's top-level `variables:`. A
+variable marked Protected in the project's or group's settings reaches a merge request pipeline
+only when its source and target branches are both protected branches of the same project and a
+maintainer has selected "Allow merge request pipelines to access protected variables and
+runners", and never from a fork; on an ordinary merge request from a feature branch the job reads
+it as unset and reports. So leave Protect cleared or set the variable in .gitlab-ci.yml. Every run
+that reaches the gate, PASS included, prints one line naming the mode it ran in (`styxx diffgate
+mode: STYXX_SOFT_FAIL is not set, so this job reports ...`, with the Protected caveat), so a
+variable that never arrived shows in the log. In report mode GitLab shows the job as passed: the job
+has no annotations or job summary, only its log and the artifact, so the merge request's pipeline
+status does not show what the gate found.
+
+**How the value is read**, as `diffgate_action.py`'s `_soft_fail` reads `soft-fail`: compared
+case-insensitively with surrounding whitespace stripped, so `"false"` and `"False "` block and
+`"true"`, `" true"` and `"TRUE"` report. Unset reads as `"true"`. Every other value, the empty
+string included, reports as `"true"` does, and the job prints a warning naming the value. The job
+does not set the variable in its own `variables:`: there it would outrank a pipeline's top-level
+`variables:` and silently override a pipeline that sets it, so the default lives in the script
+instead, with a commented-out `STYXX_SOFT_FAIL: "false"` line for a pasted copy. `--strict` added
+to the `styxx.diffgate` line still makes an UNCHECKABLE claim a failure, and the job fails on it
+only with `STYXX_SOFT_FAIL` `"false"`; the job has no strict variable, as it had none before.
+
+**Errors still fail the job.** The step that reads the variable takes only an exit 1 with a
+`diffgate.json` whose verdict is FAIL as a FAIL verdict, and only an exit 0 with a PASS report as a
+PASS. Any other exit, an exit 1 that left no FAIL report (the CLI raising on a head the checkout
+does not have, for one), or an exit 0 that left no PASS report, fails the job in either mode. The
+released CLI writes its report before it returns, so the exit-0 check changes nothing for it; a
+shadowed or altered CLI that exits 0 and writes nothing, which passed the job before, now fails
+it. Before the gate runs, the job removes a `diffgate.json` an earlier run left in the build
+directory, so a stale report is not read as this run's verdict. An install error or a failed
+fetch of the diff base fails the job as before.
+
+**Why.** The Action's reason: no kind of accusation the gate still makes has been measured clearing
+the 0.95 precision floor the lab set for accusing, and a check that fails someone else's merge
+request by default should already have cleared it. The job installs the released `styxx` and runs
+its CLI, so it reads with the reader that release ships; the figures and receipts are the ones the
+Action's entry gives (path claims withheld after EXTERNAL-1 measured 0.23 and V14 0.16;
+`only_touches` at 0.25 by PATH-1, re-derived by SCOPE-1; no committed RESULT states a precision for
+`tests_added`, `symbol_added` or `files_changed_count`).
+
+**What changed with it.** The job's header comment and `integrations/gitlab/README.md` say the job
+reports by default, how to make it block, where a Protected variable does not arrive, that every run
+that reaches the gate names its mode, how the value is read, that errors fail it in either mode,
+where a reported finding shows, and why. The README's line telling the reader to add `--strict` "to
+the last line" now names the `styxx.diffgate` line, and its rung paragraph says the job enforces
+only with the opt-in. `README.md` and `docs/` do not mention the GitLab job, so no line there
+changed. The Cursor hook's README said the enforcement is "the same gate in CI"; it now says, as the
+pre-commit, Codex and Gemini CLI READMEs do, that CI enforces only with its opt-in (the Action's
+`soft-fail: "false"`, this job's `STYXX_SOFT_FAIL: "false"`).
+
+**Tests.** `tests/test_gitlab_job.py` runs the job's script lines under bash in a temporary
+repository. By default a lying description is reported with the lies named and the job passes; with
+`STYXX_SOFT_FAIL` `"false"` it fails; ten values are read as above, each also checked against the
+Action's `_soft_fail`; `--strict` fails the job on an UNCHECKABLE claim only with the opt-in; a gate
+that errors fails the job unset, `"true"` and `"false"` alike, with a stale FAIL report in the
+directory; a stand-in for the CLI whose report does not match its exit (exit 0 with no report or a
+FAIL one, exit 1 with a PASS one, exit 2) fails the job unset and `"false"`, with a stale PASS report
+in the directory; every run the module makes, PASS included, prints the one mode line its value
+calls for; a description with a VERIFIED, a CONTRADICTED and an UNCHECKABLE claim puts the last two
+in the log and all three in `diffgate.json`, unset and `"false"` alike, and the README, the header
+comment and this entry say so; the job leaves the variable unset; the README and the header comment
+say the job reports by default, and they and this entry carry the Protected caveat. Against
+`origin/main`'s job file the job's exit codes differ where the default changed, where an exit 0 left
+no PASS report, and nowhere else that was run: a lying description exits 1 there and 0 here when the
+variable is unset, `"true"`, `"yes"` or empty, and a `--strict` run on an UNCHECKABLE claim exits 1
+there and 0 here when it is unset; a stand-in CLI that exits 0 with no report or a FAIL report exits
+0 there and 1 here, unset and `"false"` alike; under `"false"` a lying description exits 1 in both,
+an honest description exits 0 in both, a head the checkout does not have exits 1 in both, and a
+stand-in that exits 1 with a PASS report, or 2, exits the same in both. Each guard was
+mutation-checked, each mutant run on its own against the full module: dropping the `rm -f` makes 7
+tests fail, dropping the report check 9, the strip 3, the lowercasing 3, reading no report on exit 0
+4, printing no mode line on a PASS run 9, naming an unset variable as `"true"` without the Protected
+caveat 11, and a default that blocks 11. The job has not been run on GitLab itself.
+
+### the leaderboard `styxx leaderboard` prints says what Baseline-019 measured, without the priority claim `critique.py` withdrew
+
+`papers/NOTE_prior_art_credit_2026_09_29.md` section 3 withdrew an unpriced ordinal priority claim from
+`styxx/critique.py`'s docstring, which since reads "It passed the styxx gauntlet's v3 detection bars".
+The same claim stayed in the Baseline-019 row of `LEADERBOARD.md`, in its packaged copy
+`styxx/_data/LEADERBOARD.md` (what `styxx leaderboard` prints, and what the wheel carries), and in two
+comments in `styxx/__init__.py`. The description of the 7.49.0 software record on Zenodo,
+10.5281/zenodo.23221755, lists that as one of its stale lines, and
+`release/NOTE_zenodo_software_v7_49_0_provenance.md` names it (item 6). This entry withdraws it on
+`main`. The 7.49.0 record, its deposited tree and the released 7.49.0 packages keep the old text, so
+the record's line stays true of what it describes.
+
+- `LEADERBOARD.md` and `styxx/_data/LEADERBOARD.md`, still byte-identical: the Baseline-019 row's
+  heading says it "passed the v3 bars, 4/4", and its notes say "It passed the styxx gauntlet's v3
+  detection bars, 4/4", the note's wording for `critique.py`. The same kind of claim is withdrawn from
+  three more rows. Baseline-014's heading and notes no longer rank its D2 clearance of both confound
+  bars against every method (three ordinal phrases; "an n=1 demonstration" replaces the last).
+  Baseline-007 and -008 (d8f48432) had already cleared both D2 confound bars: their `submission.json`
+  files give D2 length deltas of 0.117 and 0.124 and D2 cap-ratio deltas of 0.130 and 0.136, and
+  Baseline-008's row states its 12.4pp over length on D2 and its D4 pass. So the withdrawn phrases were
+  false within the table as well as unpriced. Baseline-016's notes no longer call its two threshold
+  crossings achievements nobody had reached, and the table contradicts both. Baseline-007 and -008 had
+  cleared D2 against the length oracle by d8f48432, about three hours before f828b168, and the table's
+  Baseline-014 row, committed 16 minutes before f828b168 (2391971f), cleared it at 0.116; Baseline-007,
+  -008 and -011 had already passed D4, which since 7.7.9 needs both partitions to clear the bar
+  (`styxx/gauntlet.py` lines 414-416; d8f48432 and 0bb61786, both before f828b168). Baseline-008's
+  heading and notes set it apart from Baseline-007 with an achievement ordinal; both now say it was
+  tested under v2 bars. No number in the table changes. "How to submit" step 3 now tells a submitter to
+  copy `LEADERBOARD.md` over `styxx/_data/LEADERBOARD.md`, which the new byte-identity test requires.
+- `styxx/__init__.py`: the comments on the critique detector's import and its `__all__` entry say it
+  passed the gauntlet's v3 bars. The module docstring of `tests/test_critique_detector.py` says the same.
+- `docs/research/cognitive-metrology-charter.md` (lines 26, 187 and 323) and
+  `docs/governance/VISION_MOONSHOTS.md` (line 16): four more ordinal priority sentences of the same
+  kind, never priced, that the 2026-09-29 pass missed, although it corrected the charter in three other
+  places. They now read "an instance of such a measurement system", "a measurement and empirical
+  observations", "A textbook of the discipline" and "publish an OATH-HELD (or honestly OATH-FAILED)
+  model card". `papers/oath-economy/PREREG_model_card_certification_2026_07_02.md` (lines 6-7) quotes
+  the moonshots rung as it read before; it is a frozen PREREG and is not edited.
+- `styxx/guardrail/`: the sycophancy instrument (#4) called itself the earliest instrument shipped
+  under the *Every Mind Leaves Vitals* call, a call addressed to the field: in the docstring of
+  `calibrated_weights_sycophancy_v0.py` (lines 3 and 42), in its
+  `CALIBRATION_NOTES["instrument_called_in"]` (line 213), in the module docstring of `sycophancy.py`
+  (line 8) and in the package comment (`__init__.py` line 54). Other answers to the call were never
+  surveyed; the note now says so, and the 2026-09-29 pass had corrected `prior_art_context` in the
+  same dict. The
+  instruments after it (#5 to #9) counted themselves under the same call, "second" to "sixth and last",
+  a count that presupposed the withdrawn one; they now count the lab's own instruments, in
+  `__init__.py` (lines 62, 94, 105 and 117), the `calibrated_weights_*_v0.py` docstrings and three
+  `instrument_called_in` strings, and the module docstrings of `conversation_loop.py`, `deception.py`,
+  `plan_action.py`, `overconfidence.py` and `goal_drift.py`. No weight or number changes.
+- Field-lacks and only-one sentences of the kind the note's rule covers, never priced:
+  `docs/research/fathom-spec-v0.md` (lines 29-35: every other interpretability representation fails a
+  vendor swap), `docs/research/cognitive-metrology-charter.md` (lines 22 and 24: the science of
+  cognition has no instruments, the field has no measurements and no universal ruler, which with line
+  26 read as the lab's work being the earliest such system), `docs/research/cognitive-dynamics-v0.md`
+  (lines 217-220: no feedback signal during generation, against the same file's credit to
+  representation engineering, Zou et al., 2023), `styxx/cogvm.py` (lines 28-29: prompt-level alignment
+  as "the only available control surface"), `styxx/guardrail/drift.py` (line 46) and
+  `styxx/guardrail/calibrated_weights_drift_v1.py` (lines 50-55: Healy et al. 2026 as "the only
+  published" baseline), and `styxx/adapters/anthropic.py` (lines 34-35 and 178: the sampling ensemble
+  as "the closest" reconstruction and "the only way" to logprob-equivalent signal). Each is withdrawn
+  or narrowed; every number stays.
+- Seven more of that kind, which the scan missed because its vocabulary lacked ("aware of no", "fills
+  that gap", "not formalized", "almost no one"): the `prior_art_context` of
+  `styxx/guardrail/calibrated_weights_loop_v0.py` (lines 250-252: "We are aware of no calibrated
+  text-only detector ... styxx v0 fills that gap"), `calibrated_weights_plan_action_v0.py` (lines
+  263-267) and `calibrated_weights_goal_drift_v0.py` (lines 251-254), both "not formalized as a
+  calibrated detection task", what "most agent-eval pipelines" check, and "styxx v0 fills that gap".
+  They now say what styxx v0 is and that earlier work was not surveyed, the way the 2026-09-29 pass
+  narrowed sycophancy's; their citations stay. `styxx/claim_audit.py` (line 6) and
+  `styxx/audit_grounding_README.md` (line 6): "Almost no one checks this mechanically", withdrawn, with
+  statcheck (Nuijten et al., 2016), which recomputes reported p-values, and Deterministic Integrity
+  Gates (Nam, Jeong, Kim, arXiv 2606.09500, 2026-06-08), which reconciles a manuscript's numbers against
+  locked analysis tables, credited, as
+  `papers/closed-model-frontier/NOTE_prior_art_credit_2026_09_29.md` names them.
+  `styxx/confound_audit.py` (line 4): "should answer but almost none do", withdrawn.
+  `docs/cvp/CVP-1.0-specification.md` (lines 92 and 98): a component "typically has no principled way to
+  ask" and "CVP closes this gap", now "may need a principled way to ask" and "CVP is one way to carry
+  that signal; whether other protocols carry one was not surveyed." Line counts and numbers stay.
+- `tests/test_leaderboard_no_priority_claim.py`, new: the printed Baseline-019 row says it passed,
+  4/4; the Baseline-008, -014, -016 and -019 rows carry no ordinal claim; the root and packaged
+  leaderboards are the same bytes, which only a manual copy kept in step before, and a mismatch names
+  the copy command; step 3 says to copy; the critique detector's comments in `styxx/__init__.py` carry
+  no ordinal. Five of its six tests fail on 566f7769.
+  `tests/test_unpriced_priority_sentences_withdrawn.py`, new: the guardrail notes, including the three
+  `prior_art_context` strings and their citations, and a scan of `styxx/guardrail/` that finds all 22
+  withdrawn counts at 566f7769 and none now, with nearby rewordings checked to register; the 29
+  withdrawn field-lacks, gap and only-one phrases stay out and their replacements stay in; a
+  case-insensitive gap vocabulary finds nothing in the seven files above; the drift docstrings call no
+  baseline the only one. Seven of its nine tests fail on 566f7769.
+- Kept, because each ranks the lab's work only against its own runs or records its own history and says
+  nothing about anyone else's: Baseline-009's notes on the order the lab ran its own submissions (which
+  says which version of the bars scored it), Baseline-011's count within one session, the count of the
+  lab's own failed baselines before Baseline-019 in `styxx/compliance/eu_ai_act.py` and
+  `styxx/compliance/nist_ai_rmf.py`, the confirmations of the lab's own predictions on its own
+  instruments (`styxx/guardrail/refusal.py` line 32, `calibrated_weights_sycophancy_v0.py` line 253),
+  where the lab identified its own failure mode (`calibrated_weights_overconfidence_v0.py` line 241),
+  and orderings inside the package's own history (`styxx/__init__.py` near the `recover` import,
+  `styxx/eval.py`, `styxx/gates.py`, `styxx/watch.py`, `styxx/cognometrics.py`, `styxx/analytics.py`
+  line 150, `styxx/hooks.py` line 27). Also kept, for their own reasons: the invitation to external
+  submitters (`LEADERBOARD.md` line 109), which is not a claim; `styxx/confound_audit.py` line 9 ("the
+  only way you can answer it cleanly") is a claim about method, a decorrelated corpus, and ranks no
+  one's tool; `styxx/audit.py` line 303 calls web retrieval "the one signal" among the package's levers
+  that catches a stable false belief, and the retrieval model it names is someone else's;
+  `docs/research/cognitive-metrology-charter.md` line 424 says what named frameworks (the NIST AI RMF
+  and the EU AI Act among them) do not specify, which a reader can check against them.
+- Not changed: the "to date" superlatives in the Baseline-011 and Baseline-016 rows, which later rows of
+  the same table supersede. Baseline-007's row also contradicted them when each was written (0bb61786,
+  f828b168): its D1 and D2 AUCs, 0.864 and 0.922, are above Baseline-011's 0.811 and 0.897 and
+  Baseline-016's 0.816 and 0.907, and its length deltas, 0.074 on D1 and 0.117 on D2 (the second from
+  its `submission.json`), above Baseline-011's 0.022 and 0.093 and Baseline-016's 0.026 and 0.103. They
+  rank rows within the table and claim no priority over anyone else's work, so they are left for the
+  operator rather than withdrawn here. Released `CHANGELOG.md` entries are not edited: [6.8.0], [6.7.0],
+  [6.6.0], [6.5.0], [6.4.0] and [6.3.0] carry the instrument counts, [6.0.0] the only-published baseline
+  and [3.1.0a1] the missing-piece sentence. Frozen papers carry copies too and are not edited:
+  `papers/cognitive-metrology-v1.md` (lines 36, 40 and 42, the charter's preamble),
+  `papers/cognometry-manifesto.md` (line 167) and `papers/every-mind-leaves-vitals.md` (line 70). So do
+  `benchmarks/cognometry_fingerprint_atlas_v0.json` (line 319), a dated record, and
+  `scripts/osf_deposit_v6.py` (line 76), a deposit script. `submissions/` and the copies under `zenodo/`
+  and `release/` are not edited.
+
+### NOTE: the HANDOFF capsule reproduces under its minting build; a record that names no build cannot say so
+
+A measurement, with no code or test change: phase 0 of the design the operator approved on 2026-10-11 for item 3
+of step zero of the 2026-10-06 study (every diffgate record names its build and runtime).
+`papers/closed-model-frontier/NOTE_handoff_capsule_reproduces_under_its_minting_build_2026_10_11.md` records, from
+git objects, why `HANDOFF_capsule_v02_2026_08_31.capsule.html` fails `python -m styxx.capsule verify` with
+`gate.claims not reproduced` and why `papers/charon/charon.log.jsonl` line seq 95 has held `reproduced: false`
+since 2026-09-03.
+
+- **Measured.** The capsule's record reproduces on every key under `styxx/diffgate.py` at the commit the capsule
+  was committed at (`f6d469c4`), at every later change of that file up to `c10da759`, and under the `v7.47.0`
+  tag's file; it stops reproducing at `4c90d9cf`, which is not an ancestor of that tag, and does not reproduce at
+  the head. One field moved: claim 3 (`tests_pass`, UNCHECKABLE on both sides), key `why`, from `no --run command
+  supplied; the gate does not take the agent's word for test results` to the evidence leg's reason. DOGFOOD
+  reproduces at every one of those commits. The NOTE carries the bisect table (LF and CRLF sha256 of the file at
+  each commit), the two strings, the probes with their commands and outputs, and what it does not show.
+- **Read.** In substance this is instrument skew: the bytes re-running the record are not the bytes that wrote
+  it, and the sealed inputs did not move. The verifier cannot say so from the record, which has eleven keys and
+  names no build; the payload's pin names a version, and one version string has named two different
+  `diffgate.py` files (the tag's, which reproduces, and the log writer's, which does not).
+- **The decision it records** (the operator's, 2026-10-11, O3 of that design): HANDOFF stays an advisory in the
+  verifier and its classification lives in the NOTE. Once the verifier compares a record's identity apart from
+  its content (phase 1), a record that names no build and does not reproduce gets the same problem line plus an
+  advisory that the failure cannot be told apart from instrument skew or an edit from the record alone, never a
+  SKEW problem, which would move line 95 and fail the stranger's ferry-log step. The same decisions keep
+  `"diffgate": "v0"` as the format key with `build` and `runtime` keys beside it (O1) and leave `sys.version`
+  out of sealed records and charon lines (O9); none of that code is in this change.
+- **Not touched.** The capsule, DOGFOOD, the charon log (no line rewritten or appended), every module and test.
+  `verify` says today what it said at 7.49.0, and HANDOFF still exits 1.
+
+### styxx 7.49.0 on Zenodo, as the next version of the software record
+
+styxx 7.49.0 is deposited on Zenodo as **10.5281/zenodo.23221755**, a new version of the styxx software
+concept record **10.5281/zenodo.19758618**, made from 7.48.1's record (10.5281/zenodo.23200977). Zenodo
+recorded it at 2026-10-07T19:47:39Z (15:47 at UTC-4), and the concept DOI now resolves to it. The record
+holds three files: the v7.49.0 tag's tree as a zip (commit c6e00da0;
+`git -c core.autocrlf=false archive --format=zip --prefix=styxx-7.49.0/ v7.49.0` reproduces it, md5
+b6f174e73d8b83182edf0f2b5e4745d0) and the wheel and sdist PyPI serves for 7.49.0. Its related identifiers
+link 7.48.1 (isNewVersionOf), advisory GHSA-3g8h-qcfm-25xw (isDocumentedBy), the Cognometric Fingerprint
+Specification v1.0 (10.5281/zenodo.19746215, isSupplementTo), the Fathom research series
+(10.5281/zenodo.19326174, isPartOf), the GitHub release, the PyPI page and the tagged tree. Nothing merged
+after the tag is in it.
+
+- `release/`: the draft receipt and the deposit receipt (`zenodo-draft-receipt-software-v7.49.0.json`,
+  `zenodo-deposit-receipt-software-v7.49.0.json`), the metadata as sent and as published
+  (`zenodo-metadata-software-v7.49.0.json`, `zenodo-metadata-software-v7.49.0-as-published.json`), and
+  the public record as read back after the publish (`zenodo-record-software-v7.49.0-readback.json`).
+- `scripts/zenodo_deposit_software_v7_49_0.py` makes the draft and cannot publish it.
+  `scripts/zenodo_publish_software_v7_49_0.py` publishes only the draft the draft receipt names, after
+  re-reading it from Zenodo's side, and then reads the record back. Both are adapted from 7.48.1's; the
+  publish script also records a doi.org redirect to Zenodo's DOI page as such
+  (`points_at_zenodo_doi_page`). The two scripts' git blobs have the sha256 the deposit receipt pins.
+- `release/NOTE_zenodo_software_v7_49_0_provenance.md` says what the receipts and logs show and what they
+  do not. They do not record who ran either script or who authorized the publish, which was recorded 22
+  seconds after the draft receipt was written. Just after the publish, doi.org redirected the DOI to
+  `zenodo.org/doi/…` rather than straight to the record. The record's description lists eleven stale or
+  wrong lines in the deposited tree, and the note names them by topic; this entry's change updates one of
+  them, `zenodo/MANIFEST.json` naming 7.48.1 as the latest version.
+- `zenodo/MANIFEST.json`: the 19758618 entry names 7.49.0 as the latest version, a new entry records
+  10.5281/zenodo.23221755, and the 23200977 entry says it was superseded. No `cited_in` line moves.
+- Not changed: `CITATION.cff` and `README.md`, because no sentence in them became false. `CITATION.cff`
+  line 34 names 7.48.0's version DOI beside the concept DOI, which is still true of 7.48.0; whether it
+  should name 7.49.0's is the operator's call. `zenodo/README.md` still describes the 7.48.0 flow only.
+
+## [7.49.0] — 2026-10-07 — security repair: `capsule verify` passed v0.1 capsules whose certificate was edited to say what their bytes do not, and now compares the whole certificate; the diff gate withholds verdicts its known defects can make wrong
+
+A minor release: a security repair to how `python -m styxx.capsule verify` checks a v0.1 OATH
+capsule, the diff gate's PATH-2a overlay, the GitHub Action's new default, and what else merged on
+`main` after 7.48.1. Upgrade with `pip install -U styxx==7.49.0`. For anyone who verifies capsules
+made by someone else, upgrading is the fix. The entries headed `[Unreleased]` until this cut are
+kept whole below, in the order this file carried them; entries written at this cut say so in their
+opening line.
+
+**Security: capsule verification (GHSA-3g8h-qcfm-25xw)**
+- Layer 2 of a v0.1 capsule, `python -m styxx.capsule verify`, re-runs `certify` on the embedded
+  document and receipts. Before this release it checked the document and receipt hashes and
+  compared only the verdict (from 7.48.0 by class, its `, N uncovered` suffix stripped), the counts
+  and the status of each ledger row the certificate carries, and it read the payload by text
+  without checking the page around it, so a
+  capsule whose certificate was edited to say what its bytes do not verified. Run at this cut from
+  the v7.47.0, v7.48.0 and v7.48.1 tag trees, each over capsules it minted itself: a certificate
+  edited to report 0 uncovered (the D1 forgery), a deleted ledger row, a row's `receipt_ref`
+  pointed at another receipt, a row's epistemics flag flipped, and a genuine payload hidden in an
+  HTML comment ahead of one whose document reads otherwise all verify under 7.48.0 and 7.48.1.
+  7.47.0's certify writes no uncovered band, so D1 has nothing to edit in its own capsules; 7.47.0
+  verifies the other four, and verifies D1 applied to a capsule a later styxx minted, whose honest
+  form it fails. 7.49.0 fails every one of them. Affected: 7.47.0, 7.48.0 and 7.48.1.
+- Not closed, by the operator's decision: 7.49.0 still accepts the page every styxx rendered before
+  it, since honest capsules carry it. Around that page, the D1 forgery posed as older than the
+  uncovered band (the band fields and the receipt binding deleted, another issuer's hash) exits 0,
+  and 7.49.0 prints the installed verifier's verdict beside the embedded one, six NOT CHECKED lines
+  and three advisories, one naming the number nothing checked and one saying every styxx below
+  7.49.0 passes forgeries 7.49.0 fails. Around the page 7.49.0 mints, the same pose fails. The older
+  page tells its reader to pip install the payload's `verifier.pip`, which the minter chooses, and
+  7.47.0, 7.48.0 and 7.48.1 each pass this pose around either page.
+- Until you can upgrade: an exit 0 from 7.47.0, 7.48.0 or 7.48.1 says only that the payload it read,
+  which need not be the one a browser draws, carries bytes matching its certificate's hashes, and
+  that the verdict (by class in 7.48.0 and 7.48.1), the counts and the status of each row the
+  certificate carries reproduce. To rely on a document's numbers, certify the document and receipts
+  you mean to rely on yourself (`python -m styxx.certify DOC RECEIPTS...`) and read that
+  certificate, not the capsule's or its page.
+
+**For users of the diff gate** (`python -m styxx.diffgate`, `gate_diff_text`, `gate_diff`, the
+commit-msg and agent hooks)
+- PATH-2a: where the #97, #121 or #101 mechanism can have made a VERIFIED or CONTRADICTED verdict
+  wrong, the claim is now UNCHECKABLE, and its reason names the verdict withheld, the defect and the
+  reading without the overlay. The overlay never adds an accusation and never makes a verdict
+  VERIFIED; the three defects are not repaired. On the lab's committed corpora it withholds 80 of
+  2,231 decided claims (3.6%; entry below). `--strict` fails on each new abstention, as on any
+  UNCHECKABLE.
+- A contradicted claim is printed as `[CONTRADICTED]` with its reason, not as `[LIE]`, in the demo,
+  the hooks and the bookmarklet, and the demo's closing line says how many claims the diff
+  contradicts. Records, verdicts and exit codes are unchanged.
+
+**For users of the GitHub Action** (`uses: fathom-lab/styxx@...`)
+- It reports by default. `soft-fail` defaults to `"true"`: every verdict goes in the job summary,
+  each contradicted claim is named in an annotation, and the gate's verdicts never fail the job.
+  Only an explicit `soft-fail: "false"` blocks. A workflow on `@main` has run with this default
+  since it merged; the reasons and figures are in the entry below.
+- The Action imports the `styxx` package beside its script, at the ref the workflow names, not the
+  one pip installs, so `@main` and a workflow pinned to this release's tag both run PATH-2a.
+
+**For users who verify capsules**, beyond the security repair: `verify` compares every field
+certify writes, type for type, and prints by name each field an older certificate lacks
+(`NOT CHECKED`), the fields it takes as stated by the minter, and every advisory; it escapes control
+characters in what it prints; a sweep of 600 malformed single-field mutations now ends in a
+problem, not a traceback, and in `styxx.charon` in an UNRESOLVED or not-reproduced line (two
+classes a review found still end `verify` in a traceback, so #196 stays open). A newly minted
+page shows a verdict only after its hashes match, and its install line names
+`styxx>=7.49.0`, not the minter's version. A capsule of a renamed copy now fails, and
+`capsule create` refuses some certificates older styxx issued (re-certify, then mint). All ten
+committed v0.1 capsules still verify, each with an advisory that it states a styxx below 7.49.0.
+The v0.2 and sworn pages' install lines are not repaired.
+
+**What did not change.** `styxx/certify.py`, `styxx/sworn.py` and `styxx/corpus_audit.py` are the
+files 7.48.1 shipped, so certify, sworn and corpus_audit read as they did. Outside the PATH-2a block
+and the printed label the diff gate reads as 7.48.1 did, and the path accusation stays withheld.
+Nothing in a capsule is signed.
+
+**Also in this release**
+- Priority sentences that no survey priced are withdrawn from docstrings and printed strings in the
+  package and from the docs, and the prior art is credited with dates (entry below).
+- In the repository, not the wheel: `SECURITY.md` sends reports through GitHub private
+  vulnerability reporting instead of an email address the lab cannot confirm receives mail;
+  7.48.1's Zenodo record (10.5281/zenodo.23200977); and `web/gate/README.md`'s run-book pin, held
+  to `py_side.py` by a test.
+
+**Cutting this release**
+- `styxx/_version.py` is 7.49.0 (3e8722cb), the floor the capsule page names for layer 2
+  (`_LAYER2_FLOOR` and `const FLOOR` in `styxx/capsule.py`), and `CITATION.cff` gives `version`
+  7.49.0 and `date-released` 2026-10-07 (25d35543).
+- `conformance/sworn/` was regenerated for the version stamp (3e8722cb; entry below): 15 vectors
+  took new ids, 0 moved, and no expected outcome changed.
+- `README.md`, which becomes the PyPI page, was audited at this cut against the tree it ships with.
+  Its 89 tag-pinned links now name v7.49.0 instead of v7.48.0 (0a4c479e), on the same lines, so
+  `zenodo/MANIFEST.json`'s line citations hold; no other line changed.
+- `web/gate/README.md` said PATH-2a was not released; it now says 7.49.0 ships it (7a418e2b).
+
+### conformance/sworn regenerated for 7.49.0: the version stamp gave the same fifteen vectors new ids and moved no expected outcome
+
+**`conformance/sworn/` (seven files) and `styxx/_version.py`; commit 3e8722cb. Written at this cut
+from that commit.**
+
+- **Why.** The verdict-receipt digest covers `verifier.styxx_version`, so bumping
+  `styxx/_version.py` turns C7, `test_the_committed_set_regenerates_to_its_own_digest`, red, as at
+  7.48.0 and 7.48.1.
+- **The set reproduced before anything was regenerated.** In the release worktree (win32, CPython
+  3.12.10, a CRLF checkout under `core.autocrlf=true`; the set's directory is `-text`), at
+  `origin/main` d390ddcb with the version still 7.48.1, `gen_vectors.py --check` regenerated the
+  committed digest `8c0a58b2…` and printed "CHECK OK".
+- **What moved.** The in-place run after the bump found 0 moved vectors, 15 dropped and 15 added,
+  all in mode `receipt_check` (`cli` 1, `gaming` 7, `receipt_v1` 4, `rules` 3), from the same tests
+  as at 7.48.1. Each dropped vector equals an added one in every field once their receipt blobs are
+  compared without `verifier.styxx_version` and `digest`, and the 15 blobs out equal the 15 in as
+  multisets under that comparison. `observer.json` moved 15 rows to the new ids, unchanged as a
+  multiset. In `index.json` only the four family digests, the blobs digest, `set_sha256` and
+  `provenance.styxx_version` changed. Still 3620 vectors, 20 families and 3981 blobs. Afterwards
+  `--check` reproduces `4138dabc…` and `--replay` passes 3620 of 3620; `tests/test_sworn*.py` with
+  the differential, challenge and capsule-sworn tests give 1237 passed and 1 skipped.
+- **What it does not say:** that CI passes on the regenerated set (not observed here), or that the
+  set is more correct than it was. No committed receipt, certificate, sworn document, capsule or
+  charon log was touched.
+
+### `capsule verify` compares the whole certificate and the page, and a minted page shows no verdict it has not checked (#190 to #197)
+
+On 2026-10-05 a check of the lab's own published v0.1 capsule found that both verification layers
+could be satisfied by a capsule whose certificate said something its bytes do not. Four rounds of
+review of the repair found more of the same kind. All of it is repaired here except what is marked
+not repaired below: chiefly, the page every styxx rendered before this change still tells its
+reader to install the styxx its minter states, and around that page a forged certificate posing
+as older than the uncovered band still verifies.
+
+- Layer 2 (`python -m styxx.capsule verify`) re-ran `certify_doc` on the embedded bytes but
+  compared only the verdict class (the `, N uncovered` suffix stripped), the counts, and the status
+  of each embedded ledger row, one way. A certificate edited to report 0 uncovered, a deleted ledger
+  row, a repointed `receipt_ref`, rows marked obligated and a rewritten epistemics summary all
+  verified like the genuine capsule. It now compares every field `certify_doc` writes, type for
+  type, so `30.0`, `false` and a row on line `true` no longer pass for `30`, `0` and line 1: the
+  verdict string, the counts, the uncovered band, the epistemics summary, `receipts_sha256`, the
+  receipt-binding digests, and the ledger, `ungrounded` and `abstained` in both directions, in
+  order, every field of every row. Receipts are re-read in the order the certificate lists them,
+  since `receipt_ref` names the earliest read.
+- The fields the earliest certify (9ed6f3b5, 2026-06-10) already wrote must be present whoever
+  issued the certificate: `oath`, `prereg`, `document`, `verifier_sha256`, `ungrounded` and
+  `abstained`, and `status`, `receipt_ref`, `value`, `decimals` and `context` in every ledger and
+  `ungrounded` row. With the issuer's hash moved, deleting `status` from the accused rows used to
+  verify with a NOT CHECKED line, while both pages painted those numbers verified. A row field
+  some rows carry and others lack, where the installed verifier writes it in all of them, fails.
+  A row list with a field NOT CHECKED no longer reads "every field". `ungrounded` must be the
+  ledger's UNGROUNDED rows, copied, as every certify writes it (all 253 committed certificates
+  carry it so: 213 `*.certificate.json` files, 30 `CERT_*.json` files and 10 capsules): deleting `col` and `epistemics` from those copies while the ledger carries both
+  used to verify with two NOT CHECKED lines. `binding_context`, written on every table row since
+  7e70cb4e (2026-06-10), fails where it is absent from a certificate its own fields date later.
+- The page around the payload must now be the page a styxx renders for exactly that payload: the
+  current page, or the one every styxx rendered before this change, kept verbatim in
+  `styxx/_capsule_page_v01_legacy.py` (all ten committed v0.1 capsules carry it). Layer 2 found the
+  payload by text, so a genuine payload hidden in an HTML comment was verified while the browser
+  drew a forged one placed after it, and the output was the genuine capsule's. An edited page now
+  fails. The current page is rendered only by `capsule create`, which refuses some certificates
+  verify would pass with fields NOT CHECKED (below), so around that page each such refusal is a
+  failure: no styxx mints it around such a certificate. A certificate posing as older than the
+  uncovered band used to verify around it while the page painted a green OATH-HELD over a number
+  nothing checked.
+- For the older page, layer 2 re-derives what its script draws on the script's own split (line
+  feeds only, a leading BOM dropped, `col` read as a UTF-16 index, the token's earliest occurrence
+  on the line as fallback) and compares it with the certificate band for band (line, offset,
+  token, kind). A band the certificate does not put there fails the capsule, row by row, with its
+  cause: a line break certify splits at and the script does not, an astral character, a BOM, a
+  U+2212 minus, the fallback, or a band drawn across another. A certificate band the script leaves
+  undrawn fails nothing: the page shows that number plain and paints nothing false, and `verify`
+  prints an advisory naming each such number, its kind and its cause. A certificate band the
+  script draws twice (a second row of that token and kind falls back onto it, one span nested in
+  another of the same kind, and that row's own number is left plain) is that band, and the second
+  row is such an omission; the advisory says the band is drawn twice. The capsule also fails where
+  the volunteered-share card would contradict the rows (a certificate with obligated rows and no
+  `epistemics_summary`), and a document holding that script's band markers, U+0001 to U+0003, or a
+  receipt name holding markup, fails outright. The page's own script, run under node, agrees with
+  this on every honest older page tried, a nested span read as a span: 410 from the third review
+  (50 minted by 7.47.0 and 7.48.1 over the lab's documents, all of which verify with an omission
+  advisory; and 360 over random documents, of which 69 draw every band, 264 verify with an
+  omission advisory and 27 fail), 300 minted by 7.48.1 over random documents in the fourth (100,
+  174 and 26), and the 209 below. Until the fifth round a band drawn twice failed as one the
+  certificate does not put there (22 of those 710 honest pages, and one of the 209), and the node
+  count that said it agreed read a nested span as markup, so a band drawn twice counted as false
+  on both sides.
+- A field the installed certify writes and the certificate lacks is printed `NOT CHECKED` by name,
+  with the value the installed verifier finds and the day certify began writing it, unless the
+  certificate shows it is not that old: it carries a field certify began writing later (per-row
+  `col` on 2026-08-24, per-row `epistemics` and then `epistemics_summary` on 2026-08-30, the
+  uncovered band on 2026-09-01, `receipt_binding` on 2026-09-05; all 253 committed certificates
+  follow that order), or it names the installed `certify.py` as its issuer. Then the missing field
+  fails. A certificate that predates the band is compared by verdict class, and the live suffix and
+  the live uncovered spans are printed. A field no styxx writes fails at any depth: in the
+  certificate, in the receipt binding and its rows, and in the payload's document, receipts and
+  verifier.
+- The v0.1 page printed the payload's free-text `verifier.pip` as the command that installs
+  layer 2. In a v0.1 capsule it must now be `styxx==` and the stated version, and the page shows
+  neither: its install line names a floor written into its template, `pip install "styxx>=7.49.0"`,
+  the next minor release, which will carry this repair (a test fails a release cut below it). A stated
+  version can name a styxx that passes forged certificates. `verify` advises when a capsule states
+  a version below the floor. Until `styxx/_version.py` says 7.49.0, every capsule this code mints
+  states 7.48.1 and so carries that advisory against the code that minted it, and its page names a
+  floor PyPI does not yet serve: this change ships with the 7.49.0 bump, not ahead of it.
+- **Not repaired: the older page names the minter's version, and a pose verifies around it.** This
+  is unchanged here and waits on the operator. The floor is written only into the page this styxx
+  renders. The page every styxx rendered before it still tells its reader to `pip install styxx==`
+  the version its minter states; layer 2 accepts that page for any payload, since honest capsules
+  carry it, so a forger can choose it. The D1 forgery posed as older than the uncovered band (the
+  verdict's suffix, the `uncovered` fields and `receipt_binding` removed, another issuer's hash,
+  stated version 7.48.0, so the page says `pip install styxx==7.48.0`) exits 0 around that page:
+  PyPI 7.48.0 and 7.48.1 print three lines (the capsule, its verdict, VERIFIED), and this change
+  prints the installed verifier's verdict beside the embedded one, six NOT CHECKED lines and three
+  advisories. Around the current page the same pose fails. pip still
+  installs a yanked release pinned exactly, so a yank would not stop that install. `verify` says,
+  for every capsule carrying the older page, that its install line is the minter's stated version,
+  that every styxx below 7.49.0 passes forgeries this one fails, and to check with
+  `styxx>=7.49.0`. A reader who follows the page's own line is not protected, and a reader of this
+  `verify` who does not read its NOT CHECKED lines is not either. Updating GHSA-h5xv-4344-f62r or
+  opening an advisory, shipping this comparison in a 7.48.x release, or failing the older page
+  wherever the verdict is compared by class only (which would fail honest capsules of that age) is
+  the operator's decision.
+- **Not repaired: the v0.2 and sworn pages' install lines.** The v0.2 (agent-handoff) page still
+  prints `pip install` and the payload's free-text `verifier.pip`, and the sworn page names it as
+  what to install before layer 2; `verify` checks neither (a v0.2 or sworn capsule whose
+  `verifier.pip` names another package verifies here). #195 and this change cover v0.1 only.
+- The mint time, the minting styxx version, `verifier_sha256` and the receipt binding's repository
+  head and paths are printed as stated by the minter and never fail on their values; their form
+  must be one `create_capsule` and certify write: a real UTC time, 64 lowercase hex digits copied
+  into `payload.verifier.sha256`, a relative POSIX path inside the repository (with no `..`, drive
+  or control character; it need not end in the receipt's name, since certify writes the path of the
+  file a receipt resolves to, through a symlink or an 8.3 short name), a note in one of the forms
+  certify writes, where it writes it (the reason after `no repository at mint: ` is the minter's
+  free text, printed as stated). A rewritten mint time or version is printed, not caught. One
+  repository fact is a function of the bytes and is compared: a receipt marked committed must name
+  the git blob of its embedded bytes (as they are, or with LF or CRLF line ends). A certificate
+  certified over edited receipt bytes and given an honest repository mint's head, paths and blobs
+  used to verify with the honest mint's output. Each blob is printed in the stated line.
+- `verify` printed strings a capsule's minter chose (names, the verdict, the issuer's hash, binding
+  paths) as they came, so terminal escape sequences in them could rub the NOT CHECKED lines or the
+  failure list off the reader's screen while stdout still held them. Every line it prints, for v0.1,
+  v0.2 and sworn capsules, now shows control characters, line and paragraph separators and
+  bidirectional overrides as escapes.
+- What exit 0 means, as an erratum to the v0.1 spec (which says layer 2 proves the embedded
+  certificate is exactly what the verifier produces): every field `certify_doc` writes that the
+  certificate carries reproduces, and the page is a page a styxx renders for the payload; a field
+  an older certificate lacks is listed as NOT CHECKED instead. A consequence: if a later certify
+  rewords a constant it writes (`oath` and `prereg`, unchanged since 2026-06-10; the
+  `uncovered_policy` text, unchanged since 2026-09-01), every capsule carrying the old wording fails
+  until it is re-minted.
+- The v0.1 branch of the command never printed the advisory `verify_capsule` computed. It now
+  prints every advisory, `NOT CHECKED` field and stated field, and its `VERIFIED` line names what
+  was compared.
+- Layer 2 compares `certificate.document`, the file name certify wrote, with the name the capsule
+  gives its document, so a capsule of a renamed copy, which 7.48.0 and 7.48.1 mint and verify, now
+  fails. `verify` says so (a renamed copy: mint from a file named as certified, or re-certify it
+  under the new name), and `capsule create` refuses such a file before minting, naming both names,
+  instead of blaming the ledger schema.
+- `capsule create` re-runs layer 2 on what it wrote, and now also refuses a certificate whose rows
+  lack a field the page draws its bands from (`col`, `epistemics`), which lacks the
+  `epistemics_summary` the page draws its volunteered share from, or whose verdict string is not
+  the installed verifier's. Of the 228 committed certificates whose document and receipts resolve
+  (204 `*.certificate.json` files and 24 `CERT_*.json` files), 7.48.1 mints 21: 8 still mint; 11
+  whose rows lack `epistemics` and 2 whose rows carry it without an `epistemics_summary` (issued
+  in the 26 minutes between those changes on 2026-08-30) are now refused (re-certify, then mint).
+  The 207 it refuses are still refused (all 24 `CERT_*.json` among them).
+  certify's own binding-failed block still mints, with its digests NOT CHECKED.
+- The re-run writing embedded files where a capsule's names point is not repaired here: 7.48.1
+  shipped that repair (GHSA-h5xv-4344-f62r), and this change keeps its bare-name rule and its
+  messages as released. New here: a name the system cannot hold, bytes the certifier cannot read,
+  a capsule file that is not UTF-8, a v0.1 payload relabelled v0.2, a payload that is not a JSON
+  object, a receipt binding row whose name is not a string, and receipts, a certificate or a
+  verifier that are not what create writes now fail with a problem instead of a traceback, in
+  `verify`, and give an UNRESOLVED or not-reproduced line in `styxx.charon` instead of one. A sweep
+  of 600 such single-field mutations under both pages finds no traceback in either. Not repaired
+  here: two classes the fourth review found still end `verify` in a traceback, exiting 1, so this
+  change does not close #196: a stated `styxx_version` of thousands of digits, and an `ungrounded` row that is a
+  list.
+- Layer 1: the minted page carried the verdict as the badge's static text, so one doctored byte
+  showed the TAMPERED banner under a badge still reading OATH-HELD, and a page whose script never
+  ran read OATH-HELD forever. A newly minted page's badge starts as `checking…`; only the script
+  writes the verdict, after every hash matched; a mismatch writes TAMPERED on the badge and draws
+  nothing from the certificate; a noscript block, a WebCrypto check and a timeout say the page did
+  not check and point to layer 2. Its script also drew bands where the certificate puts none: it
+  split lines only at line feeds (certify splits as `str.splitlines`, form feed included), read
+  `col` as a UTF-16 index and fell back to the token's earliest occurrence on the line, and built
+  bands from the characters U+0001 to U+0003, so those characters in a document opened one. It now
+  splits and counts as certify does, builds each band as an element from text, and shows no verdict
+  and no bands when a row is not where its ledger says or carries no band it can read (no status,
+  an unknown one, a verified row with no obligation flag). Without an `epistemics_summary` its
+  volunteered-share card reads a dash, not 100%. Committed capsules keep the page they were minted
+  with.
+
+**Compatibility.** All ten committed v0.1 capsules still verify, and none was edited; each now also
+prints an advisory that it states a styxx below 7.49.0 and that its page's install line is that
+stated version. Honest capsules styxx 7.47.0 mints (certify, then create) over the documents and
+receipts of 209 committed certificates: 7.48.1 verifies all 209, and so does this change. 25 of
+them print an advisory naming the numbers their page shows with no band, most of them written
+with a U+2212 minus; in one (FINDING_p1_third_quarantine_2026_08_08) the script draws an abstained
+-45 twice and leaves the second, written with U+2212, plain. Before the fifth review round this
+change failed that one. A byte-order mark, CRLF or CR-only line ends, and line feeds added after
+the page or the last one removed, are transport and verify; until that round a trailing newline
+added or removed failed as an edited page. What 7.48.1 verifies and this change fails: a capsule
+whose page was edited; a capsule of a renamed copy; a capsule whose older page draws a band the
+certificate does not put there, or whose volunteered-share card contradicts its rows (two
+committed certificates have that shape, and 7.48.1 mints both; no committed capsule does); a
+capsule around the current page that carries a certificate `create` refuses (no release has
+rendered that page); a capsule minted under a Python whose Unicode database differs from the
+verifier's, over a document holding a character the two read differently, where only the
+uncovered band moves (where the counts move, 7.48.1 fails it too; below); and every forgery named
+above.
+
+The uncovered band, now compared, and the ledger depend on the Unicode database of the Python that
+runs certify, since it finds numbers with `\d` and `\w`. A document holding a character one
+database assigns and the other does not can certify differently under each: the fourth review
+minted Sunuwar digits (Unicode 16.0) with 7.48.1 under Python 3.12, where they are unassigned and
+the capsule reads `OATH-HELD`, and this change failed it under Python 3.14, where they are digits
+and one is uncovered; 7.48.1, which compares the verdict by class only, passes it there. Where the
+verifier's database is the older one, `verify` now names the characters it leaves unassigned and
+its Unicode and Python versions in an advisory beside the failure; where it is the newer one it
+cannot tell, and says nothing more.
+
+What neither layer checks, by design: nothing in a capsule is signed, so anyone can mint an honest
+capsule over other text; the repository head and paths a binding names are stated, not checked,
+since a capsule carries no repository; and a certificate stripped of every field certify wrote
+after 2026-08-30, carrying another issuer's hash, has the shape of one issued that week, so around
+the older page it verifies with those fields NOT CHECKED and the live verdict printed beside its
+own (around the current page it fails).
+
+### web/gate/README.md: the run book's pin, measured at the head, and held to it by a test
+
+Step zero, item 6, of the 2026-10-06 study asked that `web/gate/README.md` name the committed bookmarklet's real
+sha256 and the real count of pinned pairs. Measured at `origin/main` 3ea3cac7: both already were.
+`bookmarklet.min.js` hashes to `6bf6121a…` (53,371 characters) and `bookmarklet.href.txt` to `5498fed7…` (53,382), as
+the README says and `test_the_shipped_bookmarklet_is_the_build_the_readme_names` asserts; `node check_pairs.js` reads
+190 pinned pairs in seven files, and `path2a_pairs.json` pins 136, as the README says. What was not true:
+
+- The differential's run book said `py_side.py` refuses to run unless `styxx/diffgate.py` hashes to `cb99a685…`.
+  Its pin is the file the README names at its top (`4cded2e3…` when this was measured, `09867056…` after #201); the line now says so, and the line above it no
+  longer says the differential runs on 7.48.0's file (`py_side.py` refuses that file).
+- The 2026-09-18 result said the `.gitignore` "names these five as exceptions". That was true then; it names eight
+  now, and the sentence says both.
+
+`tests/test_port_is_current.py` now holds the run book's pin to `py_side.py`'s `PINNED`, and the two pinned-pair
+counts to the files (`check_pairs.js`'s count was once stale, 153 named while 180 were read). The pin test fails on
+`origin/main`'s README and passes here; the count tests pass on both. No code changed.
+
+### CONTRADICTED is printed as CONTRADICTED, with its reason, not as LIE
+
+The demo, the bookmarklet and the hooks printed a CONTRADICTED verdict as `[LIE]`, and the demo closed with
+"this summary would fail your CI with each lie named". A CONTRADICTED verdict says the diff does not show what a
+template read in a sentence; it says nothing about why the sentence was written, and the kind that accuses most often
+here, `only_touches`, was measured at 0.25 after its partial repair (README). Step zero, item 2, of the 2026-10-06
+study. Each surface now prints the verdict's own name and the reason beside it; nothing reads differently.
+
+- **Demo** (`python -m styxx.diffgate --demo`). Before: `[LIE] tests_added          diff adds 1 test functions, claim
+  says 3` and `verdict: FAIL — this summary would fail your CI with each lie named.` After: `[CONTRADICTED]
+  tests_added          diff adds 1 test functions, claim says 3` and `verdict: FAIL — 3 claim(s) CONTRADICTED by the
+  diff, each with its reason above.` The README's copy of that output follows it.
+- **Bookmarklet** (`web/gate/bookmarklet_ui.js`). The panel's line for a contradicted claim reads `[CONTRADICTED] kind
+  reason` instead of `[LIE] kind reason`. Rebuilt with terser 5.46.0: `bookmarklet.min.js` sha256 `5843f53d…`, 53,380
+  characters (was `6bf6121a…`, 53,371), named in `web/gate/README.md`.
+- **Hooks** (`styxx.diffgate_hook` and `integrations/git/commit-msg`, the Claude Code / Codex / Gemini CLI
+  `pretool.py`, Cursor's `before_shell.py`). Each claim line reads `[CONTRADICTED] kind reason` instead of `[LIE] kind
+  reason`; `[ok ]` and `[ ? ]` are unchanged, and so are the exit codes and the BLOCKED / FAIL lines. The six
+  integration READMEs quote the new lines.
+- **The Action** already printed `❌ CONTRADICTED` with the reason in the job summary and in its `::error::`
+  annotation, and its output is unchanged. Its `action.yml` description said "with the lie named"; it now says the
+  claim is printed as CONTRADICTED with its reason.
+- **Pins.** The edit is outside the PATH-2a block, so the reader the PATH-2a tests rebuild by cutting the block out
+  is no longer 7.48.0's `9b620e00…`: `tests/_p2a_ref.py` pins it at `68873068…` (that file with the demo's label),
+  with the reason in a comment. The whole file is `09867056…` (LF), named in `web/gate/differential/py_side.py`,
+  `web/gate/diffgate.js` and `web/gate/README.md`. The PATH-2a modules re-ran every differential against the new
+  reader, and the withholding relation holds; no pinned verdict moved.
+- **Tests.** `tests/test_contradicted_label.py` holds the demo's lines and closing sentence, the absence of a LIE
+  label from every surface that prints a verdict (the shipped bookmarklet included) and from the documents that quote
+  them; the five hook test modules assert `[CONTRADICTED]` where they asserted `[LIE]`. On `origin/main` the new module
+  fails (the demo, the six surfaces and the eight documents carry the label) and it passes here.
+
+### the GitHub Action reports by default; blocking is opt-in with `soft-fail: "false"`
+
+**This changes behaviour for anyone who relied on the default.** `action.yml`'s `soft-fail` input
+defaulted to `"false"`, so a repository that added `uses: fathom-lab/styxx@main` got a check that
+failed on every contradicted claim. It now defaults to `"true"`: the Action writes every verdict to
+the job summary, names each contradicted claim in an annotation, and passes. To keep a blocking
+check, set the input explicitly:
+
+```yaml
+- uses: fathom-lab/styxx@main
+  with:
+    soft-fail: "false"
+```
+
+**How the value is read.** Only an explicit `"false"` blocks. `diffgate_action.py` compares the
+value case-insensitively with surrounding whitespace stripped, so `"false"` and `"False "` block and
+`"true"`, `" true"` and `"TRUE"` report. An unset `STYXX_SOFT_FAIL` reads as `"true"`, the input's
+default, so the default is the same when the script runs outside `action.yml`. Every other value,
+the empty string included, reports as `"true"` does, and the script prints a warning naming the
+value it did not recognise. Before this change every value but `true` in some casing blocked, so
+`" true"`, `"yes"`, `"0"` and the empty string blocked; they now report, the last three with that
+warning. In report mode the gate's verdicts never fail the job; an install or runtime error still
+can. `strict: true` still makes an UNCHECKABLE claim a failure, and the job fails on it only with
+`soft-fail: "false"`.
+
+This repository's own `.github/workflows/diffgate.yml` already sets `soft-fail: "false"` (and
+`strict: "false"`) explicitly on its `uses: ./` step, so the lab's own check keeps blocking.
+`tests/test_diffgate_action.py` finds that step by its own `uses: ./` line, not by a comment that
+mentions it, and fails if the step stops setting `soft-fail: "false"`. Other tests there pin the
+input's default, the script's fallback when the variable is unset, and how it reads `""`,
+`" true"`, `"TRUE"`, `"yes"`, `"0"`, `"False "` and `"false"`.
+
+**Why.** No kind of accusation the instrument still makes has been measured clearing the 0.95
+precision floor the lab set for accusing, and a check that fails someone else's pull request by
+default should already have cleared it. What the Action runs: `python <action path>/diffgate_action.py`
+imports the `styxx` package beside the script, at the ref the workflow names, not the one pip
+installs (`NOTE_path2a_sixth_pass_2026_09_30.md`, I-1). Its reader is `styxx/diffgate.py` at sha256
+`9b620e00…`, the file in the `v7.48.0` and `v7.48.1` tags. At `@main` that reader runs under the
+PATH-2a overlay (the whole file is sha256 `4cded2e3…`), which can move a VERIFIED or CONTRADICTED
+verdict to UNCHECKABLE and never adds an accusation. The figures, every file under
+`papers/closed-model-frontier/`:
+
+- **Path claims no longer accuse.** `file_created`, `file_deleted` and `file_touched` are reported
+  UNCHECKABLE (`WITHHOLD_PATH_ACCUSATION = True` in `styxx/diffgate.py`).
+  - **EXTERNAL-1** (2026-08-31): a blind three-seat panel upheld 23 of 100 sampled accusations,
+    precision **0.23**, against a preregistered floor of **0.95**, over 71,016 eligible
+    agent-authored pull requests from AIDev
+    (`RESULT_external1_the_gate_fails_in_the_wild_2026_08_31.md`; receipts
+    `external1_adjudication.json` for the 23 of 100 and `external1_summary.json` for the 71,016).
+    85 of the 100 were path claims (`file_created` 36, `file_touched` 28, `file_deleted` 21; the
+    rest `only_touches` 7, `tests_added` 6, `files_changed_count` 2), counted from
+    `external1_packet.json`, whose accusation arm is ids `E1-000` to `E1-099`
+    (`RESULT_compat2_surface_and_panel_2026_09_16.md` describes the builder's id order).
+  - **V14** (2026-09-01), the later measurement: after two repairs, a fresh blind panel upheld 16
+    of 100 held-out path accusations, precision **0.16** against the same 0.95 floor
+    (`RESULT_v14_naming_the_defects_did_not_save_it_2026_09_01.md`; receipt
+    `v14_adjudication.json`), and the accusation stayed withheld.
+- **`only_touches` still accuses, at precision 0.25.** **PATH-1** (2026-09-17) took it from 0.18
+  to **0.25**: 2 of 8 accusations correct across the 299 `only_touches` claims in BENCH-2's 568
+  reachable AIDev pull requests (`RESULT_path1_only_touches_repair_2026_09_17.md`; the eleven
+  adjudications it starts from are in `bench2_audit.json`). **SCOPE-1** (2026-09-18), the later
+  receipt, re-derived it end to end from re-fetched diffs against `9b620e00…`, the reader above: 8
+  accusations, and the 2 it would keep are exactly the two known correct
+  (`RESULT_scope1_ABANDONED_2026_09_18.md`; receipt `scope1_footprint.json`). No receipt
+  re-measures it with the PATH-2a overlay on.
+- **`tests_added`, `symbol_added` and `files_changed_count` still accuse, and no committed RESULT
+  states a precision for them.** EXTERNAL-5 checked BC-2's surviving accusations against the live
+  pull requests and says it gives no precision for the instrument (its G-E5-4), so none of its
+  figures is used here.
+
+The default can be revisited when a held-out measurement shows the accusing kinds clearing the
+floor.
+
+**What else changed with it.** `action.yml`'s description no longer says the Action exits nonzero on
+a contradicted claim; it states the default, the opt-in, and the reason with the figures above. The
+`strict` and `soft-fail` input descriptions say how the two combine and how the value is read, and
+`soft-fail`'s says that in report mode the gate's verdicts never fail the job while an install or
+runtime error still can. The job summary says which mode the run was in and gives the figures above
+with links; the UNMEASURED summary and the closing soft-fail warning name `soft-fail: "false"` as the
+way to fail the job. The README's CI snippet and its GitHub Action row say the Action reports by
+default and how the value is read, with the figures and receipts, and the row's `action.yml` link
+now points at `main` (what `@main` runs) instead of the `v7.48.0` copy; both edits stay on their
+lines, so `zenodo/MANIFEST.json`'s line citations hold. The pre-commit, Codex and Gemini CLI hook
+READMEs, which called the Action "the enforcement", now say it enforces only with
+`soft-fail: "false"`.
+
+### the security contact was an email address the lab cannot confirm receives mail; reports now go through GitHub
+
+**Security.** `SECURITY.md` told reporters to email an address in two places: the reporting section
+and the last step of *Verifying a release*. The address's domain has no mail-exchange (MX) record
+and serves a parked page, so the lab cannot confirm that mail sent there arrived. GitHub private
+vulnerability reporting was enabled for `fathom-lab/styxx` on 2026-10-06, and both places now send
+reporters to <https://github.com/fathom-lab/styxx/security/advisories/new>. The file no longer names
+the address, and asks anyone who wrote to it to send the report again through GitHub private
+reporting. The offer to reply on a reporter's public key belonged to the email channel and goes
+with it; the acknowledgement and triage times are unchanged.
+
+The README's two links to the security policy pointed at the `v7.48.0` copy, which still names the
+old address; they now point at `main`. The READMEs PyPI shows for 7.48.0 and 7.48.1 keep their tag
+links, and the `SECURITY.md` inside those tags is unchanged, until the next release.
+
+### styxx 7.48.1 on Zenodo, as the next version of the software record
+
+styxx 7.48.1 is deposited on Zenodo as **10.5281/zenodo.23200977**, a new version of the styxx software
+concept record **10.5281/zenodo.19758618**, made from 7.48.0's record (10.5281/zenodo.23042251). Zenodo
+recorded it at 2026-10-07T02:12:37Z (22:12 on 2026-10-06 at UTC-4), and the concept DOI now resolves to it.
+The record holds three files: the v7.48.1 tag's tree as a zip (commit b4294218;
+`git -c core.autocrlf=false archive --format=zip --prefix=styxx-7.48.1/ v7.48.1` reproduces it, md5
+438ed1bd56ffb8cda4e95c82ec7fe20c) and the wheel and sdist PyPI serves for 7.48.1. Its related identifiers
+link 7.48.0 (isNewVersionOf), advisory GHSA-h5xv-4344-f62r (isDocumentedBy), the Cognometric Fingerprint
+Specification v1.0 (10.5281/zenodo.19746215, isSupplementTo), the Fathom research series
+(10.5281/zenodo.19326174, isPartOf), the GitHub release, the PyPI page and the tagged tree. Nothing merged
+after the tag is in it.
+
+- `release/`: the draft receipt and the deposit receipt (`zenodo-draft-receipt-software-v7.48.1.json`,
+  `zenodo-deposit-receipt-software-v7.48.1.json`), the metadata as sent and as published
+  (`zenodo-metadata-software-v7.48.1.json`, `zenodo-metadata-software-v7.48.1-as-published.json`), and
+  the public record as read back after the publish (`zenodo-record-software-v7.48.1-readback.json`).
+- `scripts/zenodo_deposit_software_v7_48_1.py` makes the draft and cannot publish it.
+  `scripts/zenodo_publish_software_v7_48_1.py` publishes only the draft the draft receipt names, after
+  re-reading it from Zenodo's side, and then reads the record back. Unlike 7.48.0's, it checks the licence
+  with every other metadata field. The two scripts' git blobs have the sha256 the deposit receipt pins.
+- `release/NOTE_zenodo_software_v7_48_1_provenance.md` says what the receipts and logs show and what they
+  do not. They do not record who ran either script or who authorized the publish, which was recorded 21
+  seconds after the draft receipt was written. Just after the publish, doi.org redirected the DOI to
+  `zenodo.org/doi/…` rather than straight to the record.
+- `zenodo/MANIFEST.json`: the 19758618 entry names 7.48.1 as the latest version, a new entry records
+  10.5281/zenodo.23200977, and the 23042251 entry says it was superseded. No `cited_in` line moves.
+- Not changed: `CITATION.cff` and `README.md`, because no sentence in them became false. `CITATION.cff`
+  line 34 names 7.48.0's version DOI beside the concept DOI, which is still true of 7.48.0; whether it
+  should name 7.48.1's is the operator's call. `zenodo/README.md` still describes the 7.48.0 flow only.
+
+### PATH-2a: the diff gate withholds a verdict where #97, #121 or #101 can have made it wrong
+
+Branch `fix/diffgate-abstain-where-wrong`, on `main` `43b3b608`. Twelve review passes; each has a note under
+`papers/closed-model-frontier/` (`NOTE_path2a_abstain_overlay_2026_09_30.md`, `NOTE_path2a_second_pass_…` to
+`NOTE_path2a_twelfth_pass_2026_10_05.md`, with corrections and departures notes beside eight of them), committed
+before its code. The notes are the record of how the design moved and of what each earlier head measured; this entry and the
+README's *PATH-2a* section describe the code as it is and give figures measured at this head.
+
+**What it is.** `styxx/diffgate.py` and `web/gate/diffgate.js` each gain one marked block, an overlay
+that only abstains. `main`'s reader runs unchanged at both doors (`gate_diff_text`, `gate_diff`) and in
+the port; then, where the #97, #121 or #101 mechanism can have made a decided verdict wrong, that claim
+becomes UNCHECKABLE with the reason `{V} withheld by PATH-2a ({defect}): {phrase}. main's reading:
+{main's reason}`, and the gate verdict is recomputed with `main`'s formula. Nothing else in a record
+moves, and `--strict` moves only the gate verdict. The only edits to `main`'s text are two door hooks
+in the Python (`return _gate(` becomes `g = _gate(` plus one line) and a rename of the port's
+`gateDiffText` in two lines; a committed test cuts the blocks out, reverts the hooks and gets `main`'s
+two files back byte for byte (`9b620e00…`, `06688702…`), then uses them as the reference for every
+differential.
+
+**How the record is held to that** (the tenth and eleventh passes). The block is two parts in each port. DECIDE holds
+every rule; it is given a copy of `main`'s claims, without their text, and returns plain data: a list of (claim
+index, phrase key, defect tag). APPLY, fifty to sixty lines, is the only code of the block that touches the record. It
+takes a decision only for a claim in reach, with a phrase and a tag of the fixed sets (never `error` or `malformed`,
+which are its own; in Python only exact lists, tuples, ints and strs); writes the reason and the verdict; ignores
+everything else DECIDE returned; and recomputes the gate verdict. If DECIDE raises an `Exception`, every claim in
+reach abstains with the phrase `error`; if it returns something that is not a list, with `malformed`; in Python a
+`BaseException` that is not an `Exception` goes up with nothing written. So the abstain-only relation holds at run
+time for a DECIDE that uses what it is handed as data and calls the `facts` function it is given, whatever data it
+returns. It is not claimed for code that reaches around that by reflection: a class reached by `type()`, a function's
+`__globals__` or closure, a frame, `sys.modules`, or a built-in patched through what every object or array inherits.
+No guard inside one interpreter or one realm closes those, and DECIDE is the lab's own code: the hostile tests guard
+against an honest mistake, not an attacker. The eleventh pass closed the one route the tenth pass's reviews found
+inside that boundary: in Python each copy was a `main` `DiffClaim`, so a DECIDE that patched the class of its copy
+rewrote the record at both doors; the copies are now of two slotted classes of the block's own with no method. In the
+port, after DECIDE returns, APPLY now calls no method an object or array inherits (it reads by index and takes
+`Array.isArray` when the module loads), since a DECIDE reaches those from its argument; since the twelfth pass it lists
+the keys DECIDE may name literally and fills its per-claim arrays by index, not by `push`, so that a `push` or an
+enumerable key a page left on what arrays or objects inherit no longer reaches its work before DECIDE. The `facts.__globals__` route
+is committed as a test that leaves the relation, pinned as the stated limit. Up to the ninth pass it rested on scans of the block's source (a Python self-check that followed
+aliases, a store scan of the port); each review found another way round them, the ninth through a default argument,
+`*args`, a class attribute, a `for … of` target, an optional call and a Unicode escape inside a name. They are
+deleted, with their plants. The checks that remain are lints against an honest future edit that would ask the runtime
+a Unicode question, not proofs against a hostile one, and say nothing about what the block may write; the Python one
+is renamed `selfcheck_p2a_asks_no_runtime`, and the port's scan now reads a name through an escape and, since the
+eleventh pass, the code inside a template's `${…}`; the Python lint refuses `%`-formatting of a string literal and
+allows `type` only as `type(x) is T`.
+
+A decision reads the claim's kind, verdict and detail, `main`'s own counts in its reason and the door's
+bytes (the diff, the `--name-status` listing, the summary), never the claim's text, which the two ports
+cut and strip differently, and it asks neither runtime a Unicode question: static tables and comparisons of
+code points only. A path claim is kept only when readers without the #97 and #121 mechanisms verify it too; a
+count, a scope, a tests or a symbol claim is withheld where the dot-kept paths, the removed lines or the
+unchanged lines of the diff read it otherwise (the README lists each rule and its phrase). Where the two
+ports' templates may read a claim's path, name, prefix or number apart, or a file header apart, or two
+runtimes' case tables may count the files apart, the claim abstains in both ports alike (`extract`, `seam`,
+`divergent`, `case_count`). A CONTRADICTED in reach is decided by its kind's rule, exactly as a VERIFIED is.
+The Action's job-summary table shows the overlay's own words whole and cuts `main`'s reading after them at 100
+characters, as `main` cuts every reason.
+
+**The switch that is gone.** From the sixth pass to the eighth the overlay kept every CONTRADICTED wherever
+`main`'s two ports might read the claims apart (C-1, `apart`), so that the two ports' gate verdicts agreed
+wherever `main`'s did. Wherever it fired it kept an accusation the overlay knew the mechanism could have made
+false, and the blockers that the reviews of passes six, seven and eight found came from it. The ninth pass removed
+it, with the 284 and 229 block lines only it used, by the lead's decision of 2026-10-04, which the operator confirms
+at merge; the cross-port bar was restated at the same time. The decision's text and the ninth note date the switch
+from pass five and lay four passes' blockers on it; the tenth note corrects that. Pass five's gate-agreement rule was
+the count seam, which caused the blocker found at pass five's head. The seam is still in the layer, as the phrase
+`seam`, where it only withholds: over a dot twin, a count read from a summary that holds a seam abstains in both ports.
+
+**What it does not do.** The three defects are not repaired: PATH-2a never gives VERIFIED where `main`
+was wrong, it only stops `main`'s false verdicts on these shapes from standing. PREREG_path2's G-P1
+expects VERIFIED on the reproductions, so G-P1 is not met; whether PATH-2a stands in for it is the
+operator's decision. #161's licences are not restored, and the path accusation stays withheld. It is
+not released: `pip install styxx` (7.48.0) and this branch disagree on every PATH-2a abstention, and
+the rebuilt bookmarklet's panel text (`bookmarklet_ui.js`, not edited) still names the 7.48.0 port. The GitHub Action
+is not bound to the release: it runs `python <action path>/diffgate_action.py`, which imports the `styxx` package
+beside the script at the ref the workflow names, so this repository's own `diffgate` job runs the overlay on this
+branch and a workflow on `fathom-lab/styxx@main` will run it once this merges.
+
+**The bars, measured at this head** (`styxx/diffgate.py` `4cded2e3…`; CPython 3.12.10, Node 24.13.0 and the Windows
+path flavour unless said: the README gives the POSIX figures where they differ, and says for each figure whether a
+committed test pins it). The twelfth pass changed no decision: the records equal the eleventh pass's (`ee82d2f3`) on
+the committed inputs, in both ports and both strict modes, and on the adversarial sets the README names; the eleventh
+changed none against the tenth (`16daa725`), there and on the 20,400-input decorated world, and the tenth none against
+the ninth, on the committed inputs and on 160,000 adversarial inputs.
+- By construction (A), at run time. DECIDE functions written to break APPLY are handed to it in DECIDE's place, 32 in
+  Python and 31 in the port beside the block's own (the tenth pass's figures, 26 and 24, counted the block's own):
+  ones that change, empty and grow their copy, return junk, indices out of range or twice, phrases and tags outside
+  the fixed sets or APPLY's own two, decisions for claims outside reach, or raise; subclasses of list, tuple, int and
+  str; a Proxy that answers differently on each read; four that patch the class of their copy, in Python, and five
+  that patch what every object or array inherits, in the port, in the realm the record was built in, and two more
+  there since the twelfth pass (a `push` left patched before APPLY runs; a key a page put on what every object
+  inherits before the port loaded). No record outside the abstain-only relation, in 958 and 962 runs each (measured;
+  the tests assert more than 900); the four class patches again through both Python doors (1,150 runs each), and the
+  next call with the class still patched gives `main`'s record where nothing is in reach. Against `16daa725`'s files
+  the three patches of the claims' class put 945 or 946 of 958 Python runs outside the relation, and four of the
+  port's five patches 200 to 604 of 962; against `ee82d2f3`'s port the twelfth pass's two cases put 604 of 962 each. The
+  ninth construction review's fourteen plants, each of which dropped, added or rewrote claims of `main`'s record while
+  every static check passed, move nothing when set where the decisions are computed; the same test fails on all
+  fourteen against the ninth pass's two files. APPLY takes every decision the block's DECIDE returns (2,633 of 2,633
+  on the committed inputs), and the text of the lines that touch the record is pinned, one hash per port. As before: no
+  record outside the relation, in Python or in the port, in either strict mode, on the 6,672 committed inputs (the
+  overlay withholds 2,633 of the 12,718 claims `main`'s Python decides there and 2,590 of the 12,526 its port
+  decides), at the git door, with a run leg, a test report and a commit handed to both doors, on the 160,000
+  adversarial inputs (319,986 Python runs and 320,000 port runs), and, in Python, on the 69,054 pull requests of the
+  EXTERNAL-1 shelf (138,108 runs). No fallback phrase fired. The bookmarklet rebuilt in the twelfth pass equals the
+  port in a stub page on 14,308 runs (the committed inputs and #161's reproductions, both strict modes), measured at
+  this head; the tenth pass's 20,000 runs were of its own build.
+- Coverage (B), judged by truth from file models, but-for attribution: every attributable false verdict withheld,
+  1,206 of 1,206 at the raw door, 1,100 of 1,100 in the port judged in its own terms, 14 of 14 at the git door, at
+  253 of 5,897, 177 of 5,739 and 0 of 46 right verdicts lost; the same under four transforms of the generated world
+  in both ports. On a ninth-pass reviewer's world of 20,400 decorated summaries, measured again here: 12,559 of 12,559
+  in Python and 11,521 of 11,521 in the port, at 7.1% and 6.3% of the right verdicts. #161's five joint #121
+  reproductions keep `main`'s false CONTRADICTED count (V121's count is false there too): pinned, operator option
+  O-13. Single-prefix scope accusations over any rendering that drops a leading directory `D` holding `.D/` (git's
+  `--no-prefix` over a top directory `a/` or `b/`, `--relative=D`, `diff.relative=true` at the git door) are
+  attributable and kept: the tenth and eleventh coverage reviewers' eight cases, built with git, are pinned as known
+  kept at the raw door (8), in the port (8) and at the git door (4); operator option O-10, no rule changed.
+- Cross-port (C), as restated: (i) wherever `main`'s two ports give a claim the same kind, verdict and detail, the
+  overlay gives it the same decision and the same phrase in both; (ii) on every input where `main`'s two ports read
+  the same claim list, the two final lists and the two gate verdicts are the same, in both strict modes; (iii) where
+  `main`'s lists differ nothing is promised, and it is measured. (i) and (ii): asserted on the committed inputs, 84
+  cross-port cases and three seeded sets, the defect tag now compared as well as the verdict and the phrase, and 0
+  exceptions on the 160,000 adversarial inputs (81,917 with equal lists, 19,478 of those with a withheld claim).
+  Eleven one-edit slips in one port that a ninth-pass reviewer planted, and that every committed behaviour test
+  passed, are each told by a cross-port case named for it. (iii) on the committed inputs: `main`'s two lists differ
+  on 600 of 6,672, 480 on the description side (the two ports read different claims from the description: issue #181)
+  and 120 on the diff side (the same claims, one decided apart on the diff: line breaks, white space and case
+  tables); the two gate verdicts differ there on 19 inputs under `main` and 23 under the overlay without `--strict`
+  (6 only under the overlay), and on 20 and 13 with it (2). On the adversarial inputs: 78,065 differ (71,961 +
+  6,104); 30,928 and 17,940 without `--strict` (2,628 only under the overlay, 15,616 only under `main`), 27,302 and
+  25,550 with it. On the EXTERNAL-1 shelf, 69,054 pull requests: 19 differ, all on the description side, and the
+  gate verdicts differ on none of them without `--strict` and on 4 with it, under `main` and under the overlay alike.
+- Recall (D): of `main`'s 2,231 decided claims on its committed corpora, 80 withheld (3.6%), under both path
+  flavours; with #161's `path2_pairs.json` 280 of 2,761 (10.1%); the overlay's own 136 pinned pairs 90 of 155 (89 of
+  154 under the POSIX flavour). On the EXTERNAL-1 shelf 161 of 12,785 decided claims in reach (1.3%); the four
+  committed variants of `main` read 152 of the 12,785 otherwise, and all 152 are withheld.
+- Cost: the module body takes ×5.9 `main`'s to execute (30.3 ms against 5.1, least of 25; ×5.4 at the tenth pass's
+  head the same way), and a fresh interpreter's import about 45 to 50 ms more than on `main` (62 ms against 18), both
+  measured at `ee82d2f3`. The tenth pass's figures, not measured again: +15% a call on `main`'s fuzz corpus; APPLY's
+  copy 5.5 to 5.8 ms for 10,000 claims (then of `DiffClaim` copies); the committed timing cases' slowest overlay
+  0.161 s (CPython 3.12.10), 0.132 s (3.14.2) and 50 ms (Node), each bounded by a committed test by the larger of an
+  absolute figure and five times `main`'s own call; 0.10 to 0.47 of `main`'s
+  call on summaries of 10,000 claims (0.48 to 1.42 in Node at three times the size). Line-heavy diffs cost more, since
+  the overlay reads the diff again in two line views: up to ×9.8 in Python and ×36 in Node on one added line of tens
+  of thousands of separator-joined pieces, and ×9 to ×16 in Python (×20 in Node) on 80,000 unchanged definition
+  lines, where `main`'s call takes milliseconds. The eleventh pass's APPLY, measured alone against `16daa725`'s on
+  records of 1,000 to 30,000 claims in reach: no slower in either port (in the port 9.6 against 11.1 ms for 30,000
+  claims and no decision, 9.9 against 25.1 with one for every claim); the twelfth pass's port APPLY against
+  `ee82d2f3`'s within the run-to-run spread. The eleventh construction reviewer found the overlay linear in both ports
+  on ten families, with the branch's whole call at ×5.4 (Python) and ×4.8 (Node) of `main`'s on dot-twin-heavy diffs
+  and ×12 and ×8.8 on one 1 MB added line of `def test_x(): pass; ` (the README has the figures).
+- Size: the pull request's diff is 16,724 lines by `git diff origin/main...HEAD | wc -l` (16,285 at the eleventh pass,
+  15,289 at the tenth and 14,535 at the ninth; GitHub serves a pull-request diff up to 20,000 lines, and above that the
+  repository's own diffgate job prints DID NOT RUN and exits 0).
+
+**Disclosed.**
+- The removal's cost. A CONTRADICTED the switch kept is decided by the rules now, and some of those were right: on
+  the committed inputs 498 more claims are withheld in Python and 526 in the port, nearly all on seeded fuzz built
+  from the characters the switch read; among the pinned cross-port cases, "Only touches docs/." then U+0085 and
+  "Thanks." over a change outside docs/ was CONTRADICTED, rightly, and is withheld in both ports. And the two ports'
+  gate verdicts can now differ without `--strict` where `main`'s agree, on inputs where `main`'s two ports read
+  different claim lists: 6 committed inputs (#161's `f2` separator inputs and `y2`), 14 of the 84 cross-port cases,
+  2,628 of the 160,000 adversarial inputs, against 15,616 where the overlay makes `main`'s differing gates agree.
+  On a truth world of decorated summaries the exchange runs against the removal: against the parent head it withholds
+  903 more of `main`'s false CONTRADICTEDs and loses 1,812 more right ones (1,232 → 3,044 of 46,437), most of them
+  scope claims that share a sentence with an accent, a CJK character or an emoji; the parent kept 796 attributable
+  false verdicts there and this head keeps none. The operator confirms the decision on both numbers.
+- What the construction does not cover. Code that reaches around DECIDE's argument by reflection: a class reached by
+  `type()`, a function's `__globals__` or closure (in Python the door's `facts.__globals__` is the module: a committed
+  test asserts that a DECIDE taking `main`'s `DiffClaim` from there moves the record), a frame, `sys.modules`, `gc`, a
+  built-in patched through what every object or array inherits (in the port, one left patched into a later call can
+  meet APPLY's own work before DECIDE, a `Set`'s `has` or an index store, as well as `main`'s own reader; up to the
+  eleventh pass this entry said it meets `main`'s reader before APPLY), a function built from a string. APPLY itself,
+  the copy's classes, the doors' call of it and the two hooks: their text is pinned, so an edit of them fails a test
+  that names it. A decision APPLY refuses keeps `main`'s verdict: a committed test counts that it refuses none of the
+  block's own. In Python a `BaseException` that is not an `Exception` from DECIDE leaves the door with nothing written,
+  where the port withholds; and where APPLY withholds `main`'s only CONTRADICTED it reads `strict` as a truth value
+  where `main` did not, so a `strict` whose truth value raises (outside the `bool` the signature names) raises at the
+  door where `main` returned FAIL. The lints read names and type nothing: a name built at run time, an alias carried through data, an
+  f-string of a list, in the port a binary arithmetic or relational operator or `++` on a string, and in the port a
+  call of one of `main`'s own helpers that asks the engine pass them; the block gives such operators numbers only.
+- A single `only_touches` prefix that is a path for `main` only through its dropped dots keeps `main`'s CONTRADICTED,
+  and any rendering that drops a leading directory `D` holding `.D/` can make it false, for any `D`: git's own
+  `--no-prefix` over a top directory `a/` or `b/`, `git diff --relative=D` or `format-patch --relative` at the raw
+  door, `diff.relative=true` at the git door with `D` as the repository. The eleventh pass bounded it to the keys a
+  no-prefix strip can hide; neither rule it offered closes `--relative`. Eight cases are pinned as kept: 8 claims at
+  the raw door, 8 in the port, 4 at the git door (O-10). The general rule (withhold every single-prefix CONTRADICTED that V121 reads as not a path) closes the
+  family at the eleventh coverage reviewer's cost of 98 right verdicts per port on the committed truth world and no
+  false one, and 144 to 155 per port on two decorated worlds; not taken.
+- `seam` withholds a right CONTRADICTED count whatever number is claimed, and on the tenth coverage reviewer's own
+  worlds it withholds more right than false CONTRADICTEDs (89 against 54 in Python on one, 80 against 60 on another),
+  as `redefined` does on VERIFIED there (39 against 0); the decorated world of the README's table holds no seam. These
+  figures, with `case_count` on CONTRADICTED (110 false against 27 right there), are carried into O-16, and so are two
+  cells that tip on the eleventh coverage reviewer's worlds: `extract` on VERIFIED (192 false against 204 right in
+  Python on one) and `case_count` on CONTRADICTED (27 against 32 on another).
+- The EXTERNAL-1 shelf figures of the ninth pass are replaced, and its judged figures withdrawn. That pass's tally
+  counted runs of rows, not pull requests (nine ids lie in runs that do not touch, so some were read twice), and it
+  took one row's status for a file's where the table holds one row per file per commit, which `external1_harness.py`
+  records as a defect the lab had already corrected once; its text called the result a judgement "against GitHub's own
+  file list". The shelf is read again by pull request id, with the harness's own reconstruction. No judged figure
+  replaces the old ones: the shelf carries no commit order and no pull-request file list, so the fold cannot make a
+  verdict's rightness decidable from it. What is reported needs no truth: no kept claim is read otherwise by any
+  variant of `main`.
+- `extract` reads every occurrence of a path, name or number in the summary, so a name that also occurs next to a
+  letter outside ASCII is withheld, and an `only_touches` claim is withheld when a letter outside ASCII, an emoji
+  outside the five pictograph blocks read as neutral, or a divergent character follows `only` in its sentence. In
+  Chinese, Japanese or Korean prose written without spaces, one mention of a path joined to the text withholds every
+  claim on that path.
+- `tests` and `redefined` pair names across the whole diff, blind to classes and files, and on CONTRADICTED `tests`
+  withholds more right verdicts than false ones in the truth world (33 right, 20 false; the reverse on VERIFIED);
+  `shape` fired only on right CONTRADICTEDs there (43); `dot_earliest` caught 1 false verdict for 5 right; `dir`
+  withholds a right verdict that rests on the base-name fallback (mnemonic and no-prefix renderings, a moved file's
+  old path under rename detection, a dot-directory file in a monorepo). A removed definition whose name, or the gap
+  before it, holds a code point from 0x80 up withholds every symbol claim of its diff and pairs every counted test,
+  and that rule reads removed prose in any file. A test or a name defined again is not read where its earlier
+  definition lies outside the hunk's context lines, at any context width, `-U0` being the extreme: the truth world
+  keeps 8 false tests verdicts of that kind at git's default context, 4 of them CONTRADICTED, and 6 more at context 0
+  and 1, against 12 withheld as `redefined`. Under decorated summaries five rule-and-verdict cells withhold more right
+  verdicts than false ones (`extract`, `shape` and `tests` on CONTRADICTED, `dot_earliest`, `case`); the README has
+  the table.
+- `case_count` withholds a count beside a case pair outside ASCII whatever its verdict (4 right CONTRADICTEDs and 26
+  of `main`'s false case merges in the truth world); its tables rest on Unicode's case-pair stability and on the
+  listed scripts gaining no case.
+- A diff given as a str-like object (`collections.UserString`) that `main` reads is withheld with the error phrase:
+  the overlay reads `str` only. The git door and the raw door can part where `main`'s two status maps differ or a
+  header holds a divergent character. In a browser, nothing checks that the engine's white space is the port's static
+  table; where it is not, the port writes a fallback phrase where the Python decides.
+- `main`'s own call is not bounded on a description holding one unbroken run of thousands of word characters: its
+  path template backtracks cubically there, in both ports (a probe's measurement: 12.8 s for a 2,000-letter word on
+  CPython 3.12.10). It is none of the three defects and this branch does not touch it; no committed input holds such
+  a run, and the overlay's bounds are relative to that call.
+- CPython 3.9 to 3.11, which CI runs, were not available where this was built. The abstention pins rest on an
+  emulation of their Unicode tables; the cross-port counts are pinned for the runtimes measured (Unicode 15.0 and
+  16.0 against Node 24.13.0) and checked within a tenth of the nearest pin elsewhere (exercised under emulation with
+  engines reporting Unicode 15.1 and 17, beside both interpreters); the timing floor below CPython 3.11 is 1.0 s and
+  was not measured there.
+
+**Open for the operator.** G-P1 (not met). The lead's decision to remove the switch, and with it the gate
+differences of bar C(iii), under `--strict` too. The boundary of bar A as the lead restated it on 2026-10-05 (what
+reflection reaches is not covered). Operator options O-1 to O-15, as the notes and the README disclose them (among
+them O-13 for #161's five joint #121 reproductions and O-7, its wider form; O-9 for the `--strict` differences; O-12,
+`shape` on VERIFIED only; O-14 and O-15), with O-10 now carrying the family of renderings that drop a leading
+directory, its eight pinned cases and the general rule with the reviewer's measured cost; and O-16, not taken:
+dropping the summary-side guards (`seam`, and `extract` for an ASCII token in odd company) from both ports, which bar
+C(i) and C(ii) do not need, now with the seam figures above, the two further cells and a narrower `seam` beside it.
+Whether APPLY should catch a `BaseException` that is not an `Exception`, and the Python APPLY's second reading of
+`strict`. The pull request's diff size against GitHub's 20,000 lines (merge, trim, or read DID NOT RUN on this
+pull request as a red flag). The pull-request body: the pass-8 body fails this repository's own body-against-diff job
+now that the diff is under GitHub's line limit, so it is to be replaced before or with the push. The bar C pins for
+CI's Node, after the earliest CI run. The rename and
+`-U0` gaps. Whether the Action should import the released package. Whether the diff-side divergence of `main`'s two
+ports (line breaks, white space at `def` sites and headers) gets an issue of its own beside #181, #173 and #184; and
+`main`'s cubic path template.
+
+**Consequences.** `--strict` fails on every new abstention. A v0.2 capsule minted on `main` over bytes
+where the overlay abstains will not reproduce on this branch; the two committed capsules and charon's
+two capsule-diffgate lines are unaffected (tested), and the diffgate record version stays `"v0"`. No
+receipt is regenerated; the bench scripts, the BIN, COMPAT, DECLARE and SCOPE gates, the EXTERNAL
+harnesses, capsule mint and verify, and charon could read differently if re-run. The bookmarklet is
+rebuilt: 53,246 characters (24,335 on `main`), `bookmarklet.min.js` sha256 `3659b422…` (terser 5.46.0), checked in CI
+without terser (its hash against the README's line) and in a stub page against the port. CPython 3.14.2 here has no
+pytest and no numpy of its own; the three PATH-2a modules ran there under real pytest 9.0.3 (3.12's pure-Python
+packages on `PYTHONPATH`, `styxx` registered as a bare package): 487 passed, as on 3.12.10. Process slips on record: the fifth
+pass's corrections note uses a word the project's text rules forbid, as an ordinal, in one sentence (a committed note,
+not edited); the eighth pass ran `sed -i` on `styxx/diffgate.py`, against the task's rule (a byte comparison showed no
+other change); the ninth pass wrote one scratch script through a shell heredoc that halved its backslashes and broke
+an uncommitted test file, rebuilt before any commit; the tenth pass wrote three scratch scripts through heredocs
+again, two of which failed before writing anything and one of which wrote a scratch driver that did not parse; the
+eleventh pass's note uses that word three times (twice in the lead's phrase for DECIDE's argument, once quoting the
+reviews' verdict; a committed note, not edited), one of its code commits carried it in a comment that the next commit
+rewords, both because the word check ran after the commit in one chained command, and two of its scratch edits
+went through a shell heredoc again, each failing its own assertion before writing anything.
+
+### prior art credited, and the priority sentences that were not earned
+
+A landscape synthesis dated 2026-09-28, checked by a critic pass, found that neighbours did parts of
+this lab's work earlier. PR-MCI (Gong, Pinna, Bian, Zhang; arXiv 2601.04886, 2026-01-08) measured
+description-versus-code inconsistency on 23,247 AIDev agent pull requests, with 974 hand-labelled
+ones, about seven months before the diff gate existed. AgentLiar (Daksh Jain per its account name,
+2026-05-20) shipped a GitHub Action checking an agent's completion claim against its file changes about ten weeks before
+it, and Swarm Orchestrator (Brad Kinnard, v10.0.0, 2026-05-23, self-reported) gated AI-written pull
+requests on their diffs with a hash-chained ledger. DeerFlow rendered a report with action claims
+and no receipt citations UNVERIFIED (RFC #4651 revision 2, published in the RFC thread by
+2026-08-04; merged in #5076 2026-08-29) before sworn's `UNSWORN`, and Proof-Carrying Agent Actions
+(2026-06-02) told a moved checker from a moved result before charon. The operator approved these
+corrections on 2026-09-29. The synthesis was single agents through a summarising web reader, with
+no frozen procedure and no human review, so everything here corrects toward less. No frozen
+document, receipt, certificate, sworn file, sidecar or log is edited, and no released entry below
+is edited. The record, sentence by sentence, is `papers/NOTE_prior_art_credit_2026_09_29.md`.
+
+**Corrected in place.** `styxx/analytics.py` (primitives "nobody else has shipped"; no other
+observability tool computes a personality profile), `styxx/dashboard.py`, `styxx/forecast.py`,
+`styxx/intercept.py` (docstring and demo banner), `styxx/probe.py` ("Nobody offers this"),
+`styxx/verify.py` ("the answer no one else can") and `styxx/hallucination.py` (production tooling
+had no per-token reader): each unsurveyed priority sentence is withdrawn in the docstring that made
+it, and representation engineering (Zou et al., 2023) or semantic entropy (Farquhar et al., 2024),
+both already cited in this repository, is named where it applies. `examples/synth_preference_pairs.py`
+stops printing "nobody else can build this". `styxx/declare.py` credits the declared-claim
+neighbours with dates: NabaOS (2026-03-09), DeerFlow's receipt citations, readback (2026-09-13),
+commitlint-scope (2026-05-25), Swarm Orchestrator (2026-08-18) and Agent Trace (2026-01).
+`styxx/admissibility.py`, `styxx/adapters/guardrails.py` and the capsule skill
+(`integrations/openclaw/styxx-capsule/SKILL.md`) drop charter words about the lab's own work, and
+the skill credits Swarm Orchestrator's verifier-carrying bundles. The Inspect eval's README and
+`eval.yaml`, `docs/research/cognitive-dynamics-v0.md` and `docs/research/cognitive-metrology-charter.md`
+drop unsurveyed priority claims. `README.md`, `web/gate/README.md`, `sworn/README.md` and
+`benchmarks/silent_pass/CORPUS.md` gain a section saying who did this earlier, with dates.
+A second search of `styxx/`, `docs/`, `README.md`, `sworn/`, `web/gate/`, `benchmarks/` and
+`examples/` withdrew the priority sentences it found still standing: the package docstring and
+two comments in `styxx/__init__.py` ("the first drop-in cognitive vitals monitor", "the first
+dynamical-systems model", "first reward calibrated"), `styxx/dynamics.py` ("the first cognitive
+dynamics model in the field", and the field having no state variable), `styxx/reward.py`,
+`styxx/sae.py`, `styxx/d_axis.py`, `styxx/cognometrics.py` (an interpretation string),
+`styxx/critique.py` ("the first method to PASS" the gauntlet's v3 bars) and
+`styxx/attack/universal_suffixes_v0.json` ("the first cognometric universal adversarial
+perturbation", an interpretation string; both found by the 2026-09-29 audit),
+`styxx/guardrail/__init__.py` ("first text-only detector to beat" a baseline),
+`styxx/guardrail/calibrated_weights_sycophancy_v0.py` (its `prior_art_context`),
+`styxx/verify.py` ("the problem AI has never been able to solve since Turing"), `styxx/ladder.py`
+and `README.md` ("the rung nobody runs on their own work"; "the control almost nobody runs"),
+`styxx/reflex.py` (a user's pitch, now marked as unsurveyed), `docs/tier3_design.md` ("the first
+runtime", "a new computational primitive"), `docs/research/cognitive-dynamics-v0.md` and
+`docs/research/cognitive-metrology-charter.md` (four more sentences),
+`examples/advanced/styxx_demo.ipynb`, and the scripts that would print a priority claim again
+(`benchmarks/cognitive_bench/run_multi_vendor.py`, `benchmarks/cogvm_demo/`,
+`benchmarks/darkcity_csv/analyze.py`). `benchmarks/hallucination_test/test_e2e.py`,
+`benchmarks/truthfulqa_benchmark.py` and `benchmarks/causal_patching/train_behavioral_confab.py`
+drop a phrase the lab's charter forbids for its own gate and call it a fabrication-risk gate.
+
+**Notes beside frozen documents.** `papers/closed-model-frontier/NOTE_prior_art_credit_2026_09_29.md`:
+the evidence leg's "we know of no one who pointed it at prose and measured what happened" (PR-MCI;
+DOCER, 2023; iComment, 2007), its conjunction (AgentLiar, Swarm Orchestrator, backcheck
+2026-08-04, DeerFlow), and "we can find none that verify the sentence is true" (backcheck,
+DeerFlow); the 2026-08-31 prior-art plan's gap sentences, its capsule sentence and its "nearest
+neighbour"; BENCH-1's "no PR-level benchmark" (PR-MCI's 974 labelled PRs); the "nobody" sentences
+in DECIDE-1, COMPAT-2 (cargo-semver-checks, japicmp, revapi) and the collateral census; the
+certified OATH survey's negative result (statcheck, PR-MCI, Deterministic Integrity Gates
+2026-06-08, metacheck 2026-08-16); and the credits DECLARE-1 and the capsule lacked.
+`papers/sworn/NOTE_prior_art_credit_2026_09_29.md`: the second-question sentence is retired
+(metacheck), and the survey's surviving sentence is at most a residual (DeerFlow's zero-citation
+verdict; Inline XBRL, 2013; showyourwork!, 2021; VeriFin, 2026-08-10).
+`papers/charon/NOTE_prior_art_credit_2026_09_29.md`: SKEW versus DRIFT (Proof-Carrying Agent
+Actions §8.3), signed chained receipts (Microsoft agent-governance-toolkit, 2026-04-27), Swarm
+Orchestrator's ledger and re-derivation. `papers/NOTE_prior_art_credit_2026_09_29.md`: the plan of
+record's claim-ledger sentence, the 2026-08-21 recon's "four things … no one else appears to" hold
+(Gallaba et al. 2018, CI-Odor 2019, Zampetti et al. 2020, CD-Linter 2020, Aïdasso et al.
+2025-09-17), the honesty thesis's missing MASK (2025) and Liars' Bench (2025), and 30 further
+priority sentences outside the landscape's lanes, withdrawn as never priced.
+
+**Released entries whose priority sentences are withdrawn, not edited.** [0.1.0a3]: "four
+creative primitives that no other tool in the space ships", and the `styxx personality` bullet's
+"no other tool in the observability space" sentences. [3.1.0a1]: "nobody had a calibrated,
+cross-architecture, real-time readout of cognitive state. We do.", the sentence withdrawn from
+`docs/research/cognitive-dynamics-v0.md` on this branch. [3.5.0]: the three priority claims in its
+headline list (a runtime for residual-stream control, a multi-vendor direction library, a
+cross-vendor cognitive audit); representation engineering, which the same entry cites, steered
+residual streams earlier. [3.5.1]: the priority claim in its opening line. [6.2.0]: the priority
+claim for `styxx.profile`. [7.1.0]: "Nobody else can build this because nobody else has both
+forward and inverse cognometry shipped." [7.7.10]: the priority claim for the EU AI Act Article 15
+bridge, in the heading and the bullet. [7.12.0] and [7.15.0]: use cases "nobody has a tool for".
+Each is withdrawn as a priority claim because no survey priced it; the measurements in those
+entries stand on their own receipts.
+
+**Not edited, and why.** `styxx/sworn.py`, `charon.py`, `capsule.py`, `certify.py`, `diffgate.py`,
+`evidence.py`, `claimdetect.py`, `attestation.py` and `corpus_audit.py`: their bytes are digested
+into sworn receipts, conformance vectors and charon lines, and `web/gate` pins `diffgate.py`, so a
+docstring edit would move digests that committed receipts name. `release/`, `zenodo/`, `arxiv/`,
+`drafts/`, the outreach and deposit scripts in `scripts/`, and the result records
+`benchmarks/cognitive_bench/results/cognitivebench_v0.md`, `benchmarks/darkcity_csv/runs/v0/report.md`
+and `benchmarks/truthfulqa_report.md` are copies of what was said and carry the same claims, read
+the same way.
+
+**Owed.** A frozen-procedure survey pricing the diff gate's conjunction and re-pricing sworn's
+surviving sentence, with an independent re-fetch; a human-reviewed pass over the landscape's
+closest rows. Before the open ci-audit pull requests merge, their documents must credit CD-Linter,
+Gallaba et al., Zampetti et al., CI-Odor, Aïdasso et al., the pseudo-tested-methods line,
+Alshammari et al., ShellCheck SC2312 and actionlint, Swarm Orchestrator's defect-injection oracle
+and `--challenges`, backcheck's *qualified* verdict and i-dont-believe-you. styxx 7.48.0 carries no
+PEP 740 provenance; a release after this one should.
+
+## [7.48.1] — 2026-10-06 — security repair: a capsule or an audited certificate chose where styxx wrote files, and now every name it gives must be a bare file name
+
+A patch release: one security repair, the version bump that `conformance/sworn/` moves with, and
+what merged on `main` after 7.48.0. Upgrade with `pip install -U styxx==7.48.1`. For anyone who
+verifies capsules made by someone else, or runs `styxx.charon` over them, upgrading is the fix.
+The entries headed `[Unreleased]` until this cut are kept whole below, in the order this file
+carried them; entries written at this cut say so in their opening line.
+
+**Security**
+- `python -m styxx.capsule verify` (OATH Capsule v0.1) and `styxx.charon`'s re-run of a capsule
+  wrote the capsule's embedded document and receipts under names the capsule chose, so a capsule
+  could write bytes of its author's choosing to any path the user running the verifier can write.
+  `python -m styxx.corpus_audit`, re-deriving a certificate over its receipts' bytes at the issuing
+  commit, wrote them the same way under receipt names the audited certificate gave. Affected: 7.47.0
+  and 7.48.0 through the capsule verifier; 7.48.0 through charon and corpus_audit. Advisory
+  GHSA-h5xv-4344-f62r. What was wrong, the repair and the workaround until you can upgrade are in
+  the entry below.
+
+**In the package since 7.48.0**
+- `python -m styxx.islands` gains `--island-z`, and `--demo` reads its list at `island_z=3` and
+  prints the rule it used (#93). The library default stays 1.0.
+- The PyPI description gives each AUC to the instrument that earned it.
+
+**In the repository, not the wheel**
+- The #125 packet repair, the errata and corrections from the 7.48.0 audit, 7.48.0's Zenodo record,
+  the sworn action's docs (#164), and two tests that failed on Windows for reasons outside the code
+  under test (#185, #186).
+- `SECURITY.md` said releases reach PyPI through Trusted Publishing with PEP 740 attestations.
+  They do not: `publish.yml` uploads with an API token held as a repository secret and sets
+  `attestations: false`. The file now says so, and its steps for checking a release compare
+  SHA-256 sums only. Written at this cut.
+
+**Cutting this release**
+- `styxx/_version.py` is 7.48.1 (e2b31742), and `CITATION.cff` gives `version` 7.48.1 and
+  `date-released` 2026-10-06 (3fc2c852).
+- `conformance/sworn/` was regenerated for the version stamp (e2b31742; entry below): 15 vectors
+  took new ids, 0 moved, and no expected outcome changed.
+- `README.md`, which becomes the PyPI page, was audited at this cut against the tree it ships with.
+  One line changed (2770cd70): the note under the islands demo said a drift of about 0.005 could
+  change which clique members fall under the island cut, which #93 made untrue for `--demo`; it now
+  says the block is abridged and that the drift's cause is not established. Its links still point
+  at the v7.48.0 tag.
+
+### Security: a capsule or an audited certificate chose where styxx wrote files (GHSA-h5xv-4344-f62r)
+
+**`styxx/capsule.py`, `styxx/charon.py`, `tests/test_capsule_bare_names.py` (NEW); commit 76e9dcc5.
+`styxx/corpus_audit.py`, `tests/test_corpus_audit_bare_names.py` (NEW); commit d8b856a1, after the review
+of this release found the same write there. Written at this cut from those commits.**
+
+- **What was wrong.** A v0.1 OATH capsule (`styxx-oath/capsule/v0.1`) embeds its document and its
+  receipts as bytes, each under a name. `python -m styxx.capsule verify FILE` re-runs the certifier
+  by writing those bytes to `Path(tempdir) / name`, and the capsule supplies the name. A path
+  joined to an absolute name is that absolute name, and `..` climbs out, so an absolute name or a
+  `../` name was written outside the temporary directory: verifying a capsule someone else made
+  could create or overwrite any file the user running the verifier can write, with bytes the
+  capsule's author chose. The hash checks did not stop it, because the capsule also carries the
+  certificate those bytes are checked against. `styxx.charon`'s re-run of a v0.1 capsule (in
+  `ingest`, `verify` and `derive`) wrote the same way. So did `python -m styxx.corpus_audit` with
+  history on (the default for a full clone): to re-certify a certificate over the bytes its
+  receipts had at the issuing commit, it wrote those bytes under the receipt names the audited
+  certificate gives, so auditing a repository someone else wrote could write outside its
+  temporary directory.
+- **Affected releases.** 7.47.0 and 7.48.0, through `python -m styxx.capsule verify`
+  (`styxx.capsule.verify_capsule`), which has been in the package since 2026-08-31; and 7.48.0,
+  through `styxx.charon` and `styxx.corpus_audit`. Creating a capsule is not affected: it writes
+  under the names of the files you hand it.
+- **The repair.** Every embedded name must be a bare file name under POSIX and Windows rules alike:
+  no separator, no drive, not `.` or `..`, no control character, no trailing dot or space, and no
+  Windows device name. No two names may be the same file on a case-insensitive file system.
+  Otherwise `verify` reports the name as a problem, writes nothing and does not re-run the
+  certifier, so the capsule fails; charon records `live_error: unsafe_embedded_name` and writes
+  nothing; corpus_audit writes nothing, re-derives nothing for that certificate and says why in
+  its `stands_reason`. The ten v0.1 capsules committed under `papers/` carry only names the rule accepts, and
+  all ten still verify.
+- **What to do.** Upgrade: `pip install -U styxx==7.48.1`. Until you can, verify only capsules from
+  a source you trust, or verify them in a throwaway environment (a container, a virtual machine or
+  a disposable account) where a file written anywhere does no harm. The same holds for running
+  `python -m styxx.charon` over capsules you did not make, and `python -m styxx.corpus_audit` over
+  a repository you did not write (or run it with `--history off`).
+- **The tests.** `tests/test_capsule_bare_names.py` refuses an absolute receipt name, a `../`
+  receipt name and a `../` document name with nothing written; holds charon to writing nothing
+  where a forged capsule points; refuses two names that differ only in case; and pins the rule on
+  7 names it accepts and 19 it refuses. Run against 43b3b608, the commit this release branched
+  from, the four tests of a name that escapes (absolute receipt, `../` receipt, `../` document,
+  charon) fail, the 26 cases that pin the rule fail because the rule is not there, and the
+  honest-capsule and case-collision tests pass (on Windows). `tests/test_corpus_audit_bare_names.py`
+  audits a throwaway repository whose certificate names a receipt `../../` out of the temporary
+  directory, and one with an absolute name: nothing is written outside it. Run against 76e9dcc5 the
+  climbing case fails; the absolute case passes there too, because that name never resolves to
+  bytes at the issuing commit.
+- **What it does not say.** That the certifier is safe to run over arbitrary bytes. Verifying a
+  capsule still re-runs the installed certifier over the embedded document and receipts; that is
+  the design. This repair bounds where those bytes are written.
+
+### conformance/sworn regenerated for 7.48.1: the version stamp gave the same fifteen vectors new ids and moved no expected outcome
+
+**`conformance/sworn/` (seven files) and `styxx/_version.py`; commit e2b31742. Written at this cut
+from that commit.**
+
+- **Why.** The verdict-receipt digest covers `verifier.styxx_version`, so bumping
+  `styxx/_version.py` turns C7, `test_the_committed_set_regenerates_to_its_own_digest`, red. The
+  7.48.0 cut did the same step and recorded it in
+  `papers/sworn/NOTE_sworn_conformance_regenerated_for_7_48_0_2026_09_25.md`.
+- **The set reproduced before anything was regenerated.** In the release worktree (win32, CPython
+  3.12.10, a CRLF checkout under `core.autocrlf=true`; the set's directory is `-text`), with the
+  capsule repair applied and the version still 7.48.0, `gen_vectors.py --check` regenerated the
+  committed digest `05e64577…` and printed "CHECK OK".
+- **What moved.** After the bump, `--check` drifted to `8c0a58b2…` in the families `cli`, `gaming`,
+  `receipt_v1` and `rules` and in `blobs.json`, every count unchanged. The in-place run found 0
+  moved vectors, 15 dropped and 15 added, all in mode `receipt_check` (`cli` 1, `gaming` 7,
+  `receipt_v1` 4, `rules` 3), from the same tests as at 7.48.0. Each dropped vector equals an added
+  one in every field once their receipt blobs are compared without `verifier.styxx_version` and
+  `digest`, and the 15 blobs out equal the 15 in as multisets under that comparison.
+  `observer.json` moved 15 rows to the new ids, unchanged as a multiset. In `index.json` only the
+  four family digests, the blobs digest, `set_sha256` and `provenance.styxx_version` changed. Still
+  3620 vectors, 20 families and 3981 blobs. Afterwards `--check` and `--replay` exit 0, with 3620
+  of 3620 replaying, and `tests/test_sworn*.py` with the two differential tests give 1203 passed and
+  1 skipped.
+- **What it does not say:** that CI passes on the regenerated set (not observed here), or that the
+  set is more correct than it was. No committed receipt, certificate, sworn document, capsule or
+  charon log was touched.
+
+### two tests that failed on Windows for reasons outside the code under test (#185, #186)
+
+- `tests/test_gitlab_job.py` ran the GitLab job's script with a bare `bash`. On Windows,
+  `subprocess` resolves that through CreateProcess, which searches the system directory before
+  `PATH` and starts WSL's launcher even where `shutil.which("bash")` found Git's bash; the
+  launcher exited 1 without running the script (#185). The script now runs under the bash the
+  skip condition found, a launcher under the Windows directory or the WindowsApps alias never
+  counts, Git's own bash is looked for beside `git.exe`, and the interpreter path is passed
+  quoted with forward slashes so bash does not read its backslashes as escapes. On Linux the
+  test runs as before.
+- `papers/build_ledger.py` wrote `LEDGER.md` with `write_text`, so on Windows every line of an
+  LF checkout became CRLF while `tests/test_ledger.py`, which compares text, still passed
+  (#186). The builder now writes bytes, `.gitattributes` marks `papers/LEDGER.md -text`, and the
+  test restores the file byte for byte and fails if the builder writes a CR. A checkout made
+  before this change may hold a CRLF `LEDGER.md` until `git checkout -- papers/LEDGER.md`.
+
+Each fix was mutation-checked: restoring the old line makes its test fail.
+
+### the 7.48.0 week's public text, audited: errata to [7.48.0], and corrections on main
+
+On 2026-09-29 an audit read every public surface of the 7.48.0 week: the release notes, the PyPI
+page, the Zenodo record, `main`, the open and merged pull requests, and the lab's channel posts. This
+entry lists what it found wrong. Released text stays as published, and each correction is dated.
+The wheel, the sdist and their PyPI metadata cannot change, so those corrections land in the next
+release.
+
+**Errata to [7.48.0].** The GitHub release notes carry these under "Errata, 2026-09-29".
+- The wheel and its README carry priority claims and charter words this lab has not earned or that
+  its charter rules out: in the docstrings of `styxx/__init__.py`, `forecast.py`, `intercept.py`
+  (its demo prints one), `critique.py` and `hallucination.py`, in `attack/universal_suffixes_v0.json`,
+  `adapters/guardrails.py` and `admissibility.py`, and on README line 422. #165 withdraws them.
+- The PyPI summary ties "0.998 hallucination (HaluEval-QA)" to the `@styxx.profile` readout. That
+  AUC belongs to `guardrail.check` scored against a grounding passage, a register-detection figure
+  at a documented construct ceiling, and the README row that reports it also reports DROP 0.424
+  and FinanceBench 0.492. `pyproject.toml` now gives each number
+  to its instrument (below).
+- charon: "243 lines at ship" and "SAME_LINE 243, TAMPER 0 at ship" do not describe the shipped
+  tree. The log held 243 entries when charon v0.1 merged (#65, 2026-09-05) and holds 257 at the
+  tag. The verify result committed on 2026-09-14 (254 entries, head `7817c731`) reads SAME_LINE 11,
+  MOVED_VERIFIER 243, TAMPER 0. `papers/charon/charon_verify_result_2026_09_29.json` is a new
+  verify over all 257 entries, run on 2026-09-29 with the verifier at a4732c52. It reads SAME_LINE
+  14, MOVED_VERIFIER 243, SKEW 0, DRIFT 0, UNRESOLVED 0, TAMPER 0. Its head, `8a0ee53b…`, matches
+  the head that f3f0bfa4's message pins (the run passed no `--expect-head`). The 2026-09-14 result
+  is not re-run in place.
+- The browser verifier's "1929 skipped" comes from the replay report of 2026-09-05, over 3618
+  vectors. Over the 3620 vectors in the tag, `sworn_verify.js` runs 1689, reproduces 1689 and
+  skips 1931 (replayed 2026-09-29).
+- "A CI run on the regenerated set is owed" appears in the "Cutting this release" entry, in its
+  "What it does not say", and at line 57 of
+  `papers/sworn/NOTE_sworn_conformance_regenerated_for_7_48_0_2026_09_25.md` (not edited). Two
+  `tests` runs passed before the tag: 36167419000 on 99118487 and 36173712926 on 1218dbad. C7
+  skips when its subprocess dies, so a pass does not show that it ran. Only #163's body records C7
+  passing, and only in the first run.
+- The README audit note leaves out that 1218dbad also fixed the Conscience/crossmind row, which
+  now cites FINDING_mount_regime.
+- The README's islands block is abridged, not the literal `--demo` output. Its "across builds"
+  names a cause the lab has not established. In 7.48.0, `--demo` still lists at `island_z=1.0`;
+  #162 fixed that on main.
+- Citation: the tag's `CITATION.cff` names 10.5281/zenodo.19758619, the v6.2.0 version record, as
+  the concept DOI (#166 corrected it). The README's "DOI (concept, always-latest)" row names
+  10.5281/zenodo.19326174, the concept DOI of the Fathom research series.
+
+**Corrected on main.**
+- `CITATION.cff` drops the keyword `hallucination-detection`, which `pyproject.toml` dropped for
+  7.48.0 per the charter. Its `url` is now the canonical site, https://styxx-org.netlify.app. It
+  gains `version` and `date-released` (7.48.0, 2026-09-25). Its header comment says what GitHub's
+  prompt renders. Lines from 19 on do not move.
+- The Zenodo entry below said "Cite this repository" follows the latest version. It does not:
+  GitHub's prompt renders `preferred-citation`, the position paper (manifest defect D2). The entry
+  now says so, and D1 in `zenodo/MANIFEST.json` carries a dated note. Whether the prompt should
+  cite the software is the operator's call.
+- `README.md`'s citation row links `CITATION.cff` on main and the software concept DOI
+  10.5281/zenodo.19758618.
+- `zenodo/MANIFEST.json` gains `updated`. Its line references follow the files again (README
+  447-449 to 478-480, D3 to 478, CITATION.cff 56 to 57 and 62 to 64). Its 23042251 entry says the
+  tag reproduces the deposited zip. A new test,
+  `test_every_cited_in_line_on_a_citation_surface_names_its_doi`, fails when a reference goes
+  stale; it failed on five of them before this change.
+- `zenodo/README.md` names the 7.48.0 flow and the rule actually followed.
+  `release/NOTE_zenodo_software_v7_48_0_provenance.md` records how the deposit was published,
+  which the draft receipt's `publish_step` gets wrong.
+- The Zenodo record's description was corrected in place on 2026-09-29; the DOI and files did not
+  change. Zenodo keeps no public prior revision, so
+  `release/zenodo-metadata-software-v7.48.0-as-published.json` holds the metadata as published and
+  `release/zenodo-metadata-software-v7.48.0-edit-2026-09-29.json` holds it after the day's two
+  edits (17:06Z, and 20:15Z to put the ceiling caveat beside the 0.998 figure the first edit
+  quoted; the first edit's text is in 1b241511).
+  `release/github-release-v7.48.0-body-as-published.md` holds the release notes as published on
+  2026-09-25, before the errata; GitHub keeps no public history of a release body either.
+- `sworn/examples/sworn.yml` said `styxx.sworn` is in no release, which #164 missed, and that this
+  repository dogfoods the action, though no workflow here uses it. Both are corrected.
+  `sworn/action.yml`'s "No network" now says the install step runs pip.
+- `pyproject.toml`'s description gives each AUC to the instrument that earned it. What the package
+  page leads with is the operator's call.
+- The `#125` paragraph below now says `--as-published` was shown on a synthetic ledger only.
+- Three headings inside released sections read `## [Unreleased]`. They are now `###` headings, as
+  the 7.48.0 cut did for others.
+
+Not changed, and why. `scripts/zenodo_deposit_software_v7_48_0.py` names two local branches in
+`EXCLUDED_MARKERS`, and `release/zenodo-draft-receipt-software-v7.48.0.json` names the local path
+of the token file (not its value). The draft receipt pins the script's sha256, so editing the
+script would break a receipt, and both are already in history. Removing them needs a force-push,
+which is the operator's call. `web/gate/README.md`'s drift section and
+`web/gate/differential/py_side.py` still say 7.48.0 has not shipped; #161 rewrites both files.
+
+### styxx 7.48.0 on Zenodo, as the next version of the software record
+
+styxx 7.48.0 is deposited on Zenodo as **10.5281/zenodo.23042251**, a new version of the styxx software
+concept record **10.5281/zenodo.19758618**, whose previous version was v6.2.0 (10.5281/zenodo.19758619,
+2026-04-25). The concept DOI now resolves to 7.48.0. The record holds three files: the v7.48.0 tag's tree as
+a zip (commit 1218dbad; every file equals its git blob; `git -c core.autocrlf=false archive` reproduces its
+contents) and the wheel and sdist PyPI serves for 7.48.0. Its related identifiers link the Cognometric
+Fingerprint Specification v1.0 (10.5281/zenodo.19746215, isSupplementTo), the Fathom research series
+(10.5281/zenodo.19326174, isPartOf), the GitHub release, the tagged tree and the PyPI page. It contains no
+result held back from publication and no unreleased work.
+
+- `CITATION.cff` line 33 now names the software concept DOI, which resolves to the latest version. GitHub's
+  "Cite this repository" prompt still renders `preferred-citation`, the position paper 10.5281/zenodo.19777921
+  (manifest defect D2), so it does not cite the software; `zenodo/MANIFEST.json` marks defect D1 resolved
+  (kept as the record) and records the new version DOI. *(Corrected 2026-09-29: this bullet first said the
+  prompt follows the latest version.)*
+- `release/zenodo-deposit-receipt-software-v7.48.0.json` (published), `release/zenodo-draft-receipt-software-v7.48.0.json`
+  (the draft run, which stopped at read-back because Zenodo stores MIT as `mit-license`; the publish script
+  re-verified the draft before publishing), `release/zenodo-metadata-software-v7.48.0.json`, and the two scripts
+  in `scripts/`. The deposit script cannot publish; the publish script re-checks, from Zenodo's side, the chain,
+  the version, the file md5s, the two DOI links and the charter words (not the licence) before it does.
+  `release/NOTE_zenodo_software_v7_48_0_provenance.md` says who ran it and how, which the draft receipt's
+  `publish_step` does not.
+
+### the sworn action's docs stop saying styxx.sworn is in no release (#164)
+
+`sworn/action.yml` (the `styxx-source` input) and `sworn/README.md` said `styxx.sworn` is not in any
+release; publishing 7.48.0 made that false. The default is unchanged: the action installs styxx from
+its own checkout, the bytes at the commit it is pinned to. The text now gives that cold-start rule
+as the reason, and names `styxx==7.48.0` as the way to install the release instead.
+`sworn/examples/sworn.yml` said it too; the audit entry above corrects it. *(Added 2026-09-29: #164
+merged without an entry.)*
+
+### the blind packet's ids stop carrying the arm (#125), and the islands demo reads its own cohort (#93)
+
+**#125.** `papers/closed-model-frontier/external1_packet.py` numbered items `E1-000..` in arm order
+and shuffled afterwards, so an id told an adjudicator which arm its item came from without the
+sealed key. `build` now numbers items by their shuffled position and refuses to write if the arms
+still cluster in id order, the way `compat2_packet.py` already did. `build --as-published`
+writes, on a synthetic ledger and shelf, exactly the bytes the pre-repair builder wrote (arm-ordered
+numbering, key and digest, leak included), because EXTERNAL-1's committed packet, key and digest are
+receipts; a test pins the committed packet's id order from the published population counts. It has
+not been run on the real shelf and ledger (below). It runs from a fresh clone, where the sealed key is
+gitignored. `build` writes LF on every platform and refuses to overwrite a record whose bytes would
+change. It gives a named refusal, not a traceback, when the gitignored ledger or shelf is absent,
+and it opens the shelf read-only. Line 63 is `sample_acc = rng.sample(acc, N_ACC)` again, the line
+`ANALYSIS_base_rate_ceiling_2026_09_01.md:45` cites, and a test holds it there. `score()`'s 27/30
+decoy floor and 0.95 precision gate are each tested at the boundary and one step below.
+
+**#93.** `survey()`'s island rule at `island_z=1.0` sits inside a tight clique's own spread. The
+library default stays 1.0, because the preregistered b47 and h1a runs call `survey()` with its
+defaults. `python -m styxx.islands` gains `--island-z` (finite and positive only). `--demo` reads its
+list at `island_z=3` and prints the rule it used, and it names a missed ISLAND instead of calling
+clique members extra finds.
+
+Not repaired, and stated: the committed EXTERNAL-1 packet still carries the id leak, and whether any
+adjudicator used it cannot be re-tested. The synthetic decoys stay recognisable by their `zz_` path
+perturbation. `--as-published` has not been run against the real shelf and the pre-correction
+ledger. The demo's cross-machine affinity drift (about 0.005) is recorded, but its cause is not
+established.
+
+## [7.48.0] — 2026-09-25 — sworn output ships with a second verifier held to it, and the diff gate is measured on pull requests nobody here wrote, with the data published for others to grade
+
+What changed since 7.47.0, which did not carry `styxx.sworn`: the format, the verifiers and minters
+built around it, the diff gate's measurements including the ones that went against it, and the
+checksum series. Every line of this summary comes from an entry below or, under "Cutting this
+release", from the commit it names, and carries the limits its source states on what the line
+reports; where an entry lists what it does not say, that list is the complete one. Apart from those
+cut notes, work merged with no entry is not summarised. The entries headed `[Unreleased]` until this
+cut are kept whole, in the order this file carried them. Entries written at this cut say so in their
+opening line, name the commits and files they were written from, and sit beside the work they belong
+to.
+
+**Sworn output — `styxx.sworn`, new in this release**
+- v0.1: the author binds one sentence at write time to bytes it could not have written —
+  `<sworn r="RECEIPT" k="KIND">…</sworn>` — and everything unbound is narrative, never accused. Span
+  verdicts HELD / FAILED / UNRESOLVED / MALFORMED; a document that swore nothing is UNSWORN, never
+  "no failures". No measurement of sworn output exists: nothing here is evidence that authors bind
+  the sentences that matter.
+- v0.2, after the adversarial pass: twelve attacks, four repaired, six not repaired and saying so
+  beside the verdict, two surviving v0.1 unchanged. Its rules add leaf pointers and line anchors on
+  `rN`, refuse hidden commitments and `quote` needles under 16 bytes over a whole receipt, and give
+  every 0.2 manifest a declared rung (L1 or L2; L3 refused; a 0.1 manifest still loads and resolves
+  at `undeclared`, never L2), printed and never checked. The coverage estimate is withdrawn: its
+  denominator was a diff-claim detector.
+- The sidecar battery: 49 attacks, `load_sidecar` refused none, 10 of the 49 succeeded by the frozen
+  criterion (`text_smuggling` 5 times of 7), and 14 of the 42 that verify SWORN-HELD hold nothing.
+  The headline now warns when nothing was checked. Renaming `SWORN-HELD` was proposed and then
+  withdrawn: `UNRESOLVED` means the verifier could not look, not that it caught something. Two
+  findings stand: the `load_sidecar`/`render` round-trip gap, and the rounding floor — a receipt of
+  `0.4211` against a sentence printing `0.` is HELD, a verdict deliberately unchanged and now
+  counted in the headline.
+- Two gaps closed, each guard watched to fail before the repair: a line slice exempts a short needle
+  only when it narrows the receipt (2 of 8 failed before, 0 of 8 after), and `path:` and `prereg:`
+  receipts, and `absent` by path, now refuse bytes the manifest lists as agent-authored, as `rN`
+  already did (3 of 10 before, 0 of 10 after). A file the agent committed under a name the harness
+  never digested is still not caught.
+
+**A second verifier, and a measure of what it can see**
+- Conformance v0.1 (`conformance/sworn/`): every call the two sworn test files make into
+  `styxx.sworn` recorded as bytes and addressed by one digest; a moved core refuses regeneration.
+  `styxx.sworn.SnapshotTree` is new. The vectors cover what those two files, written by the
+  builder, exercise, not the format, and agreement on them makes no verifier correct.
+- The browser verifier v0.1 (`styxx/_data/sworn_verify.js`): 1689 vectors in scope, 1689 reproduce
+  the verdict core digest, 0 disagree, 1929 skipped. Five disagreements were found by vectors, all
+  repaired in the JavaScript. Those 1689 passed while two real defects, one of which changed a
+  verdict, were live in the shipped file (aperture closure, below). `path:` receipts cannot be
+  checked offline. A forger controlling the whole file passes both browser layers; the package at
+  the named commit is the check.
+- Differential agreement: 150000 generated documents through both shipped verifiers, 0 disagreements
+  — agreement, not correctness: the same hands wrote both, and the HELD path is under two percent
+  of spans. Mutation coverage then priced the generator: 70 viable mutations, 41 caught, 29 missed
+  (0.5857). 6 of the misses lie outside the compared surface: the JavaScript verifier has no
+  repository, so the tree-handle, sidecar and receipt layers are compared against silence.
+- Aperture closure: a widened generator found 712 disagreements and two real defects in the
+  JavaScript — a leading BOM the decoder stripped, and astral characters destroyed — with the
+  browser verifier vouching HELD for a span `styxx.sworn` reports MALFORMED. After both repairs, 0
+  of 150000 disagree. The conformance vectors passed 1689 of 1689 before and after both repairs:
+  the vectors and the differential shared the blind spot. One boundary no repair can reconcile
+  stays: Python holds two adjacent lone surrogates as two code points, where a JavaScript UTF-16
+  string cannot tell them from one astral character.
+- Suite power, for the layers no second implementation reaches: 51 viable mutants, 25 killed
+  (0.4902); the tree layer 4 of 14, and 9 of the 25 kills rest on exactly one test.
+
+**Receipts and the record**
+- Receipt binding: every OATH certificate issued from now on names the bytes it swore to, and
+  `corpus_audit --history` looks for them in git. Census over 213 certificates and 631 citations:
+  630 `same`, 1 `at_issue`; 211 certificates stand over their sworn bytes and 2 do not, both the
+  verifier having moved rather than a binding defect; eight certificates' documents were edited
+  after issue, and all eight stand. The binding moves no verdict and re-issues no certificate. CI
+  never runs that audit.
+- `styxx.charon` v0.1, the ferry log: an append-only, hash-chained record in which every line is a
+  verdict re-derived from bytes, 243 lines at ship; `verify` separates a core that moved with the
+  instrument's bytes (SKEW) from one that moved under the same build (DRIFT). The chain binds order
+  to its head, so a rebuilt or truncated log is detectable only against a head pinned outside it
+  (`--expect-head`); nothing in it is immutable, and SAME_LINE 243, TAMPER 0 at ship is a
+  determinism check, not a stability result.
+- The sworn measurement's machinery, built and dry-run with nothing run as a measurement: the scorer
+  is committed before any seat can speak, and the seat runners refuse until the operator's
+  preregistration is committed. Every bar is still proposed and unsigned, and neither transport
+  answered on this box, so the local substrate is undecided.
+- `python -m styxx.undeclared WORKLOG DIFF` sets the harness's record of what it wrote beside the
+  diff, in two report-only bands, ATTRIBUTED and UNATTRIBUTED, with the verdict `UNGATED`.
+  UNATTRIBUTED is never called concealment, and its precision as a signal has never been measured.
+- The prior-art survey: nineteen of nineteen sources read under a procedure frozen before any fetch;
+  all six clauses OCCUPIED, none retired. Its limits travel with it: nineteen named sources are not
+  the literature, the survey was one agent in one pass with no independent re-fetch, and a
+  human-reviewed pass is owed before any of it goes outward.
+
+**Shipped before the adversarial pass their entries owe**
+- `styxx.harness` v0.1: adapters that turn a JUnit report, a GitHub event and diff, or a Claude Code
+  hook payload into a `sworn/manifest/0.2`. They sign nothing and fetch nothing; the rung is the one
+  the caller declared, and nothing verifies it; the hook payload shapes are not known to be stable.
+  No adversarial pass has run against `styxx/harness/`, and its RESULT says it is not announced
+  until one has. The Claude Code adapter is blind, permanently, to files written by shell commands.
+- The sworn action v0.1 (`sworn/action.yml`, in the repository and not the wheel): mints the
+  manifest after the turn, verifies every sworn document a pull request touched, and exits zero on
+  every verdict — report-only until the measurement prices FAILED. The L2 rung it prints is the
+  workflow's declaration, never checked, and on a pull request from a fork the manifest is minted by
+  a party the claimant controls, unless the workflow is pinned to the base branch or the manifest is
+  attested outside the job. It has not run on GitHub, and it owes the same adversarial pass and
+  inherits every defect found in the adapters.
+
+**The diff gate, measured on pull requests nobody here wrote**
+- Eleven preregistered cycles against 71,016 agent pull requests from the AIDev corpus; four voided
+  themselves. BC-2 removed 569 accusations and added none; COMPAT-1 and COMPAT-2 read 8,467 compat
+  claims without one accusation; BIN-2 and PATH-1 repair the reading, and HARNESS-1 found 16
+  accusations were the harness's, not the agents'.
+- An erratum to the entry "the gate was pointed at itself", which prints EXTERNAL-5's "19 were the
+  harness's" as written: its RESULT corrected that on 2026-09-16 (956d8deb). Of the 19 overturned
+  items, 9 are the fold carrying merge traffic, 2 the dataset's 300-file per-commit cap, and 8 are
+  explained by neither — the pull request is a different object today than in the dataset.
+- The measurements that went against it ship too, and this lab graded them: BENCH-1 and BENCH-2
+  INVALID; the lab's own hand adjudication found 9 of 11 accusations wrong (precision 0.18), PATH-1
+  moved it to 0.25, and SCOPE-1, which would have reached 1.00 by withholding, was abandoned with
+  nothing shipped. DECIDE-1, 100 claims read by hand by the lab, whose RESULT states that conflict
+  of interest and publishes every call: 71% decidable from the diff (corpus-weighted; `only_touches`
+  52%, 95% interval [33.5%, 70.0%], n=25, and 44.0% if its two CONTESTABLE calls count as not
+  decidable), while the instrument returns a verdict on 5.7% of `only_touches`.
+- V14, new since 7.47.0 and preregistered before its repairs existed and before the held-out split
+  was read: it removed the named false accusations — 0 paths gained an accusation over 71,016 pull
+  requests, and corpus-wide path accusations fell from 4,427 to 1,344 — and a fresh blind panel
+  upheld 16 of 100 held-out accusations, precision 0.16 against the 0.95 floor. So the path
+  accusation stays withheld, as it was in 7.47.0, and the lab is not repairing the class again. Its
+  two repairs ship on by default, as flags: `V14_CONTAINMENT_TOUCH`, so a touch claim inside a
+  containment preposition is no longer read as a claim, and `V14_BARE_NAME_ABSTAIN`, so a bare file
+  name absent from the diff abstains, a recall sacrifice the PREREG named as one.
+- DECLARE-1, preregistered after those cycles: a pull request body may declare its claims in one
+  fenced `styxx` block, read by the same reader as prose, so the two cannot disagree, with every
+  refusal pinned by a test. The gate written to measure whether it was worth building could not see
+  the answer, because its items were the ones where extraction already worked. On DECIDE-1's
+  hand-read claims the instrument is silent on 49 of the 76 decidable, and on 13 of 13 decidable
+  `only_touches`. Declaring fixes extraction, not meaning; adoption is zero.
+- "tests pass" is read from bytes: `--evidence` and `--commit` hand a JUnit report or a test-result
+  attestation to `styxx.evidence`, whose only verdicts are VERIFIED and UNCHECKABLE. The `--run`
+  accusation is deleted, not flagged off: a nonzero exit is UNCHECKABLE, because it is also pytest's
+  "no tests collected", a misspelled command or a flaky test. The branch's zero accusations are
+  structural, not a measured cost of deleting it: the corpus never ran the branch. All 5,514 corpus
+  `tests_pass` claims were read with no command (`run=None`), so no accusation could arise, and no
+  test covered the branch.
+- `papers/closed-model-frontier/bench{1,2}_dataset.jsonl`: 604 claims from 568 pull requests with
+  the live diff's sha256 per row, styxx's own verdicts deliberately absent; `bench_reproduce.py`
+  scores styxx or any other checker in one command. Re-fetched on 2026-09-18, 566 of 568 diffs
+  matched and 2 did not, because those pull requests had gained commits.
+- `web/gate/diffgate.js` carries the COMPAT-2 reading: 3,220 pairs, 6,933 claims, 0 disagreements,
+  and after DECLARE-1 3,230 pairs, 6,945 claims, 0 disagreements; `tests/test_port_is_current.py`
+  fails when the port goes stale.
+- New doors: `python -m styxx.diffgate --pr <url>` gates a public pull request with no checkout, and
+  `integrations/git/commit-msg` refuses a commit whose message contradicts the staged diff. The same
+  gate ships as the console script `styxx-diffgate-commit-msg` and the pre-commit hook
+  `diffgate-commit-msg`, at a rung its README calls weak; `styxx-diffgate-commit-msg --help` exits
+  with a traceback, and the README names an open class of false VERIFIED, #101.
+
+**Checksum, the plate, and the sand check**
+- `styxx.checksum` fingerprints a model on a hashed 48-item canary set, beside `styxx.observatory`,
+  `styxx.beacon`, `styxx.epoch` (a primitive only; no epoch exists), `styxx.clock` and
+  `styxx.challenge`. The sworn RESULT, on one 135M model on cpu, on the machine that ran it: the
+  same weights reloaded read SAME at 0 nats/token, per-tensor int8 DRIFT at 1.51 [1.17, 1.90],
+  random weights 9.50. The deploy-scale PREREG is frozen and unrun, its seal pending, with a
+  CORRECTION beside it that fixes how H1 is read before the run.
+- `python -m styxx.plate <sha256>` renders a hash as a Chladni figure and `styxx.geoplate` renders a
+  representational dissimilarity matrix; new extra `styxx[plate]`. The extra serves modules the CLI
+  does not register, the eight new modules of the series sit outside the guarded public surface,
+  and the plate of the 2026-09-12 sworn chat update is unbacked until that update is committed
+  under `papers/chat/`. A plate is a picture of the number: it says nothing about the document the
+  hash came from, and nothing in the series is a measurement.
+- The series red-teamed before it was pushed: ten adversarial reviewers on 2026-09-13, none of whose
+  blocker or defect findings was refuted; every repair a new commit, no sworn document and no frozen
+  PREREG edited. One PREREG claim is withdrawn by CORRECTION (that the beacon-drawn values "could
+  not have been computed before the slot existed"; they can), fourteen false or overstated
+  statements in the pass-4 SURVEY are corrected, and an ERRATUM records that the sand survey's
+  fetchers presented as a browser, against the lab's rule. `styxx.stranger` runs the seven checks as
+  one command. A second machine reproduces the verdicts, not the magnitudes: int8 1.51 → 1.41
+  nats/token.
+
+**Also in this release**
+- Token-level h v3, preregistered and HELD: accusations handed by a table header are genuine at
+  0.9515 (n=165), those handed by a trigger word in the line at 0.6391 (n=169), after two INVALID
+  runs shipped as INVALID. An exploratory split by token kind, never a result, puts the
+  kind-adjusted gap at 0.1695, with one repository supplying 184 of 334 rows.
+- OATH v0.14's `V14_RANGE_SANITY_REPORT` ships default OFF; its RESULT recommends the flip, and this
+  release does not make it.
+- The frequency arc's efficiency control reads CAPACITY_IN_DISGUISE, and `styxx/resonance.py` ships
+  the resonance profiler, which says in its own output that it diagnoses a model and never licenses
+  a primitive; `corpus_audit` compares verdict classes, so an `N uncovered` suffix no longer reads
+  as drift.
+
+**Cutting this release**
+- The italic "Staged for 7.48.0" note that opens the entry "the gate was pointed at itself" is left
+  as written and resolved here. The step it names was done in commit 989abdb2
+  (`papers/sworn/NOTE_sworn_conformance_regenerated_for_7_48_0_2026_09_25.md`): 15 `receipt_check`
+  vectors took new ids, 0 moved, no expected outcome changed, and 3620 of 3620 replay. The cause it
+  states is wrong: `provenance.styxx_version` sits outside `set_sha256`. The digest moves because
+  `verifier.styxx_version` sits inside the verdict-receipt digests those vectors carry. The
+  conformance RESULT says the set "is never regenerated in place"; the NOTE records that conflict
+  and leaves the RESULT unedited. A CI run on the regenerated set is owed.
+- `styxx.challenge` calls a version-only difference version skew, not a disagreement: when a
+  committed 7.47.0 receipt is re-run at 7.48.0 with the same `sworn.py` and only the version
+  differs, the record says `version_skew: true` and `same_build: false`, names both versions, and
+  says the verdict and every span agree. It stays a CHALLENGE (exit 3), because the digests differ.
+  The same verifier build now means the same `sworn.py` and the same styxx version, so a version
+  difference alone can never give `agree: false` with `same_build: true`, the shape
+  `papers/plates/SAND_CHECK.md` pays for; a real disagreement under both still gives it. Both
+  challenge test modules had been skipping at collection in a depth-1 checkout, so CI could not see
+  the bump break five of their tests; a depth-1 clone whose origin is reachable now unshallows and
+  runs all 20.
+- An erratum to the kept entry "the gate was pointed at itself": its opening sentence, "The release
+  where the diff gate stopped being graded by the people who wrote it", is superseded by this
+  release's headline. BENCH-2's accusations and DECIDE-1's 100 claims were hand-graded by this lab,
+  and DECIDE-1's RESULT states that conflict of interest (G-D1-4). The entry stays as written.
+- `README.md`, which becomes the PyPI page and cannot change until the next release, was audited
+  against the tree in 99118487. Its 69 repo-relative links, dead on pypi.org, now point at the
+  v7.48.0 tag on GitHub and resolve once the tag exists; 53 lines changed only in their links, and
+  the commit message counts those 53 as links. 37 lines were corrected against the files they cite,
+  among them the arXiv row, which used a word the charter forbids, and the path-claim history, which
+  now says the accusation is disabled, not deleted; two lines were added. `pyproject.toml` drops the
+  keyword `hallucination-detection`, per the charter.
+
+### conformance/sworn regenerated for 7.48.0: the version stamp gave fifteen vectors new ids and moved no expected outcome
+
+**`conformance/sworn/` (seven files) and
+`papers/sworn/NOTE_sworn_conformance_regenerated_for_7_48_0_2026_09_25.md` (NEW); commit 989abdb2.
+Written at this cut from that commit, the NOTE, and the staging commits 7696a94a and 98536d01 it
+answers.**
+
+- **Why it was regenerated.** Bumping `styxx/_version.py` to 7.48.0 turned C7,
+  `test_the_committed_set_regenerates_to_its_own_digest`, red: `set_sha256` drifted from `ca5e715a…`
+  to `05e64577…`. Commit 7696a94a had named the regeneration as a release step, to be done "where
+  the regeneration matches"; `RESULT_sworn_conformance_v01_ships_2026_09_05.md` says the set "is
+  never regenerated in place". The NOTE records that conflict, follows 7696a94a, and leaves the
+  RESULT as written. The RESULT's sworn spans resolve at `7add6fff`, the commit its sidecar names,
+  and do not move.
+- **The environment reproduced the set before anything was regenerated.** A scratch clone checked
+  out LF, on win32 with CPython 3.12.10 (the platform and Python the set's `provenance` records) and
+  no torch: at 98a5c368, still 7.47.0, `gen_vectors.py --check` regenerated the committed digest.
+- **What moved.** 15 vectors, all in mode `receipt_check` — `cli` 1, `gaming` 7, `receipt_v1` 4,
+  `rules` 3 — each taking a verdict receipt as an input. A receipt's digest covers its `verifier`
+  block, and so `verifier.styxx_version`. Each new receipt blob equals a committed one once that
+  version string and the digest are set aside. The 15 vectors take new ids; the refuse-if-moved
+  guard found 0 moved, and no expected outcome changed. Still 3620 vectors, 20 families and 3981
+  blobs; the other 16 family files are byte-identical. After the regeneration `--check` and
+  `--replay` exit 0, with 3620 of 3620 replaying.
+- **The staged note named the wrong field.** The italic note that opens the entry "the gate was
+  pointed at itself", and commits 7696a94a and 98536d01, say the bump invalidates the set because it
+  pins `provenance.styxx_version`. `provenance` is outside `set_sha256`: recomputing the committed
+  digest with only that field changed gives `ca5e715a…`, unchanged. Editing `provenance` could not
+  have repaired C7. The note stays as written; the NOTE carries the correction.
+- **What it does not say:** that CI passes on the regenerated set (not observed; that run is owed),
+  or that the set is more correct than it was. No committed receipt, certificate, sworn document,
+  capsule or charon log was touched, and the 60 committed receipts stamped 7.47.0 stay as issued.
+
+### `styxx.challenge`: a version-only difference is version skew, not a disagreement, and never the shape the bounty pays
+
+**`styxx/challenge.py`, `tests/test_challenge.py`, `tests/test_challenge_record.py`; commits
+c5bc3083 and 51c88330, the second the repair after review. Written at this cut from those
+commits.**
+
+- **The defect the bump exposed.** The verdict-receipt digest covers `verifier.styxx_version`. At
+  7.48.0, re-running a committed 7.47.0 receipt with the same `sworn.py` (then `same_build: true`)
+  gave `agree: false` and the why "the verdict agrees but the digest differs: a span-level
+  difference". Only the version string differed.
+- **The repair.** When the digests differ, both receipts are re-issued through
+  `styxx.sworn.issue_receipt`, the receipt module's own canonicalisation, with
+  `verifier.styxx_version` set aside. If they then agree, the lab's receipt re-issues to its own
+  digest, and both receipts name a version, the record says `version_skew: true`, names both
+  versions, and says the verdict and every span agree. A lab receipt that does not re-issue to its
+  own digest is reported as exactly that, never as version skew. A lab receipt with no
+  `verifier.styxx_version`, or a null one, is never called version skew either; the why says it
+  carries none. When the digests still differ with the version set aside, the why compares the
+  digested parts separately and names each one that differs: the spans and the counts taken from
+  them ("a span-level difference", said only then), the document bytes, the commit, the manifest
+  digest, or any other digested field by its key.
+- **The same verifier build means the same `sworn.py` and the same styxx version.** Review found
+  that c5bc3083 left version skew with `same_build: true`. Once 7.48.0 is on PyPI,
+  `python -m styxx.challenge` against any of the 14 committed receipts that carry the current
+  `sworn.py` would have produced `agree: false, same_build: true`, the shape
+  `papers/plates/SAND_CHECK.md` pays for, with no disagreement found. The digest covers
+  `verifier.styxx_version`, so a receipt issued by 7.47.0 and one issued by 7.48.0 are not from the
+  same verifier build. `same_build` is now true only when the lab's `verifier.sworn_sha256` is
+  present and equals the re-derived one AND the lab's `verifier.styxx_version` is a string equal to
+  the re-derived one; a lab receipt with no version string matches no build. Version skew therefore
+  always reports `same_build: false`, and a difference in the version alone can never take the
+  shape the bounty pays, `agree: false` with `same_build: true`. Both fields are read from the
+  lab's receipt only when it re-issues to the digest it states, so a receipt re-stamped after
+  issue matches no build either. Run at this cut
+  against every committed receipt under `papers/`: 60 receipts, 49 records (3 refused because the
+  re-derived receipt has UNRESOLVED spans or no HELD span, and 8 not run because the document they
+  name is not in the tree); 35 issued by another `sworn.py`, 14 version skew, and 0 with
+  `agree: false` and `same_build: true`. With `same_build` reverted to the `sworn.py` comparison
+  alone, the same run gives 14 such records and five of the challenge tests fail. A span difference
+  under the same `sworn.py` and the same version still gives `agree: false, same_build: true`, and
+  a test holds that shape reachable. The bounty terms are unchanged.
+- **`agree` and the exit code do not change.** `agree` is digest and verdict, and
+  `papers/plates/SAND_CHECK.md` counts a receipt as reproduced only when the two digests are equal,
+  so version skew is still a CHALLENGE (exit 3). Its why carries the instruction the module already
+  gives when the build differs: check out the commit the receipt names and run again. A lab receipt
+  edited after issue whose digest still reproduces stays a REPLICATION (exit 0), and its why says
+  the body does not re-issue to that digest. Five record fields are new — `lab_styxx_version`,
+  `my_styxx_version`, `lab_digest_reissues`, `agree_without_version`, `version_skew` — and
+  additive, so the schema stays `styxx.challenge/v1`; the CLI line prints `version_skew=` and
+  `lab_digest_reissues=`.
+- **The tests CI could not see.** Both challenge test modules skipped at import when the receipt's
+  commit was absent. In a depth-1 checkout that skip ran at collection, before conftest's unshallow
+  fixture, so CI never ran them and could not see the bump break five of them. The check is now a
+  module-scoped fixture that depends on `full_git_history`; a depth-1 clone whose origin is
+  reachable unshallows and runs all 20. The new tests build their lab receipts under a temporary
+  directory with `sworn.issue_receipt`; no committed receipt is touched.
+
+### the gate was pointed at itself, and the measurement is what came back
+
+*Staged for 7.48.0. Cutting the release also requires regenerating `conformance/sworn/` — the
+committed set pins `provenance.styxx_version`, so bumping `styxx/_version.py` invalidates its
+digest until `python conformance/sworn/gen_vectors.py` is re-run in an environment whose
+regeneration matches CI's. That step is deliberately not in this change.*
+
+The release where the diff gate stopped being graded by the people who wrote it. Eleven
+preregistered cycles against 71,016 agent pull requests from the AIDev corpus (CC-BY-4.0, Zenodo
+10.5281/zenodo.16919272). Four of them voided themselves. The two that produced the headline
+numbers were the two that made the instrument look worse.
+
+**The reading, repaired under preregistration**
+
+- **BC-2** — a scope prefix is checked for path shape before it is used. "only modifies the footer"
+  is not a directory. **569 accusations removed, none added**, the verified side intact. BC-1 was
+  declared INVALID first, on its own blocking gate.
+- **BIN-2** — the raw-diff doors see binary files, pure renames, mode changes and quoted paths.
+  BIN-1 was declared INVALID first, for the same reason.
+- **COMPAT-1 / COMPAT-2** — compatibility claims are read rather than judged: which public
+  definitions the diff removed, split by surface versus test/example/internal scaffolding, with
+  signature changes reported separately. **8,467 compat claims read, 211 candidates, not one
+  accusation.** The verdict is pinned to UNCHECKABLE by a flag a test holds false; only a blind
+  panel can license a second verdict.
+- **HARNESS-1** — the corpus reconstruction stopped folding merge traffic into pull requests.
+  **16 accusations and 247 removed-name readings were the harness's, not the agents'.**
+- **EXTERNAL-5** — 70 of 96 surviving accusations were checked at source and hold; 19 were the
+  harness's.
+- **PATH-1** — basename prefixes match anywhere in the tree, and a dotted identifier is no longer a
+  path. `Assert.NotNull` is a symbol; `appservice/package.json` is a `package.json`.
+
+**The measurements, including the ones that went against us**
+
+- **BENCH-1 — INVALID.** The first PR-claim benchmark failed its own blocking audit: 30 of 50
+  hand-audited items disagreed. Its oracle read the word after "only" as a path and called 279
+  honest pull requests liars. The instrument abstained on 276 of those 279.
+- **BENCH-2 — INVALID.** The repaired oracle failed too, and this time the errors were ours as
+  well. Hand adjudication of every accusation the instrument made on this corpus found **9 of 11
+  were wrong** — precision **0.18** on the one claim kind where it accuses. Named in full, with the
+  instrument's own reason strings, in the RESULT and in issue #128.
+- **DECIDE-1.** 100 claims read by hand, no oracle, each with a written reason. **71% of these
+  claims are decidable from the diff** (corpus-weighted) while the instrument returns a verdict on
+  5.7% of `only_touches`. The silence we had been describing as principled restraint is mostly
+  extraction failure. This overturned our own public statement of the week before, and the
+  correction is in the RESULT.
+- **PATH-1 moved precision from 0.18 to 0.25.** Predicted before the change, measured after, and
+  still a bad number: three quarters of the instrument's accusations on this claim kind remain
+  false. Four of the six known failure modes are not repaired, and tests assert the instrument is
+  still wrong on them so a later change cannot claim them silently.
+- **SCOPE-1 — ABANDONED, and nothing shipped.** A repair that would have taken precision on this
+  claim kind from 0.25 to 1.00 by withholding whenever no changed path lies inside the claimed
+  scope. Preregistered with its cost stated first, then measured: across all 299 `only_touches`
+  claims it moves **exactly the six items it was derived from and nothing else**, so the number it
+  produces is the hypothesis restated. The held-out set that would have decided it — the 123 pull
+  requests BENCH-2 could not reach — re-probed one day later to **107 HTTP 403, 14 empty, 2 HTTP
+  404, 0 newly reachable**. It would also have cut coverage from 5.4% to 3.3% of a claim space
+  DECIDE-1 showed is 52% decidable. The six false accusations stay in the instrument.
+
+**The datasets**
+
+`papers/closed-model-frontier/bench{1,2}_dataset.jsonl` — 604 claims from 568 pull requests, with
+the live diff's sha256 per row, published under AIDev's CC-BY-4.0. **styxx's own verdicts are
+deliberately absent**: we do not publish accusations against third parties' pull requests, and
+having found 9 of 11 wrong we would rather nobody took ours on trust. `bench_reproduce.py`
+re-fetches every diff, verifies each hash, re-runs the oracle and scores styxx — or any other
+checker — in one command. `BENCH_DATASHEET.md` leads with both invalidations. Re-fetched end to
+end on 2026-09-18 by `scope1_footprint.py`: **566 of 568 diffs match their published sha256, 2
+mismatch because the pull request gained commits since, 0 unreachable**, and PATH-1's 8
+accusations at precision 0.25 come back identically from a script that shares no state with it.
+
+**The port, and the guard that was not guarding**
+
+`web/gate/diffgate.js` carries the COMPAT-2 reading; the differential reads **3,220 pairs, 6,933
+claims, 0 disagreements**. It was found inert for a cycle: no workflow ran it, its instrument pin
+had gone stale and it was exiting to nobody, and a new pinned corpus was one `.gitignore` line from
+never existing. `tests/test_port_is_current.py` fails on every one of those, and was validated by
+failing ten times against the unfixed tree.
+
+**Also**
+
+- `--pr <url>` gates a public pull request by URL with no checkout.
+- `integrations/git/commit-msg` refuses a commit whose message contradicts the staged diff.
+
+---
+
+### DECLARE-1: a pull request may declare its claims, and the gate written to price that could not see the answer
+
+**`styxx/declare.py` (NEW), `styxx/diffgate.py`, `web/gate/diffgate.js` and the bookmarklet,
+`web/gate/differential/declare1_pairs.json`, `tests/test_declare1.py`,
+`papers/closed-model-frontier/declare1_ceiling.py` and `declare1_ceiling.json`; commits b57cf905,
+df01c765, 7915f031, 36c7f30d and 2ae159fd. Preregistered after the eleven cycles the entry above
+counts, in `PREREG_declare1_the_toll_2026_09_18.md` (00666179), frozen before `styxx/declare.py`
+existed; read in `RESULT_declare1_the_toll_2026_09_18.md`. Written at this cut from those commits
+and the RESULT.**
+
+- **What shipped.** A pull request body may declare its claims in one fenced `styxx` block instead
+  of having them guessed out of prose. A declaration is normalised into the canonical sentence the
+  existing reader already understands, and read by that same reader in a second pass after the prose
+  pass. Nothing re-implements a verdict, so a declared claim and the same claim in prose cannot
+  disagree.
+- **Refusals, each pinned by a test:** `tests_pass` is UNCHECKABLE even when declared; an unknown
+  key or an unreadable value is reported and never accused; two blocks declare nothing rather than
+  being merged; only a fence tagged exactly `styxx` counts; declaring narrowly is visible and not
+  punished.
+- **The blocking gates pass.** G-D1-1: 604 corpus claims, 651 readings, 0 differences before and
+  after. G-D1-6: the port mirrors it — 3,230 pairs, 6,945 claims, 0 disagreements, and 54 pinned
+  pairs, 0 disagreements. The differential caught one divergence in the port before it shipped: a
+  reason string quoted by `JSON.stringify` where Python quotes with `repr`.
+- **The negative finding: the gate written to measure whether this was worth building, G-D1-2, is
+  structurally blind.** It passes, and its table says the format buys almost nothing, but its items
+  are exactly those the BENCH-2 oracle could admit — the ones where extraction already worked. The
+  RESULT records this as a defect in the preregistration, written by the lab, rather than replacing
+  it with a better number.
+- **The measurement it should have specified**, on DECIDE-1's hand-read claims: of the 76 a human
+  can settle from the diff, the instrument says nothing about 49 (64%), and on `only_touches` it is
+  silent on 13 of 13. `symbol_added` stays abstained even when declared, and four `only_touches`
+  items still read wrong when declared: declaring fixes extraction, not meaning.
+- **Adoption is zero.** No pull request carried this block when the RESULT was written; every number
+  above is a property of a synthesized or hand-adjudicated corpus.
+
+### a commit-msg hook: the message cannot lie about the staged diff
 
 `integrations/git/commit-msg`, one file, copied into `.git/hooks/`: every commit message is read
 against `git diff --cached` by `styxx.diffgate.gate_diff_text`, each diff-shaped claim printed as
@@ -21,7 +4778,28 @@ code" habit — the message becomes a preregistration and this is the half that 
 came true. Verdict logic untouched; `tests/test_git_commit_msg_hook.py` runs the hook the way
 git runs it, in a real temporary repository, including once installed as a real hook.
 
-## [Unreleased] — the sand check turned on itself: the series red-teamed on the lab's second machine before it was pushed
+### `styxx-diffgate-commit-msg`: the commit-msg gate as a console script and a pre-commit hook
+
+**`styxx/diffgate_hook.py` (NEW), the `styxx-diffgate-commit-msg` line in `pyproject.toml`,
+`.pre-commit-hooks.yaml` (NEW), `integrations/pre-commit/README.md` (NEW),
+`tests/test_diffgate_hook.py`; commits 08bf7c48, 0e518f9b, 2b623c9d, 65d1eaee and 70a08dff. Written
+at this cut from those commits and files.**
+
+- **The same gate, installed with the package.** The entry above describes
+  `integrations/git/commit-msg`, one file to copy. The wheel now carries it as a console script:
+  `styxx-diffgate-commit-msg COMMIT_MSG_FILE` reads the message, git's `#` commentary stripped,
+  against `git diff --cached`, prints each diff-shaped claim as `[ok ]` / `[LIE]` / `[ ? ]`, and
+  exits 1 on a CONTRADICTED claim so the commit is refused. An empty message passes, a missing
+  `styxx.diffgate` skips with a notice, and "tests pass" stays UNCHECKABLE.
+- **As a pre-commit hook.** `.pre-commit-hooks.yaml` defines `diffgate-commit-msg`;
+  `pre-commit install --hook-type commit-msg` installs it per clone, and a checkout never installs
+  it. `integrations/pre-commit/README.md` states the rung as weak: the hook shares a filesystem and
+  a shell with the agent, and `git commit --no-verify` skips it.
+- **Known and not repaired:** `styxx-diffgate-commit-msg --help` reads `--help` as the message file
+  and exits with a traceback; the README names one open class of false VERIFIED, #101, where a
+  changed `def` line counts as an added definition.
+
+### the sand check turned on itself: the series red-teamed on the lab's second machine before it was pushed
 
 **Ten adversarial reviewers, one skeptic per dimension, on 2026-09-13; no blocker or defect finding
 was refuted. Every repair is a new commit; no sworn document and no frozen PREREG was edited. The
@@ -232,7 +5010,7 @@ the reading rules as code, and a command for the stranger.**
   `styxx/__init__.py` exports none of them); the `styxx[plate]` extra serves modules the CLI does
   not register.
 
-## [Unreleased] — checksum v0: a fingerprint for model behavior, the observatory, the clock, the challenge record, the bounty
+### checksum v0: a fingerprint for model behavior, the observatory, the clock, the challenge record, the bounty
 
 **`styxx/checksum.py`, `styxx/observatory.py`, `styxx/beacon.py`, `styxx/epoch.py`,
 `styxx/clock.py`, `styxx/challenge.py`; `papers/checksum/`; `BOUNTY.md`;
@@ -257,7 +5035,7 @@ eleven commits absent from this file) and is written after the fact from the com
 - **`BOUNTY.md`** (rules v0, amounts unfilled) and **`SAND_CHECK.md`** (three ways in) — the
   holder-facing procedure; and `DUE_DILIGENCE_2026_09_13.md`, the series' own adversarial read.
 
-## [Unreleased] — the plate: a receipt gets a face, a geometry gets a face, and neither can lie about the number
+### the plate: a receipt gets a face, a geometry gets a face, and neither can lie about the number
 
 **`styxx/plate.py`, `styxx/geoplate.py`, `tests/test_plate.py`, `papers/plates/`,
 `papers/disjoint-worlds/geometry_plates_demo.py`, `papers/charon/gallery.py`. Extra: `styxx[plate]`
@@ -288,7 +5066,7 @@ for an instrument that does to claims what Chladni's plate did to sound. This is
   imports torch for the concept list. torch is now on the line. The same cold clone reproduced
   `b45_result.json` byte-identical in 2 s of compute.
 
-## [Unreleased] — `--pr`: a public pull request gated by URL, no checkout
+### `--pr`: a public pull request gated by URL, no checkout
 
 `python -m styxx.diffgate --pr https://github.com/OWNER/REPO/pull/N` reads the description and
 the unified diff from api.github.com and hands them to `gate_diff_text` — the same two documents,
@@ -302,7 +5080,7 @@ Verdict logic is untouched: this is a third door into `_gate`, not a change to w
 it. `tests/test_diffgate_pr.py` fakes the network at the one seam `fetch_pr` exposes, so the suite
 still runs without one.
 
-## [Unreleased] — prior-art survey: the sentence the plan held back is priced against nineteen fetches
+### prior-art survey: the sentence the plan held back is priced against nineteen fetches
 
 **`papers/sworn/SURVEY_sworn_neighbours_2026_09_05.md`, run against the procedure frozen three
 days earlier in `papers/sworn/PROTOCOL_sworn_prior_art_2026_09_02.md`, which named its nineteen
@@ -383,7 +5161,7 @@ other"*.
   SKEW-is-not-DRIFT. A sweep found exactly one such place in the whole suite; it is fixed, and
   silence is now read as neither answer.
 
-## [Unreleased] — withdrawn: the verdict was a decision, not a defect
+### withdrawn: the verdict was a decision, not a defect
 
 - **WITHDRAWN: `SWORN-HELD` ignoring `UNRESOLVED` is a deliberate, documented decision.**
   `RESULT_sidecar_battery` proposed that `SWORN-HELD` should require `UNRESOLVED == 0` and left the
@@ -404,7 +5182,7 @@ other"*.
 - Measured before deciding: **68 of 2067 core vectors** would have moved under the rename — the
   corpus stating, 68 times, a behaviour it had already decided on.
 
-## [Unreleased] — the short-needle exemption is earned by narrowing, not by naming a range
+### the short-needle exemption is earned by narrowing, not by naming a range
 
 **Built to `papers/sworn/SPEC_short_needle_anchor_v01_2026_09_06.md`, frozen before the repair.**
 From the sidecar battery's adversary, in its list of what nobody had attacked.
@@ -433,7 +5211,7 @@ From the sidecar battery's adversary, in its list of what nobody had attacked.
 - **Not reproduced as described:** `commit: null` blinding the tree channel. With an explicit tree
   handle it resolves; only the CLI path without `--commit` goes blind, which is the UNRESOLVED
   finding already warned about in #71.
-## [Unreleased] — invariant 2 on the tree channel: one refusal on every form a receipt can take
+### invariant 2 on the tree channel: one refusal on every form a receipt can take
 
 **Built to `papers/sworn/SPEC_tree_channel_authorship_v01_2026_09_06.md`, frozen before the
 repair.** From the sidecar battery's adversary, in its list of what nobody had attacked.
@@ -462,7 +5240,7 @@ repair.** From the sidecar battery's adversary, in its list of what nobody had a
   `rN` refusal has no analogue there. A file the agent committed under a name the harness never
   digested is still not caught. That is a limit of the manifest.
 
-## [Unreleased] — the sidecar battery: 49 attacks, 0 refused, and a verdict that means less than its name
+### the sidecar battery: 49 attacks, 0 refused, and a verdict that means less than its name
 
 **Built to `papers/sworn/SPEC_sidecar_battery_v01_2026_09_06.md`, frozen before the battery was
 written.** The suite-power study measured the sidecar layer at 6 killed of 13 with both injection
@@ -528,7 +5306,7 @@ every prediction was recorded before anything ran.
   otherwise; on this leg's own RESULT it read a span forty bytes away and reported "no digit-bearing
   token" for a span carrying two. Fixed, and pinned by a test whose document carries em-dashes.
 
-## [Unreleased] — suite power: half the changes to the layers nothing can reach would ship green
+### suite power: half the changes to the layers nothing can reach would ship green
 
 **Built to `papers/sworn/SPEC_suite_power_v01_2026_09_06.md`, frozen before any mutant ran.** The
 mutation study found six blind spots no generator can ever reach — the three tree handles, the
@@ -575,7 +5353,7 @@ suite, and nobody had measured what it would catch.
   stated: the critic was told to find what nobody had covered and could see the other proposals, so
   it was differentiating against a list rather than predicting from code alone.
 
-## [Unreleased] — aperture closure: the blind spot was hiding two real defects, and one changed a verdict
+### aperture closure: the blind spot was hiding two real defects, and one changed a verdict
 
 **Built to `papers/sworn/SPEC_aperture_closure_v01_2026_09_05.md`, frozen before the generator was
 touched.** The mutation study's most useful sentence — that 20 of its 29 misses would fall to a
@@ -622,7 +5400,7 @@ out whether the diagnosis was real. The answer arrived before any of the intende
   old generator emitted no manifest string containing a newline, never more than one
   `authored_sha256` element, and never an uppercase digest — those inputs existed at no case count.
 
-## [Unreleased] — mutation coverage: the differential cannot see 29 of 70 changes, and 9 of those no fuzzing would have found
+### mutation coverage: the differential cannot see 29 of 70 changes, and 9 of those no fuzzing would have found
 
 **`conformance/sworn/mutation_coverage.py` and `conformance/sworn/control_audit.py` (NEW), built to
 `papers/sworn/SPEC_mutation_coverage_v01_2026_09_05.md`, frozen with its five gates before any
@@ -662,7 +5440,7 @@ withdrew a coverage estimate on 2026-09-02 for exactly that shape.
   caught by exactly ONE case in 5000, and 8 by five or fewer; a fifth-size guard would have been
   blind to most of them.
 
-## [Unreleased] — differential agreement: 150,000 inputs nobody chose, and the two verifiers never once disagreed
+### differential agreement: 150,000 inputs nobody chose, and the two verifiers never once disagreed
 
 **`conformance/sworn/differential.py` (NEW), built to
 `papers/sworn/SPEC_differential_agreement_v01_2026_09_05.md`, frozen with its five gates and its
@@ -686,7 +5464,7 @@ against cannot also be the set that measures you. This asks the other question.
   wrote both. What it removes is the weaker excuse, *they only agree where we looked*. The HELD
   path is under two percent of spans, which is the number a successor should raise first.
 
-## [Unreleased] — leg 2: the sworn measurement's machinery, built and dry-run, with nothing run as a measurement
+### leg 2: the sworn measurement's machinery, built and dry-run, with nothing run as a measurement
 
 **`papers/sworn/measurement/` (NEW), built to `papers/sworn/SPEC_sworn_measurement_machinery_2026_09_05.md`,
 which was frozen in its own commit before any of this code existed.** Leg 2 of
@@ -735,7 +5513,7 @@ digests and the key digests. Seats run after that commit and not before.
 
 ---
 
-## [Unreleased] — the browser verifier v0.1: a second implementation agrees on every vector in scope
+### the browser verifier v0.1: a second implementation agrees on every vector in scope
 
 **`styxx/_data/sworn_verify.js` (NEW) and the capsule's sworn profile, built to
 `papers/sworn/SPEC_sworn_browser_verifier_v01_2026_09_05.md`, frozen in its own commit with its
@@ -774,7 +5552,7 @@ check.*
   this subset); that `path:` receipts can be checked offline (they cannot, and the profile refuses
   to seal a document carrying one); that anything here is self-verifying.
 
-## [Unreleased] — the sworn action v0.1: a runner mints the manifest after the turn, and exits zero on every verdict
+### the sworn action v0.1: a runner mints the manifest after the turn, and exits zero on every verdict
 
 **`sworn/` (NEW: `action.yml`, `sworn_action.py`, `README.md`, `examples/sworn.yml`), built to
 `papers/sworn/SPEC_sworn_action_v01_2026_09_05.md`, frozen in its own commit before any code.**
@@ -813,7 +5591,7 @@ row.
   nothing), that L2 has been verified (the rung is the workflow's declaration, printed, never
   checked), or that a held document is true.
 
-## [Unreleased] — sworn conformance v0.1: the tests become bytes a second verifier can be held to
+### sworn conformance v0.1: the tests become bytes a second verifier can be held to
 
 **`conformance/sworn/` (NEW) and `styxx.sworn.SnapshotTree` (NEW), built to
 `papers/sworn/SPEC_sworn_conformance_vectors_v01_2026_09_05.md`, frozen in its own commit before
@@ -854,7 +5632,7 @@ language can be shown where it disagrees, byte by byte, before anyone is asked t
   source; the `verdict_core()` split of `verify()`; the Python-versus-JavaScript semantics the
   vectors pin and item 5 must implement; the measurement, the prior-art survey, the harness
   adapters and a release, as before.
-## [Unreleased] — receipt binding: a certificate names the bytes it swore to, and the audit says where those bytes went
+### receipt binding: a certificate names the bytes it swore to, and the audit says where those bytes went
 
 **SPEC first: `papers/closed-model-frontier/SPEC_oath_receipt_binding_2026_09_04.md`, frozen
 in its own commit before any code, with a dated ERRATA appended after the adversarial pass
@@ -927,7 +5705,7 @@ for them, for the document as well as the receipts. No verdict moves; no certifi
 - Tests: `tests/test_certify_by_digest.py` (23, plus one NTFS skip) — twenty-one on temporary
   repositories, one over the tracked corpus by the census's population rule; the existing corpus
   guard and audit tests pass unchanged.
-## [Unreleased] — harness adapters v0.1: manifest minters at L1 and L2, adapters and never a recorder
+### harness adapters v0.1: manifest minters at L1 and L2, adapters and never a recorder
 
 **`styxx.harness` (NEW), built to `papers/sworn/DESIGN_harness_adapters_2026_09_02.md`, re-sworn and
 frozen in its own commit before any code.** An adapter turns bytes a harness already holds — a test
@@ -979,7 +5757,7 @@ it. `python -m styxx.harness junit|github|claude-code ...`.
   with a dated ERRATA on the design; the Action that consumes the GitHub adapter (leg 3, item 4); a
   run on a runner the author cannot write to, so a manifest can honestly print L2.
 
-## [Unreleased] — charon v0.1: the ferry log — the lab's record over three formats, re-derived from bytes, chained
+### charon v0.1: the ferry log — the lab's record over three formats, re-derived from bytes, chained
 
 **`styxx.charon` (NEW), built to `papers/charon/SPEC_charon_v01_2026_09_02.md`, committed before
 the module was, with a dated ERRATA appended after the adversarial pass.** Charon is the log of
@@ -1039,7 +5817,7 @@ Also this cycle: `papers/closed-model-frontier/DESIGN_provenance_law_2026_09_02.
 leg 4 of the plan, a total gates table under `styxx.protocol` with its contaminated prior cited
 by digest; licenses nothing until signed.
 
-## [Unreleased] — sworn output v0.2: attacked twelve ways, four rules paid, the coverage number withdrawn
+### sworn output v0.2: attacked twelve ways, four rules paid, the coverage number withdrawn
 
 **The adversarial pass the standing rule requires, run before any sentence about the format
 left the tree.** `papers/sworn/ATTACKS_sworn_v01_battery_2026_09_02.md` (sworn) tries twelve
@@ -1083,7 +5861,7 @@ verdict, two survived v0.1 unchanged. Spec frozen first:
   prior-art survey before any "we know of no other"; L1/L2 harness adapters; a release —
   `styxx.sworn` is not in 7.47.0 and a stranger cannot `pip install` it.
 
-## [Unreleased] — sworn output v0.1: the author declares, the receipt disposes
+### sworn output v0.1: the author declares, the receipt disposes
 
 **Sworn output (`styxx.sworn`, NEW).** Spec frozen first —
 `papers/sworn/SPEC_sworn_output_v01_2026_09_01.md` — then built. Format `sworn/0.1`, manifest
@@ -1183,6 +5961,20 @@ the lab's own 207 documents the flag moves 0 of 8,583 tokens; on the rebuilt ext
 exactly the 13 accusations the panel called non-claims, taking the external false-accusation rate from
 0.2596 to 0.2323. The RESULT recommends the flip; the flip is the release cycle's.
 
+> **Banner, 2026-10-23, with `papers/frequency-resonance/RESULT_pmnist_robustness_2026_10_23.md`.** This paragraph's
+> last sentence, "The arc's headline survives its own confound; the permuted-MNIST re-run is the owed next
+> preregistration.", was never supported by a receipt on this benchmark; the later entry for
+> `PREREG_pmnist_robustness_2026_10_11.md` says so: "The arc's headline (+0.3122 on permuted MNIST,
+> `pmnist_ablation_result.json`) rests on two seeds, one pixel permutation and a 4000-step budget with no convergence
+> control, and the 2026-09-02 entry below ("The arc's headline survives its own confound; the permuted-MNIST re-run is
+> the owed next preregistration") was never supported by a receipt on this benchmark." The re-run it names has run and
+> reads `BUDGET_CONFOUND__gap_does_not_survive_3x_steps` (`pmnist_robustness_result.json#/verdict`), and the RESULT
+> words it so: On permutation 1234, at 12,000 steps under a cosine schedule re-stretched to that budget, the gap is
+> 0.1097 (two FREE seeds against three CLAMPED seeds); at 4,000 steps on three new seeds it is 0.3182. The 4000-step
+> gap does not survive the longer budget on this permutation. The +0.3122 headline
+> (`pmnist_ablation_result.json#/result/free_minus_clamped`) does not carry at this verdict, and this paragraph's last
+> sentence does not stand.
+
 **The confound in the phase clamp, preregistered.** `PREREG_untied_magnitudes_2026_09_02.md`: the
 clamp removes rotation and, in the same move, ties each complex mode's two real channels to one
 magnitude. REAL2 — a real bank with 2D independent magnitudes, exactly FREE's state and parameters —
@@ -1225,6 +6017,102 @@ and 0.35 of verified on the same run. A test fails if a new source appears witho
 **AUDIT addendum M7 — verifier-version stratification.** Every field the certificate gains
 silently partitions the corpus by verifier build; found four times on 2026-09-01 and added to the
 program audit as a dated addendum.
+
+### the evidence leg: "tests pass" read from bytes, and the `--run` accusation deleted
+
+**`styxx/evidence.py` (NEW, spec `styxx-evidence/v0.2`), `styxx/diffgate.py` (`--evidence`,
+`--commit`), `tests/test_evidence.py`, `tests/test_diffgate_evidence.py`,
+`papers/closed-model-frontier/PREREG_evidence_leg_2026_09_01.md`,
+`papers/closed-model-frontier/extraction_census.py` and `extraction_census.json`; commits 5e225b49
+and 4c90d9cf, both after the 7.47.0 tag. Written at this cut from those commits and files.**
+
+- **`styxx.evidence`** adjudicates "all tests pass" against a JUnit XML report or an in-toto
+  test-result attestation as a pure function of bytes: no subprocess, no network, no clock. Its
+  verdicts are VERIFIED and UNCHECKABLE and nothing else. The accusing branch is deleted, not behind
+  a flag: the binding meant to license an accusation was never cryptographic (a DSSE envelope whose
+  signature was base64 of the text `not-a-signature` reached one), and the bound branch fired 11
+  times across 1,775,765 changed files, too few to build a blind panel from.
+- **Wired into the gate.** `python -m styxx.diffgate --evidence REPORT... --commit SHA` resolves
+  `tests_pass` from those bytes through `styxx.evidence` itself, with no second parser and no second
+  verdict table.
+- **The `--run` accusation is deleted.** A nonzero exit is not evidence that the author lied: it is
+  also pytest rc=5 (no tests collected), a misspelled command, a missing dependency and a flaky
+  test. `--run` stays; exit 0 gives VERIFIED and any other exit UNCHECKABLE, never an accusation.
+  Commit 4c90d9cf gave the cost of the deletion as zero: over 71,016 eligible pull requests, 5,514
+  `tests_pass` claims and 0 accusations on every split. That zero is structural, not a measured
+  cost: the corpus never ran the branch. Every one of those claims was read with no command
+  (`run=None`), so each was UNCHECKABLE and no accusation could arise (`extraction_census.json`,
+  `not_measured_here`), and the same commit says no test covered the branch. In 7.47.0 the branch
+  was live: under `--run`, a nonzero exit read CONTRADICTED.
+- **Four repairs, none a verdict change:** a gate that printed that it had not run no longer exits 1
+  with an accusation; the command runs once per invocation, not once per match; a timeout is caught
+  instead of raised; and `--run` with no repository is refused instead of executed in the verifier's
+  own working directory.
+- **The step before the verdict, measured.** `extraction_census.json`: of 5,514 matches, 179 sit in
+  unticked task-list boxes, 23.22% of every match on a task-list line — an author declining to
+  claim, read as a claim. These are containment figures, not an error rate, and the judgment half of
+  the census is marked UNVALIDATED.
+- **Monotone against the empty baseline only.** Supplying evidence never does worse than supplying
+  none, but extending a non-empty evidence set can demote VERIFIED to UNCHECKABLE, deliberately: a
+  partial read may decline, and may not affirm.
+
+### `styxx.undeclared`: what the harness wrote, beside what the diff shows, and no verdict
+
+**`styxx/undeclared.py` (NEW, spec `styxx-undeclared/v0.1`), `tests/test_undeclared.py`,
+`papers/closed-model-frontier/undeclared_dogfood.json` and its worklog; commit 5cdb349d, after the
+7.47.0 tag. Written at this cut from the commit and those files.**
+
+- **Two authors, two bands.** `python -m styxx.undeclared WORKLOG DIFF` compares the harness's
+  record of every write it performed with what the diff shows. ATTRIBUTED: in the diff and in the
+  worklog. UNATTRIBUTED: in the diff, never written through the instrumented surface — formatters,
+  package managers, code generators, merges. Both are report-only, and the verdict field is always
+  `UNGATED`.
+- **No verdict, by design.** UNATTRIBUTED is never called concealment; a file written and then
+  reverted is reported, not accused; the diff is parsed by the gate's own `parse_unified_diff`, not
+  a copy. Its noise floor is measured (non-substantive files are 10.96% of 1,386,104 changed files)
+  but its precision as a signal has never been measured by a blind panel, and the report says so in
+  a field of its own.
+- **Dogfooded on its own construction.** A worklog opened before the module was written recorded
+  both source files; a generator then wrote `corpus_census.json`, which the diff shows and the
+  worklog does not: 2 of 3 attributed, and nothing accused.
+
+### V14: the named false accusations were removed, and held-out precision was 0.16 against a floor of 0.95
+
+**`styxx/diffgate.py` (`V14_CONTAINMENT_TOUCH`, `V14_BARE_NAME_ABSTAIN`),
+`tests/test_diffgate_false_accusations.py`, `papers/closed-model-frontier/v14_gates.py`; commit
+c10da759, after the 7.47.0 tag. Preregistered in
+`papers/closed-model-frontier/PREREG_v14_repair_2026_08_31.md` (37acf5e3), gated in
+`v14_gates.json` (705b4c34), read in `RESULT_v14_naming_the_defects_did_not_save_it_2026_09_01.md`
+(5e361c3d). Written at this cut from those commits and files.**
+
+- **Two repairs, both flags, both on by default.** `V14_CONTAINMENT_TOUCH`: V13 demoted creation
+  and deletion behind a containment preposition and left the touch form accusing, so "added tests
+  for the hash functions in FILE" still accused the file of not changing; a touch claim inside the
+  same closed preposition set is now not read as a claim. `V14_BARE_NAME_ABSTAIN`: a claimed name
+  with no directory component, absent from the diff, is UNCHECKABLE, because the corpus accused
+  `asmcrypto.js` and `ethers.js`, packages named in prose, and no frozen list can close that set.
+- **The second is a deliberate recall sacrifice, preregistered as one.** It stops the gate catching
+  some genuine lies about bare-named files, a trade made knowingly because a false accusation costs
+  more than a missed catch. Paths with a directory component are unaffected.
+- **Two gates passed.** G-S1: across all 71,016 eligible pull requests, 0 paths gain an accusation;
+  the repairs only remove. G-S2: 0.6975 of the development bucket's path accusations removed,
+  against the 0.6667 bar V13 alone failed at 0.3462; corpus-wide, path accusations fall from 4,427
+  to 1,344.
+- **The gate that mattered failed.** G-S3, held-out precision: a fresh blind panel, its key digest
+  committed before any item was judged, called 30 of 30 decoys correctly and upheld 16 of 100
+  held-out accusations, 0.16 against the 0.95 floor. The RESULT draws no trend from the earlier
+  0.23, which was measured over a different population. Three of the 130 items were judged by two
+  seats rather than the three the protocol named.
+- **What it decided.** The accusing verdict for path claims stays withheld in shipped code
+  (`WITHHOLD_PATH_ACCUSATION = True`, as in 7.47.0), and the lab is not repairing this class again.
+  With the accusation withheld, neither flag changes whether the gate accuses: a touch claim inside
+  a containment preposition, including one the diff would have VERIFIED, is no longer listed, and a
+  bare name absent from the diff carries the V14 reason instead of the withholding one.
+- **A pin caught it.** `tests/test_diffgate_false_accusations.py` caught V14 altering the reason
+  string for bare names without altering the class; it now asserts the property it meant, no
+  accusation, rather than one phrasing of it.
+
+---
 
 ## [7.47.0] — the boundary arc: epistemics per token, the agent gate priced, structure over word lists, and the first external bug report
 
@@ -1292,7 +6180,7 @@ Corpus at release: 202 certificates, HELD 195, FAILED 7 — failures included.
 
 ---
 
-## [Unreleased] — OATH v0.10: the context windows were pointed at the wrong token
+### OATH v0.10: the context windows were pointed at the wrong token
 
 Closes the defect the v0.9 entry below disclosed and did not repair. `certify_doc`
 located each extracted token with `ctx.find(num["token"])` — the FIRST occurrence
@@ -1362,7 +6250,7 @@ gain one integer (`col`); committed certificates are untouched.
 
 ---
 
-## [Unreleased] — OATH v0.9: a bar in JSON idiom abstains, and the prose bar clause is refused
+### OATH v0.9: a bar in JSON idiom abstains, and the prose bar clause is refused
 
 `is_spec` (the v0.1 SPEC-CONSTANT rule) abstains a pre-registered bar, because a
 bar's receipt is the preregistration and not a result JSON. It recognised a bar
@@ -1529,7 +6417,7 @@ missing".
 
 ---
 
-## [Unreleased] — lint was red, so the test suite had not run in CI for weeks
+### lint was red, so the test suite had not run in CI for weeks
 
 The `tests` workflow gates the test step behind `ruff check styxx`. Lint had been
 failing on five errors since the contract/flattering work landed, so every push

@@ -14,38 +14,46 @@ end-of-life — please upgrade.
 
 ## Reporting a vulnerability
 
-Please report suspected security issues privately by email to
-**security@fathomlab.io**.
+Please report suspected security issues privately through GitHub's
+private vulnerability reporting for this repository:
 
-If you prefer encryption, attach a public key in your first message and
-we will reply on the same key. We will acknowledge within 72 hours,
-provide a triage assessment within 7 days, and coordinate a fix and
-disclosure on a timeline appropriate to the severity. We will not file
-a CVE without informing you first, and we will credit reporters who
-want credit.
+**<https://github.com/fathom-lab/styxx/security/advisories/new>**
+
+(the same form is behind **Report a vulnerability** on the repository's
+**Security** tab). A report filed there is private: GitHub shows it to
+you and the repository's maintainers, not to the public.
+
+**If you emailed a report to the address this file used to name,
+please send it again through the link above.** That address's domain
+has no mail-exchange (MX) record and serves a parked page, so we cannot
+confirm that mail sent there arrived.
+
+We will acknowledge within 72 hours, provide a triage assessment within
+7 days, and coordinate a fix and disclosure on a timeline appropriate to
+the severity. We will not file a CVE before informing you, and we
+will credit reporters who want credit.
 
 Please do **not** open public GitHub issues for security-sensitive
 reports. If you believe a public issue is the right venue (for example,
-a clearly low-severity hygiene issue), say so explicitly in your email
-and we'll move quickly.
+a clearly low-severity hygiene issue), say so explicitly in your private
+report and we'll move quickly.
 
 ## Supply-chain posture
 
 This is the open MIT protocol's reference implementation. Trust signals:
 
 - **Source of truth:** [`fathom-lab/styxx`](https://github.com/fathom-lab/styxx) on GitHub.
-- **Releases on PyPI** are built and published exclusively by GitHub Actions
-  in this repository, via [PyPI Trusted Publishing][tp]
-  (OIDC, no API tokens). The workflow that does this is
-  [`.github/workflows/publish.yml`](.github/workflows/publish.yml).
+- **Releases on PyPI** are built and published by GitHub Actions in this
+  repository when a version tag is pushed. The workflow that does this is
+  [`.github/workflows/publish.yml`](.github/workflows/publish.yml). It uploads
+  with a PyPI API token held as a repository secret; [PyPI Trusted
+  Publishing][tp] (OIDC, no long-lived token) is not set up yet.
 - **Both an sdist (`*.tar.gz`) and a wheel (`*.whl`)** are published for every
   tagged release. Source distributions allow downstream packagers
   (conda-forge, distros, vendor SBOM tooling) to build from source.
-- **PEP 740 attestations** are produced and uploaded alongside each
-  artifact, signed via Sigstore through the GitHub Actions OIDC
-  identity. This binds each artifact to the exact commit and workflow
-  run that produced it. PyPI surfaces these as a verified-publishing
-  badge on the release page.
+- **PEP 740 attestations are not produced yet** (the publish step sets
+  `attestations: false`; they need Trusted Publishing). Until they are,
+  check an artifact by its SHA-256, as below.
 - **Tagged releases** correspond 1:1 to GitHub Releases that include
   the same artifacts attached as release assets, so an artifact
   fetched from PyPI can be cross-checked against the GitHub Release
@@ -65,11 +73,12 @@ This is the open MIT protocol's reference implementation. Trust signals:
 
 1. Note the published version, e.g. `7.1.1`.
 2. Find the matching GitHub Release: `https://github.com/fathom-lab/styxx/releases/tag/v7.1.1`.
-3. Compare the `*.whl` and `*.tar.gz` SHA-256 sums between PyPI and the GitHub Release.
-4. Confirm the PEP 740 attestation on PyPI points at the same workflow run linked from the GitHub Release.
+3. Compare the `*.whl` and `*.tar.gz` SHA-256 sums between PyPI, the
+   assets attached to the GitHub Release, and the hashes its notes give.
 
-If anything in steps 2–4 doesn't line up, do not install the artifact.
-Report the discrepancy to **security@fathomlab.io** immediately.
+If anything in steps 2–3 doesn't line up, do not install the artifact.
+Report the discrepancy immediately through
+[private vulnerability reporting](https://github.com/fathom-lab/styxx/security/advisories/new).
 
 ## What we will not do
 
