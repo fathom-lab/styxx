@@ -1,5 +1,5 @@
 # RESULT — 71% of agent-PR claims are decidable from the diff. The instrument abstains on 94% of them.
-
+**Corrected 2026-12-15: the sentence that every gate passes is withdrawn, missing intervals are given, and the counts of verdicts and accusations are corrected. See [ERRATUM_bench1_and_decide1_2026_12_15.md](ERRATUM_bench1_and_decide1_2026_12_15.md).**<br>
 Fathom Lab · 2026-09-17 · Prereg `PREREG_decide1_decidable_fraction_2026_09_17.md`, sha256
 `e6b3c7dd…`, frozen before a single item was adjudicated. Receipts: `decide1_adjudication.json`
 (all 100 items, every call, every reason). Read with `RESULT_bench1_INVALID_2026_09_17.md` and

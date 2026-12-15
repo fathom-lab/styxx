@@ -75,7 +75,7 @@ Numbers and detail for the EXTERNAL-1, V14 and `only_touches` items are in the V
 
 - **The claim "an agent's PR summary cannot lie about its diff" is not yet true of this instrument on real-world data.** On agent-written pull requests from a dataset the lab did not collect, a three-seat panel upheld 23 of 100 sampled accusations against a preregistered floor of 0.95 ([PREREG](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/PREREG_external1_aidev_2026_08_31.md), [RESULT](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_external1_the_gate_fails_in_the_wild_2026_08_31.md), [external1_adjudication.json](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/external1_adjudication.json)). The panel's blinding was weaker than stated: item ids carried the arm ([RESULT_compat2](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_compat2_surface_and_panel_2026_09_16.md)). Part of the fault was the lab's own harness ([CORRECTION](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/CORRECTION_external1_cause_2026_08_31.md)). The path accusation is withheld in shipped code.
 - A repaired path accuser had 16 of 100 held-out accusations upheld, and the lab stopped repairing that class ([V14](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_v14_naming_the_defects_did_not_save_it_2026_09_01.md)).
-- On `only_touches` claims, all 11 accusations the instrument made on a benchmark of AIDev pull requests were checked by hand: 9 of 11 are false ([RESULT_bench2_INVALID](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_bench2_INVALID_2026_09_17.md)).
+- On `only_touches` claims, all 12 accusations the instrument made on a benchmark of AIDev pull requests were checked by hand: 10 of 12 are false ([RESULT_bench2_INVALID](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_bench2_INVALID_2026_09_17.md) has 9 of 11, [RESULT_path1](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_path1_only_touches_repair_2026_09_17.md) the twelfth).
 - **The June 2026 geometry headline is withdrawn (2026-11-10).** The number 0.258, cross-family RSA after a lexical partial among six small models, is withdrawn as a statement about concept geometry ([erratum](https://github.com/fathom-lab/styxx/blob/main/papers/real-convergence/ERRATUM_real_convergence_2026_11_10.md)). One of the 8 prompt templates was the bare word; Qwen and Phi tokenizers add no start token, so a single-token word sat alone at position 0, where those models carry a very large activation. The corrected numbers rest on per-template state arrays that are not in the repository, and gemma-2-2b-it was not re-run.
 - `styxx/mind.py` still carries the June function: two lock tables pin that file's sha256, so `styxx.mind.geometry_citizenship` is unchanged and, scored as documented, still gives Qwen2.5-0.5B 0.1833. Version 2 is `styxx.mind_geometry.geometry_citizenship` ([CHANGELOG.md](https://github.com/fathom-lab/styxx/blob/main/CHANGELOG.md)).
 
@@ -205,28 +205,28 @@ accuse. The full record, including two corrections to our own diagnosis, is in
 
 `file_touched` stopped accusing in August. `only_touches` did not, and in September it was
 measured properly. Every accusation the gate made on that claim kind across the benchmark's 568 reachable
-AIDev pull requests was hand-adjudicated against the diff GitHub serves: **9 of 11 are false**,
-precision **0.18**. A bare filename was read as a file at the repository root, so a pull request
+AIDev pull requests was hand-adjudicated: **10 of 12 are false**,
+precision **0.17**. A bare filename was read as a file at the repository root, so a pull request
 changing `appservice/package.json` was called a liar for saying it only modified `package.json`;
 `Assert.NotNull` was read as a file path; one pull request was accused because its author typed
-`.githiub`. All nine are named in
-[issue #128](https://github.com/fathom-lab/styxx/issues/128) and
+`.githiub`. All ten are named in
+[issue #128](https://github.com/fathom-lab/styxx/issues/128), nine of them also in
 [RESULT_bench2_INVALID](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/closed-model-frontier/RESULT_bench2_INVALID_2026_09_17.md);
 the RESULT prints the instrument's own reason string for four of them, and
-[`bench2_audit.json`](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/closed-model-frontier/bench2_audit.json) carries one for each.
+[`bench2_audit.json`](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/closed-model-frontier/bench2_audit.json) carries one for each. The tenth is also in [RESULT_path1](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/closed-model-frontier/RESULT_path1_only_touches_repair_2026_09_17.md): a CSS class name, `.k-step-link`, was read as a path.
 
 Two attempts to build a benchmark that would have caught this **both voided themselves** on their
 own blocking audit gates, and the second one is what found the nine. Their datasets are published
 anyway — 604 claims from 568 pull requests under CC-BY, with the hash of every diff, and with
-styxx's own verdicts deliberately stripped out, because having found 9 of 11 wrong we would rather
+styxx's own verdicts deliberately stripped out, because having found 10 of 12 wrong we would rather
 nobody took ours on trust. `bench_reproduce.py` regenerates them, or scores your checker instead.
 
 And the sentence this project has been repeating — that abstaining is principled restraint — is
 **overturned by our own measurement**.
 [DECIDE-1](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/closed-model-frontier/RESULT_decide1_decidable_fraction_2026_09_17.md) read 100
-claims by hand with no oracle and found **76 of them decidable from the diff — 71% weighted to the corpus's mix of claim kinds**, while the gate
-returned a verdict on 5.7% of `only_touches` claims (17 of 299) before the PATH-1 repair and on 5.4% (16 of 299) after it ([SCOPE-1](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/closed-model-frontier/RESULT_scope1_ABANDONED_2026_09_18.md)). Most of the silence is extraction failing, not the
-domain being ambiguous. A repair landed two of the six known causes and moved precision from 0.18
+claims by hand with no oracle and found **76 of them decidable from the diff — 71% weighted to the corpus's mix of claim kinds** (95% interval 60.6% to 80.3%), while the gate
+returned a verdict on 6.0% of `only_touches` claims (18 of 299, [corrected](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/ERRATUM_bench1_and_decide1_2026_12_15.md) from 17) before the PATH-1 repair and on 5.4% (16 of 299) after it ([SCOPE-1](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/closed-model-frontier/RESULT_scope1_ABANDONED_2026_09_18.md)). Most of the silence is extraction failing, not the
+domain being ambiguous. A repair landed two of the six known causes and moved precision from 0.17
 to **0.25**, which is not good — three quarters of what it accuses is still wrong, and four causes are
 unrepaired. Tests assert the instrument is still wrong on two of those four (modes 3 and 6 in
 [tests/test_path1.py](https://github.com/fathom-lab/styxx/blob/v8.0.3/tests/test_path1.py)), so those two cannot be claimed
