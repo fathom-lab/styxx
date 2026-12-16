@@ -409,12 +409,14 @@ MOVED_BY_178_179_SHA = "f354668fa9dfac0d65f02e31915dcd9764c971aa8c13ff0c2c0afbf7
 # header's edge, or a name run on into a code point from U+0080 up. The predicate holds on a diff, holding none of the
 # shapes above, that holds U+FEFF or a `def` or `class` name running on into such a code point.
 _MOVED_BY_SEAMS = re.compile("\ufeff|(?:def|class)[ \t\f]+[A-Za-z0-9_]*[\x80-\U0010ffff]")
-HOLD_SEAMS = 123
+HOLD_SEAMS = 127           # 123 before #300's five pairs in path2a_pairs.json: four of them hold the shape
 # #180 changes which names are read in full. The same inputs now differ
 # from the parent on Unicode 15.0, 15.1 and 16.0 (a690bda6...). The name table swaps one input of the 49, on every
 # interpreter from 13.0 to 16.0: path2a:101-name-ends-early reads as the parent read it again, and
-# path2:y3-a-test-name-holding-a-zero-width-non-joiner joins (main abstains on a test name holding U+200C).
-MOVED_BY_SEAMS = (49, "b335102b89218f83695bd848821bd05135753b3d1f9f7cc68d92173315f2f044")
+# path2:y3-a-test-name-holding-a-zero-width-non-joiner joins (main abstains on a test name holding U+200C): 49,
+# `b335102b...`. #300 pins five of #161's inputs in path2a_pairs.json as well, and four of them are here under their
+# second id (path2a:300-*: the three x1 name-table inputs and y3's definition running into U+200C).
+MOVED_BY_SEAMS = (53, "c217eb20f5599f072829e3e993d82d41bd216685c5653d61de6b4247574d3425")
 
 # #174 and #175 (fix/diffgate-174-175) moved the reading of an `only_touches` claim, by design: it reads a rename's old
 # path beside the status keys, and resolves a prefix's `.` and `..` segments as git resolves a pathspec. The predicate
@@ -443,8 +445,10 @@ MOVED_BY_180 = {
 }
 # The name table moves one more claimed name, on every runtime: the claim runs on into U+105C0, which the parent read
 # as the end of the name or as part of it by the interpreter's Unicode version, and which no runtime decides now.
+# #300 pins the same input in path2a_pairs.json as well, under the second id.
 MOVED_BY_NAME_TABLE = {
     "path2:y3-a-claimed-name-running-into-a-unicode-16-letter",
+    "path2a:300-y3-a-claimed-name-running-into-a-unicode-16-letter",
 }
 
 
@@ -494,7 +498,7 @@ def test_content_keys_are_byte_for_byte_the_parents_on_every_committed_input(par
             moved_seam.append(R.uid(0, row))
         elif any(whys) and holds_b2:
             moved_b2.append(R.uid(0, row))
-        elif row[0] == "path2a_repros" and row[1] in MOVED_BY_180 | MOVED_BY_NAME_TABLE:
+        elif row[0] in ("path2a_repros", "path2a_pairs.json") and row[1] in MOVED_BY_180 | MOVED_BY_NAME_TABLE:
             assert whys == ["content moved", "content moved"], row[1]
             moved_names.add(row[1])
         elif any(whys):

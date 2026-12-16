@@ -1028,7 +1028,7 @@ def test_178_the_walk_places_every_added_line_as_the_parse(tmp_path):
     in each port: the two counts #178 compares are of one parse's lines, grouped per section."""
     import collections
     rows = R.inputs()
-    assert len(rows) == 6672
+    assert len(rows) == 6677
     bad = [R.uid(i, r) for i, r in enumerate(rows)
            if collections.Counter(x for _p, a in N._diff_sections(r[3]) for x in a)
            != collections.Counter(x for a, _r in N.parse_unified_diff_sides(r[3]).values() for x in a)]

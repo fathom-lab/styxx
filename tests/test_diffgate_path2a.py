@@ -241,9 +241,12 @@ def flavour(mod) -> str:
 # 12055, +3 on Unicode 15.1, +4 and one fewer `extract` on 16.0). `decided` -6 from the 13.0 figures: #161's x1 and y3
 # inputs that claim or define such a name. `extract` -1: y3's claimed name running into U+105C0 is main's abstention
 # now. `tests` +1: path2a:101-name-ends-early, whose removed name ends in U+30FB, is withheld again.
+# #300's five pairs (path2a:300-*, the five inputs #294's two readers read apart on CPython 3.9 to 3.12, pinned in
+# path2a_pairs.json as well): `decided` +1 and `extract` +1, the second claim of y3's claimed name running into
+# U+105C0, where main reads `fo` VERIFIED and the overlay withholds it. main decides no other claim of the five.
 ABSTENTIONS = {
     "windows": {
-        "decided": 12049, "main raises": 6,
+        "decided": 12050, "main raises": 6,
         "file_created:case": 3, "file_created:dir": 65, "file_created:divergent": 15, "file_created:dot": 20,
         "file_created:dot_earliest": 4, "file_created:dot_tier": 11, "file_created:extract": 43, "file_created:odd": 1,
         "file_created:tier": 9,
@@ -256,13 +259,13 @@ ABSTENTIONS = {
         "files_changed_count:count": 375, "files_changed_count:divergent": 227, "files_changed_count:extract": 4,
         "files_changed_count:seam": 6,
         "only_touches:divergent": 108, "only_touches:extract": 154, "only_touches:only": 33, "only_touches:shape": 28,
-        "symbol_added:again": 3, "symbol_added:extract": 8, "symbol_added:symbol": 184,
+        "symbol_added:again": 3, "symbol_added:extract": 9, "symbol_added:symbol": 184,
         "tests_added:redefined": 14, "tests_added:tests": 441,
     },
 }
 # Under the POSIX flavour main reads `c:x.py` as a bare name not in the diff, so three decided drive-like claims are
 # UNCHECKABLE on main to begin with: path2a:guard-drive-like-path claim 0, and fuzz 20260930:1033 and :1590.
-ABSTENTIONS["posix"] = {**ABSTENTIONS["windows"], "decided": 12046, "file_touched:odd": 4}
+ABSTENTIONS["posix"] = {**ABSTENTIONS["windows"], "decided": 12047, "file_touched:odd": 4}
 del ABSTENTIONS["posix"]["file_created:odd"], ABSTENTIONS["posix"]["file_deleted:odd"]
 # main's own reading depends on the interpreter's Unicode tables where the inputs probe letters added in Unicode 14 and
 # 16 (#161's k2, x1 and y3 cases). Measured on CPython 3.12 (Unicode 15.0) and 3.14 (16.0); for Unicode 13.0 and 14.0
@@ -352,8 +355,9 @@ def test_abstain_only_port(work):
         # Python's main leaves (ABSTENTIONS), and the overlay withholds as many as before.
         # #180 adds 14 decisions and removes 13 abstentions: (11869, 2469). The name table: the port's main decides
         # no claim on a name holding a code point of _NAME_SKEW_RANGES, 10 decisions fewer, and the overlay withholds
-        # path2a:101-name-ends-early again.
-        assert (rep["counts"]["decided"], rep["counts"]["abstained"]) == (11859, 2470), rep["counts"]
+        # path2a:101-name-ends-early again: (11859, 2470). #300's five pairs in path2a_pairs.json add one decision of
+        # the port's main and one abstention, the second claim of y3's claimed name running into U+105C0.
+        assert (rep["counts"]["decided"], rep["counts"]["abstained"]) == (11860, 2471), rep["counts"]
 
 
 def test_lockstep_python(M, inputs):
@@ -2732,11 +2736,13 @@ BAR_C = {
     # on 16.0 now (the 15.0 rows read 471 on the description side and 1, 1, 0, 0, 8 or 7, 5, 2, 5 or 4 on the gates),
     # and one more input on the equal side holds a withheld claim on 16.0 (1160 -> 1161; 1156 -> 1158 on 15.0). What
     # still parts the rows by interpreter is the diff side: three inputs whose paths fold apart by Unicode version.
+    # #300's five pairs in path2a_pairs.json: five more inputs, all on the equal side on every row, one of them (y3's
+    # claimed name running into U+105C0) holding a withheld claim; no other column moved.
     "committed": {
-        ("15.0.0", "windows", "16"): (6672, 3, 6188, 1158, 466, 15, 0, 0, 0, 0, 6, 4, 2, 4),
-        ("15.0.0", "posix", "16"): (6672, 3, 6191, 1158, 466, 12, 0, 0, 0, 0, 5, 4, 2, 3),
-        ("16.0.0", "windows", "16"): (6672, 3, 6191, 1161, 466, 12, 0, 0, 0, 0, 6, 4, 2, 4),
-        ("16.0.0", "posix", "16"): (6672, 3, 6194, 1161, 466, 9, 0, 0, 0, 0, 5, 4, 2, 3),
+        ("15.0.0", "windows", "16"): (6677, 3, 6193, 1159, 466, 15, 0, 0, 0, 0, 6, 4, 2, 4),
+        ("15.0.0", "posix", "16"): (6677, 3, 6196, 1159, 466, 12, 0, 0, 0, 0, 5, 4, 2, 3),
+        ("16.0.0", "windows", "16"): (6677, 3, 6196, 1162, 466, 12, 0, 0, 0, 0, 6, 4, 2, 4),
+        ("16.0.0", "posix", "16"): (6677, 3, 6199, 1162, 466, 9, 0, 0, 0, 0, 5, 4, 2, 3),
     },
     # every input of this shape where main's two ports decide the symbol claim apart parts the gate verdicts under the
     # overlay, since the tests or count claim that made both of main's gates FAIL is withheld in both ports. Before
