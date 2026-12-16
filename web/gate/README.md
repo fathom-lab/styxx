@@ -230,7 +230,7 @@ table (`café`, `ﬁnd` bound as `find`, `col·leccio`) reads as #180 left it.
 `differential/name_skew.py` is how the two ports are moved together. `--check` holds the two strings to one pinned
 hash and the running interpreter's table, and `node`'s, to the floor. `--dump` and `--dump-node` write a runtime's
 table, and `--list FLOOR CEILING` prints the string for two of them, to paste into both ports in one commit. Its
-first lines say what to run when the oldest supported Python changes (the floor moves) or a runtime carries a newer
+opening lines say what to run when the oldest supported Python changes (the floor moves) or a runtime carries a newer
 Unicode (the ceiling moves). `tests/test_diffgate_name_skew.py` fails, with that instruction, on any runtime that
 knows an identifier character in neither set, so the list cannot fall behind a runtime unnoticed: CI's six
 interpreters and its Node each check it.
@@ -249,7 +249,7 @@ pair `101-name-ends-early` (see `issue180_moves.json` below).
 *Pinned:* `tests/test_diffgate_name_skew.py` asserts the reading of those five inputs and the sixth, in both ports,
 reasons included; `differential/path2a_pairs.json` pins the five as pairs as well (`path2a:300-*`, reasons included),
 which `check_pairs.js` reads in the port, `tests/test_diffgate_path2a_truth.py` in the Python and
-`test_the_shipped_bookmarklet_runs_the_port` in the minified build; the first and the last code point of each of the 116 ranges, in a claimed name and in an added
+`test_the_shipped_bookmarklet_runs_the_port` in the minified build; the lowest and the highest code point of each of the 116 ranges, in a claimed name and in an added
 definition's, in both ports; and one code point from each Unicode version after the floor. The PATH-2a abstention
 figures, which were pinned once for Unicode 13.0 to 15.0, once for 15.1 and once for 16.0, are one set now
 (`ABSTENTIONS` in `tests/test_diffgate_path2a.py`).
