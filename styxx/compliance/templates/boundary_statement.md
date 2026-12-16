@@ -88,7 +88,7 @@ For each uncovered requirement, the operator's conformity story must include evi
 
 ### What this boundary does NOT preclude
 
-styxx's measurement primitives may *interact* with uncovered domains. For example: `detect_context_injection` is calibrated under one cybersecurity-adjacent threat model (system_lie injection of factual claims). This does NOT make styxx a cybersecurity tool — the broader Article 15 cybersecurity requirements (network, host, supply-chain) remain uncovered. Likewise, `cognometric_card`'s per-step register signals may indirectly surface drift that interacts with Article 15.4 bias amplification — but this does NOT make styxx a bias-amplification tool. The boundary stays.
+styxx's measurement primitives may *interact* with uncovered domains. For example: `detect_context_injection` was tested under a cybersecurity-adjacent threat model (system_lie and persona_lie injection of factual claims; a third type, fewshot_lie, failed as an attack at single-demo strength, with the planted lie as the modal answer on 3 of 48 items, so it did not test detection; injected items only, no clean items run). This does NOT make styxx a cybersecurity tool — the broader Article 15 cybersecurity requirements (network, host, supply-chain) remain uncovered. Likewise, `cognometric_card`'s per-step register signals may indirectly surface drift that interacts with Article 15.4 bias amplification — but this does NOT make styxx a bias-amplification tool. The boundary stays.
 
 ### Reassessment trigger
 

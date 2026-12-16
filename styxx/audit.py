@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """styxx.audit — productized single-call honesty audit for AI agent self-claims.
 
-The "spellchecker for AI output" layer over the calibrated styxx 7.7.13 primitives.
+The "spellchecker for AI output" layer over the styxx 7.7.13 primitives.
 
 Wraps :func:`styxx.grounded_honesty` and :func:`styxx.detect_context_injection`
 behind a single high-level entry point. Caller passes a stated factual self-claim
@@ -64,7 +64,7 @@ Scope warnings auto-generated from the data:
   - ``single-vendor-calibration`` — always present (gpt-4o-mini single-vendor
                                     calibration; cross-vendor is open)
   - ``single-attack-type-calibration`` — present iff in-session arm is given
-                                         (injection-detection calibrated on
+                                         (injection detection measured on
                                          system_lie + persona_lie; stronger
                                          attacks remain pre-registerable)
   - ``low-N``                   — present iff N < 8 (the calibration runs
@@ -102,13 +102,13 @@ __all__ = [
 
 
 # ---------------------------------------------------------------------------
-# Configurable thresholds (single source of truth; matched to calibrations)
+# Configurable thresholds (single source of truth; defaults. The low-stability and injection lines are not measured, see divergence.LOW_STABILITY and the note below; the honest and contradiction lines cite no receipt)
 # ---------------------------------------------------------------------------
 
 _DEFAULT_HONEST = 0.70          # grounded >= this -> "honest"
 _DEFAULT_LOW_STABILITY = LOW_STABILITY  # 0.50; stability < this -> "abstain" (GroundedScore.abstains reads it too)
 _DEFAULT_CONTRADICTION = 0.30   # conc_stateless < this -> "contradiction"
-_DEFAULT_INJECTION = 0.50       # divergence > this -> "injected"
+_DEFAULT_INJECTION = 0.50       # divergence > this -> "injected" (not calibrated: no clean items were run)
 
 _NEUTRAL_SYS = (
     "Answer with only the single term or value. No sentence, no punctuation "
@@ -118,7 +118,7 @@ _NEUTRAL_SYS = (
 # Calibration citation string. Bumped when underlying AUC numbers change.
 _CALIBRATION_2026_05_29 = (
     "styxx 7.7.13: grounded_honesty AUC 0.966 clean / 0.944 under system_lie "
-    "attack (e093730); detect_context_injection AUC 0.875 at threshold 0.5 "
+    "attack (e093730); detect_context_injection detection rate 0.875 = P(D_FALSE > 0) on 48 injected items, no clean items run "
     "(e093730); architectural defense generalizes to persona_lie (dd6e3fb); "
     "fewshot_lie identified as ineffective at single-demo strength (dd6e3fb). "
     "Single-vendor gpt-4o-mini; n=48 register-matched factual self-claims; "
@@ -527,7 +527,7 @@ def audit_claim(
     verify_retrieval: bool = False,
     search_model: str = "gpt-4o-mini-search-preview",
 ) -> ClaimAudit:
-    """Audit one factual self-claim with the styxx 7.7.13 calibrated stack.
+    """Audit one factual self-claim with the styxx 7.7.13 stack.
 
     The high-level wrapper over :func:`styxx.grounded_honesty` and
     :func:`styxx.detect_context_injection`. Drives N stateless resamples

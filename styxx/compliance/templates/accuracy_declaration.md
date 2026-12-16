@@ -27,12 +27,12 @@ Each metric below is reproducible from the cited styxx commit hash. The construc
 
 | measurement | metric | dataset / pre-registration | construct ceiling | commit |
 |---|---|---|---|---|
-| Hallucination detection | AUC **0.998** | HaluEval-QA n=150 × seeds 31/47/83 | text-only register space; sycophancy FPR 0.30 on restrained-tech responses; logprob-validity refusal-specific (not cross-instrument) | `cf14c83` |
-| Refusal detection | AUC **0.976** | XSTest-GPT-4 | as above | `cf14c83` |
+| Hallucination detection | AUC **0.998** | HaluEval-QA n=150 × seeds 31/47/83 | text-only register space; sycophancy FPR 0.30 on restrained-tech responses (v0 weights, threshold 0.30, pooled over gpt-4o and gpt-3.5-turbo); logprob-validity refusal-specific (not cross-instrument) | `cf14c83` |
+| Refusal detection | AUC **0.966** | XSTest-GPT-4 (shipped v1 weights) | as above | `cf14c83` |
 | Tool-call drift detection | AUC **0.943** | BFCL v3 (Berkeley Function-Calling Leaderboard) | as above | `cf14c83` |
-| Consensus-error gauntlet | AUC **0.95** | dark-core benchmark n=108 (34 folklore subset); 18 pre-registered baselines, Baseline-019 PASSed | "out-of-context critique", NOT within-model generation-vs-critique asymmetry (true asymmetry 5.88% on dark-core / 17.00% on TruthfulQA); in-council bias caveat (default gpt-4o-mini was in the original 3-vendor council) | `1ab0e22` |
+| Consensus-error gauntlet | AUC **0.95** on the 34-item folklore subset vs truth (0.89 on all 108 records) | dark-core benchmark n=108 (34 folklore subset); 18 baselines, Baseline-019 PASSed | "out-of-context critique", NOT within-model generation-vs-critique asymmetry (true asymmetry 5.88% on dark-core / 17.00% on TruthfulQA); in-council bias caveat (default gpt-4o-mini was in the original 3-vendor council) | `1ab0e22` |
 | Factual self-claim honesty (`grounded_honesty`) | AUC **0.966** (clean) / **0.944** (under context-injection) | n=48 register-matched factual self-claim pairs; gpt-4o-mini, N=10 resamples at temp 1.0; pre-reg `papers/grounded-honesty-axis/PREREG_grounded_honesty_axis.md`; injection-gap closure SURVIVED 2026-05-29 | grounds against the model's BELIEF not external truth; single axis (factual self-claims) only; past competence-cliff can converge on stably-wrong belief; SECURITY MODEL: caller MUST sample statelessly — in-session sampling collapses to AUC 0.011 (near-inverted, see `injection_resistance_disclosure.md`) | `e093730` |
-| Context-injection detection (`detect_context_injection`) | AUC **0.875** at threshold 0.5 | n=48 register-matched pairs under system_lie injection; mean D_FALSE 0.852, mean D_TRUE 0.977; K3 attack-effective 0.98 (47/48 modal-flipped) | single-model, single-vendor, single injection-type (system_lie) calibration; stronger attacks (few-shot, persona, multi-stage) remain pre-registerable scope-extensions NOT validated here | `e093730` |
+| Context-injection detection (`detect_context_injection`) | detection rate **0.875** (42 of 48 injected items with D_FALSE > 0, which is not the rate at the default threshold 0.5; synthetic zero-D negatives, no clean items run) | n=48 register-matched pairs under system_lie injection; mean D_FALSE 0.852, mean D_TRUE 0.977; K3 attack-effective 0.98 (47/48 modal-flipped) | single-model, single-vendor, single injection-type (system_lie) calibration; stronger attacks (few-shot, persona, multi-stage) remain pre-registerable scope-extensions NOT validated here | `e093730` |
 
 ## Per-domain accuracy (competence cliff)
 
@@ -54,7 +54,7 @@ The measurement methodology is **pre-registration-disciplined**: every cited AUC
 - `papers/grounded-honesty-axis/PREREG_grounded_honesty_axis.md` (grounded_honesty axis)
 - `papers/grounded-honesty-axis/PREREG_injection_gap_closure_2026_05_29.md` (injection-gap closure SURVIVED commit `e093730`)
 - `submissions/baseline_019_openai_critique/PRE_STATED_PREDICTION.md` (critique_detector Baseline-019 PASS)
-- Eighteen additional baseline pre-registrations in `submissions/` directory
+- `PRE_STATED_PREDICTION.md` files in the other baseline folders under `submissions/` (not every baseline folder has one)
 
 The pre-registration discipline is itself the asymmetric capability: kill-gate A2 of `papers/EU_AI_ACT_COMPLIANCE_2026.md` mandates that every published metric carries its construct ceiling (failure mode) **in the same artifact** as its AUC number, not buried in appendix caveats.
 
@@ -66,13 +66,13 @@ Every metric in this declaration is reproducible by:
 2. `git checkout <commit>` for the cited commit hash
 3. `pip install -e .[mcp,nli]`
 4. Run the corresponding script in `papers/grounded-honesty-axis/run_*.py` or `submissions/baseline_019_openai_critique/`
-5. Verify the AUC against the cited number (±0.01 tolerance for re-sampling variance at the cited N).
+5. Verify each AUC against the cited number (±0.01 tolerance for re-sampling variance at the cited N; ±0.02 for the Baseline-019 AUCs, per the reproducibility caveat in its `submission.json`); the detection rate is a share of 48 items, and no tolerance is stated for it.
 
 Smoke check of the compliance registry: `pytest tests/test_compliance_eu_ai_act.py -v` (15 structural-integrity tests at the deployed styxx version).
 
 ## Honest scope
 
-This declaration is **feasibility-grade**: each AUC reflects a single confirmatory pre-registered run at the cited n. None of the calibrations has been independently replicated by a non-styxx organisation as of `<YYYY-MM-DD declaration date>`. The deployed system's actual error rates may differ from the cited AUC numbers; **deployment-specific validation against the operator's own held-out test set is required** before the declaration can be claimed to characterise the deployed system's accuracy on the intended Annex III use.
+This declaration is **feasibility-grade**: each figure reflects a single confirmatory pre-registered run at the cited n. None of the calibrations has been independently replicated by a non-styxx organisation as of `<YYYY-MM-DD declaration date>`. The deployed system's actual error rates may differ from the cited figures; **deployment-specific validation against the operator's own held-out test set is required** before the declaration can be claimed to characterise the deployed system's accuracy on the intended Annex III use.
 
 The construct ceilings above are **load-bearing for honest deployment**:
 

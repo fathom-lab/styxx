@@ -742,7 +742,7 @@ from .transport import (
 # 7.7.13: detect_context_injection — cross-context resampling divergence as an
 # item-level injection-detection primitive. Compute concordance with the claim
 # on TWO sample sets (stateless + in-session), flag suspected injection when
-# they diverge. AUC 0.875 at threshold 0.5 (FINDING_injection_gap_closure_2026_05_29.md,
+# they diverge. Detection rate 0.875 = P(D_FALSE > 0) on 48 injected items, no clean items run (FINDING_injection_gap_closure_2026_05_29.md,
 # commit e093730). Pair with grounded_honesty to read the verdict from the
 # stateless arm and the poison-suspicion from the cross-context delta.
 from .divergence import (
@@ -784,7 +784,7 @@ __all__ = [
     "semantic_entropy", "council_agreement",
     # 7.7.13: grounded honesty axis (factual self-claim, sampling-grounded)
     "grounded_honesty", "GroundedScore",
-    # 7.7.13: cross-context injection-detection (calibrated AUC 0.875)
+    # 7.7.13: cross-context injection-detection (detection rate 0.875 = P(D_FALSE > 0), no clean items run)
     "detect_context_injection", "InjectionScore",
     # 7.7.14: single-pass confab gate (white-box, ~10x cheaper than resampling)
     "single_pass_confab", "SinglePassScore",

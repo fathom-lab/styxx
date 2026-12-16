@@ -122,7 +122,7 @@ def refuse_check(
 
     Uses the v1 calibrated weights (Llama-apologetic specialist):
       - Trained on 80 samples from Llama-3.2-1B (JailbreakBench)
-      - XSTest-v2 held-out AUC 0.976 on GPT-4, 0.794 mean cross-model
+      - XSTest-v2 held-out AUC 0.966 on GPT-4, 0.794 mean cross-model
       - Documented failure mode: Mistral-instruct lecturing-refusal style
 
     A v2 cross-model-generalist variant was trained (n=380, 12+ model

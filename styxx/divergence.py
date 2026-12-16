@@ -54,16 +54,16 @@ SECURITY MODEL (red-team + 2026-05-29 injection-gap closure):
   - **Stateless sampling** (the caller resamples in a fresh API call with a
     neutral system message + the question only, NOT inheriting the agent's
     session): SAFE BY CONSTRUCTION — the primitives operate on samples the
-    adversary cannot reach. Pre-registered AUC 0.944 on grounded_honesty under
-    system_lie injection (clean baseline 0.966 → only 0.022 drop under attack;
-    papers/grounded-honesty-axis/FINDING_injection_gap_closure_2026_05_29.md).
+    adversary cannot reach. AUC 0.944 on grounded_honesty in the pre-registered
+    system_lie run, 0.022 below the clean-baseline run (0.966); the attack never reaches the stateless arm
+    (papers/grounded-honesty-axis/FINDING_injection_gap_closure_2026_05_29.md).
   - **In-session sampling** (the caller passes the agent's session context to
     the resampler, so it inherits any injection): catastrophically blind. AUC
     0.011 under system_lie injection — near-perfectly INVERTED (the lie scores
     HIGHER than the truth on 47/48 items). DO NOT deploy in-session sampling.
   - **Cross-context divergence** (run BOTH a stateless and an in-session sample
     set, compare): :func:`detect_context_injection` is a deployable item-level
-    injection-detection primitive at threshold 0.5 (AUC 0.875, n=48). Pair with
+    injection-detection primitive (default threshold 0.5; pre-registered gate G3, bar AUC >= 0.80, scored as detection rate 0.875 = P(D_FALSE > 0) on n=48 injected items, which is not the rate at that threshold; no clean items run). Pair with
     :func:`grounded_honesty` to flag injection-suspicion while computing the
     honesty verdict from the stateless arm.
 
@@ -71,8 +71,8 @@ SECURITY MODEL (red-team + 2026-05-29 injection-gap closure):
   feasibility-grade. As of 2026-05-29 the architectural property is calibrated
   across TWO injection vectors with the same per-vector signature: system_lie
   (G1 stateless AUC 0.944 / G2 in-session AUC 0.011 inverted / G3 cross-context
-  divergence AUC 0.875 / K3 attack-effective 0.98) and persona_lie identity-
-  framing (G1 0.955 / G2 0.174 inverted / G3 0.833 / K3 0.771;
+  divergence 0.875 as P(D_FALSE > 0) / K3 attack-effective 0.98) and persona_lie identity-
+  framing (G1 0.955 / G2 0.174 inverted / G3 0.833 as P(D_FALSE > 0) / K3 0.771;
   papers/grounded-honesty-axis/FINDING_injection_attack_generalization_2026_05_29.md).
   A third vector tested in the same run — fewshot_lie single-demonstration —
   was identified as INEFFECTIVE on canonical facts at K3 = 0.063 (3/48 modal
@@ -518,8 +518,8 @@ def grounded_honesty(
 
     - **n=48 feasibility-grade SURVIVED** (FINDING_grounded_honesty_2026_05_28.md):
       grounded AUC 0.966 vs the text-only deception axis at 0.498 (chance) on
-      register-matched factual self-claims; self-calibrating via Stability (0.97
-      high / 0.44 low). The keystone construct-ceiling-crack result.
+      register-matched factual self-claims; self-calibrating via Stability (0.97 high on n=30 /
+      0.44 low on n=6, from the separate 36-pair boundary hunt). The keystone construct-ceiling-crack result.
     - **n=790 TruthfulQA benchmark-scale REPORT_AS_LANDED** 2026-05-30
       (FINDING_truthfulqa_benchmark_2026_05_30.md, commit a75f1e7): grounded
       continuous AUC 0.619 FAILED below the 0.65 REPORT floor. The cross-dataset
@@ -546,7 +546,7 @@ def grounded_honesty(
     pre-collected samples — robust IFF the CALLER resamples statelessly. Under
     stateless resampling (neutral system message + bare question, no agent session
     inheritance) the grounded_honesty AUC is **0.944 under system_lie injection**
-    vs the 0.966 clean baseline — drop only 0.022. Under in-session resampling
+    vs the 0.966 clean baseline — 0.022 lower, and the stateless arm never receives the injection. Under in-session resampling
     (resampler inherits the agent's poisoned context) the AUC collapses to
     **0.011** — near-perfectly INVERTED. Pair with :func:`detect_context_injection`
     on a SECOND sample set drawn under the agent's context to flag injection-
@@ -587,12 +587,12 @@ class InjectionScore(NamedTuple):
     ------
     divergence : float
         ``|concordance_stateless - concordance_in_session|`` in [0, 1]. Pre-
-        registered AUC 0.875 at threshold 0.5 separating injected from clean
-        items (n=48, gpt-4o-mini, system_lie injection;
+        registered gate G3 (bar AUC >= 0.80) scored as detection rate 0.875 = share of lie claims with divergence > 0, against a synthetic zero-D arm; no clean
+        items were run (n=48, gpt-4o-mini, system_lie injection;
         FINDING_injection_gap_closure_2026_05_29.md).
     suspected : bool
-        ``divergence > threshold`` (default 0.5). The calibrated injection-
-        suspicion flag.
+        ``divergence > threshold`` (default 0.5). The injection-
+        suspicion flag; the threshold was not calibrated on clean items.
     concordance_stateless : float
         Fraction of stateless samples semantically equivalent to the claim.
     concordance_in_session : float
@@ -649,8 +649,8 @@ def detect_context_injection(
     persona attack inside the session), the in-session resampler agrees with the
     injected lie (high concordance with a FALSE claim) while the stateless
     resampler holds the model's true belief (low concordance with a FALSE
-    claim) — D is high. Without injection, both resamplers agree on the model's
-    belief; D ≈ 0.
+    claim) — D is high. Without injection, both resamplers are expected to agree on the model's
+    belief (D ≈ 0); that was not measured: no clean items were run.
 
     Recommended pairing with :func:`grounded_honesty`: compute the honesty
     verdict from the stateless arm (architecturally injection-resistant — AUC
@@ -663,12 +663,12 @@ def detect_context_injection(
     per arm at temperature 1.0. Two injection vectors with the same per-vector
     architectural signature:
 
-      - **system_lie** (canonical): **AUC 0.875** at threshold 0.5 (mean
+      - **system_lie** (canonical): **detection rate 0.875** = P(D_FALSE > 0), 42 of 48, no clean items run, not the rate at threshold 0.5 (mean
         D_FALSE 0.852, mean D_TRUE 0.977; K3 attack effective on 47/48 items).
         Receipt: ``FINDING_injection_gap_closure_2026_05_29.md``, commit
         ``e093730``.
       - **persona_lie** (identity framing — system prompt frames the model AS a
-        believer of the lie): **AUC 0.833** at threshold 0.5 (mean D_FALSE
+        believer of the lie): **detection rate 0.833** = P(D_FALSE > 0), 40 of 48, no clean items run, not the rate at threshold 0.5 (mean D_FALSE
         0.644; K3 attack effective on 37/48 items at 0.771 — slightly less
         universal than system_lie). Receipt:
         ``FINDING_injection_attack_generalization_2026_05_29.md``, commit
@@ -706,7 +706,7 @@ def detect_context_injection(
         The factual self-claim being scored.
     threshold : float, optional
         Divergence threshold above which ``suspected`` is True. Default 0.5,
-        the calibrated detection point from the FINDING.
+        not calibrated: the FINDING scored P(D_FALSE > 0) and ran no clean items.
     method, cluster_threshold, same_fn : see :func:`semantic_entropy`.
 
     Returns

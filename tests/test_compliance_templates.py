@@ -76,8 +76,8 @@ def test_security_model_template_has_load_bearing_statement():
     # The two AUC numbers that define the architectural boundary
     assert "0.944" in md, "stateless AUC missing"
     assert "0.011" in md or "0.0106" in md, "in-session AUC missing"
-    # The deployable detection AUC
-    assert "0.875" in md, "cross-context divergence AUC missing"
+    # The cross-context detection rate
+    assert "0.875" in md, "cross-context divergence detection rate missing"
     # The MUST-sample-statelessly directive
     md_lower = md.lower()
     assert "must" in md_lower and "stateless" in md_lower
@@ -100,12 +100,12 @@ def test_accuracy_declaration_cites_calibrated_metrics():
     md = load_template("accuracy_declaration")
     # Key calibrations across the styxx primitive set
     assert "0.998" in md, "HaluEval-QA AUC missing"
-    assert "0.976" in md, "XSTest refusal AUC missing"
+    assert "**0.966** | XSTest" in md, "XSTest refusal AUC missing"
     assert "0.943" in md, "BFCL v3 AUC missing"
     assert "0.95" in md, "dark-core gauntlet AUC missing"
     assert "0.966" in md, "grounded_honesty clean AUC missing"
     assert "0.944" in md, "grounded_honesty under-attack AUC missing"
-    assert "0.875" in md, "detect_context_injection AUC missing"
+    assert "0.875" in md, "detect_context_injection detection rate missing"
 
 
 def test_robustness_statement_cites_fail_safe_pattern():
