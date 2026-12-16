@@ -411,8 +411,10 @@ MOVED_BY_178_179_SHA = "f354668fa9dfac0d65f02e31915dcd9764c971aa8c13ff0c2c0afbf7
 _MOVED_BY_SEAMS = re.compile("\ufeff|(?:def|class)[ \t\f]+[A-Za-z0-9_]*[\x80-\U0010ffff]")
 HOLD_SEAMS = 123
 # #180 changes which names are read in full. The same inputs now differ
-# from the parent on Unicode 15.0, 15.1 and 16.0.
-MOVED_BY_SEAMS = (49, "a690bda64a9891135b260090f81938acd9e07ed446cccce6573616c1767f470d")
+# from the parent on Unicode 15.0, 15.1 and 16.0 (a690bda6...). The name table swaps one input of the 49, on every
+# interpreter from 13.0 to 16.0: path2a:101-name-ends-early reads as the parent read it again, and
+# path2:y3-a-test-name-holding-a-zero-width-non-joiner joins (main abstains on a test name holding U+200C).
+MOVED_BY_SEAMS = (49, "b335102b89218f83695bd848821bd05135753b3d1f9f7cc68d92173315f2f044")
 
 # #174 and #175 (fix/diffgate-174-175) moved the reading of an `only_touches` claim, by design: it reads a rename's old
 # path beside the status keys, and resolves a prefix's `.` and `..` segments as git resolves a pathspec. The predicate
@@ -438,6 +440,11 @@ MOVED_BY_174_175_SHA = "74d4a5659b9fe245df2150bdaadc7dad6be75c67520b76ce1dc68796
 MOVED_BY_180 = {
     "path2:x1-a-claimed-name-that-runs-past-the-identifier-names-none",
     "path2:x1-a-claimed-name-ending-in-a-middle-dot-names-none-for-certain",
+}
+# The name table moves one more claimed name, on every runtime: the claim runs on into U+105C0, which the parent read
+# as the end of the name or as part of it by the interpreter's Unicode version, and which no runtime decides now.
+MOVED_BY_NAME_TABLE = {
+    "path2:y3-a-claimed-name-running-into-a-unicode-16-letter",
 }
 
 
@@ -487,7 +494,7 @@ def test_content_keys_are_byte_for_byte_the_parents_on_every_committed_input(par
             moved_seam.append(R.uid(0, row))
         elif any(whys) and holds_b2:
             moved_b2.append(R.uid(0, row))
-        elif row[0] == "path2a_repros" and row[1] in MOVED_BY_180:
+        elif row[0] == "path2a_repros" and row[1] in MOVED_BY_180 | MOVED_BY_NAME_TABLE:
             assert whys == ["content moved", "content moved"], row[1]
             moved_names.add(row[1])
         elif any(whys):
@@ -520,7 +527,7 @@ def test_content_keys_are_byte_for_byte_the_parents_on_every_committed_input(par
     assert held_seam == HOLD_SEAMS, held_seam
     moved_seam.sort()
     assert (len(moved_seam), hashlib.sha256("\n".join(moved_seam).encode("utf-8")).hexdigest()) == MOVED_BY_SEAMS
-    assert moved_names == MOVED_BY_180
+    assert moved_names == MOVED_BY_180 | MOVED_BY_NAME_TABLE
     assert held_b2 == HOLD_174_175, held_b2
     moved_b2.sort()
     assert len(moved_b2) == MOVED_BY_174_175, (len(moved_b2), moved_b2[:5])

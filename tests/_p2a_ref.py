@@ -59,9 +59,13 @@ FIXTURE = ROOT / "tests" / "fixtures" / "path2a_repros.json"
 # changed the reader outside the block and outside any reading path: `fetch_pr` sends its token as an unredirected
 # header and follows a redirect only within the API's origin. main's port did not move, and no figure below was
 # measured again.
-# #180 changed both readers to compare complete Python identifiers under NFKC.
-MAIN_PY_SHA = "86a5fa6eff5a0553ce0ed3eae2e4e9c9d060fb5560572c4f88568ac407507ec6"
-MAIN_JS_SHA = "adc115273a751d24305be7e3eb4a7b2f423e2a117258f67b2615ce7855f34b91"
+# #180 changed both readers to compare complete Python identifiers under NFKC (86a5fa6e... and adc11527... were the
+# two). The name table then moved both again, outside the block: each reads a name with its runtime's identifier
+# table and one list both carry (_NAME_SKEW_RANGES: what may continue a name in Unicode 17.0 and not in 13.0), and
+# abstains on a symbol or tests claim where a claimed or an added definition's name holds a listed code point. The
+# block did not move; the facts it is handed carry no binding for such a name, so its own coarse reading applies.
+MAIN_PY_SHA = "fcead5f9630f6495ef972d7d71c06dcd58bd0b9ad31d71c89273bf5dc896186c"
+MAIN_JS_SHA = "d3822056640871101a53d012ea2fed6952c33aef02e8b66862b7913aa601e9af"
 FUZZ_SHA = "2e80cd1d5a42e867d2a2581619976580a1f492820cbfc6d446618cbb8202b91f"      # corpus_fuzz.json, never committed
 
 _MARK = "=== PATH-2a abstain-only overlay: "

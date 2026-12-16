@@ -551,12 +551,55 @@ const _SEAM_DEF = "(?:def|class|async[ \\t\\f]+def)";
 // Look ahead so a split header cannot consume the start of another definition.
 const _DEF_HEAD = new RegExp("^(?=([" + _SEAM_WS + "]*" + _SEAM_DEF + "[\\n" + _SEAM_WS + "]+))", "gm");
 const _TWICE = new RegExp("^[" + _SEAM_WS + "]*(async[ \\t\\f]+)?def ");
-const _IDENTIFIER = /[_\p{XID_Start}]\p{XID_Continue}*/uy;
+// Where a name ends depends on the Unicode version of the runtime that reads it: `\p{XID_Start}` and `\p{XID_Continue}`
+// here, `str.isidentifier()` in the Python. _NAME_SKEW_RANGES is the Python's, the same string: every code point that
+// may continue a name in Unicode 17.0 and not in 13.0, 14,806 code points in 116 ranges (hex, inclusive). Both ports
+// read a name with their runtime's table and this list, a listed code point counting as one that may start a name as
+// well as continue one, so every runtime between the floor and the ceiling reads the same extent. No claim is decided
+// on a name that holds one. To move the floor or the ceiling: web/gate/differential/name_skew.py.
+const _NAME_SKEW_RANGES =
+  "0870-0887 0889-088F 0897-089F 08B5 08C8-08D2 0C3C 0C5C-0C5D 0CDC-0CDD 0CF3 0ECE 170D 1715 171F " +
+  "180F 1AC1-1ADD 1AE0-1AEB 1B4C 1C89-1C8A 1DFA 200C-200D 2C2F 2C5F 30FB 9FFD-9FFF A7C0-A7C1 " +
+  "A7CB-A7DC A7F1-A7F4 FF65 10570-1057A 1057C-1058A 1058C-10592 10594-10595 10597-105A1 105A3-105B1 " +
+  "105B3-105B9 105BB-105BC 105C0-105F3 10780-10785 10787-107B0 107B2-107BA 10940-10959 10D40-10D65 " +
+  "10D69-10D6D 10D6F-10D85 10EC2-10EC7 10EFA-10EFF 10F70-10F85 11070-11075 110C2 1123F-11241 " +
+  "11380-11389 1138B 1138E 11390-113B5 113B7-113C0 113C2 113C5 113C7-113CA 113CC-113D3 113E1-113E2 " +
+  "116D0-116E3 11740-11746 11AB0-11ABF 11B60-11B67 11BC0-11BE0 11BF0-11BF9 11DB0-11DDB 11DE0-11DE9 " +
+  "11F00-11F10 11F12-11F3A 11F3E-11F42 11F50-11F5A 12F90-12FF0 1342F 13440-13455 13460-143FA " +
+  "16100-16139 16A70-16ABE 16AC0-16AC9 16D40-16D6C 16D70-16D79 16EA0-16EB8 16EBB-16ED3 16FF2-16FF6 " +
+  "187F8-187FF 18CFF 18D09-18D1E 18D80-18DF2 1AFF0-1AFF3 1AFF5-1AFFB 1AFFD-1AFFE 1B11F-1B122 1B132 " +
+  "1B155 1CCF0-1CCF9 1CF00-1CF2D 1CF30-1CF46 1DF00-1DF1E 1DF25-1DF2A 1E030-1E06D 1E08F 1E290-1E2AE " +
+  "1E4D0-1E4F9 1E5D0-1E5FA 1E6C0-1E6DE 1E6E0-1E6F5 1E6FE-1E6FF 1E7E0-1E7E6 1E7E8-1E7EB 1E7ED-1E7EE " +
+  "1E7F0-1E7FE 2A6DE-2A6DF 2B735-2B73F 2CEA2-2CEAD 2EBF0-2EE5D 31350-33479";
+const _NAME_SKEW_CLASS = _NAME_SKEW_RANGES.split(" ").map(r => r.split("-").map(h => "\\u{" + h + "}").join("-")).join("");
+const _NAME_SKEW = new RegExp("[" + _NAME_SKEW_CLASS + "]", "u");
+const _IDENTIFIER = new RegExp("[_\\p{XID_Start}" + _NAME_SKEW_CLASS + "][\\p{XID_Continue}" + _NAME_SKEW_CLASS + "]*", "uy");
 
 function _identifierAt(text, start) {
   _IDENTIFIER.lastIndex = start;
   const m = _IDENTIFIER.exec(text);
   return m ? m[0] : "";
+}
+
+// `U+XXXX` for the leftmost code point of _NAME_SKEW in `name`, or null, as the Python's _name_skew
+function _nameSkew(name) {
+  const k = _NAME_SKEW.exec(name);
+  return k ? "U+" + k[0].codePointAt(0).toString(16).toUpperCase().padStart(4, "0") : null;
+}
+
+// The name CPython binds: NFKC. A name holding a code point of _NAME_SKEW is returned as spelled, as the Python's
+// _bound_name: its NFKC depends on the runtime's Unicode version, and no claim is decided on such a name.
+function _boundName(name) {
+  return _NAME_SKEW.test(name) ? name : name.normalize("NFKC");
+}
+
+// As the Python's _definition_skew: the leftmost listed code point in the name of a `def` or `class` header of `blob`
+function _definitionSkew(blob) {
+  for (const m of blob.matchAll(_DEF_HEAD)) {
+    const k = _nameSkew(_identifierAt(blob, m.index + m[1].length));
+    if (k !== null) return k;
+  }
+  return null;
 }
 
 // #180: keep the original whitespace and any non-ASCII boundary for #205.
@@ -567,7 +610,7 @@ function _definitionBlob(blob) {
     const name = _identifierAt(blob, start);
     if (name) {
       const edge = blob.codePointAt(start + name.length);
-      headers.push(m[1] + name.normalize("NFKC") + (edge >= 0x80 ? String.fromCodePoint(edge) : ""));
+      headers.push(m[1] + _boundName(name) + (edge >= 0x80 ? String.fromCodePoint(edge) : ""));
     }
   }
   return headers.join("\n");
@@ -624,7 +667,7 @@ function _seamTests(blobs) {
 }
 
 function _seamSymbol(blobs, name) {
-  const rx = new RegExp("([" + _SEAM_WS + "]*)" + _SEAM_DEF + "([\\n" + _SEAM_WS + "]+)" + _reEscape(name.normalize("NFKC")), "y");
+  const rx = new RegExp("([" + _SEAM_WS + "]*)" + _SEAM_DEF + "([\\n" + _SEAM_WS + "]+)" + _reEscape(_boundName(name)), "y");
   for (const blob of blobs) {
     let both = false, apart = null, p = 0;
     for (;;) {
@@ -659,7 +702,7 @@ function _testsTwice(sections) {
     for (const line of added) {
       const m = _TWICE.exec(line);
       if (m === null) continue;
-      const raw = _identifierAt(line, m[0].length), name = raw.normalize("NFKC");
+      const raw = _identifierAt(line, m[0].length), name = _boundName(raw);
       if (!name.startsWith("test_")) continue;
       const [k, a, firstSpelling] = seen.get(name) || [0, false, raw];
       seen.set(name, [k + 1, a || m[1] !== undefined, firstSpelling]);
@@ -877,6 +920,10 @@ function _gateDiffTextMain(summaryText, diffText, { strict = false, _declared = 
   const addedBlob = _definitionBlob(rawAdded);
   const sidesBlob = _definitionBlob(sidesLines.join("\n"));
   const insideBlob = _definitionBlob(_pythonSourceLines(sections).join("\n"));
+  // As the Python's skew and skew_why: a `def` or `class` header among the added lines whose name holds a code point of
+  // _NAME_SKEW; both counts abstain, on every runtime, before any name is compared
+  const skew = _definitionSkew(rawAdded) || _definitionSkew(sidesLines.join("\n"));
+  const skewWhy = skew === null ? null : `an added \`def\` or \`class\` line holds ${skew} in its name, which may continue a name only since a Unicode version after 13.0; whether CPython reads that line, and which name it binds, depend on the interpreter's Unicode version, and this template cannot tell which names the added lines define`;
   // #205's seam at a header's edge, as the Python's _seam_header and header_why: both counts abstain, before #110, where
   // the two ports' parses can read apart whether the diff touches a Python file
   const seamHeader = _seamHeader(diffText);
@@ -921,6 +968,8 @@ function _gateDiffTextMain(summaryText, diffText, { strict = false, _declared = 
             c.why = "no Python file in the diff; this template counts `def` lines (#110)";
           } else if (apartWhy !== null) {
             c.verdict = "UNCHECKABLE"; c.why = apartWhy;   // #205
+          } else if (skewWhy !== null) {
+            c.verdict = "UNCHECKABLE"; c.why = `${skewWhy}; claim says ${n}`;
           } else if (_seamTests([addedBlob, sidesBlob]) !== null) {   // #205's seam before a `def`
             const seam = _seamTests([addedBlob, sidesBlob]);
             c.verdict = "UNCHECKABLE";
@@ -958,12 +1007,17 @@ function _gateDiffTextMain(summaryText, diffText, { strict = false, _declared = 
             c.why = "no Python file in the diff; this template counts `def` lines (#110)";
           } else if (apartWhy !== null) {
             c.verdict = "UNCHECKABLE"; c.why = apartWhy;   // #205
+          } else if (_nameSkew(d.name) !== null) {
+            c.verdict = "UNCHECKABLE";
+            c.why = `the claimed name holds ${_nameSkew(d.name)}, which may continue a name only since a Unicode version after 13.0; where the name ends, and which name CPython binds, depend on the interpreter's Unicode version`;
+          } else if (skewWhy !== null) {
+            c.verdict = "UNCHECKABLE"; c.why = skewWhy;
           } else if (_seamSymbol([addedBlob, sidesBlob, insideBlob], d.name) !== null) {   // #205's seams
             const seam = _seamSymbol([addedBlob, sidesBlob, insideBlob], d.name);
             c.verdict = "UNCHECKABLE";
             c.why = `an added line that would define ${d.kind} ${pyRepr(d.name)} ` + (seam[0] === "after" ? `runs the name on into ${seam[1]}, where the two ports' readers end a name apart` : `holds ${seam[1]} before the name, which ` + (seam[1] === "U+FEFF" ? "CPython reads only as the byte order mark heading a file" : "CPython refuses in source outside a string or a comment")) + "; this template cannot tell whether CPython defines it there (#205)";
           } else {
-            const pat = new RegExp("^\\s*(?:async[ \\t\\f]+def|def|class)\\s+" + _reEscape(d.name.normalize("NFKC")) + "$", "m");
+            const pat = new RegExp("^\\s*(?:async[ \\t\\f]+def|def|class)\\s+" + _reEscape(_boundName(d.name)) + "$", "m");
             const hit = pat.test(addedBlob);
             if (pat.test(sidesBlob) && !pat.test(insideBlob)) {   // #178
               c.verdict = "UNCHECKABLE";
@@ -1072,7 +1126,8 @@ function _definitionBindings(views, extra, unchanged) {
       if (!_NON_ASCII.test(line)) continue;
       const m = head.exec(line);
       const raw = m && _identifierAt(line, m[1].length);
-      if (raw && _NON_ASCII.test(raw)) bindings.set(line, [m[1], raw.normalize("NFKC"), m[1].length + raw.length]);
+      // No binding for a name holding a code point of _NAME_SKEW: the overlay keeps its coarse reading there.
+      if (raw && _NON_ASCII.test(raw) && !_NAME_SKEW.test(raw)) bindings.set(line, [m[1], _boundName(raw), m[1].length + raw.length]);
     }
   }
   return bindings;
@@ -1090,7 +1145,7 @@ function _p2aFactsRaw(diffText, summaryText) {
   }
   if (_NON_ASCII.test(summaryText)) {
     for (const [raw] of summaryText.matchAll(new RegExp(_IDENTIFIER.source, "gu"))) {
-      if (_NON_ASCII.test(raw)) facts.names.set(raw, raw.normalize("NFKC"));
+      if (_NON_ASCII.test(raw) && !_NAME_SKEW.test(raw)) facts.names.set(raw, _boundName(raw));
     }
   }
   return facts;
@@ -1108,7 +1163,7 @@ function _p2aFactsRaw(diffText, summaryText) {
 // data; code that reaches around its argument (an inherited method patched, a function built from a string) is not
 // covered
 // (NOTE_path2a_eleventh_pass_2026_10_05).
-// The port's half of the PATH-2a block in styxx/diffgate.py (sha256 f7a37cc606bd8b246ce65604e6d484592e733704a4a7db7b515e56da0038da16, LF). Everything outside this block is
+// The port's half of the PATH-2a block in styxx/diffgate.py (sha256 26716e4005976324545f1d3976769da0a162db6b4a8c345c158443d9df9eba35, LF). Everything outside this block is
 // main's port (sha256 8cc040c5..., LF: 1cde8b82's 06688702... with #205's abstention of the `def` counts and of the
 // compatibility reading and its two header patterns read as the Python reads them, and #206's count,
 // fix/diffgate-205-206, d74cc729...; then #179's `async def` read, #178's abstention and the abstention where #205's

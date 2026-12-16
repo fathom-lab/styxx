@@ -236,9 +236,14 @@ def flavour(mod) -> str:
 # and one VERIFIED main keeps is withheld (`only`): path2:121-a-pure-rename-to-a-dotted-name claim 1, whose old path
 # V121 reads outside `.eslintrc.json`. So `decided` -96, `shape` -1, `only` +1 (+2 and -1); the same under POSIX.
 # #180 compares complete identifiers, changing symbol and test pairings.
+# The name table: main reads a name with the runtime's table and _NAME_SKEW_RANGES, and decides no symbol or tests
+# claim on a name that holds a listed code point, so the figures are one set on every interpreter (they were three:
+# 12055, +3 on Unicode 15.1, +4 and one fewer `extract` on 16.0). `decided` -6 from the 13.0 figures: #161's x1 and y3
+# inputs that claim or define such a name. `extract` -1: y3's claimed name running into U+105C0 is main's abstention
+# now. `tests` +1: path2a:101-name-ends-early, whose removed name ends in U+30FB, is withheld again.
 ABSTENTIONS = {
     "windows": {
-        "decided": 12055, "main raises": 6,
+        "decided": 12049, "main raises": 6,
         "file_created:case": 3, "file_created:dir": 65, "file_created:divergent": 15, "file_created:dot": 20,
         "file_created:dot_earliest": 4, "file_created:dot_tier": 11, "file_created:extract": 43, "file_created:odd": 1,
         "file_created:tier": 9,
@@ -251,35 +256,28 @@ ABSTENTIONS = {
         "files_changed_count:count": 375, "files_changed_count:divergent": 227, "files_changed_count:extract": 4,
         "files_changed_count:seam": 6,
         "only_touches:divergent": 108, "only_touches:extract": 154, "only_touches:only": 33, "only_touches:shape": 28,
-        "symbol_added:again": 3, "symbol_added:extract": 9, "symbol_added:symbol": 184,
-        "tests_added:redefined": 14, "tests_added:tests": 440,
+        "symbol_added:again": 3, "symbol_added:extract": 8, "symbol_added:symbol": 184,
+        "tests_added:redefined": 14, "tests_added:tests": 441,
     },
 }
 # Under the POSIX flavour main reads `c:x.py` as a bare name not in the diff, so three decided drive-like claims are
 # UNCHECKABLE on main to begin with: path2a:guard-drive-like-path claim 0, and fuzz 20260930:1033 and :1590.
-ABSTENTIONS["posix"] = {**ABSTENTIONS["windows"], "decided": 12052, "file_touched:odd": 4}
+ABSTENTIONS["posix"] = {**ABSTENTIONS["windows"], "decided": 12046, "file_touched:odd": 4}
 del ABSTENTIONS["posix"]["file_created:odd"], ABSTENTIONS["posix"]["file_deleted:odd"]
 # main's own reading depends on the interpreter's Unicode tables where the inputs probe letters added in Unicode 14 and
 # 16 (#161's k2, x1 and y3 cases). Measured on CPython 3.12 (Unicode 15.0) and 3.14 (16.0); for Unicode 13.0 and 14.0
 # (CI's 3.9 to 3.11) by re-reading the inputs with the five Unicode 14 letters present mapped to code points no
 # version assigns (NOTE_path2a_second_pass_2026_09_30, I-10): no figure moved.
-# #180 reads U+30FB, U+200C and U+200D in names from Unicode 15.1. On 16.0
-# main also decides x1's U+1C89 name and reads y3's U+105C0 name in full,
-# leaving one fewer VERIFIED symbol for the overlay to withhold.
-UNICODE_SAME = ("13.0.0", "14.0.0", "15.0.0")
+# #180 read U+30FB, U+200C and U+200D in names from Unicode 15.1, and x1's U+1C89 and y3's U+105C0 names from 16.0, so
+# the figures were pinned per Unicode version. With the name table no name is read by the interpreter's version alone,
+# and one set holds: measured on CPython 3.9, 3.10 (13.0), 3.11 (14.0), 3.12 (15.0), 3.13 (15.1) and 3.14 (16.0).
+UNICODE_SAME = ("13.0.0", "14.0.0", "15.0.0", "15.1.0", "16.0.0")
 
 
 def pinned_abstentions(fl: str) -> dict:
     v = unicodedata.unidata_version
-    pin = dict(ABSTENTIONS[fl])
-    if v == "16.0.0":
-        pin["decided"] += 4
-        pin["symbol_added:extract"] -= 1
-    elif v == "15.1.0":
-        pin["decided"] += 3
-    else:
-        assert v in UNICODE_SAME, f"Unicode {v}: measure the PATH-2a abstention figures on it and pin them here"
-    return pin
+    assert v in UNICODE_SAME, f"Unicode {v}: measure the PATH-2a abstention figures on it and pin them here"
+    return dict(ABSTENTIONS[fl])
 
 
 def _abstentions(M, inputs):
@@ -352,8 +350,10 @@ def test_abstain_only_port(work):
         # where the port's main decides the 88 test counts that claim more tests than any count it takes. (11951, 2482)
         # before #174 and #175 (fix/diffgate-174-175), where the port's main no longer decides the 96 scope claims the
         # Python's main leaves (ABSTENTIONS), and the overlay withholds as many as before.
-        # #180 adds 14 decisions and removes 13 abstentions.
-        assert (rep["counts"]["decided"], rep["counts"]["abstained"]) == (11869, 2469), rep["counts"]
+        # #180 adds 14 decisions and removes 13 abstentions: (11869, 2469). The name table: the port's main decides
+        # no claim on a name holding a code point of _NAME_SKEW_RANGES, 10 decisions fewer, and the overlay withholds
+        # path2a:101-name-ends-early again.
+        assert (rep["counts"]["decided"], rep["counts"]["abstained"]) == (11859, 2470), rep["counts"]
 
 
 def test_lockstep_python(M, inputs):
@@ -2727,12 +2727,16 @@ BAR_C = {
     # abstains on its claims in both ports). #174 and #175 (fix/diffgate-174-175): on every row one input on the equal
     # side no longer holds a withheld claim (1161 -> 1160 on CPython 3.12's rows), since main abstains itself where
     # the overlay withheld; no other column moved. #180 brings more descriptions into agreement
-    # by reading the whole identifier in both ports.
+    # by reading the whole identifier in both ports. The name table: main's two ports read a name alike whatever the
+    # interpreter's Unicode version, so the description side and every gate column are the same on Unicode 15.0 as
+    # on 16.0 now (the 15.0 rows read 471 on the description side and 1, 1, 0, 0, 8 or 7, 5, 2, 5 or 4 on the gates),
+    # and one more input on the equal side holds a withheld claim on 16.0 (1160 -> 1161; 1156 -> 1158 on 15.0). What
+    # still parts the rows by interpreter is the diff side: three inputs whose paths fold apart by Unicode version.
     "committed": {
-        ("15.0.0", "windows", "16"): (6672, 3, 6183, 1156, 471, 15, 1, 1, 0, 0, 8, 5, 2, 5),
-        ("15.0.0", "posix", "16"): (6672, 3, 6186, 1156, 471, 12, 1, 1, 0, 0, 7, 5, 2, 4),
-        ("16.0.0", "windows", "16"): (6672, 3, 6191, 1160, 466, 12, 0, 0, 0, 0, 6, 4, 2, 4),
-        ("16.0.0", "posix", "16"): (6672, 3, 6194, 1160, 466, 9, 0, 0, 0, 0, 5, 4, 2, 3),
+        ("15.0.0", "windows", "16"): (6672, 3, 6188, 1158, 466, 15, 0, 0, 0, 0, 6, 4, 2, 4),
+        ("15.0.0", "posix", "16"): (6672, 3, 6191, 1158, 466, 12, 0, 0, 0, 0, 5, 4, 2, 3),
+        ("16.0.0", "windows", "16"): (6672, 3, 6191, 1161, 466, 12, 0, 0, 0, 0, 6, 4, 2, 4),
+        ("16.0.0", "posix", "16"): (6672, 3, 6194, 1161, 466, 9, 0, 0, 0, 0, 5, 4, 2, 3),
     },
     # every input of this shape where main's two ports decide the symbol claim apart parts the gate verdicts under the
     # overlay, since the tests or count claim that made both of main's gates FAIL is withheld in both ports. Before
@@ -2745,9 +2749,10 @@ BAR_C = {
     # all, 80 where the interpreter knows U+105C0 as a letter; each of the 21 (28) inputs newly apart is an `async def`
     # line with U+FEFF or a name running on into a letter outside ASCII. Review 3 of fix batch 1 (the same branch):
     # both of main's ports abstain on the symbol claim there now (#205's seams before and after a name), so every input
-    # of the shape is on the equal side, under either interpreter
-    "line break": {("15.0.0", "any", "16"): (600, 0, 600, 386, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-                   ("16.0.0", "any", "16"): (600, 0, 600, 386, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)},
+    # of the shape is on the equal side, under either interpreter. The name table: 8 fewer inputs hold a withheld
+    # claim (386 -> 378), since main abstains itself where a name runs on into U+105C0
+    "line break": {("15.0.0", "any", "16"): (600, 0, 600, 378, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+                   ("16.0.0", "any", "16"): (600, 0, 600, 378, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)},
     # on the patched engine main's two gate verdicts differ on 421 inputs (294 where the interpreter folds the Unicode
     # 16 pair too) and the overlay's on none: the counts the two mains decide apart are withheld in both ports
     # (`case_count`)
@@ -3428,7 +3433,9 @@ def test_bar_c_on_the_seeded_sets(name, M, tmp_path):
         # Python's \b reads as part of the name (#182's neighbourhood); no separator #205 reads alike parts them now.
         # Review 3 of fix batch 1 (fix/diffgate-178-179): main's two ports abstain on the symbol claim where those
         # seams sit (#205's seams before and after a name). #180 reads combining marks as part of the name,
-        # leaving 76 of the original 88 inputs under either interpreter.
+        # leaving 76 of the original 88 inputs under either interpreter. The name table: on the 20 of those whose
+        # name runs on into U+105C0, main abstains on the name itself before it looks for a seam, on every
+        # interpreter, which leaves 56 with #205's reason.
         by_id = {it["id"]: it["diff"] for it in items}
         apart = [r["id"] for r in rows if not r.get("raises")
                  and R.how_lists_differ(r["a"]["claims"], r["ja"]["claims"]) == "diff"]
@@ -3437,7 +3444,7 @@ def test_bar_c_on_the_seeded_sets(name, M, tmp_path):
             x["kind"] == "symbol_added" and x["why"].startswith("an added line that would") and "(#205)" in x["why"]
             for x in r["a"]["claims"])]
         assert apart == [] and counts["lists differ, diff side"] == 0, apart
-        assert len(seamed) == 76 and all(chr(0xFEFF) in by_id[i] or runs_on.search(by_id[i]) for i in seamed), seamed
+        assert len(seamed) == 56 and all(chr(0xFEFF) in by_id[i] or runs_on.search(by_id[i]) for i in seamed), seamed
 
 
 # The port's decisions on #161's reproductions where its main alone counts a `def test_` after U+FEFF, a vertical tab, a

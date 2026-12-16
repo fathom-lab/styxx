@@ -139,7 +139,8 @@ def canonical_sentence(key: str, value: str) -> tuple[str | None, str | None]:
             return None, _not_a_count(value)
         return f"Added {int(value)} tests.", None
     if key == "adds_symbol":
-        if not value.isidentifier():
+        from .diffgate import _identifier_at    # the reader's own reading of a name: the runtime's table and its list
+        if not value or _identifier_at(value, 0) != value:
             return None, f"MALFORMED: {value!r} is not an identifier"
         return f"Adds function {value}.", None
 

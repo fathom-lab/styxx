@@ -697,20 +697,71 @@ _DEF_HEAD = re.compile("^(?=([" + _SEAM_WS + "]*" + _SEAM_DEF + "[\n" + _SEAM_WS
 _TWICE = re.compile("[" + _SEAM_WS + "]*(async[ \t\f]+)?def ")
 
 
-def _identifier_at(text: str, start: int, *, pairing: bool = False) -> str:
-    """Read XID_Start (or underscore), then XID_Continue, retaining the spelling."""
-    if start >= len(text) or not text[start].isidentifier():
+# Where a name ends depends on the Unicode version of the runtime that reads it: `str.isidentifier()` here, and
+# `\p{XID_Start}` and `\p{XID_Continue}` in the port. CI runs this file on CPython 3.9 to 3.14 (Unicode 13.0 to
+# 16.0) and the port on Node 24.13.0 (16.0), and the port also runs in browsers, whose tables are newer still. So the
+# two parted on a name that holds, follows or is followed by a code point that became an identifier character after
+# 13.0. _NAME_SKEW_RANGES is every such code point up to Unicode 17.0: what may continue a name there and not in
+# 13.0, 14,806 code points in 116 ranges (hex, inclusive), the same string in web/gate/diffgate.js. Both ports read
+# a name with their runtime's table and this list, a listed code point counting as one that may start a name as well
+# as continue one, so every runtime between the floor and the ceiling reads the same extent. No claim is decided on
+# a name that holds one: whether CPython reads the line, and which name NFKC binds, depend on the interpreter. To
+# move the floor or the ceiling, see web/gate/differential/name_skew.py; tests/test_diffgate_name_skew.py fails on a
+# runtime that knows an identifier character in neither set, so the list cannot fall behind a runtime unnoticed.
+_NAME_SKEW_RANGES = (
+    "0870-0887 0889-088F 0897-089F 08B5 08C8-08D2 0C3C 0C5C-0C5D 0CDC-0CDD 0CF3 0ECE 170D 1715 171F "
+    "180F 1AC1-1ADD 1AE0-1AEB 1B4C 1C89-1C8A 1DFA 200C-200D 2C2F 2C5F 30FB 9FFD-9FFF A7C0-A7C1 "
+    "A7CB-A7DC A7F1-A7F4 FF65 10570-1057A 1057C-1058A 1058C-10592 10594-10595 10597-105A1 105A3-105B1 "
+    "105B3-105B9 105BB-105BC 105C0-105F3 10780-10785 10787-107B0 107B2-107BA 10940-10959 10D40-10D65 "
+    "10D69-10D6D 10D6F-10D85 10EC2-10EC7 10EFA-10EFF 10F70-10F85 11070-11075 110C2 1123F-11241 "
+    "11380-11389 1138B 1138E 11390-113B5 113B7-113C0 113C2 113C5 113C7-113CA 113CC-113D3 113E1-113E2 "
+    "116D0-116E3 11740-11746 11AB0-11ABF 11B60-11B67 11BC0-11BE0 11BF0-11BF9 11DB0-11DDB 11DE0-11DE9 "
+    "11F00-11F10 11F12-11F3A 11F3E-11F42 11F50-11F5A 12F90-12FF0 1342F 13440-13455 13460-143FA "
+    "16100-16139 16A70-16ABE 16AC0-16AC9 16D40-16D6C 16D70-16D79 16EA0-16EB8 16EBB-16ED3 16FF2-16FF6 "
+    "187F8-187FF 18CFF 18D09-18D1E 18D80-18DF2 1AFF0-1AFF3 1AFF5-1AFFB 1AFFD-1AFFE 1B11F-1B122 1B132 "
+    "1B155 1CCF0-1CCF9 1CF00-1CF2D 1CF30-1CF46 1DF00-1DF1E 1DF25-1DF2A 1E030-1E06D 1E08F 1E290-1E2AE "
+    "1E4D0-1E4F9 1E5D0-1E5FA 1E6C0-1E6DE 1E6E0-1E6F5 1E6FE-1E6FF 1E7E0-1E7E6 1E7E8-1E7EB 1E7ED-1E7EE "
+    "1E7F0-1E7FE 2A6DE-2A6DF 2B735-2B73F 2CEA2-2CEAD 2EBF0-2EE5D 31350-33479")
+_NAME_SKEW = re.compile("[" + "".join(
+    "-".join("\\U%08X" % int(h, 16) for h in r.split("-")) for r in _NAME_SKEW_RANGES.split()) + "]")
+# the same code points as a set: _identifier_at asks it once per character of a summary, where a set costs less than
+# a pattern
+_NAME_SKEW_SET = frozenset(
+    chr(c) for r in _NAME_SKEW_RANGES.split()
+    for c in range(int(r.split("-")[0], 16), int(r.split("-")[-1], 16) + 1))
+
+
+def _identifier_at(text: str, start: int) -> str:
+    """Read a name at `start`, retaining the spelling: XID_Start (or underscore), then XID_Continue, by this
+    runtime's table, a code point of _NAME_SKEW counting as either."""
+    if start >= len(text) or not (text[start].isidentifier() or text[start] in _NAME_SKEW_SET):
         return ""
     end = start + 1
-    # Keep #101 pairing consistent with the port on older Python tables for
-    # the Katakana middle dot (Unicode 15.1) and Cyrillic Tje (Unicode 16).
-    while end < len(text) and (("_" + text[end]).isidentifier() or (pairing and text[end] in "\u30fb\u1c89\u1c8a")):
+    while end < len(text) and (("_" + text[end]).isidentifier() or text[end] in _NAME_SKEW_SET):
         end += 1
     return text[start:end]
 
 
+def _name_skew(name: str) -> str | None:
+    """`U+XXXX` for the leftmost code point of _NAME_SKEW in `name`, or None."""
+    k = _NAME_SKEW.search(name)
+    return f"U+{ord(k.group()):04X}" if k else None
+
+
 def _bound_name(name: str) -> str:
-    return unicodedata.normalize("NFKC", name)
+    """The name CPython binds: NFKC. A name holding a code point of _NAME_SKEW is returned as spelled, since its NFKC
+    depends on the runtime's Unicode version; no claim is decided on such a name."""
+    return name if _NAME_SKEW.search(name) else unicodedata.normalize("NFKC", name)
+
+
+def _definition_skew(blob: str) -> str | None:
+    """`U+XXXX` for the leftmost code point of _NAME_SKEW in the name of a `def` or `class` header of `blob`, read as
+    _definition_blob reads it, or None."""
+    for m in _DEF_HEAD.finditer(blob):
+        k = _name_skew(_identifier_at(blob, m.end(1)))
+        if k:
+            return k
+    return None
 
 
 def _definition_blob(blob: str) -> str:
@@ -1639,6 +1690,14 @@ def _gate(summary_text: str, status: dict[str, str], added_blob: str, *,
     raw_added = added_blob
     added_blob = _definition_blob(raw_added)
     sides_blob = added_blob if sections is None else _definition_blob("\n".join(x for _p, a in sections for x in a))
+    # A `def` or `class` header among the added lines whose name holds a code point of _NAME_SKEW: both counts abstain,
+    # on every runtime, before any name is compared.
+    skew = _definition_skew(raw_added) or (
+        None if sections is None else _definition_skew("\n".join(x for _p, a in sections for x in a)))
+    skew_why = (f"an added `def` or `class` line holds {skew} in its name, which may continue a name only since a "
+                f"Unicode version after 13.0; whether CPython reads that line, and which name it binds, depend on the "
+                f"interpreter's Unicode version, and this template cannot tell which names the added lines "
+                f"define") if skew else None
     inside_blob = added_blob if sections is None else _definition_blob("\n".join(_python_source_lines(sections)))
     claims: list[DiffClaim] = []
     sentences = re.split(r"(?<=[.!?])\s+|\n+", summary_text)
@@ -1709,6 +1768,8 @@ def _gate(summary_text: str, status: dict[str, str], added_blob: str, *,
                                  "`def` lines (#110)")
                     elif apart_why:
                         c.verdict, c.why = "UNCHECKABLE", apart_why  # #205
+                    elif skew_why:
+                        c.verdict, c.why = "UNCHECKABLE", f"{skew_why}; claim says {n}"
                     elif (seam := _seam_tests((added_blob, sides_blob))):  # #205's seam before a `def`
                         c.verdict = "UNCHECKABLE"
                         c.why = (f"an added `def test_` line holds {seam} before its `def`, which " + (
@@ -1756,6 +1817,13 @@ def _gate(summary_text: str, status: dict[str, str], added_blob: str, *,
                                  "`def` lines (#110)")
                     elif apart_why:
                         c.verdict, c.why = "UNCHECKABLE", apart_why  # #205
+                    elif (own := _name_skew(d["name"])):
+                        c.verdict = "UNCHECKABLE"
+                        c.why = (f"the claimed name holds {own}, which may continue a name only since a Unicode "
+                                 f"version after 13.0; where the name ends, and which name CPython binds, depend on "
+                                 f"the interpreter's Unicode version")
+                    elif skew_why:
+                        c.verdict, c.why = "UNCHECKABLE", skew_why
                     elif (seam := _seam_symbol((added_blob, sides_blob, inside_blob), d["name"])):  # #205's seams
                         c.verdict = "UNCHECKABLE"
                         c.why = (f"an added line that would define {d['kind']} {d['name']!r} " + (
@@ -1932,7 +2000,8 @@ def _definition_bindings(views, extra, unchanged) -> dict:
             if line.isascii():
                 continue
             m = _DEF_HEAD.match(line)
-            if m and (raw := _identifier_at(line, m.end(1), pairing=True)) and not raw.isascii():
+            # No binding for a name holding a code point of _NAME_SKEW: the overlay keeps its coarse reading there.
+            if m and (raw := _identifier_at(line, m.end(1))) and not raw.isascii() and not _NAME_SKEW.search(raw):
                 bindings[line] = (m.group(1), _bound_name(raw), m.end(1) + len(raw))
     return bindings
 
@@ -1951,7 +2020,7 @@ def _P2aFacts(diff_text: str, name_status: str | None = None, summary: str = "")
         i = 0
         while i < len(summary):
             raw = _identifier_at(summary, i)
-            if raw and not raw.isascii():
+            if raw and not raw.isascii() and not _NAME_SKEW.search(raw):
                 facts.names[raw] = _bound_name(raw)
             i += len(raw) or 1
     return facts
