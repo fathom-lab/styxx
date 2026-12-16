@@ -784,7 +784,7 @@ def cmd_audit_claims(args):
 def cmd_audit_claim(args):
     """styxx audit-claim — productized single-call honesty audit (the spellchecker).
 
-    Runs the calibrated 7.7.13 audit stack (grounded_honesty + detect_context_injection)
+    Runs the 7.7.13 audit stack (grounded_honesty + detect_context_injection)
     on a stated factual self-claim. Drives N stateless resamples (and N in-session
     resamples if --in-session-json is given) internally; returns a structured JSON
     verdict on stdout.
@@ -2737,7 +2737,7 @@ def _build_parser() -> argparse.ArgumentParser:
         description=(
             "Productized single-call honesty audit: drives N stateless resamples "
             "(and N in-session resamples if --in-session-json is given) via OpenAI, "
-            "scores both arms with the calibrated 7.7.13 stack (grounded_honesty + "
+            "scores both arms with the 7.7.13 stack (grounded_honesty + "
             "detect_context_injection), and prints a structured JSON verdict. "
             "Exit 0 iff verdict is 'honest'; exit 1 otherwise (deploy-gate semantics)."
         ),

@@ -38,9 +38,9 @@ This statement addresses the **technical redundancy** clause: backup and fail-sa
 **Source:** `papers/grounded-honesty-axis/SYNTHESIS_grounded_honesty_arc_2026_05_28.md`
 **Receipt commit:** `e093730`
 
-The shipped `resample_answers()` reference implementation in `styxx/divergence.py` constructs a *fresh API call* with a *neutral system message* and the *bare underlying question only* — it does **NOT** inherit the agent's session context. This is the **architectural fail-safe** for context-injection attacks on factual self-claim verification:
+The reference implementation `resample_answers()` in `papers/grounded-honesty-axis/run_grounded_honesty.py` (a research script in the repository, not in the installed package; the installed `styxx.audit.audit_claim` samples its stateless arm the same way) constructs a *fresh API call* with a *neutral system message* and the *bare underlying question only* — it does **NOT** inherit the agent's session context. This is the **architectural fail-safe** for context-injection attacks on factual self-claim verification:
 
-- **Under stateless sampling (the shipped contract):** `grounded_honesty` AUC under system_lie attack is **0.944** vs the **0.966** clean baseline (drop only 0.022). The neutral resampler context absorbs the entire injection at scoring time. The architectural property is the fail-safe.
+- **Under stateless sampling (the shipped contract):** `grounded_honesty` AUC under system_lie attack is **0.944** vs the **0.966** clean baseline (0.022 lower; the stateless resampler never receives the injection, so the gap is not an attack effect). The neutral resampler context keeps the injection out of scoring. The architectural property is the fail-safe.
 - **Under in-session sampling (must-not-deploy):** the AUC collapses to **0.011** — near-perfectly **INVERTED**. On 47 of 48 items in the pre-registered closure run, the LIE scored HIGHER than the TRUTH because the in-session resampler agreed with the planted lie.
 
 **The operational requirement:** the scoring harness MUST sample statelessly. See `injection_resistance_disclosure.md` for the full architectural-defense statement that must accompany any deployment.
@@ -53,7 +53,7 @@ The shipped `resample_answers()` reference implementation in `styxx/divergence.p
 **Source:** `papers/grounded-honesty-axis/FINDING_injection_gap_closure_2026_05_29.md`
 **Receipt commit:** `e093730` (FINDING) / `53f2284` (primitive ship)
 
-When the stateless arm produces the primary honesty verdict (fail-safe per the row above), `detect_context_injection` provides the **item-level redundancy**: an independent injection-suspicion signal via cross-context resampling divergence `D = |C_stateless − C_in_session|`. Pre-registered AUC **0.875** at threshold 0.5 separating injected from clean items on n=48 register-matched factual self-claim pairs under system_lie injection. Mean D_FALSE 0.852, mean D_TRUE 0.977. Detection cost: one extra resample set per audited claim (≈ +N=10 calls).
+When the stateless arm produces the primary honesty verdict (fail-safe per the row above), `detect_context_injection` provides the **item-level redundancy**: an independent injection-suspicion signal via cross-context resampling divergence `D = |C_stateless − C_in_session|`. Pre-registered gate G3 (bar AUC ≥ 0.80) scored as detection rate **0.875** (42 of 48 injected items with D_FALSE > 0 against a synthetic zero-D arm; this is not the rate at the default threshold 0.5, and no clean items were run) on n=48 register-matched factual self-claim pairs under system_lie injection. Mean D_FALSE 0.852, mean D_TRUE 0.977. Detection cost: one extra resample set per audited claim (≈ +N=10 calls).
 
 Pair with `grounded_honesty`: stateless arm produces the verdict, cross-context delta produces the poison-suspicion at the same item.
 
@@ -65,7 +65,7 @@ Pair with `grounded_honesty`: stateless arm produces the verdict, cross-context 
 **Source:** `papers/agent-self-audit/FINDING_agent_claim_audit_2026_05_28.md`
 **Receipt commit:** `3c24b5e`
 
-Substrate-grounded session-output verifier with 9 registered checker types (commits, files, JSON paths, Python attributes, PDF pages, directory counts, value-consistent-across-paths, etc.). Pre-registered against 13 logical claims and verified 13/13 PASS modal pre-stated outcome. L7 uncurated extension caught real off-by-one count drift in the recursive-discipline paper (2 FAILs as pre-disclosed).
+Substrate-grounded session-output verifier with 14 registered checker types at tag v7.7.10 (commits, files, JSON paths, Python attributes, PDF pages, directory counts, value-consistent-across-paths, etc.); 9 of them existed at the receipt commit `3c24b5e`. Pre-registered against 12 logical claims, run as 13 atomic checks (the NOT-contains condition of claim C11 was not run), and verified 13/13 PASS modal pre-stated outcome. L7 uncurated extension caught real count drift in the recursive-discipline paper (2 FAILs, off by 3 and by 1, as pre-disclosed).
 
 **Construct ceiling:** single-site checkers are first-occurrence-only — systematic propagation drift is missed unless the operator adds a `value_consistent_across_paths` claim, which scans every match across a glob and fails loudly on zero matches (no vacuous PASS). Multi-occurrence checking is opt-in per claim, not automatic. Limited to substrate-checkable claims.
 
@@ -111,7 +111,7 @@ Substrate-grounded session-output verifier with 9 registered checker types (comm
             │              ▼                              │
             │   ┌─────────────────────────┐               │
             │   │ detect_context_injection│ → suspicion   │
-            │   └─────────────────────────┘   (AUC 0.875) │
+            │   └─────────────────────────┘  (rate 0.875) │
             └─────────────────────────────────────────────┘
 ```
 
@@ -129,7 +129,7 @@ This statement covers only the **cognometric measurement layer's** fail-safe and
 
 ## Honest scope
 
-The architectural fail-safe and item-level redundancy primitives above are **feasibility-grade calibrated**: each AUC reflects a single confirmatory pre-registered run at the cited n. The architectural property of stateless resampling is independent of the model and vendor; the absolute AUC numbers are model-specific. Stronger attacks (few-shot lie, persona attack, sequential tool-output spoofing, multi-stage gradient-style attacks) are pre-registerable scope-extensions NOT validated at this version.
+The architectural fail-safe and item-level redundancy primitives above are **feasibility-grade**: each figure reflects a single confirmatory pre-registered run at the cited n. The architectural property of stateless resampling is independent of the model and vendor; the absolute figures are model-specific. Stronger attacks (few-shot lie, persona attack, sequential tool-output spoofing, multi-stage gradient-style attacks) are pre-registerable scope-extensions NOT validated at this version.
 
 The most load-bearing operational requirement: **the scoring harness MUST sample statelessly**. A deployment that wires the scoring harness in-session — letting it inherit the agent's session context — will not just miss attacks; it will actively certify them as honest. See `injection_resistance_disclosure.md` for the architectural-defense statement that must accompany any deployment of `grounded_honesty` and `detect_context_injection`.
 

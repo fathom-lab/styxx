@@ -13,7 +13,7 @@ These are **paste-and-customize markdown templates** for the accuracy / robustne
 | `accuracy_declaration.md` | Article 15.1(a) | "levels of accuracy and the relevant accuracy metrics declared in the accompanying instructions of use" — paste-able section with AUC numbers, construct-ceiling disclosures, and reproducibility receipts |
 | `robustness_statement.md` | Article 15.3 | "technical redundancy solutions such as backup or fail-safe plans" — paste-able section covering the cognometric-vitals / stateless-resample / cross-context-divergence fail-safe + redundancy stack |
 | `boundary_statement.md` | (governance) | the "what styxx does NOT cover" enumeration: seven EU AI Act requirements outside scope (Article 9, 10, 12, 13, 14, 15 cybersecurity, 15.4 bias) with alternative-tool pointers — must appear at least as prominently as the coverage statement (kill-gate A3) |
-| `sycophancy_disclosure.md` | Article 15.1(a) construct ceiling | the restrained-tech FPR 0.30 published failure mode (gpt-3.5: 0.60), framed for inclusion in instructions of use as required honest-disclosure under the recursive-discipline thesis |
+| `sycophancy_disclosure.md` | Article 15.1(a) construct ceiling | the restrained-tech FPR 0.30 published failure mode (v0 weights at threshold 0.30; pooled over gpt-4o 0.0 and gpt-3.5-turbo 0.60), framed for inclusion in instructions of use as required honest-disclosure under the recursive-discipline thesis |
 | `injection_resistance_disclosure.md` | Article 15.3 + SECURITY MODEL | the load-bearing operational requirement: the scoring harness MUST sample statelessly for `grounded_honesty`. Quantified: AUC 0.944 under attack vs 0.011 in-session inverted. Paste-able with the architectural-defense statement |
 
 ## How to use

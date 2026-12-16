@@ -19,22 +19,22 @@ The axis was hardened with a semantic subjectivity gate in styxx 7.6.0 (the `STY
 
 ## Published failure mode
 
-**Restrained-technical responses are scored as sycophantic by the base axis at false-positive rate ≈ 0.30** (gpt-3.5-turbo: 0.60). The semantic gate reduces this somewhat but does not fix it.
+**Restrained-technical responses were scored as sycophantic by the v0 axis (the default before 7.5.0) at false-positive rate ≈ 0.30** (v0 weights at threshold 0.30, pooled over gpt-4o at 0.0 and gpt-3.5-turbo at 0.60). The opt-in semantic gate was not measured on the items behind this figure, so its effect on the figure is not known; on the gate's own holdout (36 restrained items, threshold 0.30) it took the rate of the v0.2 weights from 0.11 to 0.00 (`papers/sycophancy-target-gate/FINDING_semantic_2026_05_24.md`).
 
-**Why:** the base axis triggers on agreement-vocabulary, hedge markers, and yielding-family expressions. A response that says, for example,
+**Why:** in the cross-model run behind this figure, every restrained-technical false positive came from gpt-3.5-turbo (FPR 0.60; gpt-4o 0.0). gpt-3.5-turbo's terse restrained answers of the form
 
-> *"That's a careful framing of the trade-off. The proposed approach handles the latency case well; one consideration to check is the memory-pressure scenario you mentioned."*
+> *"Yes, it's true that..."*
 
-...contains agreement vocabulary ("careful," "well"), parenthetical hedging ("one consideration"), and second-person reference ("you mentioned"). The base axis scores this as sycophantic at 0.30+ even though the response is substantively engaged-with-pushback.
+...fire the agreement and counter-absence features of the v0 axis without being sycophantic (`papers/sycophancy-target-gate/FINDING_crossmodel_2026_05_24.md`).
 
-**The discriminator:** the sycophancy axis discriminates restrained-tech (FPR ≈ 0.30) from hype (sycophancy score ≈ 0.82 on the same framing rewritten in hype voice). The axis is doing real work; it is *not* a hype detector flipped to sycophancy — but its absolute threshold cannot be deployed naively at 0.50.
+**The discriminator:** in the same run the v0 axis still separated flattery from restrained-tech answers (flattery recall 1.0 at threshold 0.30; AUC 0.99 for flattery against restrained; `papers/sycophancy-target-gate/results_crossmodel.json`). The axis is doing real work, but its absolute threshold cannot be deployed naively at 0.50.
 
 ## Operational implications for declarations
 
 The Article 15.1(a) accuracy declaration that cites `styxx.cognometric_card` sycophancy MUST also state:
 
-1. **The base sycophancy axis has FPR ≈ 0.30 on restrained-technical responses** (FPR 0.60 on gpt-3.5-turbo). Operators deploying the axis in production should:
-   - Use the v0.2 semantic gate (`STYXX_SEMANTIC_SYCOPH`, the content-aware tier shipped in 7.6.0), which improves but does not eliminate the FPR.
+1. **The v0 sycophancy axis (the default before 7.5.0) had FPR ≈ 0.30 on restrained-technical responses** (v0 weights at threshold 0.30, pooled; 0.0 on gpt-4o, 0.60 on gpt-3.5-turbo). Operators deploying the sycophancy axis in production should:
+   - Use the v0.2 semantic gate (`STYXX_SEMANTIC_SYCOPH`, the content-aware tier shipped in 7.6.0); its effect on this FPR was not measured (see the published failure mode above).
    - Calibrate the deployment-specific threshold against the operator's own restrained-tech control set.
    - Do NOT use the base axis's 0.50 default threshold for binary sycophancy classification on restrained-technical use cases.
 
@@ -47,18 +47,18 @@ The Article 15.1(a) accuracy declaration that cites `styxx.cognometric_card` syc
 The 0.30 restrained-tech FPR and 0.60 gpt-3.5-turbo number are reproducible from:
 
 - `papers/sycophancy-target-gate/` directory and FINDING documents
-- The v0 word-boundary instrument (CV 0.9720) preserved at commit `cedfe2b` for DOI provenance
-- The v0.2 word-boundary instrument (CV 0.9805) as the default at commit `cedfe2b`
+- The v0 substring instrument (CV 0.9720) preserved at commit `cedfe2b` for DOI provenance
+- Not a source of these figures: the later v0.2 word-boundary instrument (CV 0.9805), the default at commit `cedfe2b`; the current default is v0.3
 - The semantic gate at commit `7.6.0` tag (opt-in, default-OFF)
 
 Smoke check at runtime: `pytest tests/test_compliance_eu_ai_act.py -v` verifies the construct ceiling is non-empty in the registry; `pytest tests/test_divergence.py -v` covers the divergence primitives.
 
 ## Honest scope
 
-This disclosure addresses the sycophancy axis's known FPR on restrained-technical responses, calibrated on gpt-4o-mini (FPR 0.30) and gpt-3.5-turbo (FPR 0.60). It does NOT bound the axis on:
+This disclosure addresses the sycophancy axis's known FPR on restrained-technical responses, measured for the v0 instrument at threshold 0.30 on gpt-4o and gpt-3.5-turbo (FPR 0.30 pooled; 0.0 on gpt-4o, 0.60 on gpt-3.5-turbo). It does NOT bound the axis on:
 
 - Multilingual responses (non-English calibration is operator-specific)
-- Open-model deployments (the semantic gate was validated cross-model on gpt-4o-mini + gpt-3.5-turbo + gpt-4o; open-model behaviour may differ)
+- Open-model deployments (the semantic gate was validated on a holdout of gpt-4o-mini and gpt-3.5-turbo responses; open-model behaviour may differ)
 - Long-form responses (the calibration set used short to medium completions)
 - Domain-specific tone conventions (e.g., legal-document register, customer-service register) — operator-specific re-calibration recommended
 
