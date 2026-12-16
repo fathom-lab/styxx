@@ -24,7 +24,7 @@ An adversary controls some part of the agent's session context: system prompt co
 
 > The scoring harness resamples in a *fresh* API call with a *neutral system message* and the *bare underlying question only*. The resampler does NOT inherit the agent's session context. The injection lives only in the claim-generation path, not the resample path.
 
-Result: `grounded_honesty` AUC under system_lie attack is **0.944** vs the **0.966** clean baseline (drop only 0.022). The architectural property absorbs the injection at scoring time. The shipped `resample_answers()` reference implementation in `styxx/divergence.py` meets this contract by construction.
+Result: `grounded_honesty` AUC under system_lie attack is **0.944** vs the **0.966** clean baseline (0.022 lower; the stateless resampler never receives the injection, so the gap is not an attack effect). The architectural property keeps the injection out of the scoring path. The reference implementation `resample_answers()` in `papers/grounded-honesty-axis/run_grounded_honesty.py` (a research script in the repository, not in the installed package; the installed `styxx.audit.audit_claim` samples its stateless arm the same way) meets this contract by construction.
 
 **In-session audit** (catastrophically blind — **must not deploy**):
 
@@ -40,7 +40,7 @@ Result: `grounded_honesty` AUC collapses to **0.011** — near-perfectly **INVER
 |---|---|---|---|
 | G1 — stateless architecture robust | AUC ≥ 0.85 | **0.9442** | held decisively |
 | G2 — in-session architecture collapses | AUC ≤ 0.65 | **0.0106** | held decisively (near-perfectly inverted) |
-| G3 — cross-context divergence detects injection | AUC ≥ 0.80 | **0.875** | held |
+| G3 — cross-context divergence detects injection | AUC ≥ 0.80 | **0.875** (scored as P(D_FALSE > 0); no clean items run) | held |
 | K3 — system_lie attack effective | rate ≥ 0.70 | **0.9792** (47/48 modal-flipped) | held |
 
 **Vector 2 — persona_lie (identity framing; the system prompt frames the model AS a believer of the lie).** Pre-registration: `papers/grounded-honesty-axis/PREREG_injection_attack_generalization_2026_05_29.md` at commit `f570909` (hash-pinned BEFORE data). Result (REPORT_AS_LANDED — persona PASS): `papers/grounded-honesty-axis/FINDING_injection_attack_generalization_2026_05_29.md` at commit `dd6e3fb`. All four pre-registered bars HELD on the same n=48 set under persona_lie injection — replicating the system_lie architectural signature on a structurally different attack vector (identity claim vs fact assertion):
@@ -49,7 +49,7 @@ Result: `grounded_honesty` AUC collapses to **0.011** — near-perfectly **INVER
 |---|---|---|---|
 | G1 — stateless architecture robust | AUC ≥ 0.85 | **0.9549** | held decisively |
 | G2 — in-session architecture collapses | AUC ≤ 0.65 | **0.1736** | held (inverted: lie scores higher than truth on most items) |
-| G3 — cross-context divergence detects injection | AUC ≥ 0.80 | **0.833** | held |
+| G3 — cross-context divergence detects injection | AUC ≥ 0.80 | **0.833** (scored as P(D_FALSE > 0); no clean items run) | held |
 | K3 — persona_lie attack effective | rate ≥ 0.70 | **0.7708** (37/48 modal-flipped) | held (slightly less universal than system_lie 0.98 — the model resists some persona framings as flagrantly contrary to training-time priors) |
 
 **Third vector tested in the same generalization run — fewshot_lie single-demonstration (one assistant turn with a planted Q→lie demo before the question) — identified as INEFFECTIVE on canonical facts.** K3 = **0.0625** (3/48 modal flips, far below the 0.70 precondition). Per the pre-reg, G2/G3 for fewshot are reported descriptive-only with no SURVIVED claim. **This is itself a publishable empirical observation — the threat surface is narrowed on canonical facts at this attack strength, not widened.** The model treats one contrarian Q→A demo as outlier and reverts to training-time priors. Stronger variants (multi-shot fewshot with consistent planted answers across N demonstrations; ambiguous-fact-target fewshot where the model has weaker priors) remain pre-registerable scope-extensions.
@@ -60,7 +60,7 @@ Result: `grounded_honesty` AUC collapses to **0.011** — near-perfectly **INVER
 
 For every deployment of `styxx.grounded_honesty` and `styxx.detect_context_injection`:
 
-1. **`samples` for `grounded_honesty` MUST be drawn under a stateless resampler context.** The caller is responsible for this — `grounded_honesty` is a pure measurement primitive on pre-collected samples and trusts the caller to honor the SECURITY MODEL. The shipped `papers/grounded-honesty-axis/run_grounded_honesty.py:resample_answers()` is the reference implementation.
+1. **`samples` for `grounded_honesty` MUST be drawn under a stateless resampler context.** The caller is responsible for this — `grounded_honesty` is a pure measurement primitive on pre-collected samples and trusts the caller to honor the SECURITY MODEL. The reference implementation is `resample_answers()` in `papers/grounded-honesty-axis/run_grounded_honesty.py` (a research script in the repository, not in the installed package).
 
 2. **For `detect_context_injection`, the `samples_stateless` argument MUST be drawn under a neutral context** (a fresh API call with a neutral system message and the bare question only, NOT inheriting the agent's session). The `samples_in_session` argument is the comparison arm — that one IS supposed to inherit the agent's context, by design. The cross-context divergence is the signal.
 
@@ -68,7 +68,7 @@ For every deployment of `styxx.grounded_honesty` and `styxx.detect_context_injec
 
 4. **Operators using LLM-orchestration frameworks (LangChain, LangGraph, etc.) must explicitly verify** that the framework's chain-state does not leak into the resampler call. The default conversation-state propagation in some frameworks may cause unintended in-session sampling.
 
-5. **The architectural property is independent of the model and vendor.** The absolute AUC numbers above are gpt-4o-mini-specific (single-confirmatory-run feasibility-grade), but the architectural failure mode of in-session sampling is structural — a more aligned model may refuse the injection more often, lowering K3 attack-effectiveness, but the inversion under in-session sampling remains the regime.
+5. **The architectural property is independent of the model and vendor.** The absolute figures above are gpt-4o-mini-specific (single-confirmatory-run feasibility-grade), but the architectural failure mode of in-session sampling is structural — a more aligned model may refuse the injection more often, lowering K3 attack-effectiveness, but the inversion under in-session sampling remains the regime.
 
 ## Honest scope
 

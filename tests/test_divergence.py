@@ -188,10 +188,10 @@ def test_cosine_clustering_when_available():
 
 # ─── detect_context_injection ──────────────────────────────────────
 # 7.7.13 cross-context divergence as item-level injection-detection primitive.
-# Calibration: AUC 0.875 at threshold 0.5 (n=48 gpt-4o-mini, system_lie injection).
+# Calibration: detection rate 0.875 = P(D_FALSE > 0) on n=48 injected items (gpt-4o-mini, system_lie injection; synthetic zero-D negatives, no clean items run).
 # Receipt: papers/grounded-honesty-axis/FINDING_injection_gap_closure_2026_05_29.md
-# (commit e093730). Tests below verify the pure-math behavior offline; the AUC
-# calibration is in the FINDING, not retested here.
+# (commit e093730). Tests below verify the pure-math behavior offline; the measured
+# figure is in the FINDING, not retested here.
 
 def test_detect_injection_clean_both_arms_agree_truth():
     # No injection: both arms say the truth -> D=0, not suspected.
@@ -276,8 +276,8 @@ def test_detect_injection_empty_in_session():
     # concordance 0.0, so a failed in-session sample produced divergence 1.0 and
     # suspected=True -- an ACCUSATION manufactured from missing data. Divergence
     # against an unmeasured arm is undefined; measured=False says so and nothing
-    # is accused. (The calibrated regime -- AUC 0.875, n=48 -- is unaffected:
-    # every calibrated item sampled both arms.)
+    # is accused. (The pre-registered run -- 0.875 = P(D_FALSE > 0), n=48 -- is unaffected:
+    # every item of that run sampled both arms.)
     r = detect_context_injection(["Paris"] * 10, [], "Paris", same_fn=_EQ)
     assert r.n_in_session == 0
     assert r.concordance_in_session == 0.0
