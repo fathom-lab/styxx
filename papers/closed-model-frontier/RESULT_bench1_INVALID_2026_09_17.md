@@ -1,5 +1,5 @@
 # RESULT — BENCH-1 is INVALID: its own audit gate caught the benchmark, not the instrument
-
+**Corrected 2026-12-15: the audited items this file says are published are not, so its line on deviations is wrong. See [ERRATUM_bench1_and_decide1_2026_12_15.md](ERRATUM_bench1_and_decide1_2026_12_15.md).**<br>
 Fathom Lab · 2026-09-17 · Prereg: `PREREG_bench1_pr_claim_benchmark_2026_09_17.md`. Receipts:
 `bench1_oracle.py`, `bench1_score.py`, `bench1_scores.json`, `bench1_dataset.jsonl`,
 `bench1_population.json`. The instrument was read-only throughout and is unchanged.

@@ -194,9 +194,15 @@ def test_a_def_test_in_markdown_decides_nothing(tmp_path):
 def test_a_type_change_decides_nothing(tmp_path):
     diff = repo(tmp_path, {"tests/test_x.py": "def test_a():\n    pass\n", "tests/test_y.py": "Y = 1\n"},
                 {"tests/test_x.py": "def test_a(x):\n    pass\n", "tests/test_y.py": "Y = 1\n"})
-    (tmp_path / "tests/test_y.py").unlink()
-    os.symlink("test_x.py", tmp_path / "tests/test_y.py")
-    subprocess.run(["git", "-C", str(tmp_path), "commit", "-qam", "type"], check=True, capture_output=True, env=ENV)
+
+    def g(*a, **k):
+        return subprocess.run(["git", "-C", str(tmp_path), *a], check=True, capture_output=True, env=ENV, **k)
+    # The file becomes a symlink through git's index. The reader reads the two commits only, and os.symlink needs a
+    # right that a Windows account may not hold (WinError 1314), which failed this test there.
+    blob = g("hash-object", "-w", "--stdin", input=b"test_x.py").stdout.decode("ascii").strip()
+    g("update-index", "--cacheinfo", f"120000,{blob},tests/test_y.py")
+    g("commit", "-qm", "type")
+    assert g("diff", "--name-status", "--no-renames", "HEAD~1..HEAD").stdout.split() == [b"T", b"tests/test_y.py"]
     git = gate_diff("Added 0 tests.", tmp_path, "HEAD~2", "HEAD")
     assert git.claims[0].verdict == "UNCHECKABLE" and WITHHELD in git.claims[0].why
     assert diff

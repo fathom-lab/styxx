@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased] — papers: three results are corrected, and 28 studies are named whose plan and result share one commit (2026-12-15)
+
+- **`papers/frequency-resonance/ERRATUM_consistency_oscillation_2026_12_15.md`.** One number in `RESULT_consistency_oscillation_2026_07_23.md` is 0.5143 and was printed as 0.0. The verdict stands by its frozen rule, but one of its two measures does not support the claim about distance. The document's certificate had passed the wrong number by matching it to a random seed, and styxx 8.0.3 still does. The certified file is not edited; `papers/INDEX.md` points to the erratum.
+- **`papers/closed-model-frontier/ERRATUM_bench1_and_decide1_2026_12_15.md`.** BENCH-1 says its audited items are in `bench1_scores.json`. They are not, although the plan promised to publish the disagreements. DECIDE-1's "All five gates pass" is withdrawn, because the result gives proportions without the intervals its plan demands; five of them now have one. The gate had returned 18 verdicts on 299 `only_touches` claims, not 17, and 12 accusations, not 11, of which 10 were false. Each of the two results gets one dated line on the blank line under its title, and `README.md` is corrected.
+- **`papers/NOTE_plan_and_result_in_one_commit_2026_12_15.md`.** In 28 of 134 paired studies the plan and the result first appear in the same commit, so this repository cannot show that the plan came first. The note lists them with the evidence the lab holds. For 21 its own records put the plan first, and for 7 they do not settle it. No sign was found that a plan was written after its result. The note also names three sentences about order that say too much and five results that should say something more plainly.
+- **No code changes.**
+
 ## [Unreleased] — the git door decides some #101 claims the overlay withholds, by reading the two commits' Python files (PATH-2c, R-101c)
 
 - The Python diff gate and its JavaScript port now compare whole identifiers using the same Unicode normalization as Python. For example, a claim about `Kelvin` matches a definition named `Kelvin`, but a longer identifier such as `KelvinScale` does not count as a match. (#180)
