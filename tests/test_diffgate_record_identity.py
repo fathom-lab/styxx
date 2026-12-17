@@ -433,9 +433,12 @@ def _moved_by_174_175(summary: str, diff: str) -> bool:
 
 HOLD_174_175 = 1507
 # Of those, the inputs whose content moved in either strict mode, and the sha256 of their ids, as above. Measured on
-# CPython 3.12.10 and 3.14.2, the same set. The git-door fixtures with a listing move none.
-MOVED_BY_174_175 = 27
-MOVED_BY_174_175_SHA = "cb25c31c794139bcb949952068a0d74c0f690dbf5576683088122d7febb26d62"
+# CPython 3.12.10 and 3.14.2, the same set. The git-door fixtures with a listing move none. 27 (cb25c31c...) until #169,
+# which reads a path git wrote in quotes as the path it names: one input the set holds joins it (path2:z3, whose
+# CONTRADICTED scope claim names `sp ace.py` where it named `"b/sp ace.py"`; measured on CPython 3.13.18); none leaves
+# it, and of the four committed inputs with a quoted header no other moves.
+MOVED_BY_174_175 = 28
+MOVED_BY_174_175_SHA = "669ded09130156a1f7b70b7541a84efa0b247888b78b0db65d243e555601433a"
 
 
 def _same_or_raised(a, b, run) -> str | None:

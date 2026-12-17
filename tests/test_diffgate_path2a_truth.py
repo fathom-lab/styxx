@@ -306,7 +306,7 @@ def test_every_attributable_false_verdict_abstains_at_the_git_door(monkeypatch):
         for line in it["name_status"].splitlines():
             parts = line.split("\t")
             if len(parts) >= 2:
-                want[M._norm(parts[-1])] = parts[0][:1]
+                want[M._norm(M._unquoted(parts[-1]))] = parts[0][:1]    # #169: main unquotes a row's path
         assert list(N._p2a_build(N._p2a_regs_git(it["name_status"]), N._norm).items()) == list(want.items()), it["id"]
         try:
             a = M.gate_diff(it["summary"], "(repo)", "base", "head").to_dict()

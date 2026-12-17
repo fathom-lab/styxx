@@ -6,7 +6,7 @@ git's own pathspec reading (`git diff --name-status -- . ':(exclude)src'` prints
 leaves `src`. Both ports now read the old path (`rename from` at the raw door, the R row's old path at the git door)
 beside the status keys, in `only_touches` only, and where every status key lies under the prefixes and an old path
 does not, the claim abstains (UNCHECKABLE, #174). No CONTRADICTED is added: prose `only_touches` accusations measured
-2/11 and 2/8 precision on BENCH-2, and a C-quoted old path (#169) would read outside a prefix that holds it. The count,
+2/11 and 2/8 precision on BENCH-2, and a C-quoted old path read outside a prefix that holds it until #169. The count,
 the status letters and the path claims read as before. The abstention's reason is one fixed string that names neither
 the prefixes nor the old paths: printed, they part the two ports where `repr` and `pyRepr` escape a code point apart
 (U+0085) and where `lower()` and `toLowerCase()` fold one apart (U+A7CB on CPython 3.12), which main's own VERIFIED
@@ -232,15 +232,22 @@ def test_174_the_git_door_and_the_text_door(tmp_path):
 
 
 def test_174_a_quoted_old_path_abstains_and_does_not_accuse(tmp_path):
-    """core.quotePath (git's default) C-quotes a non-ASCII old path; main reads it as written (#169), outside `src`
-    though the rename is inside it. The claim abstains; an accusation here would be false."""
+    """core.quotePath (git's default) C-quotes a non-ASCII old path. Until #169 was repaired main read it as written,
+    outside `src` though the rename is inside it, and the claim abstained (an accusation there would have been false).
+    The quoted old path is now read as the path it names: inside `src` the claim is VERIFIED, and moved out of `src`
+    it still abstains (#174) and does not accuse. The test keeps the name it was pinned under."""
     if GIT is None:
         _missing("git", "the git door")
     repo = _repo(tmp_path, "q", {"src/café.py": BODY}, {"src/cafe.py": BODY.replace("3", "4")},
                  [("src/café.py", "src/cafe.py")])
     for rec in (_rec(N.gate_diff("Only touches src/.", str(repo), "HEAD~1", "HEAD")),
                 _rec(N.gate_diff_text("Only touches src/.", _git(repo, "diff", "HEAD~1..HEAD")))):
-        assert [c[1] for c in _only(rec)] == ["UNCHECKABLE"], rec
+        assert [c[1:] for c in _only(rec)] == [["VERIFIED", "all changed paths under prefix"]], rec
+    out = _repo(tmp_path, "q2", {"src/café.py": BODY}, {"lib/cafe.py": BODY.replace("3", "4")},
+                [("src/café.py", "lib/cafe.py")])
+    for rec in (_rec(N.gate_diff("Only touches lib/.", str(out), "HEAD~1", "HEAD")),
+                _rec(N.gate_diff_text("Only touches lib/.", _git(out, "diff", "HEAD~1..HEAD")))):
+        assert [c[1] for c in _only(rec)] == ["UNCHECKABLE"] and "#174" in _only(rec)[0][2], rec
 
 
 def test_174_the_overlay_reads_the_old_path_in_both_key_spaces(tmp_path):

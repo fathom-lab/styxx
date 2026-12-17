@@ -524,7 +524,7 @@ def test_git_door(M, tmp_path):
         for line in M._git_lines(name_status):
             parts = line.split("\t")
             if len(parts) >= 2:
-                want[M._norm(parts[-1])] = parts[0][:1]
+                want[M._norm(M._unquoted(parts[-1]))] = parts[0][:1]    # #169: main unquotes a row's path
         assert list(N._p2a_build(N._p2a_regs_git(name_status), N._norm).items()) == list(want.items()), name
         # G-P3's analogue, where it holds (NOTE_path2a_third_pass_2026_09_30, A-3): where main's two doors agree on
         # the claims, main's two status maps are equal, and the raw door's divergent guard is off, the overlay decides
@@ -594,7 +594,7 @@ def test_a_planted_git_door_mirror_is_refused(M, tmp_path):
     passed every check of pass 1. The lockstep over a real rename and a real copy refuses it."""
     text = R.lf(R.INSTRUMENT)
     block = R.py_block(text)
-    old = '            regs.append((parts[-1], parts[0][:1], "+"))\n'
+    old = '            regs.append((_unquoted(parts[-1]), parts[0][:1], "+"))      # #169, as main\'s gate_diff\n'
     assert block.count(old) == 1
     mod = R.module_from(text.replace(block, block.replace(old, old.replace("parts[-1]", "parts[1]"))), "_p2a_plant_git")
     caught = []
@@ -606,7 +606,7 @@ def test_a_planted_git_door_mirror_is_refused(M, tmp_path):
         for line in M._git_lines(name_status):
             parts = line.split("\t")
             if len(parts) >= 2:
-                want[M._norm(parts[-1])] = parts[0][:1]
+                want[M._norm(M._unquoted(parts[-1]))] = parts[0][:1]    # #169: main unquotes a row's path
         if list(mod._p2a_build(mod._p2a_regs_git(name_status), mod._norm).items()) != list(want.items()):
             caught.append(name)
     assert caught == ["rename", "copy"], caught
