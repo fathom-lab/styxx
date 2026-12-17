@@ -57,10 +57,23 @@ def test_p2_mixed_text_only_extracts_checkable():
 
 # --- P1 + P3: templates extract correctly AND the loop closes ----------------
 
-def test_p1_p3_version_pin_styxx_form(tmp_path):
-    (tmp_path / "pyproject.toml").write_text('version = "7.7.10"\n', encoding="utf-8")
+def test_p1_p3_install_line_is_a_mention_and_the_explicit_form_closes_the_loop(tmp_path):
+    # This test was test_p1_p3_version_pin_styxx_form and asserted that an install
+    # line is the state-claim "this tree is at 7.7.10". On this repository's own
+    # pull requests that reading failed a true sentence ("the pin `styxx==7.49.0`
+    # spelled out", Actions run 39898134399): a sentence that names an older
+    # version was typed as a claim about this tree. The line is a mention now;
+    # the measurement and the rule are in
+    # tests/test_agent_audit_version_mentions.py.
     rep = extract_claims("Install with pip install styxx==7.7.10 to reproduce.")
+    assert rep.claims == []
+    assert [m.version for m in rep.mentions] == ["7.7.10"]
+    # The loop still closes on the explicit form: a true statement passes
+    # (test_p3_version_pin_catches_a_lie below is the false one).
+    (tmp_path / "pyproject.toml").write_text('version = "7.7.10"\n', encoding="utf-8")
+    rep = extract_claims("The released version is 7.7.10.")
     assert len(rep.claims) == 1
+    assert rep.claims[0].checker == checkers.package_version_equals
     (res,) = AgentClaimAuditor(repo_path=tmp_path).run(rep.claims)
     assert res.verdict == "PASS", res.evidence
 

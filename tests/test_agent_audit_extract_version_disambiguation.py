@@ -24,12 +24,21 @@ from __future__ import annotations
 from styxx.agent_audit import extract_claims, checkers
 
 
-def _versions(text):
+# Since the change described in tests/test_agent_audit_version_mentions.py a bare
+# `styxx==X` or `version X` is a mention, not a claim. P1 to P4 hold as stated for
+# what is taken and whether it is taken whole; each test below names the list it
+# lands in.
+
+def _claimed(text):
     return [
         c.args["version"]
         for c in extract_claims(text).claims
         if c.checker == checkers.package_version_equals
     ]
+
+
+def _mentioned(text):
+    return [m.version for m in extract_claims(text).mentions]
 
 
 def test_p1_migration_arrow_yields_post_state():
@@ -41,28 +50,27 @@ def test_p1_migration_arrow_yields_post_state():
         ("Bumps version 6.2.0 → 6.2.1.", "6.2.1"),
         ("bumped version 1.0.0 to 1.0.1", "1.0.1"),
     ]:
-        got = _versions(text)
-        assert want in got, f"{text!r} -> {got}, expected post-state {want}"
-        # the OLD (left-of-arrow) version must NOT be extracted as a state-claim
-        old = text.split("->")[0].split("→")[0].split(" to ")[0]
-        for stale in ("7.7.2", "7.7.0", "7.5.0", "7.7.9", "6.2.0", "1.0.0"):
-            if stale in old and stale != want:
-                assert stale not in got, f"{text!r} leaked stale LHS {stale}: {got}"
+        assert _claimed(text) == [want], f"{text!r} -> {_claimed(text)}, expected post-state {want}"
+        # the OLD (left-of-arrow) version is neither a state-claim nor a mention
+        assert _mentioned(text) == [], f"{text!r} leaked its left side: {_mentioned(text)}"
 
 
 def test_p2_prerelease_suffix_survives():
-    assert "3.1.0a1" in _versions("a fresh-venv install of styxx==3.1.0a1 from pypi")
-    assert "3.1.0a1" in _versions("version is 3.1.0a1")
-    assert "1.2.0rc2" in _versions("styxx==1.2.0rc2")
+    assert _mentioned("a fresh-venv install of styxx==3.1.0a1 from pypi") == ["3.1.0a1"]
+    assert _claimed("version is 3.1.0a1") == ["3.1.0a1"]
+    assert _mentioned("styxx==1.2.0rc2") == ["1.2.0rc2"]
     # the bare numeric core must NOT be what we capture when a suffix is present
-    assert "3.1.0" not in _versions("styxx==3.1.0a1")
+    assert "3.1.0" not in _mentioned("styxx==3.1.0a1") + _claimed("version is 3.1.0a1")
 
 
 def test_p3_plain_state_claim_unaffected():
-    assert _versions("The released version is 7.7.10.") == ["7.7.10"]
-    assert _versions("version = 9.9.9") == ["9.9.9"]
+    assert _claimed("The released version is 7.7.10.") == ["7.7.10"]
+    assert _claimed("version = 9.9.9") == ["9.9.9"]
+    assert _mentioned("The released version is 7.7.10.") == []
 
 
 def test_p4_migration_guard_keeps_legit_trailing_prose():
-    # "to reproduce" must not be mistaken for a "to <version>" migration tail
-    assert "7.7.10" in _versions("Install with pip install styxx==7.7.10 to reproduce.")
+    # "to reproduce" / "to match" must not be mistaken for a "to <version>" migration tail:
+    # the mention stays a mention and the explicit statement stays a claim
+    assert _mentioned("Install with pip install styxx==7.7.10 to reproduce.") == ["7.7.10"]
+    assert _claimed("The released version is 7.7.10 to match the tag.") == ["7.7.10"]

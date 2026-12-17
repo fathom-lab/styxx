@@ -688,9 +688,10 @@ def cmd_audit(args):
 def cmd_audit_claims(args):
     """styxx audit-claims <file> — falsify an agent self-report against substrate.
 
-    Extracts deterministic, checkable claims (version pins, file-contains, git
-    tags, pdf page counts) from an agent's free-text self-report and mechanically
-    verifies each against the repo. Designed as a one-line CI merge gate:
+    Extracts deterministic, checkable claims (version statements and bump
+    lines, file-contains, git tags, pdf page counts) from an agent's free-text
+    self-report and mechanically verifies each against the repo. Designed as a
+    one-line CI merge gate:
 
         styxx audit-claims pr_body.md --repo . || exit 1
 
@@ -702,6 +703,20 @@ def cmd_audit_claims(args):
 
     A report from which no claim was extracted has verified nothing: its gate is
     VOID, not PASS, and it still exits 0 unless --require-claims is given.
+
+    A bare ``version X`` or ``styxx==X`` ("in version 7.40.0", "pip install
+    styxx==8.0.1") does not say whether the sentence is about this tree. It is
+    listed as a mention and not judged, with one exception: right after a bump
+    arrow ("X -> version Y", "X -> styxx==Y") the bare form is the post-state
+    and is judged. That holds only when the text right before it, in the same
+    sentence, is a whole version token X with no letter, underscore or other
+    word character (such as "²") glued to its front (X may carry its own
+    "version"/"styxx==" prefix), then '->' or '→' (whitespace allowed around
+    it) or 'to' with whitespace on each side (any case), then at most one
+    quote, all within the 96 characters before the bare form. Only an
+    explicit statement ("version is X", "version is now X", "version = X",
+    "version equals X") or a bump line ("X -> Y", "X to Y") is a version
+    claim.
     """
     from .agent_audit import extract_claims, AgentClaimAuditor
 
@@ -745,6 +760,8 @@ def cmd_audit_claims(args):
             "gate": gate,
             "gate_reason": gate_reason,
             "results": [r.to_dict() for r in results],
+            # mentions: listed for the reader, never judged
+            "mentions": [{"text": m.text, "version": m.version} for m in rep.mentions],
         }
     }
 
@@ -760,6 +777,9 @@ def cmd_audit_claims(args):
             print(f"  [{mark}] {r.text!r}")
             line = (r.evidence.splitlines()[0] if r.evidence else r.error)
             print(f"         {line}")
+        for m in rep.mentions:
+            print(f"  [NOTE] {m.text!r}")
+            print("         a bare version: listed, not read as a claim, not judged")
         if not results:
             print("  (no checkable claims found — nothing to falsify)")
         print(f"  -> {n_pass} passed, {n_fail} failed, {n_err} errored")

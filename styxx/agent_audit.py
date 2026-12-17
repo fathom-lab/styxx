@@ -32,12 +32,13 @@ The instrument has no external services, runs offline, mutates nothing.
 """
 from __future__ import annotations
 
+import bisect
 import ntpath
 import posixpath
 import re
 import subprocess
 import sys
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
 from pathlib import Path
 from typing import Any, Callable
 
@@ -461,11 +462,31 @@ checkers = _Checkers()
 # ---------------------------------------------------------------------------
 
 @dataclass
+class VersionMention:
+    """A version written in a bare form: "in version 7.40.0", "pip install styxx==8.0.1".
+
+    The form does not say whether the sentence is about this tree, so a mention
+    is not read as a claim. extract_claims lists it for the reader; nothing
+    ever judges it. ``text`` is the first spelling seen, quotes removed and
+    whitespace collapsed.
+
+    The list is not a full record: a bare form whose token is not whole
+    ("styxx==8.0.4.0", "version 9.9.9.1") is dropped without being listed, and
+    the old side of a bump that the patterns do not recognise can be listed as
+    a mention.
+    """
+    text: str
+    version: str
+
+
+@dataclass
 class ExtractionReport:
     """Result of extract_claims: the claims found plus honest coverage stats."""
     claims: list[Claim]
     sentences_total: int
     sentences_matched: int
+    # Mentions (see VersionMention): listed, never judged.
+    mentions: list[VersionMention] = field(default_factory=list)
 
     @property
     def coverage(self) -> float:
@@ -477,6 +498,110 @@ class ExtractionReport:
 # "3.1.0a1" / "1.2.0rc2" survive extraction intact rather than truncating to the
 # numeric core (which manufactures a false mismatch against the real version).
 _VER = r"\d+\.\d+\.\d+(?:(?:a|b|rc|\.?dev|\.?post)\d*)?"
+_BUMP_SEP = r"(?:\s*(?:->|→)\s*|\s+to\s+)"
+
+# The two version patterns below match exactly what they matched in styxx 8.0.3
+# (only the group names `va` and `stated` are new). extract_claims FILTERS
+# their matches and reads a version by no other route. So the change that added
+# the filter can drop a version claim, and cannot add one or alter its value.
+# Without --require-claims, a description the check did not fail before, it
+# does not fail now. With --require-claims there is one exception: a
+# description in which the filter leaves no claim at all now exits 3 (VOID)
+# even where the old check passed it ("Reproduce with pip install
+# styxx==8.0.3 in a fresh venv." on a tree at 8.0.3: exit 0 before, exit 3
+# now). See tests/test_agent_audit_version_mentions.py, S1.
+#
+# Bump line: "X -> Y" / "X → Y" / "X to Y" claims the POST-state Y. Capturing X
+# (the old version) is the dominant false-positive in retrospective
+# commit-message audits.
+_VERSION_BUMP_RE = re.compile(
+    rf"\b(?P<va>{_VER}){_BUMP_SEP}[\"']?(?P<vb>{_VER})",
+    re.IGNORECASE,
+)
+
+# "version is X" / "version is now X" / "version = X" / "version equals X"
+# (group `stated`), and the bare forms "version X" / "styxx==X". The trailing
+# guard rejects the left side of a migration ("version is 7.7.9 -> ..." must
+# not bind 7.7.9).
+_VERSION_PIN_RE = re.compile(
+    rf"(?:\bversion\s+(?P<stated>is\s+now\s+|is\s+|=\s*|equals\s+)?[\"']?(?P<v>{_VER})"
+    rf"|styxx==(?P<v2>{_VER}))"
+    rf"(?!\s*(?:->|→|to\s+\d))",
+    re.IGNORECASE,
+)
+
+# The bare forms used to be read as the state-claim "this tree is at X". On
+# this repository's own pull requests that reading produced every failure of
+# the `audit-claims` workflow from 2026-06-02 to 2026-12-16: 3 in 694 runs, each
+# on a true sentence that names an older version ("stated version 7.48.0", "the
+# pin `styxx==7.49.0`", "those commits carry version 7.7.10"). In the 360 runs
+# whose log still existed the bare forms were judged 5 times, and none of the 5
+# sentences said what version the tree is at. The form does not tell a
+# statement about this tree from a version named in passing. So a bare form is
+# listed as a mention and not judged, unless it stands right after a bump arrow
+# ("X -> version Y"), where it is the post-state. That holds only when the
+# text right before the bare form, in the same sentence, is a whole version
+# token X (it may carry its own "version"/"styxx==" prefix; no letter,
+# underscore or other word character such as "²" glued to its front), then
+# '->' or '→' with optional whitespace around it, or 'to' with whitespace on
+# each side (any case), then at most one quote, all within the 96 characters
+# before the bare form. Anything else (X quoted, in backticks or in bold,
+# "v8.0.3", another arrow such as '=>' or '-->') makes the bare form a
+# mention. The measurement and the rule are in
+# tests/test_agent_audit_version_mentions.py.
+_AFTER_A_BUMP_ARROW_RE = re.compile(rf"\b{_VER}{_BUMP_SEP}[\"']?$", re.IGNORECASE)
+# What follows the old side of "X to version Y" / "X to styxx==Y".
+_BEFORE_A_PREFIXED_POST_STATE_RE = re.compile(
+    rf"{_BUMP_SEP}[\"']?(?:version\s+[\"']?|styxx==)\d+\.\d+\.\d",
+    re.IGNORECASE,
+)
+
+
+def _whole_right(s: str, end: int) -> bool:
+    """The version token that ends at ``end`` is not glued to more.
+
+    No letter or digit follows it, and no dot plus a letter or digit: "8.0.3"
+    taken from "8.0.3.1", "8.0.3beta" or "8.0.3.md", or "7.7.1" taken from
+    "7.7.10", is a shortened read. A shortened read is dropped, never compared:
+    the pattern's trailing guard used to give back one character and keep the
+    rest, so "version 7.7.10 -> 7.7.11" left "7.7.1" behind as a state-claim and
+    "version 3.1.0a1 -> 3.1.0a2" left "3.1.0a" (measured 2026-12-17). A hyphen,
+    a plus sign, an underscore or a comma ends a token, as it always did
+    ("8.0.4-rc.1" and "8.0.4,1" read 8.0.4).
+    """
+    if end < len(s) and s[end].isalnum():
+        return False
+    return not (end + 1 < len(s) and s[end] == "." and s[end + 1].isalnum())
+
+
+def _whole_left(s: str, start: int) -> bool:
+    """The version token that starts at ``start`` is not the tail of a longer dotted number ("2.3.4" in "1.2.3.4").
+
+    It is the tail when a digit and a dot stand right before it. A digit is
+    what str.isdigit() accepts, so a superscript two counts. A dot at the start
+    of the sentence has no digit before it.
+    """
+    return not (start >= 2 and s[start - 1] == "." and s[start - 2].isdigit())
+
+
+def _after_a_bump_arrow(s: str, start: int) -> bool:
+    """The text just before ``start`` is a version token, an arrow and at most one quote.
+
+    The token has no letter, underscore or other word character glued to its
+    front and is not the tail of a longer dotted number (_whole_left). The
+    arrow is '->' or '→' with optional whitespace around it, or 'to' with
+    whitespace on each side (any case). The token must start within the 96
+    characters before ``start``, so the cost of one call does not grow with
+    the sentence.
+    """
+    m = _AFTER_A_BUMP_ARROW_RE.search(s, max(0, start - 96), start)
+    return m is not None and _whole_left(s, m.start())
+
+
+def _within(span: tuple[int, int], starts: list[int], ends: list[int]) -> bool:
+    """``span`` lies inside one of the sorted, non-overlapping spans that ``starts`` and ``ends`` give."""
+    i = bisect.bisect_right(starts, span[0]) - 1
+    return i >= 0 and span[1] <= ends[i]
 
 
 def _tmpl_version(m: re.Match) -> Claim:
@@ -527,27 +652,19 @@ def _tmpl_pdf_pages(m: re.Match) -> Claim:
 # tight enough that non-checkable prose ("the system is robust") matches nothing.
 CLAIM_TEMPLATES: list[tuple[str, "re.Pattern[str]", Callable[[re.Match], Claim]]] = [
     (
-        # Bump line FIRST: "X -> Y" / "X to Y" claims the POST-state Y. Listed
-        # before version_pin so the migration arrow is consumed as a bump rather
-        # than leaking the left-hand (old) version as a state-claim.
+        # Bump line: "X -> Y" / "X to Y" claims the POST-state Y. Listed before
+        # version_pin, so extract_claims knows the bump lines of a sentence
+        # when it sorts the bare forms into claims and mentions.
         "version_bump",
-        re.compile(
-            rf"\b{_VER}(?:\s*(?:->|→)\s*|\s+to\s+)[\"']?(?P<vb>{_VER})",
-            re.IGNORECASE,
-        ),
+        _VERSION_BUMP_RE,
         _tmpl_version_bump,
     ),
     (
-        # State-claim. Trailing guard rejects the left side of a migration
-        # ("version 7.7.9 -> ..." must not bind 7.7.9); the bump template above
-        # captures the post-state instead.
+        # "version is X" and the like, and the bare forms. extract_claims keeps
+        # a bare form as a claim only right after a bump arrow; elsewhere it is
+        # a mention.
         "version_pin",
-        re.compile(
-            rf"(?:\bversion\s+(?:is\s+now\s+|is\s+|=\s*|equals\s+)?[\"']?(?P<v>{_VER})"
-            rf"|styxx==(?P<v2>{_VER}))"
-            rf"(?!\s*(?:->|→|to\s+\d))",
-            re.IGNORECASE,
-        ),
+        _VERSION_PIN_RE,
         _tmpl_version,
     ),
     (
@@ -581,15 +698,57 @@ def extract_claims(text: str, *, id_prefix: str = "X") -> ExtractionReport:
     Returns an ExtractionReport with the claims plus honest coverage stats.
     Sentences with no checkable assertion produce no claims (by design — the
     closed template set IS the construct ceiling).
+
+    A bare ``version X`` or ``styxx==X`` ("in version 7.40.0", "pip install
+    styxx==8.0.1") does not say whether the sentence is about this tree. It is
+    not a claim: it goes to ``ExtractionReport.mentions``, once per distinct
+    mention (case, quotes and spacing aside), and does not count as a matched
+    sentence. Right after a bump arrow ("X -> version Y") a bare form is the
+    post-state and stays a claim, but only when the text right before it, in
+    the same sentence, is a whole version token X with no letter, underscore
+    or other word character (such as "²") glued to its front (X may carry its
+    own "version"/"styxx==" prefix), then '->' or '→' (whitespace allowed
+    around it) or 'to' with whitespace on each side (any case), then at most
+    one quote, all within the 96 characters before the bare form; otherwise
+    it is a mention. The old side of a bump that the patterns recognise is
+    neither a claim nor a mention. They recognise it when what follows the
+    arrow, after at most one quote, is a version number, either alone or
+    after "styxx==" or after "version", whitespace and at most one quote
+    (either prefix in any case). When the bump is not recognised, an old side
+    that the pattern reads is still a claim if it is explicit ("version is
+    8.0.2 to `8.0.3`" claims 8.0.2, as before) and a mention if it is bare,
+    unless it stands right after a bump arrow itself ("8.0.1 -> version 8.0.2
+    => 8.0.3" claims 8.0.2). A version token that is not whole ("9.9.9" in
+    "9.9.9.1" or "9.9.9beta", "2.3.4" in "1.2.3.4") is not read at all.
     """
     sentences = [s for s in re.split(r"(?<=[.!?])\s+|\n+", text) if s.strip()]
     seen: set[tuple[str, tuple]] = set()
     claims: list[Claim] = []
+    mentions: list[VersionMention] = []
+    seen_mentions: set[str] = set()
     matched_sentences = 0
     for s in sentences:
         sentence_hit = False
+        bump_starts: list[int] = []
+        bump_ends: list[int] = []
+        bare: list[re.Match] = []
         for name, rx, builder in CLAIM_TEMPLATES:
             for m in rx.finditer(s):
+                if rx is _VERSION_BUMP_RE:
+                    bump_starts.append(m.start())
+                    bump_ends.append(m.end())
+                    if not (_whole_left(s, m.start("va")) and _whole_right(s, m.end("vb"))):
+                        continue  # a token that is not whole: dropped, never compared
+                elif rx is _VERSION_PIN_RE:
+                    group = "v" if m.group("v") is not None else "v2"
+                    if not _whole_right(s, m.end(group)):
+                        continue  # a token that is not whole: dropped, never compared
+                    if (_within(m.span(group), bump_starts, bump_ends)
+                            or _BEFORE_A_PREFIXED_POST_STATE_RE.match(s, m.end(group))):
+                        continue  # the old side of a bump line: not a claim, not a mention
+                    if m.group("stated") is None and not _after_a_bump_arrow(s, m.start()):
+                        bare.append(m)  # a bare form: a mention, not a claim
+                        continue
                 claim = builder(m)
                 key = (claim.checker.__name__, tuple(sorted(claim.args.items())))
                 if key in seen:
@@ -599,10 +758,17 @@ def extract_claims(text: str, *, id_prefix: str = "X") -> ExtractionReport:
                 sentence_hit = True
         if sentence_hit:
             matched_sentences += 1
+        for m in bare:
+            mention_text = " ".join(m.group(0).replace('"', "").replace("'", "").split())
+            if mention_text.lower() in seen_mentions:
+                continue
+            seen_mentions.add(mention_text.lower())
+            mentions.append(VersionMention(text=mention_text, version=m.group("v") or m.group("v2")))
     for i, c in enumerate(claims, start=1):
         c.id = f"{id_prefix}{i}"
     return ExtractionReport(
         claims=claims,
         sentences_total=len(sentences),
         sentences_matched=matched_sentences,
+        mentions=mentions,
     )
