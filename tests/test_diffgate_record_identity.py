@@ -368,9 +368,11 @@ HOLD_205 = 592            # raw-door inputs of R.inputs() (6,672) whose diff hol
 # Measured on CPython 3.12.10 and 3.14.2, the same set. Every other input, the 414 others holding one included, is
 # compared byte for byte. 139 (68e399a0...) until #179 and #178 (fix/diffgate-178-179) moved the reading of more of them,
 # and 167 (5c87f416...) until review 3 of fix batch 1 (the same branch) did, where #205's seams part the two readers
-# and a test name is defined twice in one section, one line after `async`.
-MOVED_BY_205 = 178
-MOVED_BY_205_SHA = "9f110670d44baa4325492dc2c9a34c5b7b9cf9fca0062db9f6b6d5910f55b4ff"
+# and a test name is defined twice in one section, one line after `async`. 178 (9f110670...) until #168, which moves
+# 69 more of the set (GNU fuzz inputs whose headers carry a date after the tab, cut at a CR that #205 reads as a line
+# end); none leaves it.
+MOVED_BY_205 = 247
+MOVED_BY_205_SHA = "908cb06e138a82beca6df51bd2199f9adbd5cb50e9d7cc3d6a5a1096d36aa250"
 
 # #179 and #178 (fix/diffgate-178-179) moved the reading of a diff of these shapes, by design: the `def` counts read
 # `async def` where they read `def`, and abstain where a counted line sits in a file not read as .py or .pyi, or after
@@ -400,9 +402,13 @@ HOLD_178_179 = 1910       # raw-door inputs of R.inputs() whose diff holds no #2
 # (aa4c38fc...) until the one-sided #178 (options judgment of fix batch 1), where main's tests count decides again a
 # claim above every count it takes: 54 inputs leave the set, their content the parent's again, and none joins it.
 # 189 (0199f6b8...) until #174 and #175 (fix/diffgate-174-175), which move the scope claim of 65 inputs the set holds
-# (fuzz inputs that hold one of these shapes and claim the prefix `docs/..`); none leaves it.
-MOVED_BY_178_179 = 254
-MOVED_BY_178_179_SHA = "f354668fa9dfac0d65f02e31915dcd9764c971aa8c13ff0c2c0afbf7a9144f7d"
+# (fuzz inputs that hold one of these shapes and claim the prefix `docs/..`); none leaves it. 254 (f354668f...) until
+# #168: 45 inputs of the set whose headers carry a tab join it, and so does path2:k3-where-main-raises-every-claim-
+# abstains, a `+++ /dev/null` with no `---` line, which main read with a raise and reads now; one leaves it,
+# p2a-fuzz:20260930:1299: main keyed its GNU-dated `x.py` with the date, a file not read as .py, so it abstained on
+# the `def` line there; with the date cut the file is .py again, and main reads the claim as the parent read it.
+MOVED_BY_178_179 = 299
+MOVED_BY_178_179_SHA = "f4e600493aee788f9ad5f50dbf857539908d9a5c6d44440ded61b58f97cef2a7"
 
 # Review 3 of fix batch 1 (fix/diffgate-178-179) moved the reading of a diff of these shapes, by design: the two `def`
 # counts abstain where #205's seams part the two readers, a U+FEFF before a counted line's `def` or name or at a
@@ -416,7 +422,8 @@ HOLD_SEAMS = 127           # 123 before #300's five pairs in path2a_pairs.json: 
 # path2:y3-a-test-name-holding-a-zero-width-non-joiner joins (main abstains on a test name holding U+200C): 49,
 # `b335102b...`. #300 pins five of #161's inputs in path2a_pairs.json as well, and four of them are here under their
 # second id (path2a:300-*: the three x1 name-table inputs and y3's definition running into U+200C).
-MOVED_BY_SEAMS = (53, "c217eb20f5599f072829e3e993d82d41bd216685c5653d61de6b4247574d3425")
+# #168 moves three more of the set, fuzz inputs whose headers carry a date after the tab: 56, `1aac28d7...`.
+MOVED_BY_SEAMS = (56, "1aac28d76bc023cefa3a3c8248d4f146c277992ab6aca18783ca8489b32decb1")
 
 # #174 and #175 (fix/diffgate-174-175) moved the reading of an `only_touches` claim, by design: it reads a rename's old
 # path beside the status keys, and resolves a prefix's `.` and `..` segments as git resolves a pathspec. The predicate
@@ -437,9 +444,12 @@ HOLD_174_175 = 1507
 # which reads a path git wrote in quotes as the path it names: one input the set holds joins it (path2:z3, whose
 # CONTRADICTED scope claim names `sp ace.py` where it named `"b/sp ace.py"`; measured on CPython 3.13.18); none leaves
 # it, and of the four committed inputs with a quoted header no other moves.
-# #180 also moves z2, whose test name ends in a Devanagari sign.
-MOVED_BY_174_175 = 29
-MOVED_BY_174_175_SHA = "ab0321a48fa0d01273098e7a3120a2cf703519517a3a7eddd6abf01d20fc5196"
+# #180 also moves z2, whose test name ends in a Devanagari sign. 29 (ab0321a4...) until #168: 147 inputs of the set
+# whose headers carry a tab join it (145 GNU or svn fuzz inputs, path2:y4-gnu-deletions-with-timestamps-are-two-files
+# and the pinned pair path2a:scope-shape-gnu-delete), and so does p2a-fuzz:20260930:537, a `+++ /dev/null` with no
+# `---` line, which main read with a raise and reads now; none leaves it.
+MOVED_BY_174_175 = 177
+MOVED_BY_174_175_SHA = "0d1607fb992dfdbae111dc3b04fb4f2bd0d95aac5c48fc5629e4b296847b00ad"
 
 # The two other #180 changes are in the claimed names alone.
 MOVED_BY_180 = {
@@ -453,6 +463,30 @@ MOVED_BY_NAME_TABLE = {
     "path2:y3-a-claimed-name-running-into-a-unicode-16-letter",
     "path2a:300-y3-a-claimed-name-running-into-a-unicode-16-letter",
 }
+
+
+# #168 moved the reading of a diff of these shapes, by design: the path of a `---` or `+++` header ends at its tab, so
+# a file GNU diff, svn or hg names with a date or a note after a tab keys as the path it names, and a `+++ /dev/null`
+# with a date after its tab is a deletion. That made a deletion with no `---` line before it reach a raise the undated
+# form always had in both of main's readers (`_side_path(None)`); both read it now as parse_unified_diff_sides already
+# did, so the undated form moves too. The predicate holds on a diff, holding none of the shapes above, that holds a
+# `---` or `+++` line with a tab in it, or a `+++ /dev/null` before any `---` line, read at git's line ends.
+def _moved_by_168(diff: str) -> bool:
+    old = False
+    for line in N._git_lines(diff):                     # git's line ends: the GNU fuzz writes CR
+        if line.startswith(("--- ", "+++ ")) and "\t" in line:
+            return True
+        old = old or line.startswith("--- ")
+        if not old and line.startswith("+++ ") and line[4:].strip() == "/dev/null":
+            return True
+    return False
+
+
+HOLD_168 = 110
+# Of those, the inputs whose content moved in either strict mode, and the sha256 of their ids, as above. Measured on
+# CPython 3.12.3, 3.13.18 and 3.14.6, the same set. The other 59 are compared byte for byte: their tab sits inside a
+# quoted path, after a header's leading white space, or after a path that names the same file either way.
+MOVED_BY_168 = (51, "0cc73d548074f29bb30d3de379e43f1f09ce8ba7b623561abfd7386216852feb")
 
 
 def _same_or_raised(a, b, run) -> str | None:
@@ -478,6 +512,7 @@ def test_content_keys_are_byte_for_byte_the_parents_on_every_committed_input(par
     held_new, moved_new = 0, []
     held_seam, moved_seam = 0, []
     held_b2, moved_b2 = 0, []
+    held_168, moved_168 = 0, []
     moved_names = set()
     for row in R.inputs():
         holds = bool(_MOVED_BY_205.search(row[3] or ""))
@@ -488,6 +523,8 @@ def test_content_keys_are_byte_for_byte_the_parents_on_every_committed_input(par
         held_seam += holds_seam
         holds_b2 = not holds and not holds_new and not holds_seam and _moved_by_174_175(row[2] or "", row[3] or "")
         held_b2 += holds_b2
+        holds_168 = not (holds or holds_new or holds_seam or holds_b2) and _moved_by_168(row[3] or "")
+        held_168 += holds_168
         whys = []
         for strict in (False, True):
             whys.append(_same_or_raised(parent, N, lambda m, s=row[2], d=row[3], k=strict:
@@ -501,6 +538,8 @@ def test_content_keys_are_byte_for_byte_the_parents_on_every_committed_input(par
             moved_seam.append(R.uid(0, row))
         elif any(whys) and holds_b2:
             moved_b2.append(R.uid(0, row))
+        elif any(whys) and holds_168:
+            moved_168.append(R.uid(0, row))
         elif row[0] in ("path2a_repros", "path2a_pairs.json") and row[1] in MOVED_BY_180 | MOVED_BY_NAME_TABLE:
             assert whys == ["content moved", "content moved"], row[1]
             moved_names.add(row[1])
@@ -539,6 +578,10 @@ def test_content_keys_are_byte_for_byte_the_parents_on_every_committed_input(par
     moved_b2.sort()
     assert len(moved_b2) == MOVED_BY_174_175, (len(moved_b2), moved_b2[:5])
     assert hashlib.sha256("\n".join(moved_b2).encode("utf-8")).hexdigest() == MOVED_BY_174_175_SHA, moved_b2[:5]
+    assert held_168 == HOLD_168, held_168
+    moved_168.sort()
+    assert (len(moved_168), hashlib.sha256("\n".join(moved_168).encode("utf-8")).hexdigest()) == MOVED_BY_168, \
+        (len(moved_168), hashlib.sha256("\n".join(moved_168).encode("utf-8")).hexdigest(), moved_168[:5])
 
 
 def test_report_and_out_are_the_parents_but_for_the_identity(parent, tmp_path):

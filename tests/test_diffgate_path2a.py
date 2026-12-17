@@ -246,28 +246,35 @@ def flavour(mod) -> str:
 # U+105C0, where main reads `fo` VERIFIED and the overlay withholds it. main decides no other claim of the five.
 # The trailing dot rule of #294's review: `decided` -2, the two claims of #161's x1 input whose claimed name ends in
 # U+00B7 and in U+0387 (12050 and 12047 before). main leaves them UNCHECKABLE now, and no abstention of the overlay moves.
+# #168: main ends a `---` or `+++` header's path at its tab, so it keys a file GNU diff, svn or hg names with a date
+# after the tab as the path it names, where it keyed `x.py<TAB>2024-05-06 ...` before: the regenerated fuzz corpus
+# writes GNU and svn headers, and main decides 640 more of its claims (`decided` 12048 -> 12688). The overlay's rules
+# are unchanged and withhold 237 of them (2,602 -> 2,839 withheld in all): `dir` +63, `dot` +27, `extract` +26,
+# `tests` +38, `count` +30, `symbol` +16, `divergent` +17, `dot_tier` +14, `case` +2, `tier` +1, `dot_earliest` +1,
+# `only` +1, `shape` +1. main raises on none of the inputs now (6 before): each held a `+++ /dev/null` with no `---`
+# line before it, which both of main's readers now read as parse_unified_diff_sides read it.
 ABSTENTIONS = {
     "windows": {
-        "decided": 12048, "main raises": 6,
-        "file_created:case": 3, "file_created:dir": 65, "file_created:divergent": 15, "file_created:dot": 20,
-        "file_created:dot_earliest": 4, "file_created:dot_tier": 11, "file_created:extract": 43, "file_created:odd": 1,
-        "file_created:tier": 9,
-        "file_deleted:case": 1, "file_deleted:dir": 52, "file_deleted:divergent": 21, "file_deleted:dot": 21,
-        "file_deleted:dot_earliest": 1, "file_deleted:dot_tier": 7, "file_deleted:extract": 52, "file_deleted:odd": 1,
+        "decided": 12688,
+        "file_created:case": 5, "file_created:dir": 72, "file_created:divergent": 18, "file_created:dot": 26,
+        "file_created:dot_earliest": 4, "file_created:dot_tier": 14, "file_created:extract": 50, "file_created:odd": 1,
+        "file_created:tier": 10,
+        "file_deleted:case": 1, "file_deleted:dir": 67, "file_deleted:divergent": 22, "file_deleted:dot": 26,
+        "file_deleted:dot_earliest": 2, "file_deleted:dot_tier": 11, "file_deleted:extract": 57, "file_deleted:odd": 1,
         "file_deleted:tier": 4,
-        "file_touched:dir": 244, "file_touched:divergent": 101, "file_touched:dot": 82, "file_touched:dot_tier": 72,
-        "file_touched:extract": 139, "file_touched:odd": 5,
+        "file_touched:dir": 285, "file_touched:divergent": 111, "file_touched:dot": 98, "file_touched:dot_tier": 79,
+        "file_touched:extract": 153, "file_touched:odd": 5,
         "files_changed_count:case_count": 42,
-        "files_changed_count:count": 375, "files_changed_count:divergent": 227, "files_changed_count:extract": 4,
+        "files_changed_count:count": 405, "files_changed_count:divergent": 229, "files_changed_count:extract": 4,
         "files_changed_count:seam": 6,
-        "only_touches:divergent": 108, "only_touches:extract": 154, "only_touches:only": 33, "only_touches:shape": 28,
-        "symbol_added:again": 3, "symbol_added:extract": 9, "symbol_added:symbol": 184,
-        "tests_added:redefined": 14, "tests_added:tests": 441,
+        "only_touches:divergent": 109, "only_touches:extract": 154, "only_touches:only": 34, "only_touches:shape": 29,
+        "symbol_added:again": 3, "symbol_added:extract": 9, "symbol_added:symbol": 200,
+        "tests_added:redefined": 14, "tests_added:tests": 479,
     },
 }
 # Under the POSIX flavour main reads `c:x.py` as a bare name not in the diff, so three decided drive-like claims are
 # UNCHECKABLE on main to begin with: path2a:guard-drive-like-path claim 0, and fuzz 20260930:1033 and :1590.
-ABSTENTIONS["posix"] = {**ABSTENTIONS["windows"], "decided": 12045, "file_touched:odd": 4}
+ABSTENTIONS["posix"] = {**ABSTENTIONS["windows"], "decided": 12685, "file_touched:odd": 4}
 del ABSTENTIONS["posix"]["file_created:odd"], ABSTENTIONS["posix"]["file_deleted:odd"]
 # main's own reading depends on the interpreter's Unicode tables where the inputs probe letters added in Unicode 14 and
 # 16 (#161's k2, x1 and y3 cases). Measured on CPython 3.12 (Unicode 15.0) and 3.14 (16.0); for Unicode 13.0 and 14.0
@@ -360,8 +367,10 @@ def test_abstain_only_port(work):
         # path2a:101-name-ends-early again: (11859, 2470). #300's five pairs in path2a_pairs.json add one decision of
         # the port's main and one abstention, the second claim of y3's claimed name running into U+105C0: (11860, 2471).
         # The trailing dot rule of #294's review: the port's main leaves x1's two claims on a name ending in U+00B7
-        # and in U+0387 UNCHECKABLE, two decisions fewer, and the overlay withholds what it did.
-        assert (rep["counts"]["decided"], rep["counts"]["abstained"]) == (11858, 2471), rep["counts"]
+        # and in U+0387 UNCHECKABLE, two decisions fewer, and the overlay withholds what it did: (11858, 2471).
+        # #168 (claude/styxx-issue-fix-ymi51c): the port's main ends a header's path at its tab and reads a lone
+        # `+++ /dev/null`: 597 decisions more and 208 abstentions more, as ABSTENTIONS moves for the Python's main.
+        assert (rep["counts"]["decided"], rep["counts"]["abstained"]) == (12455, 2679), rep["counts"]
 
 
 def test_lockstep_python(M, inputs):
@@ -2742,11 +2751,15 @@ BAR_C = {
     # still parts the rows by interpreter is the diff side: three inputs whose paths fold apart by Unicode version.
     # #300's five pairs in path2a_pairs.json: five more inputs, all on the equal side on every row, one of them (y3's
     # claimed name running into U+105C0) holding a withheld claim; no other column moved.
+    # #168: main's two ports end a header's path at its tab alike, so 86 more inputs on the equal side hold a withheld
+    # claim on every row (1159 -> 1245 on Unicode 15.0, 1162 -> 1248 on 16.0), the claims main now decides on the GNU
+    # and svn fuzz. The three inputs a main raised on (a `+++ /dev/null` with no `---` line before it) are read now,
+    # and the equal side gains two inputs and the description side one. No gate column moved.
     "committed": {
-        ("15.0.0", "windows", "16"): (6677, 3, 6193, 1159, 466, 15, 0, 0, 0, 0, 6, 4, 2, 4),
-        ("15.0.0", "posix", "16"): (6677, 3, 6196, 1159, 466, 12, 0, 0, 0, 0, 5, 4, 2, 3),
-        ("16.0.0", "windows", "16"): (6677, 3, 6196, 1162, 466, 12, 0, 0, 0, 0, 6, 4, 2, 4),
-        ("16.0.0", "posix", "16"): (6677, 3, 6199, 1162, 466, 9, 0, 0, 0, 0, 5, 4, 2, 3),
+        ("15.0.0", "windows", "16"): (6677, 0, 6195, 1245, 467, 15, 0, 0, 0, 0, 6, 4, 2, 4),
+        ("15.0.0", "posix", "16"): (6677, 0, 6198, 1245, 467, 12, 0, 0, 0, 0, 5, 4, 2, 3),
+        ("16.0.0", "windows", "16"): (6677, 0, 6198, 1248, 467, 12, 0, 0, 0, 0, 6, 4, 2, 4),
+        ("16.0.0", "posix", "16"): (6677, 0, 6201, 1248, 467, 9, 0, 0, 0, 0, 5, 4, 2, 3),
     },
     # every input of this shape where main's two ports decide the symbol claim apart parts the gate verdicts under the
     # overlay, since the tests or count claim that made both of main's gates FAIL is withheld in both ports. Before
@@ -2770,9 +2783,10 @@ BAR_C = {
                      ("16.0.0", "any", "16"): (1500, 0, 913, 538, 0, 587, 294, 0, 0, 294, 255, 0, 0, 255)},
     # 355 inputs held a withheld claim on the equal side before #179 and #178 (fix/diffgate-178-179), 367 before review
     # 3 of fix batch 1, where main abstains itself on the test counts the overlay withheld in two of them (a test name
-    # defined twice in one section, one line after `async`)
-    "decorated world": {("15.0.0", "any", "16"): (1000, 0, 752, 365, 248, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-                        ("16.0.0", "any", "16"): (1000, 0, 752, 365, 248, 0, 0, 0, 0, 0, 0, 0, 0, 0)},
+    # defined twice in one section, one line after `async`). 365 before #168: the world renders some diffs as GNU diff
+    # does, main decides their claims now, and 47 more inputs on the equal side hold a withheld claim
+    "decorated world": {("15.0.0", "any", "16"): (1000, 0, 752, 412, 248, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+                        ("16.0.0", "any", "16"): (1000, 0, 752, 412, 248, 0, 0, 0, 0, 0, 0, 0, 0, 0)},
 }
 # The committed inputs on which main's two gate verdicts agree and the overlay's do not. Without --strict: none since
 # review 3 of fix batch 1. y2 was here, where the port's main alone counted a `def test_` after U+FEFF and its two false

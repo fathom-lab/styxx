@@ -77,16 +77,23 @@ DECIDED = ("VERIFIED", "CONTRADICTED")
 # on a claim at or below the larger of its two counts, so on 19 claims in 13 cases, each claiming more tests than any
 # count main takes, main decides again, each a right CONTRADICTED: decided 7537 -> 7556 and right 5817 -> 5836 in
 # Python, 7316 -> 7335 and 5659 -> 5678 in the port; no false verdict, attributable or withheld figure moves. The gate
-# prints 5,581 right verdicts (5,499 in the port), 226 wrong ones, and withholds 1,609 claims.
-PINNED = {"cases": 1706, "main raises": 0, "decided": 7556, "false": 1542, "attributable": 1228, "abstained": 1609,
-          "attributable abstained": 1228, "right": 5836, "right lost": 255, "undecided": 178,
-          "undecided abstained": 38, "unjudged": 0, "unjudged abstained": 0, "false other": 314,
-          "false other abstained": 88}
+# prints 5,581 right verdicts (5,499 in the port), 226 wrong ones, and withholds 1,609 claims. #168: main ends a
+# `---` or `+++` header's path at its tab, so on the cases the generator renders as GNU diff does (its `gnu` style: a
+# date after every header's tab) it keys each file as the path it names and decides 561 more claims in Python, 509 in
+# the port. No overlay rule moved, and every attributable false verdict is still withheld. In Python: right 5836 ->
+# 6209 (+373), false 1542 -> 1701 (+159; attributable 1228 -> 1407, false other 314 -> 294), undecided 178 -> 207;
+# withheld 1609 -> 1825 (+179 attributable, right lost 255 -> 277, false other 88 -> 102, undecided 38 -> 39). The
+# gate prints 5,932 right verdicts (5,581 before), 192 wrong ones (226) and withholds 1,825 claims. In the port:
+# right 5678 -> 6020, attributable 1122 -> 1274, false other 270 -> 239, withheld 1470 -> 1650.
+PINNED = {"cases": 1706, "main raises": 0, "decided": 8117, "false": 1701, "attributable": 1407, "abstained": 1825,
+          "attributable abstained": 1407, "right": 6209, "right lost": 277, "undecided": 207,
+          "undecided abstained": 39, "unjudged": 0, "unjudged abstained": 0, "false other": 294,
+          "false other abstained": 102}
 # The port judged in its own terms: 1,122 attributable claims, of which 964 carry the same main record in Python and
 # 158 are read otherwise by Python's main (paths and names outside ASCII, which the two templates extract apart).
-PINNED_PORT = {"cases": 1706, "main raises": 0, "decided": 7335, "abstained": 1470, "right": 5678, "right lost": 179,
-               "false": 1392, "attributable": 1122, "attributable abstained": 1122, "false other": 270,
-               "false other abstained": 44, "undecided": 265, "undecided abstained": 125}
+PINNED_PORT = {"cases": 1706, "main raises": 0, "decided": 7844, "abstained": 1650, "right": 6020, "right lost": 186,
+               "false": 1513, "attributable": 1274, "attributable abstained": 1274, "false other": 239,
+               "false other abstained": 47, "undecided": 311, "undecided abstained": 143}
 PINNED_GIT = {"cases": 96, "main raises": 0, "with R, C or T": 16, "decided": 63, "abstained": 14, "false": 17,
               "attributable": 14, "attributable abstained": 14, "right": 46, "right lost": 0, "false other": 3,
               "false other abstained": 0}
@@ -879,7 +886,11 @@ def test_the_fourth_reviews_scope_reproductions(monkeypatch):
     a rendering fault or a rename makes its verdict false; V121 says the prefix is not a path. Each false verdict is
     attributable and must be withheld, at the raw door and, for the rename, at the git door too. On ea677740 all four
     readings kept main's verdict. Since #174 (fix/diffgate-174-175) main reads the rename's old path, docs/x.md,
-    outside the prefixes and abstains itself at both doors, so two readings are left for the overlay to withhold."""
+    outside the prefixes and abstains itself at both doors, so two readings are left for the overlay to withhold. Since
+    #168 main ends the GNU header's path at its tab: the deletion's `+++ /dev/null<TAB>1970-01-01 ...` is a deletion,
+    not a file named `dev/null<TAB>1970-01-01 ...` outside the prefixes, so main reads the scope right (VERIFIED: both
+    files lie under `.github/workflows/`) and the false verdict was #168's own. The overlay still withholds that right
+    verdict by `shape`, the cost the rule always had on this shape, and one reading is left whose verdict is false."""
     M = R.main_module()
     V = variants()
     seen = []
@@ -899,13 +910,20 @@ def test_the_fourth_reviews_scope_reproductions(monkeypatch):
                 assert b["claims"] == a["claims"], (door, b)
                 continue
             vs = {k: run(mod).to_dict()["claims"] for k, mod in V.items()}
+            if it["id"] == "gnu-delete-under-dotted-dir":
+                (x,) = a["claims"]
+                t = T.truth(it["model"], x["kind"], x["detail"])
+                assert x["verdict"] == "VERIFIED" and T.right(x["verdict"], t), (door, x, t)
+                (y,) = b["claims"]
+                assert y["verdict"] == "UNCHECKABLE" and R.phrase_key(y["why"], N._P2A_PHRASES) == "shape", (door, y)
+                continue
             for i, x, t, who in judge(it["model"], a["claims"], vs):
                 assert T.wrong(x["verdict"], t) and who, (it["id"], door, x, t, who)
                 y = b["claims"][i]
                 assert y["verdict"] == "UNCHECKABLE" and R.phrase_key(y["why"], N._P2A_PHRASES) == "shape", \
                     (it["id"], door, y)
                 seen.append((it["id"], door))
-    assert len(seen) == 2, seen
+    assert seen == [("mnemonic-second-file", "raw")], seen
 
 
 WHY_174 = ("every changed path lies under the prefix, but not the old path of a rename; git lists it as deleted where it "
@@ -1068,8 +1086,9 @@ def _transformed(how: str) -> list:
 # The attributable false verdicts of each transformed world, in Python and in the port: every one is withheld. Each
 # 24 more in both ports since #179 and #178 (fix/diffgate-178-179), as on the plain world: the changed async tests and
 # functions main now counts, attributed to #101; and 2 fewer since review 3 of fix batch 1, as on the plain world: main
-# abstains on a test name defined twice in one section, one line after `async`.
-TRANSFORMED = {"cjk2": (1095, 991), "insent": (1215, 1109), "bom": (1197, 1109), "styxx": (1215, 1109)}
+# abstains on a test name defined twice in one section, one line after `async`. More since #168, as on the plain
+# world: main keys the files of the GNU-rendered cases by the paths they name and decides their claims.
+TRANSFORMED = {"cjk2": (1266, 1134), "insent": (1394, 1261), "bom": (1375, 1261), "styxx": (1394, 1261)}
 
 
 @pytest.mark.parametrize("how", sorted(TRANSFORMED))

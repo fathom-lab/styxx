@@ -310,6 +310,26 @@ function _sidePath(written, prefix) {
   return path.startsWith(prefix) ? path.slice(2) : path;
 }
 
+// #168: GNU diff, svn and hg end the path of a `---` or `+++` header with a tab and write a date or a note after it,
+// and git writes a bare tab after a path that holds a space. The path ends at the tab, as git's own reader of these
+// headers ends it: for a path written in quotes, at a tab that follows the closing quote; for any other, at the
+// leftmost tab after the header's leading white space (every code point trim() or the Python's strip() removes
+// there). A header with no such tab is returned as it is written. The Python's _header_text, unit by unit.
+const _HEADER_LEAD = /^[\t\n\u000b\u000c\r \u001c\u001d\u001e\u001f\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]*/;
+
+function _headerText(line) {
+  const h = line.slice(4);
+  const a = _HEADER_LEAD.exec(h)[0].length;
+  if (h[a] === '"') {
+    const n = h.length;
+    let q = a + 1;
+    while (q < n && h[q] !== '"') q += h[q] === "\\" ? 2 : 1;
+    return h[q + 1] === "\t" ? h.slice(0, q + 1) : h;
+  }
+  const t = h.indexOf("\t", a);
+  return t < 0 ? h : h.slice(0, t);
+}
+
 function _headerPaths(line) {
   const body = line.slice("diff --git ".length);
   if (body.length % 2 === 1) {
@@ -354,10 +374,10 @@ function parseUnifiedDiffSides(diffText) {
       pending = new _Pending(line);
       cur = null;
     } else if (line.startsWith("--- ")) {
-      oldPath = line.slice(4).trim();
+      oldPath = _headerText(line).trim();              // #168: the path ends at its tab
       cur = null;
     } else if (line.startsWith("+++ ")) {
-      const nw = line.slice(4).trim();
+      const nw = _headerText(line).trim();
       let raw;
       if (nw === "/dev/null") raw = _sidePath(oldPath || "", "a/");   // #169: a quoted path, as the path it names
       else raw = _sidePath(nw, "b/");
@@ -406,14 +426,15 @@ function _diffSections(diffText) {
     if (line.startsWith("diff --git ")) {
       cur = null;
     } else if (line.startsWith("--- ")) {
-      oldPath = line.slice(4).trim();
-      oldHeader = line.slice(4);
+      oldHeader = _headerText(line);                   // #168: the path ends at its tab
+      oldPath = oldHeader.trim();
       cur = null;
     } else if (line.startsWith("+++ ")) {
-      const nw = line.slice(4).trim();
+      const header = _headerText(line);
+      const nw = header.trim();
       let raw;
-      if (_edgeCut(line.slice(4)) === "/dev/null") raw = _sectionPath(oldHeader || "", oldPath || "", "a/");
-      else raw = _sectionPath(line.slice(4), nw, "b/");
+      if (_edgeCut(header) === "/dev/null") raw = _sectionPath(oldHeader || "", oldPath || "", "a/");
+      else raw = _sectionPath(header, nw, "b/");
       cur = [_norm(raw), []];
       out.push(cur);
     } else if (cur !== null && line.startsWith("+") && !line.startsWith("+++")) {
@@ -740,14 +761,15 @@ function _seamHeader(diffText) {
   let seam = null, alike = false, old = null;
   for (const line of _splitlines(diffText || "")) {
     if (line.startsWith("--- ")) {
-      old = line.slice(4);
+      old = _headerText(line);                         // #168: the path ends at its tab
     } else if (line.startsWith("+++ ")) {
-      let [k, core] = _seamEdges(line.slice(4));
-      if (k !== null && _edgeCut(line.slice(4)) === "/dev/null") {   // one parse may read a deletion, one not
+      const header = _headerText(line);
+      let [k, core] = _seamEdges(header);
+      if (k !== null && _edgeCut(header) === "/dev/null") {          // one parse may read a deletion, one not
         if (old !== null && _seamPy(old, true)) seam = seam || k;
         continue;
       }
-      const [path, cut] = (k === null && core === "/dev/null") ? [old, "a/"] : [line.slice(4), "b/"];
+      const [path, cut] = (k === null && core === "/dev/null") ? [old, "a/"] : [header, "b/"];
       if (path === null) continue;
       [k, core] = _seamEdges(path);
       if (k !== null) {
@@ -846,11 +868,11 @@ function parseUnifiedDiff(diffText) {
       flush();
       pending = new _Pending(line);
     } else if (line.startsWith("--- ")) {
-      oldPath = line.slice(4).trim();
+      oldPath = _headerText(line).trim();              // #168: the path ends at its tab
     } else if (line.startsWith("+++ ")) {
-      const nw = line.slice(4).trim();
+      const nw = _headerText(line).trim();
       if (nw === "/dev/null") {
-        status.set(_norm(_sidePath(oldPath, "a/")), "D");   // #169: a quoted path, as the path it names
+        status.set(_norm(_sidePath(oldPath || "", "a/")), "D");   // #169, #168: with no `---` line, as parseUnifiedDiffSides
       } else if (oldPath === "/dev/null" || oldPath === null) {
         status.set(_norm(_sidePath(nw, "b/")), "A");
       } else {
@@ -1268,8 +1290,8 @@ function _p2aFactsRaw(diffText, summaryText) {
 // data; code that reaches around its argument (an inherited method patched, a function built from a string) is not
 // covered
 // (NOTE_path2a_eleventh_pass_2026_10_05).
-// The port's half of the PATH-2a block in styxx/diffgate.py (sha256 00f943f7fcfa586f902860a38b83f8d2c06afc56620fcda90007ac7b430e04e8, LF). Everything outside this block is
-// main's port (sha256 d892b7fc..., LF: 1cde8b82's 06688702... with #205's abstention of the `def` counts and of the
+// The port's half of the PATH-2a block in styxx/diffgate.py (sha256 a3c6e9bd5988738c549307c5153d5a259d283683ca5130bd3a659d06a89cf823, LF). Everything outside this block is
+// main's port (sha256 58769604..., LF: 1cde8b82's 06688702... with #205's abstention of the `def` counts and of the
 // compatibility reading and its two header patterns read as the Python reads them, and #206's count,
 // fix/diffgate-205-206, d74cc729...; then #179's `async def` read, #178's abstention and the abstention where #205's
 // seams part the two readers or two lines of one section define one test name, one after `async`,
@@ -1277,7 +1299,7 @@ function _p2aFactsRaw(diffText, summaryText) {
 // count, the one-sided #178, 1097d2fb...; then #174's old path and #175's segments in `only_touches`, as the
 // Python's, fix/diffgate-174-175, e32bb9dd...; then #169's reading of a path git wrote in quotes, as the Python's;
 // then #180's NFKC identifier comparisons; then the name table both readers carry, #300, and the trailing dot rule
-// of #294's review),
+// of #294's review, d892b7fc...; then #168's end of a `---` or `+++` header's path at its tab, as the Python's),
 // unchanged except that main's gateDiffText is named _gateDiffTextMain (its definition and its
 // DECLARE-1 self-call); the gateDiffText at the end of this block calls it and then the overlay, once. The overlay
 // reads each DECIDED claim once more and turns it UNCHECKABLE, with a reason naming the verdict it withholds, the
@@ -1386,10 +1408,10 @@ function _p2aRegsRaw(lines) {
       flush();
       pending = new _Pending(line);
     } else if (line.startsWith("--- ")) {
-      oldPath = _stripChars(line.slice(4), _P2A_JS_SPACE);
+      oldPath = _stripChars(_headerText(line), _P2A_JS_SPACE);      // #168, as main's
     } else if (line.startsWith("+++ ")) {
-      const nw = _stripChars(line.slice(4), _P2A_JS_SPACE);
-      if (nw === "/dev/null") regs.push([_sidePath(oldPath, "a/"), "D", "+"]);   // #169: main's reading of a quoted path
+      const nw = _stripChars(_headerText(line), _P2A_JS_SPACE);
+      if (nw === "/dev/null") regs.push([_sidePath(oldPath || "", "a/"), "D", "+"]);   // #169, #168: main's reading
       else if (oldPath === "/dev/null" || oldPath === null) regs.push([_sidePath(nw, "b/"), "A", "+"]);
       else regs.push([_sidePath(nw, "b/"), "M", "+"]);
       pending = null;
