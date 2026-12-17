@@ -97,3 +97,46 @@ def test_meaning_agreement_reference_free():
     assert rep2["agreement"] < rep["agreement"]                        # corruption lowers agreement
     flagged = {w for w, _ in rep2["most_divergent_concepts"]}
     assert len(flagged & {f"c{i}" for i in bad}) >= 5                  # it names the corrupted concepts
+
+
+def _token_count_trap(N=200, D=64, seed=3):
+    """Two unrelated models that share ONE thing: a large direction set by each word's token count."""
+    rng = np.random.default_rng(seed)
+    tokens = rng.integers(1, 3, N)
+    def model():
+        return rng.standard_normal((N, D)) + 40 * np.outer(tokens, rng.standard_normal(D))
+    return model(), model(), [int(t) for t in tokens]
+
+
+def test_shuffling_in_groups_exposes_an_agreement_that_is_only_token_count():
+    a, b, tokens = _token_count_trap()
+    rep = meaning_agreement(a, b, groups=tokens)
+    assert rep["agreement"] > 0.95                                     # looks like the same meaning
+    assert rep["shuffled_in_groups"]["mean"] > 0.95                    # and it is the token count alone
+    assert rep["shuffled_in_groups"]["moved"] > 0.9
+    plain = [meaning_agreement(a[np.random.default_rng(i).permutation(len(a))], b)["agreement"] for i in range(5)]
+    assert abs(np.mean(plain)) < 0.1                                   # a plain shuffle does not show it
+
+
+def test_shuffling_in_groups_leaves_a_real_agreement_standing():
+    _, a, rng = _setup(N=200, seed=4)
+    b = a @ np.linalg.qr(rng.standard_normal((a.shape[1], a.shape[1])))[0] + 0.1 * rng.standard_normal(a.shape)
+    groups = [i % 3 for i in range(len(a))]
+    rep = meaning_agreement(a, b, groups=groups)
+    assert rep["agreement"] > 0.9
+    assert abs(rep["shuffled_in_groups"]["mean"]) < 0.1
+    assert rep["shuffled_in_groups"]["mean"] < rep["shuffled_in_groups"]["max"] < 0.2
+    assert rep == meaning_agreement(a, b, groups=groups)               # the same seed gives the same answer
+    assert rep["shuffled_in_groups"] != meaning_agreement(a, b, groups=groups, seed=1)["shuffled_in_groups"]
+
+
+def test_groups_are_optional_and_checked():
+    a, b, tokens = _token_count_trap(N=40)
+    plain, with_groups = meaning_agreement(a, b), meaning_agreement(a, b, groups=tokens, shuffles=3)
+    assert set(plain) == {"agreement", "most_divergent_concepts"}      # unchanged without groups
+    assert {k: with_groups[k] for k in plain} == plain
+    assert with_groups["shuffled_in_groups"]["shuffles"] == 3
+    for bad, why in ((dict(groups=tokens[:-1]), "must match"), (dict(groups=range(40)), "too many"),
+                     (dict(groups=tokens, shuffles=0), "at least 1")):
+        with pytest.raises(ValueError, match=why):
+            meaning_agreement(a, b, **bad)

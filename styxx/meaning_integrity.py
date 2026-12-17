@@ -34,6 +34,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from ._group_shuffle import orders_inside, summary
+
 __all__ = [
     "MeaningReference", "MeaningVitalSign",
     "meaning_alignment", "meaning_dispersion", "per_concept_alignment", "meaning_integrity_report",
@@ -133,16 +135,30 @@ def meaning_integrity_report(embeddings, reference, healthy=0.25, broken=0.10, w
             "per_concept_mean": round(float(np.mean(pc)), 4), "worst_concepts": worst}
 
 
-def meaning_agreement(embeddings_a, embeddings_b, words=None, top=10):
+def meaning_agreement(embeddings_a, embeddings_b, words=None, top=10, groups=None, shuffles=20, seed=0):
     """Reference-FREE: do two models MEAN the same? Compares model A's concept geometry to model B's
     (B as the reference) over the SAME concepts, and names which concepts the two represent most
     differently. No human reference needed. Use for model migration / distillation / quantization QA:
-    *did the new model keep the meaning of the old one, and if not, which concepts did it lose?*"""
+    *did the new model keep the meaning of the old one, and if not, which concepts did it lose?*
+
+    The score cannot tell meaning from any other pattern the two models share, and this function gives no
+    verdict and no warning (`styxx.meaning_diff.meaning_diff` does). `groups` (optional, one label per
+    concept, for example how many tokens each word has) adds a control for one such pattern: model A's
+    concepts are shuffled inside each group and scored again, `shuffles` times. That breaks the link
+    between a concept and its vector and keeps the group. If the shuffled score stays close to the real
+    one, the score cannot show that the two models agree on the concepts. `moved` is the average share of
+    concepts that changed place. Fewer than four concepts per group on average are refused, because the
+    shuffle would leave too many of them where they are."""
     ref = MeaningReference(embeddings_b, words=words, name="model_b")
     a = meaning_alignment(embeddings_a, ref)
     pc = per_concept_alignment(embeddings_a, ref)
     worst = [((words[i] if words else int(i)), round(float(pc[i]), 3)) for i in np.argsort(pc)[:top]]
-    return {"agreement": round(a, 4), "most_divergent_concepts": worst}
+    out = {"agreement": round(a, 4), "most_divergent_concepts": worst}
+    if groups is not None:
+        E = np.asarray(embeddings_a, dtype=float)
+        orders = orders_inside(groups, ref.n, shuffles, seed)
+        out["shuffled_in_groups"] = summary([meaning_alignment(E[o], ref) for o in orders], orders)
+    return out
 
 
 class MeaningVitalSign:
