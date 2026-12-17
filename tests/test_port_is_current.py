@@ -160,18 +160,22 @@ MOVES_205 = DIFFERENTIAL / "issue205_moves.json"
 # #174: the pinned claims main's reading of a rename's old path moves, applied after #205's
 MOVES_174 = DIFFERENTIAL / "issue174_moves.json"
 MOVES_180 = DIFFERENTIAL / "issue180_moves.json"
+# #168: the pinned claim main's end of a header's path at its tab moves, applied last
+MOVES_168 = DIFFERENTIAL / "issue168_moves.json"
 
 
 def _moves() -> list[dict]:
     """PATH-2a: pinned claims of main's files that the overlay moves (NOTE_path2a_abstain_overlay_2026_09_30); then
     #205's, pinned claims main's line reading moves since fix/diffgate-205-206; then #174's, pinned claims main's
-    reading of a rename's old path moves since fix/diffgate-174-175; then #180's complete identifiers."""
-    return [m for f in (MOVES, MOVES_205, MOVES_174, MOVES_180) for m in json.loads(f.read_text(encoding="utf-8"))["moves"]]
+    reading of a rename's old path moves since fix/diffgate-174-175; then #180's complete identifiers; then #168's, the
+    pinned claim main's end of a header's path at its tab moves."""
+    return [m for f in (MOVES, MOVES_205, MOVES_174, MOVES_180, MOVES_168)
+            for m in json.loads(f.read_text(encoding="utf-8"))["moves"]]
 
 
 def _expected(name: str, pair: dict) -> dict:
-    """The pinned expect, with any PATH-2a, #205, #174 or #180 move applied, in order, after checking the claim still reads
-    `from`."""
+    """The pinned expect, with any PATH-2a, #205, #174, #180 or #168 move applied, in order, after checking the claim
+    still reads `from`."""
     expect = json.loads(json.dumps(pair["expect"]))
     for m in _moves():
         if m["file"] == name and m["id"] == pair["id"]:
@@ -205,7 +209,7 @@ def test_every_path2a_move_names_a_pinned_claim_and_is_whitelisted():
         assert list(expect["claims"][m["claim"]]) == m["from"]
     allowed = {l[1:].strip() for l in (DIFFERENTIAL / ".gitignore").read_text(encoding="utf-8").splitlines()
                if l.startswith("!")}
-    files = [MOVES.name, MOVES_205.name, MOVES_174.name, MOVES_180.name]
+    files = [MOVES.name, MOVES_205.name, MOVES_174.name, MOVES_180.name, MOVES_168.name]
     assert set(files) <= allowed
     assert f"const MOVES = {json.dumps(files)}" in CHECK_PAIRS.read_text(encoding="utf-8")
 

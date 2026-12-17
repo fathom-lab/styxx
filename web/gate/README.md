@@ -3,7 +3,7 @@
 The instrument is `styxx/diffgate.py`. Two browser surfaces cannot import it: the paste-in
 preview page and the bookmarklet. They run `diffgate.js`, a JavaScript transliteration of one
 specific file — `styxx/diffgate.py` with the git-only PATH-2c block and hook removed, sha256
-`00f943f7fcfa586f902860a38b83f8d2c06afc56620fcda90007ac7b430e04e8` (LF line endings; a wheel
+`a3c6e9bd5988738c549307c5153d5a259d283683ca5130bd3a659d06a89cf823` (LF line endings; a wheel
 built on Windows carries CRLF and hashes differently, so `py_side.py` normalises before it
 compares) — and this directory is the receipt for that port: the differential test that holds
 it to the Python's output, and the build that turns it into the bookmarklet people drag into
@@ -44,12 +44,15 @@ With #180 the reader compares complete Python identifiers under NFKC, sha256
 below) it reads a name the same way on every supported runtime, sha256
 `99fc4dee012527a7eef39336cd1d063a4ba923250da622990783203e2d177dc8`; and with the trailing dot rule (see *The trailing
 dot* below) it reads a claimed name that ends in U+00B7 or U+0387 as one of two names, sha256
-`d081c69223d4d3dd46e1c0f1a53d2cb5032aa9d706b3bb93a55e90285f47432e`) — plus the PATH-2a block (an
+`d081c69223d4d3dd46e1c0f1a53d2cb5032aa9d706b3bb93a55e90285f47432e`; and with #168 the path of a `---` or `+++`
+header ends at its tab, so a file GNU diff, svn or hg names with a date or a note after a tab keys as it does in a
+diff that carries none, sha256
+`2684aeaf93e805a539033e998e9aaca1b2ea5a7fde730b65166aaec4af19d16e`) — plus the PATH-2a block (an
 overlay that only abstains, not yet released; see *PATH-2a* below), and a committed test cuts the
 block out and gets that reader back byte for byte, in both languages. On the branch of PATH-2c the Python file
 also holds R-101c, a second block after PATH-2a's that reads the two commits' files at the git door alone, and a
 hook in `gate_diff` that hands it the overlay's result (sha256
-`b6315004c6c3468e1e493f1f89c6c8d3e54dc52957ee9cf2902ba7e7d9702ecc`, which `py_side.py` pins). The port has no git door,
+`1936bf08068f4c63a22c67e3f72769350623fca4981d18adb6d35f758de5bebf`, which `py_side.py` pins). The port has no git door,
 so it has no R-101c: it is the transliteration of that file with R-101c's block and hook cut, which is the file
 named above, and the committed reconstruction cuts R-101c before it cuts PATH-2a. The port's record carries the
 eleven content keys and no identity: the differential compares named fields, so a Python record of
@@ -64,8 +67,9 @@ Python's, in the same change: the port with the block cut hashed to
 `1097d2fb6a2484e64aeb5a5d3cd3c554a8b42d6ef11e9c204a8c53d981d35324`; #174 and #175 moved it with the Python's, in the same change, and it
 hashed to `e32bb9ddb2e52118576c3512330e2f16bf76e7f8ae9a932adc07bc9df3bb60f3`; #169 moved it with the Python's, in the same change. With
 #180 it hashed to `89df91965f6a8c3a1c05e6ec01d9d8ec0c662b79e8390462b8c9f7db6726fc6a`, with the name table to
-`85bdebc12f3265febcd9fc0c5eecee9bbaa7c2cd0affc3999fd53d0b95cea503`, and with the trailing dot rule it hashes to
-`d892b7fcb9cc8b42392cccc22eff2e4321ca41a922c159bef80a75d06dd0e53c`.
+`85bdebc12f3265febcd9fc0c5eecee9bbaa7c2cd0affc3999fd53d0b95cea503`, and with the trailing dot rule to
+`d892b7fcb9cc8b42392cccc22eff2e4321ca41a922c159bef80a75d06dd0e53c`; #168 moved it with the Python's, in the same change, and it hashes to
+`587696042e52726b46b14ce6fa4ef0145861a0a04b3044600bf02a7dadf0f14a`.
 
 The port was first cut from the 7.47.0 wheel (`fb2d9b3e…`) and re-cut on 2026-09-16 for issue
 #110: the 7.47.0 templates count Python `def` lines and accuse a TypeScript commit that says
@@ -96,8 +100,8 @@ and the never-read count to the page.
 `terser -c -m --format ascii_only`, writes `bookmarklet.min.js` and `bookmarklet.href.txt`.
 `--check` rebuilds and compares against the committed files. The shipped bookmarklet is
 
-    bookmarklet.min.js    sha256 31fad0f17e7601bb45c5bc76ab7d0fee33a4d2ae2432d28d9206d10f3850c99a   70,028 chars
-    bookmarklet.href.txt  sha256 c1d250a1da1afe0af5c62d7ff8fc904ea1691ca6932e553211484ddecd54eefc   70,039 chars
+    bookmarklet.min.js    sha256 26bf6954a4abee8c3eaa2fcde621085a149fb33e3e4fae553fe892d4521e54e6   70,305 chars
+    bookmarklet.href.txt  sha256 90ef5841adf971b7bb93b83145654e6ccfd98c9f2d2f1347d83077004a11fd91   70,316 chars
 
 (Earlier builds: `b04d14dc…`, 11,437 chars, from the 7.47.0 file — accuses outside Python;
 `9ea8f572…`, 17,686 chars, the BC-2 + COMPAT-1 re-cut — cannot see a binary file;
@@ -114,21 +118,21 @@ chars, the batch's, whose Python counterpart abstained on every tests claim besi
 source; `eb2465a6…`, 59,765 chars, #238's, whose `only_touches` read no rename's old path and compared a prefix's
 `.` and `..` segments as text; `fe38f4b7…`, 64,919 chars, #174 and #175's, which read a path git wrote in quotes with
 its quotes and escapes (#169); `d48696a1…`, 66,039 chars, #169's, which compared no Python identifier under NFKC
-(#180) and carried no name table (#300).
+(#180) and carried no name table (#300); `31fad0f1…`, 70,028 chars, #302's, which kept a `---` or `+++` header's tab
+and the date after it in the file's path (#168), and raised on a `+++ /dev/null` with no `---` line before it.
 A bookmark that hashes to any of these is an old port; drag the new one. The panel text still names the 7.48.0 port; see *PATH-2a* below.)
 
 Whatever a browser holds under that bookmark either hashes to the first line (drop the
 `javascript:` prefix) or is not this build. terser 5.51.2 produced these bytes. The bookmarklet reads Git-quoted
-paths (#169), compares Python identifiers under NFKC (#180), carries the name table (#300) and reads a trailing U+00B7 or U+0387
-by the trailing dot rule (#294's review).
+paths (#169), compares Python identifiers under NFKC (#180), carries the name table (#300), reads a trailing U+00B7 or U+0387
+by the trailing dot rule (#294's review) and ends a `---` or `+++` header's path at its tab (#168).
 Run `python web/gate/build_bookmarklet.py --check` to verify the build. The command rewrites
 `bookmarklet_src.js` before comparing the minified files, so the committed test runs it on a copy.
 
-The bytes named above are the build of the port as it stands with the name table and the trailing dot rule:
-`bookmarklet_src.js`,
+The bytes named above are the build of the port as it stands with #168: `bookmarklet_src.js`,
 `bookmarklet.min.js` and `bookmarklet.href.txt` are one port. The same terser 5.51.2 rebuilds `main`'s build after
-#169, `d48696a1…`, byte for byte from the sources at `df363b54`, and #294's 67,432-char build, `f0162bc4…`, from the
-sources at `c3bd78be`.
+#169, `d48696a1…`, byte for byte from the sources at `df363b54`, #294's 67,432-char build, `f0162bc4…`, from the
+sources at `c3bd78be`, and #302's, `31fad0f1…`, from the sources at `7120dfb4`.
 
 `differential/` — the test. Read on. `differential/name_skew.py` moves the list of code points both ports carry
 (*The name table* below).
@@ -145,10 +149,10 @@ reason, or reads one sentence more or less, is a disagreement.
     cd web/gate/differential             # on a checkout whose styxx/diffgate.py is the file named above
     python build_corpus.py               # 176 real pairs, pinned to shas (below)
     python fuzz_corpus.py                # 3,000 synthetic pairs, seeded
-    python py_side.py                    # refuses to run unless styxx/diffgate.py hashes to b6315004…
+    python py_side.py                    # refuses to run unless styxx/diffgate.py hashes to 1936bf08…
     node js_side.js
     python differential.py
-    node check_pairs.js                  # the 195 pinned pairs against their expect blocks (+ path2a_moves.json, issue205_moves.json, issue174_moves.json, issue180_moves.json)
+    node check_pairs.js                  # the 195 pinned pairs against their expect blocks (+ path2a_moves.json, issue205_moves.json, issue174_moves.json, issue180_moves.json, issue168_moves.json)
 
 The pin moved twice between the last two runs of this differential, and one of those moves is a
 finding rather than a routine bump. COMPAT-2 (#124) changed the compat reading and the port had to
@@ -600,6 +604,11 @@ UNCHECKABLE and the gate PASS, and the reason is `main`'s.
 VERIFIED, reading U+30FB as the end of the removed test's name; the name table took that move back. U+30FB may
 continue a name only since Unicode 15.1, so whether the removed line defines `test_a`, another test or nothing depends
 on the interpreter, and the pair reads what it was pinned to read: the overlay withholds the VERIFIED (`tests`).
+`issue168_moves.json`, read last, records the one pinned claim #168 moved, in both ports: `scope-shape-gnu-delete`
+("Only touches github and .github/workflows/." over a GNU diff that deletes `old.yml`). `main` read the deletion's
+`+++ /dev/null<TAB>1970-01-01 …` as a file named with its date, outside the prefixes, and its CONTRADICTED was false;
+it now reads a deletion and VERIFIES the claim, which is right. The overlay still withholds it (`shape`), the cost the
+rule has on this shape: the verdict stays UNCHECKABLE and the gate PASS, and `main`'s reading in the reason moves.
 
 ### Measured at this head
 

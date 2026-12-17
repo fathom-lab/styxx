@@ -49,12 +49,13 @@ RUNNER = r"""
 const fs = require("fs");
 const vm = require("vm");
 const [port, inp, out] = process.argv.slice(2);
-const P = vm.runInContext(fs.readFileSync(port, "utf8") + "\n;({gateDiffText, parseUnifiedDiff, _unquoted})", vm.createContext({}), { filename: port });
+const P = vm.runInContext(fs.readFileSync(port, "utf8") + "\n;({gateDiffText, parseUnifiedDiff, _unquoted, _headerText})", vm.createContext({}), { filename: port });
 const rec = g => ({ verdict: g.verdict, claims: g.claims.map(c => [c.kind, c.verdict, c.why]) });
 const res = JSON.parse(fs.readFileSync(inp, "utf8")).map(it => {
   const o = { id: it.id };
   try {
     if (it.written !== undefined) { o.path = P._unquoted(it.written); return o; }
+    if (it.header !== undefined) { o.text = P._headerText(it.header); return o; }   // #168's module reads this
     o.off = rec(P.gateDiffText(it.summary, it.diff));
     o.on = rec(P.gateDiffText(it.summary, it.diff, { strict: true }));
     o.keys = [...P.parseUnifiedDiff(it.diff).status.entries()];
