@@ -109,7 +109,9 @@ count in any script's digits (#206); `4f46cfdf…`, 54,335 chars, #220's, whose 
 (#179) and counted a `def` line in a Markdown file or a string beside a Python file (#178); `be4fb205…`, 59,747
 chars, the batch's, whose Python counterpart abstained on every tests claim beside a `def` line outside Python
 source; `eb2465a6…`, 59,765 chars, #238's, whose `only_touches` read no rename's old path and compared a prefix's
-`.` and `..` segments as text.
+`.` and `..` segments as text; `fe38f4b7…`, 64,919 chars, #174 and #175's, which read a path git wrote in quotes with
+its quotes and escapes (#169); `d48696a1…`, 66,039 chars, #169's, which compared no Python identifier under NFKC
+(#180) and carried no name table (#300).
 A bookmark that hashes to any of these is an old port; drag the new one. The panel text still names the 7.48.0 port; see *PATH-2a* below.)
 
 Whatever a browser holds under that bookmark either hashes to the first line (drop the
@@ -117,6 +119,11 @@ Whatever a browser holds under that bookmark either hashes to the first line (dr
 paths (#169), compares Python identifiers under NFKC (#180) and carries the name table (#300).
 Run `python web/gate/build_bookmarklet.py --check` to verify the build. The command rewrites
 `bookmarklet_src.js` before comparing the minified files, so the committed test runs it on a copy.
+
+The bytes named above are the build of the port as it stands with the name table: `bookmarklet_src.js`,
+`bookmarklet.min.js` and `bookmarklet.href.txt` are one port. The same terser 5.51.2 rebuilds `main`'s build after
+#169, `d48696a1…`, byte for byte from the sources at `df363b54`, and #294's 67,432-char build, `f0162bc4…`, from the
+sources at `c3bd78be`.
 
 `differential/` — the test. Read on. `differential/name_skew.py` moves the list of code points both ports carry
 (*The name table* below).
@@ -631,7 +638,7 @@ reads the same with `--strict` as without it, and where `main` raises the branch
   Python runs in both strict modes: 0 outside the relation, no raise. `main`'s parser reads 69,053 of the rebuilt
   diffs back as the folded listing, the harness's own check of its reconstruction.
 - The minified bookmarklet, loaded in a stub page, equals this port on 13,354 runs (the 6,677 committed inputs,
-  both strict modes; 2,900 carry an overlay reason; *measured at this head*, on this head's build, `0b0d5397…`) and
+  both strict modes; 2,900 carry an overlay reason; *measured at this head*, on this head's build, `6796b2bf…`) and
   on every pinned pair (*pinned*). An earlier build was measured on 14,308 runs, #161's 482 reproductions with the
   `tests_pass` sentence on every other one among them; that set was not run again here. The tenth pass
   measured its own build the same way on 20,000 runs.
