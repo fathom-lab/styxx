@@ -106,7 +106,9 @@ count in any script's digits (#206); `4f46cfdf…`, 54,335 chars, #220's, whose 
 (#179) and counted a `def` line in a Markdown file or a string beside a Python file (#178); `be4fb205…`, 59,747
 chars, the batch's, whose Python counterpart abstained on every tests claim beside a `def` line outside Python
 source; `eb2465a6…`, 59,765 chars, #238's, whose `only_touches` read no rename's old path and compared a prefix's
-`.` and `..` segments as text.
+`.` and `..` segments as text; `fe38f4b7…`, 64,919 chars, #174 and #175's, which read a path git wrote in quotes with
+its quotes and escapes (#169). The next build, `d48696a1…` (66,039 chars), read quoted paths but compared
+Python identifiers before NFKC normalization (#180).
 A bookmark that hashes to any of these is an old port; drag the new one. The panel text still names the 7.48.0 port; see *PATH-2a* below.)
 
 Whatever a browser holds under that bookmark either hashes to the first line (drop the
