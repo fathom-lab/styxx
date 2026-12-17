@@ -4,9 +4,10 @@
 the PATH-2a block cut out and the door hooks reverted -- the reconstruction -- asserted to hash to the reader pinned
 below (origin/main 1cde8b82's, then that file with the demo's CONTRADICTED label, fix/contradicted-not-lie, then that
 file with the record naming its instrument, identity phase 2, then that file with #205's reading, fix/diffgate-205-206,
-then that file with #179's and #178's reading, fix/diffgate-178-179, then #174's and #175's, then #169's) and to the
+then that file with #179's and #178's reading, fix/diffgate-178-179, then #174's and #175's, then #169's, then
+#168's) and to the
 port pinned below (1cde8b82's, then that file with #205's and #206's reading, then that file with #179's and #178's,
-then #174's and #175's, then #169's). Every differential in the
+then #174's and #175's, then #169's, then #168's). Every differential in the
 PATH-2a tests runs against that reconstruction, so the reference cannot drift from the reader the branch actually
 carries.
 """
@@ -75,8 +76,17 @@ FIXTURE = ROOT / "tests" / "fixtures" / "path2a_repros.json"
 # The trailing dot rule of #294's review moved both once more, outside the block: a symbol claim whose name ends in
 # U+00B7 or U+0387 is UNCHECKABLE where the name with and without that character get different verdicts. The block
 # did not move. (99fc4dee... and 85bdebc1... were the two with the name table alone.)
-MAIN_PY_SHA = "d081c69223d4d3dd46e1c0f1a53d2cb5032aa9d706b3bb93a55e90285f47432e"
-MAIN_JS_SHA = "d892b7fcb9cc8b42392cccc22eff2e4321ca41a922c159bef80a75d06dd0e53c"
+# d081c69223d4d3dd46e1c0f1a53d2cb5032aa9d706b3bb93a55e90285f47432e and
+# d892b7fcb9cc8b42392cccc22eff2e4321ca41a922c159bef80a75d06dd0e53c were those two. #168 then changed the reader and
+# main's port outside the block on reading paths: the path of a `---` or `+++` header ends at its tab; the block's
+# model of main's registrations reads the same header text, by main's own `_header_text`. So relation (A), the
+# lockstep and bar C run against the new main in both languages. The PATH-2a generators write such a header in their
+# `gnu` style, one style in eight, so figures the modules pin move with this change: measured again on CPython 3.12.3,
+# 3.13.18 and 3.14.6 with Node 24.13.0, one set on the three, and each module says what moved where it pins it. Both
+# readers also read a `+++ /dev/null` with no `---` line before it as parse_unified_diff_sides already did, where each
+# raised before (a GNU date after that header's tab had hidden the raise).
+MAIN_PY_SHA = "2684aeaf93e805a539033e998e9aaca1b2ea5a7fde730b65166aaec4af19d16e"
+MAIN_JS_SHA = "587696042e52726b46b14ce6fa4ef0145861a0a04b3044600bf02a7dadf0f14a"
 FUZZ_SHA = "2e80cd1d5a42e867d2a2581619976580a1f492820cbfc6d446618cbb8202b91f"      # corpus_fuzz.json, never committed
 
 _MARK = "=== PATH-2a abstain-only overlay: "
@@ -214,8 +224,10 @@ def main_port_path(tmp: Path) -> Path:
 
 # The moves files, in the order check_pairs.js and tests/test_port_is_current.py apply them: the overlay's moves of
 # main's pinned claims (PATH-2a), then the pinned claims main's line reading moved (#205, fix/diffgate-205-206), then
-# those moved by a rename's old path (#174) and by complete Python identifiers (#180).
-MOVES_FILES = ("path2a_moves.json", "issue205_moves.json", "issue174_moves.json", "issue180_moves.json")
+# those moved by a rename's old path (#174), by complete Python identifiers (#180) and by a header's path ended at its
+# tab (#168).
+MOVES_FILES = ("path2a_moves.json", "issue205_moves.json", "issue174_moves.json", "issue180_moves.json",
+               "issue168_moves.json")
 
 
 def moved_expect(name: str, pair: dict) -> dict:

@@ -571,6 +571,30 @@ def _side_path(written: str, prefix: str) -> str:
     return path[2:] if path.startswith(prefix) else path
 
 
+# #168: GNU diff, svn and hg end the path of a `---` or `+++` header with a tab and write a date or a note after it
+# (`--- a/src/x.py<TAB>2024-05-06 10:00:00.000000000 +0000`, `+++ db/q.sql<TAB>(working copy)`), and git writes a bare
+# tab after a path that holds a space. `main` kept the tab and what follows it in the file key, so no claim that names
+# the file found it and a count of `def` lines read no Python file. The path ends at the tab, as git's own reader of
+# these headers ends it (apply.c, TERM_TAB): for a path written in quotes, at a tab that follows the closing quote, so
+# a tab inside the quotes stays in the name; for any other, at the leftmost tab after the header's leading white space
+# (every code point strip() or the port's trim() removes there, so a header that opens with a tab is read as before).
+# A header with no such tab is returned as it is written. The port's _headerText is the same reading, unit by unit.
+_HEADER_LEAD = re.compile("[\t\n\x0b\x0c\r \x1c-\x1f\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]*")
+
+
+def _header_text(line: str) -> str:
+    """#168: what a `---` or `+++` line holds after its four-character marker, up to the tab that ends its path."""
+    h = line[4:]
+    a = _HEADER_LEAD.match(h).end()
+    if h.startswith('"', a):
+        q, n = a + 1, len(h)
+        while q < n and h[q] != '"':
+            q += 2 if h[q] == "\\" else 1
+        return h[:q + 1] if h.startswith("\t", q + 1) else h
+    t = h.find("\t", a)
+    return h if t < 0 else h[:t]
+
+
 def _header_paths(line: str) -> tuple[str, str]:
     """`diff --git a/X b/Y` -> (X, Y). Same-name headers split at the middle; the rest by regex."""
     body = line[len("diff --git "):]
@@ -643,10 +667,10 @@ def parse_unified_diff_sides(diff_text: str) -> dict:
             pending = _Pending(line)
             cur = None
         elif line.startswith("--- "):
-            old_path = line[4:].strip()
+            old_path = _header_text(line).strip()               # #168: the path ends at its tab
             cur = None
         elif line.startswith("+++ "):
-            new = line[4:].strip()
+            new = _header_text(line).strip()
             if new == "/dev/null":
                 raw = _side_path(old_path or "", "a/")      # #169: a quoted path, as the path it names
             else:
@@ -725,14 +749,16 @@ def _diff_sections(diff_text: str) -> list:
         if line.startswith("diff --git "):
             cur = None
         elif line.startswith("--- "):
-            old_path, old_header = line[4:].strip(), line[4:]
+            old_header = _header_text(line)             # #168: the path ends at its tab
+            old_path = old_header.strip()
             cur = None
         elif line.startswith("+++ "):
-            new = line[4:].strip()
-            if _edge_cut(line[4:]) == "/dev/null":      # not on strip(): the port's trim() removes another set
+            header = _header_text(line)
+            new = header.strip()
+            if _edge_cut(header) == "/dev/null":        # not on strip(): the port's trim() removes another set
                 raw = _section_path(old_header or "", old_path or "", "a/")
             else:
-                raw = _section_path(line[4:], new, "b/")
+                raw = _section_path(header, new, "b/")
             cur = (_norm(raw), [])
             out.append(cur)
         elif cur is not None and line.startswith("+") and not line.startswith("+++"):
@@ -922,14 +948,15 @@ def _seam_header(diff_text: str) -> str | None:
     seam, alike, old = None, False, None
     for line in _git_lines(diff_text):
         if line.startswith("--- "):
-            old = line[4:]
+            old = _header_text(line)                    # #168: the path ends at its tab
         elif line.startswith("+++ "):
-            k, core = _seam_edges(line[4:])
-            if k is not None and _edge_cut(line[4:]) == "/dev/null":    # one parse may read a deletion, one not
+            header = _header_text(line)
+            k, core = _seam_edges(header)
+            if k is not None and _edge_cut(header) == "/dev/null":      # one parse may read a deletion, one not
                 if old is not None and _seam_py(old, True):
                     seam = seam or k
                 continue
-            path, cut = (old, "a/") if k is None and core == "/dev/null" else (line[4:], "b/")
+            path, cut = (old, "a/") if k is None and core == "/dev/null" else (header, "b/")
             if path is None:
                 continue
             k, core = _seam_edges(path)
@@ -1590,11 +1617,11 @@ def parse_unified_diff(diff_text: str) -> tuple[dict[str, str], str]:
             flush()
             pending = _Pending(line)
         elif line.startswith("--- "):
-            old_path = line[4:].strip()
+            old_path = _header_text(line).strip()               # #168: the path ends at its tab
         elif line.startswith("+++ "):
-            new = line[4:].strip()
+            new = _header_text(line).strip()
             if new == "/dev/null":
-                status[_norm(_side_path(old_path, "a/"))] = "D"         # #169: a quoted path, as the path it names
+                status[_norm(_side_path(old_path or "", "a/"))] = "D"   # #169, #168: with no `---` line, as parse_unified_diff_sides
             elif old_path in ("/dev/null", None):
                 status[_norm(_side_path(new, "b/"))] = "A"
             else:
@@ -2151,7 +2178,7 @@ def _P2aFacts(diff_text: str, name_status: str | None = None, summary: str = "")
 # data and calls what it is given; code that reaches around its argument by reflection (a class reached by type(), a
 # function's __globals__, a frame) is not covered (NOTE_path2a_eleventh_pass_2026_10_05). DECIDE's copy is built from
 # the block's own slotted classes, so nothing of main's is reachable from it as data.
-# Everything outside this block is main's reader (sha256 d081c692..., LF: f457d2e4..., which is 4eb3d6f0..., 1cde8b82's
+# Everything outside this block is main's reader (sha256 2684aeaf..., LF: f457d2e4..., which is 4eb3d6f0..., 1cde8b82's
 # 9b620e00... with the demo's CONTRADICTED label, fix/contradicted-not-lie, plus the record naming its instrument,
 # identity phase 2; then #205, fix/diffgate-205-206, moved reading paths: every piece of git output is cut at git's
 # line ends, and the `def` counts and the compatibility reading abstain over a line holding a character of _READ_APART;
@@ -2166,8 +2193,9 @@ def _P2aFacts(diff_text: str, name_status: str | None = None, summary: str = "")
 # as git resolves a pathspec, 6944190c...; then fetch_pr's token sent as an unredirected header and its redirects kept
 # to the API's origin, fix/diffgate-token-redirect, outside any reading path, 62273430...; then #169 moved reading
 # paths at both doors: a path git wrote in quotes is read as the path it names; then #180 added NFKC identifier
-# comparisons; then the name table both readers carry (#300), and the trailing dot rule of #294's review). The two
-# doors call
+# comparisons; then the name table both readers carry (#300), and the trailing dot rule of #294's review,
+# d081c692...; then #168 moved reading paths at the raw door: the path of a `---` or `+++` header ends at its tab).
+# The two doors call
 # `_p2a_abstain` on the gate main's `_gate` returns. The overlay reads each DECIDED claim once more and turns it
 # UNCHECKABLE, with a reason that names the verdict it withholds, the defect and main's own reason verbatim, only
 # where #97, #121 or #101 can have made it wrong:
@@ -2406,11 +2434,11 @@ def _p2a_regs_raw(lines: list) -> list:
             flush()
             pending = _Pending(line)
         elif line.startswith("--- "):
-            old_path = line[4:].strip(_P2A_PY_SPACE)
+            old_path = _header_text(line).strip(_P2A_PY_SPACE)      # #168, as main's
         elif line.startswith("+++ "):
-            new = line[4:].strip(_P2A_PY_SPACE)
+            new = _header_text(line).strip(_P2A_PY_SPACE)
             if new == "/dev/null":
-                regs.append((_side_path(old_path, "a/"), "D", "+"))     # #169: main's reading of a quoted path
+                regs.append((_side_path(old_path or "", "a/"), "D", "+"))   # #169, #168: main's reading
             elif old_path in ("/dev/null", None):
                 regs.append((_side_path(new, "b/"), "A", "+"))
             else:
@@ -3786,7 +3814,7 @@ _P2A_CHECKERS = frozenset({"selfcheck_p2a_asks_no_runtime", "_p2a_regex_problems
 _P2A_NAMES_OK = frozenset({"len", "set", "list", "dict", "tuple", "frozenset", "any", "all", "min", "max",
                            "enumerate", "zip", "range", "bool", "isinstance", "str", "Exception", "chr",
                            "re", "_Pending", "PATH1_EXTENSIONS", "_PATH_KINDS", "DiffGate",
-                           "_unquoted", "_side_path"})
+                           "_unquoted", "_side_path", "_header_text"})
 # ... and read only these attributes: the str, list, dict and set methods the block calls (none reads a Unicode
 # table: every strip and split carries its characters), the regex methods, and the fields of the record, of main's
 # _Pending and of the facts object. A dunder, `__getattribute__` or any method not listed is refused.

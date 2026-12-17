@@ -442,11 +442,11 @@ CASES_SECTIONS = [
 #   the `def test_s` inside the string is read as source, a wrong VERIFIED, as on main;
 # - the tail rule removes any trailing code point from U+007F up, so `tests/test_a.py<U+00E9>` is read as Python source
 #   and main's count stands there, as on main;
-# - #168's header misread carries into the path test: a GNU or svn header carrying a timestamp is read as not .py, so
-#   a true count over a `def test_` there beside a plain .py file reads UNCHECKABLE (#178), where main read VERIFIED.
-#   #169's did too, for a path git quotes under its default core.quotePath (any name outside ASCII), until #169 was
-#   repaired: the quoted path is read as the path it names, a .py file, and the true count reads VERIFIED again. The
-#   case keeps the name it was pinned under.
+# - #168's header misread carried into the path test: a GNU or svn header carrying a timestamp was read as not .py,
+#   so a true count over a `def test_` there beside a plain .py file read UNCHECKABLE (#178), where main read VERIFIED.
+#   #169's did too, for a path git quotes under its default core.quotePath (any name outside ASCII). Both are repaired:
+#   the quoted path is read as the path it names (#169) and the header's path ends at its tab (#168), each a .py file,
+#   and the true count reads VERIFIED again. The two cases keep the names they were pinned under.
 MIXED = ["S = '''", '"""', "def test_s():", "'''"]
 RESIDUAL_MIXED_QUOTES = _case("residual-mixed-quotes", "Added 1 test. Added function test_s.",
                               _new_file("tests/test_s.py", MIXED), {"tests/test_s.py": (None, _text(MIXED))},
@@ -466,7 +466,7 @@ RESIDUAL_SVN_TIMESTAMP = _case(
     "residual-svn-timestamp-168", "Added 2 tests.",
     "Index: x.py\n===================================================================\n--- x.py\t(revision 1)\n"
     "+++ x.py\t(working copy)\n@@ -0,0 +1,1 @@\n+def test_x(): pass\n"
-    + _new_file("tests/test_n.py", ["def test_n(): pass"]), None, [("tests", 2)], [_t178(1, 2, 2)])
+    + _new_file("tests/test_n.py", ["def test_n(): pass"]), None, [("tests", 2)], [_tests(2, 2)])
 # Named residual of #178's parity (review 2 of fix batch 1), pinned as it reads, at both doors, both ports alike: the
 # parity is taken over a section's added lines, so an added line holding one end of a string whose other end is a
 # context line turns it for the rest of the section. An edited docstring closing line (`    Longer text, edited."""`,
@@ -877,8 +877,9 @@ def test_178_the_sections_a_key_would_merge(tmp_path):
 
 
 def test_178_named_residuals_of_the_parity_and_the_path(tmp_path):
-    """Mixed triple quotes, a tail from U+007F up, an svn timestamp (#168) and an edited docstring line that turns
-    the parity: pinned as read. The quoted path (#169) is no residual since #169's repair, and is pinned VERIFIED."""
+    """Mixed triple quotes, a tail from U+007F up and an edited docstring line that turns the parity: pinned as read.
+    The quoted path (#169) and the svn timestamp (#168) are no residuals since their repairs, and are pinned
+    VERIFIED."""
     assert _problems(N, RESIDUALS_178) == []
     got = _port(RESIDUALS_178, tmp_path)
     assert _port_problems(RESIDUALS_178, got) == []
@@ -1131,7 +1132,7 @@ PY_PLANTS = {
         'sections=_diff_sections(diff_text or "")',
         'sections=[(p, a) for p, (a, _r) in parse_unified_diff_sides(diff_text or "").items()]',
         "def gate_diff_text(", CASES_SECTIONS),
-    "#178: /dev/null read after strip()": ('if _edge_cut(line[4:]) == "/dev/null":', 'if new == "/dev/null":',
+    "#178: /dev/null read after strip()": ('if _edge_cut(header) == "/dev/null":', 'if new == "/dev/null":',
                                            "def _diff_sections(", CASES_DEVNULL + CASES_DEVNULL_EDGE),
     "#205: the seam dropped from the count": ("elif (seam := _seam_tests((added_blob, sides_blob))):", "elif False:",
                                               "def _gate(", CASES_SEAM_TESTS),
@@ -1175,7 +1176,7 @@ JS_PLANTS = {
     "#178: the parity per key, not per section": ("const sections = _diffSections(diffText);",
                                                   "const sections = [...sides].map(([p, [a]]) => [p, a]);",
                                                   CASES_SECTIONS),
-    "#178: /dev/null read after trim()": ('if (_edgeCut(line.slice(4)) === "/dev/null")', 'if (nw === "/dev/null")',
+    "#178: /dev/null read after trim()": ('if (_edgeCut(header) === "/dev/null")', 'if (nw === "/dev/null")',
                                           CASES_DEVNULL + CASES_DEVNULL_EDGE),
     "#205: the seam dropped from the count": ("} else if (_seamTests([addedBlob, sidesBlob]) !== null) {",
                                               "} else if (false) {", CASES_SEAM_TESTS),

@@ -25,7 +25,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-PINNED = "b6315004c6c3468e1e493f1f89c6c8d3e54dc52957ee9cf2902ba7e7d9702ecc"  # NFKC identifiers (#180), the name table both ports carry, quoted paths (#169) and the PATH-2c git reader.
+PINNED = "1936bf08068f4c63a22c67e3f72769350623fca4981d18adb6d35f758de5bebf"  # NFKC identifiers (#180), the name table both ports carry, quoted paths (#169), a header's path ended at its tab (#168) and the PATH-2c git reader.
+# #168 moved reading paths in both files at once: the path of a `---` or `+++` header ends at its tab, where GNU diff,
+# svn and hg write a date or a note after it, so the differential compares the new reading on both sides.
 # #174 and #175 (fix/diffgate-174-175) moved reading paths in both files at once: `only_touches` reads a rename's old
 # path beside the status keys and abstains where only it lies outside the prefixes, and resolves a prefix's `.` and
 # `..` segments as git resolves a pathspec, so the differential compares the new reading on both sides.
