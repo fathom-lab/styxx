@@ -90,8 +90,8 @@ and the never-read count to the page.
 `terser -c -m --format ascii_only`, writes `bookmarklet.min.js` and `bookmarklet.href.txt`.
 `--check` rebuilds and compares against the committed files. The shipped bookmarklet is
 
-    bookmarklet.min.js    sha256 fe38f4b71b922a02d7aac270c08abd4521f136f9daf86236b77d8aaf27f13457   64,919 chars
-    bookmarklet.href.txt  sha256 9da2e2ced16fa36e07c8d06dd0f2b59406f12ca88ac99dea24622d150fbeccd1   64,930 chars
+    bookmarklet.min.js    sha256 d48696a14b21c058784fc8e1ec6962f1e808e5cea0b1aa47071e109319d4161c   66,039 chars
+    bookmarklet.href.txt  sha256 2a9235982b792aea259bbb75b41fc7866c876342cb92305f987a2d58c035854f   66,050 chars
 
 (Earlier builds: `b04d14dc…`, 11,437 chars, from the 7.47.0 file — accuses outside Python;
 `9ea8f572…`, 17,686 chars, the BC-2 + COMPAT-1 re-cut — cannot see a binary file;
@@ -106,7 +106,8 @@ count in any script's digits (#206); `4f46cfdf…`, 54,335 chars, #220's, whose 
 (#179) and counted a `def` line in a Markdown file or a string beside a Python file (#178); `be4fb205…`, 59,747
 chars, the batch's, whose Python counterpart abstained on every tests claim beside a `def` line outside Python
 source; `eb2465a6…`, 59,765 chars, #238's, whose `only_touches` read no rename's old path and compared a prefix's
-`.` and `..` segments as text.
+`.` and `..` segments as text; `fe38f4b7…`, 64,919 chars, #174 and #175's, which read a path git wrote in quotes with
+its quotes and escapes (#169).
 A bookmark that hashes to any of these is an old port; drag the new one. The panel text still names the 7.48.0 port; see *PATH-2a* below.)
 
 Whatever a browser holds under that bookmark either hashes to the first line (drop the
@@ -115,11 +116,10 @@ Whatever a browser holds under that bookmark either hashes to the first line (dr
 text and is not edited here, names terser 5.51.2: the version that built `main`'s bookmarklet. Its `--check` writes
 `bookmarklet_src.js` before it compares, so run it on a copy; the committed test does.)
 
-The bytes named above were built before #169 and that change does not rebuild them: `bookmarklet_src.js` is the
-port as it stands, and `bookmarklet.min.js` and `bookmarklet.href.txt` are the build of the port before it. So the
-bookmarklet still reads a path git wrote in quotes with its quotes and escapes, as `main` did, and
-`build_bookmarklet.py --check` prints DIFFERS until the two files are rebuilt with terser. On a diff that holds no
-quoted path the two builds read alike.
+The bytes named above are the build of the port as it stands after #169: `bookmarklet_src.js`, `bookmarklet.min.js`
+and `bookmarklet.href.txt` are one port, the bookmarklet reads a path git wrote in quotes as the path it names, and
+`build_bookmarklet.py --check` prints matches. The same terser 5.46.0 rebuilds the build before it, `fe38f4b7…`, byte
+for byte from the sources at `42c4312f`.
 
 `differential/` — the test. Read on.
 
