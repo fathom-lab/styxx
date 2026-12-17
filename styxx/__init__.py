@@ -478,6 +478,7 @@ from .meaning_integrity import (  # 7.11.0: machine-side meaning-integrity monit
     meaning_agreement,  # 7.12.0: reference-free cross-model meaning comparison (migration/distillation/quant QA)
 )
 from . import meaning_diff  # noqa: F401  # 7.15.0: the meaning-regression instrument (norm-equalized agreement + verdict + named divergent concepts + reliability flag); call styxx.meaning_diff.meaning_diff(a, b)
+from .matched_meaning import matched_agreement  # nearest-word picks in common inside matched pools, beside simple baselines that see only spelling, length and frequency
 from . import mind  # noqa: F401  # 7.15.0: the certified mind profile (conduct-under-pressure + meaning-geometry citizenship); call styxx.mind.mind_certificate(subject, axes). README headlines styxx.mind, so it must resolve as an attribute.
 
 # 7.4.2: install-time diagnostic accessible programmatically (the
@@ -771,6 +772,7 @@ __all__ = [
     # door (the @profile decorator, watch, the measurement layer) instead of
     # landing a new user only on the deeper instrument/crypto exports below.
     "profile", "watch", "preflight", "recover_posture", "run_doctor",
+    "matched_agreement",
     "meaning_diff", "mind",  # 7.15.0 measurement layer (submodules: styxx.meaning_diff.meaning_diff, styxx.mind.mind_certificate)
 
     # 7.1.0: cognometric reward (cogn-RLHF)

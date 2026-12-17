@@ -1,0 +1,1146 @@
+{
+ "styxx": "8.1.0 and the change that came with this file",
+ "words": 433,
+ "readings": {"A": "word alone", "B": "start token in front", "C": "\"The word is\" in front"},
+ "part_1_copies_of_itself": {
+  "GPT-2 | word alone": {
+   "one_direction_share": 0.8781,
+   "nearly all words scrambled": {
+    "moved": 0.993,
+    "meaning_diff": {"agreement": 0.9404, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9435},
+    "norm_equalized=False": {"agreement": 0.9174, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9172},
+    "meaning_diff_templates": {"agreement": 0.8034, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.802}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.9752, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9447},
+    "norm_equalized=False": {"agreement": 0.9807, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9189},
+    "meaning_diff_templates": {"agreement": 0.9394, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8033}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9436},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.918},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8043}
+   }
+  },
+  "DistilGPT-2 | word alone": {
+   "one_direction_share": 0.8467,
+   "nearly all words scrambled": {
+    "moved": 0.993,
+    "meaning_diff": {"agreement": 0.9587, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9574},
+    "norm_equalized=False": {"agreement": 0.9442, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9473},
+    "meaning_diff_templates": {"agreement": 0.9544, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9516}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.9858, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9565},
+    "norm_equalized=False": {"agreement": 0.9864, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9453},
+    "meaning_diff_templates": {"agreement": 0.9889, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9515}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9571},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9459},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9516}
+   }
+  },
+  "Pythia-160m | word alone": {
+   "one_direction_share": 0.0653,
+   "nearly all words scrambled": {
+    "moved": 0.991,
+    "meaning_diff": {"agreement": 0.0509, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0543},
+    "norm_equalized=False": {"agreement": 0.3648, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.3805},
+    "meaning_diff_templates": {"agreement": 0.3588, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.3745}
+   },
+   "a quarter scrambled": {
+    "moved": 0.231,
+    "meaning_diff": {"agreement": 0.6328, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0548},
+    "norm_equalized=False": {"agreement": 0.856, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.3893},
+    "meaning_diff_templates": {"agreement": 0.8548, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.3834}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0546},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.3918},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.386}
+   }
+  },
+  "Pythia-410m | word alone": {
+   "one_direction_share": 0.1047,
+   "nearly all words scrambled": {
+    "moved": 0.991,
+    "meaning_diff": {"agreement": 0.1742, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.1723},
+    "norm_equalized=False": {"agreement": 0.212, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.2945},
+    "meaning_diff_templates": {"agreement": 0.2446, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.3048}
+   },
+   "a quarter scrambled": {
+    "moved": 0.231,
+    "meaning_diff": {"agreement": 0.7047, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.1718},
+    "norm_equalized=False": {"agreement": 0.7919, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.2804},
+    "meaning_diff_templates": {"agreement": 0.7751, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.2886}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.1718},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.2819},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.2912}
+   }
+  },
+  "Qwen2.5-0.5B | word alone": {
+   "one_direction_share": 0.1375,
+   "nearly all words scrambled": {
+    "moved": 0.986,
+    "meaning_diff": {"agreement": 0.0509, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.054},
+    "norm_equalized=False": {"agreement": 0.272, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.2647},
+    "meaning_diff_templates": {"agreement": 0.2098, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.1908}
+   },
+   "a quarter scrambled": {
+    "moved": 0.238,
+    "meaning_diff": {"agreement": 0.6242, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0526},
+    "norm_equalized=False": {"agreement": 0.7956, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.2628},
+    "meaning_diff_templates": {"agreement": 0.7896, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.1883}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0538},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.2592},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.1817}
+   }
+  },
+  "BLOOM-560m | word alone": {
+   "one_direction_share": 0.431,
+   "nearly all words scrambled": {
+    "moved": 0.984,
+    "meaning_diff": {"agreement": 0.0044, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0075},
+    "norm_equalized=False": {"agreement": 0.0, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.018},
+    "meaning_diff_templates": {"agreement": 0.0, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0213}
+   },
+   "a quarter scrambled": {
+    "moved": 0.238,
+    "meaning_diff": {"agreement": 0.585, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0072},
+    "norm_equalized=False": {"agreement": 0.5954, "verdict": "DRIFTED", "reliable": false, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.006},
+    "meaning_diff_templates": {"agreement": 0.5513, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0046}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0094},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0061},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0048}
+   }
+  },
+  "GPT-2 | word alone, standardized": {
+   "one_direction_share": 0.1765,
+   "nearly all words scrambled": {
+    "moved": 0.993,
+    "meaning_diff": {"agreement": 0.8263, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8262},
+    "norm_equalized=False": {"agreement": 0.7339, "verdict": "DRIFTED", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.74},
+    "meaning_diff_templates": {"agreement": 0.8263, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8262}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.935, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8263},
+    "norm_equalized=False": {"agreement": 0.9115, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.7419},
+    "meaning_diff_templates": {"agreement": 0.935, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8263}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8264},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.739},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8264}
+   }
+  },
+  "DistilGPT-2 | word alone, standardized": {
+   "one_direction_share": 0.3394,
+   "nearly all words scrambled": {
+    "moved": 0.993,
+    "meaning_diff": {"agreement": 0.9631, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9634},
+    "norm_equalized=False": {"agreement": 0.8506, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8521},
+    "meaning_diff_templates": {"agreement": 0.9631, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9634}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.987, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9633},
+    "norm_equalized=False": {"agreement": 0.9485, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8506},
+    "meaning_diff_templates": {"agreement": 0.987, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9633}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9632},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8491},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9632}
+   }
+  },
+  "Pythia-160m | word alone, standardized": {
+   "one_direction_share": 0.0527,
+   "nearly all words scrambled": {
+    "moved": 0.991,
+    "meaning_diff": {"agreement": 0.0599, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.063},
+    "norm_equalized=False": {"agreement": 0.3591, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.3779},
+    "meaning_diff_templates": {"agreement": 0.0599, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.063}
+   },
+   "a quarter scrambled": {
+    "moved": 0.231,
+    "meaning_diff": {"agreement": 0.6482, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0635},
+    "norm_equalized=False": {"agreement": 0.8657, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.3834},
+    "meaning_diff_templates": {"agreement": 0.6482, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0635}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0636},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.3868},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0636}
+   }
+  },
+  "Pythia-410m | word alone, standardized": {
+   "one_direction_share": 0.0662,
+   "nearly all words scrambled": {
+    "moved": 0.991,
+    "meaning_diff": {"agreement": 0.194, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.1945},
+    "norm_equalized=False": {"agreement": 0.1988, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.2863},
+    "meaning_diff_templates": {"agreement": 0.194, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.1945}
+   },
+   "a quarter scrambled": {
+    "moved": 0.231,
+    "meaning_diff": {"agreement": 0.7047, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.195},
+    "norm_equalized=False": {"agreement": 0.8382, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.2706},
+    "meaning_diff_templates": {"agreement": 0.7047, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.195}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.1951},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.271},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.1951}
+   }
+  },
+  "Qwen2.5-0.5B | word alone, standardized": {
+   "one_direction_share": 0.0523,
+   "nearly all words scrambled": {
+    "moved": 0.986,
+    "meaning_diff": {"agreement": 0.0687, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0754},
+    "norm_equalized=False": {"agreement": 0.1792, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.2371},
+    "meaning_diff_templates": {"agreement": 0.0687, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0754}
+   },
+   "a quarter scrambled": {
+    "moved": 0.238,
+    "meaning_diff": {"agreement": 0.6248, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.075},
+    "norm_equalized=False": {"agreement": 0.7895, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.237},
+    "meaning_diff_templates": {"agreement": 0.6248, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.075}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0754},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.2338},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0754}
+   }
+  },
+  "BLOOM-560m | word alone, standardized": {
+   "one_direction_share": 0.0653,
+   "nearly all words scrambled": {
+    "moved": 0.984,
+    "meaning_diff": {"agreement": 0.1437, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.1449},
+    "norm_equalized=False": {"agreement": 0.0036, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0552},
+    "meaning_diff_templates": {"agreement": 0.1437, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.1449}
+   },
+   "a quarter scrambled": {
+    "moved": 0.238,
+    "meaning_diff": {"agreement": 0.6424, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.1461},
+    "norm_equalized=False": {"agreement": 0.7391, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.062},
+    "meaning_diff_templates": {"agreement": 0.6424, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.1461}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.1471},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0597},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.1471}
+   }
+  },
+  "GPT-2 | start token in front": {
+   "one_direction_share": 0.3825,
+   "nearly all words scrambled": {
+    "moved": 0.993,
+    "meaning_diff": {"agreement": 0.0253, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.026},
+    "norm_equalized=False": {"agreement": 0.0236, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0513},
+    "meaning_diff_templates": {"agreement": 0.0812, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.1046}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.62, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0264},
+    "norm_equalized=False": {"agreement": 0.7373, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0617},
+    "meaning_diff_templates": {"agreement": 0.7033, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.1124}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0255},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0575},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.1071}
+   }
+  },
+  "DistilGPT-2 | start token in front": {
+   "one_direction_share": 0.2698,
+   "nearly all words scrambled": {
+    "moved": 0.993,
+    "meaning_diff": {"agreement": 0.0494, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0607},
+    "norm_equalized=False": {"agreement": 0.1988, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.1942},
+    "meaning_diff_templates": {"agreement": 0.2009, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.1867}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.6718, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0526},
+    "norm_equalized=False": {"agreement": 0.7856, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.1952},
+    "meaning_diff_templates": {"agreement": 0.7738, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.1862}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0519},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.1906},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.1844}
+   }
+  },
+  "Pythia-160m | start token in front": {
+   "one_direction_share": 0.0563,
+   "nearly all words scrambled": {
+    "moved": 0.991,
+    "meaning_diff": {"agreement": 0.0465, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.042},
+    "norm_equalized=False": {"agreement": 0.1475, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.2594},
+    "meaning_diff_templates": {"agreement": 0.1368, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.2499}
+   },
+   "a quarter scrambled": {
+    "moved": 0.231,
+    "meaning_diff": {"agreement": 0.6409, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0454},
+    "norm_equalized=False": {"agreement": 0.8788, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.256},
+    "meaning_diff_templates": {"agreement": 0.8776, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.2466}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0455},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.2508},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.2413}
+   }
+  },
+  "Pythia-410m | start token in front": {
+   "one_direction_share": 0.086,
+   "nearly all words scrambled": {
+    "moved": 0.991,
+    "meaning_diff": {"agreement": 0.0691, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0686},
+    "norm_equalized=False": {"agreement": 0.4994, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.4947},
+    "meaning_diff_templates": {"agreement": 0.2656, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.2464}
+   },
+   "a quarter scrambled": {
+    "moved": 0.231,
+    "meaning_diff": {"agreement": 0.6644, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.069},
+    "norm_equalized=False": {"agreement": 0.8844, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.4998},
+    "meaning_diff_templates": {"agreement": 0.8257, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.2536}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0698},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.5046},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.2594}
+   }
+  },
+  "Qwen2.5-0.5B | start token in front": {
+   "one_direction_share": 0.1771,
+   "nearly all words scrambled": {
+    "moved": 0.986,
+    "meaning_diff": {"agreement": 0.0224, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0243},
+    "norm_equalized=False": {"agreement": 0.2203, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.2552},
+    "meaning_diff_templates": {"agreement": 0.0906, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.131}
+   },
+   "a quarter scrambled": {
+    "moved": 0.238,
+    "meaning_diff": {"agreement": 0.607, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0225},
+    "norm_equalized=False": {"agreement": 0.7932, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.2589},
+    "meaning_diff_templates": {"agreement": 0.7908, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.1305}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0238},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.2572},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.129}
+   }
+  },
+  "BLOOM-560m | start token in front": {
+   "one_direction_share": 0.489,
+   "nearly all words scrambled": {
+    "moved": 0.984,
+    "meaning_diff": {"agreement": 0.0017, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0033},
+    "norm_equalized=False": {"agreement": 0.0, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0441},
+    "meaning_diff_templates": {"agreement": 0.0, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0453}
+   },
+   "a quarter scrambled": {
+    "moved": 0.238,
+    "meaning_diff": {"agreement": 0.647, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0038},
+    "norm_equalized=False": {"agreement": 0.6005, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0303},
+    "meaning_diff_templates": {"agreement": 0.5771, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0218}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0045},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0308},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0223}
+   }
+  },
+  "GPT-2 | start token in front, standardized": {
+   "one_direction_share": 0.0434,
+   "nearly all words scrambled": {
+    "moved": 0.993,
+    "meaning_diff": {"agreement": 0.0733, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0788},
+    "norm_equalized=False": {"agreement": 0.5285, "verdict": "DRIFTED", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.5121},
+    "meaning_diff_templates": {"agreement": 0.0733, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0788}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.6191, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0777},
+    "norm_equalized=False": {"agreement": 0.848, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.5081},
+    "meaning_diff_templates": {"agreement": 0.6191, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0777}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0783},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.507},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0783}
+   }
+  },
+  "DistilGPT-2 | start token in front, standardized": {
+   "one_direction_share": 0.0501,
+   "nearly all words scrambled": {
+    "moved": 0.993,
+    "meaning_diff": {"agreement": 0.087, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0966},
+    "norm_equalized=False": {"agreement": 0.5541, "verdict": "DRIFTED", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.5451},
+    "meaning_diff_templates": {"agreement": 0.087, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0966}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.6197, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0955},
+    "norm_equalized=False": {"agreement": 0.831, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.5502},
+    "meaning_diff_templates": {"agreement": 0.6197, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0955}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.095},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.5455},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.095}
+   }
+  },
+  "Pythia-160m | start token in front, standardized": {
+   "one_direction_share": 0.0501,
+   "nearly all words scrambled": {
+    "moved": 0.991,
+    "meaning_diff": {"agreement": 0.0388, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0361},
+    "norm_equalized=False": {"agreement": 0.1436, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.2553},
+    "meaning_diff_templates": {"agreement": 0.0388, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0361}
+   },
+   "a quarter scrambled": {
+    "moved": 0.231,
+    "meaning_diff": {"agreement": 0.6371, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0387},
+    "norm_equalized=False": {"agreement": 0.8769, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.2521},
+    "meaning_diff_templates": {"agreement": 0.6371, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0387}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.039},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.2467},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.039}
+   }
+  },
+  "Pythia-410m | start token in front, standardized": {
+   "one_direction_share": 0.0523,
+   "nearly all words scrambled": {
+    "moved": 0.991,
+    "meaning_diff": {"agreement": 0.0511, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0521},
+    "norm_equalized=False": {"agreement": 0.5159, "verdict": "DRIFTED", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.5122},
+    "meaning_diff_templates": {"agreement": 0.0511, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0521}
+   },
+   "a quarter scrambled": {
+    "moved": 0.231,
+    "meaning_diff": {"agreement": 0.6405, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0522},
+    "norm_equalized=False": {"agreement": 0.8984, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.5181},
+    "meaning_diff_templates": {"agreement": 0.6405, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0522}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0529},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.5228},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0529}
+   }
+  },
+  "Qwen2.5-0.5B | start token in front, standardized": {
+   "one_direction_share": 0.0481,
+   "nearly all words scrambled": {
+    "moved": 0.986,
+    "meaning_diff": {"agreement": 0.0179, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0225},
+    "norm_equalized=False": {"agreement": 0.3517, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.4038},
+    "meaning_diff_templates": {"agreement": 0.0179, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0225}
+   },
+   "a quarter scrambled": {
+    "moved": 0.238,
+    "meaning_diff": {"agreement": 0.6024, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0204},
+    "norm_equalized=False": {"agreement": 0.8289, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.3932},
+    "meaning_diff_templates": {"agreement": 0.6024, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0204}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0218},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.3908},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0218}
+   }
+  },
+  "BLOOM-560m | start token in front, standardized": {
+   "one_direction_share": 0.0486,
+   "nearly all words scrambled": {
+    "moved": 0.984,
+    "meaning_diff": {"agreement": 0.0334, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0355},
+    "norm_equalized=False": {"agreement": 0.3648, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.4079},
+    "meaning_diff_templates": {"agreement": 0.0334, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0355}
+   },
+   "a quarter scrambled": {
+    "moved": 0.238,
+    "meaning_diff": {"agreement": 0.6146, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0366},
+    "norm_equalized=False": {"agreement": 0.8345, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.4104},
+    "meaning_diff_templates": {"agreement": 0.6146, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0366}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0367},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.4166},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0367}
+   }
+  },
+  "GPT-2 | \"The word is\" in front": {
+   "one_direction_share": 0.3268,
+   "nearly all words scrambled": {
+    "moved": 0.988,
+    "meaning_diff": {"agreement": 0.0046, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0101},
+    "norm_equalized=False": {"agreement": 0.0, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0098},
+    "meaning_diff_templates": {"agreement": 0.0159, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0229}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.55, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0109},
+    "norm_equalized=False": {"agreement": 0.7516, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0233},
+    "meaning_diff_templates": {"agreement": 0.7365, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0246}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0117},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0244},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0236}
+   }
+  },
+  "DistilGPT-2 | \"The word is\" in front": {
+   "one_direction_share": 0.267,
+   "nearly all words scrambled": {
+    "moved": 0.988,
+    "meaning_diff": {"agreement": 0.0129, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0175},
+    "norm_equalized=False": {"agreement": 0.0, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0119},
+    "meaning_diff_templates": {"agreement": 0.0512, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0212}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.562, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0193},
+    "norm_equalized=False": {"agreement": 0.7512, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0257},
+    "meaning_diff_templates": {"agreement": 0.6929, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0191}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0207},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.029},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.021}
+   }
+  },
+  "Pythia-160m | \"The word is\" in front": {
+   "one_direction_share": 0.0944,
+   "nearly all words scrambled": {
+    "moved": 0.993,
+    "meaning_diff": {"agreement": 0.064, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0712},
+    "norm_equalized=False": {"agreement": 0.0072, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0205},
+    "meaning_diff_templates": {"agreement": 0.0074, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0205}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.625, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0683},
+    "norm_equalized=False": {"agreement": 0.8345, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0182},
+    "meaning_diff_templates": {"agreement": 0.8343, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0183}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0688},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0109},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.011}
+   }
+  },
+  "Pythia-410m | \"The word is\" in front": {
+   "one_direction_share": 0.1086,
+   "nearly all words scrambled": {
+    "moved": 0.993,
+    "meaning_diff": {"agreement": 0.0616, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0705},
+    "norm_equalized=False": {"agreement": 0.1245, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.1426},
+    "meaning_diff_templates": {"agreement": 0.0172, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0323}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.6378, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0697},
+    "norm_equalized=False": {"agreement": 0.7458, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.14},
+    "meaning_diff_templates": {"agreement": 0.7201, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0303}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0711},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.1313},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0242}
+   }
+  },
+  "Qwen2.5-0.5B | \"The word is\" in front": {
+   "one_direction_share": 0.1777,
+   "nearly all words scrambled": {
+    "moved": 0.998,
+    "meaning_diff": {"agreement": 0.0534, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0437},
+    "norm_equalized=False": {"agreement": 0.1051, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0228},
+    "meaning_diff_templates": {"agreement": 0.0932, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.014}
+   },
+   "a quarter scrambled": {
+    "moved": 0.238,
+    "meaning_diff": {"agreement": 0.6629, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0461},
+    "norm_equalized=False": {"agreement": 0.7546, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0313},
+    "meaning_diff_templates": {"agreement": 0.7562, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0213}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0451},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0221},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0139}
+   }
+  },
+  "BLOOM-560m | \"The word is\" in front": {
+   "one_direction_share": 0.1879,
+   "nearly all words scrambled": {
+    "moved": 0.982,
+    "meaning_diff": {"agreement": 0.055, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0518},
+    "norm_equalized=False": {"agreement": 0.026, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0167},
+    "meaning_diff_templates": {"agreement": 0.0308, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0227}
+   },
+   "a quarter scrambled": {
+    "moved": 0.236,
+    "meaning_diff": {"agreement": 0.6328, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0548},
+    "norm_equalized=False": {"agreement": 0.8592, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0337},
+    "meaning_diff_templates": {"agreement": 0.8225, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.028}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0532},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0286},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0221}
+   }
+  },
+  "GPT-2 | \"The word is\" in front, standardized": {
+   "one_direction_share": 0.054,
+   "nearly all words scrambled": {
+    "moved": 0.988,
+    "meaning_diff": {"agreement": 0.0551, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0505},
+    "norm_equalized=False": {"agreement": 0.1836, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.2018},
+    "meaning_diff_templates": {"agreement": 0.0551, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0505}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.5958, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0518},
+    "norm_equalized=False": {"agreement": 0.7976, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.1985},
+    "meaning_diff_templates": {"agreement": 0.5958, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0518}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0521},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.196},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0521}
+   }
+  },
+  "DistilGPT-2 | \"The word is\" in front, standardized": {
+   "one_direction_share": 0.0598,
+   "nearly all words scrambled": {
+    "moved": 0.988,
+    "meaning_diff": {"agreement": 0.0488, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0477},
+    "norm_equalized=False": {"agreement": 0.0866, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0931},
+    "meaning_diff_templates": {"agreement": 0.0488, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0477}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.5987, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0485},
+    "norm_equalized=False": {"agreement": 0.7864, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0982},
+    "meaning_diff_templates": {"agreement": 0.5987, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0485}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0488},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0952},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0488}
+   }
+  },
+  "Pythia-160m | \"The word is\" in front, standardized": {
+   "one_direction_share": 0.0731,
+   "nearly all words scrambled": {
+    "moved": 0.993,
+    "meaning_diff": {"agreement": 0.0506, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0564},
+    "norm_equalized=False": {"agreement": 0.0078, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0202},
+    "meaning_diff_templates": {"agreement": 0.0506, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0564}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.6058, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0545},
+    "norm_equalized=False": {"agreement": 0.8254, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.019},
+    "meaning_diff_templates": {"agreement": 0.6058, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0545}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.055},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.011},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.055}
+   }
+  },
+  "Pythia-410m | \"The word is\" in front, standardized": {
+   "one_direction_share": 0.0673,
+   "nearly all words scrambled": {
+    "moved": 0.993,
+    "meaning_diff": {"agreement": 0.0465, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0557},
+    "norm_equalized=False": {"agreement": 0.1798, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.1989},
+    "meaning_diff_templates": {"agreement": 0.0465, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0557}
+   },
+   "a quarter scrambled": {
+    "moved": 0.242,
+    "meaning_diff": {"agreement": 0.6092, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0536},
+    "norm_equalized=False": {"agreement": 0.7689, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.2004},
+    "meaning_diff_templates": {"agreement": 0.6092, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0536}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0546},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.1897},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0546}
+   }
+  },
+  "Qwen2.5-0.5B | \"The word is\" in front, standardized": {
+   "one_direction_share": 0.0689,
+   "nearly all words scrambled": {
+    "moved": 0.998,
+    "meaning_diff": {"agreement": 0.0239, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0208},
+    "norm_equalized=False": {"agreement": 0.1327, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0383},
+    "meaning_diff_templates": {"agreement": 0.0239, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0208}
+   },
+   "a quarter scrambled": {
+    "moved": 0.238,
+    "meaning_diff": {"agreement": 0.6116, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0218},
+    "norm_equalized=False": {"agreement": 0.7711, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0517},
+    "meaning_diff_templates": {"agreement": 0.6116, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0218}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0216},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0428},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0216}
+   }
+  },
+  "BLOOM-560m | \"The word is\" in front, standardized": {
+   "one_direction_share": 0.0481,
+   "nearly all words scrambled": {
+    "moved": 0.982,
+    "meaning_diff": {"agreement": 0.0415, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0402},
+    "norm_equalized=False": {"agreement": 0.1262, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.1058},
+    "meaning_diff_templates": {"agreement": 0.0415, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0402}
+   },
+   "a quarter scrambled": {
+    "moved": 0.236,
+    "meaning_diff": {"agreement": 0.6273, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.041},
+    "norm_equalized=False": {"agreement": 0.8172, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.1265},
+    "meaning_diff_templates": {"agreement": 0.6273, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.041}
+   },
+   "exact copy": {
+    "meaning_diff": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.04},
+    "norm_equalized=False": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.1239},
+    "meaning_diff_templates": {"agreement": 1.0, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.04}
+   }
+  }
+ },
+ "part_2_copy_and_teacher": {
+  "word alone | as it is": {
+   "meaning_diff": {"agreement": 0.9698, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9479},
+   "norm_equalized=False": {"agreement": 0.9568, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9303},
+   "meaning_diff_templates": {"agreement": 0.8968, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8539},
+   "matched_agreement": {
+    "agreement": 0.5349,
+    "interval95": [0.4925, 0.5773],
+    "chance": 0.1,
+    "baselines": {"the letters": 0.1423, "pairs of letters": 0.1164, "starts and ends": 0.1566, "length and frequency": 0.1127, "model A, words shuffled": 0.1515},
+    "best_baseline": "starts and ends"
+   }
+  },
+  "word alone | scrambled": {
+   "meaning_diff": {"agreement": 0.9462, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9492},
+   "norm_equalized=False": {"agreement": 0.9268, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.9313},
+   "meaning_diff_templates": {"agreement": 0.8527, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8536},
+   "matched_agreement": {
+    "agreement": 0.1598,
+    "interval95": [0.1327, 0.1869],
+    "chance": 0.1,
+    "baselines": {"the letters": 0.1423, "pairs of letters": 0.1164, "starts and ends": 0.1538, "length and frequency": 0.1104, "model A, words shuffled": 0.1395},
+    "best_baseline": "starts and ends"
+   }
+  },
+  "word alone, standardized | as it is": {
+   "meaning_diff": {"agreement": 0.9416, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8904},
+   "norm_equalized=False": {"agreement": 0.8683, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.7645},
+   "meaning_diff_templates": {"agreement": 0.9416, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8904}
+  },
+  "word alone, standardized | scrambled": {
+   "meaning_diff": {"agreement": 0.8901, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8907},
+   "norm_equalized=False": {"agreement": 0.7647, "verdict": "DRIFTED", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.7604},
+   "meaning_diff_templates": {"agreement": 0.8901, "verdict": "HEALTHY", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.8907}
+  },
+  "start token in front | as it is": {
+   "meaning_diff": {"agreement": 0.5153, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0357},
+   "norm_equalized=False": {"agreement": 0.5242, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.1005},
+   "meaning_diff_templates": {"agreement": 0.6749, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.1418},
+   "matched_agreement": {
+    "agreement": 0.649,
+    "interval95": [0.6142, 0.6837],
+    "chance": 0.1,
+    "baselines": {"the letters": 0.1681, "pairs of letters": 0.1284, "starts and ends": 0.1811, "length and frequency": 0.1145, "model A, words shuffled": 0.1076},
+    "best_baseline": "starts and ends"
+   }
+  },
+  "start token in front | scrambled": {
+   "meaning_diff": {"agreement": 0.0281, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0406},
+   "norm_equalized=False": {"agreement": 0.1186, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.1074},
+   "meaning_diff_templates": {"agreement": 0.1472, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.1371},
+   "matched_agreement": {
+    "agreement": 0.1224,
+    "interval95": [0.0966, 0.1482],
+    "chance": 0.1,
+    "baselines": {"the letters": 0.1603, "pairs of letters": 0.1182, "starts and ends": 0.1783, "length and frequency": 0.1085, "model A, words shuffled": 0.115},
+    "best_baseline": "starts and ends"
+   }
+  },
+  "start token in front, standardized | as it is": {
+   "meaning_diff": {"agreement": 0.8835, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0864},
+   "norm_equalized=False": {"agreement": 0.8553, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "VOID", "left_after_shuffles": 0.5287},
+   "meaning_diff_templates": {"agreement": 0.8835, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.0864}
+  },
+  "start token in front, standardized | scrambled": {
+   "meaning_diff": {"agreement": 0.0782, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0872},
+   "norm_equalized=False": {"agreement": 0.5508, "verdict": "DRIFTED", "reliable": false, "verdict_with_groups": "VOID", "left_after_shuffles": 0.5289},
+   "meaning_diff_templates": {"agreement": 0.0782, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0872}
+  },
+  "\"The word is\" in front | as it is": {
+   "meaning_diff": {"agreement": 0.409, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0153},
+   "norm_equalized=False": {"agreement": 0.4801, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0179},
+   "meaning_diff_templates": {"agreement": 0.6927, "verdict": "DRIFTED", "reliable": true, "verdict_with_groups": "DRIFTED", "left_after_shuffles": 0.0219},
+   "matched_agreement": {
+    "agreement": 0.758,
+    "interval95": [0.7204, 0.7955],
+    "chance": 0.1,
+    "baselines": {"the letters": 0.1275, "pairs of letters": 0.1072, "starts and ends": 0.1376, "length and frequency": 0.1035, "model A, words shuffled": 0.1178},
+    "best_baseline": "starts and ends"
+   }
+  },
+  "\"The word is\" in front | scrambled": {
+   "meaning_diff": {"agreement": 0.0139, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0136},
+   "norm_equalized=False": {"agreement": 0.0, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0125},
+   "meaning_diff_templates": {"agreement": 0.0314, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0215},
+   "matched_agreement": {
+    "agreement": 0.1155,
+    "interval95": [0.0884, 0.1425],
+    "chance": 0.1,
+    "baselines": {"the letters": 0.1275, "pairs of letters": 0.1072, "starts and ends": 0.1376, "length and frequency": 0.1035, "model A, words shuffled": 0.1044},
+    "best_baseline": "starts and ends"
+   }
+  },
+  "\"The word is\" in front, standardized | as it is": {
+   "meaning_diff": {"agreement": 0.9215, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.05},
+   "norm_equalized=False": {"agreement": 0.8635, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.1317},
+   "meaning_diff_templates": {"agreement": 0.9215, "verdict": "HEALTHY", "reliable": true, "verdict_with_groups": "HEALTHY", "left_after_shuffles": 0.05}
+  },
+  "\"The word is\" in front, standardized | scrambled": {
+   "meaning_diff": {"agreement": 0.0511, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0488},
+   "norm_equalized=False": {"agreement": 0.1073, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.1349},
+   "meaning_diff_templates": {"agreement": 0.0511, "verdict": "BROKEN", "reliable": true, "verdict_with_groups": "BROKEN", "left_after_shuffles": 0.0488}
+  }
+ },
+ "parts_1_and_2_counted": {
+  "nearly all words scrambled": {
+   "meaning_diff": {
+    "comparisons": 42,
+    "not_BROKEN": 6,
+    "of_these_warned": 6,
+    "of_these_VOID_with_groups": 6,
+    "VOID_but_not_warned": []
+   },
+   "norm_equalized=False": {
+    "comparisons": 42,
+    "not_BROKEN": 10,
+    "of_these_warned": 10,
+    "of_these_VOID_with_groups": 10,
+    "VOID_but_not_warned": []
+   },
+   "meaning_diff_templates": {
+    "comparisons": 42,
+    "not_BROKEN": 6,
+    "of_these_warned": 6,
+    "of_these_VOID_with_groups": 6,
+    "VOID_but_not_warned": []
+   }
+  },
+  "a quarter scrambled": {
+   "meaning_diff": {
+    "comparisons": 36,
+    "not_BROKEN": 36,
+    "of_these_warned": 2,
+    "of_these_VOID_with_groups": 4,
+    "VOID_but_not_warned": ["GPT-2 | word alone, standardized", "DistilGPT-2 | word alone, standardized"]
+   },
+   "norm_equalized=False": {
+    "comparisons": 36,
+    "not_BROKEN": 36,
+    "of_these_warned": 3,
+    "of_these_VOID_with_groups": 8,
+    "VOID_but_not_warned": ["GPT-2 | word alone, standardized", "DistilGPT-2 | word alone, standardized", "Pythia-410m | start token in front", "GPT-2 | start token in front, standardized", "DistilGPT-2 | start token in front, standardized", "Pythia-410m | start token in front, standardized"]
+   },
+   "meaning_diff_templates": {
+    "comparisons": 36,
+    "not_BROKEN": 36,
+    "of_these_warned": 1,
+    "of_these_VOID_with_groups": 4,
+    "VOID_but_not_warned": ["GPT-2 | word alone", "GPT-2 | word alone, standardized", "DistilGPT-2 | word alone, standardized"]
+   }
+  },
+  "exact copy": {
+   "meaning_diff": {
+    "comparisons": 36,
+    "not_BROKEN": 36,
+    "of_these_warned": 2,
+    "of_these_VOID_with_groups": 4,
+    "VOID_but_not_warned": ["GPT-2 | word alone, standardized", "DistilGPT-2 | word alone, standardized"]
+   },
+   "norm_equalized=False": {
+    "comparisons": 36,
+    "not_BROKEN": 36,
+    "of_these_warned": 3,
+    "of_these_VOID_with_groups": 8,
+    "VOID_but_not_warned": ["GPT-2 | word alone, standardized", "DistilGPT-2 | word alone, standardized", "Pythia-410m | start token in front", "GPT-2 | start token in front, standardized", "DistilGPT-2 | start token in front, standardized", "Pythia-410m | start token in front, standardized"]
+   },
+   "meaning_diff_templates": {
+    "comparisons": 36,
+    "not_BROKEN": 36,
+    "of_these_warned": 1,
+    "of_these_VOID_with_groups": 4,
+    "VOID_but_not_warned": ["GPT-2 | word alone", "GPT-2 | word alone, standardized", "DistilGPT-2 | word alone, standardized"]
+   }
+  },
+  "the pair as it is": {
+   "meaning_diff": {
+    "comparisons": 6,
+    "not_BROKEN": 5,
+    "of_these_warned": 1,
+    "of_these_VOID_with_groups": 2,
+    "VOID_but_not_warned": ["word alone, standardized | as it is"]
+   },
+   "norm_equalized=False": {
+    "comparisons": 6,
+    "not_BROKEN": 5,
+    "of_these_warned": 1,
+    "of_these_VOID_with_groups": 3,
+    "VOID_but_not_warned": ["word alone, standardized | as it is", "start token in front, standardized | as it is"]
+   },
+   "meaning_diff_templates": {
+    "comparisons": 6,
+    "not_BROKEN": 6,
+    "of_these_warned": 1,
+    "of_these_VOID_with_groups": 2,
+    "VOID_but_not_warned": ["word alone, standardized | as it is"]
+   }
+  }
+ },
+ "part_3_is_matched_steadier": {
+  "pairs": ["GPT-2 | DistilGPT-2", "GPT-2 | Pythia-160m", "GPT-2 | Pythia-410m", "GPT-2 | Qwen2.5-0.5B", "GPT-2 | BLOOM-560m", "DistilGPT-2 | Pythia-160m", "DistilGPT-2 | Pythia-410m", "DistilGPT-2 | Qwen2.5-0.5B", "DistilGPT-2 | BLOOM-560m", "Pythia-160m | Pythia-410m", "Pythia-160m | Qwen2.5-0.5B", "Pythia-160m | BLOOM-560m", "Pythia-410m | Qwen2.5-0.5B", "Pythia-410m | BLOOM-560m", "Qwen2.5-0.5B | BLOOM-560m"],
+  "columns": {
+   "word alone": {
+    "whole_table": {
+     "scores": [0.9783, 0.1467, 0.2754, 0.1373, 0.0275, 0.1479, 0.2785, 0.1398, 0.0282, 0.5415, 0.2984, 0.0989, 0.3686, 0.1317, 0.0982],
+     "rank_of_copy_and_teacher": 1
+    },
+    "matched": {
+     "scores": [0.3279, 0.157, 0.2176, 0.1811, 0.1423, 0.1584, 0.1912, 0.1741, 0.1339, 0.3727, 0.1866, 0.1404, 0.2656, 0.1709, 0.1533],
+     "rank_of_copy_and_teacher": 2,
+     "best_baselines": [0.1446, 0.1312, 0.1326, 0.1376, 0.1279, 0.1446, 0.1446, 0.1446, 0.1446, 0.1326, 0.1376, 0.1312, 0.1376, 0.1326, 0.1376]
+    }
+   },
+   "word alone, standardized": {
+    "whole_table": {
+     "scores": [0.9381, 0.2249, 0.3829, 0.231, 0.3497, 0.172, 0.3187, 0.1805, 0.289, 0.6029, 0.3664, 0.3242, 0.4485, 0.4583, 0.3558],
+     "rank_of_copy_and_teacher": 1
+    },
+    "matched": {
+     "scores": [0.5349, 0.2656, 0.34, 0.2781, 0.2919, 0.2356, 0.2998, 0.2453, 0.2453, 0.4388, 0.2656, 0.2656, 0.3367, 0.333, 0.291],
+     "rank_of_copy_and_teacher": 1,
+     "best_baselines": [0.1566, 0.1584, 0.157, 0.1607, 0.1547, 0.1584, 0.157, 0.1607, 0.1566, 0.1584, 0.1607, 0.1584, 0.1607, 0.157, 0.1607]
+    }
+   },
+   "start token in front": {
+    "whole_table": {
+     "scores": [0.51, 0.1574, 0.1945, 0.0929, 0.0427, 0.1968, 0.2193, 0.1115, 0.0622, 0.6406, 0.2661, 0.1802, 0.293, 0.1597, 0.1196],
+     "rank_of_copy_and_teacher": 2
+    },
+    "matched": {
+     "scores": [0.4088, 0.2018, 0.2236, 0.182, 0.1335, 0.2139, 0.2342, 0.1894, 0.1279, 0.4018, 0.2106, 0.1598, 0.243, 0.1792, 0.1603],
+     "rank_of_copy_and_teacher": 1,
+     "best_baselines": [0.1395, 0.1427, 0.1418, 0.1312, 0.1206, 0.1427, 0.1418, 0.1395, 0.1395, 0.1427, 0.1427, 0.1427, 0.1418, 0.1418, 0.1312]
+    }
+   },
+   "start token in front, standardized": {
+    "whole_table": {
+     "scores": [0.8407, 0.4583, 0.5166, 0.3997, 0.4218, 0.463, 0.5025, 0.3816, 0.4253, 0.6355, 0.3686, 0.392, 0.4263, 0.4314, 0.3911],
+     "rank_of_copy_and_teacher": 1
+    },
+    "matched": {
+     "scores": [0.649, 0.3533, 0.3945, 0.3196, 0.3238, 0.3497, 0.3714, 0.3007, 0.3321, 0.4517, 0.3053, 0.3062, 0.3376, 0.3381, 0.3118],
+     "rank_of_copy_and_teacher": 1,
+     "best_baselines": [0.1811, 0.1783, 0.1783, 0.1783, 0.1797, 0.1811, 0.1811, 0.1811, 0.1811, 0.1589, 0.1589, 0.1797, 0.1543, 0.1797, 0.1797]
+    }
+   },
+   "\"The word is\" in front": {
+    "whole_table": {
+     "scores": [0.4084, 0.2889, 0.3229, 0.311, 0.231, 0.32, 0.3426, 0.2826, 0.2235, 0.7809, 0.579, 0.4773, 0.6374, 0.5419, 0.4701],
+     "rank_of_copy_and_teacher": 7
+    },
+    "matched": {
+     "scores": [0.4771, 0.2831, 0.3206, 0.2845, 0.2628, 0.2924, 0.3219, 0.2693, 0.2568, 0.4642, 0.3691, 0.3007, 0.4536, 0.3829, 0.3307],
+     "rank_of_copy_and_teacher": 1,
+     "best_baselines": [0.1229, 0.1229, 0.1252, 0.1316, 0.1229, 0.1178, 0.1252, 0.1316, 0.1206, 0.1252, 0.1316, 0.1206, 0.1316, 0.1252, 0.1316]
+    }
+   },
+   "\"The word is\" in front, standardized": {
+    "whole_table": {
+     "scores": [0.9023, 0.6587, 0.7109, 0.6516, 0.6786, 0.659, 0.6939, 0.6316, 0.6755, 0.769, 0.6176, 0.6338, 0.6809, 0.6933, 0.6476],
+     "rank_of_copy_and_teacher": 1
+    },
+    "matched": {
+     "scores": [0.758, 0.5136, 0.5529, 0.5058, 0.5538, 0.5122, 0.5339, 0.4919, 0.5386, 0.5654, 0.4684, 0.4859, 0.5155, 0.5497, 0.5247],
+     "rank_of_copy_and_teacher": 1,
+     "best_baselines": [0.1376, 0.1376, 0.1557, 0.1598, 0.164, 0.1321, 0.1557, 0.1598, 0.164, 0.1557, 0.1598, 0.164, 0.1598, 0.164, 0.164]
+    }
+   }
+  },
+  "whole_table": {"first_in": 4, "mean_rank_correlation": 0.5395},
+  "matched": {"first_in": 5, "mean_rank_correlation": 0.5943},
+  "verdict": "NOT STEADIER"
+ },
+ "part_4_stored_arrays": {
+  "files": 22,
+  "arrays": 52,
+  "limit": 0.7,
+  "flagged": ["real-convergence/contextual_reps.npz | best__Phi-3.5-mini", "real-convergence/contextual_reps.npz | fixed__Qwen2.5-1.5B", "mind-instrument/atlas_live_reps.npz | Qwen2.5-0.5B", "real-convergence/contextual_reps.npz | fixed__Phi-3.5-mini", "real-convergence/contextual_reps.npz | fixed__Qwen2.5-3B", "mind-instrument/atlas_live_reps.npz | pythia-410m", "mind-instrument/atlas_live_reps.npz | gpt2", "mind-instrument/atlas_live_reps.npz | gpt2-large"],
+  "highest_of_the_others": 0.3641,
+  "share_equalized_and_plain": {
+   "real-convergence/contextual_reps.npz | best__Phi-3.5-mini": [0.9984, 0.9984],
+   "real-convergence/contextual_reps.npz | fixed__Qwen2.5-1.5B": [0.997, 0.9971],
+   "mind-instrument/atlas_live_reps.npz | Qwen2.5-0.5B": [0.9894, 0.9896],
+   "real-convergence/contextual_reps.npz | fixed__Phi-3.5-mini": [0.9568, 0.957],
+   "real-convergence/contextual_reps.npz | fixed__Qwen2.5-3B": [0.9522, 0.9532],
+   "mind-instrument/atlas_live_reps.npz | pythia-410m": [0.9411, 0.9499],
+   "mind-instrument/atlas_live_reps.npz | gpt2": [0.9178, 0.9335],
+   "mind-instrument/atlas_live_reps.npz | gpt2-large": [0.7807, 0.8161],
+   "ai-human-alignment/brain_rdm.npz | group": [0.2974, 0.3641],
+   "ai-human-alignment/data/final_embedding.npy": [0.1875, 0.1868],
+   "disjoint-worlds/_b31v2_pts_gemma_2b.npz | pts": [0.1495, 0.1749],
+   "disjoint-worlds/_b31v2_pts_llama_1b.npz | pts": [0.1456, 0.1733],
+   "disjoint-worlds/_b31v2_ptsA.npz | pts": [0.1565, 0.173],
+   "disjoint-worlds/_b36_srcA.npz | pts": [0.1565, 0.173],
+   "disjoint-worlds/_b36_srcA.npz | vecs": [0.1594, 0.1687],
+   "disjoint-worlds/_b35b_ptsA_qwen3b.npz | pts": [0.1423, 0.1545],
+   "disjoint-worlds/_b31v2_pts_qwen_1p5b.npz | pts": [0.131, 0.139],
+   "real-convergence/contextual_reps.npz | best__Qwen2.5-1.5B": [0.1226, 0.1369],
+   "real-convergence/contextual_reps.npz | best__Qwen2.5-3B": [0.1262, 0.1358],
+   "mind-instrument/normeq_reps.npz | gpt2-large": [0.1057, 0.1074],
+   "real-convergence/contextual_reps.npz | best__gemma-2-2b": [0.1058, 0.1071],
+   "mind-instrument/normeq_reps.npz | pythia-410m": [0.0968, 0.1043],
+   "mind-instrument/normeq_reps.npz | Phi-3.5-mini": [0.0993, 0.0997],
+   "disjoint-worlds/_b36_dstB.npz | pts": [0.0967, 0.0979],
+   "mind-instrument/anchors_v2_2026_11_10.npz | fixed__Llama-3.2-1B": [0.0959, 0.0977],
+   "real-convergence/contextual_reps.npz | fixed__Llama-3.2-1B": [0.0945, 0.0966],
+   "real-convergence/contextual_reps.npz | best__Llama-3.2-1B": [0.0927, 0.0954],
+   "real-convergence/contextual_reps.npz | fixed__gemma-2-2b": [0.0925, 0.0946],
+   "disjoint-worlds/_b36_dstB.npz | vecs": [0.0943, 0.093],
+   "mind-instrument/normeq_reps.npz | Qwen2.5-0.5B": [0.088, 0.0934],
+   "mind-instrument/normeq_reps.npz | Llama-3.2-1B": [0.0907, 0.0931],
+   "real-convergence/contextual_reps.npz | best__Llama-3.2-3B": [0.0889, 0.0917],
+   "mind-instrument/normeq_reps.npz | gpt2": [0.0879, 0.0892],
+   "mind-instrument/anchors_v2_2026_11_10.npz | fixed__Qwen2.5-1.5B": [0.085, 0.0891],
+   "mind-instrument/normeq_reps.npz | Qwen2.5-1.5B": [0.0816, 0.0888],
+   "mind-instrument/normeq_reps.npz | gemma-2-2b": [0.0864, 0.0862],
+   "mind-instrument/anchors_v2_2026_11_10.npz | fixed__Phi-3.5-mini": [0.0863, 0.0846],
+   "mind-instrument/anchors_v2_2026_11_10.npz | fixed__Llama-3.2-3B": [0.0821, 0.0828],
+   "real-convergence/contextual_reps.npz | fixed__Llama-3.2-3B": [0.0811, 0.0821],
+   "mind-instrument/normeq_reps.npz | Qwen2.5-3B": [0.0749, 0.0799],
+   "mind-instrument/telepathy_reps.npz | gpt2-large": [0.0768, 0.079],
+   "mind-instrument/normeq_reps.npz | Llama-3.2-3B": [0.078, 0.0784],
+   "mind-instrument/telepathy_reps.npz | Phi-3.5-mini": [0.0784, 0.0771],
+   "mind-instrument/telepathy_reps.npz | pythia-410m": [0.0738, 0.0765],
+   "mind-instrument/anchors_v2_2026_11_10.npz | fixed__Qwen2.5-3B": [0.0739, 0.0758],
+   "mind-instrument/telepathy_reps.npz | Qwen2.5-0.5B": [0.0719, 0.0753],
+   "mind-instrument/telepathy_reps.npz | Qwen2.5-1.5B": [0.0655, 0.0692],
+   "mind-instrument/telepathy_reps.npz | Llama-3.2-1B": [0.0653, 0.0667],
+   "mind-instrument/telepathy_reps.npz | gemma-2-2b": [0.0654, 0.0617],
+   "mind-instrument/telepathy_reps.npz | gpt2": [0.0639, 0.0634],
+   "mind-instrument/telepathy_reps.npz | Qwen2.5-3B": [0.0569, 0.0577],
+   "mind-instrument/telepathy_reps.npz | Llama-3.2-3B": [0.0548, 0.0553]
+  }
+ },
+ "part_5_false_alarms": {
+  "total": {"good_pairs": 50103, "warned": 73, "void": 88},
+  "by_source": {
+   "six models, start token in front": {"good_pairs": 996, "warned": 53, "void": 7},
+   "six models, start token in front, standardized": {"good_pairs": 3373, "warned": 4, "void": 41},
+   "six models, \"The word is\" in front": {"good_pairs": 2356, "warned": 16, "void": 14},
+   "six models, \"The word is\" in front, standardized": {"good_pairs": 5904, "warned": 0, "void": 14},
+   "ten models, normeq_reps.npz": {"good_pairs": 18750, "warned": 0, "void": 0},
+   "ten models, telepathy_reps.npz": {"good_pairs": 18724, "warned": 0, "void": 12}
+  },
+  "by_words_and_call": {
+   "10 words, meaning_diff": {"good_pairs": 7030, "warned": 0, "void": 1},
+   "10 words, norm_equalized=False": {"good_pairs": 7045, "warned": 37, "void": 54},
+   "10 words, meaning_diff_templates": {"good_pairs": 6914, "warned": 18, "void": 13},
+   "20 words, meaning_diff": {"good_pairs": 7052, "warned": 0, "void": 0},
+   "20 words, norm_equalized=False": {"good_pairs": 7098, "warned": 8, "void": 16},
+   "20 words, meaning_diff_templates": {"good_pairs": 7173, "warned": 0, "void": 3},
+   "50 words, meaning_diff": {"good_pairs": 1170, "warned": 0, "void": 0},
+   "50 words, norm_equalized=False": {"good_pairs": 1179, "warned": 0, "void": 0},
+   "50 words, meaning_diff_templates": {"good_pairs": 1189, "warned": 0, "void": 0},
+   "90 words, meaning_diff": {"good_pairs": 1156, "warned": 0, "void": 0},
+   "90 words, norm_equalized=False": {"good_pairs": 1180, "warned": 6, "void": 1},
+   "90 words, meaning_diff_templates": {"good_pairs": 1184, "warned": 4, "void": 0},
+   "180 words, meaning_diff": {"good_pairs": 213, "warned": 0, "void": 0},
+   "180 words, norm_equalized=False": {"good_pairs": 221, "warned": 0, "void": 0},
+   "180 words, meaning_diff_templates": {"good_pairs": 216, "warned": 0, "void": 0},
+   "400 words, meaning_diff": {"good_pairs": 27, "warned": 0, "void": 0},
+   "400 words, norm_equalized=False": {"good_pairs": 29, "warned": 0, "void": 0},
+   "400 words, meaning_diff_templates": {"good_pairs": 27, "warned": 0, "void": 0}
+  },
+  "everywhere_it_happened": {
+   "six models, start token in front | 10 words | norm_equalized=False": {"good_pairs": 185, "warned": 29, "void": 1},
+   "six models, start token in front | 10 words | meaning_diff_templates": {"good_pairs": 205, "warned": 18, "void": 3},
+   "six models, start token in front | 20 words | norm_equalized=False": {"good_pairs": 120, "warned": 3, "void": 1},
+   "six models, start token in front | 20 words | meaning_diff_templates": {"good_pairs": 148, "warned": 0, "void": 2},
+   "six models, start token in front | 90 words | norm_equalized=False": {"good_pairs": 14, "warned": 2, "void": 0},
+   "six models, start token in front | 90 words | meaning_diff_templates": {"good_pairs": 17, "warned": 1, "void": 0},
+   "six models, start token in front, standardized | 10 words | norm_equalized=False": {"good_pairs": 628, "warned": 0, "void": 32},
+   "six models, start token in front, standardized | 20 words | norm_equalized=False": {"good_pairs": 593, "warned": 0, "void": 8},
+   "six models, start token in front, standardized | 90 words | norm_equalized=False": {"good_pairs": 93, "warned": 4, "void": 1},
+   "six models, \"The word is\" in front | 10 words | meaning_diff": {"good_pairs": 308, "warned": 0, "void": 1},
+   "six models, \"The word is\" in front | 10 words | norm_equalized=False": {"good_pairs": 275, "warned": 8, "void": 4},
+   "six models, \"The word is\" in front | 10 words | meaning_diff_templates": {"good_pairs": 405, "warned": 0, "void": 8},
+   "six models, \"The word is\" in front | 20 words | norm_equalized=False": {"good_pairs": 291, "warned": 5, "void": 0},
+   "six models, \"The word is\" in front | 20 words | meaning_diff_templates": {"good_pairs": 445, "warned": 0, "void": 1},
+   "six models, \"The word is\" in front | 90 words | meaning_diff_templates": {"good_pairs": 72, "warned": 3, "void": 0},
+   "six models, \"The word is\" in front, standardized | 10 words | norm_equalized=False": {"good_pairs": 776, "warned": 0, "void": 7},
+   "six models, \"The word is\" in front, standardized | 20 words | norm_equalized=False": {"good_pairs": 819, "warned": 0, "void": 7},
+   "ten models, telepathy_reps.npz | 10 words | norm_equalized=False": {"good_pairs": 2543, "warned": 0, "void": 10},
+   "ten models, telepathy_reps.npz | 10 words | meaning_diff_templates": {"good_pairs": 2495, "warned": 0, "void": 2}
+  }
+ },
+ "part_6_different_models": {
+  "ten models, normeq_reps.npz": {
+   "pairs": 45,
+   "HEALTHY": 45,
+   "DRIFTED": 0,
+   "BROKEN": 0,
+   "lowest": ["Phi-3.5-mini | gpt2", 0.8247],
+   "highest": ["Llama-3.2-1B | Llama-3.2-3B", 0.9659]
+  },
+  "ten models, normeq_reps.npz, norm_equalized=False": {
+   "pairs": 45,
+   "HEALTHY": 19,
+   "DRIFTED": 26,
+   "BROKEN": 0,
+   "lowest": ["Qwen2.5-3B | Phi-3.5-mini", 0.6174],
+   "highest": ["Qwen2.5-1.5B | Qwen2.5-3B", 0.9175]
+  },
+  "ten models, telepathy_reps.npz": {
+   "pairs": 45,
+   "HEALTHY": 44,
+   "DRIFTED": 1,
+   "BROKEN": 0,
+   "lowest": ["Phi-3.5-mini | gpt2", 0.7814],
+   "highest": ["Llama-3.2-1B | Llama-3.2-3B", 0.9555]
+  },
+  "ten models, telepathy_reps.npz, norm_equalized=False": {
+   "pairs": 45,
+   "HEALTHY": 9,
+   "DRIFTED": 36,
+   "BROKEN": 0,
+   "lowest": ["Qwen2.5-1.5B | Phi-3.5-mini", 0.5416],
+   "highest": ["Qwen2.5-1.5B | Qwen2.5-3B", 0.9203]
+  }
+ }
+}
