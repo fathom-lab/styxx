@@ -72,8 +72,11 @@ FIXTURE = ROOT / "tests" / "fixtures" / "path2a_repros.json"
 # table and one list both carry (_NAME_SKEW_RANGES: what may continue a name in Unicode 17.0 and not in 13.0), and
 # abstains on a symbol or tests claim where a claimed or an added definition's name holds a listed code point. The
 # block did not move; the facts it is handed carry no binding for such a name, so its own coarse reading applies.
-MAIN_PY_SHA = "99fc4dee012527a7eef39336cd1d063a4ba923250da622990783203e2d177dc8"
-MAIN_JS_SHA = "85bdebc12f3265febcd9fc0c5eecee9bbaa7c2cd0affc3999fd53d0b95cea503"
+# The trailing dot rule of #294's review moved both once more, outside the block: a symbol claim whose name ends in
+# U+00B7 or U+0387 is UNCHECKABLE where the name with and without that character get different verdicts. The block
+# did not move. (99fc4dee... and 85bdebc1... were the two with the name table alone.)
+MAIN_PY_SHA = "d081c69223d4d3dd46e1c0f1a53d2cb5032aa9d706b3bb93a55e90285f47432e"
+MAIN_JS_SHA = "d892b7fcb9cc8b42392cccc22eff2e4321ca41a922c159bef80a75d06dd0e53c"
 FUZZ_SHA = "2e80cd1d5a42e867d2a2581619976580a1f492820cbfc6d446618cbb8202b91f"      # corpus_fuzz.json, never committed
 
 _MARK = "=== PATH-2a abstain-only overlay: "

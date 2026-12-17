@@ -842,6 +842,28 @@ def _bound_name(name: str) -> str:
     return name if _NAME_SKEW.search(name) else unicodedata.normalize("NFKC", name)
 
 
+# #294's review: CPython takes U+00B7 and U+0387 into a name after its opening character (NFKC folds U+0387 to
+# U+00B7), and prose writes U+00B7 after a word as punctuation. So a claimed name that ends in one of the two is one
+# of two names, and a sentence cannot say which. Where the two readings get one verdict, that verdict stands; where
+# they part, an abstention on one side included, the claim is UNCHECKABLE. A name ending in several is read one
+# character at a time: the shorter reading is the one this rule gives the name without its last character. A U+00B7
+# inside a name (`col·leccio`) is part of the name and is not read here.
+_TRAILING_DOTS = "\u00b7\u0387"
+
+
+def _trailing_dot_rule(name: str, read) -> tuple:
+    """(verdict, why) for a symbol claim naming `name`, where `read(name)` is the reader's own (verdict, why)."""
+    verdict, why = read(name)
+    if len(name) > 1 and name[-1] in _TRAILING_DOTS:
+        shorter = _trailing_dot_rule(name[:-1], read)[0]
+        if shorter != verdict:
+            return "UNCHECKABLE", (
+                f"the claimed name ends in U+{ord(name[-1]):04X}, which CPython takes into a name and prose writes "
+                f"after one; read with it the claim is {verdict}, read without it {shorter}, and this template cannot "
+                f"tell which of the two names is claimed")
+    return verdict, why
+
+
 def _definition_skew(blob: str) -> str | None:
     """`U+XXXX` for the leftmost code point of _NAME_SKEW in the name of a `def` or `class` header of `blob`, read as
     _definition_blob reads it, or None."""
@@ -1905,35 +1927,36 @@ def _gate(summary_text: str, status: dict[str, str], added_blob: str, *,
                                  "`def` lines (#110)")
                     elif apart_why:
                         c.verdict, c.why = "UNCHECKABLE", apart_why  # #205
-                    elif (own := _name_skew(d["name"])):
-                        c.verdict = "UNCHECKABLE"
-                        c.why = (f"the claimed name holds {own}, which may continue a name only since a Unicode "
-                                 f"version after 13.0; where the name ends, and which name CPython binds, depend on "
-                                 f"the interpreter's Unicode version")
-                    elif skew_why:
-                        c.verdict, c.why = "UNCHECKABLE", skew_why
-                    elif (seam := _seam_symbol((added_blob, sides_blob, inside_blob), d["name"])):  # #205's seams
-                        c.verdict = "UNCHECKABLE"
-                        c.why = (f"an added line that would define {d['kind']} {d['name']!r} " + (
-                            f"runs the name on into {seam[1]}, where the two ports' readers end a name apart" if
-                            seam[0] == "after" else f"holds {seam[1]} before the name, which " + (
-                                "CPython reads only as the byte order mark heading a file" if seam[1] == "U+FEFF" else
-                                "CPython refuses in source outside a string or a comment")) +
-                            "; this template cannot tell whether CPython defines it there (#205)")
                     else:
-                        name = _bound_name(d["name"])
-                        pat = r"^\s*(?:async[ \t\f]+def|def|class)\s+" + re.escape(name) + "$"
-                        hit = bool(re.search(pat, added_blob, re.M))
-                        if re.search(pat, sides_blob, re.M) and not re.search(pat, inside_blob, re.M):  # #178
-                            c.verdict = "UNCHECKABLE"
-                            c.why = (f"every added line that would define {d['kind']} {d['name']!r} sits in a "
-                                     f"file not read as .py or .pyi, or after an odd number of triple quotes in "
-                                     f"the added lines of its `+++` section; this template cannot tell whether "
-                                     f"CPython defines it there (#178)")
-                        else:
-                            c.verdict = "VERIFIED" if hit else "CONTRADICTED"
-                            c.why = (f"added lines {'do' if hit else 'do NOT'} define "
-                                     f"{d['kind']} {d['name']!r}")
+                        def read(claimed, kind=d["kind"]):
+                            """The reader's own (verdict, why) for a claim that `kind` `claimed` was added."""
+                            if (own := _name_skew(claimed)):
+                                return "UNCHECKABLE", (
+                                    f"the claimed name holds {own}, which may continue a name only since a Unicode "
+                                    f"version after 13.0; where the name ends, and which name CPython binds, depend "
+                                    f"on the interpreter's Unicode version")
+                            if skew_why:
+                                return "UNCHECKABLE", skew_why
+                            if (seam := _seam_symbol((added_blob, sides_blob, inside_blob), claimed)):  # #205's seams
+                                return "UNCHECKABLE", (f"an added line that would define {kind} {claimed!r} " + (
+                                    f"runs the name on into {seam[1]}, where the two ports' readers end a name apart"
+                                    if seam[0] == "after" else f"holds {seam[1]} before the name, which " + (
+                                        "CPython reads only as the byte order mark heading a file"
+                                        if seam[1] == "U+FEFF" else
+                                        "CPython refuses in source outside a string or a comment")) +
+                                    "; this template cannot tell whether CPython defines it there (#205)")
+                            name = _bound_name(claimed)
+                            pat = r"^\s*(?:async[ \t\f]+def|def|class)\s+" + re.escape(name) + "$"
+                            hit = bool(re.search(pat, added_blob, re.M))
+                            if re.search(pat, sides_blob, re.M) and not re.search(pat, inside_blob, re.M):  # #178
+                                return "UNCHECKABLE", (
+                                    f"every added line that would define {kind} {claimed!r} sits in a "
+                                    f"file not read as .py or .pyi, or after an odd number of triple quotes in "
+                                    f"the added lines of its `+++` section; this template cannot tell whether "
+                                    f"CPython defines it there (#178)")
+                            return ("VERIFIED" if hit else "CONTRADICTED",
+                                    f"added lines {'do' if hit else 'do NOT'} define {kind} {claimed!r}")
+                        c.verdict, c.why = _trailing_dot_rule(d["name"], read)   # #294's review
                 elif kind == "only_touches":
                     prefs = [_norm(d["prefix"]).rstrip("/.")]   # sentence-final periods are not path
                     if d.get("prefix2"):
@@ -2128,7 +2151,7 @@ def _P2aFacts(diff_text: str, name_status: str | None = None, summary: str = "")
 # data and calls what it is given; code that reaches around its argument by reflection (a class reached by type(), a
 # function's __globals__, a frame) is not covered (NOTE_path2a_eleventh_pass_2026_10_05). DECIDE's copy is built from
 # the block's own slotted classes, so nothing of main's is reachable from it as data.
-# Everything outside this block is main's reader (sha256 99fc4dee..., LF: f457d2e4..., which is 4eb3d6f0..., 1cde8b82's
+# Everything outside this block is main's reader (sha256 d081c692..., LF: f457d2e4..., which is 4eb3d6f0..., 1cde8b82's
 # 9b620e00... with the demo's CONTRADICTED label, fix/contradicted-not-lie, plus the record naming its instrument,
 # identity phase 2; then #205, fix/diffgate-205-206, moved reading paths: every piece of git output is cut at git's
 # line ends, and the `def` counts and the compatibility reading abstain over a line holding a character of _READ_APART;
@@ -2143,7 +2166,8 @@ def _P2aFacts(diff_text: str, name_status: str | None = None, summary: str = "")
 # as git resolves a pathspec, 6944190c...; then fetch_pr's token sent as an unredirected header and its redirects kept
 # to the API's origin, fix/diffgate-token-redirect, outside any reading path, 62273430...; then #169 moved reading
 # paths at both doors: a path git wrote in quotes is read as the path it names; then #180 added NFKC identifier
-# comparisons; then the name table both readers carry (#300)). The two doors call
+# comparisons; then the name table both readers carry (#300), and the trailing dot rule of #294's review). The two
+# doors call
 # `_p2a_abstain` on the gate main's `_gate` returns. The overlay reads each DECIDED claim once more and turns it
 # UNCHECKABLE, with a reason that names the verdict it withholds, the defect and main's own reason verbatim, only
 # where #97, #121 or #101 can have made it wrong:

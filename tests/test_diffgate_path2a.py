@@ -244,9 +244,11 @@ def flavour(mod) -> str:
 # #300's five pairs (path2a:300-*, the five inputs #294's two readers read apart on CPython 3.9 to 3.12, pinned in
 # path2a_pairs.json as well): `decided` +1 and `extract` +1, the second claim of y3's claimed name running into
 # U+105C0, where main reads `fo` VERIFIED and the overlay withholds it. main decides no other claim of the five.
+# The trailing dot rule of #294's review: `decided` -2, the two claims of #161's x1 input whose claimed name ends in
+# U+00B7 and in U+0387 (12050 and 12047 before). main leaves them UNCHECKABLE now, and no abstention of the overlay moves.
 ABSTENTIONS = {
     "windows": {
-        "decided": 12050, "main raises": 6,
+        "decided": 12048, "main raises": 6,
         "file_created:case": 3, "file_created:dir": 65, "file_created:divergent": 15, "file_created:dot": 20,
         "file_created:dot_earliest": 4, "file_created:dot_tier": 11, "file_created:extract": 43, "file_created:odd": 1,
         "file_created:tier": 9,
@@ -265,7 +267,7 @@ ABSTENTIONS = {
 }
 # Under the POSIX flavour main reads `c:x.py` as a bare name not in the diff, so three decided drive-like claims are
 # UNCHECKABLE on main to begin with: path2a:guard-drive-like-path claim 0, and fuzz 20260930:1033 and :1590.
-ABSTENTIONS["posix"] = {**ABSTENTIONS["windows"], "decided": 12047, "file_touched:odd": 4}
+ABSTENTIONS["posix"] = {**ABSTENTIONS["windows"], "decided": 12045, "file_touched:odd": 4}
 del ABSTENTIONS["posix"]["file_created:odd"], ABSTENTIONS["posix"]["file_deleted:odd"]
 # main's own reading depends on the interpreter's Unicode tables where the inputs probe letters added in Unicode 14 and
 # 16 (#161's k2, x1 and y3 cases). Measured on CPython 3.12 (Unicode 15.0) and 3.14 (16.0); for Unicode 13.0 and 14.0
@@ -356,8 +358,10 @@ def test_abstain_only_port(work):
         # #180 adds 14 decisions and removes 13 abstentions: (11869, 2469). The name table: the port's main decides
         # no claim on a name holding a code point of _NAME_SKEW_RANGES, 10 decisions fewer, and the overlay withholds
         # path2a:101-name-ends-early again: (11859, 2470). #300's five pairs in path2a_pairs.json add one decision of
-        # the port's main and one abstention, the second claim of y3's claimed name running into U+105C0.
-        assert (rep["counts"]["decided"], rep["counts"]["abstained"]) == (11860, 2471), rep["counts"]
+        # the port's main and one abstention, the second claim of y3's claimed name running into U+105C0: (11860, 2471).
+        # The trailing dot rule of #294's review: the port's main leaves x1's two claims on a name ending in U+00B7
+        # and in U+0387 UNCHECKABLE, two decisions fewer, and the overlay withholds what it did.
+        assert (rep["counts"]["decided"], rep["counts"]["abstained"]) == (11858, 2471), rep["counts"]
 
 
 def test_lockstep_python(M, inputs):

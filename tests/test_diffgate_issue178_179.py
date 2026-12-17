@@ -1136,7 +1136,7 @@ PY_PLANTS = {
     "#205: the seam dropped from the count": ("elif (seam := _seam_tests((added_blob, sides_blob))):", "elif False:",
                                               "def _gate(", CASES_SEAM_TESTS),
     "#205: the seam dropped from the symbol": (
-        'elif (seam := _seam_symbol((added_blob, sides_blob, inside_blob), d["name"])):', "elif False:", "def _gate(",
+        'if (seam := _seam_symbol((added_blob, sides_blob, inside_blob), claimed)):', "if False:", "def _gate(",
         CASES_SEAM_SYMBOL),
     "#205: a line both ports read no longer stands": ("                    both = True\n",
                                                       "                    pass\n", "def _seam_symbol(", [SEAM_STANDS]),
@@ -1180,7 +1180,7 @@ JS_PLANTS = {
     "#205: the seam dropped from the count": ("} else if (_seamTests([addedBlob, sidesBlob]) !== null) {",
                                               "} else if (false) {", CASES_SEAM_TESTS),
     "#205: the seam dropped from the symbol": (
-        "} else if (_seamSymbol([addedBlob, sidesBlob, insideBlob], d.name) !== null) {", "} else if (false) {",
+        "const seam = _seamSymbol([addedBlob, sidesBlob, insideBlob], claimed);", "const seam = null;",
         CASES_SEAM_SYMBOL),
     "#205: a line both ports read no longer stands": ("          both = true;\n", "", [SEAM_STANDS]),
     "#205: the seam at a header's edge dropped": ("const seamHeader = _seamHeader(diffText);", "const seamHeader = null;",

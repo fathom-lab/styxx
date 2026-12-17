@@ -680,6 +680,24 @@ function _boundName(name) {
   return _NAME_SKEW.test(name) ? name : name.normalize("NFKC");
 }
 
+// #294's review, as the Python's _trailing_dot_rule: a claimed name that ends in U+00B7 or U+0387 is one of two names,
+// the one with it and the one without. Where the two readings get one verdict it stands; where they part, an
+// abstention on one side included, the claim is UNCHECKABLE. The shorter reading is the one this rule gives the name
+// without its last character. Both characters are one UTF-16 unit.
+const _TRAILING_DOTS = "\u00b7\u0387";
+
+function _trailingDotRule(name, read) {
+  const [verdict, why] = read(name);
+  const last = name[name.length - 1];
+  if (name.length > 1 && _TRAILING_DOTS.includes(last)) {
+    const shorter = _trailingDotRule(name.slice(0, -1), read)[0];
+    if (shorter !== verdict) {
+      return ["UNCHECKABLE", `the claimed name ends in U+${_codePoint(last)}, which CPython takes into a name and prose writes after one; read with it the claim is ${verdict}, read without it ${shorter}, and this template cannot tell which of the two names is claimed`];
+    }
+  }
+  return [verdict, why];
+}
+
 // As the Python's _definition_skew: the leftmost listed code point in the name of a `def` or `class` header of `blob`
 function _definitionSkew(blob) {
   for (const m of blob.matchAll(_DEF_HEAD)) {
@@ -1093,25 +1111,25 @@ function _gateDiffTextMain(summaryText, diffText, { strict = false, _declared = 
             c.why = "no Python file in the diff; this template counts `def` lines (#110)";
           } else if (apartWhy !== null) {
             c.verdict = "UNCHECKABLE"; c.why = apartWhy;   // #205
-          } else if (_nameSkew(d.name) !== null) {
-            c.verdict = "UNCHECKABLE";
-            c.why = `the claimed name holds ${_nameSkew(d.name)}, which may continue a name only since a Unicode version after 13.0; where the name ends, and which name CPython binds, depend on the interpreter's Unicode version`;
-          } else if (skewWhy !== null) {
-            c.verdict = "UNCHECKABLE"; c.why = skewWhy;
-          } else if (_seamSymbol([addedBlob, sidesBlob, insideBlob], d.name) !== null) {   // #205's seams
-            const seam = _seamSymbol([addedBlob, sidesBlob, insideBlob], d.name);
-            c.verdict = "UNCHECKABLE";
-            c.why = `an added line that would define ${d.kind} ${pyRepr(d.name)} ` + (seam[0] === "after" ? `runs the name on into ${seam[1]}, where the two ports' readers end a name apart` : `holds ${seam[1]} before the name, which ` + (seam[1] === "U+FEFF" ? "CPython reads only as the byte order mark heading a file" : "CPython refuses in source outside a string or a comment")) + "; this template cannot tell whether CPython defines it there (#205)";
           } else {
-            const pat = new RegExp("^\\s*(?:async[ \\t\\f]+def|def|class)\\s+" + _reEscape(_boundName(d.name)) + "$", "m");
-            const hit = pat.test(addedBlob);
-            if (pat.test(sidesBlob) && !pat.test(insideBlob)) {   // #178
-              c.verdict = "UNCHECKABLE";
-              c.why = `every added line that would define ${d.kind} ${pyRepr(d.name)} sits in a file not read as .py or .pyi, or after an odd number of triple quotes in the added lines of its \`+++\` section; this template cannot tell whether CPython defines it there (#178)`;
-            } else {
-              c.verdict = hit ? "VERIFIED" : "CONTRADICTED";
-              c.why = `added lines ${hit ? "do" : "do NOT"} define ${d.kind} ${pyRepr(d.name)}`;
-            }
+            const symbolKind = d.kind;
+            const read = (claimed) => {   // the reader's own [verdict, why] for a claim that `symbolKind` `claimed` was added
+              if (_nameSkew(claimed) !== null) {
+                return ["UNCHECKABLE", `the claimed name holds ${_nameSkew(claimed)}, which may continue a name only since a Unicode version after 13.0; where the name ends, and which name CPython binds, depend on the interpreter's Unicode version`];
+              }
+              if (skewWhy !== null) return ["UNCHECKABLE", skewWhy];
+              const seam = _seamSymbol([addedBlob, sidesBlob, insideBlob], claimed);   // #205's seams
+              if (seam !== null) {
+                return ["UNCHECKABLE", `an added line that would define ${symbolKind} ${pyRepr(claimed)} ` + (seam[0] === "after" ? `runs the name on into ${seam[1]}, where the two ports' readers end a name apart` : `holds ${seam[1]} before the name, which ` + (seam[1] === "U+FEFF" ? "CPython reads only as the byte order mark heading a file" : "CPython refuses in source outside a string or a comment")) + "; this template cannot tell whether CPython defines it there (#205)"];
+              }
+              const pat = new RegExp("^\\s*(?:async[ \\t\\f]+def|def|class)\\s+" + _reEscape(_boundName(claimed)) + "$", "m");
+              const hit = pat.test(addedBlob);
+              if (pat.test(sidesBlob) && !pat.test(insideBlob)) {   // #178
+                return ["UNCHECKABLE", `every added line that would define ${symbolKind} ${pyRepr(claimed)} sits in a file not read as .py or .pyi, or after an odd number of triple quotes in the added lines of its \`+++\` section; this template cannot tell whether CPython defines it there (#178)`];
+              }
+              return [hit ? "VERIFIED" : "CONTRADICTED", `added lines ${hit ? "do" : "do NOT"} define ${symbolKind} ${pyRepr(claimed)}`];
+            };
+            [c.verdict, c.why] = _trailingDotRule(d.name, read);   // #294's review
           }
         } else if (kind === "only_touches") {
           let prefs = [_rstrip(_norm(d.prefix), "/.")];      // sentence-final periods are not path
@@ -1249,15 +1267,16 @@ function _p2aFactsRaw(diffText, summaryText) {
 // data; code that reaches around its argument (an inherited method patched, a function built from a string) is not
 // covered
 // (NOTE_path2a_eleventh_pass_2026_10_05).
-// The port's half of the PATH-2a block in styxx/diffgate.py (sha256 80ff8680c6ad5b91df644ba727789b00a6ad123219937210e2732a9d0cf5b941, LF). Everything outside this block is
-// main's port (sha256 85bdebc1..., LF: 1cde8b82's 06688702... with #205's abstention of the `def` counts and of the
+// The port's half of the PATH-2a block in styxx/diffgate.py (sha256 00f943f7fcfa586f902860a38b83f8d2c06afc56620fcda90007ac7b430e04e8, LF). Everything outside this block is
+// main's port (sha256 d892b7fc..., LF: 1cde8b82's 06688702... with #205's abstention of the `def` counts and of the
 // compatibility reading and its two header patterns read as the Python reads them, and #206's count,
 // fix/diffgate-205-206, d74cc729...; then #179's `async def` read, #178's abstention and the abstention where #205's
 // seams part the two readers or two lines of one section define one test name, one after `async`,
 // fix/diffgate-178-179, ba76562c...; then the tests count's abstention narrowed to a claim at or below the larger
 // count, the one-sided #178, 1097d2fb...; then #174's old path and #175's segments in `only_touches`, as the
 // Python's, fix/diffgate-174-175, e32bb9dd...; then #169's reading of a path git wrote in quotes, as the Python's;
-// then #180's NFKC identifier comparisons; then the name table both readers carry, #300),
+// then #180's NFKC identifier comparisons; then the name table both readers carry, #300, and the trailing dot rule
+// of #294's review),
 // unchanged except that main's gateDiffText is named _gateDiffTextMain (its definition and its
 // DECLARE-1 self-call); the gateDiffText at the end of this block calls it and then the overlay, once. The overlay
 // reads each DECIDED claim once more and turns it UNCHECKABLE, with a reason naming the verdict it withholds, the

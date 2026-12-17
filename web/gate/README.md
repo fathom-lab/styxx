@@ -3,7 +3,7 @@
 The instrument is `styxx/diffgate.py`. Two browser surfaces cannot import it: the paste-in
 preview page and the bookmarklet. They run `diffgate.js`, a JavaScript transliteration of one
 specific file — `styxx/diffgate.py` with the git-only PATH-2c block and hook removed, sha256
-`80ff8680c6ad5b91df644ba727789b00a6ad123219937210e2732a9d0cf5b941` (LF line endings; a wheel
+`00f943f7fcfa586f902860a38b83f8d2c06afc56620fcda90007ac7b430e04e8` (LF line endings; a wheel
 built on Windows carries CRLF and hashes differently, so `py_side.py` normalises before it
 compares) — and this directory is the receipt for that port: the differential test that holds
 it to the Python's output, and the build that turns it into the bookmarklet people drag into
@@ -42,12 +42,14 @@ keys as it does where `core.quotePath` is off (a quoted name whose bytes are not
 With #180 the reader compares complete Python identifiers under NFKC, sha256
 `79d823fa592fef7e9e1bdb2b88a994f5567bf4f1f112dfe43b3b3d35012800c3`; and with the name table (see *The name table*
 below) it reads a name the same way on every supported runtime, sha256
-`99fc4dee012527a7eef39336cd1d063a4ba923250da622990783203e2d177dc8`) — plus the PATH-2a block (an
+`99fc4dee012527a7eef39336cd1d063a4ba923250da622990783203e2d177dc8`; and with the trailing dot rule (see *The trailing
+dot* below) it reads a claimed name that ends in U+00B7 or U+0387 as one of two names, sha256
+`d081c69223d4d3dd46e1c0f1a53d2cb5032aa9d706b3bb93a55e90285f47432e`) — plus the PATH-2a block (an
 overlay that only abstains, not yet released; see *PATH-2a* below), and a committed test cuts the
 block out and gets that reader back byte for byte, in both languages. On the branch of PATH-2c the Python file
 also holds R-101c, a second block after PATH-2a's that reads the two commits' files at the git door alone, and a
 hook in `gate_diff` that hands it the overlay's result (sha256
-`1264d0145c4565d3834d2385f686b85cfae4b69b8f119a0392ba1cefc5338b79`, which `py_side.py` pins). The port has no git door,
+`b6315004c6c3468e1e493f1f89c6c8d3e54dc52957ee9cf2902ba7e7d9702ecc`, which `py_side.py` pins). The port has no git door,
 so it has no R-101c: it is the transliteration of that file with R-101c's block and hook cut, which is the file
 named above, and the committed reconstruction cuts R-101c before it cuts PATH-2a. The port's record carries the
 eleven content keys and no identity: the differential compares named fields, so a Python record of
@@ -61,8 +63,9 @@ Python's, in the same change: the port with the block cut hashed to
 `ba76562ce173d148eee719b56f35bcc73239fca2f4613b7413e5a2c0c9f3fb14`, and with the one-sided #178 to
 `1097d2fb6a2484e64aeb5a5d3cd3c554a8b42d6ef11e9c204a8c53d981d35324`; #174 and #175 moved it with the Python's, in the same change, and it
 hashed to `e32bb9ddb2e52118576c3512330e2f16bf76e7f8ae9a932adc07bc9df3bb60f3`; #169 moved it with the Python's, in the same change. With
-#180 it hashed to `89df91965f6a8c3a1c05e6ec01d9d8ec0c662b79e8390462b8c9f7db6726fc6a`, and with the name table it hashes to
-`85bdebc12f3265febcd9fc0c5eecee9bbaa7c2cd0affc3999fd53d0b95cea503`.
+#180 it hashed to `89df91965f6a8c3a1c05e6ec01d9d8ec0c662b79e8390462b8c9f7db6726fc6a`, with the name table to
+`85bdebc12f3265febcd9fc0c5eecee9bbaa7c2cd0affc3999fd53d0b95cea503`, and with the trailing dot rule it hashes to
+`d892b7fcb9cc8b42392cccc22eff2e4321ca41a922c159bef80a75d06dd0e53c`.
 
 The port was first cut from the 7.47.0 wheel (`fb2d9b3e…`) and re-cut on 2026-09-16 for issue
 #110: the 7.47.0 templates count Python `def` lines and accuse a TypeScript commit that says
@@ -93,8 +96,8 @@ and the never-read count to the page.
 `terser -c -m --format ascii_only`, writes `bookmarklet.min.js` and `bookmarklet.href.txt`.
 `--check` rebuilds and compares against the committed files. The shipped bookmarklet is
 
-    bookmarklet.min.js    sha256 6796b2bf3f5e008df8f310e53ea184dc8e43f4860738c284ee68211f9364aa4c   69,726 chars
-    bookmarklet.href.txt  sha256 526ae77dc5c4c27eff6554b2dbb26e5fe08bb76c2e67c781a23a4ce0c47fff0d   69,737 chars
+    bookmarklet.min.js    sha256 31fad0f17e7601bb45c5bc76ab7d0fee33a4d2ae2432d28d9206d10f3850c99a   70,028 chars
+    bookmarklet.href.txt  sha256 c1d250a1da1afe0af5c62d7ff8fc904ea1691ca6932e553211484ddecd54eefc   70,039 chars
 
 (Earlier builds: `b04d14dc…`, 11,437 chars, from the 7.47.0 file — accuses outside Python;
 `9ea8f572…`, 17,686 chars, the BC-2 + COMPAT-1 re-cut — cannot see a binary file;
@@ -116,11 +119,13 @@ A bookmark that hashes to any of these is an old port; drag the new one. The pan
 
 Whatever a browser holds under that bookmark either hashes to the first line (drop the
 `javascript:` prefix) or is not this build. terser 5.51.2 produced these bytes. The bookmarklet reads Git-quoted
-paths (#169), compares Python identifiers under NFKC (#180) and carries the name table (#300).
+paths (#169), compares Python identifiers under NFKC (#180), carries the name table (#300) and reads a trailing U+00B7 or U+0387
+by the trailing dot rule (#294's review).
 Run `python web/gate/build_bookmarklet.py --check` to verify the build. The command rewrites
 `bookmarklet_src.js` before comparing the minified files, so the committed test runs it on a copy.
 
-The bytes named above are the build of the port as it stands with the name table: `bookmarklet_src.js`,
+The bytes named above are the build of the port as it stands with the name table and the trailing dot rule:
+`bookmarklet_src.js`,
 `bookmarklet.min.js` and `bookmarklet.href.txt` are one port. The same terser 5.51.2 rebuilds `main`'s build after
 #169, `d48696a1…`, byte for byte from the sources at `df363b54`, and #294's 67,432-char build, `f0162bc4…`, from the
 sources at `c3bd78be`.
@@ -140,7 +145,7 @@ reason, or reads one sentence more or less, is a disagreement.
     cd web/gate/differential             # on a checkout whose styxx/diffgate.py is the file named above
     python build_corpus.py               # 176 real pairs, pinned to shas (below)
     python fuzz_corpus.py                # 3,000 synthetic pairs, seeded
-    python py_side.py                    # refuses to run unless styxx/diffgate.py hashes to 1264d014…
+    python py_side.py                    # refuses to run unless styxx/diffgate.py hashes to b6315004…
     node js_side.js
     python differential.py
     node check_pairs.js                  # the 195 pinned pairs against their expect blocks (+ path2a_moves.json, issue205_moves.json, issue174_moves.json, issue180_moves.json)
@@ -270,6 +275,64 @@ two commits' files with the running interpreter's `ast`, so where the overlay wi
 an interpreter that parses the file can decide it and one that cannot leaves it UNCHECKABLE. The templates' own
 character classes (`\w`, `\b`) and the case folding of paths still follow the runtime. Node 22.23.5 and Node
 24.13.0 read every committed input alike but one, a path claim.
+
+## The trailing dot
+
+CPython takes U+00B7 (MIDDLE DOT) and U+0387 (GREEK ANO TELEIA, which NFKC folds to U+00B7) into a name after its
+opening character: `def foo·(): pass` compiles on every supported interpreter and binds `foo·`. Prose writes U+00B7
+after a word as punctuation. So `Added function foo·.` claims `foo·` or claims `foo`, and the sentence cannot say
+which. Before this rule both ports read the longer name alone, so that sentence over a diff that adds `def foo():`
+read CONTRADICTED, an accusation of a description that may be true. The rule comes from the review of pull request
+#294 (2026-12-15) and was agreed there on 2026-12-16:
+
+- **A claimed name that ends in U+00B7 or U+0387 is read both ways**, with the character and without it. Where the
+  two readings get one verdict, that verdict stands, with the reason of the name as spelled.
+- **Where the two readings part, the claim reads UNCHECKABLE**, an abstention on one side included. The reason
+  names the code point and both readings: "the claimed name ends in U+00B7, which CPython takes into a name and
+  prose writes after one; read with it the claim is CONTRADICTED, read without it VERIFIED, and this template cannot
+  tell which of the two names is claimed".
+- **A name ending in several is read one character at a time**: the shorter reading is the one this rule gives the
+  name without its last character, so `foo··` over an added `def foo():` abstains as `foo·` does.
+- **A U+00B7 inside a name is part of the name.** `col·leccio` reads as #180 left it.
+
+The rule decides nothing the readers did not decide before it: it turns a verdict into an abstention and never the
+other way. It lives outside the PATH-2a block in both ports (`_trailing_dot_rule` in `styxx/diffgate.py`,
+`_trailingDotRule` in `diffgate.js`), around the reader's own reading of a `symbol_added` claim, and a declared
+`adds_symbol: foo·` becomes the sentence the same reader reads, so it follows the rule too.
+
+The review's table, each row a one-file diff that adds the definitions named:
+
+| claim | added definitions | with the dot | without it | verdict |
+|---|---|---|---|---|
+| `Added function foo·.` | `foo` | CONTRADICTED | VERIFIED | UNCHECKABLE |
+| `Added function foo·.` (U+0387) | `foo` | CONTRADICTED | VERIFIED | UNCHECKABLE |
+| `Added function foo·.` | `foo·` | VERIFIED | UNCHECKABLE | UNCHECKABLE |
+| `Added function col·leccio·.` | `col·leccio` | CONTRADICTED | VERIFIED | UNCHECKABLE |
+| `Added function bar·.` | `foo` | CONTRADICTED | CONTRADICTED | CONTRADICTED |
+| `Added function foo·.` | `foo`, `foo·` | VERIFIED | VERIFIED | VERIFIED |
+| `Added function col·leccio.` | `col·leccio` | (no trailing dot) | | VERIFIED |
+
+In the third row the shorter name `foo` abstains as it did before the rule (#205): the added line would define
+`foo` if its name ended there, and it runs on into U+00B7.
+
+**Measured.** 12,600 generated inputs (seven names, each with no trailing character or with one, two or three of
+U+00B7 and U+0387 in every order, in six sentence forms, one of them declared, over 20 diffs: the name defined, a
+longer name, several, none, a class, an `async def`, a Markdown file, a string, a changed line), through the text door in both strict modes, with a script kept in the builder's
+scratch (not asserted): every record, reason text included, is the same on CPython 3.9.25, 3.12.3, 3.13.18 and
+3.14.6 and in the port on Node 24.13.0 and Node 22.23.5. Of the committed inputs the rule moves one,
+`path2:x1-a-claimed-name-ending-in-a-middle-dot-names-none-for-certain`, whose two dotted claims now abstain with
+the reason above.
+
+*Pinned:* `tests/test_diffgate_trailing_dot.py` asserts the seven rows and the edge cases (a declared name, two
+dots, one of each character, U+0387 claimed over U+00B7 defined, a class) in both ports, reasons included, and that
+no generated case there is decided where its two readings part.
+
+**What this does not do.** The rule compares the two readings of `main`'s reader, before the PATH-2a overlay reads
+the claim. Where both names are added and the shorter name's definition is a changed one (its `def` line is among
+the removed lines too), `main` reads both VERIFIED, the overlay withholds a claim on the shorter name (#101) and
+not one on the longer, and a claim spelled with the trailing character reads VERIFIED, as it did before the rule.
+The rule reads the claimed name of a `symbol_added` claim alone: a test count names no test, and a path that ends in
+either character is read as written.
 
 ## Drift: the port is ahead of the release
 
@@ -561,8 +624,8 @@ reads the same with `--strict` as without it, and where `main` raises the branch
 - The 6,677 committed inputs (the pinned pairs, `main`'s 3,000 fuzz pairs regenerated in memory, #161's reproductions
   and pair inputs, a seeded 2,000-pair PATH-2a fuzz and a seeded 1,000-input text-seam set), both strict modes, in
   Python and in the port: 0 records outside the relation (*pinned*; in the port 13,354 runs, 6 of which raise in
-  `main` and raise alike). Of 12,050 claims `main`'s Python decides there the overlay withholds 2,602, and of 11,860
-  its port decides, 2,471 (2,615 of 12,050 and 2,482 of 11,855 before #180 and the name table, on 6,672 inputs; 12,146 and 11,951 before #174 and #175, whose `main` leaves 96 scope claims in each port:
+  `main` and raise alike). Of 12,048 claims `main`'s Python decides there the overlay withholds 2,602, and of 11,858
+  its port decides, 2,471 (2,602 of 12,050 and 2,471 of 11,860 before the trailing dot rule, under which `main` leaves two claims of one input undecided; 2,615 of 12,050 and 2,482 of 11,855 before #180 and the name table, on 6,672 inputs; 12,146 and 11,951 before #174 and #175, whose `main` leaves 96 scope claims in each port:
   93 CONTRADICTEDs over `docs/..`, which git reads as the root and the prose that wrote them as `docs` and a period,
   one over `../docs/..`, a VERIFIED over a rename whose old path lies outside the prefixes, and a VERIFIED over a prefix
   that names the root; the overlay withholds as many as before; 12,058 and 11,863 before the one-sided #178, whose
@@ -638,7 +701,7 @@ reads the same with `--strict` as without it, and where `main` raises the branch
   Python runs in both strict modes: 0 outside the relation, no raise. `main`'s parser reads 69,053 of the rebuilt
   diffs back as the folded listing, the harness's own check of its reconstruction.
 - The minified bookmarklet, loaded in a stub page, equals this port on 13,354 runs (the 6,677 committed inputs,
-  both strict modes; 2,900 carry an overlay reason; *measured at this head*, on this head's build, `6796b2bf…`) and
+  both strict modes; 2,900 carry an overlay reason; *measured at this head*, on this head's build, `31fad0f1…`) and
   on every pinned pair (*pinned*). An earlier build was measured on 14,308 runs, #161's 482 reproductions with the
   `tests_pass` sentence on every other one among them; that set was not run again here. The tenth pass
   measured its own build the same way on 20,000 runs.
@@ -864,7 +927,7 @@ flavour; `scope-shape-rename-raw` is `main`'s own abstention now); #161's `path2
 
 Every abstention on `main`'s corpora is on synthetic input: the only real-world #97 record there, `corpus_real` pr98
 ("integrations/git/README.md — created."), is left as `main` has it, since neither of its two records is a false
-decided verdict. On the committed inputs as a whole (above) the overlay withholds 2,602 of 12,050 in Python (2,615 of 12,050 before #180 and the name table, 2,615
+decided verdict. On the committed inputs as a whole (above) the overlay withholds 2,602 of 12,048 in Python (2,602 of 12,050 before the trailing dot rule, 2,615 of 12,050 before #180 and the name table, 2,615
 of 12,146 before #174 and #175, 2,615 of 12,058 before the one-sided #178, 2,654 of 12,179 before review 3 of fix batch 1, 2,631 of 12,458 before
 #179 and #178); most of
 those inputs are fuzz built from the characters the rules read.

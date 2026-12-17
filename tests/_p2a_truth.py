@@ -233,14 +233,16 @@ _TESTS_V101 = ('                        _rem = {x for _a, _r in (sides or {}).va
                '                        got = _cnt(added_blob)\n'
                '                        inside = _cnt(inside_blob)\n'
                '                        placed = _cnt(sides_blob)\n').replace("BS", chr(92))
-_SYMBOL = ('                        hit = bool(re.search(pat, added_blob, re.M))\n'
-           '                        if re.search(pat, sides_blob, re.M) and not re.search(pat, inside_blob, re.M):  # #178\n')
-_SYMBOL_V101 = ('                        hit = bool(re.search(pat, added_blob, re.M))\n'
-                '                        _again = any(re.search(r"^BSs*(?:asyncBSs+)?(?:def|class)BSs+" + re.escape(d["name"])\n'
-                '                                               + r"BSb", _l) for _a, _r in (sides or {}).values() for _l in _r)\n'
-                '                        hit = hit and not _again\n'
-                '                        if not _again and (re.search(pat, sides_blob, re.M)\n'
-                '                                           and not re.search(pat, inside_blob, re.M)):  # #178\n'
+# The symbol's reading sits in `read(claimed)`, which the trailing dot rule of #294's review calls once for each name a
+# claimed name may be, so the variant weighs the name it is handed.
+_SYMBOL = ('                            hit = bool(re.search(pat, added_blob, re.M))\n'
+           '                            if re.search(pat, sides_blob, re.M) and not re.search(pat, inside_blob, re.M):  # #178\n')
+_SYMBOL_V101 = ('                            hit = bool(re.search(pat, added_blob, re.M))\n'
+                '                            _again = any(re.search(r"^BSs*(?:asyncBSs+)?(?:def|class)BSs+" + re.escape(claimed)\n'
+                '                                                   + r"BSb", _l) for _a, _r in (sides or {}).values() for _l in _r)\n'
+                '                            hit = hit and not _again\n'
+                '                            if not _again and (re.search(pat, sides_blob, re.M)\n'
+                '                                               and not re.search(pat, inside_blob, re.M)):  # #178\n'
                 ).replace("BS", chr(92))
 
 VARIANTS = {
@@ -294,13 +296,13 @@ _JS_TESTS_V101 = ("            const _rem = new Set();\n"
                   "            const got = _cnt(addedBlob);\n"
                   "            const inside = _cnt(insideBlob);\n"
                   "            const placed = _cnt(sidesBlob);\n").replace("BS", chr(92))
-_JS_SYMBOL = ("            const hit = pat.test(addedBlob);\n"
-              "            if (pat.test(sidesBlob) && !pat.test(insideBlob)) {   // #178\n")
-_JS_SYMBOL_V101 = ("            const _again = [...sides.values()].some(([, _r]) => _r.some(_l => "
-                   "new RegExp(\"^BSBSs*(?:asyncBSBSs+)?(?:def|class)BSBSs+\" + _reEscape(d.name) + \"BSBSb\")"
+_JS_SYMBOL = ("              const hit = pat.test(addedBlob);\n"
+              "              if (pat.test(sidesBlob) && !pat.test(insideBlob)) {   // #178\n")
+_JS_SYMBOL_V101 = ("              const _again = [...sides.values()].some(([, _r]) => _r.some(_l => "
+                   "new RegExp(\"^BSBSs*(?:asyncBSBSs+)?(?:def|class)BSBSs+\" + _reEscape(claimed) + \"BSBSb\")"
                    ".test(_l)));\n"
-                   "            const hit = pat.test(addedBlob) && !_again;\n"
-                   "            if (!_again && pat.test(sidesBlob) && !pat.test(insideBlob)) {   // #178\n").replace("BS", chr(92))
+                   "              const hit = pat.test(addedBlob) && !_again;\n"
+                   "              if (!_again && pat.test(sidesBlob) && !pat.test(insideBlob)) {   // #178\n").replace("BS", chr(92))
 
 PORT_VARIANTS = {
     "v97": [(_JS_FIND_PATH, _JS_FIND_PATH_V97)],
