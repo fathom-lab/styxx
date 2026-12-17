@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased] — papers: the 0.978 between DistilGPT-2 and GPT-2 is withdrawn (2026-12-17)
+
+- **`papers/ai-human-alignment/en/ERRATUM_llm_breadth_2026_12_15.md`.** `README.md` gave 0.978 as the meaning agreement of DistilGPT-2 and GPT-2. The number is reproduced, and it measures mostly how many tokens a word has: with the words shuffled among words of equal token count it is still 0.96. With position 0 left out the pair scores 0.51 or 0.41 as the study scored it and 0.84 or 0.90 with the dimensions standardized, and the shuffled pair 0.10 or less on average. Six of the seven claims in its table hold in some of the four corrected columns and not in others; an eighth, that reading the words in a context raises the alignment with human ratings, holds.
+- **`papers/ai-human-alignment/en/llm_breadth_rerun.py`** and its result file are new. The June result had no data file.
+- **Pointers and one figure.** `README.md`, `papers/INDEX.md` and `papers/ai-human-alignment/README.md` point to the erratum, and `meaning_distillation.png`, with the script that draws it, is marked as withdrawn. The AUC 0.85 in the same line of `README.md` now names the function it belongs to, `per_concept_alignment`, and cites `RESULT_real_drift_2026_06_03.md`, the result that holds it. `RESULT_llm_breadth_2026_06_03.md`, the June result corrected here, has a certificate and is not edited.
+- **No change to the package.** `meaning_agreement` compares the vectors it is given; the erratum says how to feed it and which control to run beside it.
+
 ## [Unreleased] — papers: three results are corrected, and 28 studies are named whose plan and result share one commit (2026-12-15)
 
 - **`papers/frequency-resonance/ERRATUM_consistency_oscillation_2026_12_15.md`.** One number in `RESULT_consistency_oscillation_2026_07_23.md` is 0.5143 and was printed as 0.0. The verdict stands by its frozen rule, but one of its two measures does not support the claim about distance. The document's certificate had passed the wrong number by matching it to a random seed, and styxx 8.0.3 still does. The certified file is not edited; `papers/INDEX.md` points to the erratum.
