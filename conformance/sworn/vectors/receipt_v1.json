@@ -4,7 +4,7 @@
  "count": 5,
  "vectors": [
   {
-   "id": "229f711174cae5c8c9e6046fdde7c7cf1e28e5d46dda67b8d7781662fa8305ff",
+   "id": "2b65f4ade1c4e6bb318ab8e662187d83654b1a1b5f152d93d42f3c133e152b6c",
    "family": "receipt_v1",
    "sources": [
     "tests/test_sworn.py::TestVerdictReceipt::test_a_receipt_from_another_verifier_build_is_reported_not_hidden"
@@ -17,7 +17,65 @@
     "manifest"
    ],
    "inputs": {
-    "receipt": "40c0140f8d0a6989bd4283e665551f6e402497b3439e6396ca998eed05f4b921",
+    "receipt": "fdd4d5fdf4831a3949b98fe3b55866331b15b390ce1850e22409bf7b72bab8b5",
+    "document": "25801a54d2459c4dbd72e974a824ef26fa51fbf8e1192eefa7029d7801aa10ce",
+    "sidecar": null,
+    "manifest": "1bed2d0b30de1476483dfaa5711eaceae6300bf5b64740149343650edbf46c09",
+    "tree": null
+   },
+   "expect": {
+    "outcome": "check",
+    "check": {
+     "status": "VERIFIED",
+     "digest_match": true,
+     "verdict_reproduces": true
+    }
+   }
+  },
+  {
+   "id": "4477b5f3cf84bc2391ea7bd2cb8f4df79c6ea8b7ba358fba10297f4998ce4522",
+   "family": "receipt_v1",
+   "sources": [
+    "tests/test_sworn.py::TestVerdictReceipt::test_a_tampered_verdict_or_document_fails_re_derivation"
+   ],
+   "rules": [
+    "R9"
+   ],
+   "mode": "receipt_check",
+   "requires": [
+    "manifest"
+   ],
+   "inputs": {
+    "receipt": "09e33b941ca12b8d6a1cbcb57b5a1cd2380c73a3d55c100a5edde9ba79f1c91f",
+    "document": "637b3b6b1ac524d8c277aa295b09f1f7886a342ec6204edba51c359380382f15",
+    "sidecar": null,
+    "manifest": "35e30e745d45f08fdde097302b8d938063528b8cd4d73a2e38bd4ad8ab81e6ed",
+    "tree": null
+   },
+   "expect": {
+    "outcome": "check",
+    "check": {
+     "status": "FAILED",
+     "digest_match": true,
+     "verdict_reproduces": false
+    }
+   }
+  },
+  {
+   "id": "4a30b6ab46bf9406bed96b0a03eb2cb6729b982df8100d43571b9a0f4a7fa850",
+   "family": "receipt_v1",
+   "sources": [
+    "tests/test_sworn.py::TestVerdictReceipt::test_the_receipt_is_content_addressed_and_re_derivable"
+   ],
+   "rules": [
+    "R9"
+   ],
+   "mode": "receipt_check",
+   "requires": [
+    "manifest"
+   ],
+   "inputs": {
+    "receipt": "cd2579eb2de226e5fc2ca7d33b46b604589b15d0b24d65ebe488dbea81e3af43",
     "document": "25801a54d2459c4dbd72e974a824ef26fa51fbf8e1192eefa7029d7801aa10ce",
     "sidecar": null,
     "manifest": "1bed2d0b30de1476483dfaa5711eaceae6300bf5b64740149343650edbf46c09",
@@ -85,7 +143,7 @@
    }
   },
   {
-   "id": "5c66ea2e8d1243d4918bc42c5027af1a415411d67cf5011158e2766a616f2264",
+   "id": "81c79e8dc6fd4ce8cb312b25a31c06d5782840ac2ae28bfe8dcf647b260d912d",
    "family": "receipt_v1",
    "sources": [
     "tests/test_sworn.py::TestVerdictReceipt::test_a_tampered_verdict_or_document_fails_re_derivation"
@@ -98,65 +156,7 @@
     "manifest"
    ],
    "inputs": {
-    "receipt": "6694f65abcee15c45bcc5b23938a82579b82d492c726a635520c3136a8c9a917",
-    "document": "637b3b6b1ac524d8c277aa295b09f1f7886a342ec6204edba51c359380382f15",
-    "sidecar": null,
-    "manifest": "35e30e745d45f08fdde097302b8d938063528b8cd4d73a2e38bd4ad8ab81e6ed",
-    "tree": null
-   },
-   "expect": {
-    "outcome": "check",
-    "check": {
-     "status": "FAILED",
-     "digest_match": true,
-     "verdict_reproduces": false
-    }
-   }
-  },
-  {
-   "id": "6a45636e7a34d121ff9fa65f928fbe882026030b7eb0c1bb40bf6fb2d7db529c",
-   "family": "receipt_v1",
-   "sources": [
-    "tests/test_sworn.py::TestVerdictReceipt::test_the_receipt_is_content_addressed_and_re_derivable"
-   ],
-   "rules": [
-    "R9"
-   ],
-   "mode": "receipt_check",
-   "requires": [
-    "manifest"
-   ],
-   "inputs": {
-    "receipt": "e853fb66a3f29f5b0689aaaecf4dc73199d4a1811f9e11b9a024dc42d11cf077",
-    "document": "25801a54d2459c4dbd72e974a824ef26fa51fbf8e1192eefa7029d7801aa10ce",
-    "sidecar": null,
-    "manifest": "1bed2d0b30de1476483dfaa5711eaceae6300bf5b64740149343650edbf46c09",
-    "tree": null
-   },
-   "expect": {
-    "outcome": "check",
-    "check": {
-     "status": "VERIFIED",
-     "digest_match": true,
-     "verdict_reproduces": true
-    }
-   }
-  },
-  {
-   "id": "aeb97d31bed4d6ab7e5ef2c5f9569916026cc754c5a540cd4e2420551e34d09b",
-   "family": "receipt_v1",
-   "sources": [
-    "tests/test_sworn.py::TestVerdictReceipt::test_a_tampered_verdict_or_document_fails_re_derivation"
-   ],
-   "rules": [
-    "R9"
-   ],
-   "mode": "receipt_check",
-   "requires": [
-    "manifest"
-   ],
-   "inputs": {
-    "receipt": "8d74915dfcf11160a4c3874dbb5052f0ff8584b22b4a3fa883d2a09bf4c34199",
+    "receipt": "606b3936e0501eb7b828606a1dfb210b68ce0fe4d76435915865bb45a04dfd92",
     "document": "25801a54d2459c4dbd72e974a824ef26fa51fbf8e1192eefa7029d7801aa10ce",
     "sidecar": null,
     "manifest": "35e30e745d45f08fdde097302b8d938063528b8cd4d73a2e38bd4ad8ab81e6ed",
