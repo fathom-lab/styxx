@@ -46,18 +46,20 @@ ax.text(3.05, 0.93, "meaning intact", color=GREEN, fontsize=10, ha="right")
 ax.text(3.05, 0.04, "meaning broken", color=RED, fontsize=10, ha="right")
 save(fig, "meaning_quantization.png")
 
-# (2) distillation QA on real LLMs
-fig, ax = base("do two models MEAN the same?", "a distilled model keeps its teacher's meaning — real open LLMs")
+# (2) distillation QA on real LLMs. WITHDRAWN 2026-12-15: the top bar measures mostly token count, not meaning.
+# All five bars come from the same reading. See en/ERRATUM_llm_breadth_2026_12_15.md; the numbers are kept as published.
+fig, ax = base("do two models MEAN the same?", "WITHDRAWN 2026-12-15 — see ERRATUM_llm_breadth")
 fig.subplots_adjust(left=0.27)
 pairs = ["BLOOM ↔ GPT-2", "Qwen ↔ GPT-2", "Pythia-410m ↔ GPT-2", "Pythia-160m ↔ Pythia-410m", "DistilGPT-2 ↔ GPT-2"]
 vals = [0.027, 0.137, 0.274, 0.541, 0.978]
-cols = [RED, GRAY, GRAY, CYAN, GREEN]
+cols = [GRAY] * 5
 ax.barh(range(5), vals, color=cols, height=0.6)
 for i, v in enumerate(vals):
     ax.annotate(f"{v:.3f}", (v, i), xytext=(6, 0), textcoords="offset points", va="center", color=cols[i], fontsize=11, fontweight="bold")
 ax.set_yticks(range(5)); ax.set_yticklabels(pairs, color="#cccccc", fontsize=10.5)
 ax.set_xlim(0, 1.12); ax.set_xlabel("meaning agreement (reference-free)", color="#cccccc", fontsize=11)
-ax.text(0.985, 4.32, "distilled child — meaning preserved", color=GREEN, fontsize=9.5, ha="right")
+ax.text(1.1, 1.45, "WITHDRAWN", color=RED, fontsize=34, fontweight="bold", ha="right", va="center")
+ax.text(1.1, 0.75, "the top bar is still 0.96 with words\nshuffled among words of equal token count", color=RED, fontsize=9.5, ha="right", va="center")
 ax.grid(True, axis="x", color=GRID, lw=0.8); ax.grid(False, axis="y")
 save(fig, "meaning_distillation.png")
 

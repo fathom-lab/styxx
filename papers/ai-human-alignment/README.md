@@ -21,8 +21,10 @@ A monitor that reads the **meaning behind a model's output**, not the output. It
 **concept geometry** (the relational structure of how it represents concepts) to a **human meaning
 reference**, and reports an alignment score, a HEALTHY/DEGRADED/BROKEN verdict, and *which* concepts
 diverge. Built on a mean-centered, L2-normalized cosine-RDM, so the angular channel is **provably invariant
-to rotation, scale, and translation** (it reads meaning, not the surface basis); a second **dispersion**
-channel catches the one thing the angular channel is blind to — a uniform collapse toward the mean.
+to rotation, uniform scale, and translation** (it reads the arrangement of the concepts, not the surface basis); a second **dispersion**
+channel catches the one thing the angular channel is blind to — a uniform collapse toward the mean. The score compares
+whatever structure the vectors share; by itself it cannot tell meaning from a surface feature such as token count
+([erratum](en/ERRATUM_llm_breadth_2026_12_15.md)).
 
 ## How hard it was validated ([`cn/`](cn/), [`en/`](en/))
 | dimension | result |
@@ -58,6 +60,7 @@ normative data with a *literature-grounded decline model* — **not** a clinical
 ## Map
 - [`cn/`](cn/) — the discovery + the monitor: human-feature alignment, the monitor, its validation.
 - [`en/`](en/) — English generalization, real-drift, cross-model agreement.
+  The 0.978 meaning agreement of DistilGPT-2 and GPT-2 is withdrawn: [`en/ERRATUM_llm_breadth`](en/ERRATUM_llm_breadth_2026_12_15.md).
 - [`human/`](human/) — meaning as a human cognitive vital sign.
 - [`SYNTHESIS_geometry_of_meaning`](SYNTHESIS_geometry_of_meaning_2026_06_03.md) — the research arc (convergence, AI↔human, AI↔brain) it grew from.
 
