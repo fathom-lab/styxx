@@ -3,7 +3,7 @@
 The instrument is `styxx/diffgate.py`. Two browser surfaces cannot import it: the paste-in
 preview page and the bookmarklet. They run `diffgate.js`, a JavaScript transliteration of one
 specific file — `styxx/diffgate.py` with the git-only PATH-2c block and hook removed, sha256
-`26716e4005976324545f1d3976769da0a162db6b4a8c345c158443d9df9eba35` (LF line endings; a wheel
+`80ff8680c6ad5b91df644ba727789b00a6ad123219937210e2732a9d0cf5b941` (LF line endings; a wheel
 built on Windows carries CRLF and hashes differently, so `py_side.py` normalises before it
 compares) — and this directory is the receipt for that port: the differential test that holds
 it to the Python's output, and the build that turns it into the bookmarklet people drag into
@@ -35,16 +35,19 @@ abstention narrowed to a claim at or below the larger count, the one-sided #178,
 prefixes, and resolves a prefix's `.` and `..` segments as git resolves a pathspec, abstaining where it cannot, sha256
 `6944190cd9c52f81d04dbd3628a14ac11dbb2ed4d2b5eb2a1a9f348f224c3305`; and then one change outside any reading path:
 `fetch_pr` sends its token as an unredirected header and follows a redirect only within https://api.github.com, sha256
-`6227343086241ec022ef14c023657a6d0aeb144118cb12c80decdf2db422e4bb`. With #180 the reader compares complete
-Python identifiers under NFKC, sha256
-`86a5fa6eff5a0553ce0ed3eae2e4e9c9d060fb5560572c4f88568ac407507ec6`; and with the name table (see *The name table*
+`6227343086241ec022ef14c023657a6d0aeb144118cb12c80decdf2db422e4bb`; and then one change on reading paths, #169: a path git
+wrote in C-style quotes (a `diff --git`, `---` or `+++` header, a `rename from` or `rename to` line, a row of
+`git diff --name-status`) is read as the path it names, so a file whose name is UTF-8 and holds a byte from 0x80 up
+keys as it does where `core.quotePath` is off (a quoted name whose bytes are not UTF-8 is left as it is written).
+With #180 the reader compares complete Python identifiers under NFKC, sha256
+`79d823fa592fef7e9e1bdb2b88a994f5567bf4f1f112dfe43b3b3d35012800c3`; and with the name table (see *The name table*
 below) it reads a name the same way on every supported runtime, sha256
-`fcead5f9630f6495ef972d7d71c06dcd58bd0b9ad31d71c89273bf5dc896186c`) — plus the PATH-2a block (an
+`99fc4dee012527a7eef39336cd1d063a4ba923250da622990783203e2d177dc8`) — plus the PATH-2a block (an
 overlay that only abstains, not yet released; see *PATH-2a* below), and a committed test cuts the
 block out and gets that reader back byte for byte, in both languages. On the branch of PATH-2c the Python file
 also holds R-101c, a second block after PATH-2a's that reads the two commits' files at the git door alone, and a
 hook in `gate_diff` that hands it the overlay's result (sha256
-`59c288cd57daa866a7af501c2d78bf8cb69c34581121a472a146dc190807f6b0`, which `py_side.py` pins). The port has no git door,
+`1264d0145c4565d3834d2385f686b85cfae4b69b8f119a0392ba1cefc5338b79`, which `py_side.py` pins). The port has no git door,
 so it has no R-101c: it is the transliteration of that file with R-101c's block and hook cut, which is the file
 named above, and the committed reconstruction cuts R-101c before it cuts PATH-2a. The port's record carries the
 eleven content keys and no identity: the differential compares named fields, so a Python record of
@@ -57,9 +60,9 @@ and a declared count in ASCII digits with a reason that names any other characte
 Python's, in the same change: the port with the block cut hashed to
 `ba76562ce173d148eee719b56f35bcc73239fca2f4613b7413e5a2c0c9f3fb14`, and with the one-sided #178 to
 `1097d2fb6a2484e64aeb5a5d3cd3c554a8b42d6ef11e9c204a8c53d981d35324`; #174 and #175 moved it with the Python's, in the same change, and it
-hashed to `e32bb9ddb2e52118576c3512330e2f16bf76e7f8ae9a932adc07bc9df3bb60f3`. With #180 it hashed to
-`adc115273a751d24305be7e3eb4a7b2f423e2a117258f67b2615ce7855f34b91`, and with the name table it hashes to
-`d3822056640871101a53d012ea2fed6952c33aef02e8b66862b7913aa601e9af`.
+hashed to `e32bb9ddb2e52118576c3512330e2f16bf76e7f8ae9a932adc07bc9df3bb60f3`; #169 moved it with the Python's, in the same change. With
+#180 it hashed to `89df91965f6a8c3a1c05e6ec01d9d8ec0c662b79e8390462b8c9f7db6726fc6a`, and with the name table it hashes to
+`85bdebc12f3265febcd9fc0c5eecee9bbaa7c2cd0affc3999fd53d0b95cea503`.
 
 The port was first cut from the 7.47.0 wheel (`fb2d9b3e…`) and re-cut on 2026-09-16 for issue
 #110: the 7.47.0 templates count Python `def` lines and accuse a TypeScript commit that says
@@ -90,8 +93,8 @@ and the never-read count to the page.
 `terser -c -m --format ascii_only`, writes `bookmarklet.min.js` and `bookmarklet.href.txt`.
 `--check` rebuilds and compares against the committed files. The shipped bookmarklet is
 
-    bookmarklet.min.js    sha256 0b0d539752a91400e0d13da1884266a79f052fcfa12824739e2669b517fe3bb7   68,612 chars
-    bookmarklet.href.txt  sha256 04441741b3f456e8296702157bfceb0659787c9b636d7d5f8c38f921457542f9   68,623 chars
+    bookmarklet.min.js    sha256 6796b2bf3f5e008df8f310e53ea184dc8e43f4860738c284ee68211f9364aa4c   69,726 chars
+    bookmarklet.href.txt  sha256 526ae77dc5c4c27eff6554b2dbb26e5fe08bb76c2e67c781a23a4ce0c47fff0d   69,737 chars
 
 (Earlier builds: `b04d14dc…`, 11,437 chars, from the 7.47.0 file — accuses outside Python;
 `9ea8f572…`, 17,686 chars, the BC-2 + COMPAT-1 re-cut — cannot see a binary file;
@@ -110,10 +113,10 @@ source; `eb2465a6…`, 59,765 chars, #238's, whose `only_touches` read no rename
 A bookmark that hashes to any of these is an old port; drag the new one. The panel text still names the 7.48.0 port; see *PATH-2a* below.)
 
 Whatever a browser holds under that bookmark either hashes to the first line (drop the
-`javascript:` prefix) or is not this build. terser 5.51.2 produced these bytes, and rebuilds `main`'s 64,919-char
-build (`fe38f4b7…`, `main` at `ef432f35`) and #294's 66,330-char build (`b8422604…`) from their own sources byte for
-byte. (`build_bookmarklet.py`'s docstring names the same version. Its `--check` writes
-`bookmarklet_src.js` before it compares, so run it on a copy; the committed test does.)
+`javascript:` prefix) or is not this build. terser 5.51.2 produced these bytes. The bookmarklet reads Git-quoted
+paths (#169), compares Python identifiers under NFKC (#180) and carries the name table (#300).
+Run `python web/gate/build_bookmarklet.py --check` to verify the build. The command rewrites
+`bookmarklet_src.js` before comparing the minified files, so the committed test runs it on a copy.
 
 `differential/` — the test. Read on. `differential/name_skew.py` moves the list of code points both ports carry
 (*The name table* below).
@@ -130,7 +133,7 @@ reason, or reads one sentence more or less, is a disagreement.
     cd web/gate/differential             # on a checkout whose styxx/diffgate.py is the file named above
     python build_corpus.py               # 176 real pairs, pinned to shas (below)
     python fuzz_corpus.py                # 3,000 synthetic pairs, seeded
-    python py_side.py                    # refuses to run unless styxx/diffgate.py hashes to 59c288cd…
+    python py_side.py                    # refuses to run unless styxx/diffgate.py hashes to 1264d014…
     node js_side.js
     python differential.py
     node check_pairs.js                  # the 195 pinned pairs against their expect blocks (+ path2a_moves.json, issue205_moves.json, issue174_moves.json, issue180_moves.json)

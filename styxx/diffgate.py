@@ -500,6 +500,77 @@ def _read_apart(text: str) -> str | None:
     return None if m is None else f"U+{ord(m.group()):04X}"
 
 
+# #169. Git writes a path in C-style quotes where it holds a double quote, a backslash, a control character or, with
+# core.quotePath as git ships it, any byte from 0x80 up: `"a/src/caf\303\251.py"` in a `diff --git`, `---` or `+++`
+# header, `"src/caf\303\251.py"` after `rename from`, `rename to` and in `git diff --name-status`. Both doors kept the
+# quotes and the escapes in the file key (`"b/src/caf/303/251.py"`, `"src/caf/303/251.py"`), so a true claim about src/
+# read CONTRADICTED. A quoted path is now read as the path it names, by the rule of git's own unquote_c_style: a
+# backslash before one of `abtnvfr"\` or before three octal digits from 000 to 377, and nothing else. The
+# bytes the octal escapes spell are read as UTF-8, which is how `_git` reads the same name where core.quotePath is off.
+# A text that is not such a path (no closing quote, a quote inside, another escape, nothing between the quotes, or
+# bytes that are not well-formed UTF-8, such as a Latin-1 name's) is left as it is written, and so is every path git
+# did not quote. Two names whose bytes are not UTF-8 so keep the two keys they had; no character stands in for a byte.
+_C_ESCAPES = {"a": 7, "b": 8, "t": 9, "n": 10, "v": 11, "f": 12, "r": 13, '"': 34, "\\": 92}
+
+
+def _utf8(run: bytearray) -> str | None:
+    """#169: the text the bytes of `run` spell as UTF-8, or None where they are not well-formed UTF-8."""
+    try:
+        return run.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+
+
+def _c_unescape(body: str) -> str | None:
+    """#169: the path the text between a quoted path's two quotes names, or None where it is not git's quoting of a
+    name in UTF-8."""
+    out: list = []
+    run = bytearray()                                   # the bytes from 0x80 up that consecutive escapes spell
+    i, n = 0, len(body)
+    while i <= n:
+        ch = body[i:i + 1]                              # "" once past the end, which closes a run as a character does
+        e = body[i + 1:i + 2]
+        if ch == '"':
+            return None
+        if ch != "\\":
+            byte = -1
+            i += 1
+        elif e and e in _C_ESCAPES:
+            byte = _C_ESCAPES[e]
+            i += 2
+        elif i + 3 < n and e in ("0", "1", "2", "3") and body[i + 2] in "01234567" and body[i + 3] in "01234567":
+            byte = (ord(e) - 48) * 64 + (ord(body[i + 2]) - 48) * 8 + ord(body[i + 3]) - 48
+            i += 4
+        else:
+            return None
+        if byte >= 0x80:
+            run.append(byte)
+            continue
+        if run:
+            text = _utf8(run)
+            if text is None:
+                return None
+            out.append(text)
+            run = bytearray()
+        out.append(ch if byte < 0 else chr(byte))
+    return "".join(out)
+
+
+def _unquoted(written: str) -> str:
+    """#169: the path `written` names where it is one git wrote in quotes, else `written` as it is."""
+    if not written.startswith('"') or not written.endswith('"') or len(written) < 3:
+        return written
+    path = _c_unescape(written[1:-1])
+    return written if path is None else path
+
+
+def _side_path(written: str, prefix: str) -> str:
+    """#169: the path a `---` or `+++` header names: `written` unquoted where git quoted it, then without `prefix`
+    (a/ or b/) where it starts with it. Whether a header is /dev/null is read on the header as it is written."""
+    path = _unquoted(written)
+    return path[2:] if path.startswith(prefix) else path
+
+
 def _header_paths(line: str) -> tuple[str, str]:
     """`diff --git a/X b/Y` -> (X, Y). Same-name headers split at the middle; the rest by regex."""
     body = line[len("diff --git "):]
@@ -513,6 +584,10 @@ def _header_paths(line: str) -> tuple[str, str]:
         return "", ""
     a = m.group("qa") if m.group("qa") is not None else (m.group("a") or "")
     b = m.group("qb") if m.group("qb") is not None else (m.group("b") or "")
+    if m.group("qa") is not None:
+        a = _c_unescape(a) or a                         # #169: a quoted path, as the path it names
+    if m.group("qb") is not None:
+        b = _c_unescape(b) or b
     return a, b
 
 
@@ -530,9 +605,9 @@ class _Pending:
         elif line.startswith("deleted file mode"):
             self.status = "D"
         elif line.startswith("rename from "):
-            self.a = line[len("rename from "):]
+            self.a = _unquoted(line[len("rename from "):])             # #169
         elif line.startswith("rename to "):
-            self.b = line[len("rename to "):]
+            self.b = _unquoted(line[len("rename to "):])
         else:
             m = _BINARY_LINE.match(line)
             if m:
@@ -573,9 +648,9 @@ def parse_unified_diff_sides(diff_text: str) -> dict:
         elif line.startswith("+++ "):
             new = line[4:].strip()
             if new == "/dev/null":
-                raw = old_path[2:] if old_path and old_path.startswith("a/") else (old_path or "")
+                raw = _side_path(old_path or "", "a/")      # #169: a quoted path, as the path it names
             else:
-                raw = new[2:] if new.startswith("b/") else new
+                raw = _side_path(new, "b/")
             cur = _norm(raw)
             sides.setdefault(cur, ([], []))
             pending = None
@@ -602,7 +677,7 @@ def parse_unified_diff_renames(diff_text: str) -> list:
         elif line.startswith("+++ "):
             pending = False
         elif pending and line.startswith("rename from "):
-            old = _norm(line[len("rename from "):])
+            old = _norm(_unquoted(line[len("rename from "):]))         # #169
             if old:
                 out.append(old)
     return out
@@ -621,6 +696,17 @@ def _edge_cut(s: str) -> str:
     return s[a:z]
 
 
+def _section_path(header: str, stripped: str, prefix: str) -> str:
+    """#169, for `_diff_sections`: the path a `---` or `+++` header names, as `_side_path` reads it, but with a path
+    git wrote in quotes found on `_edge_cut(header)`, which both ports hold alike, where `stripped` (the header after
+    this port's strip() or trim()) may keep a code point past the closing quote that the other port's removes."""
+    cut = _edge_cut(header)
+    path = _unquoted(cut)
+    if path == cut:                                     # not a quoted path on the edge set: as _side_path reads it
+        path = stripped
+    return path[2:] if path.startswith(prefix) else path
+
+
 def _diff_sections(diff_text: str) -> list:
     """#178: [(path, added_lines)] for each `+++` section of the diff, in order. It walks the lines as
     `parse_unified_diff_sides` does (the same branches in the same order), so each added line is placed as that
@@ -629,22 +715,24 @@ def _diff_sections(diff_text: str) -> list:
     not after strip(). The ports build the keys apart (Python's strip() and the port's trim() remove different code
     points, and the runtimes lower case differently): strip() reads `+++ /dev/null<U+0085>` as a deletion where
     trim() does not, and trim() reads `+++ /dev/null<U+FEFF>` so where strip() does not. On `_edge_cut` both ports
-    take the `---` path there. The port's _diffSections is the same walk."""
+    take the `---` path there. #169: a header git wrote in quotes is read on `_edge_cut` too (`_section_path`), since
+    only one of strip() and trim() leaves `"b/t.py"<U+FEFF>` ending in its quote. The port's _diffSections is the
+    same walk."""
     out: list = []
-    old_path = None
+    old_path = old_header = None
     cur = None
     for line in _git_lines(diff_text):                  # #205: git's line ends, as parse_unified_diff_sides reads them
         if line.startswith("diff --git "):
             cur = None
         elif line.startswith("--- "):
-            old_path = line[4:].strip()
+            old_path, old_header = line[4:].strip(), line[4:]
             cur = None
         elif line.startswith("+++ "):
             new = line[4:].strip()
             if _edge_cut(line[4:]) == "/dev/null":      # not on strip(): the port's trim() removes another set
-                raw = old_path[2:] if old_path and old_path.startswith("a/") else (old_path or "")
+                raw = _section_path(old_header or "", old_path or "", "a/")
             else:
-                raw = new[2:] if new.startswith("b/") else new
+                raw = _section_path(line[4:], new, "b/")
             cur = (_norm(raw), [])
             out.append(cur)
         elif cur is not None and line.startswith("+") and not line.startswith("+++"):
@@ -794,11 +882,11 @@ def _seam_edges(s: str) -> tuple:
 
 def _seam_py(path: str, cut: bool) -> bool:
     """#205: whether `path` ends in .py or .pyi, lowered as `_diff_touches_python` lowers it; with `cut`, after every
-    trailing code point at or below U+0020 or from U+007F up is removed, a tail either port's reading may reach."""
-    e = len(path)
-    while cut and e and (ord(path[e - 1]) <= 32 or ord(path[e - 1]) >= 127):
-        e -= 1
-    return path[:e].lower().endswith(_PY_SUFFIXES)
+    trailing code point at or below U+0020 or from U+007F up is removed, a tail either port's reading may reach.
+    #169: with `cut` a header one port may read bare is unquoted where git quoted it, and its tail cut again."""
+    if cut:
+        path = _edge_cut(_unquoted(_edge_cut(path)))    # #169: a quoted path a port reads once its edge is cut
+    return path.lower().endswith(_PY_SUFFIXES)
 
 
 def _seam_header(diff_text: str) -> str | None:
@@ -826,7 +914,7 @@ def _seam_header(diff_text: str) -> str | None:
             if k is not None:
                 if _seam_py(path, True):
                     seam = seam or k
-            elif _seam_py(_norm(core[len(cut):] if core.startswith(cut) else core), False):
+            elif _seam_py(_norm(_side_path(core, cut)), False):         # #169
                 alike = True
     return None if alike else seam
 
@@ -1484,11 +1572,11 @@ def parse_unified_diff(diff_text: str) -> tuple[dict[str, str], str]:
         elif line.startswith("+++ "):
             new = line[4:].strip()
             if new == "/dev/null":
-                status[_norm(old_path[2:] if old_path.startswith("a/") else old_path)] = "D"
+                status[_norm(_side_path(old_path, "a/"))] = "D"         # #169: a quoted path, as the path it names
             elif old_path in ("/dev/null", None):
-                status[_norm(new[2:] if new.startswith("b/") else new)] = "A"
+                status[_norm(_side_path(new, "b/"))] = "A"
             else:
-                status[_norm(new[2:] if new.startswith("b/") else new)] = "M"
+                status[_norm(_side_path(new, "b/"))] = "M"
             pending = None
         elif line.startswith("+") and not line.startswith("+++"):
             added.append(line[1:])
@@ -1547,10 +1635,10 @@ def gate_diff(summary_text: str, repo: str | Path, base: str, head: str,
     for line in _git_lines(name_status):                # #205: a path may hold U+0085, U+2028, U+2029 raw
         parts = line.split("\t")
         if len(parts) >= 2:
-            st, path = parts[0][:1], parts[-1]
+            st, path = parts[0][:1], _unquoted(parts[-1])       # #169: git quotes a path here as in a header
             status[_norm(path)] = st            # A / M / D / R
-            if st == "R" and len(parts) >= 3 and _norm(parts[1]):
-                sources.append(_norm(parts[1]))      # #174: the rename's old path
+            if st == "R" and len(parts) >= 3 and _norm(_unquoted(parts[1])):
+                sources.append(_norm(_unquoted(parts[1])))      # #174: the rename's old path
     diff_text = _git(repo, "diff", f"{base}..{head}")
     added_lines = [l[1:] for l in _git_lines(diff_text)          # #205
                    if l.startswith("+") and not l.startswith("+++")]
@@ -2040,7 +2128,7 @@ def _P2aFacts(diff_text: str, name_status: str | None = None, summary: str = "")
 # data and calls what it is given; code that reaches around its argument by reflection (a class reached by type(), a
 # function's __globals__, a frame) is not covered (NOTE_path2a_eleventh_pass_2026_10_05). DECIDE's copy is built from
 # the block's own slotted classes, so nothing of main's is reachable from it as data.
-# Everything outside this block is main's reader (sha256 8e0c0ea9..., LF: f457d2e4..., which is 4eb3d6f0..., 1cde8b82's
+# Everything outside this block is main's reader (sha256 99fc4dee..., LF: f457d2e4..., which is 4eb3d6f0..., 1cde8b82's
 # 9b620e00... with the demo's CONTRADICTED label, fix/contradicted-not-lie, plus the record naming its instrument,
 # identity phase 2; then #205, fix/diffgate-205-206, moved reading paths: every piece of git output is cut at git's
 # line ends, and the `def` counts and the compatibility reading abstain over a line holding a character of _READ_APART;
@@ -2053,7 +2141,9 @@ def _P2aFacts(diff_text: str, name_status: str | None = None, summary: str = "")
 # one-sided #178, 969abb0d...; then #174 and #175, fix/diffgate-174-175, moved reading paths: `only_touches` reads a
 # rename's old path and abstains where only it lies outside the prefixes, and resolves a prefix's `.` and `..` segments
 # as git resolves a pathspec, 6944190c...; then fetch_pr's token sent as an unredirected header and its redirects kept
-# to the API's origin, fix/diffgate-token-redirect, 62273430...; then #180's bound Python identifiers). The two doors call
+# to the API's origin, fix/diffgate-token-redirect, outside any reading path, 62273430...; then #169 moved reading
+# paths at both doors: a path git wrote in quotes is read as the path it names; then #180 added NFKC identifier
+# comparisons; then the name table both readers carry (#300)). The two doors call
 # `_p2a_abstain` on the gate main's `_gate` returns. The overlay reads each DECIDED claim once more and turns it
 # UNCHECKABLE, with a reason that names the verdict it withholds, the defect and main's own reason verbatim, only
 # where #97, #121 or #101 can have made it wrong:
@@ -2275,7 +2365,8 @@ def _p2a_regs_raw(lines: list) -> list:
     """(path as written, status, via) wherever parse_unified_diff hands a path to _norm, in its order: its loop
     line for line (`lines`, the diff cut where main's _git_lines cuts it, #205), `status[_norm(x)] = st` read as an
     append; via '+' assigns, 'p' (a BIN-1 flush) registers only a key not yet held. A flush is kept even where its key
-    is already registered."""
+    is already registered. A path git wrote in quotes is the path main hands to _norm, the one it names (#169, by
+    main's own _side_path, _unquoted and _Pending)."""
     regs: list = []
     old_path = None
     pending = None
@@ -2295,11 +2386,11 @@ def _p2a_regs_raw(lines: list) -> list:
         elif line.startswith("+++ "):
             new = line[4:].strip(_P2A_PY_SPACE)
             if new == "/dev/null":
-                regs.append((old_path[2:] if old_path.startswith("a/") else old_path, "D", "+"))
+                regs.append((_side_path(old_path, "a/"), "D", "+"))     # #169: main's reading of a quoted path
             elif old_path in ("/dev/null", None):
-                regs.append((new[2:] if new.startswith("b/") else new, "A", "+"))
+                regs.append((_side_path(new, "b/"), "A", "+"))
             else:
-                regs.append((new[2:] if new.startswith("b/") else new, "M", "+"))
+                regs.append((_side_path(new, "b/"), "M", "+"))
             pending = None
         elif line.startswith("+") and not line.startswith("+++"):
             pass
@@ -2314,7 +2405,7 @@ def _p2a_regs_git(name_status: str) -> list:
     for line in _p2a_lines(name_status, _P2A_COARSE):     # as main's gate_diff cuts it (#205)
         parts = line.split("\t")
         if len(parts) >= 2:
-            regs.append((parts[-1], parts[0][:1], "+"))
+            regs.append((_unquoted(parts[-1]), parts[0][:1], "+"))      # #169, as main's gate_diff
     return regs
 
 
@@ -2329,7 +2420,7 @@ def _p2a_sources_raw(lines: list) -> list:
         elif line.startswith("+++ "):
             pending = False
         elif pending and line.startswith("rename from "):
-            out.append(line[len("rename from "):])
+            out.append(_unquoted(line[len("rename from "):]))           # #169, as main's
     return out
 
 
@@ -2339,7 +2430,7 @@ def _p2a_sources_git(name_status: str) -> list:
     for line in _p2a_lines(name_status, _P2A_COARSE):
         parts = line.split("\t")
         if len(parts) >= 3 and parts[0][:1] == "R":
-            out.append(parts[1])
+            out.append(_unquoted(parts[1]))                             # #169, as main's
     return out
 
 
@@ -3670,7 +3761,8 @@ _P2A_CHECKERS = frozenset({"selfcheck_p2a_asks_no_runtime", "_p2a_regex_problems
 # main's names the block uses. A module, `getattr`, `operator`, `builtins` or `unicodedata` is refused by name.
 _P2A_NAMES_OK = frozenset({"len", "set", "list", "dict", "tuple", "frozenset", "any", "all", "min", "max",
                            "enumerate", "zip", "range", "bool", "isinstance", "str", "Exception", "chr",
-                           "re", "_Pending", "PATH1_EXTENSIONS", "_PATH_KINDS", "DiffGate"})
+                           "re", "_Pending", "PATH1_EXTENSIONS", "_PATH_KINDS", "DiffGate",
+                           "_unquoted", "_side_path"})
 # ... and read only these attributes: the str, list, dict and set methods the block calls (none reads a Unicode
 # table: every strip and split carries its characters), the regex methods, and the fields of the record, of main's
 # _Pending and of the facts object. A dunder, `__getattribute__` or any method not listed is refused.

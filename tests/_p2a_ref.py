@@ -4,8 +4,9 @@
 the PATH-2a block cut out and the door hooks reverted -- the reconstruction -- asserted to hash to the reader pinned
 below (origin/main 1cde8b82's, then that file with the demo's CONTRADICTED label, fix/contradicted-not-lie, then that
 file with the record naming its instrument, identity phase 2, then that file with #205's reading, fix/diffgate-205-206,
-then that file with #179's and #178's reading, fix/diffgate-178-179) and to the port pinned below (1cde8b82's, then
-that file with #205's and #206's reading, then that file with #179's and #178's). Every differential in the
+then that file with #179's and #178's reading, fix/diffgate-178-179, then #174's and #175's, then #169's) and to the
+port pinned below (1cde8b82's, then that file with #205's and #206's reading, then that file with #179's and #178's,
+then #174's and #175's, then #169's). Every differential in the
 PATH-2a tests runs against that reconstruction, so the reference cannot drift from the reader the branch actually
 carries.
 """
@@ -59,13 +60,20 @@ FIXTURE = ROOT / "tests" / "fixtures" / "path2a_repros.json"
 # changed the reader outside the block and outside any reading path: `fetch_pr` sends its token as an unredirected
 # header and follows a redirect only within the API's origin. main's port did not move, and no figure below was
 # measured again.
-# #180 changed both readers to compare complete Python identifiers under NFKC (86a5fa6e... and adc11527... were the
+# 6227343086241ec022ef14c023657a6d0aeb144118cb12c80decdf2db422e4bb was that file. #169 then changed the reader and
+# main's port outside the block on reading paths (e32bb9dd... was the port): a path git wrote in C-style quotes is
+# read as the path it names, at a `diff --git`, `---` or `+++` header, at `rename from` and `rename to` and at a row
+# of `git diff --name-status`; the block's model of main's registrations and rename sources reads the same path, by
+# main's own `_side_path` and `_unquoted`. So relation (A), the lockstep and bar C run against the new main in both
+# languages. No generator the PATH-2a modules run writes a quoted path, so each figure they pin was measured again on
+# the new main and none moved.
+# #180 changed both readers to compare complete Python identifiers under NFKC (79d823fa... and 89df9196... were the
 # two). The name table then moved both again, outside the block: each reads a name with its runtime's identifier
 # table and one list both carry (_NAME_SKEW_RANGES: what may continue a name in Unicode 17.0 and not in 13.0), and
 # abstains on a symbol or tests claim where a claimed or an added definition's name holds a listed code point. The
 # block did not move; the facts it is handed carry no binding for such a name, so its own coarse reading applies.
-MAIN_PY_SHA = "fcead5f9630f6495ef972d7d71c06dcd58bd0b9ad31d71c89273bf5dc896186c"
-MAIN_JS_SHA = "d3822056640871101a53d012ea2fed6952c33aef02e8b66862b7913aa601e9af"
+MAIN_PY_SHA = "99fc4dee012527a7eef39336cd1d063a4ba923250da622990783203e2d177dc8"
+MAIN_JS_SHA = "85bdebc12f3265febcd9fc0c5eecee9bbaa7c2cd0affc3999fd53d0b95cea503"
 FUZZ_SHA = "2e80cd1d5a42e867d2a2581619976580a1f492820cbfc6d446618cbb8202b91f"      # corpus_fuzz.json, never committed
 
 _MARK = "=== PATH-2a abstain-only overlay: "

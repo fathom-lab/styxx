@@ -433,10 +433,13 @@ def _moved_by_174_175(summary: str, diff: str) -> bool:
 
 HOLD_174_175 = 1507
 # Of those, the inputs whose content moved in either strict mode, and the sha256 of their ids, as above. Measured on
-# CPython 3.12.10 and 3.14.2, the same set. The git-door fixtures with a listing move none.
-# #180 adds z2's Devanagari sign after a test name to this set.
-MOVED_BY_174_175 = 28
-MOVED_BY_174_175_SHA = "74d4a5659b9fe245df2150bdaadc7dad6be75c67520b76ce1dc68796b3aa8ead"
+# CPython 3.12.10 and 3.14.2, the same set. The git-door fixtures with a listing move none. 27 (cb25c31c...) until #169,
+# which reads a path git wrote in quotes as the path it names: one input the set holds joins it (path2:z3, whose
+# CONTRADICTED scope claim names `sp ace.py` where it named `"b/sp ace.py"`; measured on CPython 3.13.18); none leaves
+# it, and of the four committed inputs with a quoted header no other moves.
+# #180 also moves z2, whose test name ends in a Devanagari sign.
+MOVED_BY_174_175 = 29
+MOVED_BY_174_175_SHA = "ab0321a48fa0d01273098e7a3120a2cf703519517a3a7eddd6abf01d20fc5196"
 
 # The two other #180 changes are in the claimed names alone.
 MOVED_BY_180 = {
