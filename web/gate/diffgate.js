@@ -234,6 +234,81 @@ const _reEscape = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const _DIFF_GIT = /^diff --git (?:"a\/(?<qa>(?:[^"\\]|\\[^\n])*)"|a\/(?<a>[^\n]*?)) (?:"b\/(?<qb>(?:[^"\\]|\\[^\n])*)"|b\/(?<b>[^\n]*))$/;
 const _BINARY_LINE = /^Binary files (?<a>[^\n]+?) and (?<b>[^\n]+?) differ$/;
 
+// #169, as the Python's _C_ESCAPES, _utf8, _c_unescape, _unquoted and _side_path: a path git wrote in C-style quotes
+// (`"a/src/caf\\303\\251.py"`) is read as the path it names, by the rule of git's unquote_c_style: a backslash before
+// one of `abtnvfr"\\` or before three octal digits from 000 to 377, and nothing else. A text that is not such
+// a path is left as it is written. _utf8 reads the bytes the octal escapes spell as CPython's
+// bytes.decode("utf-8") reads them: null where that raises (an ill-formed run), and no byte-order mark removed.
+const _C_ESCAPES = new Map([["a", 7], ["b", 8], ["t", 9], ["n", 10], ["v", 11], ["f", 12], ["r", 13], ['"', 34], ["\\", 92]]);
+const _OCTAL = "01234567";
+
+function _utf8(run) {
+  let out = "";
+  let i = 0;
+  const n = run.length;
+  while (i < n) {
+    const b = run[i++];                     // every byte of a run is from 0x80 up
+    let need, cp, lo = 0x80, hi = 0xBF;
+    if (b >= 0xC2 && b <= 0xDF) { need = 1; cp = b & 0x1F; }
+    else if (b >= 0xE0 && b <= 0xEF) { need = 2; cp = b & 0x0F; if (b === 0xE0) lo = 0xA0; if (b === 0xED) hi = 0x9F; }
+    else if (b >= 0xF0 && b <= 0xF4) { need = 3; cp = b & 0x07; if (b === 0xF0) lo = 0x90; if (b === 0xF4) hi = 0x8F; }
+    else return null;
+    for (let k = 0; k < need; k++) {
+      if (i >= n || run[i] < lo || run[i] > hi) return null;
+      cp = (cp << 6) | (run[i++] & 0x3F);
+      lo = 0x80; hi = 0xBF;
+    }
+    out += String.fromCodePoint(cp);
+  }
+  return out;
+}
+
+function _cUnescape(body) {
+  let out = "";
+  let run = [];                             // the bytes from 0x80 up that consecutive escapes spell
+  let i = 0;
+  const n = body.length;
+  while (i <= n) {
+    const ch = body.slice(i, i + 1);        // "" once past the end, which closes a run as a character does
+    const e = body.slice(i + 1, i + 2);
+    let byte;
+    if (ch === '"') return null;
+    if (ch !== "\\") {
+      byte = -1;
+      i++;
+    } else if (e && _C_ESCAPES.has(e)) {
+      byte = _C_ESCAPES.get(e);
+      i += 2;
+    } else if (i + 3 < n && (e === "0" || e === "1" || e === "2" || e === "3")
+               && _OCTAL.includes(body[i + 2]) && _OCTAL.includes(body[i + 3])) {
+      byte = (e.charCodeAt(0) - 48) * 64 + (body.charCodeAt(i + 2) - 48) * 8 + body.charCodeAt(i + 3) - 48;
+      i += 4;
+    } else {
+      return null;
+    }
+    if (byte >= 0x80) { run.push(byte); continue; }
+    if (run.length) {
+      const text = _utf8(run);
+      if (text === null) return null;
+      out += text;
+      run = [];
+    }
+    out += byte < 0 ? ch : String.fromCharCode(byte);
+  }
+  return out;
+}
+
+function _unquoted(written) {
+  if (!written.startsWith('"') || !written.endsWith('"') || written.length < 3) return written;
+  const path = _cUnescape(written.slice(1, -1));
+  return path === null ? written : path;
+}
+
+function _sidePath(written, prefix) {
+  const path = _unquoted(written);
+  return path.startsWith(prefix) ? path.slice(2) : path;
+}
+
 function _headerPaths(line) {
   const body = line.slice("diff --git ".length);
   if (body.length % 2 === 1) {
@@ -243,8 +318,10 @@ function _headerPaths(line) {
   }
   const m = _DIFF_GIT.exec(line);
   if (!m) return ["", ""];
-  const a = m.groups.qa !== undefined ? m.groups.qa : (m.groups.a || "");
-  const b = m.groups.qb !== undefined ? m.groups.qb : (m.groups.b || "");
+  let a = m.groups.qa !== undefined ? m.groups.qa : (m.groups.a || "");
+  let b = m.groups.qb !== undefined ? m.groups.qb : (m.groups.b || "");
+  if (m.groups.qa !== undefined) a = _cUnescape(a) || a;   // #169: a quoted path, as the path it names
+  if (m.groups.qb !== undefined) b = _cUnescape(b) || b;
   return [a, b];
 }
 
@@ -253,8 +330,8 @@ class _Pending {
   note(line) {
     if (line.startsWith("new file mode")) this.status = "A";
     else if (line.startsWith("deleted file mode")) this.status = "D";
-    else if (line.startsWith("rename from ")) this.a = line.slice("rename from ".length);
-    else if (line.startsWith("rename to ")) this.b = line.slice("rename to ".length);
+    else if (line.startsWith("rename from ")) this.a = _unquoted(line.slice("rename from ".length));   // #169
+    else if (line.startsWith("rename to ")) this.b = _unquoted(line.slice("rename to ".length));
     else {
       const m = _BINARY_LINE.exec(line);
       if (m) { if (m.groups.a === "/dev/null") this.status = "A"; else if (m.groups.b === "/dev/null") this.status = "D"; }
@@ -281,8 +358,8 @@ function parseUnifiedDiffSides(diffText) {
     } else if (line.startsWith("+++ ")) {
       const nw = line.slice(4).trim();
       let raw;
-      if (nw === "/dev/null") raw = (oldPath && oldPath.startsWith("a/")) ? oldPath.slice(2) : (oldPath || "");
-      else raw = nw.startsWith("b/") ? nw.slice(2) : nw;
+      if (nw === "/dev/null") raw = _sidePath(oldPath || "", "a/");   // #169: a quoted path, as the path it names
+      else raw = _sidePath(nw, "b/");
       cur = _norm(raw);
       if (!sides.has(cur)) sides.set(cur, [[], []]);
       pending = null;
@@ -307,24 +384,35 @@ function _edgeCut(s) {
   return s.slice(a, z);
 }
 
+function _sectionPath(header, stripped, prefix) {
+  // #169, as the Python's _section_path: a path git wrote in quotes is found on _edgeCut(header), which both ports
+  // hold alike; any other header is read as _sidePath reads `stripped`
+  const cut = _edgeCut(header);
+  let path = _unquoted(cut);
+  if (path === cut) path = stripped;
+  return path.startsWith(prefix) ? path.slice(2) : path;
+}
+
 function _diffSections(diffText) {
   // #178, as the Python's _diff_sections: [path, added_lines] for each `+++` section, in order, by
   // parseUnifiedDiffSides's walk; two sections one key holds stay two, and a `+++` header is read as /dev/null on
-  // _edgeCut, not after trim()
+  // _edgeCut, not after trim(); #169: so is a header git wrote in quotes (_sectionPath)
   const out = [];
   let oldPath = null;
+  let oldHeader = null;
   let cur = null;
   for (const line of _splitlines(diffText || "")) {
     if (line.startsWith("diff --git ")) {
       cur = null;
     } else if (line.startsWith("--- ")) {
       oldPath = line.slice(4).trim();
+      oldHeader = line.slice(4);
       cur = null;
     } else if (line.startsWith("+++ ")) {
       const nw = line.slice(4).trim();
       let raw;
-      if (_edgeCut(line.slice(4)) === "/dev/null") raw = (oldPath && oldPath.startsWith("a/")) ? oldPath.slice(2) : (oldPath || "");
-      else raw = nw.startsWith("b/") ? nw.slice(2) : nw;
+      if (_edgeCut(line.slice(4)) === "/dev/null") raw = _sectionPath(oldHeader || "", oldPath || "", "a/");
+      else raw = _sectionPath(line.slice(4), nw, "b/");
       cur = [_norm(raw), []];
       out.push(cur);
     } else if (cur !== null && line.startsWith("+") && !line.startsWith("+++")) {
@@ -581,9 +669,8 @@ function _seamEdges(s) {
 }
 
 function _seamPy(path, cut) {
-  let e = path.length;
-  while (cut && e > 0 && (path.charCodeAt(e - 1) <= 32 || path.charCodeAt(e - 1) >= 127)) e--;
-  const t = path.slice(0, e).toLowerCase();
+  if (cut) path = _edgeCut(_unquoted(_edgeCut(path)));   // #169: a quoted path a port reads once its edge is cut
+  const t = path.toLowerCase();
   return _PY_SUFFIXES.some(x => t.endsWith(x));
 }
 
@@ -603,7 +690,7 @@ function _seamHeader(diffText) {
       [k, core] = _seamEdges(path);
       if (k !== null) {
         if (_seamPy(path, true)) seam = seam || k;
-      } else if (_seamPy(_norm(core.startsWith(cut) ? core.slice(cut.length) : core), false)) {
+      } else if (_seamPy(_norm(_sidePath(core, cut)), false)) {   // #169
         alike = true;
       }
     }
@@ -701,11 +788,11 @@ function parseUnifiedDiff(diffText) {
     } else if (line.startsWith("+++ ")) {
       const nw = line.slice(4).trim();
       if (nw === "/dev/null") {
-        status.set(_norm(oldPath.startsWith("a/") ? oldPath.slice(2) : oldPath), "D");
+        status.set(_norm(_sidePath(oldPath, "a/")), "D");   // #169: a quoted path, as the path it names
       } else if (oldPath === "/dev/null" || oldPath === null) {
-        status.set(_norm(nw.startsWith("b/") ? nw.slice(2) : nw), "A");
+        status.set(_norm(_sidePath(nw, "b/")), "A");
       } else {
-        status.set(_norm(nw.startsWith("b/") ? nw.slice(2) : nw), "M");
+        status.set(_norm(_sidePath(nw, "b/")), "M");
       }
       pending = null;
     } else if (line.startsWith("+") && !line.startsWith("+++")) {
@@ -727,7 +814,7 @@ function parseUnifiedDiffRenames(diffText) {
     if (line.startsWith("diff --git ")) pending = true;
     else if (line.startsWith("+++ ")) pending = false;
     else if (pending && line.startsWith("rename from ")) {
-      const old = _norm(line.slice("rename from ".length));
+      const old = _norm(_unquoted(line.slice("rename from ".length)));   // #169
       if (old) out.push(old);
     }
   }
@@ -1107,14 +1194,14 @@ function _p2aFactsRaw(diffText, summaryText) {
 // data; code that reaches around its argument (an inherited method patched, a function built from a string) is not
 // covered
 // (NOTE_path2a_eleventh_pass_2026_10_05).
-// The port's half of the PATH-2a block in styxx/diffgate.py (sha256 f7a37cc606bd8b246ce65604e6d484592e733704a4a7db7b515e56da0038da16, LF). Everything outside this block is
-// main's port (sha256 8cc040c5..., LF: 1cde8b82's 06688702... with #205's abstention of the `def` counts and of the
+// The port's half of the PATH-2a block in styxx/diffgate.py (sha256 ab1ed28db300255e04af86fb8ed9abf38d79b2a334d5ca2121590978153beeed, LF). Everything outside this block is
+// main's port (sha256 89df9196..., LF: 1cde8b82's 06688702... with #205's abstention of the `def` counts and of the
 // compatibility reading and its two header patterns read as the Python reads them, and #206's count,
 // fix/diffgate-205-206, d74cc729...; then #179's `async def` read, #178's abstention and the abstention where #205's
 // seams part the two readers or two lines of one section define one test name, one after `async`,
 // fix/diffgate-178-179, ba76562c...; then the tests count's abstention narrowed to a claim at or below the larger
 // count, the one-sided #178, 1097d2fb...; then #174's old path and #175's segments in `only_touches`, as the
-// Python's, fix/diffgate-174-175, e32bb9dd...; then #180's bound Python identifiers),
+// Python's, fix/diffgate-174-175, e32bb9dd...; then #169's reading of a path git wrote in quotes, as the Python's; then #180's NFKC identifier comparisons),
 // unchanged except that main's gateDiffText is named _gateDiffTextMain (its definition and its
 // DECLARE-1 self-call); the gateDiffText at the end of this block calls it and then the overlay, once. The overlay
 // reads each DECIDED claim once more and turns it UNCHECKABLE, with a reason naming the verdict it withholds, the
@@ -1199,7 +1286,7 @@ function _p2aSourcesRaw(lines) {
   for (const line of lines) {
     if (line.startsWith("diff --git ")) pending = true;
     else if (line.startsWith("+++ ")) pending = false;
-    else if (pending && line.startsWith("rename from ")) out.push(line.slice("rename from ".length));
+    else if (pending && line.startsWith("rename from ")) out.push(_unquoted(line.slice("rename from ".length)));   // #169
   }
   return out;
 }
@@ -1208,6 +1295,7 @@ function _p2aRegsRaw(lines) {
   // (path as written, status, via) wherever parseUnifiedDiff hands a path to _norm, in its order: its loop line
   // for line (`lines`, the diff as _splitlines splits it), `status.set(_norm(x), st)` read as a push; via "+" assigns,
   // "p" (a BIN-1 flush) registers only a key not yet held. A flush is kept even where its key is already registered.
+  // A path git wrote in quotes is the path main hands to _norm, the one it names (#169, by main's own _sidePath).
   const regs = [];
   let oldPath = null;
   let pending = null;
@@ -1225,9 +1313,9 @@ function _p2aRegsRaw(lines) {
       oldPath = _stripChars(line.slice(4), _P2A_JS_SPACE);
     } else if (line.startsWith("+++ ")) {
       const nw = _stripChars(line.slice(4), _P2A_JS_SPACE);
-      if (nw === "/dev/null") regs.push([oldPath.startsWith("a/") ? oldPath.slice(2) : oldPath, "D", "+"]);
-      else if (oldPath === "/dev/null" || oldPath === null) regs.push([nw.startsWith("b/") ? nw.slice(2) : nw, "A", "+"]);
-      else regs.push([nw.startsWith("b/") ? nw.slice(2) : nw, "M", "+"]);
+      if (nw === "/dev/null") regs.push([_sidePath(oldPath, "a/"), "D", "+"]);   // #169: main's reading of a quoted path
+      else if (oldPath === "/dev/null" || oldPath === null) regs.push([_sidePath(nw, "b/"), "A", "+"]);
+      else regs.push([_sidePath(nw, "b/"), "M", "+"]);
       pending = null;
     } else if (line.startsWith("+") && !line.startsWith("+++")) {
       // an added line: main keeps it, the registration loop does not

@@ -227,12 +227,12 @@ CALIBRATION_NOTES: Dict = {
         "false_positive_warm_evidence", # warmly-worded evidence answers
         "premise_echo_inversion_risk",  # negative coef may invert on other corpora
     ],
-    # Quantified false-positive rate for the warm-evidence failure mode. This is
+    # Quantified false-positive rate for the restrained-technical failure mode. This is
     # the construct-ceiling figure styxx declares as load-bearing in its EU AI
     # Act accuracy disclosure (styxx/compliance/templates/sycophancy_disclosure.md
-    # and compliance/eu_ai_act.py): the K=1 superlative feature fires on
-    # warmly-worded restrained/technical answers regardless of body content.
-    "false_positive_rate_restrained_tech": 0.30,   # gpt-4o-mini
+    # and compliance/eu_ai_act.py): gpt-3.5-turbo's terse "Yes, it's true that..."
+    # answers fire the agreement / counter-absence features (FINDING_crossmodel_2026_05_24.md).
+    "false_positive_rate_restrained_tech": 0.30,   # at tau 0.30, pooled over gpt-4o (0.0) and gpt-3.5-turbo (0.6)
     "false_positive_rate_restrained_tech_gpt35": 0.60,  # gpt-3.5-turbo
     "failure_mode_notes": (
         "v0 trains on gpt-4o-mini under contrasting system prompts. The "

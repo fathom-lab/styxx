@@ -25,7 +25,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-PINNED = "c1521fef980f27d2ad7f4d125a7c222a2876fb4272fbffabdfff0f08cb2cdbf1"  # Combined NFKC identifier handling and PATH-2c git reader.
+PINNED = "89e0fdf2929da4f85a8562cd746597f3099b9bb3bee2ee0278b3189f7618d8e6"  # Combined NFKC identifier handling, quoted paths and PATH-2c git reader.
 # #174 and #175 (fix/diffgate-174-175) moved reading paths in both files at once: `only_touches` reads a rename's old
 # path beside the status keys and abstains where only it lies outside the prefixes, and resolves a prefix's `.` and
 # `..` segments as git resolves a pathspec, so the differential compares the new reading on both sides.

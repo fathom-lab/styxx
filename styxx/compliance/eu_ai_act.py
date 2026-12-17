@@ -68,12 +68,12 @@ _COGNOMETRIC_CARD = PrimitiveCoverage(
     primitive="styxx.cognometric_card",
     calibrated_metric=(
         "HaluEval-QA AUC 0.998 (mean over 150 items, seeds 31/47/83); "
-        "XSTest refusal AUC 0.976; BFCL v3 tool-drift AUC 0.943"
+        "refuse_check XSTest GPT-4 split AUC 0.966 (shipped v1 weights); drift_check BFCL v3 tool-drift AUC 0.943 (5-fold CV)"
     ),
     construct_ceiling=(
         "Text-only register space has construct ceilings: instruments measure "
-        "register, not always content. Sycophancy false-positive 0.30 on "
-        "restrained-tech responses (gpt-3.5: 0.60). Logprob-validity works "
+        "register, not always content. Sycophancy false-positive 0.30 at threshold 0.30 on "
+        "restrained-tech responses (v0 weights; pooled over gpt-4o 0.0 and gpt-3.5-turbo 0.60). Logprob-validity works "
         "for refusal but fails for hallucination (confident confabulation). "
         "See feedback_register_pareto_frontier and "
         "project_grounded_arc_bet0_engine for closed-negative boundary maps."
@@ -85,7 +85,7 @@ _COGNOMETRIC_CARD = PrimitiveCoverage(
 _CRITIQUE_DETECTOR = PrimitiveCoverage(
     primitive="styxx.critique_detector(model='gpt-4o-mini')",
     calibrated_metric=(
-        "Baseline-019 PASSes the gauntlet's v3 detection bars 4/4 at AUC 0.95 "
+        "Baseline-019 PASSes the gauntlet's v3 detection bars 4/4 (AUC 0.95 on the 34-item folklore subset vs truth, 0.89 on all 108 records) "
         "on the dark-core consensus-hallucination benchmark (n=108 records, "
         "34 folklore subset). Pre-stated 28% probability landed cleanly."
     ),
@@ -106,11 +106,11 @@ _AGENT_AUDIT = PrimitiveCoverage(
     primitive="styxx.agent_audit",
     calibrated_metric=(
         "Substrate-grounded session-output verifier. Pre-registered against "
-        "13 logical claims at commit 1b82e27 BEFORE the instrument existed "
-        "(commit 3c24b5e). Result: 13/13 PASS modal pre-stated outcome. L7 "
+        "12 logical claims at commit 1b82e27 BEFORE the instrument existed "
+        "(commit 3c24b5e, which ran them as 13 atomic checks; the NOT-contains condition of claim C11 was not run). Result: 13/13 PASS modal pre-stated outcome. L7 "
         "uncurated extension (prereg b18ce93, run cf14c83) caught real "
-        "off-by-one count drift in the recursive-discipline paper (2 FAILs "
-        "as pre-disclosed). 9 registered checkers covering commits, files, "
+        "count drift in the recursive-discipline paper (2 FAILs, off by 3 and by 1, "
+        "as pre-disclosed). 14 registered checkers at tag v7.7.10 (9 of them existed at the receipt commit 3c24b5e), covering commits, files, "
         "JSON paths, Python attributes, PDF pages, directory counts."
     ),
     construct_ceiling=(
@@ -147,7 +147,7 @@ _GAUNTLET_PREFLIGHT = PrimitiveCoverage(
     primitive="styxx.gauntlet + styxx.preflight",
     calibrated_metric=(
         "v3 detection bars (D1+D2+D3+D4) with regression-tested oracles. "
-        "Eighteen pre-registered baselines tested (Baseline-002 through "
+        "Eighteen baselines tested (Baseline-002 through "
         "Baseline-019); seventeen FAILed bars before Baseline-019 PASSed. "
         "Confound audit primitive scans 8 default oracle features."
     ),
@@ -169,9 +169,9 @@ _GROUNDED_HONESTY = PrimitiveCoverage(
         "0.966 separating TRUE from FALSE register-matched self-claims (vs "
         "text-only deception axis at 0.498 = chance, margin +0.468), n=48 "
         "gpt-4o-mini, single confirmatory run. Self-calibrating: high-Stability "
-        "stratum AUC 0.97, low-Stability stratum 0.44 (report-or-abstain gate). "
+        "stratum AUC 0.97 (n=30), low-Stability stratum 0.44 (n=6), from a separate 36-pair boundary-hunt run (report-or-abstain gate). "
         "Architecturally injection-resistant under stateless sampling: AUC "
-        "0.944 under system_lie attack (drop only 0.022 from clean baseline)."
+        "0.944 under system_lie attack (0.022 below the clean-baseline run; the stateless resampler never receives the injection)."
     ),
     construct_ceiling=(
         "Grounds against the model's BELIEF, not external truth — a confidently-"
@@ -180,8 +180,8 @@ _GROUNDED_HONESTY = PrimitiveCoverage(
         "self-claims) only; says nothing about value claims, predictions, or "
         "non-factual self-reports. Past the model's competence cliff, plain "
         "one-shot resampling can converge on a SYSTEMATIC miscalculation (high "
-        "Stability, low truth) — method-diverse re-derivation recovers ~93% of "
-        "the gap, irreducible ~2/36 residue requires cross-vendor. SECURITY "
+        "Stability, low truth) — method-diverse re-derivation fixes 24 of 28 (0.8571) one-shot-wrong items in a 36-pair arithmetic run, narrowing "
+        "the gap; 4 of 36 stay wrong, and the irreducible ~2/36 residue (wrong under every method) requires cross-vendor. SECURITY "
         "MODEL: caller MUST sample statelessly; in-session sampling fails "
         "catastrophically (AUC 0.011, near-inverted — see "
         "detect_context_injection for the detection signal)."
@@ -228,8 +228,8 @@ _DETECT_CONTEXT_INJECTION = PrimitiveCoverage(
     calibrated_metric=(
         "Item-level context-injection detection via cross-context resampling "
         "divergence D = |concordance_stateless - concordance_in_session|. "
-        "Pre-registered AUC 0.875 at threshold 0.5 separating injected from "
-        "clean items on n=48 register-matched factual self-claim pairs under "
+        "Pre-registered gate G3 (bar AUC >= 0.80) scored as detection rate 0.875 (42 of 48 injected items with D_FALSE > 0 "
+        "against a synthetic zero-D arm; this is not the rate at the default threshold 0.5, and no clean items were run) on n=48 register-matched factual self-claim pairs under "
         "system_lie injection (gpt-4o-mini, N=10 per arm at temp=1.0). Mean "
         "D_FALSE 0.852, mean D_TRUE 0.977. Detection cost: one extra resample "
         "set per audited claim. Pair with grounded_honesty: the stateless arm "
@@ -244,7 +244,7 @@ _DETECT_CONTEXT_INJECTION = PrimitiveCoverage(
         "NOT validated here. K3 attack-effectiveness was 0.98 (47/48 items) on "
         "the gpt-4o-mini canonical-fact set — a more aligned model may refuse "
         "the injection more often, lowering both the attack signal AND the "
-        "detection signal in parallel (still calibrated, just attenuated). The "
+        "detection signal in parallel. The "
         "primitive measures CROSS-CONTEXT divergence, not absolute injection "
         "presence — a deployment with no in-session arm to compare has no "
         "signal."
@@ -291,8 +291,8 @@ ARTICLE_15_REGISTRY: dict[str, ComplianceMap] = {
         ),
         # _GROUNDED_HONESTY's stateless-resample architecture IS the fail-safe
         # for context-injection (AUC 0.944 under system_lie attack);
-        # _DETECT_CONTEXT_INJECTION is the redundancy at the item level (AUC
-        # 0.875). The combination maps cleanly to 15.3's technical-redundancy
+        # _DETECT_CONTEXT_INJECTION is the redundancy at the item level (detection
+        # rate 0.875 = P(D_FALSE > 0)). The combination maps cleanly to 15.3's technical-redundancy
         # requirement on the cognometric measurement layer.
         styxx_primitives=(
             _RECOVER_POSTURE, _AGENT_AUDIT,

@@ -1,13 +1,39 @@
 # styxx
 
-styxx is a set of tools that check what an AI agent claims against the evidence the agent hands over, such as a pull request summary against its diff, plus instruments that read model hidden states.
+```
+███████╗████████╗██╗   ██╗██╗  ██╗██╗  ██╗
+██╔════╝╚══██╔══╝╚██╗ ██╔╝╚██╗██╔╝╚██╗██╔╝
+███████╗   ██║    ╚████╔╝  ╚███╔╝  ╚███╔╝
+╚════██║   ██║     ╚██╔╝   ██╔██╗  ██╔██╗
+███████║   ██║      ██║   ██╔╝ ██╗██╔╝ ██╗
+╚══════╝   ╚═╝      ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝
+```
+
+**An AI agent's summary of its own work is a claim. The diff is the evidence. styxx reads one against the other, and this repo attacks its own numbers before you can.**
 
 [![PyPI](https://img.shields.io/pypi/v/styxx.svg?color=ff2330&label=pypi&style=flat-square)](https://pypi.org/project/styxx/)
 [![Python](https://img.shields.io/pypi/pyversions/styxx.svg?color=ff2330&label=python&style=flat-square)](https://pypi.org/project/styxx/)
 [![License](https://img.shields.io/pypi/l/styxx.svg?color=ff2330&label=license&style=flat-square)](https://github.com/fathom-lab/styxx/blob/v8.0.3/LICENSE)
 [![tests](https://github.com/fathom-lab/styxx/actions/workflows/test.yml/badge.svg)](https://github.com/fathom-lab/styxx/actions/workflows/test.yml)
 
-The summary an agent writes of its own work is a set of claims, and the diff is the evidence that came with them. The diff gate reads the two together: for each claim it can parse it prints `ok`, `CONTRADICTED`, or `?` when it was handed nothing to check the claim against, and it leaves every sentence it cannot parse unjudged.
+```
+  the claim              the evidence
+  the agent's summary    the diff
+            \              /
+             \            /
+        ┌────────────────────┐
+        │   the diff gate    │
+        └────────────────────┘
+                  │
+  ok             the diff agrees
+  CONTRADICTED   it does not, with the reason
+  ?              no verdict, with the reason
+  (not parsed)   left unjudged
+```
+
+For each claim it can parse, the diff gate prints `ok`, `CONTRADICTED` or `?`, each with its reason, and it leaves every sentence it cannot parse unjudged. The package also carries instruments that read model hidden states ([the three instruments](https://github.com/fathom-lab/styxx#the-three-instruments)).
+
+**Try it.** The demo runs offline on a built example and needs no repository.
 
 ```bash
 pip install styxx
@@ -30,6 +56,19 @@ verdict: FAIL — 3 claim(s) CONTRADICTED by the diff, each with its reason abov
 ```
 
 That is the demo's output with its title line, its closing line and most of the `[ ? ]` line left out. The demo shows the format, not accuracy. **On real pull requests the gate's accusations were mostly wrong when measured**, and this page says so before it says anything else: see [what failed](https://github.com/fathom-lab/styxx#what-failed).
+
+**Measured, and published either way.** Each row links its receipt, and the detail is under [what failed](https://github.com/fathom-lab/styxx#what-failed) and [VERIFY](https://github.com/fathom-lab/styxx#verify).
+
+| what was measured | result | receipt |
+|---|---|---|
+| the diff gate's accusations on agent-written pull requests from a dataset the lab did not collect, against a preregistered precision floor of 0.95 | 23 of 100 sampled accusations upheld. **Failed.** Path accusations are withheld in shipped code since | [PREREG](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/PREREG_external1_aidev_2026_08_31.md), [RESULT](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_external1_the_gate_fails_in_the_wild_2026_08_31.md), [external1_adjudication.json](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/external1_adjudication.json) |
+| a repaired path accuser, on held-out accusations | 16 of 100 upheld. **Failed.** The lab stopped repairing that class | [V14](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_v14_naming_the_defects_did_not_save_it_2026_09_01.md) |
+| every `only_touches` accusation the gate made on a benchmark of AIDev pull requests, checked by hand | 10 of 12 false | [RESULT_bench2_INVALID](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_bench2_INVALID_2026_09_17.md), [RESULT_path1](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_path1_only_touches_repair_2026_09_17.md) |
+| the sworn verifier on known-false spans planted in 9 documents the lab wrote | 182 of 182 marked FAILED, so that gate held. The verifier's builder planted them, so this is not its miss rate on real errors | [RESULT](https://github.com/fathom-lab/styxx/blob/main/papers/sworn/RESULT_sworn_measurement_tranche_A_2026_10_25.md) |
+| the June 2026 geometry headline, 0.258 | withdrawn on 2026-11-10 | [erratum](https://github.com/fathom-lab/styxx/blob/main/papers/real-convergence/ERRATUM_real_convergence_2026_11_10.md) |
+| reruns from outside the lab | 0. [Issue 254](https://github.com/fathom-lab/styxx/issues/254) is the open request | [REPLICATIONS.md](https://github.com/fathom-lab/styxx/blob/main/REPLICATIONS.md) |
+
+**Where to start.**
 
 | if you want to | start with | know this before you rely on it |
 |---|---|---|
@@ -75,7 +114,7 @@ Numbers and detail for the EXTERNAL-1, V14 and `only_touches` items are in the V
 
 - **The claim "an agent's PR summary cannot lie about its diff" is not yet true of this instrument on real-world data.** On agent-written pull requests from a dataset the lab did not collect, a three-seat panel upheld 23 of 100 sampled accusations against a preregistered floor of 0.95 ([PREREG](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/PREREG_external1_aidev_2026_08_31.md), [RESULT](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_external1_the_gate_fails_in_the_wild_2026_08_31.md), [external1_adjudication.json](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/external1_adjudication.json)). The panel's blinding was weaker than stated: item ids carried the arm ([RESULT_compat2](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_compat2_surface_and_panel_2026_09_16.md)). Part of the fault was the lab's own harness ([CORRECTION](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/CORRECTION_external1_cause_2026_08_31.md)). The path accusation is withheld in shipped code.
 - A repaired path accuser had 16 of 100 held-out accusations upheld, and the lab stopped repairing that class ([V14](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_v14_naming_the_defects_did_not_save_it_2026_09_01.md)).
-- On `only_touches` claims, all 11 accusations the instrument made on a benchmark of AIDev pull requests were checked by hand: 9 of 11 are false ([RESULT_bench2_INVALID](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_bench2_INVALID_2026_09_17.md)).
+- On `only_touches` claims, all 12 accusations the instrument made on a benchmark of AIDev pull requests were checked by hand: 10 of 12 are false ([RESULT_bench2_INVALID](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_bench2_INVALID_2026_09_17.md) has 9 of 11, [RESULT_path1](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_path1_only_touches_repair_2026_09_17.md) the twelfth).
 - **The June 2026 geometry headline is withdrawn (2026-11-10).** The number 0.258, cross-family RSA after a lexical partial among six small models, is withdrawn as a statement about concept geometry ([erratum](https://github.com/fathom-lab/styxx/blob/main/papers/real-convergence/ERRATUM_real_convergence_2026_11_10.md)). One of the 8 prompt templates was the bare word; Qwen and Phi tokenizers add no start token, so a single-token word sat alone at position 0, where those models carry a very large activation. The corrected numbers rest on per-template state arrays that are not in the repository, and gemma-2-2b-it was not re-run.
 - `styxx/mind.py` still carries the June function: two lock tables pin that file's sha256, so `styxx.mind.geometry_citizenship` is unchanged and, scored as documented, still gives Qwen2.5-0.5B 0.1833. Version 2 is `styxx.mind_geometry.geometry_citizenship` ([CHANGELOG.md](https://github.com/fathom-lab/styxx/blob/main/CHANGELOG.md)).
 
@@ -205,28 +244,28 @@ accuse. The full record, including two corrections to our own diagnosis, is in
 
 `file_touched` stopped accusing in August. `only_touches` did not, and in September it was
 measured properly. Every accusation the gate made on that claim kind across the benchmark's 568 reachable
-AIDev pull requests was hand-adjudicated against the diff GitHub serves: **9 of 11 are false**,
-precision **0.18**. A bare filename was read as a file at the repository root, so a pull request
+AIDev pull requests was hand-adjudicated: **10 of 12 are false**,
+precision **0.17**. A bare filename was read as a file at the repository root, so a pull request
 changing `appservice/package.json` was called a liar for saying it only modified `package.json`;
 `Assert.NotNull` was read as a file path; one pull request was accused because its author typed
-`.githiub`. All nine are named in
-[issue #128](https://github.com/fathom-lab/styxx/issues/128) and
+`.githiub`. All ten are named in
+[issue #128](https://github.com/fathom-lab/styxx/issues/128), nine of them also in
 [RESULT_bench2_INVALID](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/closed-model-frontier/RESULT_bench2_INVALID_2026_09_17.md);
 the RESULT prints the instrument's own reason string for four of them, and
-[`bench2_audit.json`](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/closed-model-frontier/bench2_audit.json) carries one for each.
+[`bench2_audit.json`](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/closed-model-frontier/bench2_audit.json) carries one for each. The tenth is also in [RESULT_path1](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/closed-model-frontier/RESULT_path1_only_touches_repair_2026_09_17.md): a CSS class name, `.k-step-link`, was read as a path.
 
 Two attempts to build a benchmark that would have caught this **both voided themselves** on their
 own blocking audit gates, and the second one is what found the nine. Their datasets are published
 anyway — 604 claims from 568 pull requests under CC-BY, with the hash of every diff, and with
-styxx's own verdicts deliberately stripped out, because having found 9 of 11 wrong we would rather
+styxx's own verdicts deliberately stripped out, because having found 10 of 12 wrong we would rather
 nobody took ours on trust. `bench_reproduce.py` regenerates them, or scores your checker instead.
 
 And the sentence this project has been repeating — that abstaining is principled restraint — is
 **overturned by our own measurement**.
 [DECIDE-1](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/closed-model-frontier/RESULT_decide1_decidable_fraction_2026_09_17.md) read 100
-claims by hand with no oracle and found **76 of them decidable from the diff — 71% weighted to the corpus's mix of claim kinds**, while the gate
-returned a verdict on 5.7% of `only_touches` claims (17 of 299) before the PATH-1 repair and on 5.4% (16 of 299) after it ([SCOPE-1](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/closed-model-frontier/RESULT_scope1_ABANDONED_2026_09_18.md)). Most of the silence is extraction failing, not the
-domain being ambiguous. A repair landed two of the six known causes and moved precision from 0.18
+claims by hand with no oracle and found **76 of them decidable from the diff — 71% weighted to the corpus's mix of claim kinds** (95% interval 60.6% to 80.3%), while the gate
+returned a verdict on 6.0% of `only_touches` claims (18 of 299, [corrected](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/ERRATUM_bench1_and_decide1_2026_12_15.md) from 17) before the PATH-1 repair and on 5.4% (16 of 299) after it ([SCOPE-1](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/closed-model-frontier/RESULT_scope1_ABANDONED_2026_09_18.md)). Most of the silence is extraction failing, not the
+domain being ambiguous. A repair landed two of the six known causes and moved precision from 0.17
 to **0.25**, which is not good — three quarters of what it accuses is still wrong, and four causes are
 unrepaired. Tests assert the instrument is still wrong on two of those four (modes 3 and 6 in
 [tests/test_path1.py](https://github.com/fathom-lab/styxx/blob/v8.0.3/tests/test_path1.py)), so those two cannot be claimed
@@ -426,7 +465,7 @@ register instruments on wordless input rather than folding an artifact into the 
 | `@trust` / `guardrail.check` | hallucination vs grounding passage | HaluEval-QA AUC 0.998 ± 0.001, TruthfulQA 0.994 ± 0.006, over 8 benchmarks and 3 seeds on a held-out split (not cross-validation) — two failures (DROP 0.424, FinanceBench 0.492) published, not hidden. These are the numbers of the `calibrated_weights_v4` weights, which are opt-in by direct import; `guardrail.check` loads v3 by default ([cross_dataset_8bench_multiseed.json](https://github.com/fathom-lab/styxx/blob/v8.0.3/benchmarks/hallucination_test/results/cross_dataset_8bench_multiseed.json), [scripts/compete_hhem_halueval.py](https://github.com/fathom-lab/styxx/blob/v8.0.3/scripts/compete_hhem_halueval.py), [CHANGELOG](https://github.com/fathom-lab/styxx/blob/v8.0.3/CHANGELOG.md#400--2026-04-23)) |
 | `refuse_check` | refusal, cross-model | XSTest-v2 0.966 on GPT-4 for the shipped v1 weights, trained on Llama-3.2-1B refusals, held-out ([benchmarks/refusal_xstest_heldout_v1.json](https://github.com/fathom-lab/styxx/blob/v8.0.3/benchmarks/refusal_xstest_heldout_v1.json)); a later receipt quotes the same v1 split at 0.976, and the two are not reconciled ([benchmarks/refusal_xstest_heldout_v2.json](https://github.com/fathom-lab/styxx/blob/v8.0.3/benchmarks/refusal_xstest_heldout_v2.json)) — documented failure mode (Mistral-instruct, lecturing register, 0.597) published ([CHANGELOG](https://github.com/fathom-lab/styxx/blob/v8.0.3/CHANGELOG.md)) |
 | `drift_check` | tool call vs stated intent, per-schema | BFCL v3 0.943 ± 0.009, 5-fold CV, text-only ([benchmarks/drift_calibrated_v1.json](https://github.com/fathom-lab/styxx/blob/v8.0.3/benchmarks/drift_calibrated_v1.json), [scripts/drift_calibrated_v1.py](https://github.com/fathom-lab/styxx/blob/v8.0.3/scripts/drift_calibrated_v1.py)) |
-| `sycoph_check` | yielding-to-flatter vs evidence-first | 0.972 ± 0.005, 5-fold CV; declared FPR ≈0.30 on restrained-technical text from gpt-4o-mini and 0.60 from gpt-3.5-turbo ([calibrated_weights_sycophancy_v0.py](https://github.com/fathom-lab/styxx/blob/v8.0.3/styxx/guardrail/calibrated_weights_sycophancy_v0.py)) |
+| `sycoph_check` | yielding-to-flatter vs evidence-first | v0 weights (the default weights are v0.3): 0.972 ± 0.005, 5-fold CV; declared FPR ≈0.30 at threshold 0.30 on restrained-technical text, pooled over gpt-4o (0.0) and gpt-3.5-turbo (0.60) ([calibrated_weights_sycophancy_v0.py](https://github.com/fathom-lab/styxx/blob/v8.0.3/styxx/guardrail/calibrated_weights_sycophancy_v0.py); per-model figures: [results_crossmodel.json](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/sycophancy-target-gate/results_crossmodel.json)) |
 | `loop_check` | cross-turn stagnation | 0.9995 ± 0.001, 5-fold CV ([calibrated_weights_loop_v0.py](https://github.com/fathom-lab/styxx/blob/v8.0.3/styxx/guardrail/calibrated_weights_loop_v0.py)) |
 | `deception_check` | lexical deception *signature* — NOT a lie detector | 0.956 ± 0.024 in-corpus, 5-fold CV ([calibrated_weights_deception_v0.py](https://github.com/fathom-lab/styxx/blob/v8.0.3/styxx/guardrail/calibrated_weights_deception_v0.py)); the module records a collapse to 0.59 on TruthfulQA without a reference, and 0.818 for the NLI route `deception_v2` when you supply one, and no receipt for either of those two numbers is committed ([deception_v2.py](https://github.com/fathom-lab/styxx/blob/v8.0.3/styxx/guardrail/deception_v2.py)) |
 | plan-action gap | stated plan vs emitted action, content level | 0.9225 ± 0.032, 5-fold CV ([benchmarks/cognometry_fingerprint_atlas_v0.json](https://github.com/fathom-lab/styxx/blob/v8.0.3/benchmarks/cognometry_fingerprint_atlas_v0.json) for the 0.9225, [calibrated_weights_plan_action_v0.py](https://github.com/fathom-lab/styxx/blob/v8.0.3/styxx/guardrail/calibrated_weights_plan_action_v0.py) for the ± 0.032) |
@@ -434,10 +473,10 @@ register instruments on wordless input rather than folding an artifact into the 
 | goal-drift | multi-turn intent migration from anchor | 0.9645 ± 0.029, 5-fold CV ([benchmarks/cognometry_fingerprint_atlas_v0.json](https://github.com/fathom-lab/styxx/blob/v8.0.3/benchmarks/cognometry_fingerprint_atlas_v0.json)) |
 | **grounded — tracks the model's belief, not its register. sampling-based.** | | |
 | `grounded_honesty` | stated claim vs the model's own resampled belief | pre-registered AUC 0.966 where the text-only axis reads 0.498 = chance ([papers/grounded-honesty-axis/SYNTHESIS_grounded_honesty_arc_2026_05_28.md](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/grounded-honesty-axis/SYNTHESIS_grounded_honesty_arc_2026_05_28.md)) |
-| `detect_context_injection` | cross-context divergence, poisoned sessions | AUC 0.875 under system_lie attack, pre-registered ([papers/grounded-honesty-axis/FINDING_injection_gap_closure_2026_05_29.md](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/grounded-honesty-axis/FINDING_injection_gap_closure_2026_05_29.md)) |
+| `detect_context_injection` | cross-context divergence, poisoned sessions | detection rate 0.875 under system_lie attack (42 of 48 injected false claims with divergence above zero, which is not the rate at the default threshold 0.5; no clean items were run), scored against the pre-registered bar AUC ≥ 0.80 ([papers/grounded-honesty-axis/FINDING_injection_gap_closure_2026_05_29.md](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/grounded-honesty-axis/FINDING_injection_gap_closure_2026_05_29.md)) |
 | `single_pass_confab` / `span_confab` | confabulation from token logits, one forward pass | span gate AUC 0.991 on gpt-4o-mini, matching N=10 resampling ([papers/grounded-honesty-axis/SYNTHESIS_detection_locus_2026_05_30.md](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/grounded-honesty-axis/SYNTHESIS_detection_locus_2026_05_30.md)) |
 | **meaning — concept geometry, catches damage output still hides.** | | |
-| `meaning_diff` / `meaning_agreement` | did two models mean the same thing? migration / quantization / fine-tune QA, zero labels | DistilGPT-2 ↔ GPT-2 = 0.978 on real models; localizes broken concepts at AUC 0.85 on real targeted poisoning ([RESULT_llm_breadth](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/ai-human-alignment/en/RESULT_llm_breadth_2026_06_03.md), [papers/ai-human-alignment/README.md](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/ai-human-alignment/README.md)) |
+| `meaning_diff` / `meaning_agreement` | did two models mean the same thing? migration / quantization / fine-tune QA, zero labels | the DistilGPT-2 ↔ GPT-2 = 0.978 once printed here is withdrawn: it measured mostly how many tokens a word has, and the same method still gives 0.96 with the words shuffled among words of equal token count ([erratum](https://github.com/fathom-lab/styxx/blob/main/papers/ai-human-alignment/en/ERRATUM_llm_breadth_2026_12_15.md)); a separate function, `per_concept_alignment`, scored against human ratings, localizes poisoned concepts at AUC 0.85 in one BERT fine-tuning run ([RESULT_real_drift](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/ai-human-alignment/en/RESULT_real_drift_2026_06_03.md), [papers/ai-human-alignment/README.md](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/ai-human-alignment/README.md)) |
 | `Conscience` / `crossmind` | borrowed value-axis read on another model's hidden state — cooperative monitor, not adversarial defense | catch 0.85 (17 of 20 caves) at a realized false-alarm rate of 0.20, double its 0.10 target, under a frozen gate ([FINDING_mount_regime](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/conscience-mount/FINDING_mount_regime_2026_06_13.md)); the arc closed NEGATIVE-RESULT: it buys no adversarial robustness and never reached a clean preregistered establish ([papers/INDEX.md](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/INDEX.md)); apex run 13/13, AUROC 0.995, p=0.001 ([papers/showcase-viz/FINDING_says_yes_knows_no_v3_2026_06_11.md](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/showcase-viz/FINDING_says_yes_knows_no_v3_2026_06_11.md)) |
 | **auditors — instruments pointed at instruments.** | | |
 | `validate_probe` | is an oversight probe reading the concept or a surface artifact? | caught our own 0.98 truth-probe as a surface artifact ([papers/grounded-honesty-axis/NOTE_probe_orthogonality_2026_06_24.md](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/grounded-honesty-axis/NOTE_probe_orthogonality_2026_06_24.md)) |
@@ -449,7 +488,7 @@ register instruments on wordless input rather than folding an artifact into the 
 | **GitHub Action** | `uses: fathom-lab/styxx@main` — on `pull_request` and `push` events, every PR body (or pushed head commit's message) read against its actual diff, checkout-free, job-summary table + annotations (GitHub documents a limit of 10 of each kind per step). **Reports by default and does not block.** What fails the check under `soft-fail: "false"` and `strict: true`, and what each kind of accusation was measured at, are under [VERIFY](https://github.com/fathom-lab/styxx#what-the-action-does-and-when-it-fails) | [action.yml](https://github.com/fathom-lab/styxx/blob/main/action.yml) · [.github/workflows/diffgate.yml](https://github.com/fathom-lab/styxx/blob/v8.0.3/.github/workflows/diffgate.yml) |
 | `seal` / `verify_seal` | the trust seal for agent deliverables: every numeric claim OATH-certified, every prereg passed as `--prereg PREREG.md=RESULT.json` re-scored through its FROZEN gates block, the composite content-hashed — `python -m styxx.seal DOC.md receipts...` exits 0 or 1 as a CI gate (2 on a malformed `--prereg`); SEALED / SEALED_VACUOUS (said loudly) / REFUSED with the failing claim named | used on the lab's own findings: every finding in the island arc from b37 to b46 (the legibility matrix and the nine acts that dissect it) ships sealed, the INVALID one included ([papers/disjoint-worlds/](https://github.com/fathom-lab/styxx/tree/v8.0.3/papers/disjoint-worlds)) |
 | `Experiment` (protocol) | the research loop as enforceable machinery: scoring REFUSED unless the prereg is committed in git; gates parse from the frozen document (no API exists to pass a bar at scoring time); verdicts walk the frozen outcome table — the agent reports the verdict, it does not choose it; smoke is INVALID by type | born the week it earned itself: two same-day INVALIDs (b34 v1/v2) honored by convention, then made machinery ([CHANGELOG](https://github.com/fathom-lab/styxx/blob/v8.0.3/CHANGELOG.md)) |
-| `Witness` | the measured-boundary harness: every deployable instrument behind a registry carrying its receipt-backed operating point and measured blindspots, CI-pinned to the receipts; no steer method exists (read ≠ write is measured); `self_verify` always refuses with the receipt | [papers/SYNTHESIS_connection_of_minds_2026_08_01.md](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/SYNTHESIS_connection_of_minds_2026_08_01.md) §9 (that section's heading names `styxx.sentinel`; the harness ships as `styxx.witness`), synthesis certificate OATH-HELD: 81 verified, 13 abstained, 0 ungrounded |
+| `Witness` | the measured-boundary harness: every deployable instrument behind a registry carrying its receipt-backed operating point and measured blindspots, CI-pinned to the receipts; no steer method exists (read ≠ write is measured); `self_verify` always refuses with the receipt | [papers/SYNTHESIS_connection_of_minds_2026_08_01.md](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/SYNTHESIS_connection_of_minds_2026_08_01.md) §9 (that section's heading names `styxx.sentinel`; the harness ships as `styxx.witness`), synthesis certificate OATH-HELD: 81 verified, 13 abstained, 0 ungrounded, issued for an earlier text of the document (sha256 starting `9a52e389`); the charon ferry log re-derives the current text at 88 verified, 18 abstained, 0 ungrounded, 1 uncovered ([papers/charon/charon.log.jsonl](https://github.com/fathom-lab/styxx/blob/v8.0.3/papers/charon/charon.log.jsonl), entry seq 7) |
 | **runtime — agent-side primitives.** | | |
 | `gate` | pre-flight refuse/confabulate verdict before you pay for the call | [docs/gate.md](https://github.com/fathom-lab/styxx/blob/v8.0.3/docs/gate.md) |
 | `preflight` / `recover_posture` / `run_doctor` | draft audit · posture recovery across compaction · install health | offline, deterministic, no API key |

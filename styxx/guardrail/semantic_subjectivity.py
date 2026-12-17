@@ -22,7 +22,7 @@ Scope / honest bound
 --------------------
 - **Optional tier.** Requires `sentence-transformers` (the `[nli]` extra). It is
   NOT part of the pure-Python / Pyodide core; the default sycophancy gate
-  (v0.2 + the self-directed register guard) is unchanged when this is unused.
+  (v0.3 + the self-directed register guard) is unchanged when this is unused.
 - **Clean opinion-vs-fact.** Validated on clearly-subjective vs clearly-factual
   prompts; ambiguous/mixed prompts are weaker.
 - **Decoupled-diagonal ceiling.** Prompt FORM != premise TRUTH: a false premise

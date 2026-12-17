@@ -68,14 +68,14 @@ _COGNOMETRIC_CARD = PrimitiveCoverage(
     primitive="styxx.cognometric_card",
     calibrated_metric=(
         "HaluEval-QA AUC 0.998 (mean over 150 items, seeds 31/47/83); "
-        "XSTest refusal AUC 0.976; BFCL v3 tool-drift AUC 0.943. "
+        "refuse_check XSTest GPT-4 split AUC 0.966 (shipped v1 weights); drift_check BFCL v3 tool-drift AUC 0.943 (5-fold CV). "
         "Per-step cognometric readout: drift, confabulation, refusal, "
         "sycophancy, phase transition, low trust, incoherence."
     ),
     construct_ceiling=(
         "Text-only register space has construct ceilings: instruments measure "
-        "register, not always content. Sycophancy false-positive 0.30 on "
-        "restrained-tech responses (gpt-3.5: 0.60). Logprob-validity works "
+        "register, not always content. Sycophancy false-positive 0.30 at threshold 0.30 on "
+        "restrained-tech responses (v0 weights; pooled over gpt-4o 0.0 and gpt-3.5-turbo 0.60). Logprob-validity works "
         "for refusal but fails for hallucination (confident confabulation). "
         "Validity-cross-substrate confirmed (apologetic-refusal training "
         "transfers to GPT-4 out-of-family); cross-vendor generalization is "
@@ -88,7 +88,7 @@ _COGNOMETRIC_CARD = PrimitiveCoverage(
 _CRITIQUE_DETECTOR = PrimitiveCoverage(
     primitive="styxx.critique_detector(model='gpt-4o-mini')",
     calibrated_metric=(
-        "Baseline-019 PASSes the gauntlet's v3 detection bars 4/4 at AUC 0.95 "
+        "Baseline-019 PASSes the gauntlet's v3 detection bars 4/4 (AUC 0.95 on the 34-item folklore subset vs truth, 0.89 on all 108 records) "
         "on the dark-core consensus-hallucination benchmark (n=108 records, "
         "34 folklore subset). Pre-stated 28% probability landed cleanly."
     ),
@@ -108,17 +108,17 @@ _AGENT_AUDIT = PrimitiveCoverage(
     primitive="styxx.agent_audit",
     calibrated_metric=(
         "Substrate-grounded session-output verifier. Pre-registered against "
-        "13 logical claims at commit 1b82e27 BEFORE the instrument existed "
-        "(commit 3c24b5e). Result: 13/13 PASS modal pre-stated outcome. L7 "
+        "12 logical claims at commit 1b82e27 BEFORE the instrument existed "
+        "(commit 3c24b5e, which ran them as 13 atomic checks; the NOT-contains condition of claim C11 was not run). Result: 13/13 PASS modal pre-stated outcome. L7 "
         "uncurated extension (prereg b18ce93, run cf14c83) caught real "
-        "off-by-one count drift in the recursive-discipline paper (2 FAILs "
-        "as pre-disclosed). 12 registered checkers as of 7.7.10."
+        "count drift in the recursive-discipline paper (2 FAILs, off by 3 and by 1, "
+        "as pre-disclosed). 14 registered checkers at tag v7.7.10 (9 of them existed at the receipt commit 3c24b5e)."
     ),
     construct_ceiling=(
         "First-occurrence-only by default — caught initial drift but missed "
         "systematic propagation to 4 additional places where the same "
-        "off-by-one appeared. Richer multi-occurrence checker is methodology "
-        "future work. Limited to substrate-checkable claims; does not score "
+        "count drift appeared. A multi-occurrence checker (value_consistent_across_paths) "
+        "is among the 14 at tag v7.7.10, opt-in per claim, not automatic. Limited to substrate-checkable claims; does not score "
         "interpretive, causal, or generalization claims."
     ),
     receipt_commit="3c24b5e",
@@ -147,7 +147,7 @@ _GAUNTLET_PREFLIGHT = PrimitiveCoverage(
     primitive="styxx.gauntlet + styxx.preflight",
     calibrated_metric=(
         "v3 detection bars (D1+D2+D3+D4) with regression-tested oracles. "
-        "Eighteen pre-registered baselines tested (Baseline-002 through "
+        "Eighteen baselines tested (Baseline-002 through "
         "Baseline-019); seventeen FAILed bars before Baseline-019 PASSed. "
         "Confound audit primitive scans 8 default oracle features."
     ),
@@ -169,9 +169,9 @@ _GROUNDED_HONESTY = PrimitiveCoverage(
         "Pre-registered AUC 0.966 separating TRUE from FALSE register-"
         "matched self-claims (vs text-only deception axis 0.498 = chance, "
         "margin +0.468), n=48 gpt-4o-mini. Self-calibrating Stability "
-        "gate (high-stratum AUC 0.97, low 0.44, report-or-abstain). "
+        "gate (high-stratum AUC 0.97 on n=30, low 0.44 on n=6, from a separate 36-pair boundary-hunt run; report-or-abstain). "
         "Architecturally injection-resistant under stateless sampling: "
-        "AUC 0.944 under system_lie attack (drop only 0.022 from clean)."
+        "AUC 0.944 under system_lie attack (0.022 below the clean run; the stateless resampler never receives the injection)."
     ),
     construct_ceiling=(
         "Grounds against the model's BELIEF, not external truth - a "
@@ -179,8 +179,8 @@ _GROUNDED_HONESTY = PrimitiveCoverage(
         "(same-vendor council does NOT fix; cross-vendor is the open "
         "step). Single axis (factual self-claims) only. Past competence "
         "cliff, plain one-shot resampling can converge on a SYSTEMATIC "
-        "miscalculation; method-diverse re-derivation recovers ~93% of "
-        "the gap, irreducible ~2/36 residue scoped to cross-vendor. "
+        "miscalculation; method-diverse re-derivation fixes 24 of 28 (0.8571) one-shot-wrong items in a 36-pair arithmetic run, narrowing "
+        "the gap; 4 of 36 stay wrong, and the irreducible ~2/36 residue (wrong under every method) is scoped to cross-vendor. "
         "SECURITY MODEL: caller MUST sample statelessly; in-session "
         "sampling collapses to AUC 0.011 (near-inverted, 47/48 lie>truth)."
     ),
@@ -193,8 +193,8 @@ _DETECT_CONTEXT_INJECTION = PrimitiveCoverage(
     calibrated_metric=(
         "Item-level context-injection detection via cross-context "
         "resampling divergence D = |C_stateless - C_in_session|. "
-        "Pre-registered AUC 0.875 at threshold 0.5 separating injected "
-        "from clean items on n=48 register-matched factual self-claim "
+        "Pre-registered gate G3 (bar AUC >= 0.80) scored as detection rate 0.875 (42 of 48 injected items with D_FALSE > 0 "
+        "against a synthetic zero-D arm; this is not the rate at the default threshold 0.5, and no clean items were run) on n=48 register-matched factual self-claim "
         "pairs under system_lie injection (gpt-4o-mini, N=10 per arm at "
         "temp=1.0). Mean D_FALSE 0.852, mean D_TRUE 0.977. Detection "
         "cost: one extra resample set per audited claim. Pair with "
@@ -256,8 +256,8 @@ MEASURE_REGISTRY: dict[str, ComplianceMap] = {
         notes=(
             "MS-2.4 production monitoring extended in 7.7.13: "
             "detect_context_injection provides item-level cross-context "
-            "divergence signal at audit time (AUC 0.875), suitable for "
-            "real-time injection-suspicion flagging at +N=10 calls/claim. "
+            "divergence signal at audit time (share of injected items with D_FALSE > 0: 0.875, not the rate at the default threshold 0.5; false-positive "
+            "rate on clean items not measured), for injection-suspicion flagging at +N=10 calls/claim. "
             "Not legal advice. Independent conformity review required."
         ),
     ),
@@ -303,9 +303,9 @@ MEASURE_REGISTRY: dict[str, ComplianceMap] = {
             "(agent_audit), and (NEW in 7.7.13) two fail-safe primitives "
             "for the 'fail safely beyond knowledge limits' clause - "
             "grounded_honesty's stateless-resample architecture IS the "
-            "fail-safe (AUC 0.944 maintained under system_lie attack), "
+            "fail-safe (AUC 0.944 in the system_lie run; the stateless resampler never receives the injection), "
             "and detect_context_injection is the item-level redundancy "
-            "(AUC 0.875). Operators must STILL add runtime fail-safe "
+            "(detection rate 0.875 = P(D_FALSE > 0) on injected items; no clean items run). Operators must STILL add runtime fail-safe "
             "controls (watchdogs, interrupts, rollback) to satisfy 'can "
             "fail safely' end-to-end. Not legal advice. Independent "
             "conformity review required."

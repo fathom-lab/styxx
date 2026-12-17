@@ -1,0 +1,398 @@
+{
+ "study": "RESULT_llm_breadth_2026_06_03.md",
+ "styxx": "8.0.3",
+ "torch": "2.5.1+cu121",
+ "transformers": "4.57.3",
+ "words": 434,
+ "models": {
+  "GPT-2": {
+   "name": "gpt2",
+   "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e"
+  },
+  "DistilGPT-2": {
+   "name": "distilgpt2",
+   "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+  },
+  "Pythia-160m": {
+   "name": "EleutherAI/pythia-160m",
+   "revision": "50f5173d932e8e61f858120bcb800b97af589f46"
+  },
+  "Pythia-410m": {
+   "name": "EleutherAI/pythia-410m",
+   "revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f"
+  },
+  "Qwen2.5-0.5B": {
+   "name": "Qwen/Qwen2.5-0.5B",
+   "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987"
+  },
+  "BLOOM-560m": {
+   "name": "bigscience/bloom-560m",
+   "revision": "ac2ae5fab2ce3f9f40dc79b5ca9f637430d24971"
+  }
+ },
+ "arms": {
+  "A": {
+   "first_component_share": {
+    "GPT-2": 0.9495,
+    "DistilGPT-2": 0.9293,
+    "Pythia-160m": 0.0755,
+    "Pythia-410m": 0.1036,
+    "Qwen2.5-0.5B": 0.1509,
+    "BLOOM-560m": 0.7444
+   },
+   "five_largest_dimensions_share": {
+    "GPT-2": 0.9752,
+    "DistilGPT-2": 0.9296,
+    "Pythia-160m": 0.0581,
+    "Pythia-410m": 0.0744,
+    "Qwen2.5-0.5B": 0.2188,
+    "BLOOM-560m": 0.6207
+   },
+   "one_token_words_share": {
+    "GPT-2": 0.3594,
+    "DistilGPT-2": 0.3594,
+    "Pythia-160m": 0.3456,
+    "Pythia-410m": 0.3456,
+    "Qwen2.5-0.5B": 0.424,
+    "BLOOM-560m": 0.3594
+   },
+   "as_scored": {
+    "human_alignment": {
+     "GPT-2": 0.0222,
+     "DistilGPT-2": 0.0243,
+     "Pythia-160m": 0.1213,
+     "Pythia-410m": 0.1761,
+     "Qwen2.5-0.5B": 0.1296,
+     "BLOOM-560m": 0.0672
+    },
+    "agreement": {
+     "GPT-2 | DistilGPT-2": 0.9781,
+     "GPT-2 | Pythia-160m": 0.1456,
+     "GPT-2 | Pythia-410m": 0.2739,
+     "GPT-2 | Qwen2.5-0.5B": 0.1365,
+     "GPT-2 | BLOOM-560m": 0.0274,
+     "DistilGPT-2 | Pythia-160m": 0.1467,
+     "DistilGPT-2 | Pythia-410m": 0.277,
+     "DistilGPT-2 | Qwen2.5-0.5B": 0.1389,
+     "DistilGPT-2 | BLOOM-560m": 0.0281,
+     "Pythia-160m | Pythia-410m": 0.5411,
+     "Pythia-160m | Qwen2.5-0.5B": 0.2992,
+     "Pythia-160m | BLOOM-560m": 0.0977,
+     "Pythia-410m | Qwen2.5-0.5B": 0.3695,
+     "Pythia-410m | BLOOM-560m": 0.1303,
+     "Qwen2.5-0.5B | BLOOM-560m": 0.0968
+    },
+    "gpt2_vs_distilgpt2_control": {
+     "shuffles": 20,
+     "words_shuffled_within_token_count": {
+      "mean": 0.9632,
+      "min": 0.9599,
+      "max": 0.9691
+     },
+     "words_shuffled_freely": {
+      "mean": -0.0,
+      "min": -0.0043,
+      "max": 0.023
+     },
+     "words_shuffled_within_token_and_letter_count": {
+      "mean": 0.9647,
+      "min": 0.9608,
+      "max": 0.9683
+     }
+    }
+   },
+   "standardized": {
+    "human_alignment": {
+     "GPT-2": 0.1269,
+     "DistilGPT-2": 0.0678,
+     "Pythia-160m": 0.1371,
+     "Pythia-410m": 0.2421,
+     "Qwen2.5-0.5B": 0.251,
+     "BLOOM-560m": 0.2158
+    },
+    "agreement": {
+     "GPT-2 | DistilGPT-2": 0.9382,
+     "GPT-2 | Pythia-160m": 0.2244,
+     "GPT-2 | Pythia-410m": 0.3822,
+     "GPT-2 | Qwen2.5-0.5B": 0.2306,
+     "GPT-2 | BLOOM-560m": 0.3496,
+     "DistilGPT-2 | Pythia-160m": 0.1715,
+     "DistilGPT-2 | Pythia-410m": 0.3181,
+     "DistilGPT-2 | Qwen2.5-0.5B": 0.1801,
+     "DistilGPT-2 | BLOOM-560m": 0.2888,
+     "Pythia-160m | Pythia-410m": 0.6032,
+     "Pythia-160m | Qwen2.5-0.5B": 0.3669,
+     "Pythia-160m | BLOOM-560m": 0.3246,
+     "Pythia-410m | Qwen2.5-0.5B": 0.4488,
+     "Pythia-410m | BLOOM-560m": 0.4583,
+     "Qwen2.5-0.5B | BLOOM-560m": 0.3563
+    },
+    "gpt2_vs_distilgpt2_control": {
+     "shuffles": 20,
+     "words_shuffled_within_token_count": {
+      "mean": 0.875,
+      "min": 0.8724,
+      "max": 0.8774
+     },
+     "words_shuffled_freely": {
+      "mean": 0.0006,
+      "min": -0.0065,
+      "max": 0.0234
+     },
+     "words_shuffled_within_token_and_letter_count": {
+      "mean": 0.8796,
+      "min": 0.8767,
+      "max": 0.882
+     }
+    }
+   },
+   "words_sorted_by_token_count_with_first_component": {
+    "GPT-2": 1.0,
+    "DistilGPT-2": 1.0
+   },
+   "same_by_always_guessing_the_larger_group": 0.6406
+  },
+  "B": {
+   "first_component_share": {
+    "GPT-2": 0.5534,
+    "DistilGPT-2": 0.3579,
+    "Pythia-160m": 0.0489,
+    "Pythia-410m": 0.086,
+    "Qwen2.5-0.5B": 0.2162,
+    "BLOOM-560m": 0.5417
+   },
+   "five_largest_dimensions_share": {
+    "GPT-2": 0.7655,
+    "DistilGPT-2": 0.608,
+    "Pythia-160m": 0.0173,
+    "Pythia-410m": 0.0607,
+    "Qwen2.5-0.5B": 0.2405,
+    "BLOOM-560m": 0.6035
+   },
+   "one_token_words_share": {
+    "GPT-2": 0.3594,
+    "DistilGPT-2": 0.3594,
+    "Pythia-160m": 0.3456,
+    "Pythia-410m": 0.3456,
+    "Qwen2.5-0.5B": 0.424,
+    "BLOOM-560m": 0.3594
+   },
+   "as_scored": {
+    "human_alignment": {
+     "GPT-2": 0.0443,
+     "DistilGPT-2": 0.0734,
+     "Pythia-160m": 0.1809,
+     "Pythia-410m": 0.2351,
+     "Qwen2.5-0.5B": 0.1123,
+     "BLOOM-560m": 0.0547
+    },
+    "agreement": {
+     "GPT-2 | DistilGPT-2": 0.5107,
+     "GPT-2 | Pythia-160m": 0.158,
+     "GPT-2 | Pythia-410m": 0.1952,
+     "GPT-2 | Qwen2.5-0.5B": 0.0934,
+     "GPT-2 | BLOOM-560m": 0.0436,
+     "DistilGPT-2 | Pythia-160m": 0.1975,
+     "DistilGPT-2 | Pythia-410m": 0.2199,
+     "DistilGPT-2 | Qwen2.5-0.5B": 0.1122,
+     "DistilGPT-2 | BLOOM-560m": 0.0631,
+     "Pythia-160m | Pythia-410m": 0.6412,
+     "Pythia-160m | Qwen2.5-0.5B": 0.267,
+     "Pythia-160m | BLOOM-560m": 0.182,
+     "Pythia-410m | Qwen2.5-0.5B": 0.2945,
+     "Pythia-410m | BLOOM-560m": 0.1615,
+     "Qwen2.5-0.5B | BLOOM-560m": 0.1211
+    },
+    "gpt2_vs_distilgpt2_control": {
+     "shuffles": 20,
+     "words_shuffled_within_token_count": {
+      "mean": 0.0368,
+      "min": 0.0228,
+      "max": 0.0519
+     },
+     "words_shuffled_freely": {
+      "mean": -0.0,
+      "min": -0.0043,
+      "max": 0.0158
+     },
+     "words_shuffled_within_token_and_letter_count": {
+      "mean": 0.0675,
+      "min": 0.0543,
+      "max": 0.0905
+     }
+    }
+   },
+   "standardized": {
+    "human_alignment": {
+     "GPT-2": 0.2966,
+     "DistilGPT-2": 0.2423,
+     "Pythia-160m": 0.1857,
+     "Pythia-410m": 0.2907,
+     "Qwen2.5-0.5B": 0.2599,
+     "BLOOM-560m": 0.2094
+    },
+    "agreement": {
+     "GPT-2 | DistilGPT-2": 0.8404,
+     "GPT-2 | Pythia-160m": 0.4592,
+     "GPT-2 | Pythia-410m": 0.5171,
+     "GPT-2 | Qwen2.5-0.5B": 0.4001,
+     "GPT-2 | BLOOM-560m": 0.4225,
+     "DistilGPT-2 | Pythia-160m": 0.4628,
+     "DistilGPT-2 | Pythia-410m": 0.5024,
+     "DistilGPT-2 | Qwen2.5-0.5B": 0.3813,
+     "DistilGPT-2 | BLOOM-560m": 0.4254,
+     "Pythia-160m | Pythia-410m": 0.6361,
+     "Pythia-160m | Qwen2.5-0.5B": 0.3693,
+     "Pythia-160m | BLOOM-560m": 0.3932,
+     "Pythia-410m | Qwen2.5-0.5B": 0.4271,
+     "Pythia-410m | BLOOM-560m": 0.4325,
+     "Qwen2.5-0.5B | BLOOM-560m": 0.3924
+    },
+    "gpt2_vs_distilgpt2_control": {
+     "shuffles": 20,
+     "words_shuffled_within_token_count": {
+      "mean": 0.0963,
+      "min": 0.0897,
+      "max": 0.1083
+     },
+     "words_shuffled_freely": {
+      "mean": 0.0008,
+      "min": -0.0061,
+      "max": 0.009
+     },
+     "words_shuffled_within_token_and_letter_count": {
+      "mean": 0.1462,
+      "min": 0.1384,
+      "max": 0.1611
+     }
+    }
+   },
+   "words_sorted_by_token_count_with_first_component": {
+    "GPT-2": 0.6498,
+    "DistilGPT-2": 0.6982
+   },
+   "same_by_always_guessing_the_larger_group": 0.6406
+  },
+  "C": {
+   "first_component_share": {
+    "GPT-2": 0.4783,
+    "DistilGPT-2": 0.3769,
+    "Pythia-160m": 0.08,
+    "Pythia-410m": 0.1158,
+    "Qwen2.5-0.5B": 0.1934,
+    "BLOOM-560m": 0.2183
+   },
+   "five_largest_dimensions_share": {
+    "GPT-2": 0.7075,
+    "DistilGPT-2": 0.6314,
+    "Pythia-160m": 0.0286,
+    "Pythia-410m": 0.0611,
+    "Qwen2.5-0.5B": 0.1428,
+    "BLOOM-560m": 0.3483
+   },
+   "one_token_words_share": {
+    "GPT-2": 0.8295,
+    "DistilGPT-2": 0.8295,
+    "Pythia-160m": 0.7604,
+    "Pythia-410m": 0.7604,
+    "Qwen2.5-0.5B": 0.8341,
+    "BLOOM-560m": 0.7189
+   },
+   "as_scored": {
+    "human_alignment": {
+     "GPT-2": 0.152,
+     "DistilGPT-2": 0.1877,
+     "Pythia-160m": 0.3746,
+     "Pythia-410m": 0.3793,
+     "Qwen2.5-0.5B": 0.3195,
+     "BLOOM-560m": 0.2593
+    },
+    "agreement": {
+     "GPT-2 | DistilGPT-2": 0.4096,
+     "GPT-2 | Pythia-160m": 0.2883,
+     "GPT-2 | Pythia-410m": 0.3231,
+     "GPT-2 | Qwen2.5-0.5B": 0.3127,
+     "GPT-2 | BLOOM-560m": 0.2303,
+     "DistilGPT-2 | Pythia-160m": 0.3194,
+     "DistilGPT-2 | Pythia-410m": 0.3426,
+     "DistilGPT-2 | Qwen2.5-0.5B": 0.2839,
+     "DistilGPT-2 | BLOOM-560m": 0.223,
+     "Pythia-160m | Pythia-410m": 0.7807,
+     "Pythia-160m | Qwen2.5-0.5B": 0.577,
+     "Pythia-160m | BLOOM-560m": 0.4769,
+     "Pythia-410m | Qwen2.5-0.5B": 0.6361,
+     "Pythia-410m | BLOOM-560m": 0.5415,
+     "Qwen2.5-0.5B | BLOOM-560m": 0.4685
+    },
+    "gpt2_vs_distilgpt2_control": {
+     "shuffles": 20,
+     "words_shuffled_within_token_count": {
+      "mean": 0.0135,
+      "min": 0.0087,
+      "max": 0.022
+     },
+     "words_shuffled_freely": {
+      "mean": -0.0009,
+      "min": -0.0039,
+      "max": 0.0029
+     },
+     "words_shuffled_within_token_and_letter_count": {
+      "mean": 0.0386,
+      "min": 0.0303,
+      "max": 0.0527
+     }
+    }
+   },
+   "standardized": {
+    "human_alignment": {
+     "GPT-2": 0.4841,
+     "DistilGPT-2": 0.4945,
+     "Pythia-160m": 0.4017,
+     "Pythia-410m": 0.4486,
+     "Qwen2.5-0.5B": 0.434,
+     "BLOOM-560m": 0.4759
+    },
+    "agreement": {
+     "GPT-2 | DistilGPT-2": 0.9022,
+     "GPT-2 | Pythia-160m": 0.6583,
+     "GPT-2 | Pythia-410m": 0.7103,
+     "GPT-2 | Qwen2.5-0.5B": 0.6517,
+     "GPT-2 | BLOOM-560m": 0.678,
+     "DistilGPT-2 | Pythia-160m": 0.6583,
+     "DistilGPT-2 | Pythia-410m": 0.6934,
+     "DistilGPT-2 | Qwen2.5-0.5B": 0.6316,
+     "DistilGPT-2 | BLOOM-560m": 0.6748,
+     "Pythia-160m | Pythia-410m": 0.7687,
+     "Pythia-160m | Qwen2.5-0.5B": 0.6162,
+     "Pythia-160m | BLOOM-560m": 0.634,
+     "Pythia-410m | Qwen2.5-0.5B": 0.6801,
+     "Pythia-410m | BLOOM-560m": 0.6934,
+     "Qwen2.5-0.5B | BLOOM-560m": 0.6465
+    },
+    "gpt2_vs_distilgpt2_control": {
+     "shuffles": 20,
+     "words_shuffled_within_token_count": {
+      "mean": 0.0816,
+      "min": 0.072,
+      "max": 0.0893
+     },
+     "words_shuffled_freely": {
+      "mean": -0.0014,
+      "min": -0.0078,
+      "max": 0.0041
+     },
+     "words_shuffled_within_token_and_letter_count": {
+      "mean": 0.122,
+      "min": 0.1132,
+      "max": 0.1342
+     }
+    }
+   },
+   "words_sorted_by_token_count_with_first_component": {
+    "GPT-2": 0.5991,
+    "DistilGPT-2": 0.6198
+   },
+   "same_by_always_guessing_the_larger_group": 0.8295
+  }
+ }
+}

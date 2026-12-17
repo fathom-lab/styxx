@@ -442,9 +442,11 @@ CASES_SECTIONS = [
 #   the `def test_s` inside the string is read as source, a wrong VERIFIED, as on main;
 # - the tail rule removes any trailing code point from U+007F up, so `tests/test_a.py<U+00E9>` is read as Python source
 #   and main's count stands there, as on main;
-# - #169's and #168's header misreads carry into the path test: a path git quotes under its default core.quotePath
-#   (any name outside ASCII) and a GNU or svn header carrying a timestamp are read as not .py, so a true count over a
-#   `def test_` there beside a plain .py file reads UNCHECKABLE (#178), where main read VERIFIED.
+# - #168's header misread carries into the path test: a GNU or svn header carrying a timestamp is read as not .py, so
+#   a true count over a `def test_` there beside a plain .py file reads UNCHECKABLE (#178), where main read VERIFIED.
+#   #169's did too, for a path git quotes under its default core.quotePath (any name outside ASCII), until #169 was
+#   repaired: the quoted path is read as the path it names, a .py file, and the true count reads VERIFIED again. The
+#   case keeps the name it was pinned under.
 MIXED = ["S = '''", '"""', "def test_s():", "'''"]
 RESIDUAL_MIXED_QUOTES = _case("residual-mixed-quotes", "Added 1 test. Added function test_s.",
                               _new_file("tests/test_s.py", MIXED), {"tests/test_s.py": (None, _text(MIXED))},
@@ -459,7 +461,7 @@ RESIDUAL_QUOTED_PATH = _case(
     "residual-quoted-path-169", "Added 2 tests.",
     'diff --git "a/tests/t\\303\\251st.py" "b/tests/t\\303\\251st.py"\nnew file mode 100644\nindex 0000000..1\n'
     '--- /dev/null\n+++ "b/tests/t\\303\\251st.py"\n@@ -0,0 +1,1 @@\n+def test_q(): pass\n'
-    + _new_file("tests/test_n.py", ["def test_n(): pass"]), None, [("tests", 2)], [_t178(1, 2, 2)])
+    + _new_file("tests/test_n.py", ["def test_n(): pass"]), None, [("tests", 2)], [_tests(2, 2)])
 RESIDUAL_SVN_TIMESTAMP = _case(
     "residual-svn-timestamp-168", "Added 2 tests.",
     "Index: x.py\n===================================================================\n--- x.py\t(revision 1)\n"
@@ -875,8 +877,8 @@ def test_178_the_sections_a_key_would_merge(tmp_path):
 
 
 def test_178_named_residuals_of_the_parity_and_the_path(tmp_path):
-    """Mixed triple quotes, a tail from U+007F up, a quoted path (#169), an svn timestamp (#168) and an edited
-    docstring line that turns the parity: pinned as read."""
+    """Mixed triple quotes, a tail from U+007F up, an svn timestamp (#168) and an edited docstring line that turns
+    the parity: pinned as read. The quoted path (#169) is no residual since #169's repair, and is pinned VERIFIED."""
     assert _problems(N, RESIDUALS_178) == []
     got = _port(RESIDUALS_178, tmp_path)
     assert _port_problems(RESIDUALS_178, got) == []
