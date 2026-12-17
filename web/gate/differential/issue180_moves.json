@@ -1,0 +1,3 @@
+{"note": "#180 compares whole Python identifiers under NFKC, and both ports now read the complete accented symbol name. #180 also moved 101-name-ends-early to VERIFIED; the name table took that move back, since the removed name ends with U+30FB, which may continue a name only since Unicode 15.1, so neither port decides whether it is test_a.", "moves": [
+{"file": "path2a_pairs.json", "id": "path2a:xport-symbol-name-with-an-accent", "claim": 0, "from": ["symbol_added", "UNCHECKABLE"], "to": ["symbol_added", "VERIFIED"], "verdict": "PASS"}
+]}

@@ -25,9 +25,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-PINNED = "df2395cc7b3c943b89f3bdf937ed98248d626491fbbb17f58dfd66b7c3f61924"  # styxx/diffgate.py: 02303b7a + R-101c (PATH-2c), which reads at the git door alone, after PATH-2a. 02303b7a3992d95f259a1068ab2ae916f9c67f897e593bcff4c113bc8a719df7 is main's 6aa2f133 reader (62273430 + #169's reading of a path git wrote in quotes, on reading paths; 62273430 is 6944190c + fetch_pr's token as an unredirected header and its redirects kept to the API's origin, outside any reading path; 6944190c is 969abb0d +#174's old path and #175's segments in `only_touches`, on reading paths; 969abb0d is 91d45e3a + the one-sided #178, on a reading path; 91d45e3a is e1441f18 + #179's async read and #178's abstention, on reading paths; e1441f18 is f457d2e4 + the front door's docstring, --help and WITHHOLD comment wording, outside any reading path; f457d2e4 is 4eb3d6f0 + #205's line cut and abstention; 4eb3d6f0 is 68873068, which is 9b620e00 + the demo's CONTRADICTED label, + the record naming its instrument) + the PATH-2a block (LF)
-# #169 moved reading paths in both files at once: a path git wrote in C-style quotes is read as the path it names, at
-# every header and at `rename from` and `rename to`, so the differential compares the new reading on both sides.
+PINNED = "b6315004c6c3468e1e493f1f89c6c8d3e54dc52957ee9cf2902ba7e7d9702ecc"  # NFKC identifiers (#180), the name table both ports carry, quoted paths (#169) and the PATH-2c git reader.
 # #174 and #175 (fix/diffgate-174-175) moved reading paths in both files at once: `only_touches` reads a rename's old
 # path beside the status keys and abstains where only it lies outside the prefixes, and resolves a prefix's `.` and
 # `..` segments as git resolves a pathspec, so the differential compares the new reading on both sides.

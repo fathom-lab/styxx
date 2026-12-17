@@ -2,8 +2,8 @@
 
 The instrument is `styxx/diffgate.py`. Two browser surfaces cannot import it: the paste-in
 preview page and the bookmarklet. They run `diffgate.js`, a JavaScript transliteration of one
-specific file — `styxx/diffgate.py` on this branch, sha256
-`02303b7a3992d95f259a1068ab2ae916f9c67f897e593bcff4c113bc8a719df7` (LF line endings; a wheel
+specific file — `styxx/diffgate.py` with the git-only PATH-2c block and hook removed, sha256
+`00f943f7fcfa586f902860a38b83f8d2c06afc56620fcda90007ac7b430e04e8` (LF line endings; a wheel
 built on Windows carries CRLF and hashes differently, so `py_side.py` normalises before it
 compares) — and this directory is the receipt for that port: the differential test that holds
 it to the Python's output, and the build that turns it into the bookmarklet people drag into
@@ -38,14 +38,18 @@ prefixes, and resolves a prefix's `.` and `..` segments as git resolves a pathsp
 `6227343086241ec022ef14c023657a6d0aeb144118cb12c80decdf2db422e4bb`; and then one change on reading paths, #169: a path git
 wrote in C-style quotes (a `diff --git`, `---` or `+++` header, a `rename from` or `rename to` line, a row of
 `git diff --name-status`) is read as the path it names, so a file whose name is UTF-8 and holds a byte from 0x80 up
-keys as it does where `core.quotePath` is off (a quoted name whose bytes are not UTF-8 is left as it is written),
-sha256
-`6aa2f1337ebe58f261ca2f9cd9adca4d8be72c369c4d3aea850f4d92acc2e09f`) — plus the PATH-2a block (an
+keys as it does where `core.quotePath` is off (a quoted name whose bytes are not UTF-8 is left as it is written).
+With #180 the reader compares complete Python identifiers under NFKC, sha256
+`79d823fa592fef7e9e1bdb2b88a994f5567bf4f1f112dfe43b3b3d35012800c3`; and with the name table (see *The name table*
+below) it reads a name the same way on every supported runtime, sha256
+`99fc4dee012527a7eef39336cd1d063a4ba923250da622990783203e2d177dc8`; and with the trailing dot rule (see *The trailing
+dot* below) it reads a claimed name that ends in U+00B7 or U+0387 as one of two names, sha256
+`d081c69223d4d3dd46e1c0f1a53d2cb5032aa9d706b3bb93a55e90285f47432e`) — plus the PATH-2a block (an
 overlay that only abstains, not yet released; see *PATH-2a* below), and a committed test cuts the
 block out and gets that reader back byte for byte, in both languages. On the branch of PATH-2c the Python file
 also holds R-101c, a second block after PATH-2a's that reads the two commits' files at the git door alone, and a
 hook in `gate_diff` that hands it the overlay's result (sha256
-`df2395cc7b3c943b89f3bdf937ed98248d626491fbbb17f58dfd66b7c3f61924`, which `py_side.py` pins). The port has no git door,
+`b6315004c6c3468e1e493f1f89c6c8d3e54dc52957ee9cf2902ba7e7d9702ecc`, which `py_side.py` pins). The port has no git door,
 so it has no R-101c: it is the transliteration of that file with R-101c's block and hook cut, which is the file
 named above, and the committed reconstruction cuts R-101c before it cuts PATH-2a. The port's record carries the
 eleven content keys and no identity: the differential compares named fields, so a Python record of
@@ -58,8 +62,10 @@ and a declared count in ASCII digits with a reason that names any other characte
 Python's, in the same change: the port with the block cut hashed to
 `ba76562ce173d148eee719b56f35bcc73239fca2f4613b7413e5a2c0c9f3fb14`, and with the one-sided #178 to
 `1097d2fb6a2484e64aeb5a5d3cd3c554a8b42d6ef11e9c204a8c53d981d35324`; #174 and #175 moved it with the Python's, in the same change, and it
-hashed to `e32bb9ddb2e52118576c3512330e2f16bf76e7f8ae9a932adc07bc9df3bb60f3`; #169 moved it with the Python's, in the same change, and
-it hashes to `a417d615ef51e96c3c8cf6e02ae8ece5b7b1cd3ac08a307f5703617a757bc9de`.
+hashed to `e32bb9ddb2e52118576c3512330e2f16bf76e7f8ae9a932adc07bc9df3bb60f3`; #169 moved it with the Python's, in the same change. With
+#180 it hashed to `89df91965f6a8c3a1c05e6ec01d9d8ec0c662b79e8390462b8c9f7db6726fc6a`, with the name table to
+`85bdebc12f3265febcd9fc0c5eecee9bbaa7c2cd0affc3999fd53d0b95cea503`, and with the trailing dot rule it hashes to
+`d892b7fcb9cc8b42392cccc22eff2e4321ca41a922c159bef80a75d06dd0e53c`.
 
 The port was first cut from the 7.47.0 wheel (`fb2d9b3e…`) and re-cut on 2026-09-16 for issue
 #110: the 7.47.0 templates count Python `def` lines and accuse a TypeScript commit that says
@@ -90,8 +96,8 @@ and the never-read count to the page.
 `terser -c -m --format ascii_only`, writes `bookmarklet.min.js` and `bookmarklet.href.txt`.
 `--check` rebuilds and compares against the committed files. The shipped bookmarklet is
 
-    bookmarklet.min.js    sha256 d48696a14b21c058784fc8e1ec6962f1e808e5cea0b1aa47071e109319d4161c   66,039 chars
-    bookmarklet.href.txt  sha256 2a9235982b792aea259bbb75b41fc7866c876342cb92305f987a2d58c035854f   66,050 chars
+    bookmarklet.min.js    sha256 31fad0f17e7601bb45c5bc76ab7d0fee33a4d2ae2432d28d9206d10f3850c99a   70,028 chars
+    bookmarklet.href.txt  sha256 c1d250a1da1afe0af5c62d7ff8fc904ea1691ca6932e553211484ddecd54eefc   70,039 chars
 
 (Earlier builds: `b04d14dc…`, 11,437 chars, from the 7.47.0 file — accuses outside Python;
 `9ea8f572…`, 17,686 chars, the BC-2 + COMPAT-1 re-cut — cannot see a binary file;
@@ -107,21 +113,25 @@ count in any script's digits (#206); `4f46cfdf…`, 54,335 chars, #220's, whose 
 chars, the batch's, whose Python counterpart abstained on every tests claim beside a `def` line outside Python
 source; `eb2465a6…`, 59,765 chars, #238's, whose `only_touches` read no rename's old path and compared a prefix's
 `.` and `..` segments as text; `fe38f4b7…`, 64,919 chars, #174 and #175's, which read a path git wrote in quotes with
-its quotes and escapes (#169).
+its quotes and escapes (#169); `d48696a1…`, 66,039 chars, #169's, which compared no Python identifier under NFKC
+(#180) and carried no name table (#300).
 A bookmark that hashes to any of these is an old port; drag the new one. The panel text still names the 7.48.0 port; see *PATH-2a* below.)
 
 Whatever a browser holds under that bookmark either hashes to the first line (drop the
-`javascript:` prefix) or is not this build. terser 5.46.0 produced these bytes, and rebuilds
-`main`'s 24,335-char build from `main`'s sources byte for byte. (`build_bookmarklet.py`'s docstring, which is `main`'s
-text and is not edited here, names terser 5.51.2: the version that built `main`'s bookmarklet. Its `--check` writes
-`bookmarklet_src.js` before it compares, so run it on a copy; the committed test does.)
+`javascript:` prefix) or is not this build. terser 5.51.2 produced these bytes. The bookmarklet reads Git-quoted
+paths (#169), compares Python identifiers under NFKC (#180), carries the name table (#300) and reads a trailing U+00B7 or U+0387
+by the trailing dot rule (#294's review).
+Run `python web/gate/build_bookmarklet.py --check` to verify the build. The command rewrites
+`bookmarklet_src.js` before comparing the minified files, so the committed test runs it on a copy.
 
-The bytes named above are the build of the port as it stands after #169: `bookmarklet_src.js`, `bookmarklet.min.js`
-and `bookmarklet.href.txt` are one port, the bookmarklet reads a path git wrote in quotes as the path it names, and
-`build_bookmarklet.py --check` prints matches. The same terser 5.46.0 rebuilds the build before it, `fe38f4b7…`, byte
-for byte from the sources at `42c4312f`.
+The bytes named above are the build of the port as it stands with the name table and the trailing dot rule:
+`bookmarklet_src.js`,
+`bookmarklet.min.js` and `bookmarklet.href.txt` are one port. The same terser 5.51.2 rebuilds `main`'s build after
+#169, `d48696a1…`, byte for byte from the sources at `df363b54`, and #294's 67,432-char build, `f0162bc4…`, from the
+sources at `c3bd78be`.
 
-`differential/` — the test. Read on.
+`differential/` — the test. Read on. `differential/name_skew.py` moves the list of code points both ports carry
+(*The name table* below).
 
 ## The differential test
 
@@ -135,10 +145,10 @@ reason, or reads one sentence more or less, is a disagreement.
     cd web/gate/differential             # on a checkout whose styxx/diffgate.py is the file named above
     python build_corpus.py               # 176 real pairs, pinned to shas (below)
     python fuzz_corpus.py                # 3,000 synthetic pairs, seeded
-    python py_side.py                    # refuses to run unless styxx/diffgate.py hashes to df2395cc…
+    python py_side.py                    # refuses to run unless styxx/diffgate.py hashes to b6315004…
     node js_side.js
     python differential.py
-    node check_pairs.js                  # the 190 pinned pairs against their expect blocks (+ path2a_moves.json, issue205_moves.json, issue174_moves.json)
+    node check_pairs.js                  # the 195 pinned pairs against their expect blocks (+ path2a_moves.json, issue205_moves.json, issue174_moves.json, issue180_moves.json)
 
 The pin moved twice between the last two runs of this differential, and one of those moves is a
 finding rather than a routine bump. COMPAT-2 (#124) changed the compat reading and the port had to
@@ -204,6 +214,125 @@ template set's soft spots on purpose (quoted and bare paths, Node.js-style non-f
 port that agrees on easy input proves little. The figure posted the same day, 3,177 pairs, had one
 more pair: an external project's PR description, left out of the committed corpus because it is
 not ours to republish. It carried zero diff-shaped claims, so the claim count is the same 8,904.
+
+## The name table
+
+Where a Python name ends depends on the Unicode version of whatever reads it. The Python reads a name with
+`str.isidentifier()` and the port with `\p{XID_Start}` and `\p{XID_Continue}`, and those tables follow the runtime:
+Unicode 13.0 on CPython 3.9 and 3.10, 14.0 on 3.11, 15.0 on 3.12, 15.1 on 3.13, 16.0 on 3.14 and on Node 24.13.0,
+17.0 on Node 22.23.5, and whatever a browser carries. So one claim over one diff read differently by interpreter:
+`foo・bar` (U+30FB) is one name from 15.1 on and two names with a stray character before it, and CPython itself
+compiles `def foo・bar():` from 3.13 on and refuses it before.
+
+Both ports carry one list, `_NAME_SKEW_RANGES`: every code point that may continue a name at the ceiling (Unicode
+17.0) and not at the floor (13.0), 14,806 code points in 116 ranges, the same string in `styxx/diffgate.py` and in
+`diffgate.js`. Unicode takes no code point out of `XID_Continue`, so on every runtime from the floor to the ceiling
+the runtime's table less the list is the floor's table (134,415 code points). The rule has two halves:
+
+- **A name is read with the runtime's table and the list**, a listed code point counting as one that may start a name
+  as well as continue one. Every runtime from the floor to the ceiling reads a name to the same extent.
+- **No claim is decided on a name that holds a listed code point.** A `symbol_added` claim whose claimed name holds
+  one reads UNCHECKABLE. Where the name of an added `def` or `class` line holds one, every `symbol_added` and
+  `tests_added` claim reads UNCHECKABLE, since whether CPython reads that line, and which name it binds, depend on
+  the interpreter. The reason names the code point (`U+30FB`) and prints no name, since `repr()` of one differs by
+  interpreter too. A removed `def` whose name holds one is handed to the overlay with no binding, so the overlay's
+  own reading applies: it may be any name, and a VERIFIED it could be the other side of is withheld (#101). A
+  declared `adds_symbol:` is valid or MALFORMED by the same reading, so alike on every runtime.
+
+A listed code point anywhere else (a string, a comment, a parameter, a path) moves nothing, and a name of the floor's
+table (`café`, `ﬁnd` bound as `find`, `col·leccio`) reads as #180 left it.
+
+`differential/name_skew.py` is how the two ports are moved together. `--check` holds the two strings to one pinned
+hash and the running interpreter's table, and `node`'s, to the floor. `--dump` and `--dump-node` write a runtime's
+table, and `--list FLOOR CEILING` prints the string for two of them, to paste into both ports in one commit. Its
+opening lines say what to run when the oldest supported Python changes (the floor moves) or a runtime carries a newer
+Unicode (the ceiling moves). `tests/test_diffgate_name_skew.py` fails, with that instruction, on any runtime that
+knows an identifier character in neither set, so the list cannot fall behind a runtime unnoticed: CI's six
+interpreters and its Node each check it.
+
+**Measured.** All 6,677 committed inputs (6,672, and five of them pinned a second time as pairs for #300), through the text door in both strict modes, on CPython 3.9.25, 3.10.20,
+3.11.18, 3.12.3, 3.13.18 and 3.14.6, with scripts kept in the builder's scratch (not asserted, except as the next
+paragraph says). Before the list, at the head of #180's pull request merged with `main`, the verdicts of five inputs
+differed between an interpreter older than 3.14 and 3.14 (two of the five between 3.13 and 3.14). With the list, no
+verdict differs between any two of the six. The reason text of three to six inputs still does, each an
+`only_touches` claim over paths that fold case apart by Unicode version, which is not a name. The list moves the
+reading of seven of the 6,672, the same seven on CPython 3.9, CPython 3.14 and Node 24.13.0: the five, which now
+read UNCHECKABLE on each of their claims; `path2:y3-a-test-name-holding-a-zero-width-non-joiner`, which read
+"Added 1 test." VERIFIED on every interpreter although CPython counts that test from 3.13 on alone; and the pinned
+pair `101-name-ends-early` (see `issue180_moves.json` below).
+
+*Pinned:* `tests/test_diffgate_name_skew.py` asserts the reading of those five inputs and the sixth, in both ports,
+reasons included; `differential/path2a_pairs.json` pins the five as pairs as well (`path2a:300-*`, reasons included),
+which `check_pairs.js` reads in the port, `tests/test_diffgate_path2a_truth.py` in the Python and
+`test_the_shipped_bookmarklet_runs_the_port` in the minified build; the lowest and the highest code point of each of the 116 ranges, in a claimed name and in an added
+definition's, in both ports; and one code point from each Unicode version after the floor. The PATH-2a abstention
+figures, which were pinned once for Unicode 13.0 to 15.0, once for 15.1 and once for 16.0, are one set now
+(`ABSTENTIONS` in `tests/test_diffgate_path2a.py`).
+
+**What this does not do.** An unchanged `def` line whose name holds a listed code point is not weighed against an
+added name, as no unchanged line with a name outside ASCII was before #180. At the git door R-101c still reads the
+two commits' files with the running interpreter's `ast`, so where the overlay withholds a claim over such a file,
+an interpreter that parses the file can decide it and one that cannot leaves it UNCHECKABLE. The templates' own
+character classes (`\w`, `\b`) and the case folding of paths still follow the runtime. Node 22.23.5 and Node
+24.13.0 read every committed input alike but one, a path claim.
+
+## The trailing dot
+
+CPython takes U+00B7 (MIDDLE DOT) and U+0387 (GREEK ANO TELEIA, which NFKC folds to U+00B7) into a name after its
+opening character: `def foo·(): pass` compiles on every supported interpreter and binds `foo·`. Prose writes U+00B7
+after a word as punctuation. So `Added function foo·.` claims `foo·` or claims `foo`, and the sentence cannot say
+which. Before this rule both ports read the longer name alone, so that sentence over a diff that adds `def foo():`
+read CONTRADICTED, an accusation of a description that may be true. The rule comes from the review of pull request
+#294 (2026-12-15) and was agreed there on 2026-12-16:
+
+- **A claimed name that ends in U+00B7 or U+0387 is read both ways**, with the character and without it. Where the
+  two readings get one verdict, that verdict stands, with the reason of the name as spelled.
+- **Where the two readings part, the claim reads UNCHECKABLE**, an abstention on one side included. The reason
+  names the code point and both readings: "the claimed name ends in U+00B7, which CPython takes into a name and
+  prose writes after one; read with it the claim is CONTRADICTED, read without it VERIFIED, and this template cannot
+  tell which of the two names is claimed".
+- **A name ending in several is read one character at a time**: the shorter reading is the one this rule gives the
+  name without its last character, so `foo··` over an added `def foo():` abstains as `foo·` does.
+- **A U+00B7 inside a name is part of the name.** `col·leccio` reads as #180 left it.
+
+The rule decides nothing the readers did not decide before it: it turns a verdict into an abstention and never the
+other way. It lives outside the PATH-2a block in both ports (`_trailing_dot_rule` in `styxx/diffgate.py`,
+`_trailingDotRule` in `diffgate.js`), around the reader's own reading of a `symbol_added` claim, and a declared
+`adds_symbol: foo·` becomes the sentence the same reader reads, so it follows the rule too.
+
+The review's table, each row a one-file diff that adds the definitions named:
+
+| claim | added definitions | with the dot | without it | verdict |
+|---|---|---|---|---|
+| `Added function foo·.` | `foo` | CONTRADICTED | VERIFIED | UNCHECKABLE |
+| `Added function foo·.` (U+0387) | `foo` | CONTRADICTED | VERIFIED | UNCHECKABLE |
+| `Added function foo·.` | `foo·` | VERIFIED | UNCHECKABLE | UNCHECKABLE |
+| `Added function col·leccio·.` | `col·leccio` | CONTRADICTED | VERIFIED | UNCHECKABLE |
+| `Added function bar·.` | `foo` | CONTRADICTED | CONTRADICTED | CONTRADICTED |
+| `Added function foo·.` | `foo`, `foo·` | VERIFIED | VERIFIED | VERIFIED |
+| `Added function col·leccio.` | `col·leccio` | (no trailing dot) | | VERIFIED |
+
+In the third row the shorter name `foo` abstains as it did before the rule (#205): the added line would define
+`foo` if its name ended there, and it runs on into U+00B7.
+
+**Measured.** 12,600 generated inputs (seven names, each with no trailing character or with one, two or three of
+U+00B7 and U+0387 in every order, in six sentence forms, one of them declared, over 20 diffs: the name defined, a
+longer name, several, none, a class, an `async def`, a Markdown file, a string, a changed line), through the text door in both strict modes, with a script kept in the builder's
+scratch (not asserted): every record, reason text included, is the same on CPython 3.9.25, 3.12.3, 3.13.18 and
+3.14.6 and in the port on Node 24.13.0 and Node 22.23.5. Of the committed inputs the rule moves one,
+`path2:x1-a-claimed-name-ending-in-a-middle-dot-names-none-for-certain`, whose two dotted claims now abstain with
+the reason above.
+
+*Pinned:* `tests/test_diffgate_trailing_dot.py` asserts the seven rows and the edge cases (a declared name, two
+dots, one of each character, U+0387 claimed over U+00B7 defined, a class) in both ports, reasons included, and that
+no generated case there is decided where its two readings part.
+
+**What this does not do.** The rule compares the two readings of `main`'s reader, before the PATH-2a overlay reads
+the claim. Where both names are added and the shorter name's definition is a changed one (its `def` line is among
+the removed lines too), `main` reads both VERIFIED, the overlay withholds a claim on the shorter name (#101) and
+not one on the longer, and a claim spelled with the trailing character reads VERIFIED, as it did before the rule.
+The rule reads the claimed name of a `symbol_added` claim alone: a test count names no test, and a path that ends in
+either character is read as written.
 
 ## Drift: the port is ahead of the release
 
@@ -449,7 +578,7 @@ Running it, from the repository root:
 The port half of the PATH-2a tests, and `test_port_is_current`'s check of the port against the pinned pairs, need
 `node`; without it they skip locally and fail under `CI` or `GITHUB_ACTIONS`. `path2a_recall.py` prints three totals:
 `main`'s committed corpora, the overlay's own pins, and `main`'s corpora with any extra files.
-`path2a_pairs.json` pins 136 pairs, each for the decision it names (19 of them pin kind and verdict only, where
+`path2a_pairs.json` pins 141 pairs, each for the decision it names (19 of them pin kind and verdict only, where
 `main`'s two ports print different reasons); it is not one of `py_side.py`'s corpora (some of its pairs are inputs
 `main`'s own two ports read differently), so the port differential over `main`'s corpora reads 0 disagreements.
 `path2a_moves.json` records the one pinned claim of `main`'s own files the overlay moves —
@@ -466,6 +595,11 @@ line holds U+0085, so `main` abstains in both ports (#205) and the overlay's `sp
 `git mv docs/x.md .github/workflows/x.md`), whose VERIFIED the pinned note calls false and the overlay withheld
 (`shape`). `main` now reads the old path `docs/x.md` outside the prefixes and abstains itself (#174): the verdict stays
 UNCHECKABLE and the gate PASS, and the reason is `main`'s.
+`issue180_moves.json` records the one claim #180 moved that still reads VERIFIED: in
+`xport-symbol-name-with-an-accent`, both ports read `backoffé` in full. #180 also moved `101-name-ends-early` to
+VERIFIED, reading U+30FB as the end of the removed test's name; the name table took that move back. U+30FB may
+continue a name only since Unicode 15.1, so whether the removed line defines `test_a`, another test or nothing depends
+on the interpreter, and the pair reads what it was pinned to read: the overlay withholds the VERIFIED (`tests`).
 
 ### Measured at this head
 
@@ -487,11 +621,11 @@ again; figures credited to a *reviewer* were measured by the reviewer named, at 
 
 **(A) By construction.** Each record is `main`'s but for abstentions in reach with the overlay's reason, each claim
 reads the same with `--strict` as without it, and where `main` raises the branch raises the same exception.
-- The 6,672 committed inputs (the pinned pairs, `main`'s 3,000 fuzz pairs regenerated in memory, #161's reproductions
+- The 6,677 committed inputs (the pinned pairs, `main`'s 3,000 fuzz pairs regenerated in memory, #161's reproductions
   and pair inputs, a seeded 2,000-pair PATH-2a fuzz and a seeded 1,000-input text-seam set), both strict modes, in
-  Python and in the port: 0 records outside the relation (*pinned*; in the port 13,344 runs, 6 of which raise in
-  `main` and raise alike). Of 12,050 claims `main`'s Python decides there the overlay withholds 2,615, and of 11,855
-  its port decides, 2,482 (12,146 and 11,951 before #174 and #175, whose `main` leaves 96 scope claims in each port:
+  Python and in the port: 0 records outside the relation (*pinned*; in the port 13,354 runs, 6 of which raise in
+  `main` and raise alike). Of 12,048 claims `main`'s Python decides there the overlay withholds 2,602, and of 11,858
+  its port decides, 2,471 (2,602 of 12,050 and 2,471 of 11,860 before the trailing dot rule, under which `main` leaves two claims of one input undecided; 2,615 of 12,050 and 2,482 of 11,855 before #180 and the name table, on 6,672 inputs; 12,146 and 11,951 before #174 and #175, whose `main` leaves 96 scope claims in each port:
   93 CONTRADICTEDs over `docs/..`, which git reads as the root and the prose that wrote them as `docs` and a period,
   one over `../docs/..`, a VERIFIED over a rename whose old path lies outside the prefixes, and a VERIFIED over a prefix
   that names the root; the overlay withholds as many as before; 12,058 and 11,863 before the one-sided #178, whose
@@ -566,9 +700,10 @@ reads the same with `--strict` as without it, and where `main` raises the branch
   that is not blank, 2,003 have no file row with a name and 47 are skipped, their rebuilt diff over 3 MB), 138,108
   Python runs in both strict modes: 0 outside the relation, no raise. `main`'s parser reads 69,053 of the rebuilt
   diffs back as the folded listing, the harness's own check of its reconstruction.
-- The minified bookmarklet, loaded in a stub page, equals this port on 14,308 runs (the 6,672 committed inputs and
-  #161's 482 reproductions with the `tests_pass` sentence on every other one, both strict modes; 3,350 carry an
-  overlay reason; *measured at this head*, on this head's build) and on every pinned pair (*pinned*). The tenth pass
+- The minified bookmarklet, loaded in a stub page, equals this port on 13,354 runs (the 6,677 committed inputs,
+  both strict modes; 2,900 carry an overlay reason; *measured at this head*, on this head's build, `31fad0f1…`) and
+  on every pinned pair (*pinned*). An earlier build was measured on 14,308 runs, #161's 482 reproductions with the
+  `tests_pass` sentence on every other one among them; that set was not run again here. The tenth pass
   measured its own build the same way on 20,000 runs.
 
 **(B) Coverage**, judged by truth from base/head file models (`tests/test_diffgate_path2a_truth.py`). A decided claim
@@ -792,7 +927,7 @@ flavour; `scope-shape-rename-raw` is `main`'s own abstention now); #161's `path2
 
 Every abstention on `main`'s corpora is on synthetic input: the only real-world #97 record there, `corpus_real` pr98
 ("integrations/git/README.md — created."), is left as `main` has it, since neither of its two records is a false
-decided verdict. On the committed inputs as a whole (above) the overlay withholds 2,615 of 12,050 in Python (2,615
+decided verdict. On the committed inputs as a whole (above) the overlay withholds 2,602 of 12,048 in Python (2,602 of 12,050 before the trailing dot rule, 2,615 of 12,050 before #180 and the name table, 2,615
 of 12,146 before #174 and #175, 2,615 of 12,058 before the one-sided #178, 2,654 of 12,179 before review 3 of fix batch 1, 2,631 of 12,458 before
 #179 and #178); most of
 those inputs are fuzz built from the characters the rules read.
@@ -870,11 +1005,11 @@ gate verdicts agree and the overlay's do not; `main`'s two gates differ on the r
 
 | set | inputs | lists the same (with a withheld claim) | lists differ: description + diff side | gates differ without `--strict`: `main` / overlay (only under the overlay) | with `--strict` |
 |---|---|---|---|---|---|
-| committed inputs, CPython 3.12, Windows path flavour (*pinned*) | 6,672 | 6,176 (1,160) | 478 + 15 | 1 / 1 (0) | 12 / 4 (2) |
-| the same, POSIX path flavour (*pinned*) | 6,672 | 6,179 (1,160) | 478 + 12 | 1 / 1 (0) | 11 / 4 (2) |
-| the same, CPython 3.14.2, Windows flavour (*pinned*) | 6,672 | 6,177 (1,161) | 480 + 12 | 2 / 2 (0) | 14 / 4 (2) |
+| committed inputs, CPython 3.12, Windows path flavour (*pinned*) | 6,677 | 6,193 (1,159) | 466 + 15 | 0 / 0 (0) | 6 / 4 (2) |
+| the same, POSIX path flavour (*pinned*) | 6,677 | 6,196 (1,159) | 466 + 12 | 0 / 0 (0) | 5 / 4 (2) |
+| the same, CPython 3.14.2, Windows flavour (*pinned*) | 6,677 | 6,196 (1,162) | 466 + 12 | 0 / 0 (0) | 6 / 4 (2) |
 | the 84 cross-port cases (each *pinned* by itself; two read alike since #205, three more since review 3 of fix batch 1) | 84 | 54 (42) | 29 + 1 | 0 / 9 (9) | 0 / 4 (4) |
-| a `def` that ends its line, 600 seeded inputs (*pinned*) | 600 | 600 (386) | 0 + 0 | 0 / 0 | 0 / 0 |
+| a `def` that ends its line, 600 seeded inputs (*pinned*) | 600 | 600 (378) | 0 + 0 | 0 / 0 | 0 / 0 |
 | a case pair only the patched engine folds, 1,500 seeded inputs (*pinned*) | 1,500 | 669 (294) | 0 + 831 | 421 / 0 | 358 / 0 |
 | a truth world under decorations, 1,000 seeded inputs (*pinned*) | 1,000 | 752 (365) | 248 + 0 | 0 / 0 | 0 / 0 |
 | the 160,000 adversarial inputs | 160,000 | 81,917 (19,478) | 71,961 + 6,104 | 30,928 / 17,940 (2,628) | 27,302 / 25,550 (1,972) |
@@ -902,7 +1037,13 @@ defined twice in one section, one line after `async`). #174 and #175 move one co
 holds a withheld claim (1,161 → 1,160 on CPython 3.12's rows, 1,162 → 1,161 on 3.14.2's), since `main` now abstains
 itself on the two claims the overlay withheld on `path2a:scope-shape-rename-raw` (#174) and
 `path2:v4-a-dotfile-parent-before-a-sentence-period-is-off-tree` (#175, the root), and the overlay withholds the
-VERIFIED `main` now reads on `path2:v4-a-dotdot-after-a-named-segment-could-hold-anything`; no gate column moves. On the adversarial inputs the overlay parts 2,628 pairs
+VERIFIED `main` now reads on `path2:v4-a-dotdot-after-a-named-segment-could-hold-anything`; no gate column moves. #180 and the name table move
+the committed rows to the figures in the table (before the two, 6,176 (1,160), 478 + 15, 1 / 1 (0) and 12 / 4 (2) on
+CPython 3.12's Windows row, and 6,177 (1,161), 480 + 12, 2 / 2 (0) and 14 / 4 (2) on 3.14.2's): with whole names read
+in both ports more descriptions agree, and with the name table the description side and every gate column are the
+same on CPython 3.12 as on 3.14.2, and the rows still differ on the diff side (15 against 12: three inputs whose
+paths fold apart by Unicode version). #300's five pairs in `path2a_pairs.json` add five inputs to every committed row, all with equal lists and one of them with a withheld claim; no other column moves. On the `def`-ends-its-line set 378 inputs hold a withheld claim (386 before the name table), since
+`main` abstains itself where a name runs on into U+105C0. On the adversarial inputs the overlay parts 2,628 pairs
 of gates that `main` has together and joins 15,616 that `main` has apart (description side 71,961, diff side 6,104);
 1,016 of the 2,628 are one generator, a `def` that ends its line, where every input on the diff side parts. Under
 `--strict` a withheld claim fails the gate in the port that reads it, so a claim only one port's `main` reads can part

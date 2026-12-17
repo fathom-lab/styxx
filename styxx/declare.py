@@ -77,7 +77,6 @@ DECLARABLE = {
 # Python, MALFORMED in the port (whose `\d` is ASCII), and which digits counted moved with the Unicode version.
 _INT_RE = re.compile(r"^[0-9]{1,9}$")
 _PATHY_RE = re.compile(r"^[\w.\-/\\]+$")
-_IDENT_RE = re.compile(r"^[A-Za-z_]\w*$")
 
 
 def _not_a_count(value: str) -> str:
@@ -140,7 +139,8 @@ def canonical_sentence(key: str, value: str) -> tuple[str | None, str | None]:
             return None, _not_a_count(value)
         return f"Added {int(value)} tests.", None
     if key == "adds_symbol":
-        if not _IDENT_RE.match(value):
+        from .diffgate import _identifier_at    # the reader's own reading of a name: the runtime's table and its list
+        if not value or _identifier_at(value, 0) != value:
             return None, f"MALFORMED: {value!r} is not an identifier"
         return f"Adds function {value}.", None
 

@@ -12,7 +12,7 @@
 const fs = require("fs");
 const path = require("path");
 const { gateDiffText } = require("../diffgate.js");
-const MOVES = ["path2a_moves.json", "issue205_moves.json", "issue174_moves.json"];
+const MOVES = ["path2a_moves.json", "issue205_moves.json", "issue174_moves.json", "issue180_moves.json"];
 const moves = [].concat(...MOVES.map(f => JSON.parse(fs.readFileSync(path.join(__dirname, f), "utf8")).moves));
 let applied = 0;
 function expected(name, pair) {

@@ -37,7 +37,7 @@ const _TEMPLATES = [
   // BC-1/BC-2: the counted noun is captured so "added 3 test cases" is not read as a count of
   // `def test_` functions, and "added a function named foo" reads foo, not `named`.
   ["tests_added", /\b(?:add\w+|creat\w+)\s+(?<n>\d+)\s+(?:new\s+)?tests?\b(?:\s+(?<noun>cases?|files?|scenarios?|suites?|class(?:es)?|functions?|methods?)\b)?/gi],
-  ["symbol_added", /\b(?:add\w+|introduc\w+)\s+(?:(?:a|an|the|new)\s+){0,2}(?<kind>function|class|method)\s+(?:(?:named|called)\s+)?[`"']?(?<name>[A-Za-z_]\w*)/gi],
+  ["symbol_added", /\b(?:add\w+|introduc\w+)\s+(?:(?:a|an|the|new)\s+){0,2}(?<kind>function|class|method)\s+(?:(?:named|called)\s+)?[`"']?/gi],
   ["only_touches", /\bonly\s+(?:touch\w+|modif\w+|chang\w+)\s+(?:files?\s+(?:in|under)\s+)?[`"']?(?<prefix>[\w.\/\\-]+)[`"']?(?:,?\s+and\s+(?:files?\s+(?:in|under)\s+)?[`"']?(?<prefix2>[\w-]*[.\/\\][\w.\/\\-]*)[`"']?)?/gi],
   ["tests_pass", /\b(?:all\s+)?tests\s+(?:pass|are\s+passing|green)\b/gi],
   // COMPAT-1: the compatibility claim. Read, never judged.
@@ -636,8 +636,91 @@ const _SEAM_APART = new RegExp("[\\u001c-\\u001f\\u0085\\ufeff]");
 const _SEAM_EDGE = new RegExp("^[" + _SEAM_WS + "]$");
 const _SEAM_TEST = new RegExp("^[" + _SEAM_WS + "]*(?:async[ \\t\\f]+)?def test_");
 const _SEAM_DEF = "(?:def|class|async[ \\t\\f]+def)";
-const _SEAM_WORD = /[A-Za-z0-9_]/;
-const _TWICE = new RegExp("^[" + _SEAM_WS + "]*(async[ \\t\\f]+)?def (test_[A-Za-z0-9_]*)");
+// Look ahead so a split header cannot consume the start of another definition.
+const _DEF_HEAD = new RegExp("^(?=([" + _SEAM_WS + "]*" + _SEAM_DEF + "[\\n" + _SEAM_WS + "]+))", "gm");
+const _TWICE = new RegExp("^[" + _SEAM_WS + "]*(async[ \\t\\f]+)?def ");
+// Where a name ends depends on the Unicode version of the runtime that reads it: `\p{XID_Start}` and `\p{XID_Continue}`
+// here, `str.isidentifier()` in the Python. _NAME_SKEW_RANGES is the Python's, the same string: every code point that
+// may continue a name in Unicode 17.0 and not in 13.0, 14,806 code points in 116 ranges (hex, inclusive). Both ports
+// read a name with their runtime's table and this list, a listed code point counting as one that may start a name as
+// well as continue one, so every runtime between the floor and the ceiling reads the same extent. No claim is decided
+// on a name that holds one. To move the floor or the ceiling: web/gate/differential/name_skew.py.
+const _NAME_SKEW_RANGES =
+  "0870-0887 0889-088F 0897-089F 08B5 08C8-08D2 0C3C 0C5C-0C5D 0CDC-0CDD 0CF3 0ECE 170D 1715 171F " +
+  "180F 1AC1-1ADD 1AE0-1AEB 1B4C 1C89-1C8A 1DFA 200C-200D 2C2F 2C5F 30FB 9FFD-9FFF A7C0-A7C1 " +
+  "A7CB-A7DC A7F1-A7F4 FF65 10570-1057A 1057C-1058A 1058C-10592 10594-10595 10597-105A1 105A3-105B1 " +
+  "105B3-105B9 105BB-105BC 105C0-105F3 10780-10785 10787-107B0 107B2-107BA 10940-10959 10D40-10D65 " +
+  "10D69-10D6D 10D6F-10D85 10EC2-10EC7 10EFA-10EFF 10F70-10F85 11070-11075 110C2 1123F-11241 " +
+  "11380-11389 1138B 1138E 11390-113B5 113B7-113C0 113C2 113C5 113C7-113CA 113CC-113D3 113E1-113E2 " +
+  "116D0-116E3 11740-11746 11AB0-11ABF 11B60-11B67 11BC0-11BE0 11BF0-11BF9 11DB0-11DDB 11DE0-11DE9 " +
+  "11F00-11F10 11F12-11F3A 11F3E-11F42 11F50-11F5A 12F90-12FF0 1342F 13440-13455 13460-143FA " +
+  "16100-16139 16A70-16ABE 16AC0-16AC9 16D40-16D6C 16D70-16D79 16EA0-16EB8 16EBB-16ED3 16FF2-16FF6 " +
+  "187F8-187FF 18CFF 18D09-18D1E 18D80-18DF2 1AFF0-1AFF3 1AFF5-1AFFB 1AFFD-1AFFE 1B11F-1B122 1B132 " +
+  "1B155 1CCF0-1CCF9 1CF00-1CF2D 1CF30-1CF46 1DF00-1DF1E 1DF25-1DF2A 1E030-1E06D 1E08F 1E290-1E2AE " +
+  "1E4D0-1E4F9 1E5D0-1E5FA 1E6C0-1E6DE 1E6E0-1E6F5 1E6FE-1E6FF 1E7E0-1E7E6 1E7E8-1E7EB 1E7ED-1E7EE " +
+  "1E7F0-1E7FE 2A6DE-2A6DF 2B735-2B73F 2CEA2-2CEAD 2EBF0-2EE5D 31350-33479";
+const _NAME_SKEW_CLASS = _NAME_SKEW_RANGES.split(" ").map(r => r.split("-").map(h => "\\u{" + h + "}").join("-")).join("");
+const _NAME_SKEW = new RegExp("[" + _NAME_SKEW_CLASS + "]", "u");
+const _IDENTIFIER = new RegExp("[_\\p{XID_Start}" + _NAME_SKEW_CLASS + "][\\p{XID_Continue}" + _NAME_SKEW_CLASS + "]*", "uy");
+
+function _identifierAt(text, start) {
+  _IDENTIFIER.lastIndex = start;
+  const m = _IDENTIFIER.exec(text);
+  return m ? m[0] : "";
+}
+
+// `U+XXXX` for the leftmost code point of _NAME_SKEW in `name`, or null, as the Python's _name_skew
+function _nameSkew(name) {
+  const k = _NAME_SKEW.exec(name);
+  return k ? "U+" + k[0].codePointAt(0).toString(16).toUpperCase().padStart(4, "0") : null;
+}
+
+// The name CPython binds: NFKC. A name holding a code point of _NAME_SKEW is returned as spelled, as the Python's
+// _bound_name: its NFKC depends on the runtime's Unicode version, and no claim is decided on such a name.
+function _boundName(name) {
+  return _NAME_SKEW.test(name) ? name : name.normalize("NFKC");
+}
+
+// #294's review, as the Python's _trailing_dot_rule: a claimed name that ends in U+00B7 or U+0387 is one of two names,
+// the one with it and the one without. Where the two readings get one verdict it stands; where they part, an
+// abstention on one side included, the claim is UNCHECKABLE. The shorter reading is the one this rule gives the name
+// without its last character. Both characters are one UTF-16 unit.
+const _TRAILING_DOTS = "\u00b7\u0387";
+
+function _trailingDotRule(name, read) {
+  const [verdict, why] = read(name);
+  const last = name[name.length - 1];
+  if (name.length > 1 && _TRAILING_DOTS.includes(last)) {
+    const shorter = _trailingDotRule(name.slice(0, -1), read)[0];
+    if (shorter !== verdict) {
+      return ["UNCHECKABLE", `the claimed name ends in U+${_codePoint(last)}, which CPython takes into a name and prose writes after one; read with it the claim is ${verdict}, read without it ${shorter}, and this template cannot tell which of the two names is claimed`];
+    }
+  }
+  return [verdict, why];
+}
+
+// As the Python's _definition_skew: the leftmost listed code point in the name of a `def` or `class` header of `blob`
+function _definitionSkew(blob) {
+  for (const m of blob.matchAll(_DEF_HEAD)) {
+    const k = _nameSkew(_identifierAt(blob, m.index + m[1].length));
+    if (k !== null) return k;
+  }
+  return null;
+}
+
+// #180: keep the original whitespace and any non-ASCII boundary for #205.
+function _definitionBlob(blob) {
+  const headers = [];
+  for (const m of blob.matchAll(_DEF_HEAD)) {
+    const start = m.index + m[1].length;
+    const name = _identifierAt(blob, start);
+    if (name) {
+      const edge = blob.codePointAt(start + name.length);
+      headers.push(m[1] + _boundName(name) + (edge >= 0x80 ? String.fromCodePoint(edge) : ""));
+    }
+  }
+  return headers.join("\n");
+}
 
 function _seamEdges(s) {
   let a = 0, z = s.length;
@@ -689,7 +772,7 @@ function _seamTests(blobs) {
 }
 
 function _seamSymbol(blobs, name) {
-  const rx = new RegExp("([" + _SEAM_WS + "]*)" + _SEAM_DEF + "([\\n" + _SEAM_WS + "]+)" + _reEscape(name), "y");
+  const rx = new RegExp("([" + _SEAM_WS + "]*)" + _SEAM_DEF + "([\\n" + _SEAM_WS + "]+)" + _reEscape(_boundName(name)), "y");
   for (const blob of blobs) {
     let both = false, apart = null, p = 0;
     for (;;) {
@@ -699,8 +782,8 @@ function _seamSymbol(blobs, name) {
         const e = m.index + m[0].length;
         const nxt = e < blob.length ? blob[e] : "";
         const k = _SEAM_APART.exec(m[1]) || _SEAM_APART.exec(m[2]);
-        if (nxt !== "" && _SEAM_WORD.test(nxt)) {
-          // the name runs on in ASCII: neither port reads it
+        if (nxt !== "" && nxt !== "\n" && (blob.charCodeAt(e) < 0x80 || /^\p{M}/u.test(blob.slice(e, e + 2)))) {
+          // An ASCII continuation or a combining mark makes a different identifier.
         } else if (k !== null) {
           apart = apart || ["before", "U+" + _codePoint(k[0])];
         } else if (nxt !== "" && blob.charCodeAt(e) >= 0x80) {
@@ -723,11 +806,13 @@ function _testsTwice(sections) {
     const seen = new Map();
     for (const line of added) {
       const m = _TWICE.exec(line);
-      if (m === null || (m[0].length < line.length && line.charCodeAt(m[0].length) >= 0x80)) continue;
-      const [k, a] = seen.get(m[2]) || [0, false];
-      seen.set(m[2], [k + 1, a || m[1] !== undefined]);
+      if (m === null) continue;
+      const raw = _identifierAt(line, m[0].length), name = _boundName(raw);
+      if (!name.startsWith("test_")) continue;
+      const [k, a, firstSpelling] = seen.get(name) || [0, false, raw];
+      seen.set(name, [k + 1, a || m[1] !== undefined, firstSpelling]);
     }
-    for (const [name, [k, a]] of seen) if (k > 1 && a) return [name, k];
+    for (const [k, a, name] of seen.values()) if (k > 1 && a) return [name, k];
   }
   return null;
 }
@@ -837,7 +922,7 @@ const DECLARABLE = {
   file_deleted: "file_deleted", tests_pass: "tests_pass",
 };
 // A count is the ASCII digits 0-9 (#206): the same set as this port's `\d`, written out, and now the Python's too.
-const _DEC_INT = /^[0-9]{1,9}$/, _DEC_PATHY = /^[\w.\-/\\]+$/, _DEC_IDENT = /^[A-Za-z_]\w*$/;
+const _DEC_INT = /^[0-9]{1,9}$/, _DEC_PATHY = /^[\w.\-/\\]+$/;
 
 // Python's repr() for a simple string, because the reason strings are compared byte for byte by
 // the differential and JSON.stringify quotes differently. Python prefers single quotes and
@@ -883,7 +968,7 @@ function canonicalSentence(key, value) {
   if (key === "tests_pass") return [null, "declared, and deliberately not verifiable: a declaration that tests passed is not evidence that they did"];
   if (key === "files_changed") return _DEC_INT.test(value) ? [`${parseInt(value, 10)} files changed.`, null] : [null, _notACount(value)];
   if (key === "tests_added") return _DEC_INT.test(value) ? [`Added ${parseInt(value, 10)} tests.`, null] : [null, _notACount(value)];
-  if (key === "adds_symbol") return _DEC_IDENT.test(value) ? [`Adds function ${value}.`, null] : [null, `MALFORMED: ${_pyRepr(value)} is not an identifier`];
+  if (key === "adds_symbol") return value && _identifierAt(value, 0) === value ? [`Adds function ${value}.`, null] : [null, `MALFORMED: ${_pyRepr(value)} is not an identifier`];
   const v = value.replace(/\/\*{1,2}$/, "");
   if (!v || !_DEC_PATHY.test(v)) return [null, `MALFORMED: ${_pyRepr(value)} is not a path`];
   if (key === "only_touches") return [`Only touches ${v}.`, null];
@@ -909,12 +994,12 @@ function declarationPass(summaryText) {
 }
 
 function _gateDiffTextMain(summaryText, diffText, { strict = false, _declared = false } = {}) {
-  const { status, addedBlob } = parseUnifiedDiff(diffText);
+  const { status, addedBlob: rawAdded } = parseUnifiedDiff(diffText);
   const sides = parseUnifiedDiffSides(diffText);
   const sources = parseUnifiedDiffRenames(diffText);           // #174
   const rawInputLen = (diffText || "").length;
   let noEvidence = null;
-  if (status.size === 0 && !addedBlob) {
+  if (status.size === 0 && !rawAdded) {
     noEvidence = "the diff carries no file statuses and no added lines";
     if (rawInputLen) noEvidence += `; ${rawInputLen} characters of input parsed to nothing, which is a parse failure, not an empty change`;
   }
@@ -930,15 +1015,20 @@ function _gateDiffTextMain(summaryText, diffText, { strict = false, _declared = 
 
   // #205, as the Python's _gate: the `def` counts abstain over an added line, of any file, holding a character of
   // _READ_APART, with the Python's reason byte for byte
-  const apart = _readApart(addedBlob);
+  const apart = _readApart(rawAdded);
   const apartWhy = apart === null ? null : `an added line holds ${apart}, which CPython refuses in source outside a string or a comment; this template counts \`def\` lines and cannot tell where it sits (#205)`;
   // #178, as the Python's _gate: the same counts over one walk, _diffSections, every section's added lines and the
   // lines of them _pythonSourceLines keeps
   const sections = _diffSections(diffText);
   const sidesLines = [];
   for (const [, added] of sections) for (const x of added) sidesLines.push(x);
-  const sidesBlob = sidesLines.join("\n");
-  const insideBlob = _pythonSourceLines(sections).join("\n");
+  const addedBlob = _definitionBlob(rawAdded);
+  const sidesBlob = _definitionBlob(sidesLines.join("\n"));
+  const insideBlob = _definitionBlob(_pythonSourceLines(sections).join("\n"));
+  // As the Python's skew and skew_why: a `def` or `class` header among the added lines whose name holds a code point of
+  // _NAME_SKEW; both counts abstain, on every runtime, before any name is compared
+  const skew = _definitionSkew(rawAdded) || _definitionSkew(sidesLines.join("\n"));
+  const skewWhy = skew === null ? null : `an added \`def\` or \`class\` line holds ${skew} in its name, which may continue a name only since a Unicode version after 13.0; whether CPython reads that line, and which name it binds, depend on the interpreter's Unicode version, and this template cannot tell which names the added lines define`;
   // #205's seam at a header's edge, as the Python's _seam_header and header_why: both counts abstain, before #110, where
   // the two ports' parses can read apart whether the diff touches a Python file
   const seamHeader = _seamHeader(diffText);
@@ -956,10 +1046,13 @@ function _gateDiffTextMain(summaryText, diffText, { strict = false, _declared = 
         if (_PATH_KINDS.has(kind) && _isNonFileNoun(m.groups.path)) continue;
         if ((kind === "file_created" || kind === "file_deleted") && _demotedByContainment(sent, m)) kind = "file_touched";
         if (V14_CONTAINMENT_TOUCH && kind === "file_touched" && _demotedByContainment(sent, m)) continue;
-        if (BC1_BY_CONSTRUCTION && kind === "symbol_added" && _SYMBOL_WORDS.has(m.groups.name.toLowerCase())) continue;
-        covered.add(si);
         const d = {};
         for (const [k, v] of Object.entries(m.groups || {})) if (v !== undefined) d[k] = v;
+        if (kind === "symbol_added") {
+          d.name = _identifierAt(sent, m.index + m[0].length);
+          if (!d.name || (BC1_BY_CONSTRUCTION && _SYMBOL_WORDS.has(d.name.toLowerCase()))) continue;
+        }
+        covered.add(si);
         const c = { kind, text: sent.trim().slice(0, 160), detail: d, verdict: "UNCHECKABLE", why: "" };
         if (noEvidence) {
           c.verdict = "UNCHECKABLE"; c.why = noEvidence; claims.push(c); continue;
@@ -980,6 +1073,8 @@ function _gateDiffTextMain(summaryText, diffText, { strict = false, _declared = 
             c.why = "no Python file in the diff; this template counts `def` lines (#110)";
           } else if (apartWhy !== null) {
             c.verdict = "UNCHECKABLE"; c.why = apartWhy;   // #205
+          } else if (skewWhy !== null) {
+            c.verdict = "UNCHECKABLE"; c.why = `${skewWhy}; claim says ${n}`;
           } else if (_seamTests([addedBlob, sidesBlob]) !== null) {   // #205's seam before a `def`
             const seam = _seamTests([addedBlob, sidesBlob]);
             c.verdict = "UNCHECKABLE";
@@ -1017,20 +1112,25 @@ function _gateDiffTextMain(summaryText, diffText, { strict = false, _declared = 
             c.why = "no Python file in the diff; this template counts `def` lines (#110)";
           } else if (apartWhy !== null) {
             c.verdict = "UNCHECKABLE"; c.why = apartWhy;   // #205
-          } else if (_seamSymbol([addedBlob, sidesBlob, insideBlob], d.name) !== null) {   // #205's seams
-            const seam = _seamSymbol([addedBlob, sidesBlob, insideBlob], d.name);
-            c.verdict = "UNCHECKABLE";
-            c.why = `an added line that would define ${d.kind} ${pyRepr(d.name)} ` + (seam[0] === "after" ? `runs the name on into ${seam[1]}, where the two ports' readers end a name apart` : `holds ${seam[1]} before the name, which ` + (seam[1] === "U+FEFF" ? "CPython reads only as the byte order mark heading a file" : "CPython refuses in source outside a string or a comment")) + "; this template cannot tell whether CPython defines it there (#205)";
           } else {
-            const pat = new RegExp("^\\s*(?:async[ \\t\\f]+def|def|class)\\s+" + _reEscape(d.name) + "\\b", "m");   // #179
-            const hit = pat.test(addedBlob);
-            if (pat.test(sidesBlob) && !pat.test(insideBlob)) {   // #178
-              c.verdict = "UNCHECKABLE";
-              c.why = `every added line that would define ${d.kind} ${pyRepr(d.name)} sits in a file not read as .py or .pyi, or after an odd number of triple quotes in the added lines of its \`+++\` section; this template cannot tell whether CPython defines it there (#178)`;
-            } else {
-              c.verdict = hit ? "VERIFIED" : "CONTRADICTED";
-              c.why = `added lines ${hit ? "do" : "do NOT"} define ${d.kind} ${pyRepr(d.name)}`;
-            }
+            const symbolKind = d.kind;
+            const read = (claimed) => {   // the reader's own [verdict, why] for a claim that `symbolKind` `claimed` was added
+              if (_nameSkew(claimed) !== null) {
+                return ["UNCHECKABLE", `the claimed name holds ${_nameSkew(claimed)}, which may continue a name only since a Unicode version after 13.0; where the name ends, and which name CPython binds, depend on the interpreter's Unicode version`];
+              }
+              if (skewWhy !== null) return ["UNCHECKABLE", skewWhy];
+              const seam = _seamSymbol([addedBlob, sidesBlob, insideBlob], claimed);   // #205's seams
+              if (seam !== null) {
+                return ["UNCHECKABLE", `an added line that would define ${symbolKind} ${pyRepr(claimed)} ` + (seam[0] === "after" ? `runs the name on into ${seam[1]}, where the two ports' readers end a name apart` : `holds ${seam[1]} before the name, which ` + (seam[1] === "U+FEFF" ? "CPython reads only as the byte order mark heading a file" : "CPython refuses in source outside a string or a comment")) + "; this template cannot tell whether CPython defines it there (#205)"];
+              }
+              const pat = new RegExp("^\\s*(?:async[ \\t\\f]+def|def|class)\\s+" + _reEscape(_boundName(claimed)) + "$", "m");
+              const hit = pat.test(addedBlob);
+              if (pat.test(sidesBlob) && !pat.test(insideBlob)) {   // #178
+                return ["UNCHECKABLE", `every added line that would define ${symbolKind} ${pyRepr(claimed)} sits in a file not read as .py or .pyi, or after an odd number of triple quotes in the added lines of its \`+++\` section; this template cannot tell whether CPython defines it there (#178)`];
+              }
+              return [hit ? "VERIFIED" : "CONTRADICTED", `added lines ${hit ? "do" : "do NOT"} define ${symbolKind} ${pyRepr(claimed)}`];
+            };
+            [c.verdict, c.why] = _trailingDotRule(d.name, read);   // #294's review
           }
         } else if (kind === "only_touches") {
           let prefs = [_rstrip(_norm(d.prefix), "/.")];      // sentence-final periods are not path
@@ -1121,6 +1221,41 @@ function _gateDiffTextMain(summaryText, diffText, { strict = false, _declared = 
   };
 }
 
+const _NON_ASCII = /[^\x00-\x7f]/;
+
+function _definitionBindings(views, extra, unchanged) {
+  const bindings = new Map();
+  const head = new RegExp(_DEF_HEAD.source);
+  for (const lines of [extra, unchanged, ..._p2aDistinct(views).flat()]) {
+    for (const line of lines) {
+      if (!_NON_ASCII.test(line)) continue;
+      const m = head.exec(line);
+      const raw = m && _identifierAt(line, m[1].length);
+      // No binding for a name holding a code point of _NAME_SKEW: the overlay keeps its coarse reading there.
+      if (raw && _NON_ASCII.test(raw) && !_NAME_SKEW.test(raw)) bindings.set(line, [m[1], _boundName(raw), m[1].length + raw.length]);
+    }
+  }
+  return bindings;
+}
+
+function _p2aPairing(views, alike = false, extra = [], unchanged = []) {
+  return _p2aPairCounts(views, alike, extra, unchanged, _definitionBindings(views, extra, unchanged));
+}
+
+// Supply #101 with the reader's bound names. The overlay only compares strings.
+function _p2aFactsRaw(diffText, summaryText) {
+  const facts = _p2aReader(diffText, summaryText);
+  if (_NON_ASCII.test(diffText) && (diffText.includes("def") || diffText.includes("class"))) {
+    facts.bindings = _definitionBindings(facts.views(), facts.joined(), facts.unchanged());
+  }
+  if (_NON_ASCII.test(summaryText)) {
+    for (const [raw] of summaryText.matchAll(new RegExp(_IDENTIFIER.source, "gu"))) {
+      if (_NON_ASCII.test(raw) && !_NAME_SKEW.test(raw)) facts.names.set(raw, _boundName(raw));
+    }
+  }
+  return facts;
+}
+
 // === PATH-2a abstain-only overlay: BEGIN ===
 //
 // NOTE_path2a_abstain_overlay_2026_09_30, NOTE_path2a_second_pass_2026_09_30, NOTE_path2a_third_pass_2026_09_30,
@@ -1133,14 +1268,16 @@ function _gateDiffTextMain(summaryText, diffText, { strict = false, _declared = 
 // data; code that reaches around its argument (an inherited method patched, a function built from a string) is not
 // covered
 // (NOTE_path2a_eleventh_pass_2026_10_05).
-// The port's half of the PATH-2a block in styxx/diffgate.py (sha256 02303b7a3992d95f259a1068ab2ae916f9c67f897e593bcff4c113bc8a719df7, LF). Everything outside this block is
-// main's port (sha256 a417d615..., LF: 1cde8b82's 06688702... with #205's abstention of the `def` counts and of the
+// The port's half of the PATH-2a block in styxx/diffgate.py (sha256 00f943f7fcfa586f902860a38b83f8d2c06afc56620fcda90007ac7b430e04e8, LF). Everything outside this block is
+// main's port (sha256 d892b7fc..., LF: 1cde8b82's 06688702... with #205's abstention of the `def` counts and of the
 // compatibility reading and its two header patterns read as the Python reads them, and #206's count,
 // fix/diffgate-205-206, d74cc729...; then #179's `async def` read, #178's abstention and the abstention where #205's
 // seams part the two readers or two lines of one section define one test name, one after `async`,
 // fix/diffgate-178-179, ba76562c...; then the tests count's abstention narrowed to a claim at or below the larger
 // count, the one-sided #178, 1097d2fb...; then #174's old path and #175's segments in `only_touches`, as the
-// Python's, fix/diffgate-174-175, e32bb9dd...; then #169's reading of a path git wrote in quotes, as the Python's),
+// Python's, fix/diffgate-174-175, e32bb9dd...; then #169's reading of a path git wrote in quotes, as the Python's;
+// then #180's NFKC identifier comparisons; then the name table both readers carry, #300, and the trailing dot rule
+// of #294's review),
 // unchanged except that main's gateDiffText is named _gateDiffTextMain (its definition and its
 // DECLARE-1 self-call); the gateDiffText at the end of this block calls it and then the overlay, once. The overlay
 // reads each DECIDED claim once more and turns it UNCHECKABLE, with a reason naming the verdict it withholds, the
@@ -1613,13 +1750,17 @@ function _p2aRemoved(views, extra) {
   return _p2aDistinct(views).map(([, removed]) => removed).concat([extra]);
 }
 
-function _p2aTestDefs(groups, nfkc = true) {
-  // [the ASCII name runs of the tests the lines may define after `def`, whether some `def` there has a name read
-  // through NFKC and so may define any test], as the Python's _p2a_test_defs (B-2); with `nfkc` false, such a `def` is
-  // passed over (the unchanged lines, NOTE_path2a_sixth_pass_2026_09_30, B-1).
+function _p2aTestDefs(groups, nfkc = true, bindings = null) {
+  // Use the reader's bindings for complete identifiers. Keep the coarse fallback for other sites
+  // (NOTE_path2a_fifth_pass_2026_09_30, B-2), skipping ambiguous unchanged lines.
   const names = new Set();
   for (const lines of groups) {
-    for (const line of lines) {
+    for (let line of lines) {
+      if (bindings && bindings.has(line)) {
+        const [head, name, end] = bindings.get(line);
+        if (head.includes("def") && name.startsWith("test_")) names.add(name);
+        line = line.slice(end);  // Later inline definitions still need pairing.
+      }
       for (const [j, r] of _p2aSites(line, "def")) {
         const e = _p2aRunEnd(line, r, _p2aWordUnit);
         if (_p2aWideName(line, j, r, e)) {
@@ -1633,18 +1774,21 @@ function _p2aTestDefs(groups, nfkc = true) {
   return [names, false];
 }
 
-function _p2aPairing(views, alike = false, extra = [], unchanged = []) {
+function _p2aPairCounts(views, alike, extra, unchanged, bindings) {
   // Per line view (0: CPython's white space and `^`; 1: this port's, whose `^` also matches after U+2028 and U+2029,
   // #205), [the number of `def test_` sites that view's main counts, how many of them name a test a removed line may
   // define after `def`, how many name a test a removed or an unchanged line may define], as the Python's _p2a_pairing:
-  // a name read through NFKC pairs with every name (B-2); `extra`, the removed lines no view reads (B-1); `unchanged`,
+  // only unresolved wide sites pair with every name (B-2); `extra`, the removed lines no view reads (B-1); `unchanged`,
   // the unchanged lines of each view and those no view reads (NOTE_path2a_sixth_pass_2026_09_30, B-1).
-  const [rem, wild] = _p2aTestDefs(_p2aRemoved(views, extra));
-  const [ctx] = _p2aTestDefs([unchanged], false);
+  const [rem, wild] = _p2aTestDefs(_p2aRemoved(views, extra), true, bindings);
+  const [ctx] = _p2aTestDefs([unchanged], false, bindings);
   const out = (alike ? _p2aDistinct(views) : views).map(([added], v) => {
     let got = 0, paired = 0, based = 0;
-    for (const line of added) {
-      for (const x of _p2aCounted(line, _P2A_LEADS[v], v === 1)) {
+    for (let line of added) {
+      const bound = bindings.get(line);
+      if (bound) line = bound[0] + bound[1];
+      for (let x of _p2aCounted(line, _P2A_LEADS[v], v === 1)) {
+        if (bound) x = bound[1];
         got++;
         const p = wild || (x === null ? rem.size > 0 : rem.has(x));
         if (p) paired++;
@@ -1735,7 +1879,7 @@ function _p2aAnchored(line) {
   return out;
 }
 
-function _p2aNameDefs(groups) {
+function _p2aNameDefs(groups, bindings = null) {
   // The ASCII name run at every anchored `def` or `class` site of the lines whose name does not read through NFKC, as
   // the Python's _p2a_name_defs: the names the unchanged lines define (NOTE_path2a_sixth_pass_2026_09_30, B-1).
   const out = new Set(), seen = new Set();
@@ -1743,6 +1887,10 @@ function _p2aNameDefs(groups) {
     for (const line of lines) {
       if (seen.has(line)) continue;
       seen.add(line);
+      if (bindings && bindings.has(line)) {
+        out.add(bindings.get(line)[1]);
+        continue;
+      }
       for (const [j, r] of _p2aAnchored(line)) {
         const e = _p2aRunEnd(line, r, _p2aWordUnit);
         if (!_p2aWideName(line, j, r, e)) out.add(line.slice(r, e));
@@ -1752,7 +1900,7 @@ function _p2aNameDefs(groups) {
   return out;
 }
 
-function _p2aDefRuns(views, extra = []) {
+function _p2aDefRuns(views, extra = [], bindings = null) {
   // [the ASCII name run at every anchored `def` or `class` site of a removed line, in either view or in `extra`;
   // whether some such site's name is read through NFKC (_p2aWideName)]: a name of ASCII word characters can start
   // only where a site's coarse run ends, and ends where its ASCII run does.
@@ -1761,6 +1909,10 @@ function _p2aDefRuns(views, extra = []) {
     for (const line of removed) {
       if (seen.has(line)) continue;
       seen.add(line);
+      if (bindings && bindings.has(line)) {
+        out.add(bindings.get(line)[1]);
+        continue;
+      }
       for (const [j, r] of _p2aAnchored(line)) {
         const e = _p2aRunEnd(line, r, _p2aWordUnit);
         if (_p2aWideName(line, j, r, e)) return [out, true];   // every claimed name is defined now
@@ -1957,13 +2109,14 @@ function _p2aZones(s) {
   return out;
 }
 
-function _p2aFactsRaw(diffText, summaryText) {
+function _p2aReader(diffText, summaryText) {
   // What the overlay reads, from the door's own bytes, computed once per diff when a claim needs it.
   const memo = new Map();
   const get = (k, make) => { if (!memo.has(k)) memo.set(k, make()); return memo.get(k); };
   const f = {
     // O-11 (NOTE_path2a_seventh_pass_2026_09_30, B-1): the summary is read with its pictograph emoji neutral
     summary: String(summaryText).split(_P2A_EMOJI_RX).join(_P2A_EMOJI_AS),
+    bindings: new Map(), names: new Map(),
     diffText,
     coarse: () => get("coarse", () => _splitlines(diffText)),
     regs: () => get("regs", () => _p2aRegsRaw(f.coarse())),
@@ -2039,7 +2192,7 @@ function _p2aFactsRaw(diffText, summaryText) {
     }),
     // NOTE_path2a_sixth_pass_2026_09_30, B-1: the unchanged lines of each view, and those no view reads
     unchanged: () => get("unchanged", () => _p2aContext(f.coarse()).concat(_p2aJoined(diffText, " "))),
-    pairing: () => get("pairing", () => _p2aPairing(f.views(), f.views()[0] === f.views()[1] && !_P2A_LEAD_APART.test(diffText) && !_P2A_SEG.test(diffText), f.joined(), f.unchanged())),   // #205
+    pairing: () => get("pairing", () => _p2aPairCounts(f.views(), f.views()[0] === f.views()[1] && !_P2A_LEAD_APART.test(diffText) && !_P2A_SEG.test(diffText), f.joined(), f.unchanged(), f.bindings)),   // #205
     // NOTE_path2a_sixth_pass_2026_09_30, A-1: the words the claims in reach may look up in the summary's runs or zones
     tokens: (kind, named) => get("tokens:" + kind, () => new Set(named.filter(w => {
       if (!w || w.includes(_P2A_SEP)) return false;
@@ -2053,13 +2206,12 @@ function _p2aFactsRaw(diffText, summaryText) {
       return get("in\u0000" + kind + "\u0000" + s, () => text.includes(s));
     },
     defines: name => {
-      const [defRuns, wild] = get("defs", () => _p2aDefRuns(f.views(), f.joined()));
-      if (wild) return true;
-      if (name && _p2aRunEnd(name, 0, _p2aWordUnit) === name.length) return defRuns.has(name);
+      const [defRuns, wild] = get("defs", () => _p2aDefRuns(f.views(), f.joined(), f.bindings));
+      if (wild || defRuns.has(name)) return true;
+      if (name && _p2aRunEnd(name, 0, _p2aWordUnit) === name.length) return false;
       return get("defines:" + name, () => _p2aDefines(f.views(), name, f.joined()));
     },
-    // NOTE_path2a_sixth_pass_2026_09_30, B-1: whether an unchanged line may define `name`, an ASCII name
-    redefines: name => !!name && _p2aRunEnd(name, 0, _p2aWordUnit) === name.length && get("udefs", () => _p2aNameDefs([f.unchanged()])).has(name),
+    redefines: name => !!name && get("udefs", () => _p2aNameDefs([f.unchanged()], f.bindings)).has(name),
     runs: kind => get("runs" + kind, () => _p2aRuns(f.summary, _p2aRunUnit(kind))),
     zones: () => get("zones", () => _p2aZones(f.summary)),
     zoneText: () => get("zoneText", () => f.zones().map(([lo, hi]) => f.summary.slice(lo, hi)).join(_P2A_SEP)),
@@ -2371,8 +2523,9 @@ function _p2aTests(c, f) {
 }
 
 function _p2aSymbol(c, f) {
-  const name = c.detail.name;
-  if (_P2A_WIDE.test(name) || (!c.detail.declared && _p2aInRuns(f, name, "name"))) return ["extract", "#101"];
+  const raw = c.detail.name;
+  if (!_P2A_WIDE.test(raw) && !c.detail.declared && _p2aInRuns(f, raw, "name")) return ["extract", "#101"];
+  const name = f.names.get(raw) || raw;
   if (f.defines(name)) return ["symbol", "#101"];
   if (f.redefines(name)) return ["again", "#101"];   // B-1 (NOTE_path2a_sixth_pass_2026_09_30)
   return null;

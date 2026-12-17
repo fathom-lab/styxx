@@ -1030,7 +1030,7 @@ def test_178_the_walk_places_every_added_line_as_the_parse(tmp_path):
     in each port: the two counts #178 compares are of one parse's lines, grouped per section."""
     import collections
     rows = R.inputs()
-    assert len(rows) == 6672
+    assert len(rows) == 6677
     bad = [R.uid(i, r) for i, r in enumerate(rows)
            if collections.Counter(x for _p, a in N._diff_sections(r[3]) for x in a)
            != collections.Counter(x for a, _r in N.parse_unified_diff_sides(r[3]).values() for x in a)]
@@ -1136,7 +1136,7 @@ PY_PLANTS = {
     "#205: the seam dropped from the count": ("elif (seam := _seam_tests((added_blob, sides_blob))):", "elif False:",
                                               "def _gate(", CASES_SEAM_TESTS),
     "#205: the seam dropped from the symbol": (
-        'elif (seam := _seam_symbol((added_blob, sides_blob, inside_blob), d["name"])):', "elif False:", "def _gate(",
+        'if (seam := _seam_symbol((added_blob, sides_blob, inside_blob), claimed)):', "if False:", "def _gate(",
         CASES_SEAM_SYMBOL),
     "#205: a line both ports read no longer stands": ("                    both = True\n",
                                                       "                    pass\n", "def _seam_symbol(", [SEAM_STANDS]),
@@ -1180,7 +1180,7 @@ JS_PLANTS = {
     "#205: the seam dropped from the count": ("} else if (_seamTests([addedBlob, sidesBlob]) !== null) {",
                                               "} else if (false) {", CASES_SEAM_TESTS),
     "#205: the seam dropped from the symbol": (
-        "} else if (_seamSymbol([addedBlob, sidesBlob, insideBlob], d.name) !== null) {", "} else if (false) {",
+        "const seam = _seamSymbol([addedBlob, sidesBlob, insideBlob], claimed);", "const seam = null;",
         CASES_SEAM_SYMBOL),
     "#205: a line both ports read no longer stands": ("          both = true;\n", "", [SEAM_STANDS]),
     "#205: the seam at a header's edge dropped": ("const seamHeader = _seamHeader(diffText);", "const seamHeader = null;",

@@ -67,8 +67,16 @@ FIXTURE = ROOT / "tests" / "fixtures" / "path2a_repros.json"
 # main's own `_side_path` and `_unquoted`. So relation (A), the lockstep and bar C run against the new main in both
 # languages. No generator the PATH-2a modules run writes a quoted path, so each figure they pin was measured again on
 # the new main and none moved.
-MAIN_PY_SHA = "6aa2f1337ebe58f261ca2f9cd9adca4d8be72c369c4d3aea850f4d92acc2e09f"
-MAIN_JS_SHA = "a417d615ef51e96c3c8cf6e02ae8ece5b7b1cd3ac08a307f5703617a757bc9de"
+# #180 changed both readers to compare complete Python identifiers under NFKC (79d823fa... and 89df9196... were the
+# two). The name table then moved both again, outside the block: each reads a name with its runtime's identifier
+# table and one list both carry (_NAME_SKEW_RANGES: what may continue a name in Unicode 17.0 and not in 13.0), and
+# abstains on a symbol or tests claim where a claimed or an added definition's name holds a listed code point. The
+# block did not move; the facts it is handed carry no binding for such a name, so its own coarse reading applies.
+# The trailing dot rule of #294's review moved both once more, outside the block: a symbol claim whose name ends in
+# U+00B7 or U+0387 is UNCHECKABLE where the name with and without that character get different verdicts. The block
+# did not move. (99fc4dee... and 85bdebc1... were the two with the name table alone.)
+MAIN_PY_SHA = "d081c69223d4d3dd46e1c0f1a53d2cb5032aa9d706b3bb93a55e90285f47432e"
+MAIN_JS_SHA = "d892b7fcb9cc8b42392cccc22eff2e4321ca41a922c159bef80a75d06dd0e53c"
 FUZZ_SHA = "2e80cd1d5a42e867d2a2581619976580a1f492820cbfc6d446618cbb8202b91f"      # corpus_fuzz.json, never committed
 
 _MARK = "=== PATH-2a abstain-only overlay: "
@@ -206,8 +214,8 @@ def main_port_path(tmp: Path) -> Path:
 
 # The moves files, in the order check_pairs.js and tests/test_port_is_current.py apply them: the overlay's moves of
 # main's pinned claims (PATH-2a), then the pinned claims main's line reading moved (#205, fix/diffgate-205-206), then
-# those main's reading of a rename's old path moved (#174, fix/diffgate-174-175).
-MOVES_FILES = ("path2a_moves.json", "issue205_moves.json", "issue174_moves.json")
+# those moved by a rename's old path (#174) and by complete Python identifiers (#180).
+MOVES_FILES = ("path2a_moves.json", "issue205_moves.json", "issue174_moves.json", "issue180_moves.json")
 
 
 def moved_expect(name: str, pair: dict) -> dict:
