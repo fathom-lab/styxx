@@ -1,13 +1,39 @@
 # styxx
 
-styxx is a set of tools that check what an AI agent claims against the evidence the agent hands over, such as a pull request summary against its diff, plus instruments that read model hidden states.
+```
+███████╗████████╗██╗   ██╗██╗  ██╗██╗  ██╗
+██╔════╝╚══██╔══╝╚██╗ ██╔╝╚██╗██╔╝╚██╗██╔╝
+███████╗   ██║    ╚████╔╝  ╚███╔╝  ╚███╔╝
+╚════██║   ██║     ╚██╔╝   ██╔██╗  ██╔██╗
+███████║   ██║      ██║   ██╔╝ ██╗██╔╝ ██╗
+╚══════╝   ╚═╝      ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝
+```
+
+**An AI agent's summary of its own work is a claim. The diff is the evidence. styxx reads one against the other, and this repo attacks its own numbers before you can.**
 
 [![PyPI](https://img.shields.io/pypi/v/styxx.svg?color=ff2330&label=pypi&style=flat-square)](https://pypi.org/project/styxx/)
 [![Python](https://img.shields.io/pypi/pyversions/styxx.svg?color=ff2330&label=python&style=flat-square)](https://pypi.org/project/styxx/)
 [![License](https://img.shields.io/pypi/l/styxx.svg?color=ff2330&label=license&style=flat-square)](https://github.com/fathom-lab/styxx/blob/v8.0.3/LICENSE)
 [![tests](https://github.com/fathom-lab/styxx/actions/workflows/test.yml/badge.svg)](https://github.com/fathom-lab/styxx/actions/workflows/test.yml)
 
-The summary an agent writes of its own work is a set of claims, and the diff is the evidence that came with them. The diff gate reads the two together: for each claim it can parse it prints `ok`, `CONTRADICTED`, or `?` when it was handed nothing to check the claim against, and it leaves every sentence it cannot parse unjudged.
+```
+  the claim              the evidence
+  the agent's summary    the diff
+            \              /
+             \            /
+        ┌────────────────────┐
+        │   the diff gate    │
+        └────────────────────┘
+                  │
+  ok             the diff agrees
+  CONTRADICTED   it does not, with the reason
+  ?              no verdict, with the reason
+  (not parsed)   left unjudged
+```
+
+For each claim it can parse, the diff gate prints `ok`, `CONTRADICTED` or `?`, each with its reason, and it leaves every sentence it cannot parse unjudged. The package also carries instruments that read model hidden states ([the three instruments](https://github.com/fathom-lab/styxx#the-three-instruments)).
+
+**Try it.** The demo runs offline on a built example and needs no repository.
 
 ```bash
 pip install styxx
@@ -30,6 +56,19 @@ verdict: FAIL — 3 claim(s) CONTRADICTED by the diff, each with its reason abov
 ```
 
 That is the demo's output with its title line, its closing line and most of the `[ ? ]` line left out. The demo shows the format, not accuracy. **On real pull requests the gate's accusations were mostly wrong when measured**, and this page says so before it says anything else: see [what failed](https://github.com/fathom-lab/styxx#what-failed).
+
+**Measured, and published either way.** Each row links its receipt, and the detail is under [what failed](https://github.com/fathom-lab/styxx#what-failed) and [VERIFY](https://github.com/fathom-lab/styxx#verify).
+
+| what was measured | result | receipt |
+|---|---|---|
+| the diff gate's accusations on agent-written pull requests from a dataset the lab did not collect, against a preregistered precision floor of 0.95 | 23 of 100 sampled accusations upheld. **Failed.** Path accusations are withheld in shipped code since | [PREREG](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/PREREG_external1_aidev_2026_08_31.md), [RESULT](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_external1_the_gate_fails_in_the_wild_2026_08_31.md), [external1_adjudication.json](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/external1_adjudication.json) |
+| a repaired path accuser, on held-out accusations | 16 of 100 upheld. **Failed.** The lab stopped repairing that class | [V14](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_v14_naming_the_defects_did_not_save_it_2026_09_01.md) |
+| every `only_touches` accusation the gate made on a benchmark of AIDev pull requests, checked by hand | 10 of 12 false | [RESULT_bench2_INVALID](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_bench2_INVALID_2026_09_17.md), [RESULT_path1](https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_path1_only_touches_repair_2026_09_17.md) |
+| the sworn verifier on known-false spans planted in 9 documents the lab wrote | 182 of 182 marked FAILED, so that gate held. The verifier's builder planted them, so this is not its miss rate on real errors | [RESULT](https://github.com/fathom-lab/styxx/blob/main/papers/sworn/RESULT_sworn_measurement_tranche_A_2026_10_25.md) |
+| the June 2026 geometry headline, 0.258 | withdrawn on 2026-11-10 | [erratum](https://github.com/fathom-lab/styxx/blob/main/papers/real-convergence/ERRATUM_real_convergence_2026_11_10.md) |
+| reruns from outside the lab | 0. [Issue 254](https://github.com/fathom-lab/styxx/issues/254) is the open request | [REPLICATIONS.md](https://github.com/fathom-lab/styxx/blob/main/REPLICATIONS.md) |
+
+**Where to start.**
 
 | if you want to | start with | know this before you rely on it |
 |---|---|---|
