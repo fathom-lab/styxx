@@ -4,8 +4,9 @@
 the PATH-2a block cut out and the door hooks reverted -- the reconstruction -- asserted to hash to the reader pinned
 below (origin/main 1cde8b82's, then that file with the demo's CONTRADICTED label, fix/contradicted-not-lie, then that
 file with the record naming its instrument, identity phase 2, then that file with #205's reading, fix/diffgate-205-206,
-then that file with #179's and #178's reading, fix/diffgate-178-179) and to the port pinned below (1cde8b82's, then
-that file with #205's and #206's reading, then that file with #179's and #178's). Every differential in the
+then that file with #179's and #178's reading, fix/diffgate-178-179, then #174's and #175's, then #169's) and to the
+port pinned below (1cde8b82's, then that file with #205's and #206's reading, then that file with #179's and #178's,
+then #174's and #175's, then #169's). Every differential in the
 PATH-2a tests runs against that reconstruction, so the reference cannot drift from the reader the branch actually
 carries.
 """
@@ -59,8 +60,15 @@ FIXTURE = ROOT / "tests" / "fixtures" / "path2a_repros.json"
 # changed the reader outside the block and outside any reading path: `fetch_pr` sends its token as an unredirected
 # header and follows a redirect only within the API's origin. main's port did not move, and no figure below was
 # measured again.
-MAIN_PY_SHA = "6227343086241ec022ef14c023657a6d0aeb144118cb12c80decdf2db422e4bb"
-MAIN_JS_SHA = "e32bb9ddb2e52118576c3512330e2f16bf76e7f8ae9a932adc07bc9df3bb60f3"
+# 6227343086241ec022ef14c023657a6d0aeb144118cb12c80decdf2db422e4bb was that file. #169 then changed the reader and
+# main's port outside the block on reading paths (e32bb9dd... was the port): a path git wrote in C-style quotes is
+# read as the path it names, at a `diff --git`, `---` or `+++` header, at `rename from` and `rename to` and at a row
+# of `git diff --name-status`; the block's model of main's registrations and rename sources reads the same path, by
+# main's own `_side_path` and `_unquoted`. So relation (A), the lockstep and bar C run against the new main in both
+# languages. No generator the PATH-2a modules run writes a quoted path, so each figure they pin was measured again on
+# the new main and none moved.
+MAIN_PY_SHA = "6aa2f1337ebe58f261ca2f9cd9adca4d8be72c369c4d3aea850f4d92acc2e09f"
+MAIN_JS_SHA = "a417d615ef51e96c3c8cf6e02ae8ece5b7b1cd3ac08a307f5703617a757bc9de"
 FUZZ_SHA = "2e80cd1d5a42e867d2a2581619976580a1f492820cbfc6d446618cbb8202b91f"      # corpus_fuzz.json, never committed
 
 _MARK = "=== PATH-2a abstain-only overlay: "

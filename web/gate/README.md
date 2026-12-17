@@ -3,7 +3,7 @@
 The instrument is `styxx/diffgate.py`. Two browser surfaces cannot import it: the paste-in
 preview page and the bookmarklet. They run `diffgate.js`, a JavaScript transliteration of one
 specific file — `styxx/diffgate.py` on this branch, sha256
-`80d0e79e2639eb8c1602c60594cfea91b48fcdcb9b66900299f3b83b5e018362` (LF line endings; a wheel
+`02303b7a3992d95f259a1068ab2ae916f9c67f897e593bcff4c113bc8a719df7` (LF line endings; a wheel
 built on Windows carries CRLF and hashes differently, so `py_side.py` normalises before it
 compares) — and this directory is the receipt for that port: the differential test that holds
 it to the Python's output, and the build that turns it into the bookmarklet people drag into
@@ -35,12 +35,17 @@ abstention narrowed to a claim at or below the larger count, the one-sided #178,
 prefixes, and resolves a prefix's `.` and `..` segments as git resolves a pathspec, abstaining where it cannot, sha256
 `6944190cd9c52f81d04dbd3628a14ac11dbb2ed4d2b5eb2a1a9f348f224c3305`; and then one change outside any reading path:
 `fetch_pr` sends its token as an unredirected header and follows a redirect only within https://api.github.com, sha256
-`6227343086241ec022ef14c023657a6d0aeb144118cb12c80decdf2db422e4bb`) — plus the PATH-2a block (an
+`6227343086241ec022ef14c023657a6d0aeb144118cb12c80decdf2db422e4bb`; and then one change on reading paths, #169: a path git
+wrote in C-style quotes (a `diff --git`, `---` or `+++` header, a `rename from` or `rename to` line, a row of
+`git diff --name-status`) is read as the path it names, so a file whose name is UTF-8 and holds a byte from 0x80 up
+keys as it does where `core.quotePath` is off (a quoted name whose bytes are not UTF-8 is left as it is written),
+sha256
+`6aa2f1337ebe58f261ca2f9cd9adca4d8be72c369c4d3aea850f4d92acc2e09f`) — plus the PATH-2a block (an
 overlay that only abstains, not yet released; see *PATH-2a* below), and a committed test cuts the
 block out and gets that reader back byte for byte, in both languages. On the branch of PATH-2c the Python file
 also holds R-101c, a second block after PATH-2a's that reads the two commits' files at the git door alone, and a
 hook in `gate_diff` that hands it the overlay's result (sha256
-`6cebd2991608753bd84ddb06deccae2672a9a2972b05a82fd133b9cbc73cd560`, which `py_side.py` pins). The port has no git door,
+`df2395cc7b3c943b89f3bdf937ed98248d626491fbbb17f58dfd66b7c3f61924`, which `py_side.py` pins). The port has no git door,
 so it has no R-101c: it is the transliteration of that file with R-101c's block and hook cut, which is the file
 named above, and the committed reconstruction cuts R-101c before it cuts PATH-2a. The port's record carries the
 eleven content keys and no identity: the differential compares named fields, so a Python record of
@@ -53,7 +58,8 @@ and a declared count in ASCII digits with a reason that names any other characte
 Python's, in the same change: the port with the block cut hashed to
 `ba76562ce173d148eee719b56f35bcc73239fca2f4613b7413e5a2c0c9f3fb14`, and with the one-sided #178 to
 `1097d2fb6a2484e64aeb5a5d3cd3c554a8b42d6ef11e9c204a8c53d981d35324`; #174 and #175 moved it with the Python's, in the same change, and it
-hashes to `e32bb9ddb2e52118576c3512330e2f16bf76e7f8ae9a932adc07bc9df3bb60f3`.
+hashed to `e32bb9ddb2e52118576c3512330e2f16bf76e7f8ae9a932adc07bc9df3bb60f3`; #169 moved it with the Python's, in the same change, and
+it hashes to `a417d615ef51e96c3c8cf6e02ae8ece5b7b1cd3ac08a307f5703617a757bc9de`.
 
 The port was first cut from the 7.47.0 wheel (`fb2d9b3e…`) and re-cut on 2026-09-16 for issue
 #110: the 7.47.0 templates count Python `def` lines and accuse a TypeScript commit that says
@@ -109,6 +115,12 @@ Whatever a browser holds under that bookmark either hashes to the first line (dr
 text and is not edited here, names terser 5.51.2: the version that built `main`'s bookmarklet. Its `--check` writes
 `bookmarklet_src.js` before it compares, so run it on a copy; the committed test does.)
 
+The bytes named above were built before #169 and that change does not rebuild them: `bookmarklet_src.js` is the
+port as it stands, and `bookmarklet.min.js` and `bookmarklet.href.txt` are the build of the port before it. So the
+bookmarklet still reads a path git wrote in quotes with its quotes and escapes, as `main` did, and
+`build_bookmarklet.py --check` prints DIFFERS until the two files are rebuilt with terser. On a diff that holds no
+quoted path the two builds read alike.
+
 `differential/` — the test. Read on.
 
 ## The differential test
@@ -123,7 +135,7 @@ reason, or reads one sentence more or less, is a disagreement.
     cd web/gate/differential             # on a checkout whose styxx/diffgate.py is the file named above
     python build_corpus.py               # 176 real pairs, pinned to shas (below)
     python fuzz_corpus.py                # 3,000 synthetic pairs, seeded
-    python py_side.py                    # refuses to run unless styxx/diffgate.py hashes to 6cebd299…
+    python py_side.py                    # refuses to run unless styxx/diffgate.py hashes to df2395cc…
     node js_side.js
     python differential.py
     node check_pairs.js                  # the 190 pinned pairs against their expect blocks (+ path2a_moves.json, issue205_moves.json, issue174_moves.json)
