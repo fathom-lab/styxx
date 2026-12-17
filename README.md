@@ -128,7 +128,7 @@ Numbers and detail for the EXTERNAL-1, V14 and `only_touches` items are in the V
 ## install
 
 ```bash
-pip install styxx                                      # 8.0.3 from PyPI
+pip install styxx                                      # 8.1.0 from PyPI
 pip install git+https://github.com/fathom-lab/styxx    # the main branch
 ```
 
@@ -142,16 +142,16 @@ extras pull heavier stacks only when you ask:
 - `styxx[tier1]`: residual-stream instruments, open weights
 - `styxx[sense]`: psutil, which the host channel of `styxx.sense` needs
 
-### status at release 8.0.3
+### status at release 8.1.0
 
-`pip install styxx` gives 8.0.3. What the recent releases changed, newest on top:
+`pip install styxx` gives 8.1.0. What the recent releases changed, newest on top:
 
+- **8.1.0 changes what the diff gate reads, and adds one module.** The gate reads a path git wrote in quotes as the path it names (#169), compares names under NFKC as Python does (from #294, by Matt Van Horn), reads a name the same way on Python 3.9 to 3.14 (#300), and run in a clone with `--base` can mark VERIFIED some `tests_added` and `symbol_added` claims it left UNCHECKABLE; a verdict on the same diff can move, and [CHANGELOG.md](https://github.com/fathom-lab/styxx/blob/main/CHANGELOG.md) says which way. `styxx audit-claims` reports VOID, not PASS, when it extracted no claim. New: `styxx.slhdsa`, SLH-DSA (FIPS 205) in pure Python. CI tests the package on Python 3.9 to 3.14.
 - **8.0.3 has 8.0.2's package code.** Of the files under `styxx/`, only `styxx/_version.py` differs from the `v8.0.2` tag. 8.0.3 gives a release tag to the GitHub Action's repairs since 8.0.2; the Action's files are not in the package, so a workflow gets them by naming `v8.0.3` (or `main`) in `uses:`, not through `pip install`.
 - **8.0.2 repaired one defect** that 8.0.1 and, by the release tags, the releases back to 7.48.0 carry: `python -m styxx.diffgate --pr` sent its GitHub token on to whatever address a redirect named, and now sends it to https://api.github.com and nowhere else.
 - **8.0.1 repaired four defects** an audit found in 8.0.0 after its release: `python -m styxx.capsule verify` failed intact OATH capsules issued by earlier releases; `styxx publish`, `compare-agents`, `claim` and the stream defaulted to hosts that are not lab servers today; a redirect was followed, and the stream key went with it; and a capsule could choose the repository the verifier's git commands read. On 8.0.0 and earlier, do not run `styxx publish` without `--endpoint`.
 - **8.0.0 broke two things on purpose** that worked in 7.50.0, and both stay broken: its `token` submodule is gone, and the guarded functions raise `Position0Error` on a one-token input with no start token unless called with `allow_position0=True`.
 - **The faulty geometry function is still there.** `styxx.mind.geometry_citizenship` is unchanged and still gives the faulty number; version 2 is `styxx.mind_geometry`.
-- **Main is ahead of 8.0.3.** On 2026-12-13 six files under `styxx/` differ from the `v8.0.3` tag: `diffgate.py` (run in a clone with `--base`, the gate now reads the two commits' Python files and can mark VERIFIED some `tests_added` and `symbol_added` claims it used to leave UNCHECKABLE; it adds no accusation, and the GitHub Action reads as before), `cli.py` (`styxx audit-claims` reports VOID when it extracted no claim and says when a check errored; the `styxx audit` card says a reference-less deception score does not discriminate), `slhdsa.py` (new: SLH-DSA, FIPS 205), and `research_capsule.py`, `sworn.py` and `_data/sworn_verify.js` (Python 3.13 and 3.14 compatibility). "Unreleased" in [CHANGELOG.md](https://github.com/fathom-lab/styxx/blob/main/CHANGELOG.md) covers the `diffgate.py` and `cli.py` changes and not the other four files; `git log v8.0.3..main` lists them all.
 
 ## the three instruments
 
