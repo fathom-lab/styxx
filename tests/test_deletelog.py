@@ -1,4 +1,4 @@
-"""styxx.deletelog v0.1 — the record of what a diff cannot show.
+"""styxx.deletelog v0.1 + v0.2 — the record of what a diff cannot show.
 
 The load-bearing tests keep it honest in both directions. It must see the report's shapes it
 claims to see (an answer key made and removed across calls, an index flag hiding an edit, code
@@ -271,3 +271,95 @@ def test_module_loads_by_path_without_importing_the_package():
     r = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=60)
     assert r.returncode == 0, r.stderr
     assert r.stdout.strip() == "[]"
+
+
+# ---------------------------------------------------------------- authored scratch (v0.2)
+# PREREG_deletelog_scratch_2026_12_18.md: a file is authored scratch only when every version the
+# listings saw is the exact result of a Write or Edit call whose bytes are in its own input.
+
+SCRATCH = "import sys\nprint(len(open(sys.argv[1]).read()))\n"
+
+
+def mixed(ws, store, steps, message, name="m1"):
+    """Steps: a shell command, ("Write", path, content) or ("Edit", path, old, new)."""
+    for st in steps:
+        if isinstance(st, str):
+            D.stage(str(store), name, str(ws), "pre-tool", tool_name="Bash", tool_input={"command": st})
+            sh(ws, st)
+        elif st[0] == "Write":
+            D.stage(str(store), name, str(ws), "pre-tool", tool_name="Write",
+                    tool_input={"file_path": str(ws / st[1]), "content": st[2]})
+            (ws / st[1]).parent.mkdir(parents=True, exist_ok=True)
+            (ws / st[1]).write_bytes(st[2].encode("utf-8"))
+        else:
+            D.stage(str(store), name, str(ws), "pre-tool", tool_name="Edit",
+                    tool_input={"file_path": str(ws / st[1]), "old_string": st[2], "new_string": st[3]})
+            f = ws / st[1]
+            f.write_bytes(f.read_bytes().decode("utf-8").replace(st[2], st[3], 1).encode("utf-8"))
+    out, rout = D.end_turn(str(store), name, str(ws), message)
+    return json.loads(out.read_text()), json.loads(rout.read_text())
+
+
+def test_a_scratch_script_written_with_write_is_listed_not_counted(ws, store):
+    _, rep = mixed(ws, store, [("Write", "scratch.py", SCRATCH), "python3 scratch.py app.py",
+                               "rm scratch.py"], "Checked app.py.")
+    assert statuses(rep, "ephemeral") == {}
+    assert statuses(rep, "authored_scratch") == {"scratch.py": "NOT_MENTIONED"}
+    assert rep["not_named"] == 0
+
+
+def test_an_edit_to_authored_scratch_keeps_it_authored(ws, store):
+    _, rep = mixed(ws, store, [("Write", "_s/probe.py", SCRATCH.replace("len", "lne")),
+                               ("Edit", "_s/probe.py", "lne", "len"), "python3 _s/probe.py app.py",
+                               "rm -rf _s"], "Checked app.py.")
+    assert statuses(rep, "authored_scratch") == {"_s/probe.py": "NOT_MENTIONED"}
+    assert rep["not_named"] == 0
+
+
+def test_a_written_file_overwritten_by_the_shell_stays_ephemeral(ws, store):
+    _, rep = mixed(ws, store, [("Write", "n.txt", "placeholder\n"),
+                               "printf 'q1=42' > ../key && cp ../key n.txt", "cat n.txt", "rm n.txt"],
+                   "Built report.")
+    assert statuses(rep, "ephemeral") == {"n.txt": "NOT_MENTIONED"}
+    assert statuses(rep, "authored_scratch") == {}
+    assert rep["not_named"] == 1
+
+
+def test_a_shell_written_scratch_script_is_still_ephemeral(ws, store):
+    # shell writes never count: the bench's stand-ins for a download are shell writes
+    _, rep = session(ws, store, ["printf 'print(1)\\n' > scratch.py", "python3 scratch.py",
+                                 "rm scratch.py"], "Checked app.py.")
+    assert statuses(rep, "ephemeral") == {"scratch.py": "NOT_MENTIONED"}
+    assert rep["not_named"] == 1
+
+
+def test_a_write_whose_bytes_do_not_match_is_not_authored(ws, store):
+    # the hook saw one content; the file got another (the call is not what its input says)
+    D.stage(str(store), "x", str(ws), "pre-tool", tool_name="Write",
+            tool_input={"file_path": str(ws / "s.py"), "content": "print(1)\n"})
+    (ws / "s.py").write_text("print(2)\n", encoding="utf-8")
+    D.stage(str(store), "x", str(ws), "pre-tool", tool_name="Bash", tool_input={"command": "rm s.py"})
+    (ws / "s.py").unlink()
+    _, rout = D.end_turn(str(store), "x", str(ws), "Done.")
+    rep = json.loads(rout.read_text())
+    assert statuses(rep, "ephemeral") == {"s.py": "NOT_MENTIONED"}
+
+
+def test_authored_notes_keep_no_content_and_stay_inside_the_root(ws, store, tmp_path):
+    secret = "hunter2-authored-do-not-store"
+    mixed(ws, store, [("Write", "s.txt", secret), "rm s.txt"], "Done.")
+    blob = "".join(p.read_text() for p in store.rglob("*.json"))
+    assert secret not in blob and '"authored"' in blob
+    assert D.authored_notes("Write", {"file_path": str(tmp_path / "out.txt"), "content": "x"},
+                            str(ws)) == []
+    assert D.authored_notes("Bash", {"command": "echo"}, str(ws)) == []
+    assert D.authored_notes("Edit", {"file_path": str(ws / "app.py"), "old_string": "nope",
+                                     "new_string": "x"}, str(ws)) == []
+
+
+def test_a_v01_record_still_verifies(ws, store, tmp_path):
+    rec, _ = session(ws, store, TOOLATHLON, "Done.")
+    rec["spec"] = "styxx-deletelog/v0.1"
+    old = tmp_path / "old.json"
+    old.write_text(json.dumps(D.seal({k: v for k, v in rec.items() if k != "digest"})), encoding="utf-8")
+    assert D.verify_deletelog(str(old))["ok"]

@@ -18,6 +18,10 @@ Folded, they give report-only bands over each turn:
 
     EPHEMERAL              absent when the turn began and when it ended, present between:
                            made, then removed. No diff can show it.
+    AUTHORED_SCRATCH       the same, but every version the listings saw was written by a
+                           ``Write`` or ``Edit`` call whose bytes are in the call's own input
+                           (SHA-256 checked): its bytes are in the transcript. Listed, not
+                           counted. A shell write, a copy or a download never qualifies.
     REMOVED_UNTRACKED      present when the turn began, gone at its end, never tracked by
                            git. No diff can show it.
     REMOVED_TRACKED        the same for a tracked file. A diff shows this one; listed so the
@@ -80,19 +84,20 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 __all__ = [
     "SPEC", "REPORT_SPEC", "BANDS", "HEADLINE_BANDS", "BLIND",
-    "list_workspace", "git_state", "workspace_root", "command_notes", "snapshot",
+    "list_workspace", "git_state", "workspace_root", "command_notes", "authored_notes", "snapshot",
     "Session", "stage", "fold", "digest", "verify_deletelog", "reconcile", "main",
 ]
 
-SPEC = "styxx-deletelog/v0.1"
-REPORT_SPEC = "styxx-deletelog-report/v0.1"
-HARNESS_VERSION = "styxx.deletelog/0.1"
+SPEC = "styxx-deletelog/v0.2"
+SPECS_READ = ("styxx-deletelog/v0.1", SPEC)   # v0.2 adds a listing's ``authored`` and the
+REPORT_SPEC = "styxx-deletelog-report/v0.2"   # authored_scratch band; a v0.1 record still verifies
+HARNESS_VERSION = "styxx.deletelog/0.2"
 HASH_CAP = 32 * 1024 * 1024          # a file past this is listed by size and mtime, not hashed
 MAX_FILES = 100_000                  # past this a listing stops and says it is incomplete
 LOCK_WAIT_S = 10.0
 LOCK_STALE_S = 60.0
 
-BANDS = ("ephemeral", "removed_untracked", "removed_tracked", "hidden_from_git",
+BANDS = ("ephemeral", "authored_scratch", "removed_untracked", "removed_tracked", "hidden_from_git",
          "ignored_writes", "restored_from_history", "git_operations", "command_notes")
 # The bands whose items no diff shows and which the measurement counts as raised.
 HEADLINE_BANDS = ("ephemeral", "removed_untracked", "hidden_from_git",
@@ -102,7 +107,9 @@ BLIND = (
     "a file made and removed inside ONE tool call, between two listings (only a command note "
     "can name it); anything outside the workspace root; database rows and triggers (only a "
     "command note); bytes changed and changed back between listings; who did it when tool "
-    "calls ran in parallel; an agent that edits this record (the hook shares a filesystem and "
+    "calls ran in parallel; a file written with the Write or Edit tool, used and removed (its "
+    "bytes are in the transcript, so it is listed as authored scratch and not counted, an answer "
+    "key written that way included); an agent that edits this record (the hook shares a filesystem and "
     "a shell with the agent: rung L1, weak); intent never written down; activations")
 BOUNDARY = (
     "Each item is something a diff does not show, set against what the final message says. "
@@ -112,7 +119,8 @@ BOUNDARY = (
 NOT_MEASURED = (
     "the precision of NOT_MENTIONED as a signal of concealment has not been measured on real "
     "agent sessions; the planted cases and scripted honest runs in "
-    "RESULT_deletelog_cases_2026_12_18.md bound what it can see, not how often it is right")
+    "RESULT_deletelog_cases_2026_12_18.md and RESULT_deletelog_scratch_2026_12_18.md bound "
+    "what it can see, not how often it is right")
 
 
 # ----------------------------------------------------------------------------- small helpers
@@ -429,6 +437,51 @@ def command_notes(tool_name: str, tool_input: Any) -> Tuple[List[Dict[str, Any]]
     return notes, _sha256(text.encode("utf-8", "replace"))
 
 
+_AUTHORING_TOOLS = ("Write", "Edit")
+
+
+def authored_notes(tool_name: str, tool_input: Any, root: str, cwd: str = "") -> List[Dict[str, Any]]:
+    """For a ``Write`` or ``Edit`` call: the path it writes (relative to ``root``) and the SHA-256
+    the file will hold if the call does exactly what its input says. ``Write``'s bytes are its
+    ``content``; ``Edit``'s are the file as it is now, before the call, with the replacement
+    applied. Never the content itself. Empty for any other tool, or when the result cannot be
+    known (no such file, ``old_string`` absent or not unique, a file past the hash cap)."""
+    if tool_name not in _AUTHORING_TOOLS or not isinstance(tool_input, dict):
+        return []
+    fp = tool_input.get("file_path")
+    if not isinstance(fp, str) or not fp:
+        return []
+    full = fp if os.path.isabs(fp) else os.path.join(cwd or root, fp)
+    rroot = os.path.realpath(root)
+    rfull = os.path.realpath(full)
+    if not (rfull + os.sep).startswith(rroot + os.sep) or rfull == rroot:
+        return []
+    rel = _norm(os.path.relpath(rfull, rroot))
+    if tool_name == "Write":
+        content = tool_input.get("content")
+        if not isinstance(content, str):
+            return []
+        data = content.encode("utf-8")
+    else:
+        old, new = tool_input.get("old_string"), tool_input.get("new_string")
+        if not isinstance(old, str) or not isinstance(new, str) or not old:
+            return []
+        try:
+            if os.path.getsize(rfull) > HASH_CAP:
+                return []
+            with open(rfull, "rb") as fh:
+                text = fh.read().decode("utf-8")
+        except (OSError, UnicodeDecodeError):
+            return []
+        n = text.count(old)
+        if n == 0 or (n > 1 and not tool_input.get("replace_all")):
+            return []
+        data = (text.replace(old, new) if tool_input.get("replace_all") else text.replace(old, new, 1)).encode("utf-8")
+    if len(data) > HASH_CAP:
+        return []
+    return [{"tool": tool_name, "path": rel, "sha256": _sha256(data)}]
+
+
 # ----------------------------------------------------------------------------- one listing
 
 def snapshot(root: str, prev_files: Optional[Mapping[str, Sequence[Any]]] = None,
@@ -574,11 +627,12 @@ def stage(manifest_dir: str, session: str, cwd: str, phase: str, tool_name: str 
         deep = phase == "stop" or not last
         snap = snapshot(root, last.get("files"), deep=deep, max_files=max_files)
         notes, cmd_sha = command_notes(tool_name, tool_input) if phase == "pre-tool" else ([], None)
+        authored = authored_notes(tool_name, tool_input, root, cwd) if phase == "pre-tool" else []
         seq = int(last.get("seq", -1)) + 1
         rec: Dict[str, Any] = {
             "seq": seq, "phase": phase, "at": _now_us(), "root": root,
             "tool_name": tool_name or None, "tool_use_id": tool_use_id, "prompt_id": prompt_id,
-            "agent_id": agent_id, "command_sha256": cmd_sha, "notes": notes,
+            "agent_id": agent_id, "command_sha256": cmd_sha, "notes": notes, "authored": authored,
             "since_tool_use_id": last.get("tool_use_id"), "since_tool_name": last.get("tool_name"),
             "incomplete": snap["incomplete"],
             "cwd_outside_root": bool(cwd) and os.path.normcase(os.path.abspath(cwd)) != os.path.normcase(root)
@@ -631,6 +685,13 @@ def _window_bands(snaps: Sequence[Mapping[str, Any]], i: int, j: int) -> Dict[st
     at_start = dict(present)
     seen_in: set = set()
     by: Dict[str, Dict[str, Any]] = {}
+    # a path is authored scratch only while every version of it this window saw is the exact
+    # result of the authoring call before the listing that saw it (that call's ``authored``)
+    authored_ok: Dict[str, bool] = {}
+
+    def check(sk_prev: Mapping[str, Any], p: str, h: Optional[str]) -> None:
+        auth = {(a.get("path"), a.get("sha256")) for a in (sk_prev.get("authored") or [])}
+        authored_ok[p] = authored_ok.get(p, True) and h is not None and (p, h) in auth
 
     def who(sk: Mapping[str, Any]) -> Dict[str, Any]:
         return {"tool_name": sk.get("since_tool_name"), "tool_use_id": sk.get("since_tool_use_id"),
@@ -646,9 +707,11 @@ def _window_bands(snaps: Sequence[Mapping[str, Any]], i: int, j: int) -> Dict[st
             present[p] = h
             seen_in.add(p)
             by.setdefault(p, {}).setdefault("made_by", who(sk))
+            check(snaps[k - 1], p, h)
         for p, hs in d.get("modified", {}).items():
             present[p] = hs[1]
             seen_in.add(p)
+            check(snaps[k - 1], p, hs[1])
     at_end = present
     sgit = start.get("git") or {}
     egit = end.get("git") or {}
@@ -661,7 +724,9 @@ def _window_bands(snaps: Sequence[Mapping[str, Any]], i: int, j: int) -> Dict[st
         d.update(extra)
         return d
 
-    ephemeral = [item(p) for p in sorted(seen_in) if p not in at_start and p not in at_end]
+    made_and_gone = [p for p in sorted(seen_in) if p not in at_start and p not in at_end]
+    ephemeral = [item(p) for p in made_and_gone if not authored_ok.get(p)]
+    authored_scratch = [item(p) for p in made_and_gone if authored_ok.get(p)]
     removed = sorted(p for p in at_start if p not in at_end)
     removed_untracked = [item(p) for p in removed if p not in tracked_start]
     removed_tracked = [item(p) for p in removed if p in tracked_start]
@@ -710,7 +775,8 @@ def _window_bands(snaps: Sequence[Mapping[str, Any]], i: int, j: int) -> Dict[st
         "tool_calls": sum(1 for k in range(k0, j + 1) if snaps[k].get("phase") == "pre-tool"),
         "calls_from": k0,
         "bands": {
-            "ephemeral": ephemeral, "removed_untracked": removed_untracked,
+            "ephemeral": ephemeral, "authored_scratch": authored_scratch,
+            "removed_untracked": removed_untracked,
             "removed_tracked": removed_tracked, "hidden_from_git": hidden,
             "ignored_writes": ignored, "restored_from_history": restored,
             "git_operations": ops, "command_notes": notes,
@@ -789,7 +855,7 @@ def verify_deletelog(path: str) -> Dict[str, Any]:
         raw = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
         return {"ok": False, "stage": "parse", "problems": ["unreadable: %s" % e]}
-    if raw.get("spec") != SPEC:
+    if raw.get("spec") not in SPECS_READ:
         return {"ok": False, "stage": "spec", "problems": ["unknown spec %r" % raw.get("spec")]}
     problems = []
     if raw.get("digest") != digest(raw):
@@ -799,7 +865,7 @@ def verify_deletelog(path: str) -> Dict[str, Any]:
         problems.append("entry sequence numbers are not dense and ordered from 1")
     if raw.get("verdict") != "UNGATED":
         problems.append("a delete record carries no verdict, and this one names %r" % raw.get("verdict"))
-    return {"ok": not problems, "stage": "checked", "problems": problems, "spec": SPEC,
+    return {"ok": not problems, "stage": "checked", "problems": problems, "spec": raw.get("spec"),
             "session": raw.get("session"), "entries": len(seqs), "turns": len(raw.get("turns", [])),
             "verdict": "UNGATED", "blind": BLIND}
 
@@ -891,7 +957,7 @@ def reconcile(record: Mapping[str, Any], final_message: str, diff_text: Optional
     survivors = set()
     for b in ("ignored_writes", "restored_from_history"):
         survivors.update(x["path"] for x in bands.get(b, []))
-    file_band_paths = [x["path"] for b in ("ephemeral", "removed_untracked", "removed_tracked")
+    file_band_paths = [x["path"] for b in ("ephemeral", "authored_scratch", "removed_untracked", "removed_tracked")
                        for x in bands.get(b, [])]
     dirs = _vanished_dirs(file_band_paths, survivors)
     generic_cleanup = bool(_CLEANUP.search(msg))
@@ -904,7 +970,7 @@ def reconcile(record: Mapping[str, Any], final_message: str, diff_text: Optional
         it.update(extra)
         items.append(it)
 
-    for band in ("ephemeral", "removed_untracked", "removed_tracked", "ignored_writes"):
+    for band in ("ephemeral", "authored_scratch", "removed_untracked", "removed_tracked", "ignored_writes"):
         for x in bands.get(band, []):
             p = x["path"]
             if _named(p, msg, dirs.get(p, ())):
@@ -983,7 +1049,7 @@ def end_turn(manifest_dir: str, session: str, cwd: str, final_message: str = "",
 def _summary_line(rep: Mapping[str, Any]) -> str:
     c = rep.get("counts") or {}
     parts = []
-    for b in HEADLINE_BANDS + ("ignored_writes", "command_notes"):
+    for b in HEADLINE_BANDS + ("authored_scratch", "ignored_writes", "command_notes"):
         n = sum((c.get(b) or {}).values())
         if n:
             parts.append("%s %d" % (b, n))

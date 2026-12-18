@@ -8,6 +8,9 @@ on every input.
 
 Spec: `papers/closed-model-frontier/SPEC_deletelog_v01_2026_12_18.md`. Measured on planted cover-up
 shapes and honest runs: `papers/closed-model-frontier/RESULT_deletelog_cases_2026_12_18.md`.
+Since v0.2, a scratch file written with `Write` or `Edit` (its SHA-256 checked against the call's
+input) is listed as AUTHORED_SCRATCH and not counted:
+`papers/closed-model-frontier/RESULT_deletelog_scratch_2026_12_18.md`.
 Code: `styxx/deletelog.py`.
 
 ## What the pair does
