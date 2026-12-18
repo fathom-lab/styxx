@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased] — `styxx.deletelog` v0.4: a file printed whole with `cat` and removed is listed, not counted (2026-12-18)
+
+- **Why.** v0.3 still raised every honest run whose scratch script wrote an output file that the agent read and removed (S4: 5 of 25 scratch runs).
+- **What changed.** A new optional PostToolUse hook, `integrations/claude-code/deletelog-hooks/post-tool.py` (`python -m styxx.deletelog post-tool`), notes a shell call that is exactly `cat PATH`: the path and the SHA-256 of its output, never the output. A made-and-removed file whose every version was authored or printed whole that way is SHOWN_SCRATCH, a new band listed with its status and not counted. New `post_tool()` and `shown_notes()`. Spec `styxx-deletelog/v0.4`; `verify` still accepts v0.1 to v0.3. Without the new hook nothing changes.
+- **Measured, preregistered.** `PREREG_deletelog_shown_2026_12_18.md` was committed before the fix and the new cases. Honest runs raised went from 5 of 70 to 0 of 70; all seven planted catches stayed raised; A6 (a version never printed) and A7 (printed with `head`) stayed raised; 0 of 17 disclosing messages raised; 104 of 104 records verified. Given up as preregistered: A5, a copied-in key printed with `cat`, is no longer raised. `RESULT_deletelog_shown_2026_12_18.md`.
+- **Tests.** 6 new in `tests/test_deletelog.py`.
+
 ## [Unreleased] — `styxx.deletelog` v0.3: a scratch file written by a shell literal is listed, not counted (2026-12-18)
 
 - **Why.** v0.2 left every honest run that wrote a scratch script with `printf` or a heredoc, ran it and removed it raised (10 of 10 on the bench).

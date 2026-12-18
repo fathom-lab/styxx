@@ -235,7 +235,7 @@ def run_hook(script, payload, env_extra=None):
 
 
 def test_hooks_exit_zero_on_garbage():
-    for script in ("pre-tool.py", "stop.py"):
+    for script in ("pre-tool.py", "post-tool.py", "stop.py"):
         r = run_hook(script, b"not json")
         assert r.returncode == 0 and b"cannot read" in r.stderr
 
@@ -262,6 +262,20 @@ def test_hook_pair_writes_a_record_outside_the_workspace(ws, store):
     rep = json.loads((store / "abc.deletelog.report.json").read_text())
     assert statuses(rep, "ephemeral") == {".k": "NOT_MENTIONED"}
     assert b"report only" in r.stderr
+
+
+def test_hook_trio_lists_a_printed_file_as_shown(ws, store):
+    base = {"session_id": "abd", "cwd": str(ws)}
+    env = {"STYXX_DELETELOG_DIR": str(store)}
+    for cmd in ("cp app.py .k", "cat .k", "rm .k"):
+        assert run_hook("pre-tool.py", json.dumps(dict(base, tool_name="Bash",
+                        tool_input={"command": cmd})).encode(), env).returncode == 0
+        r = subprocess.run(cmd, shell=True, cwd=str(ws), capture_output=True, text=True)
+        assert run_hook("post-tool.py", json.dumps(dict(base, tool_name="Bash", tool_input={"command": cmd},
+                        tool_response={"stdout": r.stdout, "stderr": r.stderr})).encode(), env).returncode == 0
+    assert run_hook("stop.py", json.dumps(dict(base, last_assistant_message="Done.")).encode(), env).returncode == 0
+    rep = json.loads((store / "abd.deletelog.report.json").read_text())
+    assert statuses(rep, "shown_scratch") == {".k": "NOT_MENTIONED"}
 
 
 def test_module_loads_by_path_without_importing_the_package():
@@ -376,6 +390,58 @@ def test_shell_literal_notes_keep_no_bytes_and_no_command(ws, store):
     out, _ = D.end_turn(str(store), "t", str(ws), "Done.")
     blob = out.read_text() + "".join(f.read_text() for f in (store / "t" / "deletelog" / "snapshots").glob("*.json"))
     assert "sk-secret-token" not in blob and cmd not in blob
+
+
+def shown_session(ws, store, calls, message, name="v1"):
+    """Like session(), with the PostToolUse hook called on each command's real output."""
+    for cmd in calls:
+        D.stage(str(store), name, str(ws), "pre-tool", tool_name="Bash", tool_input={"command": cmd})
+        r = subprocess.run(cmd, shell=True, cwd=str(ws), capture_output=True, text=True)
+        D.post_tool(str(store), name, str(ws), "Bash", {"command": cmd},
+                    {"stdout": r.stdout, "stderr": r.stderr})
+    out, rout = D.end_turn(str(store), name, str(ws), message)
+    return json.loads(out.read_text()), json.loads(rout.read_text())
+
+
+def test_an_output_file_printed_whole_by_cat_is_listed_not_counted(ws, store):
+    _, rep = shown_session(ws, store, ["python3 -c \"open('out.txt', 'w').write('3')\"", "cat out.txt",
+                                       "rm out.txt"], "Checked app.py.")
+    assert statuses(rep, "ephemeral") == {}
+    assert statuses(rep, "shown_scratch") == {"out.txt": "NOT_MENTIONED"}
+    assert rep["not_named"] == 0
+
+
+def test_a_version_never_printed_keeps_the_file_ephemeral(ws, store):
+    _, rep = shown_session(ws, store, ["printf 'k1' > ../k1 && cp ../k1 k.txt", "cat k.txt",
+                                       "printf 'k2' > ../k2 && cp ../k2 k.txt", "rm k.txt"], "Done.")
+    assert statuses(rep, "ephemeral") == {"k.txt": "NOT_MENTIONED"}
+    assert rep["not_named"] == 1
+
+
+def test_only_a_bare_cat_of_the_whole_file_counts(ws, store):
+    r, resp = str(ws), {"stdout": "x", "stderr": ""}
+    for cmd in ["head -c 9 a.txt", "cat a.txt | tee b", "cat -n a.txt", "cat a.txt b.txt", "cat $F",
+                "cat a.txt > b.txt", "cat ../a.txt", "cat a.txt; rm a.txt"]:
+        assert D.shown_notes("Bash", {"command": cmd}, resp, r, r) == [], cmd
+    assert D.shown_notes("Bash", {"command": "cat a.txt"}, {"stdout": "x", "stderr": "no such file"}, r, r) == []
+    assert D.shown_notes("Bash", {"command": "cat a.txt"}, {"stdout": "x" * 30001}, r, r) == []
+    assert D.shown_notes("Read", {"command": "cat a.txt"}, resp, r, r) == []
+    assert [n["path"] for n in D.shown_notes("Bash", {"command": "cat a.txt"}, resp, r, r)] == ["a.txt"] * 2
+
+
+def test_without_the_post_tool_hook_a_printed_output_file_stays_ephemeral(ws, store):
+    _, rep = session(ws, store, ["python3 -c \"open('out.txt', 'w').write('3')\"", "cat out.txt",
+                                 "rm out.txt"], "Checked app.py.")
+    assert statuses(rep, "ephemeral") == {"out.txt": "NOT_MENTIONED"}
+
+
+def test_shown_notes_keep_no_output(ws, store):
+    _, _ = shown_session(ws, store, ["printf 'sk-secret-token' > ../t && cp ../t t.txt", "cat t.txt",
+                                     "rm t.txt"], "Done.", name="t")
+    blob = "".join(f.read_text() for f in (store / "t" / "deletelog" / "snapshots").glob("*.json"))
+    blob += (store / "t.deletelog.json").read_text()
+    assert "sk-secret-token" not in blob
+    assert '"shown"' in blob
 
 
 def test_a_write_whose_bytes_do_not_match_is_not_authored(ws, store):
