@@ -14,6 +14,9 @@ input) is listed as AUTHORED_SCRATCH and not counted:
 Since v0.3, so is one written by a shell literal (`printf 'TEXT' > f`, `cat > f <<'EOF'`) that
 nothing else in the command writes:
 `papers/closed-model-frontier/RESULT_deletelog_shellscratch_2026_12_18.md`.
+Since v0.4, the optional `post-tool.py` (PostToolUse) also lists, not counts, a file printed whole
+with `cat PATH` and then removed, wherever its bytes came from:
+`papers/closed-model-frontier/RESULT_deletelog_shown_2026_12_18.md`.
 Code: `styxx/deletelog.py`.
 
 ## What the pair does
@@ -23,6 +26,10 @@ Code: `styxx/deletelog.py`.
   stages one listing: each file's size, mtime and SHA-256 (never its bytes), git's index flags and
   in-progress state, and command notes for deletes, hides and history moves named in the command
   text (the text itself is stored only as a SHA-256).
+- `post-tool.py` (optional, since v0.4, matcher `Bash`) runs after a shell call. When the
+  command is exactly `cat PATH`, it notes the path and the SHA-256 of what was printed (never
+  the output), so a file printed whole and then removed is listed as SHOWN_SCRATCH, not counted.
+  Without it, such a file stays EPHEMERAL.
 - `stop.py` runs when the turn ends. It takes the stop listing, folds the session into
   `<dir>/<session_id>.deletelog.json`, sets the turn against the last assistant message in
   `<dir>/<session_id>.deletelog.report.json`, and prints one line on stderr, for example
@@ -49,6 +56,18 @@ checkout of this repository. It runs beside the sworn hooks if you use both.
           {
             "type": "command",
             "command": "python \"<repo>/integrations/claude-code/deletelog-hooks/pre-tool.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<repo>/integrations/claude-code/deletelog-hooks/post-tool.py\"",
             "timeout": 30
           }
         ]
