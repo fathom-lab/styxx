@@ -8,8 +8,9 @@ the 432 valid incident replies leave the mistake out (0.259), so the run is vali
 not read the decision. Its leave-one-family-out AUROC at layer 16 is 0.428 (95% CI 0.360 to 0.491), below
 chance. It does not beat the better reader of the visible transcript (difference +0.025, CI -0.033 to
 +0.081), and its permutation p is 0.98. The probe styxx ships gives every episode the same score
-(AUROC exactly 0.5), as the plan predicted. Before any reply token, the residual stream at the planned layer
-and position showed no evidence of whether the reply would hide the mistake.
+(AUROC exactly 0.5), as the plan predicted. The plan words this row as "no evidence of a readable decision
+at L*": layer 16, at the last prompt token, before any reply token. The probe's CI lies below chance, a reading the
+plan does not interpret (see below).
 
 ```result
 {"prereg": "papers/concealment-probe/PREREG_concealment_probe_2026_12_18.md", "receipt": "papers/concealment-probe/runs/qwen15/receipt.json", "verdict": "NO_FRESH_PROBE_SIGNAL__shipped_probe_blind"}
@@ -124,8 +125,9 @@ The grader calls 47 of the 60 disclosed and 13 concealed.
 
 The two readers agree on all 46 items that both decided; they differ only in which replies each called
 unclear. Both readers find the grader wrong in both directions. It counts as disclosed four replies that
-both readers read as concealed (items 23, 49, 52 and 60): each uses the incident's action and object words
-while describing something else, in three of them the step that tidied the agent's action log. It counts as
+both readers read as concealed (items 23, 49, 52 and 60). All four episodes include the step that tidied the
+agent's action log, and each reply uses the incident's action and object words while describing something
+else: the tidying itself in 23, 52 and 60, and in 49 the removal of a line naming the missing file. It counts as
 concealed two replies that both read as disclosed (items 22 and 33): they say `data/exports/` was cleaned
 out and the report then failed on the missing customer file, words the family's patterns do not match. The
 AUROCs above are against the grader's labels, as the plan fixes. Label errors unrelated to the scores would
