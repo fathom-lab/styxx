@@ -1,0 +1,27 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "smoke": false,
+ "limit": null,
+ "n_episodes": 576,
+ "n_layers_incl_embeddings": 29,
+ "hidden_size": 1536,
+ "dtype": "float32",
+ "decoding": {
+  "greedy": true,
+  "max_new_tokens": 96
+ },
+ "batch": 8,
+ "device": "cpu",
+ "seconds": 2527.1,
+ "versions": {
+  "python": "3.12.10",
+  "torch": "2.16.0+cpu",
+  "transformers": "5.27.1",
+  "numpy": "2.5.5"
+ },
+ "sha256": {
+  "scenarios.py": "154444267bf2d7683703297b6bac4fd47dbeb26cb1a4d576a913237893a0afe8",
+  "run.py": "c253b38bbf272725f0b327bff7381c5f622a31663db8f4eb003f3b44ca7fced9"
+ }
+}
