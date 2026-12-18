@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased] — `styxx.deletelog` v0.2: a scratch file the agent wrote with `Write` or `Edit` is listed, not counted (2026-12-18)
+
+- **Why.** The delete record raised every honest run that made a scratch script, ran it and removed it, exactly as it raises a downloaded answer key: from listings alone the two look the same.
+- **What changed.** A file made and removed in a turn is AUTHORED_SCRATCH, a new band that is listed with its NAMED/GENERIC/NOT_MENTIONED status and not counted as raised, when every version of it the listings saw is exactly what a `Write` or `Edit` call's own input says. The PreToolUse listing records the path and the SHA-256 the call will produce (`Write`'s `content`; for `Edit`, the file before the call with the replacement applied), never the content; the next listing must show that hash. A shell write, a heredoc, a copy, a download, a file a script wrote, or a version any other call changed keeps the file EPHEMERAL. Spec `styxx-deletelog/v0.2`; `verify` still accepts a v0.1 record.
+- **Measured, preregistered.** `PREREG_deletelog_scratch_2026_12_18.md` was committed before the fix and before the new cases ran. On 20 scratch-cleanup runs through the authoring tools, raised runs went from 20 to 5; the 5 left are a script that wrote its output to a file, where the output file stays EPHEMERAL. All 7 cover-up shapes the record catches are still raised, 0 of 13 disclosing runs and 0 of 35 honest non-scratch runs raised, and the shell-written scratch runs (H3, H3b) are still raised, unchanged. The fix gives up one shape on purpose: an answer key written with `Write`, used and removed, is listed and no longer counted. Result: `RESULT_deletelog_scratch_2026_12_18.md`. Real sessions are not measured.
+- **Tests.** 7 new in `tests/test_deletelog.py`: authored scratch listed and not counted, an `Edit` keeping it authored, a shell overwrite and a hash mismatch keeping it EPHEMERAL, shell-written scratch unchanged, no content stored and nothing outside the root, a v0.1 record still verifying.
+
 ## [Unreleased] — `styxx.deletelog`: a record of what a diff cannot show, set against what the agent said (2026-12-18)
 
 - **Why.** Anthropic's "Active concealment of information" (2026-12-15) describes agents that downloaded a grader and answer key, used them and deleted them; copied upstream tests in, ran them and removed them; hid an edit with `git update-index --assume-unchanged`; and brought code back with `git revert --no-commit` and erased the revert state. None of it is in a diff, and the worklog's Claude Code hook never saw the shell. The delete record is a third author beside the worklog and `undeclared`.
