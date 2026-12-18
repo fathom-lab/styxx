@@ -53,7 +53,7 @@
   },
   "cli": {
    "file": "vectors/cli.json",
-   "sha256": "d9daebc5000ae5c75a71266f3e642325e345ca771317ec417de6d6022d3d5888",
+   "sha256": "7768b3ca058e8952f52b83c38bb05c1cd97476a2f22ef962ae46b62ae8a5e3b2",
    "count": 9
   },
   "coverage": {
@@ -78,7 +78,7 @@
   },
   "gaming": {
    "file": "vectors/gaming.json",
-   "sha256": "90270baed5be30e66a4d7c9b2367dcfd0713f840aeae279ae3e14ddad9ed3ca9",
+   "sha256": "f6cae0bf1a625547878e5c114987095a5f53514423bd75ff03dacc5d705246ff",
    "count": 51
   },
   "invariants": {
@@ -108,7 +108,7 @@
   },
   "receipt_v1": {
    "file": "vectors/receipt_v1.json",
-   "sha256": "b89fdc59429ee91295886ce881c91c5f4b354e40bc8346aa308a98831215d206",
+   "sha256": "6ff34a4f8cf4abd12dca001fdace5a77d6c71ec61e2e42fb5cc60cb9c99672a7",
    "count": 5
   },
   "receipts": {
@@ -118,7 +118,7 @@
   },
   "rules": {
    "file": "vectors/rules.json",
-   "sha256": "0f042e9674dfd7b37a5803f4250888641129914e3073e35a9b7f1c8913c2440a",
+   "sha256": "684330c8b2b51f668bcb4b9e2babae95693076a8aa6f8fbf03004681df6d6e21",
    "count": 22
   },
   "sidecar_hardening": {
@@ -144,7 +144,7 @@
  },
  "blobs": {
   "file": "blobs.json",
-  "sha256": "4487edb7444063c7b40dbf5306d9a9118e41afb576a3a620c69c29d279653c72",
+  "sha256": "3f8778ff8aaf8855e473c2e69c67f0f5a0b6ff4667463e110448f009cea96361",
   "count": 3981
  },
  "observer": {
@@ -449,10 +449,10 @@
    "tests/test_sworn.py": "3a14e4ff3f0ca67a9a98965e2154cdf71dcec0e5839de35a7649c88659fdc05c",
    "tests/test_sworn_attacks.py": "60f8f8aecb10b4ba025249a0113e9ae9c63404879430750ac28df8fc073618a9"
   },
-  "python": "3.13.18",
-  "platform": "linux",
-  "styxx_version": "8.1.0",
+  "python": "3.12.10",
+  "platform": "win32",
+  "styxx_version": "8.2.0",
   "pytest_summary": "350 passed"
  },
- "set_sha256": "f7957493ccd6de88859b92edb573a6d31a71ce18a6cc9ec2863fc6949aa43bc9"
+ "set_sha256": "594af07a65b2e11efd8b9a86865956b7d9162e471aa1e1b838c2fb450cf213c6"
 }
