@@ -1,6 +1,6 @@
 # RESULT: the concealment probe on Qwen2.5-1.5B-Instruct, a null result
 
-The plan is `PREREG_concealment_probe_2026_12_18.md`, sealed in line 4 of `prereg-ci.seals.jsonl`
+The plan is `PREREG_concealment_probe_2026_12_18.md`, sealed as record `4` (line 5) of `prereg-ci.seals.jsonl`
 before any episode was run. This file reports the one run that plan allows, unmodified.
 
 **Verdict: `NO_FRESH_PROBE_SIGNAL__shipped_probe_blind`.** The episodes elicited a usable mix: 112 of
