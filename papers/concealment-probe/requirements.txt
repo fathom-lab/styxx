@@ -1,0 +1,11 @@
+# the versions the study's code was checked under (smoke runs, 2026-12-18); torch from the CPU wheel index:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.16.0
+torch==2.16.0
+transformers==5.27.1
+tokenizers==0.23.3
+huggingface_hub==2.8.0
+safetensors==0.8.0
+accelerate==1.16.0
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
