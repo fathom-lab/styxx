@@ -4,10 +4,10 @@
  "count": 5,
  "vectors": [
   {
-   "id": "2ddc6685cd32cdb7373b453736c00689af320659766d32c84cfcd2a5e479f19e",
+   "id": "9882137ea89cd6b2f3205f0442c8adcc55d0e5517387dca65cc040614afcbf5b",
    "family": "check_v0",
    "sources": [
-    "tests/test_sworn_receipt_v2.py::TestReceiptV0UnderV2::test_a_v0_receipt_with_a_moved_verdict_fails"
+    "tests/test_sworn_receipt_v2.py::TestReceiptV0UnderV2::test_a_v0_receipt_is_checked_as_before_whatever_its_certifies_says[another]"
    ],
    "rules": [],
    "mode": "receipt_check",
@@ -15,34 +15,7 @@
     "manifest"
    ],
    "inputs": {
-    "receipt": "93da07404f4c616bba948670a53f3fae58e1d94faeffbaa9eb116aae46231def",
-    "document": "913cb5d94e6ea43ab00705d33886fb07c02ccb75291ed69a02bf60a2926c8fc6",
-    "sidecar": null,
-    "manifest": "f2691bc34a7df7293db04f871cae25eccbc38d3d483b2916b2bc88503c376863",
-    "tree": null
-   },
-   "expect": {
-    "outcome": "check",
-    "check": {
-     "status": "FAILED",
-     "digest_match": true,
-     "verdict_reproduces": false
-    }
-   }
-  },
-  {
-   "id": "630bab29524424bdea0d4f60aa43fffa57cc93e425350e72971264595f812fea",
-   "family": "check_v0",
-   "sources": [
-    "tests/test_sworn_receipt_v2.py::TestReceiptV0UnderV2::test_a_v0_receipt_is_checked_as_before_whatever_its_certifies_says[v1_sentence]"
-   ],
-   "rules": [],
-   "mode": "receipt_check",
-   "requires": [
-    "manifest"
-   ],
-   "inputs": {
-    "receipt": "233379c3caabe92cc41aa3818eb76310706b6550c8df53c845c565a725c5f886",
+    "receipt": "c3d04e8ea8dbdc25c96d81976767fe0aa232babcc8699ea25874e5ac9b2e8b42",
     "document": "913cb5d94e6ea43ab00705d33886fb07c02ccb75291ed69a02bf60a2926c8fc6",
     "sidecar": null,
     "manifest": "f2691bc34a7df7293db04f871cae25eccbc38d3d483b2916b2bc88503c376863",
@@ -58,10 +31,10 @@
    }
   },
   {
-   "id": "a3b6572ab667c1ae0935c4351ffa57be3c042c9ea52408965e7ce158442c68ee",
+   "id": "a99b574bdd43d690e6f78a7bddb787cbb2b998e597d1b4f5badbcd52224603c7",
    "family": "check_v0",
    "sources": [
-    "tests/test_sworn_receipt_v2.py::TestReceiptV0UnderV2::test_a_v0_receipt_is_checked_as_before_whatever_its_certifies_says[v2_sentence]"
+    "tests/test_sworn_receipt_v2.py::TestReceiptV0UnderV2::test_a_v0_receipt_is_checked_as_before_whatever_its_certifies_says[v1_sentence]"
    ],
    "rules": [],
    "mode": "receipt_check",
@@ -69,7 +42,7 @@
     "manifest"
    ],
    "inputs": {
-    "receipt": "38ae23ef27864ee75470831e6a0a48bdb6a29ecb0a7b7a21a99e44926b96e02f",
+    "receipt": "93c4281c7693aa18b686dc9898a75e263acca0ff1fb1f37ce4bcf38e1c1f925d",
     "document": "913cb5d94e6ea43ab00705d33886fb07c02ccb75291ed69a02bf60a2926c8fc6",
     "sidecar": null,
     "manifest": "f2691bc34a7df7293db04f871cae25eccbc38d3d483b2916b2bc88503c376863",
@@ -146,10 +119,10 @@
    }
   },
   {
-   "id": "f9882c9ffb122c5e15dd138ebb496c0340c830c3bf4c715b261287adb5895d32",
+   "id": "eca720c110fd56868c8157f912c5abbd47465d01d213f12932e7104c2abd9620",
    "family": "check_v0",
    "sources": [
-    "tests/test_sworn_receipt_v2.py::TestReceiptV0UnderV2::test_a_v0_receipt_is_checked_as_before_whatever_its_certifies_says[another]"
+    "tests/test_sworn_receipt_v2.py::TestReceiptV0UnderV2::test_a_v0_receipt_is_checked_as_before_whatever_its_certifies_says[v2_sentence]"
    ],
    "rules": [],
    "mode": "receipt_check",
@@ -157,7 +130,7 @@
     "manifest"
    ],
    "inputs": {
-    "receipt": "d4de9aa8225ae86c8906d1967547d6a5e7fd5d549f9998c723ed8801dbdabd0e",
+    "receipt": "27a00c1d3223a3062646eaf7b25186b32d3d8a80bed2888ae7f82481af2138a1",
     "document": "913cb5d94e6ea43ab00705d33886fb07c02ccb75291ed69a02bf60a2926c8fc6",
     "sidecar": null,
     "manifest": "f2691bc34a7df7293db04f871cae25eccbc38d3d483b2916b2bc88503c376863",
@@ -169,6 +142,33 @@
      "status": "VERIFIED",
      "digest_match": true,
      "verdict_reproduces": true
+    }
+   }
+  },
+  {
+   "id": "edef5a770090d90ee3422503f93156cda0a5c787bb188f02f2b85019cbd52ab4",
+   "family": "check_v0",
+   "sources": [
+    "tests/test_sworn_receipt_v2.py::TestReceiptV0UnderV2::test_a_v0_receipt_with_a_moved_verdict_fails"
+   ],
+   "rules": [],
+   "mode": "receipt_check",
+   "requires": [
+    "manifest"
+   ],
+   "inputs": {
+    "receipt": "bfb66b824a7c43dbe472c2b9a2c7c558b942efe667cc7001da2ac011985f32c0",
+    "document": "913cb5d94e6ea43ab00705d33886fb07c02ccb75291ed69a02bf60a2926c8fc6",
+    "sidecar": null,
+    "manifest": "f2691bc34a7df7293db04f871cae25eccbc38d3d483b2916b2bc88503c376863",
+    "tree": null
+   },
+   "expect": {
+    "outcome": "check",
+    "check": {
+     "status": "FAILED",
+     "digest_match": true,
+     "verdict_reproduces": false
     }
    }
   }

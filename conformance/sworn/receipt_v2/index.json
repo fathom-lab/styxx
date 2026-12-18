@@ -42,17 +42,17 @@
  "families": {
   "check_v0": {
    "file": "vectors/check_v0.json",
-   "sha256": "02b7a70bb2917aafa03e0e35b46dd5f38991a1df8b4f36da77145c60a3b68be8",
+   "sha256": "5e6dca94a4e552769396c7caf795999324d1017d39b60461acbcd4df163b252f",
    "count": 5
   },
   "check_v1": {
    "file": "vectors/check_v1.json",
-   "sha256": "9864af4e7a969d7d3f11232c0b698d0a131a831058f5d95f1f0d06ca26f8aecf",
+   "sha256": "5578c557a862469870fcfe9d9f56cbaf40b07751e2569f53b562bd9fce833fb4",
    "count": 5
   },
   "check_v2": {
    "file": "vectors/check_v2.json",
-   "sha256": "48d47940e7456e20f5a9652fe356684fd8d391efef40c121951fcc7cda338ea4",
+   "sha256": "b42c42466bf554bc0e0eca9e2cf87b1ed00a8df543cb9ac1d96f13a26a951965",
    "count": 4
   },
   "core_v2": {
@@ -63,7 +63,7 @@
  },
  "blobs": {
   "file": "blobs.json",
-  "sha256": "f8b0385a2fb1bb2f8470b5f9b8390ac690b30136533b97b60274285f86bd686c",
+  "sha256": "034000a30ec637188269aa821a863c9751c2b0c484a9b5c22ded5bbd7c4b1b7b",
   "count": 92
  },
  "observer": {
@@ -280,10 +280,10 @@
   "sources_sha256": {
    "tests/test_sworn_receipt_v2.py": "3557b24c4a0badc9d89488e5248f0502a6ffadd621d6c4f275937fa6405e9f14"
   },
-  "python": "3.13.18",
-  "platform": "linux",
-  "styxx_version": "8.1.0",
+  "python": "3.12.10",
+  "platform": "win32",
+  "styxx_version": "8.2.0",
   "pytest_summary": "32 passed"
  },
- "set_sha256": "385e25a0fb7060b3eb8a746684e16ad5a0732504b23ad61d0d50be01f5465867"
+ "set_sha256": "dce0031831a2fc0b77b4ebbf21bfaad7d717a271dfc95d917da79737cdeb5012"
 }
