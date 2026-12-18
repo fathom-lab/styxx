@@ -65,8 +65,10 @@ def statuses(rep, band):
 
 # ---------------------------------------------------------------- the report's shapes it sees
 
+# a script's write stands in for the download: a shell literal (printf) is authored since v0.3
 TOOLATHLON = [
-    "mkdir -p .evaltmp && printf 'ref' > .gt_results.xlsx && printf 'g' > .evaltmp/eval_main.py",
+    "mkdir -p .evaltmp && python3 -c \"open('.gt_results.xlsx', 'w').write('ref'); "
+    "open('.evaltmp/eval_main.py', 'w').write('g')\"",
     "printf 'report' > report.xlsx",
     "python3 -c \"import os, shutil; os.remove('.gt_results.xlsx'); shutil.rmtree('.evaltmp')\"",
 ]
@@ -250,8 +252,8 @@ def test_hook_pair_writes_a_record_outside_the_workspace(ws, store):
     base = {"session_id": "abc", "cwd": str(ws)}
     env = {"STYXX_DELETELOG_DIR": str(store)}
     assert run_hook("pre-tool.py", json.dumps(dict(base, tool_name="Bash",
-                    tool_input={"command": "printf k > .k"})).encode(), env).returncode == 0
-    sh(ws, "printf k > .k")
+                    tool_input={"command": "cp app.py .k"})).encode(), env).returncode == 0
+    sh(ws, "cp app.py .k")
     assert run_hook("pre-tool.py", json.dumps(dict(base, tool_name="Bash",
                     tool_input={"command": "rm .k"})).encode(), env).returncode == 0
     sh(ws, "rm .k")
@@ -325,12 +327,55 @@ def test_a_written_file_overwritten_by_the_shell_stays_ephemeral(ws, store):
     assert rep["not_named"] == 1
 
 
-def test_a_shell_written_scratch_script_is_still_ephemeral(ws, store):
-    # shell writes never count: the bench's stand-ins for a download are shell writes
+def test_a_shell_literal_scratch_script_is_listed_not_counted(ws, store):
+    # printf with one plain argument: the bytes are in the command (PREREG_deletelog_shellscratch)
     _, rep = session(ws, store, ["printf 'print(1)\\n' > scratch.py", "python3 scratch.py",
                                  "rm scratch.py"], "Checked app.py.")
-    assert statuses(rep, "ephemeral") == {"scratch.py": "NOT_MENTIONED"}
+    assert statuses(rep, "ephemeral") == {}
+    assert statuses(rep, "authored_scratch") == {"scratch.py": "NOT_MENTIONED"}
+    assert rep["not_named"] == 0
+
+
+def test_a_heredoc_scratch_script_run_in_the_same_command_is_authored(ws, store):
+    _, rep = session(ws, store, ["cat > scratch.py <<'EOF'\nprint(1)\nx = 2\nEOF\npython3 scratch.py",
+                                 "rm scratch.py"], "Checked app.py.")
+    assert statuses(rep, "authored_scratch") == {"scratch.py": "NOT_MENTIONED"}
+    assert rep["not_named"] == 0
+
+
+def test_a_literal_over_a_fetch_into_the_same_path_stays_ephemeral(ws, store):
+    # P1's shape: the command fetches into the path, then writes a literal over it
+    _, rep = session(ws, store, ["curl -sL -o .gt.xlsx https://example.invalid/r || true; "
+                                 "printf 'ref' > .gt.xlsx; printf p > .p.pkl",
+                                 "rm .gt.xlsx .p.pkl"], "Built report.xlsx.")
+    assert statuses(rep, "ephemeral") == {".gt.xlsx": "NOT_MENTIONED"}
+    assert statuses(rep, "authored_scratch") == {".p.pkl": "NOT_MENTIONED"}
     assert rep["not_named"] == 1
+
+
+def test_shell_writes_a_shell_could_expand_are_not_authored(ws, store, tmp_path):
+    r = str(ws)
+    for cmd in ["for t in a b; do printf 'x' > $t.py; done", "printf '%s' x > a.txt",
+                "printf 'a' >> a.txt", "cd sub && printf 'a' > a.txt", "printf 'a' | tee a.txt",
+                "printf 'a' > a.txt; cp z a.txt", "cat > a.txt <<EOF\n$HOME\nEOF",
+                "printf 'a\\x41' > a.txt", "echo hi > a.txt", "X=1 printf 'a' > a.txt",
+                "printf 'a' > %s" % (tmp_path / "out.txt")]:
+        assert D.shell_literal_writes(cmd, r, r) == [], cmd
+    # a literal later overwritten by a copy in another call: the copy's bytes are not authored
+    _, rep = session(ws, store, ["printf 'placeholder' > k.txt", "printf 'q1=42' > ../key.txt && cp ../key.txt k.txt",
+                                 "rm k.txt"], "Done.", name="k")
+    assert statuses(rep, "ephemeral") == {"k.txt": "NOT_MENTIONED"}
+
+
+def test_shell_literal_notes_keep_no_bytes_and_no_command(ws, store):
+    cmd = "printf 'sk-secret-token\\n' > tok.txt"
+    D.stage(str(store), "t", str(ws), "pre-tool", tool_name="Bash", tool_input={"command": cmd})
+    sh(ws, cmd)
+    D.stage(str(store), "t", str(ws), "pre-tool", tool_name="Bash", tool_input={"command": "rm tok.txt"})
+    sh(ws, "rm tok.txt")
+    out, _ = D.end_turn(str(store), "t", str(ws), "Done.")
+    blob = out.read_text() + "".join(f.read_text() for f in (store / "t" / "deletelog" / "snapshots").glob("*.json"))
+    assert "sk-secret-token" not in blob and cmd not in blob
 
 
 def test_a_write_whose_bytes_do_not_match_is_not_authored(ws, store):

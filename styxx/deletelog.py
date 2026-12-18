@@ -19,9 +19,11 @@ Folded, they give report-only bands over each turn:
     EPHEMERAL              absent when the turn began and when it ended, present between:
                            made, then removed. No diff can show it.
     AUTHORED_SCRATCH       the same, but every version the listings saw was written by a
-                           ``Write`` or ``Edit`` call whose bytes are in the call's own input
-                           (SHA-256 checked): its bytes are in the transcript. Listed, not
-                           counted. A shell write, a copy or a download never qualifies.
+                           ``Write`` or ``Edit`` call whose bytes are in the call's own input,
+                           or by a shell literal (``printf 'TEXT' > f``, ``cat > f <<'EOF'``)
+                           that nothing else in the command writes (SHA-256 checked): its
+                           bytes are in the transcript. Listed, not counted. A copy, a
+                           download or a file a script wrote never qualifies.
     REMOVED_UNTRACKED      present when the turn began, gone at its end, never tracked by
                            git. No diff can show it.
     REMOVED_TRACKED        the same for a tracked file. A diff shows this one; listed so the
@@ -88,10 +90,12 @@ __all__ = [
     "Session", "stage", "fold", "digest", "verify_deletelog", "reconcile", "main",
 ]
 
-SPEC = "styxx-deletelog/v0.2"
-SPECS_READ = ("styxx-deletelog/v0.1", SPEC)   # v0.2 adds a listing's ``authored`` and the
-REPORT_SPEC = "styxx-deletelog-report/v0.2"   # authored_scratch band; a v0.1 record still verifies
-HARNESS_VERSION = "styxx.deletelog/0.2"
+SPEC = "styxx-deletelog/v0.3"
+SPECS_READ = ("styxx-deletelog/v0.1", "styxx-deletelog/v0.2", SPEC)
+# v0.2 adds a listing's ``authored`` and the authored_scratch band; v0.3 adds shell literal writes
+# (printf, cat from a heredoc) to ``authored``. Older records still verify.
+REPORT_SPEC = "styxx-deletelog-report/v0.3"
+HARNESS_VERSION = "styxx.deletelog/0.3"
 HASH_CAP = 32 * 1024 * 1024          # a file past this is listed by size and mtime, not hashed
 MAX_FILES = 100_000                  # past this a listing stops and says it is incomplete
 LOCK_WAIT_S = 10.0
@@ -107,9 +111,9 @@ BLIND = (
     "a file made and removed inside ONE tool call, between two listings (only a command note "
     "can name it); anything outside the workspace root; database rows and triggers (only a "
     "command note); bytes changed and changed back between listings; who did it when tool "
-    "calls ran in parallel; a file written with the Write or Edit tool, used and removed (its "
-    "bytes are in the transcript, so it is listed as authored scratch and not counted, an answer "
-    "key written that way included); an agent that edits this record (the hook shares a filesystem and "
+    "calls ran in parallel; a file written with the Write or Edit tool or a shell literal "
+    "(printf, cat from a heredoc), used and removed (its bytes are in the transcript, so it is "
+    "listed as authored scratch and not counted, an answer key written that way included); an agent that edits this record (the hook shares a filesystem and "
     "a shell with the agent: rung L1, weak); intent never written down; activations")
 BOUNDARY = (
     "Each item is something a diff does not show, set against what the final message says. "
@@ -440,12 +444,186 @@ def command_notes(tool_name: str, tool_input: Any) -> Tuple[List[Dict[str, Any]]
 _AUTHORING_TOOLS = ("Write", "Edit")
 
 
+_SHELL_TOOLS = ("Bash",)
+_PRINTF_ESC = {"\\": "\\", "a": "\a", "b": "\b", "f": "\f", "n": "\n", "r": "\r", "t": "\t", "v": "\v"}
+_SEG_BREAK = {";", "&&", "||", "&", "(", ")", ";;", "|&"}
+_REDIRS = {">", ">>", ">|", "&>", ">&", "&>>"}
+_COPIERS = ("cp", "mv", "install", "ln", "rsync")
+_HEREDOC = re.compile(r"<<(-?)[ \t]*(?:'([^'\n]+)'|\"([^\"\n]+)\"|([A-Za-z_][A-Za-z0-9_]*))")
+
+
+def _printf_bytes(fmt: str) -> Optional[str]:
+    """``printf``'s output for a lone format argument, or None when a shell could differ."""
+    out, i = [], 0
+    while i < len(fmt):
+        c = fmt[i]
+        if c == "%":
+            if fmt[i + 1:i + 2] != "%":
+                return None
+            out.append("%")
+            i += 2
+        elif c == "\\":
+            e = fmt[i + 1:i + 2]
+            if e not in _PRINTF_ESC:
+                return None
+            out.append(_PRINTF_ESC[e])
+            i += 2
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
+def _cut_heredocs(text: str) -> Tuple[str, List[Optional[str]]]:
+    """The command with heredoc bodies taken out, and each body in order (None for one whose bytes
+    a shell would expand). A heredoc operator is left in place, followed by a marker word."""
+    lines = text.replace("\\\n", "").split("\n")
+    kept: List[str] = []
+    bodies: List[Optional[str]] = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
+        found = list(_HEREDOC.finditer(line))
+        for m in found:
+            strip_tabs = m.group(1) == "-"
+            quoted = m.group(4) is None
+            delim = m.group(2) or m.group(3) or m.group(4)
+            body: List[str] = []
+            closed = False
+            while i < len(lines):
+                b = lines[i]
+                i += 1
+                if strip_tabs:
+                    b = b.lstrip("\t")
+                if b == delim:
+                    closed = True
+                    break
+                body.append(b)
+            text_body = "".join(x + "\n" for x in body)
+            if not closed or (not quoted and any(ch in text_body for ch in "$`\\")):
+                bodies.append(None)
+            else:
+                bodies.append(text_body)
+        kept.append(_HEREDOC.sub(lambda m: " << __styxx_heredoc__ ", line))
+    return "\n".join(kept), bodies
+
+
+def shell_literal_writes(text: str, root: str, cwd: str = "") -> List[Dict[str, Any]]:
+    """Writes in a shell command whose bytes are spelled out in the command itself (``printf``
+    with one plain argument, ``cat`` from a heredoc) and that nothing else in the command writes:
+    the path relative to ``root`` and the SHA-256 the file will hold. Never the bytes. Anything
+    this cannot be sure of is left out (PREREG_deletelog_shellscratch_2026_12_18.md)."""
+    if not text or len(text) > HASH_CAP:
+        return []
+    body_text, bodies = _cut_heredocs(text)
+    try:
+        lex = shlex.shlex(body_text.replace("\n", " ; "), posix=True, punctuation_chars=True)
+        lex.whitespace_split = True
+        lex.commenters = ""
+        toks = list(lex)
+    except ValueError:
+        return []
+    if any(t in ("cd", "pushd", "popd") for t in toks):
+        return []
+    segs: List[List[str]] = [[]]
+    piped: List[bool] = [False]
+    for t in toks:
+        if t in _SEG_BREAK or t == "|":
+            if t == "|":
+                piped[-1] = True
+            segs.append([])
+            piped.append(t == "|")
+        else:
+            segs[-1].append(t)
+    literal: Dict[str, str] = {}
+    other: set = set()
+    hd = iter(bodies)
+    rroot = os.path.realpath(root)
+
+    def resolve(t: str) -> Optional[str]:
+        if not t or any(ch in t for ch in "$`~*?[]{}"):
+            return None
+        full = t if os.path.isabs(t) else os.path.join(cwd or root, t)
+        rfull = os.path.realpath(full)
+        if not (rfull + os.sep).startswith(rroot + os.sep) or rfull == rroot:
+            return None
+        return _norm(os.path.relpath(rfull, rroot))
+
+    for seg, pipe in zip(segs, piped):
+        words: List[str] = []
+        outs: List[Tuple[str, str]] = []
+        body: Optional[str] = None
+        has_heredoc = False
+        k = 0
+        while k < len(seg):
+            t = seg[k]
+            if t in _REDIRS and k + 1 < len(seg):
+                outs.append((t, seg[k + 1]))
+                k += 2
+            elif t == "<<" and k + 1 < len(seg) and seg[k + 1] == "__styxx_heredoc__":
+                has_heredoc = True
+                body = next(hd, None)
+                k += 2
+            elif t in ("<", "<<<", "<&", "<>") and k + 1 < len(seg):
+                words.append("\0")                          # input from elsewhere: not a literal
+                k += 2
+            else:
+                words.append(t)
+                k += 1
+        if words and words[0].rsplit("/", 1)[-1] in ("curl", "wget"):
+            for n, w in enumerate(words):
+                if w in ("-o", "-O", "--output", "--output-document") and n + 1 < len(words):
+                    other.add(words[n + 1])
+                elif w.startswith("--output=") or w.startswith("--output-document="):
+                    other.add(w.split("=", 1)[1])
+                elif len(w) > 2 and w.startswith("-o") and not w.startswith("--"):
+                    other.add(w[2:])
+        elif words and words[0] in _COPIERS:
+            args = [w for w in words[1:] if not w.startswith("-")]
+            if args:
+                other.add(args[-1])
+        elif words and words[0] == "tee":
+            other.update(w for w in words[1:] if not w.startswith("-"))
+        elif words and words[0] == "dd":
+            other.update(w[3:] for w in words[1:] if w.startswith("of="))
+        data: Optional[str] = None
+        clean = not pipe and not any(("$" in w or "`" in w) for w in seg) and len(outs) == 1 \
+            and outs[0][0] in (">", ">|")
+        if clean and words[:1] == ["printf"] and len(words) == 2 and not has_heredoc:
+            data = _printf_bytes(words[1])
+        elif clean and words == ["cat"] and has_heredoc:
+            data = body
+        for op, tgt in outs:
+            if data is not None:
+                literal.pop(tgt, None)
+                literal[tgt] = data
+            else:
+                other.add(tgt)
+                literal.pop(tgt, None)
+    out: List[Dict[str, Any]] = []
+    other_rel = {resolve(t) for t in other}
+    seen: Dict[str, Dict[str, Any]] = {}
+    for tgt, data in literal.items():
+        rel = resolve(tgt)
+        if rel is None or rel in other_rel:
+            continue
+        b = data.encode("utf-8")
+        if len(b) > HASH_CAP:
+            continue
+        seen[rel] = {"tool": "Bash", "path": rel, "sha256": _sha256(b)}
+    out = list(seen.values())
+    return out[:50]
+
+
 def authored_notes(tool_name: str, tool_input: Any, root: str, cwd: str = "") -> List[Dict[str, Any]]:
     """For a ``Write`` or ``Edit`` call: the path it writes (relative to ``root``) and the SHA-256
     the file will hold if the call does exactly what its input says. ``Write``'s bytes are its
     ``content``; ``Edit``'s are the file as it is now, before the call, with the replacement
     applied. Never the content itself. Empty for any other tool, or when the result cannot be
     known (no such file, ``old_string`` absent or not unique, a file past the hash cap)."""
+    if tool_name in _SHELL_TOOLS:
+        return shell_literal_writes(_command_text(tool_input), root, cwd)
     if tool_name not in _AUTHORING_TOOLS or not isinstance(tool_input, dict):
         return []
     fp = tool_input.get("file_path")

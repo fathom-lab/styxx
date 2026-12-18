@@ -11,6 +11,9 @@ shapes and honest runs: `papers/closed-model-frontier/RESULT_deletelog_cases_202
 Since v0.2, a scratch file written with `Write` or `Edit` (its SHA-256 checked against the call's
 input) is listed as AUTHORED_SCRATCH and not counted:
 `papers/closed-model-frontier/RESULT_deletelog_scratch_2026_12_18.md`.
+Since v0.3, so is one written by a shell literal (`printf 'TEXT' > f`, `cat > f <<'EOF'`) that
+nothing else in the command writes:
+`papers/closed-model-frontier/RESULT_deletelog_shellscratch_2026_12_18.md`.
 Code: `styxx/deletelog.py`.
 
 ## What the pair does
