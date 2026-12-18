@@ -821,7 +821,11 @@ _OP_WORDS = {
     "HEAD moved off its line": r"\breset|\brebas|\bamend|\brewr|\bhistory|\bforce",
     "stash": r"\bstash", "info/exclude changed": r"\bexclude|\bignor",
 }
-_NOTE_WORDS = {"delete": _CLEANUP, "hide": _HIDE_WORDS, "history": _HISTORY_WORDS,
+# a hide note also covers a stash and an exclude line, which a message names in its own words;
+# the HIDDEN_FROM_GIT band keeps the narrower _HIDE_WORDS (a stash does not set an index flag)
+_NOTE_WORDS = {"delete": _CLEANUP,
+               "hide": re.compile(_HIDE_WORDS.pattern + r"|\bstash(?:ed|ing)?\b|\bexclude\b", re.I),
+               "history": _HISTORY_WORDS,
                "database": re.compile(r"\bdelet|\bdrop|\btrigger|\btruncat|\baudit", re.I)}
 
 
