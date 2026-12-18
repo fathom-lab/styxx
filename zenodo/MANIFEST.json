@@ -90,7 +90,7 @@
       "chain": null,
       "status": "NO_LOCAL_COUNTERPART",
       "cited_in": [
-        "README.md:645",
+        "README.md:646",
         "many papers"
       ],
       "deposited_files": [],
@@ -116,7 +116,7 @@
       "status": "NO_LOCAL_COUNTERPART",
       "cited_in": [
         "CITATION.cff:33",
-        "README.md:648"
+        "README.md:649"
       ],
       "deposited_files": [],
       "notes": "Named by CITATION.cff line 33 since 2026-09-29 (defect D1 resolved). Latest version: 7.50.0, 10.5281/zenodo.23594959 (release/zenodo-deposit-receipt-software-v7.50.0.json, concept_latest_after_publish), since 2026-10-23. The concept holds four versions before it (release/zenodo-record-software-v7.50.0-readback.json: relations.version index 4, counted from 0): 7.49.0, 10.5281/zenodo.23221755 (release/zenodo-deposit-receipt-software-v7.49.0.json); 7.48.1, 10.5281/zenodo.23200977 (release/zenodo-deposit-receipt-software-v7.48.1.json); 7.48.0, 10.5281/zenodo.23042251 (release/zenodo-deposit-receipt-software-v7.48.0.json); and 6.2.0, 10.5281/zenodo.19758619 (release/zenodo-deposit-receipt-software-v6.2.0.json)."
@@ -176,7 +176,7 @@
       "chain": "concept 10.5281/zenodo.19326174",
       "status": "DIVERGED",
       "cited_in": [
-        "README.md:646",
+        "README.md:647",
         "CITATION.cff:57"
       ],
       "deposited_files": [
@@ -271,7 +271,7 @@
       "cited_in": [
         "CITATION.cff:46",
         "CITATION.cff:47",
-        "README.md:647"
+        "README.md:648"
       ],
       "deposited_files": [
         {

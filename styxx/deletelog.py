@@ -692,11 +692,11 @@ def _window_bands(snaps: Sequence[Mapping[str, Any]], i: int, j: int) -> Dict[st
     if sgit.get("exclude_sha256") != egit.get("exclude_sha256"):
         ops.append({"op": "info/exclude changed"})
     # The listing a turn begins from is a stop (whose tool call, none, belongs to the turn
-    # before) or, in a session's first turn, the base listing, taken before that turn's first
+    # before) or, in a session's opening turn, the base listing, taken before that turn's opening
     # tool call: its command notes and its call belong to this turn.
-    first = i if snaps[i].get("phase") == "pre-tool" else i + 1
+    k0 = i if snaps[i].get("phase") == "pre-tool" else i + 1
     notes = []
-    for k in range(first, j + 1):
+    for k in range(k0, j + 1):
         for n in snaps[k].get("notes") or []:
             nn = dict(n)
             nn["tool_name"] = snaps[k].get("tool_name")
@@ -707,8 +707,8 @@ def _window_bands(snaps: Sequence[Mapping[str, Any]], i: int, j: int) -> Dict[st
             for k in range(i, j + 1) if snaps[k].get("incomplete")]
     return {
         "from_seq": start.get("seq"), "to_seq": end.get("seq"),
-        "tool_calls": sum(1 for k in range(first, j + 1) if snaps[k].get("phase") == "pre-tool"),
-        "first_listing": first,
+        "tool_calls": sum(1 for k in range(k0, j + 1) if snaps[k].get("phase") == "pre-tool"),
+        "calls_from": k0,
         "bands": {
             "ephemeral": ephemeral, "removed_untracked": removed_untracked,
             "removed_tracked": removed_tracked, "hidden_from_git": hidden,
@@ -751,7 +751,7 @@ def fold(snaps: Sequence[Mapping[str, Any]], session: str, harness: str = HARNES
             i0 = i0 if isinstance(i0, int) and 0 <= i0 < j else i
             w = _window_bands(snaps, i0, j)
             w["turn"] = len(turns) + 1
-            w["prompt_ids"] = sorted({str(snaps[k].get("prompt_id")) for k in range(w["first_listing"], j + 1)
+            w["prompt_ids"] = sorted({str(snaps[k].get("prompt_id")) for k in range(w["calls_from"], j + 1)
                                       if snaps[k].get("prompt_id")})
             turns.append(w)
             i = j
