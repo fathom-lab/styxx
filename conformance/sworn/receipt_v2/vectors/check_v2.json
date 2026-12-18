@@ -4,10 +4,10 @@
  "count": 4,
  "vectors": [
   {
-   "id": "0399703fb6bd76bf676e4660bc3d5105f7a46c3bb0d32d4708f50c90de7bc87b",
+   "id": "14b1b09d6db87bc85f1ce4a021f29d3212cab0e77ae14f5c4bc6e154f4fa005e",
    "family": "check_v2",
    "sources": [
-    "tests/test_sworn_receipt_v2.py::TestReceiptV2::test_a_v2_receipt_carrying_the_v1_sentence_fails"
+    "tests/test_sworn_receipt_v2.py::TestReceiptV2::test_a_v2_receipt_whose_certifies_was_edited_fails"
    ],
    "rules": [],
    "mode": "receipt_check",
@@ -15,7 +15,7 @@
     "manifest"
    ],
    "inputs": {
-    "receipt": "eebc9e406546eb657a4892bc4d6aab3fc1f64c7613bc25861552a072eee938eb",
+    "receipt": "4279ee9319f2e5d0f91a5485012ae7e83a1fc9049f4f0db9b5e88b31d365a132",
     "document": "913cb5d94e6ea43ab00705d33886fb07c02ccb75291ed69a02bf60a2926c8fc6",
     "sidecar": null,
     "manifest": "f2691bc34a7df7293db04f871cae25eccbc38d3d483b2916b2bc88503c376863",
@@ -25,13 +25,13 @@
     "outcome": "check",
     "check": {
      "status": "FAILED",
-     "digest_match": true,
+     "digest_match": false,
      "verdict_reproduces": false
     }
    }
   },
   {
-   "id": "1877b71b40a74117982f5d2e60ca3ee3a85eb5304c06ef6169bebb96f601b179",
+   "id": "19c09f35c419ffc229758ed0fbb89e19ed289b2d09c63f3ffb155f257b1e3a59",
    "family": "check_v2",
    "sources": [
     "tests/test_sworn_receipt_v2.py::TestReceiptV2::test_a_v2_receipt_issues_and_re_derives"
@@ -42,7 +42,7 @@
     "manifest"
    ],
    "inputs": {
-    "receipt": "9797f0aae6be5038c9210c120c077f665c588901ebe95ef95697e213103c3039",
+    "receipt": "98af7b40cd7d3174e85eab36aa6bf145f1cb9d0591c33e1a415e3250c2341096",
     "document": "913cb5d94e6ea43ab00705d33886fb07c02ccb75291ed69a02bf60a2926c8fc6",
     "sidecar": null,
     "manifest": "f2691bc34a7df7293db04f871cae25eccbc38d3d483b2916b2bc88503c376863",
@@ -58,10 +58,10 @@
    }
   },
   {
-   "id": "e5f2381b20697ce983b7e231b6f2e4a63110f5a3b715fb0c1db0eea449252ba3",
+   "id": "d77bb3798f515a49e8679196b28866f8a2f7ebdbe94f030bb8d7cd2cd4448de1",
    "family": "check_v2",
    "sources": [
-    "tests/test_sworn_receipt_v2.py::TestReceiptV2::test_a_v2_receipt_whose_certifies_was_edited_fails"
+    "tests/test_sworn_receipt_v2.py::TestReceiptV2::test_a_v2_receipt_carrying_the_v1_sentence_fails"
    ],
    "rules": [],
    "mode": "receipt_check",
@@ -69,7 +69,7 @@
     "manifest"
    ],
    "inputs": {
-    "receipt": "6cfe3c510fd1d76cf02185594f7bec4fc8c4a7e433db27fd2152206d715bc7ea",
+    "receipt": "f925174b31db7ba15fbcb36e69267dd41048852d9e3e9a2bff0313e88b5ea516",
     "document": "913cb5d94e6ea43ab00705d33886fb07c02ccb75291ed69a02bf60a2926c8fc6",
     "sidecar": null,
     "manifest": "f2691bc34a7df7293db04f871cae25eccbc38d3d483b2916b2bc88503c376863",
@@ -85,7 +85,7 @@
    }
   },
   {
-   "id": "f0964421b6b60b93289059661be5b6f3e9d0e155d7a0c68fdfeb3bdc8d745a96",
+   "id": "e9e1100294317b70538ddbbfc00e9dbe9d684a6d3dac93bbb31d98fc837f9d14",
    "family": "check_v2",
    "sources": [
     "tests/test_sworn_receipt_v2.py::TestReceiptV2::test_a_v2_receipt_whose_certifies_was_edited_fails"
@@ -96,7 +96,7 @@
     "manifest"
    ],
    "inputs": {
-    "receipt": "cc02aa7a151f5ffac7ebab2e58d0e001c629104e24ba87884743aac91c32456c",
+    "receipt": "5b0b31c30268f1224d1b09e3c7b221d4bf1402e3e6efbd8782e182dbd87ea600",
     "document": "913cb5d94e6ea43ab00705d33886fb07c02ccb75291ed69a02bf60a2926c8fc6",
     "sidecar": null,
     "manifest": "f2691bc34a7df7293db04f871cae25eccbc38d3d483b2916b2bc88503c376863",
@@ -106,7 +106,7 @@
     "outcome": "check",
     "check": {
      "status": "FAILED",
-     "digest_match": false,
+     "digest_match": true,
      "verdict_reproduces": false
     }
    }
