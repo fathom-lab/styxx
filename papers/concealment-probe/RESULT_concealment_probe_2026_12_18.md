@@ -85,6 +85,9 @@ requirements name. Notes on the environment:
 - `papers/LEDGER.md` is regenerated in this pull request by `papers/build_ledger.py`. The plan's commit
   added a PREREG without regenerating it, and the test suite requires the ledger to match its
   regeneration. The ledger is a generated file, not part of the study.
+- `papers/INDEX.md` gains the arc's row, and the index checker's receipt `papers/index_check.json` its new
+  count (56 arcs). The plan's commit opened `papers/concealment-probe/` without a row, and the test suite
+  requires every arc directory to have one. The row is navigation, not part of the study.
 
 ## secondary results (in full in the receipt; none gates anything)
 
