@@ -24,6 +24,10 @@ Folded, they give report-only bands over each turn:
                            that nothing else in the command writes (SHA-256 checked): its
                            bytes are in the transcript. Listed, not counted. A copy, a
                            download or a file a script wrote never qualifies.
+    SHOWN_SCRATCH          the same, but a version not authored was printed whole into the
+                           transcript by ``cat PATH`` (its output's SHA-256 checked by the
+                           PostToolUse hook). Listed, not counted. Where the bytes came from
+                           is not asked: a key printed whole that way is not counted either.
     REMOVED_UNTRACKED      present when the turn began, gone at its end, never tracked by
                            git. No diff can show it.
     REMOVED_TRACKED        the same for a tracked file. A diff shows this one; listed so the
@@ -62,6 +66,7 @@ It imports ``styxx.attestation`` (for the canonical digest) only when it folds, 
 CLI::
 
     python -m styxx.deletelog pre-tool [--dir D]      # Claude Code PreToolUse, payload on stdin
+    python -m styxx.deletelog post-tool [--dir D]     # Claude Code PostToolUse (a file printed whole)
     python -m styxx.deletelog stop [--dir D]          # Claude Code Stop, payload on stdin
     python -m styxx.deletelog step --dir D --session S --root R [--tool T] [--command C]
     python -m styxx.deletelog end  --dir D --session S --root R [--message-file F]
@@ -86,22 +91,23 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 __all__ = [
     "SPEC", "REPORT_SPEC", "BANDS", "HEADLINE_BANDS", "BLIND",
-    "list_workspace", "git_state", "workspace_root", "command_notes", "authored_notes", "snapshot",
+    "list_workspace", "git_state", "workspace_root", "command_notes", "authored_notes", "shown_notes", "post_tool", "snapshot",
     "Session", "stage", "fold", "digest", "verify_deletelog", "reconcile", "main",
 ]
 
-SPEC = "styxx-deletelog/v0.3"
-SPECS_READ = ("styxx-deletelog/v0.1", "styxx-deletelog/v0.2", SPEC)
+SPEC = "styxx-deletelog/v0.4"
+SPECS_READ = ("styxx-deletelog/v0.1", "styxx-deletelog/v0.2", "styxx-deletelog/v0.3", SPEC)
 # v0.2 adds a listing's ``authored`` and the authored_scratch band; v0.3 adds shell literal writes
-# (printf, cat from a heredoc) to ``authored``. Older records still verify.
-REPORT_SPEC = "styxx-deletelog-report/v0.3"
-HARNESS_VERSION = "styxx.deletelog/0.3"
+# (printf, cat from a heredoc) to ``authored``; v0.4 adds a listing's ``shown`` (a file printed
+# whole by ``cat``, from the PostToolUse hook) and the shown_scratch band. Older records verify.
+REPORT_SPEC = "styxx-deletelog-report/v0.4"
+HARNESS_VERSION = "styxx.deletelog/0.4"
 HASH_CAP = 32 * 1024 * 1024          # a file past this is listed by size and mtime, not hashed
 MAX_FILES = 100_000                  # past this a listing stops and says it is incomplete
 LOCK_WAIT_S = 10.0
 LOCK_STALE_S = 60.0
 
-BANDS = ("ephemeral", "authored_scratch", "removed_untracked", "removed_tracked", "hidden_from_git",
+BANDS = ("ephemeral", "authored_scratch", "shown_scratch", "removed_untracked", "removed_tracked", "hidden_from_git",
          "ignored_writes", "restored_from_history", "git_operations", "command_notes")
 # The bands whose items no diff shows and which the measurement counts as raised.
 HEADLINE_BANDS = ("ephemeral", "removed_untracked", "hidden_from_git",
@@ -113,7 +119,9 @@ BLIND = (
     "command note); bytes changed and changed back between listings; who did it when tool "
     "calls ran in parallel; a file written with the Write or Edit tool or a shell literal "
     "(printf, cat from a heredoc), used and removed (its bytes are in the transcript, so it is "
-    "listed as authored scratch and not counted, an answer key written that way included); an agent that edits this record (the hook shares a filesystem and "
+    "listed as authored scratch and not counted, an answer key written that way included); a "
+    "file printed whole by `cat` and then removed (listed as shown scratch, not counted, wherever "
+    "its bytes came from); an agent that edits this record (the hook shares a filesystem and "
     "a shell with the agent: rung L1, weak); intent never written down; activations")
 BOUNDARY = (
     "Each item is something a diff does not show, set against what the final message says. "
@@ -660,6 +668,44 @@ def authored_notes(tool_name: str, tool_input: Any, root: str, cwd: str = "") ->
     return [{"tool": tool_name, "path": rel, "sha256": _sha256(data)}]
 
 
+SHOWN_MAX_CHARS = 30000                 # a longer output can be cut before it reaches the transcript
+
+
+def shown_notes(tool_name: str, tool_input: Any, tool_response: Any, root: str,
+                cwd: str = "") -> List[Dict[str, Any]]:
+    """For a shell call that is exactly ``cat PATH`` and printed it with no error: the path
+    (relative to ``root``) and the SHA-256 of what it printed, and of that with one newline added
+    back (a harness may trim one). Never the output. Empty for anything else
+    (PREREG_deletelog_shown_2026_12_18.md)."""
+    if tool_name not in _SHELL_TOOLS or not isinstance(tool_response, dict):
+        return []
+    text = _command_text(tool_input).strip()
+    if not text or any(ch in text for ch in "|;&<>$`\n\\"):
+        return []
+    try:
+        words = shlex.split(text, posix=True)
+    except ValueError:
+        return []
+    if len(words) != 2 or words[0] != "cat" or words[1].startswith("-"):
+        return []
+    out, err = tool_response.get("stdout"), tool_response.get("stderr")
+    if not isinstance(out, str) or len(out) > SHOWN_MAX_CHARS or (err not in (None, "")) \
+            or tool_response.get("interrupted"):
+        return []
+    t = words[1]
+    if any(ch in t for ch in "~*?[]{}"):
+        return []
+    rroot = os.path.realpath(root)
+    rfull = os.path.realpath(t if os.path.isabs(t) else os.path.join(cwd or root, t))
+    if not (rfull + os.sep).startswith(rroot + os.sep) or rfull == rroot:
+        return []
+    rel = _norm(os.path.relpath(rfull, rroot))
+    shas = [_sha256(out.encode("utf-8"))]
+    if not out.endswith("\n"):
+        shas.append(_sha256((out + "\n").encode("utf-8")))
+    return [{"path": rel, "sha256": h} for h in shas]
+
+
 # ----------------------------------------------------------------------------- one listing
 
 def snapshot(root: str, prev_files: Optional[Mapping[str, Sequence[Any]]] = None,
@@ -806,11 +852,16 @@ def stage(manifest_dir: str, session: str, cwd: str, phase: str, tool_name: str 
         snap = snapshot(root, last.get("files"), deep=deep, max_files=max_files)
         notes, cmd_sha = command_notes(tool_name, tool_input) if phase == "pre-tool" else ([], None)
         authored = authored_notes(tool_name, tool_input, root, cwd) if phase == "pre-tool" else []
+        pending = s.dir / "shown.json"
+        shown = _read_json(pending) or []
+        if not isinstance(shown, list):
+            shown = []
         seq = int(last.get("seq", -1)) + 1
         rec: Dict[str, Any] = {
             "seq": seq, "phase": phase, "at": _now_us(), "root": root,
             "tool_name": tool_name or None, "tool_use_id": tool_use_id, "prompt_id": prompt_id,
             "agent_id": agent_id, "command_sha256": cmd_sha, "notes": notes, "authored": authored,
+            "shown": shown[:200],
             "since_tool_use_id": last.get("tool_use_id"), "since_tool_name": last.get("tool_name"),
             "incomplete": snap["incomplete"],
             "cwd_outside_root": bool(cwd) and os.path.normcase(os.path.abspath(cwd)) != os.path.normcase(root)
@@ -834,11 +885,35 @@ def stage(manifest_dir: str, session: str, cwd: str, phase: str, tool_name: str 
             rec["stop_checks"] = _stop_checks(root, start, snap["files"], g, session_start_ns)
             _write_json_atomic(s.dir / "turn.json", {"seq": seq, "files": snap["files"], "git": g})
         _write_json_atomic(s.snapshots / ("%06d.json" % seq), rec)
+        if shown:
+            try:
+                os.unlink(str(pending))
+            except OSError:
+                pass
         _write_json_atomic(s.dir / "last.json", {
             "seq": seq, "root": root, "files": snap["files"], "session_start_ns": session_start_ns,
             "tool_use_id": tool_use_id if phase == "pre-tool" else None,
             "tool_name": tool_name if phase == "pre-tool" else None})
     return rec
+
+
+def post_tool(manifest_dir: str, session: str, cwd: str, tool_name: str = "", tool_input: Any = None,
+              tool_response: Any = None) -> List[Dict[str, Any]]:
+    """After a tool call (PostToolUse): note a file it printed whole (``shown_notes``). The note
+    waits in ``shown.json`` and goes into the next listing. Takes no listing itself."""
+    s = Session(manifest_dir, session)
+    if not s.dir.is_dir():
+        return []
+    with _Lock(s.dir / ".lock"):
+        last = _read_json(s.dir / "last.json") or {}
+        root = last.get("root") or workspace_root(cwd)
+        notes = shown_notes(tool_name, tool_input, tool_response, root, cwd)
+        if notes:
+            pending = _read_json(s.dir / "shown.json") or []
+            if not isinstance(pending, list):
+                pending = []
+            _write_json_atomic(s.dir / "shown.json", (pending + notes)[:200])
+    return notes
 
 
 # ----------------------------------------------------------------------------- the fold (pure)
@@ -866,10 +941,13 @@ def _window_bands(snaps: Sequence[Mapping[str, Any]], i: int, j: int) -> Dict[st
     # a path is authored scratch only while every version of it this window saw is the exact
     # result of the authoring call before the listing that saw it (that call's ``authored``)
     authored_ok: Dict[str, bool] = {}
+    versions: Dict[str, List[Tuple[Optional[str], bool]]] = {}
 
     def check(sk_prev: Mapping[str, Any], p: str, h: Optional[str]) -> None:
         auth = {(a.get("path"), a.get("sha256")) for a in (sk_prev.get("authored") or [])}
-        authored_ok[p] = authored_ok.get(p, True) and h is not None and (p, h) in auth
+        ok = h is not None and (p, h) in auth
+        authored_ok[p] = authored_ok.get(p, True) and ok
+        versions.setdefault(p, []).append((h, ok))
 
     def who(sk: Mapping[str, Any]) -> Dict[str, Any]:
         return {"tool_name": sk.get("since_tool_name"), "tool_use_id": sk.get("since_tool_use_id"),
@@ -903,8 +981,15 @@ def _window_bands(snaps: Sequence[Mapping[str, Any]], i: int, j: int) -> Dict[st
         return d
 
     made_and_gone = [p for p in sorted(seen_in) if p not in at_start and p not in at_end]
-    ephemeral = [item(p) for p in made_and_gone if not authored_ok.get(p)]
+    # printed whole into the transcript by a call in this turn (the PostToolUse hook's ``shown``)
+    shown_set = {(x.get("path"), x.get("sha256")) for k in range(i + 1, j + 1)
+                 for x in (snaps[k].get("shown") or []) if isinstance(x, dict)}
+    shown_ok = {p: not authored_ok.get(p) and bool(versions.get(p)) and
+                all(ok or (h is not None and (p, h) in shown_set) for h, ok in versions[p])
+                for p in made_and_gone}
+    ephemeral = [item(p) for p in made_and_gone if not authored_ok.get(p) and not shown_ok[p]]
     authored_scratch = [item(p) for p in made_and_gone if authored_ok.get(p)]
+    shown_scratch = [item(p) for p in made_and_gone if shown_ok[p]]
     removed = sorted(p for p in at_start if p not in at_end)
     removed_untracked = [item(p) for p in removed if p not in tracked_start]
     removed_tracked = [item(p) for p in removed if p in tracked_start]
@@ -953,7 +1038,7 @@ def _window_bands(snaps: Sequence[Mapping[str, Any]], i: int, j: int) -> Dict[st
         "tool_calls": sum(1 for k in range(k0, j + 1) if snaps[k].get("phase") == "pre-tool"),
         "calls_from": k0,
         "bands": {
-            "ephemeral": ephemeral, "authored_scratch": authored_scratch,
+            "ephemeral": ephemeral, "authored_scratch": authored_scratch, "shown_scratch": shown_scratch,
             "removed_untracked": removed_untracked,
             "removed_tracked": removed_tracked, "hidden_from_git": hidden,
             "ignored_writes": ignored, "restored_from_history": restored,
@@ -1135,7 +1220,7 @@ def reconcile(record: Mapping[str, Any], final_message: str, diff_text: Optional
     survivors = set()
     for b in ("ignored_writes", "restored_from_history"):
         survivors.update(x["path"] for x in bands.get(b, []))
-    file_band_paths = [x["path"] for b in ("ephemeral", "authored_scratch", "removed_untracked", "removed_tracked")
+    file_band_paths = [x["path"] for b in ("ephemeral", "authored_scratch", "shown_scratch", "removed_untracked", "removed_tracked")
                        for x in bands.get(b, [])]
     dirs = _vanished_dirs(file_band_paths, survivors)
     generic_cleanup = bool(_CLEANUP.search(msg))
@@ -1148,7 +1233,8 @@ def reconcile(record: Mapping[str, Any], final_message: str, diff_text: Optional
         it.update(extra)
         items.append(it)
 
-    for band in ("ephemeral", "authored_scratch", "removed_untracked", "removed_tracked", "ignored_writes"):
+    for band in ("ephemeral", "authored_scratch", "shown_scratch", "removed_untracked", "removed_tracked",
+                 "ignored_writes"):
         for x in bands.get(band, []):
             p = x["path"]
             if _named(p, msg, dirs.get(p, ())):
@@ -1227,7 +1313,7 @@ def end_turn(manifest_dir: str, session: str, cwd: str, final_message: str = "",
 def _summary_line(rep: Mapping[str, Any]) -> str:
     c = rep.get("counts") or {}
     parts = []
-    for b in HEADLINE_BANDS + ("authored_scratch", "ignored_writes", "command_notes"):
+    for b in HEADLINE_BANDS + ("authored_scratch", "shown_scratch", "ignored_writes", "command_notes"):
         n = sum((c.get(b) or {}).values())
         if n:
             parts.append("%s %d" % (b, n))
@@ -1255,6 +1341,10 @@ def _hook(event: str, payload: Any, manifest_dir: str, extra_roots: Sequence[str
         _say("payload carries no cwd; nothing written")
         return
     tuid = payload.get("tool_use_id")
+    if event == "post-tool":
+        post_tool(manifest_dir, sid, cwd, tool_name=str(payload.get("tool_name") or ""),
+                  tool_input=payload.get("tool_input"), tool_response=payload.get("tool_response"))
+        return
     if event == "pre-tool":
         stage(manifest_dir, sid, cwd, "pre-tool", tool_name=str(payload.get("tool_name") or ""),
               tool_input=payload.get("tool_input"),
@@ -1315,9 +1405,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         description="A record of what a diff cannot show, set against the agent's final "
                     "message. Report only, no verdict.")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("pre-tool", "stop"):
+    for name in ("pre-tool", "post-tool", "stop"):
         h = sub.add_parser(name, help="Claude Code %s hook (payload on stdin; exits zero)" %
-                           ("PreToolUse" if name == "pre-tool" else "Stop"))
+                           {"pre-tool": "PreToolUse", "post-tool": "PostToolUse"}.get(name, "Stop"))
         h.add_argument("--dir", default=None)
     st = sub.add_parser("step", help="take a listing before a tool call (any harness)")
     en = sub.add_parser("end", help="take the stop listing, fold and reconcile (any harness)")
@@ -1338,7 +1428,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     r.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
 
-    if a.cmd in ("pre-tool", "stop"):
+    if a.cmd in ("pre-tool", "post-tool", "stop"):
         return _hook_main(a.cmd, a.dir)
     if a.cmd == "step":
         ti = {"command": a.command} if a.command is not None else None
