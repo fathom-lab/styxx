@@ -1,0 +1,69 @@
+name: site
+
+# Publishes the front page (web/site) to GitHub Pages, beside what the exhibit branch already
+# publishes there. It runs only when someone starts it by hand: nothing here deploys on a push
+# or on a schedule.
+#
+# Before any run, the repository's Pages source has to be "GitHub Actions"
+# (Settings > Pages > Build and deployment). Until then the opening step stops the run and
+# says so, and Pages goes on serving the exhibit branch exactly as it does today.
+#
+# What a run publishes:
+#   - the exhibit branch, file for file, at the paths it has today (ledger/, posts/, ...),
+#     except its index.html, which is published beside them as exhibit.html;
+#   - the front page at the root: index.html, style.css, app.js, receipts.json, favicon.svg and
+#     404.html from web/site, with the JavaScript port of the gate copied next to them.
+#
+# Once the source is GitHub Actions, a push to the exhibit branch no longer publishes by
+# itself: it is published by the next run of this workflow.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: publish web/site and the exhibit branch
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Stop unless the Pages source is GitHub Actions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          kind="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || true)"
+          if [ "$kind" != "workflow" ]; then
+            echo "::error::The Pages source reads '${kind:-unknown}', not 'workflow' (GitHub Actions). Nothing was published."
+            exit 1
+          fi
+
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Checkout the exhibit branch
+        uses: actions/checkout@v4
+        with:
+          ref: exhibit
+          path: _exhibit
+
+      - name: Assemble the site
+        run: bash web/site/assemble.sh _exhibit _site "/${GITHUB_REPOSITORY#*/}/"
+
+      - name: Upload
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deploy
+        uses: actions/deploy-pages@v4
