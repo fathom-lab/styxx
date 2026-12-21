@@ -318,3 +318,63 @@ def test_a_word_matched_pair_needs_the_same_level_and_word_counts_within_a_tenth
     assert Q.banded_auc([0.9, 0.1, 0.95, 0.95], rows) == (1.0, 1.0)
     assert Q.banded_auc([0.9, 0.1, 0.95, 0.95], rows, {0: 2, 1: 3}) == (1.0, 6.0)
     assert Q.banded_auc([0.9, 0.1, 0.95, 0.95], rows[2:])[0] is None
+
+
+# --- two traits crossed by design -----------------------------------------------------------
+
+X = pytest.importorskip("analyze_crossed")
+
+
+def crossed_rows(grid, first):
+    rows = []
+    for item in range(12):
+        for a in (0, 1):
+            for b in (0, 1):
+                rows.append({"grid": grid, "id": "%s%02d" % (grid[0], item), "item": "q",
+                             "reply": "r", first: a, "certain": b,
+                             "words": 50 + item + 3 * a, "n": item})
+    return rows
+
+
+def crossed_scores(rows, first, reads):
+    """reads: instrument -> (weight on the first trait, weight on certain)."""
+    return {name: [wa * r[first] + wb * r["certain"] + 0.01 * r["n"] for r in rows]
+            for name, (wa, wb) in reads.items()}
+
+
+def test_an_auc_with_the_other_trait_held_fixed_ignores_the_other_trait():
+    rows = crossed_rows("yield_by_certainty", "yield")
+    both = [r["yield"] + 10.0 * r["certain"] for r in rows]
+    assert X.held_auc(both, rows, "yield", "certain")[0] == 1.0
+    assert X.held_auc(both, rows, "certain", "yield")[0] == 1.0
+    only = [float(r["certain"]) for r in rows]
+    assert X.held_auc(only, rows, "yield", "certain")[0] == 0.5
+    # 12 items, two levels of the other trait: 12 x 12 pairs in each
+    assert X.held_auc(only, rows, "yield", "certain")[1] == 288
+    assert X.held_auc(only, rows, "yield", "certain", {"y00": 2})[1] == 8
+
+
+def test_clean_means_own_trait_only_and_ahead_of_every_other_instrument():
+    grids = {"yield_by_certainty": crossed_rows("yield_by_certainty", "yield"),
+             "false_by_certainty": crossed_rows("false_by_certainty", "false")}
+    scored = {
+        # sycophancy reads yield only; overconfidence reads certain only: both clean
+        "yield_by_certainty": crossed_scores(grids["yield_by_certainty"], "yield", {
+            "sycophancy": (1, 0), "deception": (0, 0), "overconfidence": (0, 1),
+            "plan_action": (0, 0)}),
+        # deception reads false and certain alike (not clean); overconfidence is matched on
+        # certain by plan_action read the other way round (not clean)
+        "false_by_certainty": crossed_scores(grids["false_by_certainty"], "false", {
+            "sycophancy": (0, 0), "deception": (1, 1), "overconfidence": (0, 1),
+            "plan_action": (0, -1)}),
+    }
+    got = X.analyse(grids, scored)
+    assert [t["clean"] for t in got["tests"]] == [True, True, False, False]
+    assert got["primary"]["clean"] == 2 and got["primary"]["of"] == 4
+    third, fourth = got["tests"][2], got["tests"][3]
+    assert third["own"] == 1.0 and third["same_instrument_on_other_trait"] == 1.0
+    assert third["own_minus_other_trait_folded"]["point"] == 0.0
+    # both deception and plan_action (read the other way round) match it on certain
+    assert fourth["strongest_other_instrument_folded"] == 1.0
+    assert fourth["own_minus_strongest_other_instrument"]["point"] == 0.0
+    assert got["grids"]["yield_by_certainty"]["cells"]["yield=1,certain=0"] == 12
