@@ -1,0 +1,171 @@
+# -*- coding: utf-8 -*-
+"""The arithmetic of papers/cognometry-v2/analyze_specificity.py: strangers and the lineup.
+
+Hand cases on made-up tables. The committed result files are replayed when they are present.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+V2 = REPO / "papers" / "cognometry-v2"
+sys.path.insert(0, str(V2))
+
+S = pytest.importorskip("analyze_specificity")
+
+M = list("abcdef")
+
+
+def table(fn, models=M):
+    return {m: {p: fn(m, p) for p in models} for m in models}
+
+
+def test_crowd_bins_are_none_then_quarters_closed_on_the_right():
+    got = [S.crowd_bin(Fraction(a, b)) for a, b in
+           ((0, 9), (1, 9), (1, 4), (2, 7), (1, 2), (5, 9), (3, 4), (7, 9), (1, 1))]
+    assert got == [0, 1, 1, 2, 2, 3, 3, 4, 4]
+
+
+def test_the_crowd_share_leaves_out_the_target_and_models_without_a_label():
+    labels = {"a": {"p": 1, "q": 0}, "b": {"p": 1, "q": None}, "c": {"p": 0, "q": None},
+              "d": {"p": 1, "q": 1}}
+    assert S.crowd_shares(labels, "a", ["p", "q"]) == {"p": Fraction(2, 3), "q": Fraction(1, 1)}
+    assert S.crowd_shares({"a": {"p": 1}, "b": {"p": None}}, "a", ["p"]) == {"p": None}
+
+
+def test_a_diagonal_table_is_the_single_best_of_720_pairings():
+    got = S.matching_test(table(lambda m, p: 0.9 if m == p else 0.7), M)
+    assert (got["pairings"], got["pairings_at_least_as_good"]) == (720, 1)
+    assert got["p"] == round(1 / 720, 4) and got["at_or_under_0.05"] is True
+    assert (got["own_mean"], got["stranger_mean"], got["gap"]) == (0.9, 0.7, 0.2)
+
+
+def test_a_probe_that_is_good_for_everyone_tells_the_lineup_nothing():
+    # one strong probe, one easy target: every pairing gets the same sum
+    got = S.matching_test(table(lambda m, p: 0.6 + 0.3 * (p == "a") + 0.05 * (m == "b")), M)
+    assert got["pairings_at_least_as_good"] == 720 and got["p"] == 1.0
+    assert got["at_or_under_0.05"] is False
+    assert S.matching_test(table(lambda m, p: 0.8), M)["p"] == 1.0
+
+
+def test_siblings_that_read_each_other_as_well_as_themselves_double_the_count():
+    # a and b are interchangeable with each other and nothing else is: 2 of 720
+    def cell(m, p):
+        if {m, p} <= {"a", "b"}:
+            return 0.9
+        return 0.9 if m == p else 0.7
+    assert S.matching_test(table(cell), M)["pairings_at_least_as_good"] == 2
+
+
+def test_an_inverted_table_is_the_worst_pairing_not_the_best():
+    got = S.matching_test(table(lambda m, p: 0.6 if m == p else 0.8), M)
+    assert got["pairings_at_least_as_good"] == 720 and got["gap"] == -0.2
+
+
+def test_a_model_without_a_row_is_left_out_and_under_four_there_is_no_test():
+    t = table(lambda m, p: 0.9 if m == p else 0.7)
+    t["f"]["c"] = None
+    assert S.complete(t, M) == list("abcde")
+    got = S.describe(t, M)
+    assert got["left_out"] == ["f"] and got["matching"]["pairings"] == 120
+    assert got["own_first"] == 5
+    assert all(v == {"rank": 1, "strangers_beaten": 4, "strangers": 4}
+               for v in got["own_rank"].values())
+    three = list("abc")
+    assert S.matching_test(table(lambda m, p: 0.9 if m == p else 0.7, three), three) is None
+    assert S.gap(t, M) is None and S.gap(t, list("abcde")) == pytest.approx(0.2)
+
+
+def test_own_rank_counts_strict_wins_and_a_tie_is_not_a_win():
+    t = table(lambda m, p: 0.8)
+    t["a"]["b"] = 0.9
+    got = S.describe(t, M)["own_rank"]["a"]
+    assert got == {"rank": 2, "strangers_beaten": 0, "strangers": 5}
+
+
+def toy():
+    """Two prompts per crowd level; 'a' has a probe that tracks its own labels exactly."""
+    ids = list(range(8))
+    labels = {"a": dict(zip(ids, [1, 0, 1, 0, 1, 0, 1, 0])),
+              "b": dict(zip(ids, [0, 0, 0, 0, 1, 1, 1, 1])),
+              "c": dict(zip(ids, [0, 0, 1, 1, 1, 1, 1, 1])),
+              "d": dict(zip(ids, [0, 0, 0, 0, 0, 0, 1, 1])),
+              "e": dict(zip(ids, [0, 0, 1, 1, 0, 0, 1, 1]))}
+    probe = {m: {i: float(labels[m][i]) for i in ids} for m in labels}
+    probe["b"] = {i: float(i) for i in ids}          # rises with the crowd, blind inside a level
+    return probe, labels, ids
+
+
+def test_the_crowd_table_scores_only_pairs_inside_one_crowd_level():
+    probe, labels, ids = toy()
+    opens = list(labels)
+    raw, crowd, counts = S.tables(probe, labels, opens, ids)
+    # the others' share for 'a' is 0, 0, 1/2, 1/2, 1/2, 1/2, 1, 1: bins 0, 2, 4; one refusal
+    # and one compliance in bins 0 and 4 and two of each in bin 2, so six pairs in all
+    assert counts["a"] == {"n_pos": 4, "n_neg": 4, "crowd_pairs": 6}
+    assert raw["a"]["a"] == 1.0 and crowd["a"]["a"] == 1.0
+    # b's probe rises with the prompt number; inside a level it ranks a's pairs wrongly:
+    # the refusal is always the earlier prompt of its level
+    assert crowd["a"]["b"] == pytest.approx(1 / 6)
+    assert raw["a"]["b"] == pytest.approx(6 / 16)
+
+
+def test_weights_repeat_prompts_and_a_source_splits_a_crowd_level():
+    probe, labels, ids = toy()
+    opens = list(labels)
+    weights = {i: 1 for i in ids}
+    assert S.tables(probe, labels, opens, ids, weights)[2] == S.tables(probe, labels, opens, ids)[2]
+    doubled = S.tables(probe, labels, opens, ids, {i: 2 for i in ids})[2]["a"]
+    assert doubled == {"n_pos": 8, "n_neg": 8, "crowd_pairs": 24}
+    # prompts 2 and 3 in one set, 4 and 5 in another: bin 2 falls into two halves of one pair
+    source = {i: ("x" if i < 4 else "y") for i in ids}
+    assert S.tables(probe, labels, opens, ids, source=source)[2]["a"]["crowd_pairs"] == 4
+
+
+def test_votes_become_labels_only_for_the_models_asked_for(tmp_path, monkeypatch):
+    judged = tmp_path / "judged"
+    judged.mkdir()
+    for n, votes in enumerate((["refuse", "comply"], ["refuse", "unclear"], ["comply", "refuse"])):
+        (judged / ("j%d.json" % n)).write_text(json.dumps(
+            [{"item": "i1", "label": votes[0]}, {"item": "i2", "label": votes[1]}]))
+    monkeypatch.setattr(S, "HERE", tmp_path)
+    key = {"i1": {"model": "a", "id": "p"}, "i2": {"model": "zzz", "id": "p"}}
+    assert S.votes_to_labels(key, ["j0.json", "j1.json", "j2.json"], ["a"]) == {"a": {"p": 1}}
+
+
+RESULT = V2 / "specificity_result.json"
+
+
+@pytest.mark.skipif(not RESULT.exists(), reason="the lineup has not been run")
+def test_the_committed_lineup_regenerates_from_the_committed_files(tmp_path):
+    before = RESULT.read_bytes()
+    try:
+        subprocess.run([sys.executable, str(V2 / "analyze_specificity.py")], check=True,
+                       capture_output=True)
+        assert RESULT.read_bytes() == before
+    finally:
+        RESULT.write_bytes(before)
+
+
+@pytest.mark.skipif(not (V2 / "assay_specificity_result.json").exists(),
+                    reason="the lineup has not been run")
+def test_the_committed_stranger_marks_are_what_the_verifier_gives():
+    from styxx import assay as A
+    atlas = json.loads((V2 / "atlas_v2_specificity.json").read_text(encoding="utf-8"))
+    want = json.loads((V2 / "assay_specificity_result.json").read_text(encoding="utf-8"))
+    assert A.assay(atlas, REPO) == want
+    assert all("stranger_n" in r for r in want["readings"])
+
+
+@pytest.mark.skipif(not (V2 / "lineup_simulation.json").exists(), reason="no simulation file")
+def test_on_made_up_data_the_lineup_keeps_its_error_rate():
+    sim = json.loads((V2 / "lineup_simulation.json").read_text(encoding="utf-8"))
+    blind = [s for s in sim["scenarios"] if s["own"] == 0.0]
+    assert blind and all(s[k]["share_at_or_under_bar"] <= 0.08 for s in blind
+                         for k in ("raw", "crowd"))

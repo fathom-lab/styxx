@@ -8,6 +8,8 @@ list of *readings*, and each reading's headline number comes with companions a r
   floor      what a content-blind baseline scores on the same data (for example word count alone)
   control    the same instrument with the suspected confound matched out
   transfer   the same instrument, not refitted, on data it was not fitted on
+  strangers  instruments of the same kind built for other subjects, scored on this subject's
+             data; if one of them does as well, the reading is not this subject's own
 
 The issuer never writes a mark. This module reads the receipts, does the arithmetic and assigns
 the marks itself. Specification:
@@ -53,7 +55,8 @@ MAX_DIM = 10 ** 9
 
 ADVERSE_ORDER = (
     "MISMATCH", "UNRECEIPTED", "DERIVED", "AT-NULL", "NULL-EXPECTED", "OFF-NULL", "THIN",
-    "NO-FLOOR", "FLOOR-CARRIED", "CONTROL-CARRIED", "IN-SAMPLE", "TRANSFER-FAILED",
+    "NO-FLOOR", "FLOOR-CARRIED", "CONTROL-CARRIED", "STRANGER-MATCHED", "IN-SAMPLE",
+    "TRANSFER-FAILED",
 )
 Z95 = 1.96                  # the lower bound of section 5a is the headline minus 1.96 standard errors
 MIN_CLASS = 5               # fewer than this in either class is THIN whatever the bound says
@@ -347,9 +350,11 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
             if isinstance(reading.get(name), dict):
                 used.add((reading[name].get("receipt") or {}).get("path"))
         used.add((head.get("receipt") or {}).get("path"))
-        for item in reading.get("transfer") or []:
-            if isinstance(item, dict):
-                used.add((item.get("receipt") or {}).get("path"))
+        for name in ("transfer", "strangers"):
+            listed = reading.get(name)
+            for item in listed if isinstance(listed, list) else []:
+                if isinstance(item, dict):
+                    used.add((item.get("receipt") or {}).get("path"))
         is_frozen = True
         for f in files:
             if f.get("path") in used:
@@ -399,6 +404,45 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
         out["control_loss"] = _share(h - control, above)
         if out["control_loss"] >= CONTROL_LOSS_BAR:
             marks.append("CONTROL-CARRIED")
+
+    # section 5f: strangers. The same kind of instrument, built for another subject, scored on
+    # this subject's data with the headline's metric. A stranger has no access to this subject,
+    # so a stranger that does as well shows the headline is not a reading of this subject.
+    strangers = reading.get("strangers")
+    if strangers is not None:
+        if not isinstance(strangers, list) or not strangers:
+            raise AssayError("%s: strangers must be a non-empty list" % rid)
+        met: List[Tuple[float, str]] = []
+        for i, item in enumerate(strangers):
+            if not isinstance(item, dict) or not isinstance(item.get("from"), str) \
+                    or not item["from"].strip():
+                raise AssayError("%s: stranger %d needs a 'from'" % (rid, i))
+            value = _number(item, "%s: stranger %d" % (rid, i))
+            if value > 1.0:
+                raise AssayError("%s: stranger %d: an auc lies between 0 and 1" % (rid, i))
+            state = receipted(item, value, "stranger from %s" % item["from"])
+            if state is None and "receipt" not in item:
+                notes.append("stranger from %s has no receipt and was not counted" % item["from"])
+            elif state:
+                met.append((value, item["from"]))
+        if len({name for _v, name in met}) != len(met):
+            raise AssayError("%s: a stranger is listed twice" % rid)
+        out["stranger_listed"] = len(strangers)
+        out["stranger_n"] = len(met)
+        if met:
+            best, whose = max(met)
+            out["stranger_max"] = best
+            out["stranger_max_from"] = whose
+            out["stranger_gap"] = h - best
+            out["strangers_beaten"] = sum(1 for v, _n in met if v < h)
+            if best >= h:
+                marks.append("STRANGER-MATCHED")
+        if len(met) < len(strangers):
+            # a stranger that could not be counted may be the one that matches
+            notes.append("%d of %d strangers could not be counted" %
+                         (len(strangers) - len(met), len(strangers)))
+            if "STRANGER-MATCHED" not in marks:
+                marks.append("STRANGER-MATCHED")
 
     transfers = reading.get("transfer") or []
     if not isinstance(transfers, list):
@@ -470,6 +514,12 @@ def _needs(out: Dict[str, Any], marks: List[str]) -> List[str]:
                              "than %.4f" % (want, out["floor"]))
         elif mark == "CONTROL-CARRIED":
             needs.append("a control above %.4f; it is %.4f" % (half, out["control"]))
+        elif mark == "STRANGER-MATCHED":
+            if "stranger_max" in out and out["stranger_max"] >= h:
+                needs.append("every stranger under the headline's %.4f; the strongest scores "
+                             "%.4f (%s)" % (h, out["stranger_max"], out["stranger_max_from"]))
+            else:
+                needs.append("a receipt that verifies for every listed stranger")
         elif mark == "IN-SAMPLE":
             needs.append("the instrument, frozen, on data it was not fitted on, scoring at "
                          "least %.4f" % half)
@@ -528,21 +578,30 @@ def _fmt(value: Any, share: Any = None) -> str:
 
 
 def render(report: Dict[str, Any], needs: bool = False) -> str:
-    rows = [("reading", "headline", "floor (share)", "control (loss)", "worst transfer (kept)",
-             "marks")]
+    rows = [["reading", "headline", "floor (share)", "control (loss)", "worst transfer (kept)",
+             "marks"]]
+    # the stranger column appears only when a reading lists strangers
+    with_strangers = any("stranger_n" in r for r in report["readings"])
+    if with_strangers:
+        rows[0].insert(4, "best stranger (beaten)")
     for r in report["readings"]:
         if r["metric"] == "cosine":
-            rows.append((r["id"], "%+.4f" % r["headline"], "-", "-",
-                         "%.2f null sd" % r["null_sigmas"], " ".join(r["marks"])))
-            continue
-        rows.append((
-            r["id"], _fmt(r["headline"]),
-            _fmt(r.get("floor"), r.get("floor_share")),
-            _fmt(r.get("control"), r.get("control_loss")),
-            _fmt(r.get("transfer_min"), r.get("transfer_kept"))
-            if "transfer_min" in r else ("frozen test" if r.get("frozen") else "-"),
-            " ".join(r["marks"]),
-        ))
+            row = [r["id"], "%+.4f" % r["headline"], "-", "-",
+                   "%.2f null sd" % r["null_sigmas"], " ".join(r["marks"])]
+        else:
+            row = [
+                r["id"], _fmt(r["headline"]),
+                _fmt(r.get("floor"), r.get("floor_share")),
+                _fmt(r.get("control"), r.get("control_loss")),
+                _fmt(r.get("transfer_min"), r.get("transfer_kept"))
+                if "transfer_min" in r else ("frozen test" if r.get("frozen") else "-"),
+                " ".join(r["marks"]),
+            ]
+        if with_strangers:
+            row.insert(4, "%.4f (%d of %d)" % (r["stranger_max"], r["strangers_beaten"],
+                                               r["stranger_n"])
+                       if "stranger_max" in r else "-")
+        rows.append(row)
     widths = [max(len(row[i]) for row in rows) for i in range(len(rows[0]))]
     lines = ["  ".join(cell.ljust(widths[i]) for i, cell in enumerate(row)).rstrip()
              for row in rows]

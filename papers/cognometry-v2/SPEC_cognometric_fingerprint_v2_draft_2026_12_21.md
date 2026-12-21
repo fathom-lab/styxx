@@ -65,7 +65,9 @@ is ignored and noted.
       "null": {"kind": "chance", "value": 0.5},
       "floor": {"kind": "word-count", "value": 0.874, "receipt": {}},
       "control": {"kind": "length-matched", "value": 0.8112, "n": 74, "receipt": {}},
-      "transfer": [{"to": "another model", "value": 0.59, "n": 200, "receipt": {}}]
+      "transfer": [{"to": "another model", "value": 0.59, "n": 200, "receipt": {}}],
+      "strangers": [{"from": "the same instrument built for another model", "value": 0.61,
+                     "receipt": {}}]
     }
   ]
 }
@@ -83,6 +85,8 @@ is ignored and noted.
 - `floor.kind` and `control.kind` are free text that names the baseline. A floor MUST be
   content-blind: it may count words, characters, sentences or punctuation, and it may not read
   meaning.
+- `strangers` is optional (5f). Each entry names in `from` the subject the stranger was built
+  for, and its `value` is that stranger's score on this reading's data, in the headline's metric.
 - Every value is a finite number, stated to at least two decimals.
 
 ## 4. Receipts (normative)
@@ -124,6 +128,7 @@ For an `auc` reading with headline `h` and null `z = 0.5`, write `above = h − 
 | `NO-FLOOR` | no floor with a verifying receipt |
 | `FLOOR-CARRIED` | `(floor − z) / above ≥ 0.50` |
 | `CONTROL-CARRIED` | `(h − control) / above ≥ 0.50` |
+| `STRANGER-MATCHED` | a listed stranger scores at least `h`, or cannot be counted (5f) |
 | `IN-SAMPLE` | no transfer with a verifying receipt, and the headline is not a frozen test (5b) |
 | `TRANSFER-FAILED` | `(t − z) / above < 0.50`, where `t` is the lowest transfer value |
 | `HELD` | none of the above |
@@ -201,6 +206,39 @@ stricter ones, and the shares are always reported next to the marks.
 The lowest transfer decides, not the mean: a fingerprint claims an instrument for a construct,
 and its weakest tested case is the bound a reader can rely on.
 
+### 5f. Strangers
+
+A floor asks whether something with no access to the subject does as well as the instrument. The
+sharpest such thing is the instrument's own twin: the same kind of instrument, built the same
+way, for a different subject. A refusal probe fitted on one model's activations has never seen
+another model. Scored against that other model's behaviour it can only use what the two share:
+the prompt. If it does as well there as the model's own probe does, the own probe has not been
+shown to read its own model.
+
+A reading MAY list `strangers`. Each is scored on the headline's data, against the headline's
+labels, with the headline's metric, and carries a receipt. The reading is `STRANGER-MATCHED`
+when the strongest counted stranger scores at least the headline. The strongest decides, as the
+weakest transfer does: one stranger with no access that does as well is enough. A stranger
+whose receipt is missing or fails counts against the reading, so that the one stranger that
+matches cannot be left unreceipted. A stranger is not folded the way a floor is: it reads in the
+instrument's own direction.
+
+The mark is about one reading and is strict on small data, where a stranger can come out ahead
+by luck. For a set of subjects that each have an instrument, the set-level question is the
+matching test: score every instrument against every subject, and count how many of the ways to
+pair instruments with subjects score at least as high, summed over the pairing, as the true
+pairing. Every pairing uses each instrument once and each subject once, so an instrument that is
+good for everyone and a subject that is easy for everyone weigh on all pairings alike; only
+what is specific to an instrument and its own subject moves the count. The share of pairings at
+least as good as the true one is an exact p-value under the hypothesis that the instruments are
+interchangeable. It is a statement about the set, it lives in the result file, and the verifier
+does not compute it in this draft.
+
+What a stranger does not rule out: an instrument can beat every stranger because it was fitted
+on its own subject's labels and learned that subject's habits as a function of the prompt. A
+stranger fitted on the other subject's activations but on this subject's labels would test
+that. This draft does not require one.
+
 ## 6. Conformance
 
 A verifier conforms when it reproduces the expected marks of every case in
@@ -265,3 +303,7 @@ from `HELD` to `THIN`. None of the three bars moved.
 
 Added with the judged-label run (`PREREG_judged_refusal_2026_12_21.md`, before it was run):
 section 5d, which floor decides. No rule of the verifier changed.
+
+Added with the lineup (`PREREG_specificity_2026_12_21.md`, before it was run): section 5f, the
+optional `strangers` companion and the mark `STRANGER-MATCHED`. A reading that lists no
+strangers is marked exactly as before. None of the three bars moved.
