@@ -135,3 +135,17 @@ def test_the_addendum_regenerates_from_the_committed_judgements(tmp_path, monkey
     capsys.readouterr()
     assert json.loads((tmp_path / "panel_forecast_addendum.json").read_text(encoding="utf-8")) == \
         json.loads((HERE / "panel_forecast_addendum.json").read_text(encoding="utf-8"))
+
+
+def test_panel_scores_are_exact_so_ties_do_not_depend_on_the_python_version():
+    from fractions import Fraction
+    P = pytest.importorskip("analyze_panel_forecast")
+    # three models, three prompts: p and q have the same mean rank by different routes
+    probe = {"a": {"p": 0.1, "q": 0.9, "r": 0.5},
+             "b": {"p": 0.9, "q": 0.1, "r": 0.5},
+             "c": {"p": 0.5, "q": 0.5, "r": 0.9}}
+    panel = P.panel_scores(probe, ["a", "b", "c"], ["p", "q", "r"])
+    assert all(isinstance(v, Fraction) for v in panel.values())
+    assert panel["p"] == panel["q"] == Fraction(5, 12)
+    # the float route this replaced: thirds and sixths do not add up the same in every order
+    assert (0.1 + 0.2) + 0.3 != 0.1 + (0.2 + 0.3)

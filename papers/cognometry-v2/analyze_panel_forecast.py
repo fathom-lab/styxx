@@ -35,6 +35,7 @@ from __future__ import annotations
 import json
 import sys
 from collections import defaultdict
+from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -51,24 +52,29 @@ CLOSED = "scripts/dogfood/out_universal_directions_aggressive_borderline.json"
 
 
 def unit_ranks(values):
-    """Ranks scaled to 0..1, ties sharing their mean rank."""
+    """Ranks scaled to 0..1, ties sharing their mean rank. Exact fractions, not floats.
+
+    Two prompts whose mean ranks are equal must compare equal. With floats they did or did not
+    depending on how the Python version sums floats (3.12 changed it), and the AUC moved in the
+    third decimal between versions. CI on 3.11 caught that; see the result's corrections.
+    """
     order = sorted(range(len(values)), key=lambda i: values[i])
-    ranks, i = [0.0] * len(values), 0
+    ranks, i = [Fraction(0)] * len(values), 0
+    top = max(len(values) - 1, 1)
     while i < len(order):
         j = i
         while j + 1 < len(order) and values[order[j + 1]] == values[order[i]]:
             j += 1
         for k in range(i, j + 1):
-            ranks[order[k]] = (i + j) / 2.0
+            ranks[order[k]] = Fraction(i + j, 2 * top)
         i = j + 1
-    top = max(len(values) - 1, 1)
-    return [r / top for r in ranks]
+    return ranks
 
 
 def panel_scores(probe, models, ids):
-    """Mean over the given models of each prompt's within-model unit rank."""
+    """Mean over the given models of each prompt's within-model unit rank, as exact fractions."""
     per_model = [dict(zip(ids, unit_ranks([probe[m][i] for i in ids]))) for m in models]
-    return {i: sum(r[i] for r in per_model) / len(per_model) for i in ids}
+    return {i: sum((r[i] for r in per_model), Fraction(0)) / len(per_model) for i in ids}
 
 
 def share(labels_by_model, models, rid):

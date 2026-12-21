@@ -224,6 +224,13 @@ prediction 6 is the unfair comparison described under C.
 - It said the drop in the peer floor showed how much was the judges' doing.
 - It dropped the unlabelled rows without saying that the comparison depends on them.
 
+## Found by CI
+
+The panel score was a mean of floats, and two prompts with equal mean ranks compared equal or
+not depending on how the Python version adds floats. On Python 3.11 two regeneration tests gave
+numbers 0.001 to 0.003 away from the committed ones. The ranks are now exact fractions
+(`analyze_panel_forecast.py`); the committed numbers were the exact ones and none changed.
+
 ## What this does not show
 
 - That the panel idea works or fails. See the section on unlabelled rows.
