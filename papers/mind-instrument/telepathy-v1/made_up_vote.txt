@@ -1,0 +1,26 @@
+part 1: search again in new hidden orders and compare (dropped)
+  noise 0.35, the same points: three searches agree with each other on 1.000 of anchors; right on 0.812
+  noise 0.35, other points from the same clusters: three searches agree with each other on 1.000 of anchors; right on 0.052
+  noise 0.45, the same points: three searches agree with each other on 1.000 of anchors; right on 0.698
+  noise 0.45, other points from the same clusters: three searches agree with each other on 1.000 of anchors; right on 0.062
+part 2, 8 even groups, 10 models, 96 anchors: search right on 0.7016 of anchors, vote on 0.7824
+    share >= 0.50: 0.719 of anchors, right 0.8987
+    share >= 0.75: 0.411 of anchors, right 0.9718
+    share >= 0.90: 0.112 of anchors, right 1.0000
+    share >= 1.00: 0.107 of anchors, right 1.0000
+    pair mean share against pair accuracy, Spearman 0.839
+part 3, 8 even groups: real pairs' mean share 0.650 (lowest 0.567); impostor pairs' 0.409 (highest 0.468); AUC 1.0000
+part 2, 8 uneven groups, 10 models, 96 anchors: search right on 0.5898 of anchors, vote on 0.6580
+    share >= 0.50: 0.585 of anchors, right 0.8658
+    share >= 0.75: 0.265 of anchors, right 0.9755
+    share >= 0.90: 0.081 of anchors, right 0.9943
+    share >= 1.00: 0.065 of anchors, right 0.9965
+    pair mean share against pair accuracy, Spearman 0.917
+part 3, 8 uneven groups: real pairs' mean share 0.559 (lowest 0.480); impostor pairs' 0.433 (highest 0.460); AUC 1.0000
+part 2, 8 even groups, 5 models, 96 anchors: search right on 0.6115 of anchors, vote on 0.6349
+    share >= 0.50: 0.872 of anchors, right 0.6800
+    share >= 0.75: 0.505 of anchors, right 0.8082
+    share >= 0.90: 0.197 of anchors, right 0.9153
+    share >= 1.00: 0.197 of anchors, right 0.9153
+    pair mean share against pair accuracy, Spearman 0.526
+682 seconds

@@ -22,6 +22,7 @@ PREREG = TV1 / "PREREG_telepathy_v1_2026_12_21.md"
 PREREG_CLEAN = TV1 / "PREREG_telepathy_v1_clean_reps_2026_12_21.md"
 PREREG_SEARCH = TV1 / "PREREG_telepathy_v1_search_2026_12_21.md"
 PREREG_LANDMARKS = TV1 / "PREREG_telepathy_v1_landmarks_2026_12_21.md"
+PREREG_VOTE = TV1 / "PREREG_telepathy_v1_vote_2026_12_21.md"
 
 
 def _load(name: str, path: Path):
@@ -211,6 +212,57 @@ def test_told_nothing_search_on_uneven_made_up_groups():
     assert M.shape == (8, 8) and np.allclose(M, M.T)
 
 
+def _vote_network(m=6, n=24, seed=0):
+    """True dictionaries between m made-up models, each in its own private order."""
+    r = np.random.default_rng(seed)
+    names = [f"m{i}" for i in range(m)]
+    orders = {a: r.permutation(n) for a in names}               # orders[a][p]: the true word at position p
+    inv = {a: np.argsort(o) for a, o in orders.items()}
+    P = {(a, b): inv[b][orders[a]] for a in names for b in names if a != b}
+    return names, orders, P
+
+
+def test_vote_keeps_a_consistent_network_and_repairs_one_wrong_dictionary():
+    tvote = _load("telepathy_vote", TV1 / "telepathy_vote.py")
+    names, orders, P = _vote_network()
+    n = 24
+    V = tvote.vote(P, names, n)
+    for k in P:
+        assert np.array_equal(V[k][0], P[k]) and np.all(V[k][1] == 1.0) and V[k][2] == 2 + 2 * 4
+    bad = dict(P)
+    truth = P[("m0", "m1")]
+    wrong = truth.copy()
+    wrong[[0, 1, 2]] = truth[[1, 2, 0]]                         # three anchors paired wrongly, one pair only
+    bad[("m0", "m1")] = wrong
+    V = tvote.vote(bad, names, n)
+    pi, share, _ = V[("m0", "m1")]
+    assert np.array_equal(pi, truth)                            # the network outvotes the pair
+    assert np.all(share[[0, 1, 2]] < 1.0) and np.all(share[3:] == 1.0)
+    one = tvote.vote(bad, names, n, pairs=[("m2", "m3")], hops=lambda a, b: ["m4"])
+    assert list(one) == [("m2", "m3")] and one[("m2", "m3")][2] == 4
+
+
+def test_vote_private_orders_round_trip_and_readings():
+    tvote = _load("telepathy_vote", TV1 / "telepathy_vote.py")
+    r = np.random.default_rng(1)
+    names = ["a", "b", "c"]
+    n = 12
+    P = {(x, y): r.permutation(n) for x in names for y in names if x != y}
+    orders = {m: r.permutation(n) for m in names}
+    H = tvote.hide(P, orders)
+    for (x, y), pi in H.items():
+        assert np.array_equal(tvote.unhide(pi, x, y, orders), P[(x, y)])
+    assert tvote.auc([3, 4], [1, 2]) == 1.0 and tvote.auc([1, 2], [1, 2]) == 0.5
+    assert tvote.spearman([1, 2, 3, 4], [10, 20, 30, 40]) == pytest.approx(1.0)
+    assert tvote.spearman([1, 2, 3, 4], [4, 3, 2, 1]) == pytest.approx(-1.0)
+    msg, prof = r.standard_normal((5, n)), r.standard_normal((5, n))
+    keep = np.zeros(n, dtype=bool)
+    keep[:6] = True
+    pi = r.permutation(n)
+    want = lib.decode_scores(msg[:, :6], prof[:, pi[:6]], np.arange(6))
+    assert np.allclose(tvote.decode_subset(msg, prof, pi, keep), want)
+
+
 # ------------------------------------------------------------------ the ports are June's apparatus
 
 def test_june_receipt_is_rederived_row_for_row():
@@ -273,7 +325,10 @@ def _locked(prereg: Path) -> dict:
                                                            "telepathy_lib.py", "run.py"]),
                                           (PREREG_LANDMARKS, ["telepathy_landmarks.py", "run_landmarks.py",
                                                               "telepathy_search.py", "telepathy_lib.py",
-                                                              "run.py"])])
+                                                              "run.py"]),
+                                          (PREREG_VOTE, ["telepathy_vote.py", "run_vote.py",
+                                                         "telepathy_landmarks.py", "run_landmarks.py",
+                                                         "telepathy_search.py", "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -332,3 +387,22 @@ def test_landmarks_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
     assert rec["result"]["A"]["n_anchors"] == 392 and rec["result"]["A"]["n_probes"] == 70
     v0 = json.loads((TV1 / "receipt.json").read_text(encoding="utf-8"))
     assert rec["result"]["J"]["june_top1"] == pytest.approx(v0["result"]["T1"]["top1"], abs=1e-4)
+
+
+def test_vote_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_vote.json"
+    if not receipt.exists():
+        pytest.skip("the network vote's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_VOTE.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["result"]["recon"]["ok"] == 1 and rec["result"]["recon"]["rows"] == 110
+    assert rec["locked_sha256"] == _locked(PREREG_VOTE)
+    assert rec["result"]["J"]["n_pairs"] == 80 and rec["result"]["A"]["n_pairs"] == 16
+    lm = json.loads((TV1 / "receipt_landmarks.json").read_text(encoding="utf-8"))
+    assert rec["result"]["J"]["search_top1"] == pytest.approx(lm["result"]["J"]["top1"], abs=1e-4)
+    assert rec["result"]["A"]["search_top1"] == pytest.approx(lm["result"]["A"]["top1"], abs=1e-4)
+    assert rec["result"]["J"]["impostor_pairs"] == 180

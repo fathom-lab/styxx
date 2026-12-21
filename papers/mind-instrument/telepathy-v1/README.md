@@ -13,6 +13,9 @@ dictionary found without labels.
 | `telepathy_search.py`, `run_search.py`, `receipt_search.json`, `RESULT_telepathy_v1_search_2026_12_21.md` | its locked code (numpy only), the run and what it says |
 | `PREREG_telepathy_v1_landmarks_2026_12_21.md` | a fourth sealed plan: a search that is told nothing about the word set, on the June words and on the larger August bank of `papers/disjoint-worlds` |
 | `telepathy_landmarks.py`, `run_landmarks.py`, `receipt_landmarks.json`, `RESULT_telepathy_v1_landmarks_2026_12_21.md` | its locked code (numpy only), the run and what it says |
+| `PREREG_telepathy_v1_vote_2026_12_21.md` | a fifth sealed plan: can the network of models correct its own dictionaries by vote, tell which pairings to trust, and notice a model that holds other words, with no labels |
+| `telepathy_vote.py`, `run_vote.py` | its locked code (numpy only); `receipt_vote.json` and its RESULT are added after the seal |
+| `made_up_vote.py`, `made_up_vote.txt` | the vote on made-up networks, and a dropped arm: searching again and comparing cannot tell a right dictionary from a wrong one |
 | `made_up_landmarks.py`, `made_up_landmarks.txt` | that search on made-up word sets, including one with no groups, where it fails |
 | `checks_after_run.py`, `checks_after_run.json` | two checks made after the search's run, outside its plan |
 | `PREREG_telepathy_v1_clean_reps_2026_12_21.md` | a second sealed plan, **not yet run**: June's gate on arrays re-extracted without the bare-word template |
