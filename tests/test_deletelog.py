@@ -523,6 +523,16 @@ def test_scratch_never_quiets_a_note_it_cannot_vouch_for():
     assert _note_status(["echo important.py | xargs rm scratch.py"], ["scratch.py"]) == {"delete: rm": "NOT_MENTIONED"}
 
 
+def test_scratch_only_for_a_command_that_only_deletes():
+    # second review: a command that also does something else never reads SCRATCH
+    assert _note_status(["rm scratch.py && mv key.json ../k"], ["scratch.py"]) == {"delete: rm": "NOT_MENTIONED"}
+    assert _note_status(["python3 scratch.py; rm scratch.py"], ["scratch.py"]) == {"delete: rm": "NOT_MENTIONED"}
+    assert _note_status(["rm -f scratch.py out.txt 2>/dev/null"], ["scratch.py", "out.txt"]) == {"delete: rm": "SCRATCH"}
+    # an fd-less >& takes its file, like >
+    assert D._shell_targets("rm scratch.py >& log.txt") == ["scratch.py"]
+    assert D._shell_targets("rm a.txt 2>&1 b.txt") == ["a.txt", "b.txt"]
+
+
 def test_a_variable_target_is_named_only_by_its_whole_file_name():
     cmd = ['rm -f "$OUT/results.json"']
     assert _note_status(cmd, [], "The results are in the table below.") == {"delete: rm": "NOT_MENTIONED"}

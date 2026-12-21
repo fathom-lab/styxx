@@ -445,7 +445,7 @@ def _shell_targets_read(text: str) -> Tuple[List[str], bool]:
                     m = _REDIRECT_WORD.match(t)
                     if m:                                   # a redirection, never a target
                         # the operator alone (2>, >, <): its file follows; 2>&1 carries its own
-                        skip_next = m.end() == len(t) and not re.search(r"&\d*$", t)
+                        skip_next = m.end() == len(t) and not re.search(r"&\d+$", t)
                         continue
                     if t.startswith("-"):
                         continue
@@ -472,6 +472,21 @@ def _shell_targets_read(text: str) -> Tuple[List[str], bool]:
     return seen[:50], complete
 
 
+def _only_deletes(text: str) -> bool:
+    """True when every part of the command is a shell delete (``rm``, ``unlink``, ``git rm``...)."""
+    for seg in re.split(r"&&|\|\||[;|\n]", text):
+        try:
+            words = shlex.split(seg, posix=True)
+        except ValueError:
+            return False
+        if not words:
+            continue
+        base = words[0].rsplit("/", 1)[-1]
+        if not (base in _SHELL_DELETERS or (base == "git" and words[1:2] == ["rm"])):
+            return False
+    return True
+
+
 def command_notes(tool_name: str, tool_input: Any) -> Tuple[List[Dict[str, Any]], Optional[str]]:
     """Notes on what a command's text names: kind, pattern, and the targets of a delete. The
     command itself is never stored, only its SHA-256, because a command can carry a secret."""
@@ -489,6 +504,8 @@ def command_notes(tool_name: str, tool_input: Any) -> Tuple[List[Dict[str, Any]]
                 note["targets"] = targets
                 if not complete:
                     note["targets_partial"] = True
+                if not _only_deletes(text):
+                    note["command_does_more"] = True
             notes.append(note)
     return notes, _sha256(text.encode("utf-8", "replace"))
 
@@ -1344,6 +1361,7 @@ def reconcile(record: Mapping[str, Any], final_message: str, diff_text: Optional
         if targets and any(_named_target(t, msg) for t in targets):
             st = "NAMED"
         elif x.get("pattern") in _SCRATCH_NOTE_PATTERNS and targets and not x.get("targets_partial") and \
+                not x.get("command_does_more") and \
                 all(_is_scratch(t) for t in targets):
             st = "SCRATCH"
         elif _NOTE_WORDS[x["kind"]].search(msg):

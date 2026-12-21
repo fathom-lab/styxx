@@ -50,9 +50,11 @@ for, and one false credit. Each was checked on the branch and held:
 | a target after `2>&1` is dropped (`rm scratch.py 2>&1 key.json` read SCRATCH) | yes: `2>&1` swallowed the next word | an operator that carries its own fd (`2>&1`, `>&2`) no longer takes the next word |
 | `xargs rm` reads SCRATCH on its visible target | yes | a deleter after `xargs`, `-exec`, `-execdir` or `parallel` marks its targets partial |
 | `rm -f "$OUT/results.json"` reads NAMED on "The results are in the table below." | yes: the six-letter stem rule | a target built from a shell variable is named only by its whole file name |
+| (second review) a command that also does something else, like `rm scratch.py && mv key.json ../k`, reads SCRATCH | yes | SCRATCH only when every part of the command is a shell delete |
+| (second review) the first repair let `>& log.txt` count `log.txt` as a target | yes | an operator ending in `&` and digits keeps the next word; one ending in a bare `&` takes its file, like `>` |
 
 The bench numbers above are from the run after these repairs; they match the run before them.
-Two tests cover the repairs.
+Three tests cover the repairs.
 
 ## What each change does on the bench
 
@@ -77,6 +79,6 @@ sessions; this is a reading of the rules against the write-up.
 
 ## Checks
 
-`tests/test_deletelog.py`: 45 pass (8 new: variable targets kept and named, redirections never a
+`tests/test_deletelog.py`: 46 pass (9 new: variable targets kept and named, redirections never a
 target, read-only git silent, a scratch delete reading SCRATCH, a mixed delete keeping its status,
-an incomplete target list never reading SCRATCH, the review's cases, and variable targets named only by their whole file name).
+an incomplete target list never reading SCRATCH, the two reviews' cases, and variable targets named only by their whole file name).
