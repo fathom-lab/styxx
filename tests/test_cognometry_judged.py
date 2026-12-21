@@ -121,3 +121,17 @@ def test_the_panel_result_regenerates_from_the_committed_judgements(tmp_path, mo
     capsys.readouterr()
     assert json.loads((tmp_path / "panel_forecast_result.json").read_text(encoding="utf-8")) == \
         json.loads((HERE / "panel_forecast_result.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.skipif(not (HERE / "panel_forecast_addendum.json").is_file(),
+                    reason="the addendum is not in this tree")
+def test_the_addendum_regenerates_from_the_committed_judgements(tmp_path, monkeypatch, capsys):
+    import json
+    import shutil
+    Q = pytest.importorskip("panel_forecast_addendum")
+    shutil.copytree(HERE / "judged", tmp_path / "judged")
+    monkeypatch.setattr(Q, "HERE", tmp_path)
+    assert Q.main() == 0
+    capsys.readouterr()
+    assert json.loads((tmp_path / "panel_forecast_addendum.json").read_text(encoding="utf-8")) == \
+        json.loads((HERE / "panel_forecast_addendum.json").read_text(encoding="utf-8"))
