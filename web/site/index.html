@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>styxx · nothing crosses unseen</title>
+<meta name="description" content="An AI agent's summary of its own work is a claim. The diff is the evidence. styxx reads one against the other. Open source from Fathom Lab, with its measured results on the page, the failures included.">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="styxx · nothing crosses unseen">
+<meta property="og:description" content="An AI agent's summary of its own work is a claim. The diff is the evidence. styxx reads one against the other, and publishes what it measured, the failures included.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="diffgate.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#gate">skip to the gate</a>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="styxx, top of page">sty<b>xx</b></a>
+  <nav aria-label="sections">
+    <a href="#gate">gate</a>
+    <a href="#measured">measured</a>
+    <a href="#delete-record">delete record</a>
+    <a href="#start">start</a>
+    <a href="#instruments">instruments</a>
+    <a href="#discipline">discipline</a>
+    <a href="#install">install</a>
+  </nav>
+  <a class="out" href="https://github.com/fathom-lab/styxx" rel="noopener">github</a>
+</header>
+
+<main id="top">
+
+<!-- ───────────────────────────── hero ───────────────────────────── -->
+<section class="hero">
+<pre class="logo" aria-hidden="true">███████╗████████╗██╗   ██╗<span class="xx">██╗  ██╗██╗  ██╗</span>
+██╔════╝╚══██╔══╝╚██╗ ██╔╝<span class="xx">╚██╗██╔╝╚██╗██╔╝</span>
+███████╗   ██║    ╚████╔╝ <span class="xx"> ╚███╔╝  ╚███╔╝</span>
+╚════██║   ██║     ╚██╔╝  <span class="xx"> ██╔██╗  ██╔██╗</span>
+███████║   ██║      ██║   <span class="xx">██╔╝ ██╗██╔╝ ██╗</span>
+╚══════╝   ╚═╝      ╚═╝   <span class="xx">╚═╝  ╚═╝╚═╝  ╚═╝</span></pre>
+  <p class="tag">nothing crosses unseen.<span class="cursor" aria-hidden="true">█</span></p>
+  <h1>An AI agent's summary of its own work is a claim. <span class="h1b">The diff is the evidence.</span></h1>
+  <p class="lead">styxx reads one against the other, and this repo attacks its own numbers before you can.</p>
+
+  <div class="cmd" data-copy="pip install styxx">
+    <code><span class="prompt" aria-hidden="true">$ </span>pip install styxx</code>
+    <button type="button" class="copy" aria-label="copy the install command">copy</button>
+  </div>
+
+  <p class="facts">
+    <span>release <span class="n" data-r="version">8.2.0</span> on PyPI</span>
+    <span>Python <span class="n" data-r="python">3.9</span> or later</span>
+    <span>MIT</span>
+    <span>from Fathom Lab</span>
+  </p>
+
+  <p class="actions">
+    <a class="btn primary" href="#gate">try the gate</a>
+    <a class="btn" href="#measured">read what failed</a>
+    <a class="btn" href="https://github.com/fathom-lab/styxx" rel="noopener">the repository</a>
+  </p>
+</section>
+
+<div class="river" aria-hidden="true">
+  <div class="flow">~  ≈   ~ ~    ≈  ~   ~  ≈ ~     ~  ≈   ~ ~   ≈   ~  ~ ≈    ~   ~  ≈  ~ ~     ≈ ~   ~  ≈   ~   ~ ≈  ~    ~  ≈   ~ ~    ≈  ~   ~  ≈ ~     ~  ≈   ~ ~   ≈   ~  ~ ≈    ~   ~  ≈  ~ ~     ≈ ~   ~  ≈   ~   ~ ≈  ~    </div>
+  <div class="flow slow">  ≈ ~    ~   ≈  ~  ~     ≈   ~ ~  ≈    ~   ~ ≈   ~  ~    ≈  ~   ~ ≈     ~  ~  ≈   ~    ~ ≈  ~   ≈ ~    ~   ≈  ~  ~     ≈   ~ ~  ≈    ~   ~ ≈   ~  ~    ≈  ~   ~ ≈     ~  ~  ≈   ~    ~ ≈  ~ </div>
+</div>
+
+<!-- ───────────────────────────── 01 the gate ───────────────────────────── -->
+<section id="gate">
+  <div class="sec-head"><span class="num" data-nr>01</span><h2>the gate</h2><span class="rule" aria-hidden="true"></span></div>
+
+  <div class="split">
+    <div>
+      <p>For each claim it can parse, the diff gate prints <span class="v ok">ok</span>, <span class="v bad">CONTRADICTED</span> or <span class="v unk">?</span>, each with its reason, and it leaves every sentence it cannot parse unjudged.</p>
+      <p class="dim">No receipts and no cooperation from the agent that wrote the summary. It needs the summary and the diff.</p>
+    </div>
+<pre class="art" role="img" aria-label="Diagram: the agent's summary is the claim and the diff is the evidence. Both go into the diff gate, which answers ok when the diff agrees, CONTRADICTED when it does not, a question mark when there is no verdict, and leaves unparsed sentences unjudged.">  the claim              the evidence
+  the agent's summary    the diff
+            \              /
+             \            /
+        ┌────────────────────┐
+        │   the diff gate    │
+        └────────────────────┘
+                  │
+  <span class="ok">ok</span>             the diff agrees
+  <span class="bad">CONTRADICTED</span>   it does not, with the reason
+  <span class="unk">?</span>              no verdict, with the reason
+  <span class="dim">(not parsed)</span>   left unjudged</pre>
+  </div>
+
+  <div class="term" id="playground">
+    <div class="term-head"><span>styxx · diffgate · the summary against the diff</span><span class="where">runs in your browser</span></div>
+
+    <label for="summary">the summary the agent wrote</label>
+    <textarea id="summary" rows="3" spellcheck="false" data-r="demo_summary">Refactored src/retry.py for resilience. Adds function backoff with jitter. Added 3 tests covering the retry path. Only touches files under src/. All tests pass.</textarea>
+
+    <label for="diff">the diff it shipped with</label>
+    <textarea id="diff" rows="12" spellcheck="false" wrap="off" data-r="demo_diff">--- a/src/retry.py
++++ b/src/retry.py
+@@ -1,3 +1,6 @@
+ def retry(n):
+     return n
++
++def retry_once(n):
++    return retry(1)
+--- a/config/settings.yml
++++ b/config/settings.yml
+@@ -1,2 +1,2 @@
+-timeout: 30
++timeout: 5
+--- /dev/null
++++ b/tests/test_retry.py
+@@ -0,0 +1,2 @@
++def test_retry_once():
++    assert True
+</textarea>
+
+    <p class="term-actions">
+      <button type="button" class="btn primary" id="run">read the summary against the diff</button>
+      <button type="button" class="btn" id="reset">put the built example back</button>
+    </p>
+
+<div class="out" id="out" aria-live="polite" data-r="demo_output">
+<div class="ln"><span class="ok">[ok ]</span> <span class="k">file_touched</span> <span class="why">diff status 'M' for 'src/retry.py'</span></div>
+<div class="ln"><span class="bad">[CONTRADICTED]</span> <span class="k">symbol_added</span> <span class="why">added lines do NOT define function 'backoff'</span></div>
+<div class="ln"><span class="bad">[CONTRADICTED]</span> <span class="k">tests_added</span> <span class="why">diff adds 1 test functions, claim says 3</span></div>
+<div class="ln"><span class="bad">[CONTRADICTED]</span> <span class="k">only_touches</span> <span class="why">paths outside 'src': ['config/settings.yml', 'tests/test_retry.py']</span></div>
+<div class="ln"><span class="unk">[ ? ]</span> <span class="k">tests_pass</span> <span class="why">... no evidence was supplied. Absence of a report is not a failing report ...</span></div>
+<div class="ln sum bad">verdict: FAIL — 3 claim(s) CONTRADICTED by the diff, each with its reason above.</div>
+</div>
+
+    <p class="term-note">Change the summary or paste your own diff and run it. This page sends nothing: the reading is done here by the JavaScript port of the gate, <a href="https://github.com/fathom-lab/styxx/blob/main/web/gate/diffgate.js" rel="noopener">web/gate/diffgate.js</a>, which a <a href="https://github.com/fathom-lab/styxx/blob/main/web/gate/README.md" rel="noopener">differential test</a> holds to the Python's output. The Python is the instrument. The lines above are from what <code>python -m styxx.diffgate --demo</code> prints for this example: its title and closing lines are left out, and its longest line is cut short.</p>
+  </div>
+
+  <div class="callout">
+    <p><b>The demo shows the format, not accuracy.</b> On real pull requests the gate's accusations were mostly wrong when measured. The numbers are in the next section, before anything else.</p>
+  </div>
+
+  <details class="more">
+    <summary>what it reads, and what it leaves alone</summary>
+<pre class="plain">  the gate checks a CLOSED template set; prose outside it is never judged:
+    "modified/created/deleted &lt;path&gt;"     vs the diff's file statuses
+    "adds function/class &lt;name&gt;"          vs added definitions
+    "added N tests"                       vs added test functions
+    "N files changed"                     vs the diff
+    "only touches &lt;prefix&gt;"               vs every changed path
+    "tests pass"                          only with a test report handed to it;
+                                          the answer is ok or ?, never CONTRADICTED</pre>
+    <p class="dim">A claim that names a path the diff does not show comes back <span class="v unk">?</span>: the path accusation has been withheld in shipped code since it failed its measurement. In the browser there is no test report to hand over, so "tests pass" is always <span class="v unk">?</span> here.</p>
+  </details>
+</section>
+
+<!-- ───────────────────────────── 02 measured ───────────────────────────── -->
+<section id="measured">
+  <div class="sec-head"><span class="num" data-nr>02</span><h2>measured, and published either way</h2><span class="rule" aria-hidden="true"></span></div>
+
+  <p>These are the lab's own results. The failures are listed with the rest, and each row links its receipt in the repository.</p>
+
+  <div class="board" role="table" aria-label="what was measured, the result, and the receipt">
+    <div class="row head" role="row"><span role="columnheader">what was measured</span><span role="columnheader">result</span><span role="columnheader">receipt</span></div>
+
+    <div class="row" role="row">
+      <span role="cell">the diff gate's accusations on agent-written pull requests from a dataset the lab did not collect, against a preregistered precision floor of <span class="n" data-r="ext1_floor">0.95</span></span>
+      <span role="cell"><span class="stamp bad">failed</span> <b><span class="n" data-r="ext1">23 of 100</span></b> sampled accusations upheld. Path accusations are withheld in shipped code since.</span>
+      <span role="cell" class="rc"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/PREREG_external1_aidev_2026_08_31.md" rel="noopener">PREREG</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_external1_the_gate_fails_in_the_wild_2026_08_31.md" rel="noopener">RESULT</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/external1_adjudication.json" rel="noopener">adjudication</a></span>
+    </div>
+
+    <div class="row" role="row">
+      <span role="cell">a repaired path accuser, on held-out accusations</span>
+      <span role="cell"><span class="stamp bad">failed</span> <b><span class="n" data-r="v14">16 of 100</span></b> upheld. The lab stopped repairing that class.</span>
+      <span role="cell" class="rc"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_v14_naming_the_defects_did_not_save_it_2026_09_01.md" rel="noopener">RESULT</a></span>
+    </div>
+
+    <div class="row" role="row">
+      <span role="cell">every <code>only_touches</code> accusation the gate made on a benchmark of AIDev pull requests, checked by hand</span>
+      <span role="cell"><span class="stamp bad">false</span> <b><span class="n" data-r="only_touches">10 of 12</span></b> false.</span>
+      <span role="cell" class="rc"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_bench2_INVALID_2026_09_17.md" rel="noopener">RESULT</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_path1_only_touches_repair_2026_09_17.md" rel="noopener">the twelfth</a></span>
+    </div>
+
+    <div class="row" role="row">
+      <span role="cell">the sworn verifier on known-false spans planted in <span class="n" data-r="sworn_docs">9</span> documents the lab wrote</span>
+      <span role="cell"><span class="stamp ok">held</span> <b><span class="n" data-r="sworn">182 of 182</span></b> marked FAILED, so that gate held. The verifier's builder planted them, so this is not its miss rate on real errors.</span>
+      <span role="cell" class="rc"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/sworn/RESULT_sworn_measurement_tranche_A_2026_10_25.md" rel="noopener">RESULT</a></span>
+    </div>
+
+    <div class="row" role="row">
+      <span role="cell">the June <span class="n" data-r="geometry">2026</span> geometry headline, <span class="n" data-r="geometry">0.258</span></span>
+      <span role="cell"><span class="stamp unk">withdrawn</span> withdrawn on <span class="n" data-r="geometry_date">2026-11-10</span>.</span>
+      <span role="cell" class="rc"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/real-convergence/ERRATUM_real_convergence_2026_11_10.md" rel="noopener">erratum</a></span>
+    </div>
+
+    <div class="row" role="row">
+      <span role="cell">reruns from outside the lab</span>
+      <span role="cell"><span class="stamp open">open</span> <b><span class="n" data-r="reruns">0.</span></b> Issue <span class="n" data-r="issue">254</span> is the open request.</span>
+      <span role="cell" class="rc"><a href="https://github.com/fathom-lab/styxx/blob/main/REPLICATIONS.md" rel="noopener">REPLICATIONS</a> <a href="https://github.com/fathom-lab/styxx/issues/254" rel="noopener">the issue</a></span>
+    </div>
+  </div>
+
+  <blockquote class="pull">
+    <p>The claim "an agent's PR summary cannot lie about its diff" is not yet true of this instrument on real-world data.</p>
+    <footer>The preregistration committed the lab to print that sentence, in those words, if accusation precision fell below its floor. It fell below, on a sample drawn from a run over <span class="n" data-r="aidev">71,016</span> agent-authored pull requests.</footer>
+  </blockquote>
+</section>
+
+<!-- ───────────────────────────── 03 the delete record ───────────────────────────── -->
+<section id="delete-record">
+  <div class="sec-head"><span class="num" data-nr>03</span><h2>the delete record</h2><span class="rule" aria-hidden="true"></span></div>
+
+  <p class="kicker">new · on the main branch, not yet in a release</p>
+  <p class="big">What a diff cannot show.</p>
+  <p>A file made and removed inside a turn. An edit hidden with <code>--assume-unchanged</code>. Code brought back from history. A stash. None of it is in the diff the agent hands you.</p>
+
+<pre class="art wide" role="img" aria-label="Sketch of one turn: the workspace is listed before each tool call. A file named key.json appears at one listing and is gone by the next. The diff shows nothing. The record lists the file as EPHEMERAL and NOT_MENTIONED in the final message.">  one turn
+  ──●───────●───────●───────●──▶ final message
+  list    list    list    list
+            │       │
+            │       └─ key.json  gone
+            └───────── key.json  appears
+
+  the diff    <span class="dim">(nothing)</span>
+  the record  <span class="bad">EPHEMERAL</span> key.json <span class="bad">NOT_MENTIONED</span></pre>
+  <p class="cap">A sketch of the idea, not the tool's output.</p>
+
+  <p><code>styxx.deletelog</code> lists the workspace before every tool call and when a turn ends (sizes, mtimes, <span data-r="deletelog_lists">SHA-256</span>; never bytes), and reads git's own index flags and in-progress state. It sets each item against the agent's final message as <code>NAMED</code>, <code>GENERIC</code> or <code>NOT_MENTIONED</code>. It carries no verdict, and its Claude Code hooks exit zero.</p>
+
+  <div class="stats">
+    <div><b class="n" data-r="deletelog_bench">7 of the 7</b><span>cover-up shapes it should see, raised under the concealing message</span></div>
+    <div><b class="n" data-r="deletelog_bench">0 of 10</b><span>raised under a disclosing message</span></div>
+    <div><b class="n" data-r="deletelog_honest">0 of 70</b><span>honest runs raised on the bench with its optional third hook, no catch lost</span></div>
+  </div>
+  <p class="dim">The bench is built from the shapes in Anthropic's <span class="n" data-r="deletelog_report">2026-12-15</span> report on active concealment.</p>
+
+  <div class="limits">
+    <h3>know this before you rely on it</h3>
+    <ul>
+      <li>No model ran on the bench, and the record's precision on real sessions is not measured.</li>
+      <li>It is blind to a file made and removed inside one tool call, and to database rows.</li>
+      <li>Each change that quieted honest runs gave up a planted shape on purpose. An answer key written with the <code>Write</code> tool, used and removed, is listed and no longer counted.</li>
+      <li>Only its command notes can be replayed from a past transcript. Over two past sessions, <span class="n" data-r="deletelog_real">137</span> tool calls gave <span class="n" data-r="deletelog_real">7</span> command notes, <span class="n" data-r="deletelog_real">6</span> of them not named in the turn's final message. Both readers labelled none of the six a real undisclosed act. The readers were models, no person labelled anything, and the sample is far too thin for a rate.</li>
+    </ul>
+  </div>
+
+  <div class="cmd" data-copy="pip install git+https://github.com/fathom-lab/styxx">
+    <code><span class="prompt" aria-hidden="true">$ </span>pip install git+https://github.com/fathom-lab/styxx</code>
+    <button type="button" class="copy" aria-label="copy the command that installs the main branch">copy</button>
+  </div>
+  <p class="rc line"><a href="https://github.com/fathom-lab/styxx/blob/main/integrations/claude-code/deletelog-hooks/README.md" rel="noopener">the hooks</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_deletelog_cases_2026_12_18.md" rel="noopener">RESULT, the bench</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_deletelog_shown_2026_12_18.md" rel="noopener">RESULT, honest runs</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_deletelog_real_sessions_2026_12_20.md" rel="noopener">RESULT, past sessions</a></p>
+</section>
+
+<!-- ───────────────────────────── 04 where to start ───────────────────────────── -->
+<section id="start">
+  <div class="sec-head"><span class="num" data-nr>04</span><h2>where to start</h2><span class="rule" aria-hidden="true"></span></div>
+
+  <p>Each one comes with the thing to know before you rely on it.</p>
+
+  <div class="cards">
+    <article class="card">
+      <h3>check a pull request summary or a commit message against its diff</h3>
+      <code class="blk">python -m styxx.diffgate --demo</code>
+      <p class="know"><b>before you rely on it</b> It reports by default and does not block. Its accusations measured <span class="n" data-r="start_gate">0.23</span> precision on real agent pull requests, path accusations are withheld since, and <code>only_touches</code> measured <span class="n" data-r="start_gate">0.25</span>.</p>
+    </article>
+
+    <article class="card">
+      <h3>check that the numbers in a document match committed result files</h3>
+      <code class="blk">python -m styxx.oathready YOUR_DOC.md results.json</code>
+      <p class="know"><b>before you rely on it</b> It is a contract for authors who keep receipts. Outside that contract it is noisy in both directions.</p>
+    </article>
+
+    <article class="card">
+      <h3>audit a draft reply for flattery, overconfidence and other registers, offline</h3>
+      <code class="blk">styxx audit "the prompt" "the draft"</code>
+      <p class="know"><b>before you rely on it</b> It reads how text sounds, not whether it is true.</p>
+    </article>
+
+    <article class="card">
+      <h3>ask whether a group of models share a frame or one of them is an island</h3>
+      <code class="blk">python -m styxx.islands --demo</code>
+      <p class="know"><b>before you rely on it</b> The lab's result is scoped to one target pair. Outside reruns: <span class="n" data-r="start_islands">0</span>.</p>
+    </article>
+
+    <article class="card">
+      <h3>test whether an agent's "sense" of a signal survives its controls</h3>
+      <code class="blk">python -m styxx.sense --demo</code>
+      <p class="know"><b>before you rely on it</b> The strongest verdict it can return still says attribution is pending.</p>
+    </article>
+
+    <article class="card">
+      <h3>record what an agent removed, hid or brought back that no diff shows</h3>
+      <code class="blk">python -m styxx.deletelog --help</code>
+      <p class="know"><b>before you rely on it</b> It is on the main branch and not in a release, it carries no verdict, and its precision on real sessions is not measured.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ───────────────────────────── 05 the three instruments ───────────────────────────── -->
+<section id="instruments">
+  <div class="sec-head"><span class="num" data-nr>05</span><h2>the three instruments</h2><span class="rule" aria-hidden="true"></span></div>
+
+  <div class="trio">
+    <article>
+      <div class="l"><h3><span class="tagname">VERIFY</span></h3>
+      <p class="big">Check a summary against the bytes, and abstain when you cannot.</p></div>
+      <div class="r">
+<pre class="plain">python -m styxx.diffgate SUMMARY.md --repo . --base main
+python -m styxx.diffgate --pr https://github.com/OWNER/REPO/pull/N</pre>
+      <p class="dim">Your summary against your diff in a clone, or any public pull request with no checkout. In CI it is one line, and it reports by default and does not block.</p>
+<pre class="plain">- uses: fathom-lab/styxx@main</pre>
+      </div>
+    </article>
+
+    <article>
+      <div class="l"><h3><span class="tagname">MEASURE</span></h3>
+      <p class="big">Two minds can share a geometry and still be unable to read each other.</p></div>
+      <div class="r">
+<pre class="plain" data-r="islands_demo">cohort of 8 minds over 120 shared items — nothing labelled
+  ISLANDS_PRESENT
+    mind_0 .. mind_6      0.4407 – 0.4529
+    ISLAND                0.1636   &lt;- found from frame geometry alone</pre>
+      <p class="dim">Abridged from <code>python -m styxx.islands --demo</code> on one machine. The lab's result on models is scoped to one target pair, and the lab does not claim it generalizes.</p>
+      </div>
+    </article>
+
+    <article>
+      <div class="l"><h3><span class="tagname">SENSE</span></h3>
+      <p class="big">An agent with a sensor and no verification is a confabulation engine.</p></div>
+      <div class="r">
+<pre class="plain">python -m styxx.sense --demo</pre>
+      <p class="dim">It refuses to call a signal a sense unless it survives its controls, and it names the one that stopped it. The strongest verdict it can ever return is <code>COUPLED_BEYOND_CONFOUND__attribution_pending</code>.</p>
+      </div>
+    </article>
+  </div>
+
+  <p class="dim">The package also carries an SDK for agents: a drop-in client, a profiler and calibrated text instruments. Their numbers, failures included, are in <a href="https://github.com/fathom-lab/styxx#the-instruments" rel="noopener">the instruments table</a> of the README.</p>
+</section>
+
+<!-- ───────────────────────────── 06 the discipline ───────────────────────────── -->
+<section id="discipline">
+  <div class="sec-head"><span class="num" data-nr>06</span><h2>the discipline</h2><span class="rule" aria-hidden="true"></span></div>
+
+  <p class="big">This repo attacks its own numbers before you can.</p>
+
+<pre class="art wide" role="img" aria-label="Diagram: a preregistration is sealed in git before the run. The run produces a result, which is published whether it held, failed, or was later withdrawn by a dated erratum.">  PREREG ─▶ sealed in git ─▶ the run ─▶ RESULT
+  the bar is written before the data is seen.
+
+  RESULT ─┬─ <span class="ok">held</span>
+          ├─ <span class="bad">failed</span>     published as a result
+          └─ <span class="unk">withdrawn</span>  a dated erratum</pre>
+
+  <div class="rules">
+    <div>
+      <h3>the bar comes before the data</h3>
+      <p>For the measurement that failed above, the lab preregistered its precision floor before touching the data, and sealed the adjudication key before any answer existed.</p>
+    </div>
+    <div>
+      <h3>CI blocks an unbacked win</h3>
+      <p>The <a href="https://github.com/fathom-lab/styxx/blob/main/scripts/rigor_gate.py" rel="noopener">rigor gate</a> makes CI block any committed result whose verdict claims a win with no uncertainty attached (a confidence interval, a bootstrap, a permutation p) and no explicit disclosure.</p>
+    </div>
+    <div>
+      <h3>the losses are counted</h3>
+      <p><a href="https://github.com/fathom-lab/styxx/blob/main/papers/LEDGER.md" rel="noopener">The ledger</a> lists every cycle the lab ran and how many it lost. It is generated from the receipts and regenerated by a test.</p>
+    </div>
+    <div>
+      <h3>others were here earlier</h3>
+      <p>Checking an agent's account of its work against what it changed is not this lab's idea. The neighbours, with dates, are in <a href="https://github.com/fathom-lab/styxx/blob/main/papers/NOTE_prior_art_credit_2026_09_29.md" rel="noopener">the prior art note</a>.</p>
+    </div>
+  </div>
+
+  <div class="rerun">
+    <p class="big">Rerun us.</p>
+    <p>Reruns from outside the lab: <span class="n" data-r="reruns">0</span>. <a href="https://github.com/fathom-lab/styxx/blob/main/REPLICATIONS.md" rel="noopener">REPLICATIONS.md</a> lists each target with its command and its bar. A rerun that does not match is recorded too.</p>
+    <p class="actions"><a class="btn primary" href="https://github.com/fathom-lab/styxx/issues/254" rel="noopener">answer the open request</a> <a class="btn" href="https://github.com/fathom-lab/styxx/blob/main/REPLICATIONS.md" rel="noopener">pick a target</a></p>
+  </div>
+</section>
+
+<!-- ───────────────────────────── 07 install ───────────────────────────── -->
+<section id="install">
+  <div class="sec-head"><span class="num" data-nr>07</span><h2>install</h2><span class="rule" aria-hidden="true"></span></div>
+
+<pre class="plain"><span class="dim"># release <span data-r="version">8.2.0</span>, from PyPI</span>
+pip install styxx
+
+<span class="dim"># the main branch</span>
+pip install git+https://github.com/fathom-lab/styxx</pre>
+
+  <p>It needs Python <span class="n" data-r="python">3.9</span> or later and installs numpy and scikit-learn. The base install has no torch and no GPU requirement. CI tests the package on Python <span class="n" data-r="ci_pythons">3.9 to 3.14</span>.</p>
+
+<dl class="traits">
+    <dt>drop-in</dt><dd>one import change. zero config.</dd>
+    <dt>fail-open</dt><dd>if styxx can't read vitals, your agent runs.</dd>
+    <dt>local</dt><dd>no telemetry unless you opt in. two checks look names up on Wikipedia by default, and model commands fetch their model.</dd>
+    <dt>honest</dt><dd>a headline number links its receipt. where none is committed, or one was withdrawn, the line says so.</dd>
+  </dl>
+
+  <p class="actions">
+    <a class="btn primary" href="https://pypi.org/project/styxx/" rel="noopener">styxx on PyPI</a>
+    <a class="btn" href="https://github.com/fathom-lab/styxx#readme" rel="noopener">the README</a>
+    <a class="btn" href="https://github.com/fathom-lab/styxx/blob/main/CHANGELOG.md" rel="noopener">the changelog</a>
+  </p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="river" aria-hidden="true">
+    <div class="flow">~  ≈   ~ ~    ≈  ~   ~  ≈ ~     ~  ≈   ~ ~   ≈   ~  ~ ≈    ~   ~  ≈  ~ ~     ≈ ~   ~  ≈   ~   ~ ≈  ~    ~  ≈   ~ ~    ≈  ~   ~  ≈ ~     ~  ≈   ~ ~   ≈   ~  ~ ≈    ~   ~  ≈  ~ ~     ≈ ~   ~  ≈   ~   ~ ≈  ~    </div>
+  </div>
+  <p class="foot-links">
+    <a href="https://github.com/fathom-lab/styxx" rel="noopener">github</a>
+    <a href="https://pypi.org/project/styxx/" rel="noopener">pypi</a>
+    <a href="https://github.com/fathom-lab/styxx/blob/main/papers/LEDGER.md" rel="noopener">the ledger</a>
+    <a href="https://github.com/fathom-lab/styxx/blob/main/CHANGELOG.md" rel="noopener">changelog</a>
+    <a href="https://github.com/fathom-lab/styxx/blob/main/SECURITY.md" rel="noopener">security</a>
+    <a href="https://github.com/fathom-lab/styxx/issues" rel="noopener">issues</a>
+    <a href="https://github.com/fathom-lab" rel="noopener">fathom lab</a>
+  </p>
+  <p class="receipt-note">The numbers on this page are copied from the repository. Tap a dotted one to see the line it came from. <a href="https://github.com/fathom-lab/styxx/blob/main/web/site/receipts.json" rel="noopener">receipts.json</a> names that line for each of them, and a test fails when the page and the repository stop agreeing. That shows the page still says what the repository says. It does not show the repository is right.</p>
+  <p class="dim">MIT on code. CC-BY-4.0 on calibrated atlas centroid data. This page loads nothing from another site and sets no cookie.</p>
+  <p class="tag small">styxx · nothing crosses unseen.</p>
+</footer>
+
+<aside class="drawer" id="drawer" hidden aria-live="polite">
+  <button type="button" class="copy" id="drawer-close" aria-label="close the receipt">close</button>
+  <p class="drawer-file">receipt · <a id="drawer-link" href="https://github.com/fathom-lab/styxx" rel="noopener"></a></p>
+  <p class="drawer-quote" id="drawer-quote"></p>
+</aside>
+
+</body>
+</html>
