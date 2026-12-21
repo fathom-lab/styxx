@@ -1,6 +1,6 @@
 # telepathy v1
 
-Two studies of the lab's June "telepathy" protocol (`../PREREG_telepathy_v0_2026_06_10.md`): a new word is
+Studies of the lab's June "telepathy" protocol (`../PREREG_telepathy_v0_2026_06_10.md`): a new word is
 sent from one language model to another as its 96 distances to the sender's anchor words, through a
 dictionary found without labels.
 
@@ -12,7 +12,7 @@ dictionary found without labels.
 | `PREREG_telepathy_v1_search_2026_12_21.md` | a third sealed plan, written after the first study ran: does a two-level search (kinds first, then words) get past the wall the first study measured |
 | `telepathy_search.py`, `run_search.py`, `receipt_search.json`, `RESULT_telepathy_v1_search_2026_12_21.md` | its locked code (numpy only), the run and what it says |
 | `PREREG_telepathy_v1_landmarks_2026_12_21.md` | a fourth sealed plan: a search that is told nothing about the word set, on the June words and on the larger August bank of `papers/disjoint-worlds` |
-| `telepathy_landmarks.py`, `run_landmarks.py` | its locked code; `receipt_landmarks.json` and its RESULT are added after the seal |
+| `telepathy_landmarks.py`, `run_landmarks.py`, `receipt_landmarks.json`, `RESULT_telepathy_v1_landmarks_2026_12_21.md` | its locked code (numpy only), the run and what it says |
 | `made_up_landmarks.py`, `made_up_landmarks.txt` | that search on made-up word sets, including one with no groups, where it fails |
 | `checks_after_run.py`, `checks_after_run.json` | two checks made after the search's run, outside its plan |
 | `PREREG_telepathy_v1_clean_reps_2026_12_21.md` | a second sealed plan, **not yet run**: June's gate on arrays re-extracted without the bare-word template |
