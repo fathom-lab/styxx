@@ -135,9 +135,14 @@ def test_receipt_failures_are_mismatch(repo):
     r["headline"]["receipt"]["pointer"] = "/nope"
     assert "MISMATCH" in marks(r, repo)
 
+    outside = repo.parent / "outside.json"               # a real file, correct hash, outside
+    outside.write_text(json.dumps(RESULT), encoding="utf-8")
     r = base(repo)
-    r["headline"]["receipt"]["path"] = "../r.json"       # leaves the repository
-    assert "MISMATCH" in marks(r, repo)
+    r["headline"]["receipt"] = {"path": "../outside.json", "pointer": "/auc",
+                                "sha256_lf": A.sha256_lf(outside.read_bytes())}
+    out = A.assay_reading(r, repo)
+    assert "MISMATCH" in out["marks"]
+    assert any("leaves the repository" in n for n in out["notes"])
 
     r = base(repo)
     r["headline"]["receipt"]["path"] = "missing.json"
@@ -189,7 +194,7 @@ def test_cosine_readings_are_set_against_random_directions(repo):
     assert out["marks"] == ["UNRECEIPTED", "NULL-EXPECTED"]
     assert out["null_sd"] == pytest.approx(2048 ** -0.5)
     r["headline"]["value"] = 0.30
-    assert A.assay_reading(r, repo)["marks"] == ["UNRECEIPTED"]
+    assert A.assay_reading(r, repo)["marks"] == ["UNRECEIPTED", "OFF-NULL"]
     r["null"] = {"kind": "chance", "value": 0.0}
     with pytest.raises(A.AssayError):
         A.assay_reading(r, repo)
@@ -254,7 +259,9 @@ def test_command_line_exit_codes(repo, capsys):
     capsys.readouterr()
     assert A.main(["--demo"]) == 0
     demo = capsys.readouterr().out
-    assert "steady" in demo and "HELD" in demo and "FLOOR-CARRIED" in demo
+    rows = {line.split()[0]: line for line in demo.splitlines() if line.strip()}
+    assert rows["steady"].rstrip().endswith("HELD")
+    assert rows["talker"].rstrip().endswith("FLOOR-CARRIED TRANSFER-FAILED")
 
 
 @pytest.mark.skipif(not (ATLAS.is_file() and ATLAS_RESULT.is_file()),
@@ -267,3 +274,89 @@ def test_the_committed_atlas_replays_to_its_committed_marks():
     assert {r["id"]: r["marks"] for r in report["readings"]} == \
         {r["id"]: r["marks"] for r in committed["readings"]}
     assert report["n_held"] == committed["n_held"]
+
+
+# --- cases added after an independent read of the first version (2026-12-21) -------------------
+
+def test_a_cosine_is_never_held_even_with_a_receipt(repo):
+    (repo / "geo.json").write_text(json.dumps({"m": [[1.0, 0.3], [0.3, 1.0]], "small": 0.01}),
+                                   encoding="utf-8")
+    digest = A.sha256_lf((repo / "geo.json").read_bytes())
+    r = {"id": "c", "instrument": "axes", "construct": "two axes are distinct",
+         "access": "activations",
+         "headline": {"metric": "cosine", "value": 0.3,
+                      "receipt": {"path": "geo.json", "sha256_lf": digest, "pointer": "/m/0/1"}},
+         "null": {"kind": "random-direction", "dim": 2048}}
+    assert A.assay_reading(r, repo)["marks"] == ["OFF-NULL"]
+    r["headline"] = {"metric": "cosine", "value": 0.01,
+                     "receipt": {"path": "geo.json", "sha256_lf": digest, "pointer": "/small"}}
+    assert A.assay_reading(r, repo)["marks"] == ["NULL-EXPECTED"]
+    r["headline"]["value"] = 1.5
+    with pytest.raises(A.AssayError):
+        A.assay_reading(r, repo)
+
+
+@pytest.mark.parametrize("null", [
+    {"kind": "chance", "value": 0.56},
+    {"kind": "chance", "value": float("-inf")},
+    {"kind": "chance", "value": 0.0},
+    {"kind": "permutation", "value": 0.5},
+])
+def test_the_issuer_cannot_choose_the_auc_null(repo, null):
+    r = base(repo)
+    r["null"] = null
+    with pytest.raises(A.AssayError):
+        A.assay_reading(r, repo)
+    r["null"] = {"kind": "chance", "value": 0.5}
+    assert marks(r, repo) == ["HELD"]
+
+
+@pytest.mark.parametrize("value", [float("inf"), float("-inf"), 10 ** 400, float("nan")])
+def test_non_finite_values_are_refused(repo, value):
+    r = base(repo)
+    r["headline"]["value"] = value
+    with pytest.raises(A.AssayError):
+        A.assay_reading(r, repo)
+
+
+def test_a_companion_may_not_reuse_the_headlines_own_number(repo):
+    r = base(repo)
+    r["transfer"] = [{"to": "itself", "value": 0.90, "receipt": rc(repo, "/auc")}]
+    out = A.assay_reading(r, repo)
+    assert out["marks"] == ["IN-SAMPLE"]
+    assert any("headline's own number" in n for n in out["notes"])
+
+
+def test_a_text_literal_must_stand_alone_on_its_line(repo):
+    (repo / "loop.md").write_text("| loop | 0.9995 | 10.999 |\n| ok | **0.999** | 0.9995 |\n",
+                                  encoding="utf-8")
+    digest = A.sha256_lf((repo / "loop.md").read_bytes())
+    inside = {"path": "loop.md", "sha256_lf": digest,
+              "line_contains": ["| loop |", "0.999"], "literal": "0.999"}
+    assert A.check_receipt(inside, 0.999, repo)[0] is False     # only inside 0.9995 and 10.999
+    alone = dict(inside, line_contains=["| ok |", "0.999"])
+    assert A.check_receipt(alone, 0.999, repo) == (True, "ok")
+
+
+def test_list_pointers_take_plain_indexes_only(repo):
+    r = base(repo)
+    r["headline"] = {"metric": "auc", "value": 0.9, "receipt": rc(repo, "/nested/-1/v")}
+    assert "MISMATCH" in marks(r, repo)
+
+
+def test_bad_input_ends_in_an_exit_code_not_a_traceback(repo):
+    path = repo / "fp.json"
+    doc = {"fingerprint_version": A.SPEC_VERSION, "readings": [base(repo)]}
+    doc["readings"][0]["headline"]["receipt"]["path"] = "x" * 5000
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    assert A.main(["verify", str(path), "--repo", str(repo)]) == 1
+    doc["readings"][0]["headline"]["receipt"]["path"] = "a\u0000b"
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    assert A.main(["verify", str(path), "--repo", str(repo)]) == 1
+    doc["readings"][0] = {"id": "c", "instrument": "a", "construct": "b", "access": "text",
+                          "headline": {"metric": "cosine", "value": 0.1},
+                          "null": {"kind": "random-direction", "dim": 10 ** 400}}
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    assert A.main(["verify", str(path), "--repo", str(repo)]) == 1
+    path.write_text("[" * 200000, encoding="utf-8")
+    assert A.main(["verify", str(path), "--repo", str(repo)]) == 2

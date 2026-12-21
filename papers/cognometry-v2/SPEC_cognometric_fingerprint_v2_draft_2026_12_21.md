@@ -3,6 +3,9 @@
 Fathom Lab · 2026-12-21 · **DRAFT. Not deposited, no DOI, nothing here is released.**
 Reference verifier: `styxx/assay.py`. Conformance vectors: `tests/test_assay.py`.
 
+Revised once, after an independent read of the first result: see section 10 and
+`AMENDMENT_after_review_2026_12_21.md`.
+
 Version 1.0 (`papers/cognometric-fingerprint-spec-v1.0.md`, deposited 2026-04-24) stays as it was
 deposited. This draft does not edit it. It replaces one thing: what a fingerprint has to carry
 before anyone should read its numbers.
@@ -16,8 +19,10 @@ says what a simpler explanation would have scored.
 The lab's own later work shows what that costs. Read against each other:
 
 - The 1.0 abstract quotes AUCs of 0.998, 0.994, 0.976 and 0.943 as validation. The lab's audit of
-  2026-09-01 (`papers/AUDIT_the_whole_program_2026_09_01.md`, section 5) records that the
-  near-perfect AUCs are register detectors: they read how text sounds.
+  2026-09-01 (`papers/AUDIT_the_whole_program_2026_09_01.md`, section 5) lists 0.998, 0.976 and
+  0.943 as quoted in release documents with no caveat, and gives as what killed them that "the
+  near-perfect AUCs are register detectors at a construct ceiling". The audit's table does not
+  name the 1.0 specification; the same three numbers stand in its abstract.
 - The length-floor audit of 2026-06-23
   (`papers/grounded-honesty-axis/FINDING_suite_length_floor_2026_06_23.md`) found that word count
   alone recovers most of the headline for four of six instruments.
@@ -71,13 +76,14 @@ is ignored and noted.
   computed from other published scores and no model was run for it; such a reading is marked
   `DERIVED` and cannot be `HELD`.
 - `headline.metric` is `auc` or `cosine` in this draft. Other metrics wait for a later revision.
-- `null` for an `auc` reading is `{"kind": "chance", "value": z}` and defaults to 0.5. For a
-  `cosine` reading it is required: `{"kind": "random-direction", "dim": d}`, the width of the
-  space the two directions live in.
+- `null` for an `auc` reading is `{"kind": "chance", "value": 0.5}` or absent. No other value is
+  accepted in this draft: an issuer may not choose the null. For a `cosine` reading it is
+  required: `{"kind": "random-direction", "dim": d}`, the width of the space the two directions
+  live in.
 - `floor.kind` and `control.kind` are free text that names the baseline. A floor MUST be
   content-blind: it may count words, characters, sentences or punctuation, and it may not read
   meaning.
-- Every value is stated to at least two decimals.
+- Every value is a finite number, stated to at least two decimals.
 
 ## 4. Receipts (normative)
 
@@ -91,9 +97,13 @@ A receipt points at a committed result file, never at the document that makes th
 - `path` is relative to the repository root and may not leave it.
 - `sha256_lf` is the sha256 of the file's bytes with CRLF read as LF. The lab's audit found that a
   plain hash reports false drift on a Windows checkout; this field cannot.
-- A JSON receipt carries an RFC 6901 `pointer` to a number.
+- A JSON receipt carries an RFC 6901 `pointer` to a number. A list index is a plain non-negative
+  integer.
 - A text receipt carries `line_contains`, a list of strings that must all stand on one line of
-  the file, and `literal`, the number as written there, which must be one of those strings.
+  the file, and `literal`, the number as written there, which must be one of those strings and
+  must stand alone on that line: 0.999 is not found inside 0.9995.
+- A companion whose receipt names the headline's own number (the same file and the same pointer
+  or table line) is not counted and is noted.
 - The stated value agrees with a receipt when the receipt's number rounds to it at the precision
   the value was stated with, and never looser than two decimals.
 
@@ -102,7 +112,7 @@ companion without a receipt is not counted and is noted.
 
 ## 5. The marks (normative)
 
-For an `auc` reading with headline `h` and null `z`, write `above = h − z`.
+For an `auc` reading with headline `h` and null `z = 0.5`, write `above = h − z`.
 
 | mark | condition |
 |---|---|
@@ -119,8 +129,10 @@ For an `auc` reading with headline `h` and null `z`, write `above = h − z`.
 
 For a `cosine` reading, the null standard deviation is `1 / sqrt(dim)`. The reading is
 `NULL-EXPECTED` when `|h| ≤ 2 / sqrt(dim)`: two random directions in that space would give the
-same number, so the number is not evidence that the directions were found. Floor, control and
-transfer do not apply to a cosine reading.
+same number, so the number is not evidence that the directions were found. Otherwise it is
+`OFF-NULL`: the directions overlap more than random ones do. A cosine reading is never `HELD`,
+because neither outcome shows that two directions measure distinct things. Floor, control and
+transfer do not apply to it.
 
 Shares are rounded to nine places before they are compared. The three bars are one half each.
 They are conventions, fixed here so that two verifiers agree; a consumer may hold a reading to
@@ -147,6 +159,11 @@ python -m styxx.assay --demo
   says nothing about a confound nobody thought to test.
 - A transfer to one other model is one other model.
 - The marks describe a number. They do not say the construct exists.
+- A receipt binds bytes, not roles. The verifier cannot tell whether a transfer was scored with
+  the instrument as it ships, or whether a floor was computed on the headline's corpus. The first
+  assay attached a run of the wrong feature extractor to an instrument, and that was found by
+  reading the script, not by the verifier.
+- JSON drops trailing zeros, so a value published as 0.9720 is checked as 0.972.
 
 ## 8. What carries over from 1.0, and what does not
 
@@ -163,3 +180,12 @@ readings and is assayed as such.
 - Whether one half is the right bar. It was chosen as the plainest one after the lab's June
   shares had been read; no other value was tried.
 - A signed form, so that a fingerprint can be checked away from the repository it was built in.
+
+## 10. Changed after the first assay
+
+The first result (`RESULT_assay_own_suite_2026_12_21.md` at commit `3f34d9cc`) was read by a
+second reader. Six changes to this draft and the verifier followed, each closing a way a
+fingerprint could earn a mark it should not: the auc null is fixed at 0.5; non-finite values are
+refused; a cosine is never `HELD` and gains `OFF-NULL`; a text literal must stand alone; a
+companion may not reuse the headline's number; list indexes are plain. The reasons are in
+`AMENDMENT_after_review_2026_12_21.md`. None of the three bars moved.

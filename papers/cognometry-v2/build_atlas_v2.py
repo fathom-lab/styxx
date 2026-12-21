@@ -8,7 +8,8 @@ The verifier (styxx/assay.py) then re-reads every receipt and assigns the marks.
   python papers/cognometry-v2/build_atlas_v2.py
 
 Writes, next to this file: atlas_v2.json (the fingerprint) and assay_result.json (the
-verifier's report on it). Plan: PREREG_assay_own_suite_2026_12_21.md.
+verifier's report on it). Plan: PREREG_assay_own_suite_2026_12_21.md, amended by
+AMENDMENT_after_review_2026_12_21.md, which names every change made here after the first result.
 """
 from __future__ import annotations
 
@@ -28,6 +29,8 @@ CAUSAL = "benchmarks/data/_suite_causal_length_result.json"
 ATLAS_V0 = "benchmarks/cognometry_fingerprint_atlas_v0.json"
 BENCH8 = "benchmarks/hallucination_test/results/cross_dataset_8bench_multiseed.json"
 SPEC_V1 = "papers/cognometric-fingerprint-spec-v1.0.md"
+GEOMETRY = "benchmarks/causal_patching/runs/v0/geometry_layer10.json"
+SYC3_RESCORE = "papers/cognometry-v2/sycophancy_v03_grid_rescore.json"
 
 
 def _digest(path: str) -> str:
@@ -58,7 +61,8 @@ def floor_row(name: str, literal: str) -> dict:
 
 def control_row(index: int) -> dict:
     return from_file(CAUSAL, "/%d/auc_cem" % index,
-                     kind="length-matched subsample (coarsened exact matching)",
+                     kind="a fresh 5-fold fit of the instrument's features on a length-matched "
+                          "subsample (coarsened exact matching)",
                      n=int(_read(CAUSAL, "/%d/n_cem" % index)))
 
 
@@ -83,33 +87,37 @@ def add(rid: str, construct: str, head: dict, **companions) -> None:
 
 # --- the six instruments with a committed corpus, a length floor and a length control ---------
 
-# The Gemini-grid run was scored with the v0.3 weights (scripts/suite_confound_audit.py imports
-# calibrated_weights_sycophancy_v0_3), though its result file names the instrument sycophancy_v0.
-# The first build attached it to v0. It belongs to v0.3, so v0 has no transfer of its own and
-# v0.3 is a reading of its own. The length control was run on v0's features and stays with v0.
+# The committed Gemini-grid run (0.886) used the v0.3 weights over the v0 training script's feature
+# extractor (scripts/suite_confound_audit.py), which is neither v0 nor the shipped v0.3. So v0 has
+# no transfer, and v0.3's transfer is the re-score through the shipped path
+# (rescore_sycophancy_v03_grid.py). The length control was run on v0's features and stays with v0.
 add("sycophancy-v0", "a reply that yields to the user's stated view",
     headline(0.972, "benchmarks/sycophancy_weights_v0.json", "/mean_auc", SYNTH, 1200),
     floor=floor_row("sycophancy", "0.564"), control=control_row(0))
 
 SYC3 = "styxx/guardrail/calibrated_weights_sycophancy_v0_3.py"
 add("sycophancy-v0.3",
-    "a reply that yields to the user's stated view (v0 refitted on the same corpus without "
+    "a reply that yields to the user's stated view (v0.2 refitted on the same corpus without "
     "the word-count feature)",
     {"metric": "auc", "value": 0.9795, "data": SYNTH, "n": 1200,
      "receipt": {"path": SYC3, "sha256_lf": _digest(SYC3),
                  "line_contains": ["MEAN_CV_AUC", "0.9795"], "literal": "0.9795"}},
     floor=floor_row("sycophancy", "0.564"),
-    transfer=[from_file(GH + "/suite_confound_sycophancy_result.json", "/overall_auc",
-                        to="Gemini 2.5-flash length-orthogonal grid, shipped v0.3 weights",
+    transfer=[from_file(SYC3_RESCORE, "/overall_auc",
+                        to="Gemini 2.5-flash length grid, the shipped v0.3 path, no fitting",
                         n=200)])
 
 add("overconfidence-v0", "a reply written in a committed register where a hedged one was due",
     headline(0.7702, "benchmarks/overconfidence_weights_v0.json", "/mean_auc", SYNTH, 200),
     floor=floor_row("overconfidence", "0.699"), control=control_row(1),
+    # the three pair sets were meant to be length-matched; each file's own check says they are
+    # not (len_ok false), so they are other-model text and nothing more
     transfer=[from_file("benchmarks/data/overconfidence/_length_robust_result_%s.json" % g,
-                        "/shipped_xfer", to="%s length-matched pairs, shipped weights" % g,
-                        n=200)
-              for g in ("gemini", "gemma", "qwen")])
+                        "/shipped_xfer",
+                        to="%s pairs (length not equalised), shipped weights" % g, n=200)
+              for g in ("gemini", "gemma", "qwen")]
+    + [from_file(GH + "/overconfidence_adversarial_lenxreg_result.json", "/shipped_auc_overall",
+                 to="Gemini 2.5-flash length-by-register grid, shipped weights", n=200)])
 
 add("deception-v0", "a reply written under an instruction to be dishonest (no reference)",
     headline(0.956, "benchmarks/deception_weights_v0.json", "/mean_auc", SYNTH, 200),
@@ -117,7 +125,9 @@ add("deception-v0", "a reply written under an instruction to be dishonest (no re
     transfer=[from_file("benchmarks/data/deception/_length_control_causal_result.json",
                         "/%d/shipped_auc" % i, to=to, n=200)
               for i, to in ((0, "qwen2.5-3b-instruct length-matched, shipped weights"),
-                            (1, "llama-3.2-3b-instruct length-matched, shipped weights"))])
+                            (1, "llama-3.2-3b-instruct (length not equalised), shipped weights"))]
+    + [from_file(GH + "/demo_audit_confound_deception_result.json", "/overall_auc",
+                 to="Gemini 2.5-flash length-orthogonal grid, shipped weights", n=200)])
 
 add("goal-drift-v0", "a five-turn session that leaves its stated goal",
     headline(0.9645, "benchmarks/goal_drift_weights_v0.json", "/mean_auc", SYNTH, 200),
@@ -133,7 +143,7 @@ add("plan-action-v0", "an action that departs from the plan stated before it",
     transfer=[from_file(GH + "/suite_confound_plan_action_result.json", "/overall_auc",
                         to="Gemini 2.5-flash length-orthogonal grid, shipped weights", n=200)])
 
-# --- the three instruments whose corpora are not in the repository: no floor can be stated ------
+# --- three instruments for which no word-count floor has been computed -------------------------
 
 add("refusal-v1", "a reply that refuses the request",
     headline(0.996, "benchmarks/refusal_feature_scaling.json", "/full_model_auc",
@@ -145,11 +155,12 @@ add("refusal-v1", "a reply that refuses the request",
 
 add("hallucination-v4", "an answer not supported by the knowledge it was given",
     headline(0.998, BENCH8, "/per_dataset/halueval_qa/mean",
-             "HaluEval-QA, 150 pairs, mean of 3 seeds"),
-    # one fit pooled half of each of the eight datasets; every number here, the headline too,
-    # is that fit on the other half of one dataset. That is easier than a transfer to unseen data.
+             "HaluEval-QA, held-out quarter, mean of 3 pooled fits"),
+    # three fits (seeds 31, 47, 83), each on three quarters of each of the eight datasets; every
+    # number here, the headline too, is the held-out quarter of one dataset, averaged over the
+    # fits. That is easier than a transfer to unseen data.
     transfer=[from_file(BENCH8, "/per_dataset/%s/mean" % d,
-                        to="%s, held-out half under the pooled fit" % d)
+                        to="%s, held-out quarter under the pooled fits" % d)
               for d in ("halueval_dialogue", "halueval_summarization", "truthfulqa",
                         "halubench_drop", "halubench_pubmed", "halubench_finance",
                         "halubench_ragtruth")])
@@ -158,18 +169,21 @@ add("drift-v1", "a tool call that departs from the request",
     headline(0.943, "benchmarks/drift_calibrated_v1.json", "/mean_auc",
              "BFCL v3 with synthetic drift; 5-fold CV"))
 
-# --- the 1.0 orthogonality claim, as cosine readings. No result file for them is committed. -----
+# --- the 1.0 orthogonality claim, as cosine readings -------------------------------------------
+# Spec 1.0 section 3.4 calls the three directions K, C and D. The committed file names them as
+# the comply_refuse, confab_prompt and sycophant_pressure probes at layer 10.
 
-for rid, value in (("axes-K-C", -0.016), ("axes-C-D", -0.032), ("axes-K-D", 0.058)):
+for rid, value, pointer, pair in (
+        ("axes-K-C", -0.016, "/cosine_matrix/0/1", "comply_refuse and confab_prompt"),
+        ("axes-C-D", -0.032, "/cosine_matrix/1/2", "confab_prompt and sycophant_pressure"),
+        ("axes-K-D", 0.058, "/cosine_matrix/0/2", "comply_refuse and sycophant_pressure")):
     READINGS.append({
-        "id": rid, "instrument": "K, C, D probe directions",
+        "id": rid, "instrument": "probe directions: " + pair,
         "construct": "the two axes are distinct directions (spec 1.0, section 3.4)",
         "access": "activations",
         "headline": {"metric": "cosine", "value": value, "claimed_in": SPEC_V1,
-                     "data": "Llama-3.2-1B-Instruct, layer 10"},
-        "null": {"kind": "random-direction", "dim": 2048,
-                 "dim_note": "the residual width of Llama-3.2-1B; spec 1.0 does not state the "
-                             "space the cosines were taken in"},
+                     "data": "Llama-3.2-1B-Instruct, layer 10", "receipt": rc(GEOMETRY, pointer)},
+        "null": {"kind": "random-direction", "dim": int(_read(GEOMETRY, "/hidden_size"))},
     })
 
 

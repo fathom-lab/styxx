@@ -22,7 +22,7 @@ receipt or the document's shape fails, 2 the command was used wrongly.
 What this does not do: it runs no experiment. A receipt shows that the stated number stands in
 a committed file whose hash the fingerprint pins. It does not show that the file is right.
 
-Standard library only.
+This module imports only the standard library.
 """
 from __future__ import annotations
 
@@ -30,6 +30,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -47,10 +48,18 @@ NULL_SIGMAS = 2.0           # a cosine within this many null standard deviations
 ACCESS = ("activations", "logprob", "text", "derived")
 METRICS = ("auc", "cosine")
 
+AUC_NULL = 0.5              # the auc null is fixed in this draft; an issuer may not choose it
+MAX_DIM = 10 ** 9
+
 ADVERSE_ORDER = (
-    "MISMATCH", "UNRECEIPTED", "DERIVED", "AT-NULL", "NULL-EXPECTED", "NO-FLOOR",
+    "MISMATCH", "UNRECEIPTED", "DERIVED", "AT-NULL", "NULL-EXPECTED", "OFF-NULL", "NO-FLOOR",
     "FLOOR-CARRIED", "CONTROL-CARRIED", "IN-SAMPLE", "TRANSFER-FAILED",
 )
+
+_INDEX = re.compile(r"^(0|[1-9][0-9]*)$")
+#: what can go wrong while a receipt's file is found, read and parsed
+_READ_ERRORS = (OSError, ValueError, TypeError, KeyError, IndexError, OverflowError,
+                RecursionError, RuntimeError)
 
 
 class AssayError(ValueError):
@@ -94,6 +103,8 @@ def _resolve_pointer(doc: Any, pointer: str) -> Any:
     for raw in pointer[1:].split("/"):
         token = raw.replace("~1", "/").replace("~0", "~")
         if isinstance(cur, list):
+            if not _INDEX.match(token):
+                raise KeyError(pointer)
             cur = cur[int(token)]
         elif isinstance(cur, dict):
             cur = cur[token]
@@ -110,19 +121,22 @@ def check_receipt(receipt: Any, value: float, repo: Path) -> Tuple[bool, str]:
     want = receipt.get("sha256_lf")
     if not isinstance(rel, str) or not isinstance(want, str):
         return False, "receipt needs path and sha256_lf"
-    root = repo.resolve()
-    target = (root / rel).resolve()
-    if root != target and root not in target.parents:
-        return False, "receipt path leaves the repository"
-    if not target.is_file():
-        return False, "no such file: %s" % rel
-    data = target.read_bytes()
+    try:
+        root = repo.resolve()
+        target = (root / rel).resolve()
+        if root != target and root not in target.parents:
+            return False, "receipt path leaves the repository"
+        if not target.is_file():
+            return False, "no such file: %s" % rel
+        data = target.read_bytes()
+    except _READ_ERRORS:
+        return False, "cannot read the receipt's file"
     if sha256_lf(data) != want:
         return False, "hash differs for %s" % rel
     if "pointer" in receipt:
         try:
             found = _resolve_pointer(json.loads(data.decode("utf-8")), str(receipt["pointer"]))
-        except (KeyError, IndexError, ValueError, TypeError):
+        except _READ_ERRORS:
             return False, "pointer %s does not resolve in %s" % (receipt["pointer"], rel)
         if not _agrees(value, found):
             return False, "%s holds %r at %s, the fingerprint states %r" % (
@@ -139,10 +153,13 @@ def check_receipt(receipt: Any, value: float, repo: Path) -> Tuple[bool, str]:
             return False, "literal is not a number"
         if not _agrees(value, stated_in_file):
             return False, "literal %s is not the stated value %r" % (literal, value)
+        # the literal must stand alone: 0.55 is not found inside 0.556 or 10.55
+        alone = re.compile(r"(?<![0-9.])" + re.escape(literal) + r"(?![0-9]|\.[0-9])")
         for line in data.decode("utf-8", errors="replace").splitlines():
-            if all(str(p) in line for p in parts):
+            if all(str(p) in line for p in parts) and alone.search(line):
                 return True, "ok"
-        return False, "no line of %s holds all of %r" % (rel, parts)
+        return False, "no line of %s holds all of %r with %s standing alone" % (
+            rel, parts, literal)
     return False, "receipt needs a pointer, or line_contains with a literal"
 
 
@@ -152,9 +169,26 @@ def check_receipt(receipt: Any, value: float, repo: Path) -> Tuple[bool, str]:
 
 def _number(obj: Any, where: str) -> float:
     value = obj.get("value") if isinstance(obj, dict) else None
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or math.isnan(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise AssayError("%s needs a numeric value" % where)
-    return float(value)
+    try:
+        number = float(value)
+    except OverflowError:
+        raise AssayError("%s needs a finite value" % where)
+    if math.isnan(number) or math.isinf(number):
+        raise AssayError("%s needs a finite value" % where)
+    return number
+
+
+def _same_place(a: Any, b: Any) -> bool:
+    """True when two receipts name the same number: same file and same pointer or table line."""
+    if not isinstance(a, dict) or not isinstance(b, dict) or a.get("path") != b.get("path"):
+        return False
+    if "pointer" in a or "pointer" in b:
+        return a.get("pointer") == b.get("pointer")
+    return a.get("literal") == b.get("literal") and \
+        sorted(map(str, a.get("line_contains") or [])) == \
+        sorted(map(str, b.get("line_contains") or []))
 
 
 def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
@@ -183,8 +217,11 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
         notes.append("the issuer wrote marks; they were ignored")
 
     def receipted(obj: Dict[str, Any], value: float, label: str) -> Optional[bool]:
-        """None: no receipt. True: verified. False: failed (marks MISMATCH)."""
+        """None: no receipt, or the headline's own. True: verified. False: failed (MISMATCH)."""
         if "receipt" not in obj:
+            return None
+        if obj is not head and _same_place(obj["receipt"], head.get("receipt")):
+            notes.append("%s points at the headline's own number and was not counted" % label)
             return None
         ok, why = check_receipt(obj["receipt"], value, repo)
         if not ok:
@@ -203,20 +240,22 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
     if metric == "cosine":
         dim = null.get("dim")
         if null.get("kind") != "random-direction" or isinstance(dim, bool) \
-                or not isinstance(dim, int) or dim < 2:
+                or not isinstance(dim, int) or not 2 <= dim <= MAX_DIM:
             raise AssayError("%s: a cosine reading needs null {kind: random-direction, dim}" % rid)
+        if abs(h) > 1.0:
+            raise AssayError("%s: a cosine lies between -1 and 1" % rid)
         sd = 1.0 / math.sqrt(dim)
         out["null_sd"] = sd
         out["null_sigmas"] = abs(h) / sd
-        if abs(h) <= NULL_SIGMAS * sd:
-            marks.append("NULL-EXPECTED")
+        # A cosine is never HELD. Near zero it is what random directions give, so it is no
+        # evidence the directions were found; away from zero the directions overlap.
+        marks.append("NULL-EXPECTED" if abs(h) <= NULL_SIGMAS * sd else "OFF-NULL")
         return _finish(out, marks, notes)
 
-    z = 0.5
+    z = AUC_NULL
     if null:
-        if null.get("kind") != "chance":
-            raise AssayError("%s: an auc reading's null must be {kind: chance, value}" % rid)
-        z = _number(null, "%s: null" % rid)
+        if null.get("kind") != "chance" or _number(null, "%s: null" % rid) != AUC_NULL:
+            raise AssayError("%s: an auc reading's null is {kind: chance, value: 0.5}" % rid)
     above = h - z
     if above <= 0:
         marks.append("AT-NULL")
@@ -230,7 +269,7 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
             raise AssayError("%s: %s must be an object" % (rid, name))
         value = _number(obj, "%s: %s" % (rid, name))
         state = receipted(obj, value, name)
-        if state is None:
+        if state is None and "receipt" not in obj:
             notes.append("%s has no receipt and was not counted" % name)
         return value if state else None
 
@@ -259,7 +298,7 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
             raise AssayError("%s: transfer %d needs a 'to'" % (rid, i))
         value = _number(item, "%s: transfer %d" % (rid, i))
         state = receipted(item, value, "transfer to %s" % item["to"])
-        if state is None:
+        if state is None and "receipt" not in item:
             notes.append("transfer to %s has no receipt and was not counted" % item["to"])
         elif state:
             counted.append((value, item["to"]))
@@ -419,13 +458,16 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 2
     try:
         document = json.loads(Path(args.fingerprint).read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
-        print("cannot read %s: %s" % (args.fingerprint, exc), file=sys.stderr)
+    except (OSError, ValueError, RecursionError) as exc:
+        print("cannot read %s: %s" % (args.fingerprint, type(exc).__name__), file=sys.stderr)
         return 2
     try:
         report = assay(document, Path(args.repo))
     except AssayError as exc:
         print("not a version 2 fingerprint: %s" % exc, file=sys.stderr)
+        return 1
+    except _READ_ERRORS as exc:
+        print("not a version 2 fingerprint: %s" % type(exc).__name__, file=sys.stderr)
         return 1
     if args.json:
         print(json.dumps(report, indent=1, sort_keys=True))
