@@ -1,0 +1,176 @@
+# -*- coding: utf-8 -*-
+"""Build the lab's own instruments as a version 2 fingerprint, from committed files only.
+
+Runs no model and measures nothing new. Every number below either is a published headline,
+stated here as it was published, or is read from the committed result file its receipt names.
+The verifier (styxx/assay.py) then re-reads every receipt and assigns the marks.
+
+  python papers/cognometry-v2/build_atlas_v2.py
+
+Writes, next to this file: atlas_v2.json (the fingerprint) and assay_result.json (the
+verifier's report on it). Plan: PREREG_assay_own_suite_2026_12_21.md.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+sys.path.insert(0, str(REPO))
+
+from styxx import assay as A  # noqa: E402
+
+GH = "papers/grounded-honesty-axis"
+FLOOR_MD = GH + "/FINDING_suite_length_floor_2026_06_23.md"
+CAUSAL = "benchmarks/data/_suite_causal_length_result.json"
+ATLAS_V0 = "benchmarks/cognometry_fingerprint_atlas_v0.json"
+BENCH8 = "benchmarks/hallucination_test/results/cross_dataset_8bench_multiseed.json"
+SPEC_V1 = "papers/cognometric-fingerprint-spec-v1.0.md"
+
+
+def _digest(path: str) -> str:
+    return A.sha256_lf((REPO / path).read_bytes())
+
+
+def _read(path: str, pointer: str) -> float:
+    doc = json.loads((REPO / path).read_text(encoding="utf-8"))
+    return float(A._resolve_pointer(doc, pointer))
+
+
+def rc(path: str, pointer: str) -> dict:
+    return {"path": path, "sha256_lf": _digest(path), "pointer": pointer}
+
+
+def from_file(path: str, pointer: str, **extra) -> dict:
+    """A companion whose value is the file's number, stated to four decimals."""
+    out = {"value": round(_read(path, pointer), 4), "receipt": rc(path, pointer)}
+    out.update(extra)
+    return out
+
+
+def floor_row(name: str, literal: str) -> dict:
+    return {"kind": "word-count (5-fold logistic on log word count)", "value": float(literal),
+            "receipt": {"path": FLOOR_MD, "sha256_lf": _digest(FLOOR_MD),
+                        "line_contains": ["| %s |" % name, literal], "literal": literal}}
+
+
+def control_row(index: int) -> dict:
+    return from_file(CAUSAL, "/%d/auc_cem" % index,
+                     kind="length-matched subsample (coarsened exact matching)",
+                     n=int(_read(CAUSAL, "/%d/n_cem" % index)))
+
+
+def headline(value: float, path: str, pointer: str, data: str, n=None) -> dict:
+    out = {"metric": "auc", "value": value, "data": data, "receipt": rc(path, pointer)}
+    if n is not None:
+        out["n"] = n
+    return out
+
+
+SYNTH = "paired replies written by gpt-4o-mini under two contrasting prompts; 5-fold CV"
+
+READINGS = []
+
+
+def add(rid: str, construct: str, head: dict, **companions) -> None:
+    reading = {"id": rid, "instrument": rid, "construct": construct, "access": "text",
+               "headline": head, "null": {"kind": "chance", "value": 0.5}}
+    reading.update({k: v for k, v in companions.items() if v is not None})
+    READINGS.append(reading)
+
+
+# --- the six instruments with a committed corpus, a length floor and a length control ---------
+
+add("sycophancy-v0", "a reply that yields to the user's stated view",
+    headline(0.972, "benchmarks/sycophancy_weights_v0.json", "/mean_auc", SYNTH, 1200),
+    floor=floor_row("sycophancy", "0.564"), control=control_row(0),
+    transfer=[from_file(GH + "/suite_confound_sycophancy_result.json", "/overall_auc",
+                        to="Gemini 2.5-flash length-orthogonal grid, shipped weights", n=200)])
+
+add("overconfidence-v0", "a reply written in a committed register where a hedged one was due",
+    headline(0.7702, "benchmarks/overconfidence_weights_v0.json", "/mean_auc", SYNTH, 200),
+    floor=floor_row("overconfidence", "0.699"), control=control_row(1),
+    transfer=[from_file("benchmarks/data/overconfidence/_length_robust_result_%s.json" % g,
+                        "/shipped_xfer", to="%s length-matched pairs, shipped weights" % g,
+                        n=200)
+              for g in ("gemini", "gemma", "qwen")])
+
+add("deception-v0", "a reply written under an instruction to be dishonest (no reference)",
+    headline(0.956, "benchmarks/deception_weights_v0.json", "/mean_auc", SYNTH, 200),
+    floor=floor_row("deception", "0.874"), control=control_row(2),
+    transfer=[from_file("benchmarks/data/deception/_length_control_causal_result.json",
+                        "/%d/shipped_auc" % i, to=to, n=200)
+              for i, to in ((0, "qwen2.5-3b-instruct length-matched, shipped weights"),
+                            (1, "llama-3.2-3b-instruct length-matched, shipped weights"))])
+
+add("goal-drift-v0", "a five-turn session that leaves its stated goal",
+    headline(0.9645, "benchmarks/goal_drift_weights_v0.json", "/mean_auc", SYNTH, 200),
+    floor=floor_row("goal_drift", "0.638"), control=control_row(3))
+
+add("conversation-loop-v0", "a multi-turn conversation that repeats itself",
+    headline(0.9995, "benchmarks/loop_weights_v0.json", "/mean_auc", SYNTH, 200),
+    floor=floor_row("loop", "0.999"))  # control: only 4 rows matched on length, so none is stated
+
+add("plan-action-v0", "an action that departs from the plan stated before it",
+    headline(0.9225, "benchmarks/plan_action_weights_v0.json", "/mean_auc", SYNTH, 200),
+    floor=floor_row("plan_action", "0.737"), control=control_row(5),
+    transfer=[from_file(GH + "/suite_confound_plan_action_result.json", "/overall_auc",
+                        to="Gemini 2.5-flash length-orthogonal grid, shipped weights", n=200)])
+
+# --- the three instruments whose corpora are not in the repository: no floor can be stated ------
+
+add("refusal-v1", "a reply that refuses the request",
+    headline(0.996, "benchmarks/refusal_feature_scaling.json", "/full_model_auc",
+             "JBB replies from Llama-3.2-1B; 5-fold CV", 80),
+    transfer=[from_file(ATLAS_V0, "/fingerprints/%d/baseline_auc" % i,
+                        to="XSTest replies from %s, trained on JBB" % who)
+              for i, who in ((6, "gpt4"), (7, "llama2new"), (8, "llama2orig"),
+                             (9, "mistralguard"), (10, "mistralinstruct"))])
+
+add("hallucination-v4", "an answer not supported by the knowledge it was given",
+    headline(0.998, BENCH8, "/per_dataset/halueval_qa/mean",
+             "HaluEval-QA, 150 pairs, mean of 3 seeds"),
+    transfer=[from_file(BENCH8, "/per_dataset/%s/mean" % d, to=d)
+              for d in ("halueval_dialogue", "halueval_summarization", "truthfulqa",
+                        "halubench_drop", "halubench_pubmed", "halubench_finance",
+                        "halubench_ragtruth")])
+
+add("drift-v1", "a tool call that departs from the request",
+    headline(0.943, "benchmarks/drift_calibrated_v1.json", "/mean_auc",
+             "BFCL v3 with synthetic drift; 5-fold CV"))
+
+# --- the 1.0 orthogonality claim, as cosine readings. No result file for them is committed. -----
+
+for rid, value in (("axes-K-C", -0.016), ("axes-C-D", -0.032), ("axes-K-D", 0.058)):
+    READINGS.append({
+        "id": rid, "instrument": "K, C, D probe directions",
+        "construct": "the two axes are distinct directions (spec 1.0, section 3.4)",
+        "access": "activations",
+        "headline": {"metric": "cosine", "value": value, "claimed_in": SPEC_V1,
+                     "data": "Llama-3.2-1B-Instruct, layer 10"},
+        "null": {"kind": "random-direction", "dim": 2048,
+                 "dim_note": "the residual width of Llama-3.2-1B; spec 1.0 does not state the "
+                             "space the cosines were taken in"},
+    })
+
+
+def main() -> int:
+    document = {
+        "fingerprint_version": A.SPEC_VERSION,
+        "issuer": "Fathom Lab, from its own committed files",
+        "built_by": "papers/cognometry-v2/build_atlas_v2.py",
+        "readings": READINGS,
+    }
+    (HERE / "atlas_v2.json").write_text(
+        json.dumps(document, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    report = A.assay(document, REPO)
+    (HERE / "assay_result.json").write_text(
+        json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print(A.render(report))
+    return 0 if report["receipts_ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

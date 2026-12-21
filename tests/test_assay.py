@@ -1,0 +1,269 @@
+# -*- coding: utf-8 -*-
+"""Conformance vectors for styxx.assay, the version 2 fingerprint verifier.
+
+Each case states its expected marks before the verifier runs. No network, temporary files only.
+The committed atlas (papers/cognometry-v2/atlas_v2.json) is replayed when it is present.
+"""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+from styxx import assay as A
+
+REPO = Path(__file__).resolve().parents[1]
+ATLAS = REPO / "papers" / "cognometry-v2" / "atlas_v2.json"
+ATLAS_RESULT = REPO / "papers" / "cognometry-v2" / "assay_result.json"
+
+RESULT = {
+    "auc": 0.90, "floor": 0.55, "floor_big": 0.80, "control": 0.88, "control_low": 0.62,
+    "xfer": 0.85, "xfer_low": 0.60, "chance": 0.48, "nested": [{"v": 0.9004}], "a/b": 0.9,
+}
+TABLE = "| name | floor |\n|---|---|\n| thing | **0.55** |\r\n| other | 0.80 |\n"
+
+
+@pytest.fixture()
+def repo(tmp_path):
+    (tmp_path / "r.json").write_text(json.dumps(RESULT), encoding="utf-8")
+    (tmp_path / "t.md").write_bytes(TABLE.encode("utf-8"))
+    return tmp_path
+
+
+def rc(repo, pointer):
+    return {"path": "r.json", "sha256_lf": A.sha256_lf((repo / "r.json").read_bytes()),
+            "pointer": pointer}
+
+
+def base(repo):
+    return {
+        "id": "x", "instrument": "x-v0", "construct": "a test construct", "access": "text",
+        "headline": {"metric": "auc", "value": 0.90, "receipt": rc(repo, "/auc")},
+        "floor": {"kind": "word-count", "value": 0.55, "receipt": rc(repo, "/floor")},
+        "control": {"kind": "length-matched", "value": 0.88, "receipt": rc(repo, "/control")},
+        "transfer": [{"to": "other", "value": 0.85, "receipt": rc(repo, "/xfer")}],
+    }
+
+
+def marks(reading, repo):
+    return A.assay_reading(reading, repo)["marks"]
+
+
+def test_a_reading_with_every_companion_in_bounds_is_held(repo):
+    out = A.assay_reading(base(repo), repo)
+    assert out["marks"] == ["HELD"]
+    assert out["floor_share"] == pytest.approx(0.125)
+    assert out["control_loss"] == pytest.approx(0.05)
+    assert out["transfer_kept"] == pytest.approx(0.875)
+
+
+def test_each_missing_or_failing_companion_has_its_mark(repo):
+    r = base(repo)
+    del r["floor"]
+    assert marks(r, repo) == ["NO-FLOOR"]
+
+    r = base(repo)
+    r["floor"] = {"kind": "word-count", "value": 0.80, "receipt": rc(repo, "/floor_big")}
+    assert marks(r, repo) == ["FLOOR-CARRIED"]
+
+    r = base(repo)
+    r["control"] = {"kind": "length-matched", "value": 0.62, "receipt": rc(repo, "/control_low")}
+    assert marks(r, repo) == ["CONTROL-CARRIED"]
+
+    r = base(repo)
+    r["transfer"] = []
+    assert marks(r, repo) == ["IN-SAMPLE"]
+
+    r = base(repo)
+    r["transfer"].append({"to": "weak", "value": 0.60, "receipt": rc(repo, "/xfer_low")})
+    out = A.assay_reading(r, repo)
+    assert out["marks"] == ["TRANSFER-FAILED"]
+    assert out["transfer_min_to"] == "weak"
+
+    r = base(repo)
+    del r["control"]
+    assert marks(r, repo) == ["HELD"], "a control is optional"
+
+
+def test_bars_are_inclusive_where_the_spec_says(repo):
+    # floor share exactly 0.50 is carried; transfer kept exactly 0.50 is not failed
+    (repo / "edge.json").write_text(json.dumps({"h": 0.9, "f": 0.7, "t": 0.7}), encoding="utf-8")
+    digest = A.sha256_lf((repo / "edge.json").read_bytes())
+
+    def e(p):
+        return {"path": "edge.json", "sha256_lf": digest, "pointer": p}
+
+    r = base(repo)
+    r["headline"] = {"metric": "auc", "value": 0.9, "receipt": e("/h")}
+    r["floor"] = {"kind": "word-count", "value": 0.7, "receipt": e("/f")}
+    r["transfer"] = [{"to": "o", "value": 0.7, "receipt": e("/t")}]
+    del r["control"]
+    assert marks(r, repo) == ["FLOOR-CARRIED"]
+
+
+def test_unreceipted_and_derived(repo):
+    r = base(repo)
+    del r["headline"]["receipt"]
+    assert marks(r, repo) == ["UNRECEIPTED"]
+
+    r = base(repo)
+    r["access"] = "derived"
+    assert marks(r, repo) == ["DERIVED"]
+
+
+def test_a_companion_without_a_receipt_is_not_counted(repo):
+    r = base(repo)
+    del r["floor"]["receipt"]
+    del r["transfer"][0]["receipt"]
+    out = A.assay_reading(r, repo)
+    assert out["marks"] == ["NO-FLOOR", "IN-SAMPLE"]
+    assert any("floor has no receipt" in n for n in out["notes"])
+
+
+def test_receipt_failures_are_mismatch(repo):
+    r = base(repo)
+    r["headline"]["value"] = 0.95                      # the file holds 0.90
+    assert "MISMATCH" in marks(r, repo)
+
+    r = base(repo)
+    r["headline"]["receipt"]["sha256_lf"] = "0" * 64     # the file changed
+    assert "MISMATCH" in marks(r, repo)
+
+    r = base(repo)
+    r["headline"]["receipt"]["pointer"] = "/nope"
+    assert "MISMATCH" in marks(r, repo)
+
+    r = base(repo)
+    r["headline"]["receipt"]["path"] = "../r.json"       # leaves the repository
+    assert "MISMATCH" in marks(r, repo)
+
+    r = base(repo)
+    r["headline"]["receipt"]["path"] = "missing.json"
+    assert "MISMATCH" in marks(r, repo)
+
+
+def test_rounding_follows_the_stated_precision(repo):
+    r = base(repo)
+    r["headline"] = {"metric": "auc", "value": 0.9, "receipt": rc(repo, "/nested/0/v")}
+    assert "MISMATCH" not in marks(r, repo)              # 0.9004 rounds to 0.90
+    r["headline"]["value"] = 0.9010
+    assert "MISMATCH" in marks(r, repo)                  # 0.9004 does not round to 0.901
+    assert A._agrees(1.0, 0.6) is False                  # never looser than two decimals
+    assert A._agrees(0.956, 0.9560000000000001) is True
+    assert A._agrees(0.5, float("nan")) is False
+    assert A._agrees(0.5, True) is False
+
+
+def test_pointer_escapes(repo):
+    r = base(repo)
+    r["headline"] = {"metric": "auc", "value": 0.9, "receipt": rc(repo, "/a~1b")}
+    assert "MISMATCH" not in marks(r, repo)
+
+
+def test_text_receipt_reads_a_table_line_and_ignores_line_endings(repo):
+    digest_lf = A.sha256_lf(TABLE.replace("\r\n", "\n").encode("utf-8"))
+    assert digest_lf == A.sha256_lf((repo / "t.md").read_bytes())
+    receipt = {"path": "t.md", "sha256_lf": digest_lf,
+               "line_contains": ["| thing |", "0.55"], "literal": "0.55"}
+    assert A.check_receipt(receipt, 0.55, repo) == (True, "ok")
+    assert A.check_receipt(receipt, 0.56, repo)[0] is False
+    wrong_row = dict(receipt, line_contains=["| other |", "0.55"])
+    assert A.check_receipt(wrong_row, 0.55, repo)[0] is False
+    no_literal = dict(receipt, line_contains=["| thing |"])
+    assert A.check_receipt(no_literal, 0.55, repo)[0] is False
+
+
+def test_headline_at_or_below_chance_is_at_null(repo):
+    r = base(repo)
+    r["headline"] = {"metric": "auc", "value": 0.48, "receipt": rc(repo, "/chance")}
+    assert marks(r, repo) == ["AT-NULL"]
+
+
+def test_cosine_readings_are_set_against_random_directions(repo):
+    r = {"id": "c", "instrument": "axes", "construct": "two axes are distinct",
+         "access": "activations", "headline": {"metric": "cosine", "value": -0.03},
+         "null": {"kind": "random-direction", "dim": 2048}}
+    out = A.assay_reading(r, repo)
+    assert out["marks"] == ["UNRECEIPTED", "NULL-EXPECTED"]
+    assert out["null_sd"] == pytest.approx(2048 ** -0.5)
+    r["headline"]["value"] = 0.30
+    assert A.assay_reading(r, repo)["marks"] == ["UNRECEIPTED"]
+    r["null"] = {"kind": "chance", "value": 0.0}
+    with pytest.raises(A.AssayError):
+        A.assay_reading(r, repo)
+
+
+def test_issuer_written_marks_are_ignored(repo):
+    r = base(repo)
+    del r["floor"]
+    r["marks"] = ["HELD"]
+    out = A.assay_reading(r, repo)
+    assert out["marks"] == ["NO-FLOOR"]
+    assert any("ignored" in n for n in out["notes"])
+
+
+@pytest.mark.parametrize("breaker", [
+    lambda r: r.pop("id"),
+    lambda r: r.pop("construct"),
+    lambda r: r.__setitem__("access", "vibes"),
+    lambda r: r["headline"].__setitem__("metric", "accuracy"),
+    lambda r: r["headline"].__setitem__("value", "0.9"),
+    lambda r: r.__setitem__("transfer", {"to": "x"}),
+    lambda r: r.__setitem__("null", {"kind": "random-direction", "dim": 8}),
+])
+def test_malformed_readings_are_refused(repo, breaker):
+    r = base(repo)
+    breaker(r)
+    with pytest.raises(A.AssayError):
+        A.assay_reading(r, repo)
+
+
+def test_document_shape_and_counts(repo):
+    held = base(repo)
+    bare = copy.deepcopy(held)
+    bare["id"] = "y"
+    del bare["floor"]
+    doc = {"fingerprint_version": A.SPEC_VERSION, "readings": [held, bare]}
+    report = A.assay(doc, repo)
+    assert report["n_readings"] == 2 and report["n_held"] == 1 and report["receipts_ok"]
+    assert report["mark_counts"] == {"HELD": 1, "NO-FLOOR": 1}
+    assert "1 of 2 readings HELD" in A.render(report)
+    with pytest.raises(A.AssayError):
+        A.assay({"fingerprint_version": "1.0", "readings": [held]}, repo)
+    with pytest.raises(A.AssayError):
+        A.assay({"fingerprint_version": A.SPEC_VERSION, "readings": [held, held]}, repo)
+    with pytest.raises(A.AssayError):
+        A.assay({"fingerprint_version": A.SPEC_VERSION, "readings": []}, repo)
+
+
+def test_command_line_exit_codes(repo, capsys):
+    doc = {"fingerprint_version": A.SPEC_VERSION, "readings": [base(repo)]}
+    path = repo / "fp.json"
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    assert A.main(["verify", str(path), "--repo", str(repo)]) == 0
+    assert "1 of 1 readings HELD" in capsys.readouterr().out
+    doc["readings"][0]["headline"]["value"] = 0.99
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    assert A.main(["verify", str(path), "--repo", str(repo)]) == 1
+    path.write_text("{}", encoding="utf-8")
+    assert A.main(["verify", str(path), "--repo", str(repo)]) == 1
+    assert A.main(["verify", str(repo / "absent.json")]) == 2
+    assert A.main([]) == 2
+    capsys.readouterr()
+    assert A.main(["--demo"]) == 0
+    demo = capsys.readouterr().out
+    assert "steady" in demo and "HELD" in demo and "FLOOR-CARRIED" in demo
+
+
+@pytest.mark.skipif(not (ATLAS.is_file() and ATLAS_RESULT.is_file()),
+                    reason="the committed atlas is not in this tree")
+def test_the_committed_atlas_replays_to_its_committed_marks():
+    document = json.loads(ATLAS.read_text(encoding="utf-8"))
+    report = A.assay(document, REPO)
+    committed = json.loads(ATLAS_RESULT.read_text(encoding="utf-8"))
+    assert report["receipts_ok"], "a receipt in the atlas no longer matches its file"
+    assert {r["id"]: r["marks"] for r in report["readings"]} == \
+        {r["id"]: r["marks"] for r in committed["readings"]}
+    assert report["n_held"] == committed["n_held"]

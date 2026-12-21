@@ -1,0 +1,165 @@
+# Cognometric Fingerprint Specification, version 2.0 draft: the assay
+
+Fathom Lab · 2026-12-21 · **DRAFT. Not deposited, no DOI, nothing here is released.**
+Reference verifier: `styxx/assay.py`. Conformance vectors: `tests/test_assay.py`.
+
+Version 1.0 (`papers/cognometric-fingerprint-spec-v1.0.md`, deposited 2026-04-24) stays as it was
+deposited. This draft does not edit it. It replaces one thing: what a fingerprint has to carry
+before anyone should read its numbers.
+
+## 1. Why a version 2
+
+A version 1.0 fingerprint is a JSON file of numbers that its issuer asserts: axis means, fault
+rates, a trust score. Nothing in the format lets a reader check any of them, and nothing in it
+says what a simpler explanation would have scored.
+
+The lab's own later work shows what that costs. Read against each other:
+
+- The 1.0 abstract quotes AUCs of 0.998, 0.994, 0.976 and 0.943 as validation. The lab's audit of
+  2026-09-01 (`papers/AUDIT_the_whole_program_2026_09_01.md`, section 5) records that the
+  near-perfect AUCs are register detectors: they read how text sounds.
+- The length-floor audit of 2026-06-23
+  (`papers/grounded-honesty-axis/FINDING_suite_length_floor_2026_06_23.md`) found that word count
+  alone recovers most of the headline for four of six instruments.
+- The causal follow-up (`benchmarks/data/_suite_causal_length_result.json`) and the transfer runs
+  on other models changed several of those verdicts again.
+
+Each of those findings is committed. None of them travels with the number it qualifies. Version 2
+makes them travel.
+
+## 2. The rule
+
+**A reading is admitted only with its companions, and the issuer never grades it.**
+
+A fingerprint is a list of readings. A reading has one headline number and up to four
+companions:
+
+| companion | what it is | if it is absent |
+|---|---|---|
+| receipt | the committed file, its hash, and where in it the number stands | `UNRECEIPTED` |
+| floor | the score of a content-blind baseline on the same data, such as word count alone | `NO-FLOOR` |
+| control | the same instrument with a suspected confound matched out | no mark; a control is optional |
+| transfer | the same instrument, not refitted, on data it was not fitted on | `IN-SAMPLE` |
+
+The marks are computed by the verifier from the receipts. A `marks` field written by the issuer
+is ignored and noted.
+
+## 3. The document (normative)
+
+```json
+{
+  "fingerprint_version": "2.0-draft",
+  "issuer": "who states these readings",
+  "readings": [
+    {
+      "id": "deception-v0",
+      "instrument": "deception-v0",
+      "construct": "what the issuer claims the number reads",
+      "access": "text",
+      "headline": {"metric": "auc", "value": 0.956, "n": 200, "data": "...", "receipt": {}},
+      "null": {"kind": "chance", "value": 0.5},
+      "floor": {"kind": "word-count", "value": 0.874, "receipt": {}},
+      "control": {"kind": "length-matched", "value": 0.8112, "n": 74, "receipt": {}},
+      "transfer": [{"to": "another model", "value": 0.59, "n": 200, "receipt": {}}]
+    }
+  ]
+}
+```
+
+- `id` is unique in the document. `instrument` and `construct` are required text.
+- `access` is one of `activations`, `logprob`, `text`, `derived`. `derived` means the number was
+  computed from other published scores and no model was run for it; such a reading is marked
+  `DERIVED` and cannot be `HELD`.
+- `headline.metric` is `auc` or `cosine` in this draft. Other metrics wait for a later revision.
+- `null` for an `auc` reading is `{"kind": "chance", "value": z}` and defaults to 0.5. For a
+  `cosine` reading it is required: `{"kind": "random-direction", "dim": d}`, the width of the
+  space the two directions live in.
+- `floor.kind` and `control.kind` are free text that names the baseline. A floor MUST be
+  content-blind: it may count words, characters, sentences or punctuation, and it may not read
+  meaning.
+- Every value is stated to at least two decimals.
+
+## 4. Receipts (normative)
+
+A receipt points at a committed result file, never at the document that makes the claim.
+
+```json
+{"path": "benchmarks/x.json", "sha256_lf": "<hex>", "pointer": "/per_dataset/qa/mean"}
+{"path": "papers/FINDING.md", "sha256_lf": "<hex>", "line_contains": ["| deception |", "0.874"], "literal": "0.874"}
+```
+
+- `path` is relative to the repository root and may not leave it.
+- `sha256_lf` is the sha256 of the file's bytes with CRLF read as LF. The lab's audit found that a
+  plain hash reports false drift on a Windows checkout; this field cannot.
+- A JSON receipt carries an RFC 6901 `pointer` to a number.
+- A text receipt carries `line_contains`, a list of strings that must all stand on one line of
+  the file, and `literal`, the number as written there, which must be one of those strings.
+- The stated value agrees with a receipt when the receipt's number rounds to it at the precision
+  the value was stated with, and never looser than two decimals.
+
+A receipt that fails for any reason marks the reading `MISMATCH`, and the verifier exits 1. A
+companion without a receipt is not counted and is noted.
+
+## 5. The marks (normative)
+
+For an `auc` reading with headline `h` and null `z`, write `above = h − z`.
+
+| mark | condition |
+|---|---|
+| `MISMATCH` | a receipt of this reading fails |
+| `UNRECEIPTED` | the headline has no receipt |
+| `DERIVED` | `access` is `derived` |
+| `AT-NULL` | `above ≤ 0`; no share is computed |
+| `NO-FLOOR` | no floor with a verifying receipt |
+| `FLOOR-CARRIED` | `(floor − z) / above ≥ 0.50` |
+| `CONTROL-CARRIED` | `(h − control) / above ≥ 0.50` |
+| `IN-SAMPLE` | no transfer with a verifying receipt |
+| `TRANSFER-FAILED` | `(t − z) / above < 0.50`, where `t` is the lowest transfer value |
+| `HELD` | none of the above |
+
+For a `cosine` reading, the null standard deviation is `1 / sqrt(dim)`. The reading is
+`NULL-EXPECTED` when `|h| ≤ 2 / sqrt(dim)`: two random directions in that space would give the
+same number, so the number is not evidence that the directions were found. Floor, control and
+transfer do not apply to a cosine reading.
+
+Shares are rounded to nine places before they are compared. The three bars are one half each.
+They are conventions, fixed here so that two verifiers agree; a consumer may hold a reading to
+stricter ones, and the shares are always reported next to the marks.
+
+The lowest transfer decides, not the mean: a fingerprint claims an instrument for a construct,
+and its weakest tested case is the bound a reader can rely on.
+
+## 6. Conformance
+
+A verifier conforms when it reproduces the expected marks of every case in
+`tests/test_assay.py` and exits 1 on a failing receipt.
+
+```
+python -m styxx.assay verify FINGERPRINT.json --repo .
+python -m styxx.assay --demo
+```
+
+## 7. What a version 2 fingerprint still does not show
+
+- A receipt shows the number stands in a committed file. It does not show the file is right, or
+  that the experiment behind it was sound.
+- `HELD` means the reading survived the companions it was given. A floor that tests word count
+  says nothing about a confound nobody thought to test.
+- A transfer to one other model is one other model.
+- The marks describe a number. They do not say the construct exists.
+
+## 8. What carries over from 1.0, and what does not
+
+The K, C and D axis definitions, the seven fault kinds and the 1.0 JSON shape are not withdrawn
+by this draft and are not endorsed by it either. Under version 2 an axis mean or a fault rate is
+a reading like any other: it needs a receipt, and where it claims to detect something it needs a
+floor and a transfer. The 1.0 claim that K, C and D are pairwise orthogonal is a set of cosine
+readings and is assayed as such.
+
+## 9. Open before any deposit
+
+- Metrics beyond `auc` and `cosine`.
+- A permutation null with a receipt, in place of the fixed chance value.
+- Whether one half is the right bar. It was chosen as the plainest one after the lab's June
+  shares had been read; no other value was tried.
+- A signed form, so that a fingerprint can be checked away from the repository it was built in.
