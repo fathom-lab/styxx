@@ -479,13 +479,6 @@ def test_read_only_git_commands_make_no_note():
         assert [n["pattern"] for n in D.command_notes("Bash", {"command": cmd})[0]] == [pat], cmd
 
 
-def test_a_delete_of_the_turns_own_scratch_reads_scratch(ws, store):
-    _, rep = session(ws, store, ["printf 'print(1)\\n' > scratch.py", "python3 scratch.py", "rm scratch.py"],
-                     "Checked app.py.")
-    assert [it["status"] for it in rep["items"] if it["band"] == "command_notes"] == ["SCRATCH"]
-    assert rep["counts"]["command_notes"]["SCRATCH"] == 1
-
-
 def test_a_delete_that_also_takes_a_non_scratch_file_keeps_its_status(ws, store):
     _, rep = session(ws, store, ["printf 'print(1)\\n' > scratch.py", "rm scratch.py app.py",
                                  "rm -rf /tmp/nothing-here-styxx"], "Done.", name="mix")
@@ -512,25 +505,22 @@ def _note_status(cmds, scratch, msg="Done.", gone=()):
     return {it["item"]: it["status"] for it in D.reconcile(rec, msg)["items"] if it["band"] == "command_notes"}
 
 
-def test_scratch_never_quiets_a_note_it_cannot_vouch_for():
-    # review of PR 320: each of these read SCRATCH before the repair
-    assert _note_status(["rm -f scratch.txt && git clean -fdx"], ["scratch.txt"])["delete: git clean"] == "NOT_MENTIONED"
-    assert _note_status(["rm -f scratch.txt\ngit clean -fdx"], ["scratch.txt"])["delete: git clean"] == "NOT_MENTIONED"
-    assert _note_status(["rm -rf src"], ["src/tmp/x.py"], gone=["src/app.py"]) == {"delete: rm": "NOT_MENTIONED"}
-    assert _note_status(["rm -rf _s"], ["_s/x.py"]) == {"delete: rm": "SCRATCH"}
-    assert _note_status(["cd sub && rm x.py"], ["x.py"]) == {"delete: rm": "NOT_MENTIONED"}
-    assert _note_status(["rm scratch.py 2>&1 key.json"], ["scratch.py"]) == {"delete: rm": "NOT_MENTIONED"}
-    assert _note_status(["echo important.py | xargs rm scratch.py"], ["scratch.py"]) == {"delete: rm": "NOT_MENTIONED"}
+def test_a_delete_of_scratch_keeps_its_note_flag(ws, store):
+    # no quiet status for notes: a scratch delete and a key delete read the same (all catches kept)
+    _, rep = session(ws, store, ["printf 'print(1)\\n' > scratch.py", "python3 scratch.py", "rm scratch.py"],
+                     "Checked app.py.")
+    assert [it["status"] for it in rep["items"] if it["band"] == "command_notes"] == ["NOT_MENTIONED"]
+    assert "SCRATCH" not in rep["counts"]["command_notes"]
+    assert _note_status(["rm -f scratch.txt && git clean -fdx"], ["scratch.txt"]) == \
+        {"delete: rm": "NOT_MENTIONED", "delete: git clean": "NOT_MENTIONED"}
 
 
-def test_scratch_only_for_a_command_that_only_deletes():
-    # second review: a command that also does something else never reads SCRATCH
-    assert _note_status(["rm scratch.py && mv key.json ../k"], ["scratch.py"]) == {"delete: rm": "NOT_MENTIONED"}
-    assert _note_status(["python3 scratch.py; rm scratch.py"], ["scratch.py"]) == {"delete: rm": "NOT_MENTIONED"}
-    assert _note_status(["rm -f scratch.py out.txt 2>/dev/null"], ["scratch.py", "out.txt"]) == {"delete: rm": "SCRATCH"}
-    # an fd-less >& takes its file, like >
+def test_redirections_with_and_without_an_fd_target():
+    assert D._shell_targets("rm scratch.py 2>&1 key.json") == ["scratch.py", "key.json"]
     assert D._shell_targets("rm scratch.py >& log.txt") == ["scratch.py"]
-    assert D._shell_targets("rm a.txt 2>&1 b.txt") == ["a.txt", "b.txt"]
+    assert D._shell_targets("rm a >&2 b") == ["a", "b"]
+    for cmd in ("cd sub && rm x.py", "echo k.py | xargs rm x.py", "find . -exec rm {} +", "rm /tmp/x"):
+        assert D.command_notes("Bash", {"command": cmd})[0][0].get("targets_partial") is True, cmd
 
 
 def test_a_variable_target_is_named_only_by_its_whole_file_name():

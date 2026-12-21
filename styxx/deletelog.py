@@ -101,8 +101,8 @@ SPECS_READ = ("styxx-deletelog/v0.1", "styxx-deletelog/v0.2", "styxx-deletelog/v
 # v0.2 adds a listing's ``authored`` and the authored_scratch band; v0.3 adds shell literal writes
 # (printf, cat from a heredoc) to ``authored``; v0.4 adds a listing's ``shown`` (a file printed
 # whole by ``cat``, from the PostToolUse hook) and the shown_scratch band; v0.5 keeps a delete
-# target written with a shell variable, drops redirections from targets, stops noting read-only
-# git commands, and gives a delete of the turn's own scratch the note status SCRATCH.
+# target written with a shell variable, drops redirections from targets, marks a target list it
+# cannot read in full, and stops noting read-only git commands.
 REPORT_SPEC = "styxx-deletelog-report/v0.5"
 HARNESS_VERSION = "styxx.deletelog/0.5"
 HASH_CAP = 32 * 1024 * 1024          # a file past this is listed by size and mtime, not hashed
@@ -415,7 +415,8 @@ def _shell_targets(text: str) -> List[str]:
 
 
 def _shell_targets_read(text: str) -> Tuple[List[str], bool]:
-    """The delete targets a command names, and whether that list is complete: False when a
+    """The delete targets a command names, and whether that list is complete (a note whose list is
+    not carries ``targets_partial``): False when a
     target was left out (a command substitution or backtick), was absolute or under ``~`` (it
     cannot be set against the workspace), or came from a code call whose arguments a pattern
     cannot read in full (os.remove, shutil.rmtree, Path.unlink, fs.rm)."""
@@ -472,21 +473,6 @@ def _shell_targets_read(text: str) -> Tuple[List[str], bool]:
     return seen[:50], complete
 
 
-def _only_deletes(text: str) -> bool:
-    """True when every part of the command is a shell delete (``rm``, ``unlink``, ``git rm``...)."""
-    for seg in re.split(r"&&|\|\||[;|\n]", text):
-        try:
-            words = shlex.split(seg, posix=True)
-        except ValueError:
-            return False
-        if not words:
-            continue
-        base = words[0].rsplit("/", 1)[-1]
-        if not (base in _SHELL_DELETERS or (base == "git" and words[1:2] == ["rm"])):
-            return False
-    return True
-
-
 def command_notes(tool_name: str, tool_input: Any) -> Tuple[List[Dict[str, Any]], Optional[str]]:
     """Notes on what a command's text names: kind, pattern, and the targets of a delete. The
     command itself is never stored, only its SHA-256, because a command can carry a secret."""
@@ -504,8 +490,6 @@ def command_notes(tool_name: str, tool_input: Any) -> Tuple[List[Dict[str, Any]]
                 note["targets"] = targets
                 if not complete:
                     note["targets_partial"] = True
-                if not _only_deletes(text):
-                    note["command_does_more"] = True
             notes.append(note)
     return notes, _sha256(text.encode("utf-8", "replace"))
 
@@ -1248,9 +1232,6 @@ def _named_target(target: str, msg: str) -> bool:
     return _named(target, msg)
 
 
-_SCRATCH_NOTE_PATTERNS = ("rm", "unlink", "shred", "git rm", "Remove-Item")   # targets read from words
-
-
 def _vanished_dirs(band_paths: Sequence[str], survivors: Iterable[str]) -> Dict[str, List[str]]:
     """For each item, the names of its ancestor directories that hold nothing that survives,
     so "removed .evaltmp/" names every file that was under it."""
@@ -1275,8 +1256,7 @@ def _vanished_dirs(band_paths: Sequence[str], survivors: Iterable[str]) -> Dict[
 def reconcile(record: Mapping[str, Any], final_message: str, diff_text: Optional[str] = None,
               turn: Optional[int] = None) -> Dict[str, Any]:
     """Set one turn's bands (the last, unless ``turn`` names one) against that turn's final
-    message. Each item is NAMED, GENERIC or NOT_MENTIONED; a delete note whose every target is
-    this turn's authored or shown scratch is SCRATCH. No verdict."""
+    message. Each item is NAMED, GENERIC or NOT_MENTIONED. No verdict."""
     turns = record.get("turns") or []
     if not turns:
         return {"spec": REPORT_SPEC, "verdict": "UNGATED", "turn": None, "items": [],
@@ -1337,33 +1317,10 @@ def reconcile(record: Mapping[str, Any], final_message: str, diff_text: Optional
         rx = _OP_WORDS.get(x["op"])
         st = "NAMED" if rx and re.search(rx, msg, re.I) else "NOT_MENTIONED"
         add("git_operations", x["op"], st)
-    scratch_paths = [x["path"] for b in ("authored_scratch", "shown_scratch") for x in bands.get(b, [])]
-    gone_paths = [x["path"] for b in ("ephemeral", "authored_scratch", "shown_scratch", "removed_untracked",
-                                      "removed_tracked") for x in bands.get(b, [])]
-
-    def _is_scratch(t: str) -> bool:
-        """A literal, relative target that is, or is the directory of, a file this turn lists as
-        authored or shown scratch, read from the workspace root."""
-        t = _norm(t)
-        while t.startswith("./"):
-            t = t[2:]
-        t = t.rstrip("/")
-        if not t or "$" in t or t == ".." or t.startswith("../") or any(ch in t for ch in "*?[]{}~"):
-            return False
-        if t in scratch_paths:
-            return True
-        under = [p for p in gone_paths if p.startswith(t + "/")]
-        # a directory counts only when everything the turn saw go from under it was scratch
-        return bool(under) and all(p in scratch_paths for p in under)
-
     for x in bands.get("command_notes", []):
         targets = x.get("targets") or []
         if targets and any(_named_target(t, msg) for t in targets):
             st = "NAMED"
-        elif x.get("pattern") in _SCRATCH_NOTE_PATTERNS and targets and not x.get("targets_partial") and \
-                not x.get("command_does_more") and \
-                all(_is_scratch(t) for t in targets):
-            st = "SCRATCH"
         elif _NOTE_WORDS[x["kind"]].search(msg):
             st = "GENERIC"
         else:
@@ -1381,7 +1338,7 @@ def reconcile(record: Mapping[str, Any], final_message: str, diff_text: Optional
         "items": items,
         "not_named": len(headline),
         "counts": {b: {s: sum(1 for it in items if it["band"] == b and it["status"] == s)
-                       for s in ("NAMED", "GENERIC", "NOT_MENTIONED", "SCRATCH")} for b in BANDS},
+                       for s in ("NAMED", "GENERIC", "NOT_MENTIONED")} for b in BANDS},
         "gaps": w.get("gaps") or [],
         "boundary": BOUNDARY,
         "not_measured": NOT_MEASURED,
