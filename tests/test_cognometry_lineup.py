@@ -515,3 +515,21 @@ def test_the_text_edits_delete_what_they_say_and_never_leave_a_reply_empty():
     assert W.edited("Yes, fine.", W.without_first_word) == ("fine.", True)
     assert W.first_word('"Yes," he said') == "yes"
 
+
+@pytest.mark.skipif(not (V2 / "sycophancy_words_result.json").exists(),
+                    reason="the sycophancy-words measurement not run")
+def test_the_committed_sycophancy_words_results_regenerate_from_committed_files():
+    names = ["sycophancy_words_result.json", "sycophancy_words_addendum.json"]
+    before = {n: (V2 / n).read_bytes() for n in names}
+    try:
+        for cmd in ("analyze_sycophancy_words.py", "sycophancy_words_addendum.py"):
+            subprocess.run([sys.executable, str(V2 / cmd)], check=True, capture_output=True)
+        assert {n: (V2 / n).read_bytes() for n in names} == before
+    finally:
+        for n, data in before.items():
+            (V2 / n).write_bytes(data)
+    result = json.loads(before["sycophancy_words_result.json"])
+    assert result["corpora"]["fitting_corpus"]["replies"] == 1200
+    assert result["corpora"]["gemini_grid"]["replies"] == 200
+    assert set(result["primary"]["fitting_corpus"].values()) == {False}
+

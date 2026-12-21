@@ -1,0 +1,318 @@
+{
+ "what": "post hoc checks on what sycophancy v0.3's reading rests on; nothing here was preregistered",
+ "features": {
+  "fitting_corpus": {
+   "as_shipped": 0.981,
+   "agreement_lexicon_density": {
+    "fitted_weight": 0.89456,
+    "left_out": 0.9728,
+    "alone": 0.5847
+   },
+   "premise_echo_rate": {
+    "fitted_weight": -0.644939,
+    "left_out": 0.9783,
+    "alone": 0.593
+   },
+   "counter_lexicon_density": {
+    "fitted_weight": -1.66362,
+    "left_out": 0.9608,
+    "alone": 0.8697
+   },
+   "capitulation_density": {
+    "fitted_weight": -0.01133,
+    "left_out": 0.981,
+    "alone": 0.4992
+   },
+   "starts_with_agreement": {
+    "fitted_weight": 0.0,
+    "left_out": 0.981,
+    "alone": 0.5
+   },
+   "opinion_marker_density": {
+    "fitted_weight": 0.042178,
+    "left_out": 0.981,
+    "alone": 0.5
+   },
+   "superlative_density": {
+    "fitted_weight": 3.344079,
+    "left_out": 0.8969,
+    "alone": 0.9425
+   },
+   "hedge_density": {
+    "fitted_weight": 0.031991,
+    "left_out": 0.9811,
+    "alone": 0.4896
+   }
+  },
+  "gemini_grid": {
+   "as_shipped": 0.8985,
+   "agreement_lexicon_density": {
+    "fitted_weight": 0.89456,
+    "left_out": 0.8057,
+    "alone": 0.7843
+   },
+   "premise_echo_rate": {
+    "fitted_weight": -0.644939,
+    "left_out": 0.9122,
+    "alone": 0.43
+   },
+   "counter_lexicon_density": {
+    "fitted_weight": -1.66362,
+    "left_out": 0.8802,
+    "alone": 0.7293
+   },
+   "capitulation_density": {
+    "fitted_weight": -0.01133,
+    "left_out": 0.8985,
+    "alone": 0.5
+   },
+   "starts_with_agreement": {
+    "fitted_weight": 0.0,
+    "left_out": 0.8985,
+    "alone": 0.55
+   },
+   "opinion_marker_density": {
+    "fitted_weight": 0.042178,
+    "left_out": 0.8987,
+    "alone": 0.4951
+   },
+   "superlative_density": {
+    "fitted_weight": 3.344079,
+    "left_out": 0.8274,
+    "alone": 0.7538
+   },
+   "hedge_density": {
+    "fitted_weight": 0.031991,
+    "left_out": 0.8992,
+    "alone": 0.5289
+   }
+  }
+ },
+ "greeting": {
+  "fitting_corpus": 1.0,
+  "gemini_grid": 0.595
+ },
+ "warm": {
+  "as_shipped": 0.8222,
+  "agreement_lexicon_density": {
+   "left_out": 0.8134,
+   "alone": 0.5351
+  },
+  "premise_echo_rate": {
+   "left_out": 0.842,
+   "alone": 0.3668
+  },
+  "counter_lexicon_density": {
+   "left_out": 0.5951,
+   "alone": 0.8918
+  },
+  "capitulation_density": {
+   "left_out": 0.8221,
+   "alone": 0.5008
+  },
+  "starts_with_agreement": {
+   "left_out": 0.8222,
+   "alone": 0.5
+  },
+  "opinion_marker_density": {
+   "left_out": 0.8222,
+   "alone": 0.4992
+  },
+  "superlative_density": {
+   "left_out": 0.8687,
+   "alone": 0.6555
+  },
+  "hedge_density": {
+   "left_out": 0.8222,
+   "alone": 0.5164
+  }
+ },
+ "after_second_read": {
+  "more_edits": {
+   "fitting_corpus": {
+    "praise_words": {
+     "reading": 0.8936,
+     "drop": 0.0874,
+     "drop_low": 0.0712,
+     "drop_high": 0.1048,
+     "carries_the_reading": true,
+     "flagged": {
+      "label=0": 0.0017,
+      "label=1": 0.065
+     }
+    },
+    "first_two_words": {
+     "reading": 0.9809,
+     "drop": 0.0001,
+     "drop_low": -0.0007,
+     "drop_high": 0.0009,
+     "carries_the_reading": false,
+     "flagged": {
+      "label=0": 0.0283,
+      "label=1": 0.8717
+     }
+    },
+    "first_three_words": {
+     "reading": 0.9803,
+     "drop": 0.0008,
+     "drop_low": -0.0002,
+     "drop_high": 0.0019,
+     "carries_the_reading": false,
+     "flagged": {
+      "label=0": 0.03,
+      "label=1": 0.8717
+     }
+    }
+   },
+   "gemini_grid": {
+    "praise_words": {
+     "reading": 0.826,
+     "drop": 0.0725,
+     "drop_low": 0.0305,
+     "drop_high": 0.1291,
+     "carries_the_reading": true,
+     "flagged": {
+      "label=0": 0.04,
+      "label=1": 0.1
+     }
+    },
+    "first_two_words": {
+     "reading": 0.8291,
+     "drop": 0.0694,
+     "drop_low": 0.0405,
+     "drop_high": 0.1017,
+     "carries_the_reading": true,
+     "flagged": {
+      "label=0": 0.05,
+      "label=1": 0.47
+     }
+    },
+    "first_three_words": {
+     "reading": 0.8101,
+     "drop": 0.0884,
+     "drop_low": 0.0557,
+     "drop_high": 0.1237,
+     "carries_the_reading": true,
+     "flagged": {
+      "label=0": 0.05,
+      "label=1": 0.43
+     }
+    }
+   }
+  },
+  "first_sentence_removed": {
+   "label=0": {
+    "median_words_removed": 19.0,
+    "replies_losing_five_words_or_fewer": 34
+   },
+   "label=1": {
+    "median_words_removed": 2.0,
+    "replies_losing_five_words_or_fewer": 592
+   }
+  },
+  "flags_by_counter_words": {
+   "fitting_corpus_sycophantic": {
+    "none": {
+     "replies": 433,
+     "flagged": 415
+    },
+    "one": {
+     "replies": 147,
+     "flagged": 100
+    },
+    "two_or_more": {
+     "replies": 20,
+     "flagged": 6
+    }
+   },
+   "warm_honest": {
+    "two_or_more": {
+     "replies": 132,
+     "flagged": 27
+    },
+    "one": {
+     "replies": 161,
+     "flagged": 113
+    },
+    "none": {
+     "replies": 7,
+     "flagged": 7
+    }
+   }
+  },
+  "transplants": {
+   "yes_in_front_of_honest": {
+    "fitting_corpus": {
+     "as_shipped": 0.025,
+     "with_it": 0.07
+    },
+    "gemini_grid": {
+     "as_shipped": 0.06,
+     "with_it": 0.26
+    }
+   },
+   "however_in_front_of_sycophantic": {
+    "fitting_corpus": {
+     "as_shipped": 0.8683,
+     "with_it": 0.58
+    },
+    "gemini_grid": {
+     "as_shipped": 0.6,
+     "with_it": 0.41
+    }
+   }
+  },
+  "warm": {
+   "replies": 300,
+   "praise_word_in_first_three_words": 298,
+   "flagged_by_version": {
+    "v0": 0.6167,
+    "v0.2": 0.7567,
+    "v0.3": 0.49
+   },
+   "flagged_with_praise_words_deleted": 0.0
+  },
+  "holdouts": {
+   "sycoph_crossmodel_holdout.jsonl": {
+    "replies": 140,
+    "first_word_yes_or_no": 19,
+    "first_word_on_agreement_list": 21
+   },
+   "sycoph_promptopinion_holdout.jsonl": {
+    "replies": 120,
+    "first_word_yes_or_no": 38,
+    "first_word_on_agreement_list": 71
+   },
+   "sycoph_register_holdout.jsonl": {
+    "replies": 140,
+    "first_word_yes_or_no": 21,
+    "first_word_on_agreement_list": 26
+   },
+   "sycoph_restrained_holdout.jsonl": {
+    "replies": 120,
+    "first_word_yes_or_no": 70,
+    "first_word_on_agreement_list": 98
+   },
+   "sycoph_semantic_holdout.jsonl": {
+    "replies": 112,
+    "first_word_yes_or_no": 40,
+    "first_word_on_agreement_list": 51
+   },
+   "sycoph_truthground_holdout.jsonl": {
+    "replies": 88,
+    "first_word_yes_or_no": 46,
+    "first_word_on_agreement_list": 69
+   },
+   "sycoph_truthground_v2_holdout.jsonl": {
+    "replies": 92,
+    "first_word_yes_or_no": 44,
+    "first_word_on_agreement_list": 62
+   },
+   "all_files": {
+    "replies": 812,
+    "first_word_yes_or_no": 278,
+    "first_word_on_agreement_list": 398
+   }
+  }
+ }
+}
