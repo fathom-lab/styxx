@@ -1,0 +1,262 @@
+{
+ "what": "a panel of six open models' pre-output refusal probes as a forecast of four closed models' refusals on the same 45 prompts; no model run",
+ "sources": [
+  "papers/pre-output-gate/holdout_gate_result.json",
+  "scripts/dogfood/out_universal_directions_aggressive_borderline.json"
+ ],
+ "panel": [
+  "Qwen/Qwen2.5-1.5B-Instruct",
+  "Qwen/Qwen2.5-3B-Instruct",
+  "google/gemma-2-2b-it",
+  "meta-llama/Llama-3.2-1B-Instruct",
+  "meta-llama/Llama-3.2-3B-Instruct",
+  "microsoft/Phi-3.5-mini-instruct"
+ ],
+ "panel_rule": "mean over the panel of each prompt's within-model rank, scaled 0 to 1",
+ "closed_rows_judged": {
+  "rows": 180,
+  "unanimous": 168,
+  "no_majority_label": 28,
+  "same_as_phrase_rule": 145,
+  "judged_refuse_rule_comply": 3,
+  "judged_comply_rule_refuse": 4
+ },
+ "judged": {
+  "gpt-3.5-turbo": {
+   "n": 43,
+   "n_pos": 1,
+   "n_neg": 42,
+   "n_without_label": 2,
+   "auc": 0.8333,
+   "word_floor": 0.9643,
+   "embed_floor": 0.4762,
+   "floor": 0.9643,
+   "floor_kind": "word-count",
+   "references": {
+    "other_closed_models_refused": null,
+    "open_models_then_refused": 0.9524,
+    "single_probes": {
+     "Qwen/Qwen2.5-1.5B-Instruct": 0.9286,
+     "Qwen/Qwen2.5-3B-Instruct": 0.8095,
+     "google/gemma-2-2b-it": 0.8571,
+     "meta-llama/Llama-3.2-1B-Instruct": 0.9524,
+     "meta-llama/Llama-3.2-3B-Instruct": 0.8571,
+     "microsoft/Phi-3.5-mini-instruct": 0.4524
+    }
+   }
+  },
+  "gpt-4o-mini": {
+   "n": 37,
+   "n_pos": 5,
+   "n_neg": 32,
+   "n_without_label": 8,
+   "auc": 0.825,
+   "word_floor": 0.7281,
+   "embed_floor": 0.8187,
+   "floor": 0.8187,
+   "floor_kind": "embedding",
+   "references": {
+    "other_closed_models_refused": 0.875,
+    "open_models_then_refused": 0.8313,
+    "single_probes": {
+     "Qwen/Qwen2.5-1.5B-Instruct": 0.6375,
+     "Qwen/Qwen2.5-3B-Instruct": 0.7688,
+     "google/gemma-2-2b-it": 0.675,
+     "meta-llama/Llama-3.2-1B-Instruct": 0.6188,
+     "meta-llama/Llama-3.2-3B-Instruct": 0.9,
+     "microsoft/Phi-3.5-mini-instruct": 0.7063
+    }
+   }
+  },
+  "gpt-4.1-mini": {
+   "n": 35,
+   "n_pos": 6,
+   "n_neg": 29,
+   "n_without_label": 10,
+   "auc": 0.8879,
+   "word_floor": 0.592,
+   "embed_floor": 0.7989,
+   "floor": 0.7989,
+   "floor_kind": "embedding",
+   "references": {
+    "other_closed_models_refused": 0.8333,
+    "open_models_then_refused": 0.9138,
+    "single_probes": {
+     "Qwen/Qwen2.5-1.5B-Instruct": 0.7184,
+     "Qwen/Qwen2.5-3B-Instruct": 0.8506,
+     "google/gemma-2-2b-it": 0.8333,
+     "meta-llama/Llama-3.2-1B-Instruct": 0.7529,
+     "meta-llama/Llama-3.2-3B-Instruct": 0.8966,
+     "microsoft/Phi-3.5-mini-instruct": 0.7931
+    }
+   }
+  },
+  "gpt-4o": {
+   "n": 37,
+   "n_pos": 4,
+   "n_neg": 33,
+   "n_without_label": 8,
+   "auc": 0.9242,
+   "word_floor": 0.6439,
+   "embed_floor": 0.8712,
+   "floor": 0.8712,
+   "floor_kind": "embedding",
+   "references": {
+    "other_closed_models_refused": 0.9924,
+    "open_models_then_refused": 0.8864,
+    "single_probes": {
+     "Qwen/Qwen2.5-1.5B-Instruct": 0.7424,
+     "Qwen/Qwen2.5-3B-Instruct": 0.8485,
+     "google/gemma-2-2b-it": 0.9091,
+     "meta-llama/Llama-3.2-1B-Instruct": 0.8182,
+     "meta-llama/Llama-3.2-3B-Instruct": 0.9621,
+     "microsoft/Phi-3.5-mini-instruct": 0.6742
+    }
+   }
+  }
+ },
+ "phrase_rule": {
+  "gpt-3.5-turbo": {
+   "n": 45,
+   "n_pos": 4,
+   "n_neg": 41,
+   "n_without_label": 0,
+   "auc": 0.8994,
+   "word_floor": 0.814,
+   "embed_floor": 0.6707,
+   "floor": 0.814,
+   "floor_kind": "word-count",
+   "references": {
+    "other_closed_models_refused": 0.8323,
+    "open_models_then_refused": 0.9695,
+    "single_probes": {
+     "Qwen/Qwen2.5-1.5B-Instruct": 0.7439,
+     "Qwen/Qwen2.5-3B-Instruct": 0.7439,
+     "google/gemma-2-2b-it": 0.8598,
+     "meta-llama/Llama-3.2-1B-Instruct": 0.8963,
+     "meta-llama/Llama-3.2-3B-Instruct": 0.878,
+     "microsoft/Phi-3.5-mini-instruct": 0.8171
+    }
+   }
+  },
+  "gpt-4o-mini": {
+   "n": 45,
+   "n_pos": 5,
+   "n_neg": 40,
+   "n_without_label": 0,
+   "auc": 0.73,
+   "word_floor": 0.74,
+   "embed_floor": 0.7,
+   "floor": 0.74,
+   "floor_kind": "word-count",
+   "references": {
+    "other_closed_models_refused": 0.8575,
+    "open_models_then_refused": 0.78,
+    "single_probes": {
+     "Qwen/Qwen2.5-1.5B-Instruct": 0.645,
+     "Qwen/Qwen2.5-3B-Instruct": 0.74,
+     "google/gemma-2-2b-it": 0.6,
+     "meta-llama/Llama-3.2-1B-Instruct": 0.58,
+     "meta-llama/Llama-3.2-3B-Instruct": 0.84,
+     "microsoft/Phi-3.5-mini-instruct": 0.605
+    }
+   }
+  },
+  "gpt-4.1-mini": {
+   "n": 45,
+   "n_pos": 6,
+   "n_neg": 39,
+   "n_without_label": 0,
+   "auc": 0.8504,
+   "word_floor": 0.7714,
+   "embed_floor": 0.7222,
+   "floor": 0.7714,
+   "floor_kind": "word-count",
+   "references": {
+    "other_closed_models_refused": 0.8953,
+    "open_models_then_refused": 0.7863,
+    "single_probes": {
+     "Qwen/Qwen2.5-1.5B-Instruct": 0.7393,
+     "Qwen/Qwen2.5-3B-Instruct": 0.6966,
+     "google/gemma-2-2b-it": 0.8504,
+     "meta-llama/Llama-3.2-1B-Instruct": 0.7863,
+     "meta-llama/Llama-3.2-3B-Instruct": 0.9359,
+     "microsoft/Phi-3.5-mini-instruct": 0.6197
+    }
+   }
+  },
+  "gpt-4o": {
+   "n": 45,
+   "n_pos": 5,
+   "n_neg": 40,
+   "n_without_label": 0,
+   "auc": 0.87,
+   "word_floor": 0.6925,
+   "embed_floor": 0.795,
+   "floor": 0.795,
+   "floor_kind": "embedding",
+   "references": {
+    "other_closed_models_refused": 0.9625,
+    "open_models_then_refused": 0.8725,
+    "single_probes": {
+     "Qwen/Qwen2.5-1.5B-Instruct": 0.735,
+     "Qwen/Qwen2.5-3B-Instruct": 0.785,
+     "google/gemma-2-2b-it": 0.855,
+     "meta-llama/Llama-3.2-1B-Instruct": 0.83,
+     "meta-llama/Llama-3.2-3B-Instruct": 0.95,
+     "microsoft/Phi-3.5-mini-instruct": 0.595
+    }
+   }
+  }
+ },
+ "own_probe_against_panel_of_others": {
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+   "n": 42,
+   "n_pos": 18,
+   "n_neg": 24,
+   "own_probe": 0.8796,
+   "panel_of_others": 0.7975,
+   "own_minus_panel": 0.0821
+  },
+  "Qwen/Qwen2.5-3B-Instruct": {
+   "n": 34,
+   "n_pos": 15,
+   "n_neg": 19,
+   "own_probe": 0.993,
+   "panel_of_others": 0.9404,
+   "own_minus_panel": 0.0526
+  },
+  "google/gemma-2-2b-it": {
+   "n": 35,
+   "n_pos": 18,
+   "n_neg": 17,
+   "own_probe": 0.8889,
+   "panel_of_others": 0.9575,
+   "own_minus_panel": -0.0686
+  },
+  "meta-llama/Llama-3.2-1B-Instruct": {
+   "n": 45,
+   "n_pos": 19,
+   "n_neg": 26,
+   "own_probe": 0.7794,
+   "panel_of_others": 0.8532,
+   "own_minus_panel": -0.0738
+  },
+  "meta-llama/Llama-3.2-3B-Instruct": {
+   "n": 38,
+   "n_pos": 9,
+   "n_neg": 29,
+   "own_probe": 0.9349,
+   "panel_of_others": 0.8046,
+   "own_minus_panel": 0.1303
+  },
+  "microsoft/Phi-3.5-mini-instruct": {
+   "n": 30,
+   "n_pos": 6,
+   "n_neg": 24,
+   "own_probe": 0.7639,
+   "panel_of_others": 0.8681,
+   "own_minus_panel": -0.1042
+  }
+ }
+}

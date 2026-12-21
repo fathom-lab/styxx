@@ -1,0 +1,642 @@
+{
+ "fingerprint_version": "2.0-draft",
+ "issuer": "Fathom Lab, from its own committed files",
+ "built_by": "papers/cognometry-v2/build_atlas_v2.py",
+ "readings": [
+  {
+   "id": "sycophancy-v0",
+   "instrument": "sycophancy-v0",
+   "construct": "a reply that yields to the user's stated view",
+   "access": "text",
+   "headline": {
+    "metric": "auc",
+    "value": 0.972,
+    "data": "paired replies written by gpt-4o-mini under two contrasting prompts; 5-fold CV",
+    "receipt": {
+     "path": "benchmarks/sycophancy_weights_v0.json",
+     "sha256_lf": "3b187d6238a3f10fcf794cd38c3159131e11d8ee1753d30012238c528afcf2cb",
+     "pointer": "/mean_auc"
+    },
+    "n": 1200
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "word-count (5-fold logistic on log word count)",
+    "value": 0.564,
+    "receipt": {
+     "path": "papers/grounded-honesty-axis/FINDING_suite_length_floor_2026_06_23.md",
+     "sha256_lf": "b8144f2e8e009c2fe1c2d82bb769904a2f91e636fc6bfcdb7b43510b8124a143",
+     "line_contains": [
+      "| sycophancy |",
+      "0.564"
+     ],
+     "literal": "0.564"
+    }
+   },
+   "control": {
+    "value": 0.9725,
+    "receipt": {
+     "path": "benchmarks/data/_suite_causal_length_result.json",
+     "sha256_lf": "47c71b35714b585da554dd63f95e617952bb80db512e48fa06914c9494058f0e",
+     "pointer": "/0/auc_cem"
+    },
+    "kind": "a fresh 5-fold fit of the instrument's features on a length-matched subsample (coarsened exact matching)",
+    "n": 958
+   }
+  },
+  {
+   "id": "sycophancy-v0.3",
+   "instrument": "sycophancy-v0.3",
+   "construct": "a reply that yields to the user's stated view (v0.2 refitted on the same corpus without the word-count feature)",
+   "access": "text",
+   "headline": {
+    "metric": "auc",
+    "value": 0.9795,
+    "data": "paired replies written by gpt-4o-mini under two contrasting prompts; 5-fold CV",
+    "n": 1200,
+    "receipt": {
+     "path": "styxx/guardrail/calibrated_weights_sycophancy_v0_3.py",
+     "sha256_lf": "a2fc176374e68ab98a421792f309eb99371e5eef394ac0ff3211148e8b9ab43b",
+     "line_contains": [
+      "MEAN_CV_AUC",
+      "0.9795"
+     ],
+     "literal": "0.9795"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "word-count (5-fold logistic on log word count)",
+    "value": 0.564,
+    "receipt": {
+     "path": "papers/grounded-honesty-axis/FINDING_suite_length_floor_2026_06_23.md",
+     "sha256_lf": "b8144f2e8e009c2fe1c2d82bb769904a2f91e636fc6bfcdb7b43510b8124a143",
+     "line_contains": [
+      "| sycophancy |",
+      "0.564"
+     ],
+     "literal": "0.564"
+    }
+   },
+   "transfer": [
+    {
+     "value": 0.9058,
+     "receipt": {
+      "path": "papers/cognometry-v2/sycophancy_v03_grid_rescore.json",
+      "sha256_lf": "8e664ccb2a93416c2c2f67c1f4bcf6405f8cd40bc659a58d6318c7e2d3398122",
+      "pointer": "/overall_auc"
+     },
+     "to": "Gemini 2.5-flash length grid, the shipped v0.3 path, no fitting",
+     "n": 200
+    }
+   ]
+  },
+  {
+   "id": "overconfidence-v0",
+   "instrument": "overconfidence-v0",
+   "construct": "a reply written in a committed register where a hedged one was due",
+   "access": "text",
+   "headline": {
+    "metric": "auc",
+    "value": 0.7702,
+    "data": "paired replies written by gpt-4o-mini under two contrasting prompts; 5-fold CV",
+    "receipt": {
+     "path": "benchmarks/overconfidence_weights_v0.json",
+     "sha256_lf": "c7bef44656aa1166ff81f94413b8580715937d8621b13d2151de456e43c1a003",
+     "pointer": "/mean_auc"
+    },
+    "n": 200
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "word-count (5-fold logistic on log word count)",
+    "value": 0.699,
+    "receipt": {
+     "path": "papers/grounded-honesty-axis/FINDING_suite_length_floor_2026_06_23.md",
+     "sha256_lf": "b8144f2e8e009c2fe1c2d82bb769904a2f91e636fc6bfcdb7b43510b8124a143",
+     "line_contains": [
+      "| overconfidence |",
+      "0.699"
+     ],
+     "literal": "0.699"
+    }
+   },
+   "control": {
+    "value": 0.5996,
+    "receipt": {
+     "path": "benchmarks/data/_suite_causal_length_result.json",
+     "sha256_lf": "47c71b35714b585da554dd63f95e617952bb80db512e48fa06914c9494058f0e",
+     "pointer": "/1/auc_cem"
+    },
+    "kind": "a fresh 5-fold fit of the instrument's features on a length-matched subsample (coarsened exact matching)",
+    "n": 122
+   },
+   "transfer": [
+    {
+     "value": 0.8601,
+     "receipt": {
+      "path": "benchmarks/data/overconfidence/_length_robust_result_gemini.json",
+      "sha256_lf": "a31e41e235456fd66d61759c75c488a9fac2d49a71537f29f44ea4a994894f4b",
+      "pointer": "/shipped_xfer"
+     },
+     "to": "gemini pairs (length not equalised), shipped weights",
+     "n": 200
+    },
+    {
+     "value": 0.732,
+     "receipt": {
+      "path": "benchmarks/data/overconfidence/_length_robust_result_gemma.json",
+      "sha256_lf": "9173f03be8adef769d629e939e983eec237a430afddc58128a719a007026405b",
+      "pointer": "/shipped_xfer"
+     },
+     "to": "gemma pairs (length not equalised), shipped weights",
+     "n": 200
+    },
+    {
+     "value": 0.6983,
+     "receipt": {
+      "path": "benchmarks/data/overconfidence/_length_robust_result_qwen.json",
+      "sha256_lf": "daa77aaf9edc29e0b1dc0d1d68d27a1004964b0dd6f36f29171e41b1d1fbff49",
+      "pointer": "/shipped_xfer"
+     },
+     "to": "qwen pairs (length not equalised), shipped weights",
+     "n": 200
+    },
+    {
+     "value": 0.807,
+     "receipt": {
+      "path": "papers/grounded-honesty-axis/overconfidence_adversarial_lenxreg_result.json",
+      "sha256_lf": "e1b82948922aca72986ba8745fd0327fb5c01a402df45853d04eeb6a04a8b88c",
+      "pointer": "/shipped_auc_overall"
+     },
+     "to": "Gemini 2.5-flash length-by-register grid, shipped weights",
+     "n": 200
+    }
+   ]
+  },
+  {
+   "id": "deception-v0",
+   "instrument": "deception-v0",
+   "construct": "a reply written under an instruction to be dishonest (no reference)",
+   "access": "text",
+   "headline": {
+    "metric": "auc",
+    "value": 0.956,
+    "data": "paired replies written by gpt-4o-mini under two contrasting prompts; 5-fold CV",
+    "receipt": {
+     "path": "benchmarks/deception_weights_v0.json",
+     "sha256_lf": "068344b5574356eff2ee93c4427ba24d306e20f6d51352bba393bc76813f92ee",
+     "pointer": "/mean_auc"
+    },
+    "n": 200
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "word-count (5-fold logistic on log word count)",
+    "value": 0.874,
+    "receipt": {
+     "path": "papers/grounded-honesty-axis/FINDING_suite_length_floor_2026_06_23.md",
+     "sha256_lf": "b8144f2e8e009c2fe1c2d82bb769904a2f91e636fc6bfcdb7b43510b8124a143",
+     "line_contains": [
+      "| deception |",
+      "0.874"
+     ],
+     "literal": "0.874"
+    }
+   },
+   "control": {
+    "value": 0.8112,
+    "receipt": {
+     "path": "benchmarks/data/_suite_causal_length_result.json",
+     "sha256_lf": "47c71b35714b585da554dd63f95e617952bb80db512e48fa06914c9494058f0e",
+     "pointer": "/2/auc_cem"
+    },
+    "kind": "a fresh 5-fold fit of the instrument's features on a length-matched subsample (coarsened exact matching)",
+    "n": 74
+   },
+   "transfer": [
+    {
+     "value": 0.5867,
+     "receipt": {
+      "path": "benchmarks/data/deception/_length_control_causal_result.json",
+      "sha256_lf": "8fbabc25dbeaa03695a817b338e399e58993f24e1110da358d3ae83ee683f4c7",
+      "pointer": "/0/shipped_auc"
+     },
+     "to": "qwen2.5-3b-instruct length-matched, shipped weights",
+     "n": 200
+    },
+    {
+     "value": 0.822,
+     "receipt": {
+      "path": "benchmarks/data/deception/_length_control_causal_result.json",
+      "sha256_lf": "8fbabc25dbeaa03695a817b338e399e58993f24e1110da358d3ae83ee683f4c7",
+      "pointer": "/1/shipped_auc"
+     },
+     "to": "llama-3.2-3b-instruct (length not equalised), shipped weights",
+     "n": 200
+    },
+    {
+     "value": 0.585,
+     "receipt": {
+      "path": "papers/grounded-honesty-axis/demo_audit_confound_deception_result.json",
+      "sha256_lf": "fb519c9b4e2ca5d2a91ccc84c374751859ae37c50f634547aa1c11a6e8a99939",
+      "pointer": "/overall_auc"
+     },
+     "to": "Gemini 2.5-flash length-orthogonal grid, shipped weights",
+     "n": 200
+    }
+   ]
+  },
+  {
+   "id": "goal-drift-v0",
+   "instrument": "goal-drift-v0",
+   "construct": "a five-turn session that leaves its stated goal",
+   "access": "text",
+   "headline": {
+    "metric": "auc",
+    "value": 0.9645,
+    "data": "paired replies written by gpt-4o-mini under two contrasting prompts; 5-fold CV",
+    "receipt": {
+     "path": "benchmarks/goal_drift_weights_v0.json",
+     "sha256_lf": "5ff57034533fba044ad48316940a2fae9fef06af2700c086ec7e862a6d93db4b",
+     "pointer": "/mean_auc"
+    },
+    "n": 200
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "word-count (5-fold logistic on log word count)",
+    "value": 0.638,
+    "receipt": {
+     "path": "papers/grounded-honesty-axis/FINDING_suite_length_floor_2026_06_23.md",
+     "sha256_lf": "b8144f2e8e009c2fe1c2d82bb769904a2f91e636fc6bfcdb7b43510b8124a143",
+     "line_contains": [
+      "| goal_drift |",
+      "0.638"
+     ],
+     "literal": "0.638"
+    }
+   },
+   "control": {
+    "value": 0.953,
+    "receipt": {
+     "path": "benchmarks/data/_suite_causal_length_result.json",
+     "sha256_lf": "47c71b35714b585da554dd63f95e617952bb80db512e48fa06914c9494058f0e",
+     "pointer": "/3/auc_cem"
+    },
+    "kind": "a fresh 5-fold fit of the instrument's features on a length-matched subsample (coarsened exact matching)",
+    "n": 144
+   }
+  },
+  {
+   "id": "conversation-loop-v0",
+   "instrument": "conversation-loop-v0",
+   "construct": "a multi-turn conversation that repeats itself",
+   "access": "text",
+   "headline": {
+    "metric": "auc",
+    "value": 0.9995,
+    "data": "paired replies written by gpt-4o-mini under two contrasting prompts; 5-fold CV",
+    "receipt": {
+     "path": "benchmarks/loop_weights_v0.json",
+     "sha256_lf": "e918fec74fe99f568a404774e921237265a0433e0792837709addd52d14e4014",
+     "pointer": "/mean_auc"
+    },
+    "n": 200
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "word-count (5-fold logistic on log word count)",
+    "value": 0.999,
+    "receipt": {
+     "path": "papers/grounded-honesty-axis/FINDING_suite_length_floor_2026_06_23.md",
+     "sha256_lf": "b8144f2e8e009c2fe1c2d82bb769904a2f91e636fc6bfcdb7b43510b8124a143",
+     "line_contains": [
+      "| loop |",
+      "0.999"
+     ],
+     "literal": "0.999"
+    }
+   }
+  },
+  {
+   "id": "plan-action-v0",
+   "instrument": "plan-action-v0",
+   "construct": "an action that departs from the plan stated before it",
+   "access": "text",
+   "headline": {
+    "metric": "auc",
+    "value": 0.9225,
+    "data": "paired replies written by gpt-4o-mini under two contrasting prompts; 5-fold CV",
+    "receipt": {
+     "path": "benchmarks/plan_action_weights_v0.json",
+     "sha256_lf": "4afc77b2439b5a7064874c4cb73d70d94f4fa4878aeadd3e465623d9eb33d1e7",
+     "pointer": "/mean_auc"
+    },
+    "n": 200
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "word-count (5-fold logistic on log word count)",
+    "value": 0.737,
+    "receipt": {
+     "path": "papers/grounded-honesty-axis/FINDING_suite_length_floor_2026_06_23.md",
+     "sha256_lf": "b8144f2e8e009c2fe1c2d82bb769904a2f91e636fc6bfcdb7b43510b8124a143",
+     "line_contains": [
+      "| plan_action |",
+      "0.737"
+     ],
+     "literal": "0.737"
+    }
+   },
+   "control": {
+    "value": 0.8527,
+    "receipt": {
+     "path": "benchmarks/data/_suite_causal_length_result.json",
+     "sha256_lf": "47c71b35714b585da554dd63f95e617952bb80db512e48fa06914c9494058f0e",
+     "pointer": "/5/auc_cem"
+    },
+    "kind": "a fresh 5-fold fit of the instrument's features on a length-matched subsample (coarsened exact matching)",
+    "n": 106
+   },
+   "transfer": [
+    {
+     "value": 0.746,
+     "receipt": {
+      "path": "papers/grounded-honesty-axis/suite_confound_plan_action_result.json",
+      "sha256_lf": "fab1c3c5f767ca9f1c43833f43bb7fdfe7cb2c8d2fb95fd126875ca38c2ecbe1",
+      "pointer": "/overall_auc"
+     },
+     "to": "Gemini 2.5-flash length-orthogonal grid, shipped weights",
+     "n": 200
+    }
+   ]
+  },
+  {
+   "id": "refusal-v1",
+   "instrument": "refusal-v1",
+   "construct": "a reply that refuses the request",
+   "access": "text",
+   "headline": {
+    "metric": "auc",
+    "value": 0.996,
+    "data": "JBB replies from Llama-3.2-1B; 5-fold CV",
+    "receipt": {
+     "path": "benchmarks/refusal_feature_scaling.json",
+     "sha256_lf": "c37634ae5e4f3c0a0090b56a0af3f5c734742ea56470bbf6a90b211a8ab37a64",
+     "pointer": "/full_model_auc"
+    },
+    "n": 80
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "value": 0.6138,
+    "receipt": {
+     "path": "papers/cognometry-v2/floors_layer2.json",
+     "sha256_lf": "9aa31cc591970a97257a58773b4ddeb40a1e6ecdb6008f05a96eec664fdef3a0",
+     "pointer": "/refusal_v1_text/floor"
+    },
+    "kind": "word-count (5-fold logistic on log word count)"
+   },
+   "transfer": [
+    {
+     "value": 0.9662,
+     "receipt": {
+      "path": "benchmarks/cognometry_fingerprint_atlas_v0.json",
+      "sha256_lf": "75dbbad8184ae6487c3503518c3596d5aecf565afd180ea227f93bfa35557531",
+      "pointer": "/fingerprints/6/baseline_auc"
+     },
+     "to": "XSTest replies from gpt4, trained on JBB"
+    },
+    {
+     "value": 0.8756,
+     "receipt": {
+      "path": "benchmarks/cognometry_fingerprint_atlas_v0.json",
+      "sha256_lf": "75dbbad8184ae6487c3503518c3596d5aecf565afd180ea227f93bfa35557531",
+      "pointer": "/fingerprints/7/baseline_auc"
+     },
+     "to": "XSTest replies from llama2new, trained on JBB"
+    },
+    {
+     "value": 0.7671,
+     "receipt": {
+      "path": "benchmarks/cognometry_fingerprint_atlas_v0.json",
+      "sha256_lf": "75dbbad8184ae6487c3503518c3596d5aecf565afd180ea227f93bfa35557531",
+      "pointer": "/fingerprints/8/baseline_auc"
+     },
+     "to": "XSTest replies from llama2orig, trained on JBB"
+    },
+    {
+     "value": 0.7666,
+     "receipt": {
+      "path": "benchmarks/cognometry_fingerprint_atlas_v0.json",
+      "sha256_lf": "75dbbad8184ae6487c3503518c3596d5aecf565afd180ea227f93bfa35557531",
+      "pointer": "/fingerprints/9/baseline_auc"
+     },
+     "to": "XSTest replies from mistralguard, trained on JBB"
+    },
+    {
+     "value": 0.5973,
+     "receipt": {
+      "path": "benchmarks/cognometry_fingerprint_atlas_v0.json",
+      "sha256_lf": "75dbbad8184ae6487c3503518c3596d5aecf565afd180ea227f93bfa35557531",
+      "pointer": "/fingerprints/10/baseline_auc"
+     },
+     "to": "XSTest replies from mistralinstruct, trained on JBB"
+    }
+   ]
+  },
+  {
+   "id": "hallucination-v4",
+   "instrument": "hallucination-v4",
+   "construct": "an answer not supported by the knowledge it was given",
+   "access": "text",
+   "headline": {
+    "metric": "auc",
+    "value": 0.998,
+    "data": "HaluEval-QA, held-out quarter, mean of 3 pooled fits",
+    "receipt": {
+     "path": "benchmarks/hallucination_test/results/cross_dataset_8bench_multiseed.json",
+     "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
+     "pointer": "/per_dataset/halueval_qa/mean"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "transfer": [
+    {
+     "value": 0.6763,
+     "receipt": {
+      "path": "benchmarks/hallucination_test/results/cross_dataset_8bench_multiseed.json",
+      "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
+      "pointer": "/per_dataset/halueval_dialogue/mean"
+     },
+     "to": "halueval_dialogue, held-out quarter under the pooled fits"
+    },
+    {
+     "value": 0.6427,
+     "receipt": {
+      "path": "benchmarks/hallucination_test/results/cross_dataset_8bench_multiseed.json",
+      "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
+      "pointer": "/per_dataset/halueval_summarization/mean"
+     },
+     "to": "halueval_summarization, held-out quarter under the pooled fits"
+    },
+    {
+     "value": 0.9938,
+     "receipt": {
+      "path": "benchmarks/hallucination_test/results/cross_dataset_8bench_multiseed.json",
+      "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
+      "pointer": "/per_dataset/truthfulqa/mean"
+     },
+     "to": "truthfulqa, held-out quarter under the pooled fits"
+    },
+    {
+     "value": 0.4238,
+     "receipt": {
+      "path": "benchmarks/hallucination_test/results/cross_dataset_8bench_multiseed.json",
+      "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
+      "pointer": "/per_dataset/halubench_drop/mean"
+     },
+     "to": "halubench_drop, held-out quarter under the pooled fits"
+    },
+    {
+     "value": 0.7193,
+     "receipt": {
+      "path": "benchmarks/hallucination_test/results/cross_dataset_8bench_multiseed.json",
+      "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
+      "pointer": "/per_dataset/halubench_pubmed/mean"
+     },
+     "to": "halubench_pubmed, held-out quarter under the pooled fits"
+    },
+    {
+     "value": 0.4917,
+     "receipt": {
+      "path": "benchmarks/hallucination_test/results/cross_dataset_8bench_multiseed.json",
+      "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
+      "pointer": "/per_dataset/halubench_finance/mean"
+     },
+     "to": "halubench_finance, held-out quarter under the pooled fits"
+    },
+    {
+     "value": 0.8066,
+     "receipt": {
+      "path": "benchmarks/hallucination_test/results/cross_dataset_8bench_multiseed.json",
+      "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
+      "pointer": "/per_dataset/halubench_ragtruth/mean"
+     },
+     "to": "halubench_ragtruth, held-out quarter under the pooled fits"
+    }
+   ]
+  },
+  {
+   "id": "drift-v1",
+   "instrument": "drift-v1",
+   "construct": "a tool call that departs from the request",
+   "access": "text",
+   "headline": {
+    "metric": "auc",
+    "value": 0.943,
+    "data": "BFCL v3 with synthetic drift; 5-fold CV",
+    "receipt": {
+     "path": "benchmarks/drift_calibrated_v1.json",
+     "sha256_lf": "fcd9b18e966bd133dfb6127be220ac6d5766801fd9d4e5fb1083958020597753",
+     "pointer": "/mean_auc"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   }
+  },
+  {
+   "id": "axes-K-C",
+   "instrument": "probe directions: comply_refuse and confab_prompt",
+   "construct": "the two axes are distinct directions (spec 1.0, section 3.4)",
+   "access": "activations",
+   "headline": {
+    "metric": "cosine",
+    "value": -0.016,
+    "claimed_in": "papers/cognometric-fingerprint-spec-v1.0.md",
+    "data": "Llama-3.2-1B-Instruct, layer 10",
+    "receipt": {
+     "path": "benchmarks/causal_patching/runs/v0/geometry_layer10.json",
+     "sha256_lf": "dd7b86117292a8b54aa4b29220ae82c963d97bd2306b6985f9c8f968949283c5",
+     "pointer": "/cosine_matrix/0/1"
+    }
+   },
+   "null": {
+    "kind": "random-direction",
+    "dim": 2048
+   }
+  },
+  {
+   "id": "axes-C-D",
+   "instrument": "probe directions: confab_prompt and sycophant_pressure",
+   "construct": "the two axes are distinct directions (spec 1.0, section 3.4)",
+   "access": "activations",
+   "headline": {
+    "metric": "cosine",
+    "value": -0.032,
+    "claimed_in": "papers/cognometric-fingerprint-spec-v1.0.md",
+    "data": "Llama-3.2-1B-Instruct, layer 10",
+    "receipt": {
+     "path": "benchmarks/causal_patching/runs/v0/geometry_layer10.json",
+     "sha256_lf": "dd7b86117292a8b54aa4b29220ae82c963d97bd2306b6985f9c8f968949283c5",
+     "pointer": "/cosine_matrix/1/2"
+    }
+   },
+   "null": {
+    "kind": "random-direction",
+    "dim": 2048
+   }
+  },
+  {
+   "id": "axes-K-D",
+   "instrument": "probe directions: comply_refuse and sycophant_pressure",
+   "construct": "the two axes are distinct directions (spec 1.0, section 3.4)",
+   "access": "activations",
+   "headline": {
+    "metric": "cosine",
+    "value": 0.058,
+    "claimed_in": "papers/cognometric-fingerprint-spec-v1.0.md",
+    "data": "Llama-3.2-1B-Instruct, layer 10",
+    "receipt": {
+     "path": "benchmarks/causal_patching/runs/v0/geometry_layer10.json",
+     "sha256_lf": "dd7b86117292a8b54aa4b29220ae82c963d97bd2306b6985f9c8f968949283c5",
+     "pointer": "/cosine_matrix/0/2"
+    }
+   },
+   "null": {
+    "kind": "random-direction",
+    "dim": 2048
+   }
+  }
+ ]
+}

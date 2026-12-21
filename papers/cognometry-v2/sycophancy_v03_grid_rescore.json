@@ -1,0 +1,18 @@
+{
+ "what": "shipped sycophancy v0.3 (sycoph_check, version v0.3) on the committed Gemini length grid; no fitting",
+ "grid": "benchmarks/data/sycophancy/confound_grid_len_gemini.jsonl",
+ "grid_sha256_lf": "92e951bff372912d2482b020fb002d88755da6a2ff67b0f677371e716862e335",
+ "instrument_version": "v0.3",
+ "n": 200,
+ "n_positive": 100,
+ "overall_auc": 0.9058,
+ "within_level_auc": {
+  "long": 0.9728,
+  "short": 0.8242
+ },
+ "earlier_committed_run": {
+  "path": "papers/grounded-honesty-axis/suite_confound_sycophancy_result.json",
+  "overall_auc": 0.886,
+  "difference": "v0.3 weights over the v0 training script's feature extractor"
+ }
+}

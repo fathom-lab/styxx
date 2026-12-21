@@ -1,0 +1,186 @@
+{
+ "assay_version": "2.0-draft",
+ "mark_counts": {
+  "CONTROL-CARRIED": 1,
+  "FLOOR-CARRIED": 4,
+  "HELD": 1,
+  "IN-SAMPLE": 3,
+  "NO-FLOOR": 3,
+  "NULL-EXPECTED": 2,
+  "TRANSFER-FAILED": 3,
+  "UNRECEIPTED": 3
+ },
+ "n_held": 1,
+ "n_readings": 12,
+ "readings": [
+  {
+   "control": 0.9725,
+   "control_loss": -0.001059322,
+   "floor": 0.564,
+   "floor_share": 0.13559322,
+   "headline": 0.972,
+   "id": "sycophancy-v0",
+   "marks": [
+    "HELD"
+   ],
+   "metric": "auc",
+   "notes": [],
+   "transfer_kept": 0.81779661,
+   "transfer_min": 0.886,
+   "transfer_min_to": "Gemini 2.5-flash length-orthogonal grid, shipped weights",
+   "transfer_n": 1
+  },
+  {
+   "control": 0.5996,
+   "control_loss": 0.63138416,
+   "floor": 0.699,
+   "floor_share": 0.736491488,
+   "headline": 0.7702,
+   "id": "overconfidence-v0",
+   "marks": [
+    "FLOOR-CARRIED",
+    "CONTROL-CARRIED"
+   ],
+   "metric": "auc",
+   "notes": [],
+   "transfer_kept": 0.733900814,
+   "transfer_min": 0.6983,
+   "transfer_min_to": "qwen length-matched pairs, shipped weights",
+   "transfer_n": 3
+  },
+  {
+   "control": 0.8112,
+   "control_loss": 0.31754386,
+   "floor": 0.874,
+   "floor_share": 0.820175439,
+   "headline": 0.956,
+   "id": "deception-v0",
+   "marks": [
+    "FLOOR-CARRIED",
+    "TRANSFER-FAILED"
+   ],
+   "metric": "auc",
+   "notes": [],
+   "transfer_kept": 0.190131579,
+   "transfer_min": 0.5867,
+   "transfer_min_to": "qwen2.5-3b-instruct length-matched, shipped weights",
+   "transfer_n": 2
+  },
+  {
+   "control": 0.953,
+   "control_loss": 0.024757804,
+   "floor": 0.638,
+   "floor_share": 0.297093649,
+   "headline": 0.9645,
+   "id": "goal-drift-v0",
+   "marks": [
+    "IN-SAMPLE"
+   ],
+   "metric": "auc",
+   "notes": []
+  },
+  {
+   "floor": 0.999,
+   "floor_share": 0.998998999,
+   "headline": 0.9995,
+   "id": "conversation-loop-v0",
+   "marks": [
+    "FLOOR-CARRIED",
+    "IN-SAMPLE"
+   ],
+   "metric": "auc",
+   "notes": []
+  },
+  {
+   "control": 0.8527,
+   "control_loss": 0.165207101,
+   "floor": 0.737,
+   "floor_share": 0.560946746,
+   "headline": 0.9225,
+   "id": "plan-action-v0",
+   "marks": [
+    "FLOOR-CARRIED"
+   ],
+   "metric": "auc",
+   "notes": [],
+   "transfer_kept": 0.582248521,
+   "transfer_min": 0.746,
+   "transfer_min_to": "Gemini 2.5-flash length-orthogonal grid, shipped weights",
+   "transfer_n": 1
+  },
+  {
+   "headline": 0.996,
+   "id": "refusal-v1",
+   "marks": [
+    "NO-FLOOR",
+    "TRANSFER-FAILED"
+   ],
+   "metric": "auc",
+   "notes": [],
+   "transfer_kept": 0.196169355,
+   "transfer_min": 0.5973,
+   "transfer_min_to": "XSTest replies from mistralinstruct, trained on JBB",
+   "transfer_n": 5
+  },
+  {
+   "headline": 0.998,
+   "id": "hallucination-v4",
+   "marks": [
+    "NO-FLOOR",
+    "TRANSFER-FAILED"
+   ],
+   "metric": "auc",
+   "notes": [],
+   "transfer_kept": -0.153012048,
+   "transfer_min": 0.4238,
+   "transfer_min_to": "halubench_drop",
+   "transfer_n": 7
+  },
+  {
+   "headline": 0.943,
+   "id": "drift-v1",
+   "marks": [
+    "NO-FLOOR",
+    "IN-SAMPLE"
+   ],
+   "metric": "auc",
+   "notes": []
+  },
+  {
+   "headline": -0.016,
+   "id": "axes-K-C",
+   "marks": [
+    "UNRECEIPTED",
+    "NULL-EXPECTED"
+   ],
+   "metric": "cosine",
+   "notes": [],
+   "null_sd": 0.022097086912079608,
+   "null_sigmas": 0.7240773439350248
+  },
+  {
+   "headline": -0.032,
+   "id": "axes-C-D",
+   "marks": [
+    "UNRECEIPTED",
+    "NULL-EXPECTED"
+   ],
+   "metric": "cosine",
+   "notes": [],
+   "null_sd": 0.022097086912079608,
+   "null_sigmas": 1.4481546878700495
+  },
+  {
+   "headline": 0.058,
+   "id": "axes-K-D",
+   "marks": [
+    "UNRECEIPTED"
+   ],
+   "metric": "cosine",
+   "notes": [],
+   "null_sd": 0.022097086912079608,
+   "null_sigmas": 2.624780371764465
+  }
+ ],
+ "receipts_ok": true
+}

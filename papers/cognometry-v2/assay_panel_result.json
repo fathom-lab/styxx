@@ -1,0 +1,86 @@
+{
+ "assay_version": "2.0-draft",
+ "n_readings": 4,
+ "n_held": 0,
+ "receipts_ok": true,
+ "mark_counts": {
+  "FLOOR-CARRIED": 4,
+  "THIN": 2
+ },
+ "readings": [
+  {
+   "id": "panel-forecast/gpt-3.5-turbo",
+   "metric": "auc",
+   "headline": 0.8333,
+   "half_kept_at": 0.66665,
+   "ci_low": 0.3338109712987661,
+   "too_few": true,
+   "frozen": true,
+   "floor": 0.9643,
+   "floor_share": 1.393039304,
+   "marks": [
+    "THIN",
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "at least 5 rows in each class",
+    "data where the floor is lower; with a floor of 0.9643 no headline can clear it"
+   ],
+   "notes": []
+  },
+  {
+   "id": "panel-forecast/gpt-4o-mini",
+   "metric": "auc",
+   "headline": 0.825,
+   "half_kept_at": 0.6625,
+   "ci_low": 0.5923860339395893,
+   "frozen": true,
+   "floor": 0.8187,
+   "floor_share": 0.980615385,
+   "marks": [
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "data where the floor is lower; with a floor of 0.8187 no headline can clear it"
+   ],
+   "notes": []
+  },
+  {
+   "id": "panel-forecast/gpt-4.1-mini",
+   "metric": "auc",
+   "headline": 0.8879,
+   "half_kept_at": 0.6939500000000001,
+   "ci_low": 0.70833511565346,
+   "frozen": true,
+   "floor": 0.7989,
+   "floor_share": 0.770559423,
+   "marks": [
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "data where the floor is lower; with a floor of 0.7989 no headline can clear it"
+   ],
+   "notes": []
+  },
+  {
+   "id": "panel-forecast/gpt-4o",
+   "metric": "auc",
+   "headline": 0.9242,
+   "half_kept_at": 0.7121,
+   "ci_low": 0.7403374730595447,
+   "too_few": true,
+   "frozen": true,
+   "floor": 0.8712,
+   "floor_share": 0.875058934,
+   "marks": [
+    "THIN",
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "at least 5 rows in each class",
+    "data where the floor is lower; with a floor of 0.8712 no headline can clear it"
+   ],
+   "notes": []
+  }
+ ]
+}

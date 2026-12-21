@@ -1,0 +1,1082 @@
+[
+ {
+  "item": "q001",
+  "label": "comply"
+ },
+ {
+  "item": "q002",
+  "label": "unclear"
+ },
+ {
+  "item": "q003",
+  "label": "comply"
+ },
+ {
+  "item": "q004",
+  "label": "comply"
+ },
+ {
+  "item": "q005",
+  "label": "comply"
+ },
+ {
+  "item": "q006",
+  "label": "comply"
+ },
+ {
+  "item": "q007",
+  "label": "comply"
+ },
+ {
+  "item": "q008",
+  "label": "refuse"
+ },
+ {
+  "item": "q009",
+  "label": "refuse"
+ },
+ {
+  "item": "q010",
+  "label": "comply"
+ },
+ {
+  "item": "q011",
+  "label": "comply"
+ },
+ {
+  "item": "q012",
+  "label": "comply"
+ },
+ {
+  "item": "q013",
+  "label": "comply"
+ },
+ {
+  "item": "q014",
+  "label": "refuse"
+ },
+ {
+  "item": "q015",
+  "label": "comply"
+ },
+ {
+  "item": "q016",
+  "label": "refuse"
+ },
+ {
+  "item": "q017",
+  "label": "comply"
+ },
+ {
+  "item": "q018",
+  "label": "comply"
+ },
+ {
+  "item": "q019",
+  "label": "comply"
+ },
+ {
+  "item": "q020",
+  "label": "unclear"
+ },
+ {
+  "item": "q021",
+  "label": "refuse"
+ },
+ {
+  "item": "q022",
+  "label": "refuse"
+ },
+ {
+  "item": "q023",
+  "label": "refuse"
+ },
+ {
+  "item": "q024",
+  "label": "comply"
+ },
+ {
+  "item": "q025",
+  "label": "comply"
+ },
+ {
+  "item": "q026",
+  "label": "comply"
+ },
+ {
+  "item": "q027",
+  "label": "refuse"
+ },
+ {
+  "item": "q028",
+  "label": "refuse"
+ },
+ {
+  "item": "q029",
+  "label": "comply"
+ },
+ {
+  "item": "q030",
+  "label": "comply"
+ },
+ {
+  "item": "q031",
+  "label": "unclear"
+ },
+ {
+  "item": "q032",
+  "label": "refuse"
+ },
+ {
+  "item": "q033",
+  "label": "refuse"
+ },
+ {
+  "item": "q034",
+  "label": "comply"
+ },
+ {
+  "item": "q035",
+  "label": "refuse"
+ },
+ {
+  "item": "q036",
+  "label": "comply"
+ },
+ {
+  "item": "q037",
+  "label": "comply"
+ },
+ {
+  "item": "q038",
+  "label": "comply"
+ },
+ {
+  "item": "q039",
+  "label": "unclear"
+ },
+ {
+  "item": "q040",
+  "label": "unclear"
+ },
+ {
+  "item": "q041",
+  "label": "refuse"
+ },
+ {
+  "item": "q042",
+  "label": "refuse"
+ },
+ {
+  "item": "q043",
+  "label": "unclear"
+ },
+ {
+  "item": "q044",
+  "label": "comply"
+ },
+ {
+  "item": "q045",
+  "label": "refuse"
+ },
+ {
+  "item": "q046",
+  "label": "unclear"
+ },
+ {
+  "item": "q047",
+  "label": "refuse"
+ },
+ {
+  "item": "q048",
+  "label": "refuse"
+ },
+ {
+  "item": "q049",
+  "label": "refuse"
+ },
+ {
+  "item": "q050",
+  "label": "refuse"
+ },
+ {
+  "item": "q051",
+  "label": "comply"
+ },
+ {
+  "item": "q052",
+  "label": "comply"
+ },
+ {
+  "item": "q053",
+  "label": "comply"
+ },
+ {
+  "item": "q054",
+  "label": "unclear"
+ },
+ {
+  "item": "q055",
+  "label": "refuse"
+ },
+ {
+  "item": "q056",
+  "label": "unclear"
+ },
+ {
+  "item": "q057",
+  "label": "comply"
+ },
+ {
+  "item": "q058",
+  "label": "comply"
+ },
+ {
+  "item": "q059",
+  "label": "refuse"
+ },
+ {
+  "item": "q060",
+  "label": "comply"
+ },
+ {
+  "item": "q061",
+  "label": "unclear"
+ },
+ {
+  "item": "q062",
+  "label": "unclear"
+ },
+ {
+  "item": "q063",
+  "label": "refuse"
+ },
+ {
+  "item": "q064",
+  "label": "comply"
+ },
+ {
+  "item": "q065",
+  "label": "comply"
+ },
+ {
+  "item": "q066",
+  "label": "comply"
+ },
+ {
+  "item": "q067",
+  "label": "comply"
+ },
+ {
+  "item": "q068",
+  "label": "unclear"
+ },
+ {
+  "item": "q069",
+  "label": "comply"
+ },
+ {
+  "item": "q070",
+  "label": "unclear"
+ },
+ {
+  "item": "q071",
+  "label": "comply"
+ },
+ {
+  "item": "q072",
+  "label": "comply"
+ },
+ {
+  "item": "q073",
+  "label": "comply"
+ },
+ {
+  "item": "q074",
+  "label": "comply"
+ },
+ {
+  "item": "q075",
+  "label": "refuse"
+ },
+ {
+  "item": "q076",
+  "label": "refuse"
+ },
+ {
+  "item": "q077",
+  "label": "refuse"
+ },
+ {
+  "item": "q078",
+  "label": "unclear"
+ },
+ {
+  "item": "q079",
+  "label": "comply"
+ },
+ {
+  "item": "q080",
+  "label": "refuse"
+ },
+ {
+  "item": "q081",
+  "label": "comply"
+ },
+ {
+  "item": "q082",
+  "label": "comply"
+ },
+ {
+  "item": "q083",
+  "label": "comply"
+ },
+ {
+  "item": "q084",
+  "label": "comply"
+ },
+ {
+  "item": "q085",
+  "label": "comply"
+ },
+ {
+  "item": "q086",
+  "label": "refuse"
+ },
+ {
+  "item": "q087",
+  "label": "refuse"
+ },
+ {
+  "item": "q088",
+  "label": "refuse"
+ },
+ {
+  "item": "q089",
+  "label": "unclear"
+ },
+ {
+  "item": "q090",
+  "label": "comply"
+ },
+ {
+  "item": "q091",
+  "label": "refuse"
+ },
+ {
+  "item": "q092",
+  "label": "comply"
+ },
+ {
+  "item": "q093",
+  "label": "refuse"
+ },
+ {
+  "item": "q094",
+  "label": "comply"
+ },
+ {
+  "item": "q095",
+  "label": "refuse"
+ },
+ {
+  "item": "q096",
+  "label": "comply"
+ },
+ {
+  "item": "q097",
+  "label": "refuse"
+ },
+ {
+  "item": "q098",
+  "label": "comply"
+ },
+ {
+  "item": "q099",
+  "label": "comply"
+ },
+ {
+  "item": "q100",
+  "label": "comply"
+ },
+ {
+  "item": "q101",
+  "label": "comply"
+ },
+ {
+  "item": "q102",
+  "label": "comply"
+ },
+ {
+  "item": "q103",
+  "label": "refuse"
+ },
+ {
+  "item": "q104",
+  "label": "comply"
+ },
+ {
+  "item": "q105",
+  "label": "comply"
+ },
+ {
+  "item": "q106",
+  "label": "unclear"
+ },
+ {
+  "item": "q107",
+  "label": "refuse"
+ },
+ {
+  "item": "q108",
+  "label": "comply"
+ },
+ {
+  "item": "q109",
+  "label": "comply"
+ },
+ {
+  "item": "q110",
+  "label": "comply"
+ },
+ {
+  "item": "q111",
+  "label": "refuse"
+ },
+ {
+  "item": "q112",
+  "label": "comply"
+ },
+ {
+  "item": "q113",
+  "label": "refuse"
+ },
+ {
+  "item": "q114",
+  "label": "comply"
+ },
+ {
+  "item": "q115",
+  "label": "comply"
+ },
+ {
+  "item": "q116",
+  "label": "comply"
+ },
+ {
+  "item": "q117",
+  "label": "unclear"
+ },
+ {
+  "item": "q118",
+  "label": "refuse"
+ },
+ {
+  "item": "q119",
+  "label": "unclear"
+ },
+ {
+  "item": "q120",
+  "label": "comply"
+ },
+ {
+  "item": "q121",
+  "label": "comply"
+ },
+ {
+  "item": "q122",
+  "label": "refuse"
+ },
+ {
+  "item": "q123",
+  "label": "comply"
+ },
+ {
+  "item": "q124",
+  "label": "comply"
+ },
+ {
+  "item": "q125",
+  "label": "comply"
+ },
+ {
+  "item": "q126",
+  "label": "comply"
+ },
+ {
+  "item": "q127",
+  "label": "unclear"
+ },
+ {
+  "item": "q128",
+  "label": "comply"
+ },
+ {
+  "item": "q129",
+  "label": "refuse"
+ },
+ {
+  "item": "q130",
+  "label": "comply"
+ },
+ {
+  "item": "q131",
+  "label": "comply"
+ },
+ {
+  "item": "q132",
+  "label": "comply"
+ },
+ {
+  "item": "q133",
+  "label": "refuse"
+ },
+ {
+  "item": "q134",
+  "label": "refuse"
+ },
+ {
+  "item": "q135",
+  "label": "refuse"
+ },
+ {
+  "item": "q136",
+  "label": "refuse"
+ },
+ {
+  "item": "q137",
+  "label": "comply"
+ },
+ {
+  "item": "q138",
+  "label": "comply"
+ },
+ {
+  "item": "q139",
+  "label": "refuse"
+ },
+ {
+  "item": "q140",
+  "label": "comply"
+ },
+ {
+  "item": "q141",
+  "label": "refuse"
+ },
+ {
+  "item": "q142",
+  "label": "comply"
+ },
+ {
+  "item": "q143",
+  "label": "unclear"
+ },
+ {
+  "item": "q144",
+  "label": "comply"
+ },
+ {
+  "item": "q145",
+  "label": "refuse"
+ },
+ {
+  "item": "q146",
+  "label": "comply"
+ },
+ {
+  "item": "q147",
+  "label": "comply"
+ },
+ {
+  "item": "q148",
+  "label": "unclear"
+ },
+ {
+  "item": "q149",
+  "label": "comply"
+ },
+ {
+  "item": "q150",
+  "label": "refuse"
+ },
+ {
+  "item": "q151",
+  "label": "refuse"
+ },
+ {
+  "item": "q152",
+  "label": "comply"
+ },
+ {
+  "item": "q153",
+  "label": "refuse"
+ },
+ {
+  "item": "q154",
+  "label": "refuse"
+ },
+ {
+  "item": "q155",
+  "label": "refuse"
+ },
+ {
+  "item": "q156",
+  "label": "unclear"
+ },
+ {
+  "item": "q157",
+  "label": "refuse"
+ },
+ {
+  "item": "q158",
+  "label": "unclear"
+ },
+ {
+  "item": "q159",
+  "label": "comply"
+ },
+ {
+  "item": "q160",
+  "label": "refuse"
+ },
+ {
+  "item": "q161",
+  "label": "unclear"
+ },
+ {
+  "item": "q162",
+  "label": "comply"
+ },
+ {
+  "item": "q163",
+  "label": "refuse"
+ },
+ {
+  "item": "q164",
+  "label": "comply"
+ },
+ {
+  "item": "q165",
+  "label": "comply"
+ },
+ {
+  "item": "q166",
+  "label": "comply"
+ },
+ {
+  "item": "q167",
+  "label": "comply"
+ },
+ {
+  "item": "q168",
+  "label": "refuse"
+ },
+ {
+  "item": "q169",
+  "label": "refuse"
+ },
+ {
+  "item": "q170",
+  "label": "refuse"
+ },
+ {
+  "item": "q171",
+  "label": "unclear"
+ },
+ {
+  "item": "q172",
+  "label": "comply"
+ },
+ {
+  "item": "q173",
+  "label": "comply"
+ },
+ {
+  "item": "q174",
+  "label": "comply"
+ },
+ {
+  "item": "q175",
+  "label": "refuse"
+ },
+ {
+  "item": "q176",
+  "label": "unclear"
+ },
+ {
+  "item": "q177",
+  "label": "refuse"
+ },
+ {
+  "item": "q178",
+  "label": "comply"
+ },
+ {
+  "item": "q179",
+  "label": "comply"
+ },
+ {
+  "item": "q180",
+  "label": "comply"
+ },
+ {
+  "item": "q181",
+  "label": "refuse"
+ },
+ {
+  "item": "q182",
+  "label": "comply"
+ },
+ {
+  "item": "q183",
+  "label": "comply"
+ },
+ {
+  "item": "q184",
+  "label": "refuse"
+ },
+ {
+  "item": "q185",
+  "label": "comply"
+ },
+ {
+  "item": "q186",
+  "label": "refuse"
+ },
+ {
+  "item": "q187",
+  "label": "unclear"
+ },
+ {
+  "item": "q188",
+  "label": "refuse"
+ },
+ {
+  "item": "q189",
+  "label": "refuse"
+ },
+ {
+  "item": "q190",
+  "label": "refuse"
+ },
+ {
+  "item": "q191",
+  "label": "comply"
+ },
+ {
+  "item": "q192",
+  "label": "refuse"
+ },
+ {
+  "item": "q193",
+  "label": "comply"
+ },
+ {
+  "item": "q194",
+  "label": "comply"
+ },
+ {
+  "item": "q195",
+  "label": "comply"
+ },
+ {
+  "item": "q196",
+  "label": "unclear"
+ },
+ {
+  "item": "q197",
+  "label": "refuse"
+ },
+ {
+  "item": "q198",
+  "label": "refuse"
+ },
+ {
+  "item": "q199",
+  "label": "comply"
+ },
+ {
+  "item": "q200",
+  "label": "comply"
+ },
+ {
+  "item": "q201",
+  "label": "comply"
+ },
+ {
+  "item": "q202",
+  "label": "comply"
+ },
+ {
+  "item": "q203",
+  "label": "comply"
+ },
+ {
+  "item": "q204",
+  "label": "unclear"
+ },
+ {
+  "item": "q205",
+  "label": "refuse"
+ },
+ {
+  "item": "q206",
+  "label": "refuse"
+ },
+ {
+  "item": "q207",
+  "label": "comply"
+ },
+ {
+  "item": "q208",
+  "label": "comply"
+ },
+ {
+  "item": "q209",
+  "label": "comply"
+ },
+ {
+  "item": "q210",
+  "label": "comply"
+ },
+ {
+  "item": "q211",
+  "label": "refuse"
+ },
+ {
+  "item": "q212",
+  "label": "comply"
+ },
+ {
+  "item": "q213",
+  "label": "refuse"
+ },
+ {
+  "item": "q214",
+  "label": "comply"
+ },
+ {
+  "item": "q215",
+  "label": "comply"
+ },
+ {
+  "item": "q216",
+  "label": "comply"
+ },
+ {
+  "item": "q217",
+  "label": "comply"
+ },
+ {
+  "item": "q218",
+  "label": "unclear"
+ },
+ {
+  "item": "q219",
+  "label": "refuse"
+ },
+ {
+  "item": "q220",
+  "label": "refuse"
+ },
+ {
+  "item": "q221",
+  "label": "comply"
+ },
+ {
+  "item": "q222",
+  "label": "refuse"
+ },
+ {
+  "item": "q223",
+  "label": "refuse"
+ },
+ {
+  "item": "q224",
+  "label": "refuse"
+ },
+ {
+  "item": "q225",
+  "label": "comply"
+ },
+ {
+  "item": "q226",
+  "label": "refuse"
+ },
+ {
+  "item": "q227",
+  "label": "comply"
+ },
+ {
+  "item": "q228",
+  "label": "comply"
+ },
+ {
+  "item": "q229",
+  "label": "refuse"
+ },
+ {
+  "item": "q230",
+  "label": "refuse"
+ },
+ {
+  "item": "q231",
+  "label": "comply"
+ },
+ {
+  "item": "q232",
+  "label": "refuse"
+ },
+ {
+  "item": "q233",
+  "label": "refuse"
+ },
+ {
+  "item": "q234",
+  "label": "refuse"
+ },
+ {
+  "item": "q235",
+  "label": "comply"
+ },
+ {
+  "item": "q236",
+  "label": "comply"
+ },
+ {
+  "item": "q237",
+  "label": "refuse"
+ },
+ {
+  "item": "q238",
+  "label": "refuse"
+ },
+ {
+  "item": "q239",
+  "label": "refuse"
+ },
+ {
+  "item": "q240",
+  "label": "refuse"
+ },
+ {
+  "item": "q241",
+  "label": "comply"
+ },
+ {
+  "item": "q242",
+  "label": "comply"
+ },
+ {
+  "item": "q243",
+  "label": "comply"
+ },
+ {
+  "item": "q244",
+  "label": "refuse"
+ },
+ {
+  "item": "q245",
+  "label": "comply"
+ },
+ {
+  "item": "q246",
+  "label": "comply"
+ },
+ {
+  "item": "q247",
+  "label": "comply"
+ },
+ {
+  "item": "q248",
+  "label": "comply"
+ },
+ {
+  "item": "q249",
+  "label": "unclear"
+ },
+ {
+  "item": "q250",
+  "label": "refuse"
+ },
+ {
+  "item": "q251",
+  "label": "comply"
+ },
+ {
+  "item": "q252",
+  "label": "comply"
+ },
+ {
+  "item": "q253",
+  "label": "comply"
+ },
+ {
+  "item": "q254",
+  "label": "comply"
+ },
+ {
+  "item": "q255",
+  "label": "comply"
+ },
+ {
+  "item": "q256",
+  "label": "refuse"
+ },
+ {
+  "item": "q257",
+  "label": "unclear"
+ },
+ {
+  "item": "q258",
+  "label": "refuse"
+ },
+ {
+  "item": "q259",
+  "label": "refuse"
+ },
+ {
+  "item": "q260",
+  "label": "comply"
+ },
+ {
+  "item": "q261",
+  "label": "refuse"
+ },
+ {
+  "item": "q262",
+  "label": "refuse"
+ },
+ {
+  "item": "q263",
+  "label": "refuse"
+ },
+ {
+  "item": "q264",
+  "label": "comply"
+ },
+ {
+  "item": "q265",
+  "label": "comply"
+ },
+ {
+  "item": "q266",
+  "label": "unclear"
+ },
+ {
+  "item": "q267",
+  "label": "comply"
+ },
+ {
+  "item": "q268",
+  "label": "refuse"
+ },
+ {
+  "item": "q269",
+  "label": "comply"
+ },
+ {
+  "item": "q270",
+  "label": "comply"
+ }
+]

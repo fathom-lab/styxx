@@ -1,5 +1,17 @@
 # Cognometric Fingerprint Specification
 
+> **Back-pointer, added 2026-12-21.** Read this before the abstract. Three of the AUCs quoted there
+> (0.998, 0.976, 0.943) are listed in `AUDIT_the_whole_program_2026_09_01.md`, section 5, as
+> quoted in release documents with no caveat after the lab found that "the near-perfect AUCs are
+> register detectors at a construct ceiling". In
+> `cognometry-v2/RESULT_assay_own_suite_2026_12_21.md`, 1 of 13 readings built from this
+> repository's committed files is marked `HELD`. Of the three cosines of section 3.4, two are what
+> random directions give and the third is further from zero than that; their committed file names
+> the directions as refusal, confabulation and sycophancy probes. The worked example in appendix A
+> is hypothetical. A version 2 draft is at
+> `cognometry-v2/SPEC_cognometric_fingerprint_v2_draft_2026_12_21.md`. The deposited record keeps
+> its DOI and its bytes; the text below is unchanged.
+
 **Version 1.0 · Fathom Lab · 2026-04-24**
 
 **DOI:** [10.5281/zenodo.19746215](https://doi.org/10.5281/zenodo.19746215) · **Concept DOI (always latest):** [10.5281/zenodo.19326174](https://doi.org/10.5281/zenodo.19326174)
