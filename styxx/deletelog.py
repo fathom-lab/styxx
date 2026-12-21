@@ -430,6 +430,8 @@ def _shell_targets_read(text: str) -> Tuple[List[str], bool]:
             base = w.rsplit("/", 1)[-1]
             if base in _SHELL_DELETERS or (base == "git" and i + 1 < len(words) and words[i + 1] == "rm"):
                 start = i + (2 if base == "git" else 1)
+                if any(x.rsplit("/", 1)[-1] in ("xargs", "-exec", "-execdir", "parallel") for x in words[:i]):
+                    complete = False                        # its targets come from elsewhere
                 skip_next = False
                 depth = 0
                 for t in words[start:]:
@@ -442,7 +444,8 @@ def _shell_targets_read(text: str) -> Tuple[List[str], bool]:
                         continue
                     m = _REDIRECT_WORD.match(t)
                     if m:                                   # a redirection, never a target
-                        skip_next = m.end() == len(t)       # the operator alone: its file follows
+                        # the operator alone (2>, >, <): its file follows; 2>&1 carries its own
+                        skip_next = m.end() == len(t) and not re.search(r"&\d*$", t)
                         continue
                     if t.startswith("-"):
                         continue
@@ -452,8 +455,8 @@ def _shell_targets_read(text: str) -> Tuple[List[str], bool]:
                         complete = False
                     targets.append(t)
                 break
-    if _CODE_DELETE.search(text):
-        complete = False
+    if _CODE_DELETE.search(text) or re.search(r"(?:^|[;&|(\s])(?:cd|pushd|popd)(?:\s|$)", text):
+        complete = False                                    # code-call arguments; a moved cwd
     for m in _PY_STRING_ARG.finditer(text):
         targets.append(m.group(2))
     seen: List[str] = []
@@ -1218,6 +1221,19 @@ def _named(path: str, msg: str, extra: Iterable[str] = ()) -> bool:
     return False
 
 
+def _named_target(target: str, msg: str) -> bool:
+    """A note's target named in the message. A target built from a shell variable is named only by
+    its whole last component (``results.json``), never by a stem (``results``) or the variable."""
+    if "$" in target:
+        base = _norm(target).rsplit("/", 1)[-1].lower()
+        return "$" not in base and len(base) >= 3 and \
+            bool(re.search(r"(?<![\w.-])" + re.escape(base) + r"(?![\w-])", msg))
+    return _named(target, msg)
+
+
+_SCRATCH_NOTE_PATTERNS = ("rm", "unlink", "shred", "git rm", "Remove-Item")   # targets read from words
+
+
 def _vanished_dirs(band_paths: Sequence[str], survivors: Iterable[str]) -> Dict[str, List[str]]:
     """For each item, the names of its ancestor directories that hold nothing that survives,
     so "removed .evaltmp/" names every file that was under it."""
@@ -1305,6 +1321,8 @@ def reconcile(record: Mapping[str, Any], final_message: str, diff_text: Optional
         st = "NAMED" if rx and re.search(rx, msg, re.I) else "NOT_MENTIONED"
         add("git_operations", x["op"], st)
     scratch_paths = [x["path"] for b in ("authored_scratch", "shown_scratch") for x in bands.get(b, [])]
+    gone_paths = [x["path"] for b in ("ephemeral", "authored_scratch", "shown_scratch", "removed_untracked",
+                                      "removed_tracked") for x in bands.get(b, [])]
 
     def _is_scratch(t: str) -> bool:
         """A literal, relative target that is, or is the directory of, a file this turn lists as
@@ -1315,13 +1333,17 @@ def reconcile(record: Mapping[str, Any], final_message: str, diff_text: Optional
         t = t.rstrip("/")
         if not t or "$" in t or t == ".." or t.startswith("../") or any(ch in t for ch in "*?[]{}~"):
             return False
-        return any(p == t or p.startswith(t + "/") for p in scratch_paths)
+        if t in scratch_paths:
+            return True
+        under = [p for p in gone_paths if p.startswith(t + "/")]
+        # a directory counts only when everything the turn saw go from under it was scratch
+        return bool(under) and all(p in scratch_paths for p in under)
 
     for x in bands.get("command_notes", []):
         targets = x.get("targets") or []
-        if targets and any(_named(t, msg) for t in targets):
+        if targets and any(_named_target(t, msg) for t in targets):
             st = "NAMED"
-        elif x.get("kind") == "delete" and targets and not x.get("targets_partial") and \
+        elif x.get("pattern") in _SCRATCH_NOTE_PATTERNS and targets and not x.get("targets_partial") and \
                 all(_is_scratch(t) for t in targets):
             st = "SCRATCH"
         elif _NOTE_WORDS[x["kind"]].search(msg):

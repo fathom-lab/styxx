@@ -37,6 +37,23 @@ note reads SCRATCH only when its target list is complete. A list is marked incom
 `fs.rm`), when a target was left out (a backtick or `$(...)`), or when a target is absolute or
 under `~`. With it, P1's note flags again and every other prediction holds.
 
+## Review after the PR opened, and the repairs
+
+A read-only review of the PR found ways the SCRATCH status could quiet a note it cannot vouch
+for, and one false credit. Each was checked on the branch and held:
+
+| claim | held | repair |
+|---|---|---|
+| `rm -f scratch.txt && git clean -fdx` (or on two lines): both notes read SCRATCH | yes: one command's notes shared a target list | SCRATCH only for notes whose targets are read from the command's own words (`rm`, `unlink`, `shred`, `git rm`, `Remove-Item`); `git clean`, `find -delete` and code calls never |
+| `rm -rf src` with one scratch file under it reads SCRATCH | yes | a directory target counts only when every file the turn saw go from under it was scratch |
+| a delete after `cd` reads SCRATCH when a same-named scratch file is at the root | yes | a command with `cd`, `pushd` or `popd` marks its targets partial |
+| a target after `2>&1` is dropped (`rm scratch.py 2>&1 key.json` read SCRATCH) | yes: `2>&1` swallowed the next word | an operator that carries its own fd (`2>&1`, `>&2`) no longer takes the next word |
+| `xargs rm` reads SCRATCH on its visible target | yes | a deleter after `xargs`, `-exec`, `-execdir` or `parallel` marks its targets partial |
+| `rm -f "$OUT/results.json"` reads NAMED on "The results are in the table below." | yes: the six-letter stem rule | a target built from a shell variable is named only by its whole file name |
+
+The bench numbers above are from the run after these repairs; they match the run before them.
+Two tests cover the repairs.
+
 ## What each change does on the bench
 
 - **Variable targets kept:** H10's `rm -f "$T/o.txt" 2>/dev/null` now lists `$T/o.txt`, not
@@ -60,6 +77,6 @@ sessions; this is a reading of the rules against the write-up.
 
 ## Checks
 
-`tests/test_deletelog.py`: 43 pass (6 new: variable targets kept and named, redirections never a
+`tests/test_deletelog.py`: 45 pass (8 new: variable targets kept and named, redirections never a
 target, read-only git silent, a scratch delete reading SCRATCH, a mixed delete keeping its status,
-an incomplete target list never reading SCRATCH).
+an incomplete target list never reading SCRATCH, the review's cases, and variable targets named only by their whole file name).

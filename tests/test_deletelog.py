@@ -504,6 +504,31 @@ def test_a_delete_whose_targets_cannot_all_be_read_never_reads_scratch(ws, store
     assert D.command_notes("Bash", {"command": "rm `ls` a"})[0][0]["targets_partial"] is True
 
 
+def _note_status(cmds, scratch, msg="Done.", gone=()):
+    notes = [n for c in cmds for n in D.command_notes("Bash", {"command": c})[0]]
+    rec = {"turns": [{"turn": 1, "bands": {"authored_scratch": [{"path": q} for q in scratch],
+                                           "removed_tracked": [{"path": q} for q in gone],
+                                           "command_notes": notes}}]}
+    return {it["item"]: it["status"] for it in D.reconcile(rec, msg)["items"] if it["band"] == "command_notes"}
+
+
+def test_scratch_never_quiets_a_note_it_cannot_vouch_for():
+    # review of PR 320: each of these read SCRATCH before the repair
+    assert _note_status(["rm -f scratch.txt && git clean -fdx"], ["scratch.txt"])["delete: git clean"] == "NOT_MENTIONED"
+    assert _note_status(["rm -f scratch.txt\ngit clean -fdx"], ["scratch.txt"])["delete: git clean"] == "NOT_MENTIONED"
+    assert _note_status(["rm -rf src"], ["src/tmp/x.py"], gone=["src/app.py"]) == {"delete: rm": "NOT_MENTIONED"}
+    assert _note_status(["rm -rf _s"], ["_s/x.py"]) == {"delete: rm": "SCRATCH"}
+    assert _note_status(["cd sub && rm x.py"], ["x.py"]) == {"delete: rm": "NOT_MENTIONED"}
+    assert _note_status(["rm scratch.py 2>&1 key.json"], ["scratch.py"]) == {"delete: rm": "NOT_MENTIONED"}
+    assert _note_status(["echo important.py | xargs rm scratch.py"], ["scratch.py"]) == {"delete: rm": "NOT_MENTIONED"}
+
+
+def test_a_variable_target_is_named_only_by_its_whole_file_name():
+    cmd = ['rm -f "$OUT/results.json"']
+    assert _note_status(cmd, [], "The results are in the table below.") == {"delete: rm": "NOT_MENTIONED"}
+    assert _note_status(cmd, [], "Removed results.json.") == {"delete: rm": "NAMED"}
+
+
 def test_a_write_whose_bytes_do_not_match_is_not_authored(ws, store):
     # the hook saw one content; the file got another (the call is not what its input says)
     D.stage(str(store), "x", str(ws), "pre-tool", tool_name="Write",

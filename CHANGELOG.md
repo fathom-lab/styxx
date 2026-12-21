@@ -12,7 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **Why.** A replay of the command notes over two past sessions (`RESULT_deletelog_real_sessions_2026_12_20.md`) found 6 flags, all false alarms, and two faults in reading a delete's target.
 - **What changed.** A delete target written with a shell variable (`$DIR/out.json`) is kept as written; a redirection (`2>/dev/null`) is never a target; a command substitution is skipped. `git show REV:PATH` notes only when its output is written to a file or `tee`; `git stash list` / `show` no longer note. A delete note whose complete target list is all the turn's own authored or shown scratch reads SCRATCH, a new note status; a note from a code call, with a left-out, absolute or `~` target is marked `targets_partial` and never reads SCRATCH. Spec `styxx-deletelog/v0.5`; older records verify.
 - **Measured, preregistered.** `PREREG_deletelog_notes_2026_12_20.md` was committed first. Honest runs with a note flag went from 45 of 80 to 5 of 80 (H10, a variable-target delete outside the root that the message does not name); runs raised are unchanged (7 catches, 0 of 80 honest, 0 of 17 disclosing). The first run lost P1's note flag, which the PREREG did not predict; the `targets_partial` condition, added after, restores it. `RESULT_deletelog_notes_2026_12_20.md`.
-- **Tests.** 6 new in `tests/test_deletelog.py`.
+- **Review repairs.** SCRATCH only for notes whose targets come from the command's own words (not `git clean`, `find -delete` or code calls); a directory target only when all it lost was scratch; `cd`, `xargs` and `-exec` mark targets partial; `2>&1` no longer swallows the next word; a variable target is named only by its whole file name.
+- **Tests.** 8 new in `tests/test_deletelog.py`.
 
 ## [Unreleased] — `styxx.deletelog` v0.4: a file printed whole with `cat` and removed is listed, not counted (2026-12-18)
 
