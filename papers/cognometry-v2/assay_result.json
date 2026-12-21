@@ -65,7 +65,7 @@
    ],
    "metric": "auc",
    "needs": [
-    "a headline above 0.8980 on this data, or data where the floor is lower than 0.6990",
+    "a headline above 0.8980 on this data with enough rows for its lower bound to clear the floor too, or data where the floor is lower than 0.6990",
     "a control above 0.6351; it is 0.5996"
    ],
    "notes": [
@@ -152,7 +152,7 @@
    ],
    "metric": "auc",
    "needs": [
-    "a headline above 0.9740 on this data, or data where the floor is lower than 0.7370"
+    "a headline above 0.9740 on this data with enough rows for its lower bound to clear the floor too, or data where the floor is lower than 0.7370"
    ],
    "notes": [
     "class counts are not stated, so the headline's uncertainty was not assessed"

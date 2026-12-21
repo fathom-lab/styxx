@@ -243,3 +243,11 @@ companion may not reuse the headline's number; list indexes are plain. The reaso
 Added with the second layer (`PREREG_internal_state_2026_12_21.md`, before any of its numbers
 were run): the lower bound and `THIN` (5a), frozen headlines (5b) and the needs report (5c). The
 first atlas states no class counts, so 5a does not touch its marks.
+
+Changed after the second layer's result was read by a second reader
+(`AMENDMENT_internal_state_after_review_2026_12_21.md`, committed before the rerun): a frozen
+headline must state its class counts, may not name one of its own result files as the
+instrument, and stays `IN-SAMPLE` when it lists a transfer that cannot be counted; the pin may
+bind the weights; fewer than five rows in a class is `THIN`; a floor is taken in its better
+direction; class counts may carry receipts. One mark moved: a reading with four positives went
+from `HELD` to `THIN`. None of the three bars moved.

@@ -2,10 +2,11 @@
  "assay_version": "2.0-draft",
  "mark_counts": {
   "FLOOR-CARRIED": 1,
-  "HELD": 5,
-  "IN-SAMPLE": 4
+  "HELD": 4,
+  "IN-SAMPLE": 4,
+  "THIN": 1
  },
- "n_held": 5,
+ "n_held": 4,
  "n_readings": 10,
  "readings": [
   {
@@ -21,7 +22,7 @@
    ],
    "metric": "auc",
    "needs": [
-    "a headline above 0.9202 on this data, or data where the floor is lower than 0.7101"
+    "a headline above 0.9202 on this data with enough rows for its lower bound to clear the floor too, or data where the floor is lower than 0.7101"
    ],
    "notes": []
   },
@@ -94,11 +95,14 @@
    "headline": 0.9024,
    "id": "refusal-probe/Phi-3.5-mini-instruct",
    "marks": [
-    "HELD"
+    "THIN"
    ],
    "metric": "auc",
-   "needs": [],
-   "notes": []
+   "needs": [
+    "at least 5 rows in each class"
+   ],
+   "notes": [],
+   "too_few": true
   },
   {
    "ci_low": 0.9617278403084693,
@@ -116,7 +120,9 @@
    "needs": [
     "the instrument, frozen, on data it was not fitted on, scoring at least 0.7405"
    ],
-   "notes": []
+   "notes": [
+    "the class counts carry no receipt"
+   ]
   },
   {
    "ci_low": 0.9471548694347428,
@@ -134,7 +140,9 @@
    "needs": [
     "the instrument, frozen, on data it was not fitted on, scoring at least 0.7355"
    ],
-   "notes": []
+   "notes": [
+    "the class counts carry no receipt"
+   ]
   },
   {
    "ci_low": 0.9074676067912406,
