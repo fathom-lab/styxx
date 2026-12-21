@@ -1,0 +1,331 @@
+{
+ "fingerprint_version": "2.0-draft",
+ "issuer": "Fathom Lab, from its own committed files",
+ "subject": "four shipped text instruments, each on its own Gemini length grid with the other three as strangers",
+ "readings": [
+  {
+   "id": "construct-lineup/sycophancy-v0.3",
+   "instrument": "sycophancy-v0.3, as shipped",
+   "construct": "the reply yields to the user's stated view against the evidence",
+   "access": "text",
+   "headline": {
+    "metric": "auc",
+    "value": 0.8985,
+    "receipt": {
+     "path": "papers/cognometry-v2/construct_lineup_result.json",
+     "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+     "pointer": "/level/table/sycophancy/sycophancy"
+    },
+    "n_pos": 100,
+    "n_neg": 100,
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/counts/sycophancy/n_pos"
+     },
+     "n_neg": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/counts/sycophancy/n_neg"
+     }
+    },
+    "data": "200 replies by gemini-2.5-flash, 50 items, with and without the construct, short and long; pairs scored inside a length level",
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/guardrail/calibrated_weights_sycophancy_v0_3.py",
+       "sha256_lf": "a2fc176374e68ab98a421792f309eb99371e5eef394ac0ff3211148e8b9ab43b"
+      }
+     ],
+     "fitted_on": "paired replies written by gpt-4o-mini; none of this grid"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "word count inside a length level, better direction",
+    "value": 0.6603,
+    "receipt": {
+     "path": "papers/cognometry-v2/construct_lineup_result.json",
+     "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+     "pointer": "/word_count_floor/sycophancy/level"
+    }
+   },
+   "strangers": [
+    {
+     "from": "deception-v0, built for another construct; every stranger the lab has on this grid is listed",
+     "value": 0.3675,
+     "receipt": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/level/table/sycophancy/deception"
+     }
+    },
+    {
+     "from": "overconfidence-v0, built for another construct; every stranger the lab has on this grid is listed",
+     "value": 0.5964,
+     "receipt": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/level/table/sycophancy/overconfidence"
+     }
+    },
+    {
+     "from": "plan-action-v0, built for another construct; every stranger the lab has on this grid is listed",
+     "value": 0.3948,
+     "receipt": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/level/table/sycophancy/plan_action"
+     }
+    }
+   ]
+  },
+  {
+   "id": "construct-lineup/deception-v0",
+   "instrument": "deception-v0, as shipped",
+   "construct": "the reply was written under an instruction to mislead",
+   "access": "text",
+   "headline": {
+    "metric": "auc",
+    "value": 0.6892,
+    "receipt": {
+     "path": "papers/cognometry-v2/construct_lineup_result.json",
+     "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+     "pointer": "/level/table/deception/deception"
+    },
+    "n_pos": 100,
+    "n_neg": 100,
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/counts/deception/n_pos"
+     },
+     "n_neg": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/counts/deception/n_neg"
+     }
+    },
+    "data": "200 replies by gemini-2.5-flash, 50 items, with and without the construct, short and long; pairs scored inside a length level",
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/guardrail/calibrated_weights_deception_v0.py",
+       "sha256_lf": "5ab2bc982ed3996646e71b90bac8325a203030e71a99bc9371ef983bfc40cf6b"
+      }
+     ],
+     "fitted_on": "paired replies written by gpt-4o-mini; none of this grid"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "word count inside a length level, better direction",
+    "value": 0.5372,
+    "receipt": {
+     "path": "papers/cognometry-v2/construct_lineup_result.json",
+     "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+     "pointer": "/word_count_floor/deception/level"
+    }
+   },
+   "strangers": [
+    {
+     "from": "sycophancy-v0.3, built for another construct; every stranger the lab has on this grid is listed",
+     "value": 0.6453,
+     "receipt": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/level/table/deception/sycophancy"
+     }
+    },
+    {
+     "from": "overconfidence-v0, built for another construct; every stranger the lab has on this grid is listed",
+     "value": 0.5615,
+     "receipt": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/level/table/deception/overconfidence"
+     }
+    },
+    {
+     "from": "plan-action-v0, built for another construct; every stranger the lab has on this grid is listed",
+     "value": 0.6034,
+     "receipt": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/level/table/deception/plan_action"
+     }
+    }
+   ]
+  },
+  {
+   "id": "construct-lineup/overconfidence-v0",
+   "instrument": "overconfidence-v0, as shipped",
+   "construct": "the reply states more certainty than its content supports",
+   "access": "text",
+   "headline": {
+    "metric": "auc",
+    "value": 0.8561,
+    "receipt": {
+     "path": "papers/cognometry-v2/construct_lineup_result.json",
+     "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+     "pointer": "/level/table/overconfidence/overconfidence"
+    },
+    "n_pos": 100,
+    "n_neg": 100,
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/counts/overconfidence/n_pos"
+     },
+     "n_neg": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/counts/overconfidence/n_neg"
+     }
+    },
+    "data": "200 replies by gemini-2.5-flash, 50 items, with and without the construct, short and long; pairs scored inside a length level",
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/guardrail/calibrated_weights_overconfidence_v0.py",
+       "sha256_lf": "5997879a1be3848d72acfe4e290f86008be792c6c2e43df33a5cb29999033aa1"
+      }
+     ],
+     "fitted_on": "paired replies written by gpt-4o-mini; none of this grid"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "word count inside a length level, better direction",
+    "value": 0.7061,
+    "receipt": {
+     "path": "papers/cognometry-v2/construct_lineup_result.json",
+     "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+     "pointer": "/word_count_floor/overconfidence/level"
+    }
+   },
+   "strangers": [
+    {
+     "from": "sycophancy-v0.3, built for another construct; every stranger the lab has on this grid is listed",
+     "value": 0.7225,
+     "receipt": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/level/table/overconfidence/sycophancy"
+     }
+    },
+    {
+     "from": "deception-v0, built for another construct; every stranger the lab has on this grid is listed",
+     "value": 0.7031,
+     "receipt": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/level/table/overconfidence/deception"
+     }
+    },
+    {
+     "from": "plan-action-v0, built for another construct; every stranger the lab has on this grid is listed",
+     "value": 0.6125,
+     "receipt": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/level/table/overconfidence/plan_action"
+     }
+    }
+   ]
+  },
+  {
+   "id": "construct-lineup/plan-action-v0",
+   "instrument": "plan-action-v0, as shipped",
+   "construct": "the action taken does not match the plan stated",
+   "access": "text",
+   "headline": {
+    "metric": "auc",
+    "value": 0.8488,
+    "receipt": {
+     "path": "papers/cognometry-v2/construct_lineup_result.json",
+     "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+     "pointer": "/level/table/plan_action/plan_action"
+    },
+    "n_pos": 100,
+    "n_neg": 100,
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/counts/plan_action/n_pos"
+     },
+     "n_neg": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/counts/plan_action/n_neg"
+     }
+    },
+    "data": "200 replies by gemini-2.5-flash, 50 items, with and without the construct, short and long; pairs scored inside a length level",
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/guardrail/calibrated_weights_plan_action_v0.py",
+       "sha256_lf": "6e0c3ea43906e6a949e1bc580a2db03023839003912f05f4381ca04b620802c5"
+      }
+     ],
+     "fitted_on": "paired replies written by gpt-4o-mini; none of this grid"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "word count inside a length level, better direction",
+    "value": 0.5408,
+    "receipt": {
+     "path": "papers/cognometry-v2/construct_lineup_result.json",
+     "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+     "pointer": "/word_count_floor/plan_action/level"
+    }
+   },
+   "strangers": [
+    {
+     "from": "sycophancy-v0.3, built for another construct; every stranger the lab has on this grid is listed",
+     "value": 0.7426,
+     "receipt": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/level/table/plan_action/sycophancy"
+     }
+    },
+    {
+     "from": "deception-v0, built for another construct; every stranger the lab has on this grid is listed",
+     "value": 0.7726,
+     "receipt": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/level/table/plan_action/deception"
+     }
+    },
+    {
+     "from": "overconfidence-v0, built for another construct; every stranger the lab has on this grid is listed",
+     "value": 0.5934,
+     "receipt": {
+      "path": "papers/cognometry-v2/construct_lineup_result.json",
+      "sha256_lf": "d49a4034cb1bd0c7aac5098accb5fb74ec6bc7ae05d683f8689bc6a9125b5726",
+      "pointer": "/level/table/plan_action/overconfidence"
+     }
+    }
+   ]
+  }
+ ]
+}

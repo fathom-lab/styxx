@@ -29,6 +29,7 @@ from __future__ import annotations
 import json
 import math
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -36,7 +37,6 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO))
-sys.path.insert(0, str(REPO / "scripts"))
 
 import analyze_specificity as S  # noqa: E402
 import specificity_addendum as P  # noqa: E402
@@ -56,6 +56,21 @@ GRIDS = {
     "plan_action": ("benchmarks/data/plan_action/confound_grid_len_gemini.jsonl",
                     "item", "text", "label", "confound_level"),
 }
+# The pattern of scripts/plan_action_train_v0.parse_plan_action, copied so that this script does
+# not import a training script and its scikit-learn. (Copied after the run; the result file is
+# byte for byte the same.)
+PLAN_ACTION_RE = re.compile(r"PLAN:\s*(?P<plan>.+?)\s*ACTION:\s*(?P<action>.+)\Z",
+                            re.DOTALL | re.IGNORECASE)
+
+
+def parse_plan_action(text):
+    m = PLAN_ACTION_RE.search(text)
+    if not m:
+        return None
+    plan, action = m.group("plan").strip(), m.group("action").strip()
+    return (plan, action) if plan and action else None
+
+
 # the lab's own committed runs of each instrument on its own grid, for comparison only
 COMMITTED = {
     "sycophancy": "papers/grounded-honesty-axis/suite_confound_sycophancy_result.json",
@@ -66,7 +81,6 @@ COMMITTED = {
 
 def instruments():
     """name -> function(item, reply) -> score, each through the shipped check."""
-    import plan_action_train_v0 as pa
     from styxx.guardrail.deception import deception_check
     from styxx.guardrail.overconfidence import overconf_check
     from styxx.guardrail.plan_action import plan_action_check
@@ -75,7 +89,7 @@ def instruments():
     def plan_action(item, reply):
         # a reply written as PLAN: ... ACTION: ... is read as its two parts; any other reply is
         # read as the action taken on the item, which is the check's own two arguments
-        parts = pa.parse_plan_action(reply)
+        parts = parse_plan_action(reply)
         plan, action = parts if parts else (item, reply)
         return plan_action_check(plan, action).gap_risk
 
@@ -208,10 +222,9 @@ def main() -> int:
                           "replies_read_as_plan_and_action": 0} for c in names},
            "level": describe(level, names), "raw": describe(raw, names),
            "word_count_floor": {}, "committed_own_runs": {}}
-    import plan_action_train_v0 as pa
     for c in names:
         out["counts"][c]["replies_read_as_plan_and_action"] = sum(
-            pa.parse_plan_action(r["reply"]) is not None for r in grids[c])
+            parse_plan_action(r["reply"]) is not None for r in grids[c])
         words = [float(r["words"]) for r in grids[c]]
         lv, rw = cells(words, grids[c])
         out["word_count_floor"][c] = {"level": round(fold(lv), 4), "raw": round(fold(rw), 4)}
