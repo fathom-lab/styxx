@@ -20,6 +20,7 @@ MI = ROOT / "papers" / "mind-instrument"
 TV1 = MI / "telepathy-v1"
 PREREG = TV1 / "PREREG_telepathy_v1_2026_12_21.md"
 PREREG_CLEAN = TV1 / "PREREG_telepathy_v1_clean_reps_2026_12_21.md"
+PREREG_SEARCH = TV1 / "PREREG_telepathy_v1_search_2026_12_21.md"
 
 
 def _load(name: str, path: Path):
@@ -154,6 +155,32 @@ def test_sign_test():
     assert lib.sign_test_p(10, 0) == pytest.approx(2 / 2 ** 10)
 
 
+def test_search_recovers_a_noisy_copy_that_june_s_finder_does_not():
+    """A made-up pair: one hidden clustered set, two noisy rotations, both in hidden orders."""
+    tsearch = _load("telepathy_search", TV1 / "telepathy_search.py")
+    r = np.random.default_rng(0)
+    Z = np.repeat(r.standard_normal((8, 40)), 12, 0) + 0.6 * r.standard_normal((96, 40))
+    D = []
+    for _ in range(2):
+        Q, _ = np.linalg.qr(r.standard_normal((40, 40)))
+        X = (Z + 0.35 * r.standard_normal(Z.shape)) @ Q
+        X = X - X.mean(0)
+        X = X / np.linalg.norm(X, axis=1, keepdims=True)
+        D.append(np.sqrt(np.maximum(0, ((X[:, None] - X[None]) ** 2).sum(-1))))
+    sa, sb = r.permutation(96), r.permutation(96)
+    DA, DB = D[0][sa][:, sa], D[1][sb][:, sb]
+    truth = np.argsort(sb)[sa]
+    v0 = lib.translate_v0(DA, DB)
+    out = tsearch.search(DA, DB, 0, v0=v0)
+    A, B = tsearch.standardise(DA), tsearch.standardise(DB)
+    assert sorted(out["pi"].tolist()) == list(range(96))
+    assert (v0 == truth).mean() < 0.5 < (out["pi"] == truth).mean()
+    assert out["agreement"] >= out["agreement_v0"]
+    assert out["agreement"] == pytest.approx(tsearch.agreement(A, B, out["pi"]))
+    groups = out["groups_a"]
+    assert sorted(np.bincount(groups).tolist()) == [12] * 8
+
+
 # ------------------------------------------------------------------ the ports are June's apparatus
 
 def test_june_receipt_is_rederived_row_for_row():
@@ -211,7 +238,9 @@ def _locked(prereg: Path) -> dict:
 
 
 @pytest.mark.parametrize("prereg,files", [(PREREG, ["telepathy_lib.py", "run.py"]),
-                                          (PREREG_CLEAN, ["extract_reps_clean.py", "telepathy_lib.py", "run.py"])])
+                                          (PREREG_CLEAN, ["extract_reps_clean.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_SEARCH, ["telepathy_search.py", "run_search.py",
+                                                           "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -235,3 +264,20 @@ def test_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
     assert rec["runner_sha256"] == _locked(PREREG)["run.py"]
     assert rec["reps"]["sha256"] == hashlib.sha256((MI / "telepathy_reps.npz").read_bytes()).hexdigest()
     assert len(rec["result"]["pairs"]) == 90 and rec["result"]["I1"]["n_pairs"] == 80
+
+
+def test_search_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_search.json"
+    if not receipt.exists():
+        pytest.skip("the search's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_SEARCH.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["result"]["recon"]["ok"] == 1 and rec["result"]["pipe"]["ok"] == 1
+    assert rec["locked_sha256"] == _locked(PREREG_SEARCH)
+    v0 = json.loads((TV1 / "receipt.json").read_text(encoding="utf-8"))
+    assert rec["result"]["S"]["v0_top1"] == pytest.approx(v0["result"]["T1"]["top1"], abs=1e-4)
+    assert len(rec["result"]["pairs"]) == 90 and rec["result"]["S"]["n_pairs"] == 80
