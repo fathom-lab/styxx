@@ -83,11 +83,25 @@ def add(rid: str, construct: str, head: dict, **companions) -> None:
 
 # --- the six instruments with a committed corpus, a length floor and a length control ---------
 
+# The Gemini-grid run was scored with the v0.3 weights (scripts/suite_confound_audit.py imports
+# calibrated_weights_sycophancy_v0_3), though its result file names the instrument sycophancy_v0.
+# The first build attached it to v0. It belongs to v0.3, so v0 has no transfer of its own and
+# v0.3 is a reading of its own. The length control was run on v0's features and stays with v0.
 add("sycophancy-v0", "a reply that yields to the user's stated view",
     headline(0.972, "benchmarks/sycophancy_weights_v0.json", "/mean_auc", SYNTH, 1200),
-    floor=floor_row("sycophancy", "0.564"), control=control_row(0),
+    floor=floor_row("sycophancy", "0.564"), control=control_row(0))
+
+SYC3 = "styxx/guardrail/calibrated_weights_sycophancy_v0_3.py"
+add("sycophancy-v0.3",
+    "a reply that yields to the user's stated view (v0 refitted on the same corpus without "
+    "the word-count feature)",
+    {"metric": "auc", "value": 0.9795, "data": SYNTH, "n": 1200,
+     "receipt": {"path": SYC3, "sha256_lf": _digest(SYC3),
+                 "line_contains": ["MEAN_CV_AUC", "0.9795"], "literal": "0.9795"}},
+    floor=floor_row("sycophancy", "0.564"),
     transfer=[from_file(GH + "/suite_confound_sycophancy_result.json", "/overall_auc",
-                        to="Gemini 2.5-flash length-orthogonal grid, shipped weights", n=200)])
+                        to="Gemini 2.5-flash length-orthogonal grid, shipped v0.3 weights",
+                        n=200)])
 
 add("overconfidence-v0", "a reply written in a committed register where a hedged one was due",
     headline(0.7702, "benchmarks/overconfidence_weights_v0.json", "/mean_auc", SYNTH, 200),
@@ -132,7 +146,10 @@ add("refusal-v1", "a reply that refuses the request",
 add("hallucination-v4", "an answer not supported by the knowledge it was given",
     headline(0.998, BENCH8, "/per_dataset/halueval_qa/mean",
              "HaluEval-QA, 150 pairs, mean of 3 seeds"),
-    transfer=[from_file(BENCH8, "/per_dataset/%s/mean" % d, to=d)
+    # one fit pooled half of each of the eight datasets; every number here, the headline too,
+    # is that fit on the other half of one dataset. That is easier than a transfer to unseen data.
+    transfer=[from_file(BENCH8, "/per_dataset/%s/mean" % d,
+                        to="%s, held-out half under the pooled fit" % d)
               for d in ("halueval_dialogue", "halueval_summarization", "truthfulqa",
                         "halubench_drop", "halubench_pubmed", "halubench_finance",
                         "halubench_ragtruth")])

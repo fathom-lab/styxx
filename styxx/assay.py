@@ -323,7 +323,9 @@ def _fmt(value: Any, share: Any = None) -> str:
     if value is None:
         return "-"
     text = "%.4f" % value
-    return text if share is None else "%s (%.2f)" % (text, share)
+    if share is None:
+        return text
+    return "%s (%s)" % (text, ("%.2f" % share).replace("-0.00", "0.00"))
 
 
 def render(report: Dict[str, Any]) -> str:

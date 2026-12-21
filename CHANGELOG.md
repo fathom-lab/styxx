@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased] — `styxx.assay`: a verifier for a version 2 cognometric fingerprint, draft (2026-12-21)
+
+- **Why.** A version 1.0 fingerprint is a set of numbers its issuer asserts, and the 1.0 specification still quotes AUCs that the lab's own later audits qualified. Those audits are committed, and none travels with the number it qualifies.
+- **What is new.** A draft specification (`papers/cognometry-v2/SPEC_cognometric_fingerprint_v2_draft_2026_12_21.md`, not deposited) in which every reading carries a receipt, a content-blind floor, an optional control and its transfers. `python -m styxx.assay verify FINGERPRINT.json --repo .` re-reads each receipt (file, hash with CRLF read as LF, JSON pointer or table line) and assigns the marks itself; an issuer's own marks are ignored. Standard library only. `python -m styxx.assay --demo` runs a built example offline.
+- **Run on the lab's own instruments, preregistered.** `PREREG_assay_own_suite_2026_12_21.md` was committed before the builder ran. From committed files only, with no model run: 1 of 13 readings is `HELD` (sycophancy-v0.3), every receipt verifies, and two of the three 1.0 orthogonality cosines are what random directions give (`RESULT_assay_own_suite_2026_12_21.md`). One predicted mark was missed, through a fault in the builder that the RESULT names.
+- **Limits.** The marks restate committed findings and add no measurement. The floor is word count only, and the bars of one half were chosen after the lab's June shares had been read.
+- **Also.** `papers/cognometric-fingerprint-spec-v1.0.md` gains a back-pointer above its abstract; its text and its deposited record are unchanged.
+- **Tests.** 22 in `tests/test_assay.py`.
+
 ## [Unreleased] — `styxx.deletelog` v0.5: command notes read their targets right and stop noting read-only git (2026-12-21)
 
 - **Why.** A replay of the command notes over two past sessions (`RESULT_deletelog_real_sessions_2026_12_20.md`) found 6 flags, all false alarms, and two faults in reading a delete's target.

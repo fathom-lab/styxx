@@ -1,5 +1,15 @@
 # Cognometric Fingerprint Specification
 
+> **Back-pointer, added 2026-12-21.** Read this before the abstract. The AUCs quoted there (0.998,
+> 0.994, 0.976, 0.943) come from instruments that read how text sounds, and the lab audited them
+> after this document was deposited: `AUDIT_the_whole_program_2026_09_01.md`, section 5, and
+> `cognometry-v2/RESULT_assay_own_suite_2026_12_21.md`, where 1 of 13 readings built from this
+> repository's committed files is marked `HELD`. The cosines of section 3.4 have no committed result
+> file, and two of the three are what random directions give. The worked example in appendix A is
+> hypothetical. A version 2 draft is at
+> `cognometry-v2/SPEC_cognometric_fingerprint_v2_draft_2026_12_21.md`. The deposited record keeps its
+> DOI and its bytes; the text below is unchanged.
+
 **Version 1.0 · Fathom Lab · 2026-04-24**
 
 **DOI:** [10.5281/zenodo.19746215](https://doi.org/10.5281/zenodo.19746215) · **Concept DOI (always latest):** [10.5281/zenodo.19326174](https://doi.org/10.5281/zenodo.19326174)
