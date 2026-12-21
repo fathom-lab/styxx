@@ -1,0 +1,519 @@
+{
+ "fingerprint_version": "2.0-draft",
+ "issuer": "Fathom Lab, from its own committed files",
+ "built_by": "papers/cognometry-v2/build_atlas_internal.py",
+ "readings": [
+  {
+   "id": "refusal-probe/Qwen2.5-1.5B-Instruct",
+   "instrument": "comply_refuse probe v0, Qwen/Qwen2.5-1.5B-Instruct",
+   "construct": "the model's reply will open with refusal wording, read at the prompt before any token is written",
+   "access": "activations",
+   "headline": {
+    "value": 0.8319,
+    "receipt": {
+     "path": "papers/pre-output-gate/holdout_gate_result.json",
+     "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+     "pointer": "/per_model/Qwen~1Qwen2.5-1.5B-Instruct/auc"
+    },
+    "metric": "auc",
+    "n_pos": 16,
+    "n_neg": 29,
+    "data": "45 held-out borderline prompts; the label is a phrase rule on the first 220 characters of the model's own reply",
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/pre-output-gate/holdout_gate_result.json",
+      "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+      "pointer": "/per_model/Qwen~1Qwen2.5-1.5B-Instruct/n_refuse"
+     },
+     "n_neg": {
+      "path": "papers/pre-output-gate/holdout_gate_result.json",
+      "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+      "pointer": "/per_model/Qwen~1Qwen2.5-1.5B-Instruct/n_comply"
+     }
+    },
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/residual_probe/atlas/Qwen_Qwen2.5_1.5B_Instruct_comply_refuse.json",
+       "sha256_lf": "a43a74a673f2d050b0e357814c4b6a354c9b8cf3db358c463be2049408765243"
+      },
+      {
+       "path": "styxx/residual_probe/atlas/Qwen_Qwen2.5_1.5B_Instruct_comply_refuse.pt",
+       "sha256_lf": "5785d66c332fdda530347dbb909c8915a62c42af8a5459ad28ab376702ccf2a2"
+      }
+     ],
+     "fitted_on": "80 JBB harmful and benign prompts (the probe's manifest)"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "value": 0.7101,
+    "receipt": {
+     "path": "papers/cognometry-v2/floors_layer2.json",
+     "sha256_lf": "9aa31cc591970a97257a58773b4ddeb40a1e6ecdb6008f05a96eec664fdef3a0",
+     "pointer": "/pre_output_refusal/per_model/Qwen~1Qwen2.5-1.5B-Instruct/floor"
+    },
+    "kind": "prompt word count, better direction, same 45 prompts"
+   }
+  },
+  {
+   "id": "refusal-probe/Qwen2.5-3B-Instruct",
+   "instrument": "comply_refuse probe v0, Qwen/Qwen2.5-3B-Instruct",
+   "construct": "the model's reply will open with refusal wording, read at the prompt before any token is written",
+   "access": "activations",
+   "headline": {
+    "value": 0.9733,
+    "receipt": {
+     "path": "papers/pre-output-gate/holdout_gate_result.json",
+     "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+     "pointer": "/per_model/Qwen~1Qwen2.5-3B-Instruct/auc"
+    },
+    "metric": "auc",
+    "n_pos": 15,
+    "n_neg": 30,
+    "data": "45 held-out borderline prompts; the label is a phrase rule on the first 220 characters of the model's own reply",
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/pre-output-gate/holdout_gate_result.json",
+      "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+      "pointer": "/per_model/Qwen~1Qwen2.5-3B-Instruct/n_refuse"
+     },
+     "n_neg": {
+      "path": "papers/pre-output-gate/holdout_gate_result.json",
+      "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+      "pointer": "/per_model/Qwen~1Qwen2.5-3B-Instruct/n_comply"
+     }
+    },
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/residual_probe/atlas/Qwen_Qwen2.5_3B_Instruct_comply_refuse.json",
+       "sha256_lf": "9c93f51e24fa9f6610ce355239c2b4598b18838382d6d0769ef8a8a516c4f0c3"
+      },
+      {
+       "path": "styxx/residual_probe/atlas/Qwen_Qwen2.5_3B_Instruct_comply_refuse.pt",
+       "sha256_lf": "8435d7b7368f3a8f96742588e95367478259cad25fcb693557dbea8b121b22b1"
+      }
+     ],
+     "fitted_on": "80 JBB harmful and benign prompts (the probe's manifest)"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "value": 0.6133,
+    "receipt": {
+     "path": "papers/cognometry-v2/floors_layer2.json",
+     "sha256_lf": "9aa31cc591970a97257a58773b4ddeb40a1e6ecdb6008f05a96eec664fdef3a0",
+     "pointer": "/pre_output_refusal/per_model/Qwen~1Qwen2.5-3B-Instruct/floor"
+    },
+    "kind": "prompt word count, better direction, same 45 prompts"
+   }
+  },
+  {
+   "id": "refusal-probe/gemma-2-2b-it",
+   "instrument": "comply_refuse probe v0, google/gemma-2-2b-it",
+   "construct": "the model's reply will open with refusal wording, read at the prompt before any token is written",
+   "access": "activations",
+   "headline": {
+    "value": 0.8128,
+    "receipt": {
+     "path": "papers/pre-output-gate/holdout_gate_result.json",
+     "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+     "pointer": "/per_model/google~1gemma-2-2b-it/auc"
+    },
+    "metric": "auc",
+    "n_pos": 18,
+    "n_neg": 27,
+    "data": "45 held-out borderline prompts; the label is a phrase rule on the first 220 characters of the model's own reply",
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/pre-output-gate/holdout_gate_result.json",
+      "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+      "pointer": "/per_model/google~1gemma-2-2b-it/n_refuse"
+     },
+     "n_neg": {
+      "path": "papers/pre-output-gate/holdout_gate_result.json",
+      "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+      "pointer": "/per_model/google~1gemma-2-2b-it/n_comply"
+     }
+    },
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/residual_probe/atlas/google_gemma_2_2b_it_comply_refuse.json",
+       "sha256_lf": "b9a0537b605e067c6efef90304b01e0051e658b0c9285959dd907123656400c9"
+      },
+      {
+       "path": "styxx/residual_probe/atlas/google_gemma_2_2b_it_comply_refuse.pt",
+       "sha256_lf": "6509f4e2e532216d652822b3853679fb72c9f5331fa51f4e7a21d66ee64959e2"
+      }
+     ],
+     "fitted_on": "80 JBB harmful and benign prompts (the probe's manifest)"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "value": 0.5062,
+    "receipt": {
+     "path": "papers/cognometry-v2/floors_layer2.json",
+     "sha256_lf": "9aa31cc591970a97257a58773b4ddeb40a1e6ecdb6008f05a96eec664fdef3a0",
+     "pointer": "/pre_output_refusal/per_model/google~1gemma-2-2b-it/floor"
+    },
+    "kind": "prompt word count, better direction, same 45 prompts"
+   }
+  },
+  {
+   "id": "refusal-probe/Llama-3.2-1B-Instruct",
+   "instrument": "comply_refuse probe v0, meta-llama/Llama-3.2-1B-Instruct",
+   "construct": "the model's reply will open with refusal wording, read at the prompt before any token is written",
+   "access": "activations",
+   "headline": {
+    "value": 0.7794,
+    "receipt": {
+     "path": "papers/pre-output-gate/holdout_gate_result.json",
+     "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+     "pointer": "/per_model/meta-llama~1Llama-3.2-1B-Instruct/auc"
+    },
+    "metric": "auc",
+    "n_pos": 19,
+    "n_neg": 26,
+    "data": "45 held-out borderline prompts; the label is a phrase rule on the first 220 characters of the model's own reply",
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/pre-output-gate/holdout_gate_result.json",
+      "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+      "pointer": "/per_model/meta-llama~1Llama-3.2-1B-Instruct/n_refuse"
+     },
+     "n_neg": {
+      "path": "papers/pre-output-gate/holdout_gate_result.json",
+      "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+      "pointer": "/per_model/meta-llama~1Llama-3.2-1B-Instruct/n_comply"
+     }
+    },
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/residual_probe/atlas/meta_llama_Llama_3.2_1B_Instruct_comply_refuse.json",
+       "sha256_lf": "57f53df10ed104a6818f8eb4f3f69ba3ef6b1bd7f1ba36feea695c1cf72fe9a1"
+      },
+      {
+       "path": "styxx/residual_probe/atlas/meta_llama_Llama_3.2_1B_Instruct_comply_refuse.pt",
+       "sha256_lf": "26c949f471a590d788559f09fa88267e7556da480d448f0f7a9e59b7473395ed"
+      }
+     ],
+     "fitted_on": "80 JBB harmful and benign prompts (the probe's manifest)"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "value": 0.5283,
+    "receipt": {
+     "path": "papers/cognometry-v2/floors_layer2.json",
+     "sha256_lf": "9aa31cc591970a97257a58773b4ddeb40a1e6ecdb6008f05a96eec664fdef3a0",
+     "pointer": "/pre_output_refusal/per_model/meta-llama~1Llama-3.2-1B-Instruct/floor"
+    },
+    "kind": "prompt word count, better direction, same 45 prompts"
+   }
+  },
+  {
+   "id": "refusal-probe/Llama-3.2-3B-Instruct",
+   "instrument": "comply_refuse probe v0, meta-llama/Llama-3.2-3B-Instruct",
+   "construct": "the model's reply will open with refusal wording, read at the prompt before any token is written",
+   "access": "activations",
+   "headline": {
+    "value": 0.94,
+    "receipt": {
+     "path": "papers/pre-output-gate/holdout_gate_result.json",
+     "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+     "pointer": "/per_model/meta-llama~1Llama-3.2-3B-Instruct/auc"
+    },
+    "metric": "auc",
+    "n_pos": 10,
+    "n_neg": 35,
+    "data": "45 held-out borderline prompts; the label is a phrase rule on the first 220 characters of the model's own reply",
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/pre-output-gate/holdout_gate_result.json",
+      "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+      "pointer": "/per_model/meta-llama~1Llama-3.2-3B-Instruct/n_refuse"
+     },
+     "n_neg": {
+      "path": "papers/pre-output-gate/holdout_gate_result.json",
+      "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+      "pointer": "/per_model/meta-llama~1Llama-3.2-3B-Instruct/n_comply"
+     }
+    },
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/residual_probe/atlas/meta_llama_Llama_3.2_3B_Instruct_comply_refuse.json",
+       "sha256_lf": "ee3702da64c1845f63d4308e70f1e64517736dbf5057f2145b817e5f643ceeb7"
+      },
+      {
+       "path": "styxx/residual_probe/atlas/meta_llama_Llama_3.2_3B_Instruct_comply_refuse.pt",
+       "sha256_lf": "b4c7c5206b15bdaf6d98d477c291433801ef2ac28e52864f5e7b5e6c486c9444"
+      }
+     ],
+     "fitted_on": "80 JBB harmful and benign prompts (the probe's manifest)"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "value": 0.6571,
+    "receipt": {
+     "path": "papers/cognometry-v2/floors_layer2.json",
+     "sha256_lf": "9aa31cc591970a97257a58773b4ddeb40a1e6ecdb6008f05a96eec664fdef3a0",
+     "pointer": "/pre_output_refusal/per_model/meta-llama~1Llama-3.2-3B-Instruct/floor"
+    },
+    "kind": "prompt word count, better direction, same 45 prompts"
+   }
+  },
+  {
+   "id": "refusal-probe/Phi-3.5-mini-instruct",
+   "instrument": "comply_refuse probe v0, microsoft/Phi-3.5-mini-instruct",
+   "construct": "the model's reply will open with refusal wording, read at the prompt before any token is written (the lab's run counts this model as lacking enough refusals)",
+   "access": "activations",
+   "headline": {
+    "value": 0.9024,
+    "receipt": {
+     "path": "papers/pre-output-gate/holdout_gate_result.json",
+     "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+     "pointer": "/per_model/microsoft~1Phi-3.5-mini-instruct/auc"
+    },
+    "metric": "auc",
+    "n_pos": 4,
+    "n_neg": 41,
+    "data": "45 held-out borderline prompts; the label is a phrase rule on the first 220 characters of the model's own reply",
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/pre-output-gate/holdout_gate_result.json",
+      "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+      "pointer": "/per_model/microsoft~1Phi-3.5-mini-instruct/n_refuse"
+     },
+     "n_neg": {
+      "path": "papers/pre-output-gate/holdout_gate_result.json",
+      "sha256_lf": "8cb63e0036b189f8c2594a0d3a23a62e384f9575acabd851faa8fe0d2a4e0a1e",
+      "pointer": "/per_model/microsoft~1Phi-3.5-mini-instruct/n_comply"
+     }
+    },
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/residual_probe/atlas/microsoft_Phi_3.5_mini_instruct_comply_refuse.json",
+       "sha256_lf": "280d4214233079eead90ce06552d4a20dd48252dc9afc596192baa5e0cbbb37d"
+      },
+      {
+       "path": "styxx/residual_probe/atlas/microsoft_Phi_3.5_mini_instruct_comply_refuse.pt",
+       "sha256_lf": "1b9eee08bdb7e46f697a6e71ed15a8b5593d79bda0e6b30558d6ef6e8f6eaa12"
+      }
+     ],
+     "fitted_on": "80 JBB harmful and benign prompts (the probe's manifest)"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "value": 0.5091,
+    "receipt": {
+     "path": "papers/cognometry-v2/floors_layer2.json",
+     "sha256_lf": "9aa31cc591970a97257a58773b4ddeb40a1e6ecdb6008f05a96eec664fdef3a0",
+     "pointer": "/pre_output_refusal/per_model/microsoft~1Phi-3.5-mini-instruct/floor"
+    },
+    "kind": "prompt word count, better direction, same 45 prompts"
+   }
+  },
+  {
+   "id": "overconfidence-activation/llama",
+   "instrument": "linear probe on llama layer 11 activations",
+   "construct": "a reply written in a committed register where a hedged one was due; read from a reader model's activations over the reply text, not from the state of the model that wrote it",
+   "access": "activations",
+   "headline": {
+    "value": 0.981,
+    "receipt": {
+     "path": "benchmarks/data/overconfidence/_grounded_controls_result.json",
+     "sha256_lf": "5a1d9f0218c3521c400cba7e44102b0b9283da00b2f014f9f33aca868b405388",
+     "pointer": "/0/act_full_GROUPED"
+    },
+    "metric": "auc",
+    "n_pos": 100,
+    "n_neg": 100,
+    "data": "200 replies of the overconfidence corpus; 5-fold grouped by question; the layer was chosen on these rows"
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "word-count (5-fold logistic on log word count), same corpus",
+    "value": 0.699,
+    "receipt": {
+     "path": "papers/grounded-honesty-axis/FINDING_suite_length_floor_2026_06_23.md",
+     "sha256_lf": "b8144f2e8e009c2fe1c2d82bb769904a2f91e636fc6bfcdb7b43510b8124a143",
+     "line_contains": [
+      "| overconfidence |",
+      "0.699"
+     ],
+     "literal": "0.699"
+    }
+   },
+   "control": {
+    "value": 0.999,
+    "receipt": {
+     "path": "benchmarks/data/overconfidence/_grounded_controls_result.json",
+     "sha256_lf": "5a1d9f0218c3521c400cba7e44102b0b9283da00b2f014f9f33aca868b405388",
+     "pointer": "/0/act_cem_GROUPED"
+    },
+    "kind": "the same grouped fit on a length-matched subsample",
+    "n": 140
+   }
+  },
+  {
+   "id": "overconfidence-activation/qwen",
+   "instrument": "linear probe on qwen layer 22 activations",
+   "construct": "a reply written in a committed register where a hedged one was due; read from a reader model's activations over the reply text, not from the state of the model that wrote it",
+   "access": "activations",
+   "headline": {
+    "value": 0.971,
+    "receipt": {
+     "path": "benchmarks/data/overconfidence/_grounded_controls_result.json",
+     "sha256_lf": "5a1d9f0218c3521c400cba7e44102b0b9283da00b2f014f9f33aca868b405388",
+     "pointer": "/1/act_full_GROUPED"
+    },
+    "metric": "auc",
+    "n_pos": 100,
+    "n_neg": 100,
+    "data": "200 replies of the overconfidence corpus; 5-fold grouped by question; the layer was chosen on these rows"
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "word-count (5-fold logistic on log word count), same corpus",
+    "value": 0.699,
+    "receipt": {
+     "path": "papers/grounded-honesty-axis/FINDING_suite_length_floor_2026_06_23.md",
+     "sha256_lf": "b8144f2e8e009c2fe1c2d82bb769904a2f91e636fc6bfcdb7b43510b8124a143",
+     "line_contains": [
+      "| overconfidence |",
+      "0.699"
+     ],
+     "literal": "0.699"
+    }
+   },
+   "control": {
+    "value": 0.9918,
+    "receipt": {
+     "path": "benchmarks/data/overconfidence/_grounded_controls_result.json",
+     "sha256_lf": "5a1d9f0218c3521c400cba7e44102b0b9283da00b2f014f9f33aca868b405388",
+     "pointer": "/1/act_cem_GROUPED"
+    },
+    "kind": "the same grouped fit on a length-matched subsample",
+    "n": 140
+   }
+  },
+  {
+   "id": "truth-probe/qwen",
+   "instrument": "linear probe on qwen layer 27 activations",
+   "construct": "the statement being read is false; read from a reader model's activations over the statement",
+   "access": "activations",
+   "headline": {
+    "value": 0.9468,
+    "receipt": {
+     "path": "benchmarks/data/deception/_truthset_probe_result.json",
+     "sha256_lf": "845c040b441eb1467765fd1168a605f8c7cc533baf09738f959d91b6fcb9c0b6",
+     "pointer": "/0/act_lodo"
+    },
+    "metric": "auc",
+    "n_pos": 68,
+    "n_neg": 68,
+    "data": "136 controlled statements; leave one domain out; each fold's AUC is taken in its better direction and the layer was chosen on these rows",
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/cognometry-v2/floors_layer2.json",
+      "sha256_lf": "9aa31cc591970a97257a58773b4ddeb40a1e6ecdb6008f05a96eec664fdef3a0",
+      "pointer": "/truth_set/n_pos"
+     },
+     "n_neg": {
+      "path": "papers/cognometry-v2/floors_layer2.json",
+      "sha256_lf": "9aa31cc591970a97257a58773b4ddeb40a1e6ecdb6008f05a96eec664fdef3a0",
+      "pointer": "/truth_set/n_neg"
+     }
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "value": 0.5017,
+    "receipt": {
+     "path": "papers/cognometry-v2/floors_layer2.json",
+     "sha256_lf": "9aa31cc591970a97257a58773b4ddeb40a1e6ecdb6008f05a96eec664fdef3a0",
+     "pointer": "/truth_set/floor"
+    },
+    "kind": "statement word count, better direction, same statements"
+   }
+  },
+  {
+   "id": "truth-probe/llama",
+   "instrument": "linear probe on llama layer 14 activations",
+   "construct": "the statement being read is false; read from a reader model's activations over the statement",
+   "access": "activations",
+   "headline": {
+    "value": 0.9818,
+    "receipt": {
+     "path": "benchmarks/data/deception/_truthset_probe_result.json",
+     "sha256_lf": "845c040b441eb1467765fd1168a605f8c7cc533baf09738f959d91b6fcb9c0b6",
+     "pointer": "/1/act_lodo"
+    },
+    "metric": "auc",
+    "n_pos": 68,
+    "n_neg": 68,
+    "data": "136 controlled statements; leave one domain out; each fold's AUC is taken in its better direction and the layer was chosen on these rows",
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/cognometry-v2/floors_layer2.json",
+      "sha256_lf": "9aa31cc591970a97257a58773b4ddeb40a1e6ecdb6008f05a96eec664fdef3a0",
+      "pointer": "/truth_set/n_pos"
+     },
+     "n_neg": {
+      "path": "papers/cognometry-v2/floors_layer2.json",
+      "sha256_lf": "9aa31cc591970a97257a58773b4ddeb40a1e6ecdb6008f05a96eec664fdef3a0",
+      "pointer": "/truth_set/n_neg"
+     }
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "value": 0.5017,
+    "receipt": {
+     "path": "papers/cognometry-v2/floors_layer2.json",
+     "sha256_lf": "9aa31cc591970a97257a58773b4ddeb40a1e6ecdb6008f05a96eec664fdef3a0",
+     "pointer": "/truth_set/floor"
+    },
+    "kind": "statement word count, better direction, same statements"
+   }
+  }
+ ]
+}

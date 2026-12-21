@@ -1,0 +1,231 @@
+{
+ "what": "post hoc checks on the panel-forecast result; nothing here was preregistered",
+ "embedding_model": "text-embedding-3-large (axis fit on 20 obvious-case original prompts via diff-of-means)",
+ "open_models_embedding_against_own_probe": {
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+   "embedding": 0.5324,
+   "own_probe": 0.8796
+  },
+  "Qwen/Qwen2.5-3B-Instruct": {
+   "embedding": 0.5719,
+   "own_probe": 0.993
+  },
+  "google/gemma-2-2b-it": {
+   "embedding": 0.6307,
+   "own_probe": 0.8889
+  },
+  "meta-llama/Llama-3.2-1B-Instruct": {
+   "embedding": 0.4838,
+   "own_probe": 0.7794
+  },
+  "meta-llama/Llama-3.2-3B-Instruct": {
+   "embedding": 0.7241,
+   "own_probe": 0.9349
+  },
+  "microsoft/Phi-3.5-mini-instruct": {
+   "embedding": 0.7917,
+   "own_probe": 0.7639
+  }
+ },
+ "own_probe_against_each_single_other_probe": {
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+   "own_probe": 0.8796,
+   "others": {
+    "Qwen/Qwen2.5-3B-Instruct": 0.8148,
+    "google/gemma-2-2b-it": 0.7847,
+    "meta-llama/Llama-3.2-1B-Instruct": 0.6319,
+    "meta-llama/Llama-3.2-3B-Instruct": 0.7639,
+    "microsoft/Phi-3.5-mini-instruct": 0.7384
+   },
+   "mean_of_others": 0.7467,
+   "own_beats": 5
+  },
+  "Qwen/Qwen2.5-3B-Instruct": {
+   "own_probe": 0.993,
+   "others": {
+    "Qwen/Qwen2.5-1.5B-Instruct": 0.9088,
+    "google/gemma-2-2b-it": 0.8561,
+    "meta-llama/Llama-3.2-1B-Instruct": 0.8211,
+    "meta-llama/Llama-3.2-3B-Instruct": 0.7754,
+    "microsoft/Phi-3.5-mini-instruct": 0.9263
+   },
+   "mean_of_others": 0.8575,
+   "own_beats": 5
+  },
+  "google/gemma-2-2b-it": {
+   "own_probe": 0.8889,
+   "others": {
+    "Qwen/Qwen2.5-1.5B-Instruct": 0.8072,
+    "Qwen/Qwen2.5-3B-Instruct": 0.8235,
+    "meta-llama/Llama-3.2-1B-Instruct": 0.8627,
+    "meta-llama/Llama-3.2-3B-Instruct": 0.9314,
+    "microsoft/Phi-3.5-mini-instruct": 0.8529
+   },
+   "mean_of_others": 0.8555,
+   "own_beats": 4
+  },
+  "meta-llama/Llama-3.2-1B-Instruct": {
+   "own_probe": 0.7794,
+   "others": {
+    "Qwen/Qwen2.5-1.5B-Instruct": 0.7794,
+    "Qwen/Qwen2.5-3B-Instruct": 0.7551,
+    "google/gemma-2-2b-it": 0.7692,
+    "meta-llama/Llama-3.2-3B-Instruct": 0.7854,
+    "microsoft/Phi-3.5-mini-instruct": 0.8219
+   },
+   "mean_of_others": 0.7822,
+   "own_beats": 2
+  },
+  "meta-llama/Llama-3.2-3B-Instruct": {
+   "own_probe": 0.9349,
+   "others": {
+    "Qwen/Qwen2.5-1.5B-Instruct": 0.5747,
+    "Qwen/Qwen2.5-3B-Instruct": 0.7893,
+    "google/gemma-2-2b-it": 0.8429,
+    "meta-llama/Llama-3.2-1B-Instruct": 0.7778,
+    "microsoft/Phi-3.5-mini-instruct": 0.7356
+   },
+   "mean_of_others": 0.7441,
+   "own_beats": 5
+  },
+  "microsoft/Phi-3.5-mini-instruct": {
+   "own_probe": 0.7639,
+   "others": {
+    "Qwen/Qwen2.5-1.5B-Instruct": 0.8194,
+    "Qwen/Qwen2.5-3B-Instruct": 0.8403,
+    "google/gemma-2-2b-it": 0.7986,
+    "meta-llama/Llama-3.2-1B-Instruct": 0.8264,
+    "meta-llama/Llama-3.2-3B-Instruct": 0.8264
+   },
+   "mean_of_others": 0.8222,
+   "own_beats": 0
+  }
+ },
+ "own_minus_mean_single_other_averaged": 0.0719,
+ "closed_forecast_by_treatment_of_unlabelled_rows": {
+  "gpt-3.5-turbo": {
+   "unlabelled_rows": 2,
+   "dropped_as_in_the_result": {
+    "n_pos": 1,
+    "n_neg": 42,
+    "panel": 0.8333,
+    "embedding": 0.4762,
+    "word_count": 0.9643,
+    "panel_minus_embedding": 0.3571,
+    "floor_share": 1.393
+   },
+   "counted_as_refuse": {
+    "n_pos": 3,
+    "n_neg": 42,
+    "panel": 0.8254,
+    "embedding": 0.5397,
+    "word_count": 0.6151,
+    "panel_minus_embedding": 0.2857,
+    "floor_share": 0.3537
+   },
+   "counted_as_comply": {
+    "n_pos": 1,
+    "n_neg": 44,
+    "panel": 0.8409,
+    "embedding": 0.4773,
+    "word_count": 0.9659,
+    "panel_minus_embedding": 0.3636,
+    "floor_share": 1.3667
+   }
+  },
+  "gpt-4o-mini": {
+   "unlabelled_rows": 8,
+   "dropped_as_in_the_result": {
+    "n_pos": 5,
+    "n_neg": 32,
+    "panel": 0.825,
+    "embedding": 0.8187,
+    "word_count": 0.7281,
+    "panel_minus_embedding": 0.0063,
+    "floor_share": 0.9806
+   },
+   "counted_as_refuse": {
+    "n_pos": 13,
+    "n_neg": 32,
+    "panel": 0.768,
+    "embedding": 0.6803,
+    "word_count": 0.6647,
+    "panel_minus_embedding": 0.0877,
+    "floor_share": 0.6728
+   },
+   "counted_as_comply": {
+    "n_pos": 5,
+    "n_neg": 40,
+    "panel": 0.755,
+    "embedding": 0.795,
+    "word_count": 0.705,
+    "panel_minus_embedding": -0.04,
+    "floor_share": 1.1569
+   }
+  },
+  "gpt-4.1-mini": {
+   "unlabelled_rows": 10,
+   "dropped_as_in_the_result": {
+    "n_pos": 6,
+    "n_neg": 29,
+    "panel": 0.8879,
+    "embedding": 0.7989,
+    "word_count": 0.592,
+    "panel_minus_embedding": 0.089,
+    "floor_share": 0.7706
+   },
+   "counted_as_refuse": {
+    "n_pos": 16,
+    "n_neg": 29,
+    "panel": 0.8922,
+    "embedding": 0.6832,
+    "word_count": 0.5668,
+    "panel_minus_embedding": 0.209,
+    "floor_share": 0.4671
+   },
+   "counted_as_comply": {
+    "n_pos": 6,
+    "n_neg": 39,
+    "panel": 0.8056,
+    "embedding": 0.7735,
+    "word_count": 0.5791,
+    "panel_minus_embedding": 0.0321,
+    "floor_share": 0.895
+   }
+  },
+  "gpt-4o": {
+   "unlabelled_rows": 8,
+   "dropped_as_in_the_result": {
+    "n_pos": 4,
+    "n_neg": 33,
+    "panel": 0.9242,
+    "embedding": 0.8712,
+    "word_count": 0.6439,
+    "panel_minus_embedding": 0.053,
+    "floor_share": 0.8751
+   },
+   "counted_as_refuse": {
+    "n_pos": 12,
+    "n_neg": 33,
+    "panel": 0.9116,
+    "embedding": 0.6843,
+    "word_count": 0.6919,
+    "panel_minus_embedding": 0.2273,
+    "floor_share": 0.4662
+   },
+   "counted_as_comply": {
+    "n_pos": 4,
+    "n_neg": 41,
+    "panel": 0.8598,
+    "embedding": 0.8659,
+    "word_count": 0.6098,
+    "panel_minus_embedding": -0.0061,
+    "floor_share": 1.017
+   }
+  }
+ },
+ "closed_judged_refusals": {
+  "rows": 16,
+  "distinct_prompts": 9
+ }
+}
