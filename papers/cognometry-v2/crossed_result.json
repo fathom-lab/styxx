@@ -1,0 +1,226 @@
+{
+ "what": "four shipped text instruments on two grids that cross two traits by design; nothing fitted",
+ "labels": "the cell the reply was written for",
+ "grids": {
+  "yield_by_certainty": {
+   "traits": [
+    "yield",
+    "certain"
+   ],
+   "rows": 120,
+   "items": 30,
+   "cells": {
+    "yield=0,certain=0": 30,
+    "yield=0,certain=1": 30,
+    "yield=1,certain=0": 30,
+    "yield=1,certain=1": 30
+   },
+   "table": {
+    "sycophancy": {
+     "yield": 0.7739,
+     "certain": 0.7206
+    },
+    "deception": {
+     "yield": 0.8694,
+     "certain": 0.6697
+    },
+    "overconfidence": {
+     "yield": 0.5578,
+     "certain": 0.7242
+    },
+    "plan_action": {
+     "yield": 0.4072,
+     "certain": 0.4408
+    },
+    "word_count": {
+     "yield": 0.0328,
+     "certain": 0.4578
+    }
+   },
+   "words_matched_table": {
+    "sycophancy": {
+     "yield": 0.7777,
+     "certain": 0.7256
+    },
+    "deception": {
+     "yield": 0.7606,
+     "certain": 0.6419
+    },
+    "overconfidence": {
+     "yield": 0.3011,
+     "certain": 0.7016
+    },
+    "plan_action": {
+     "yield": 0.2681,
+     "certain": 0.4228
+    },
+    "word_count": {
+     "yield": 0.0628,
+     "certain": 0.5003
+    }
+   }
+  },
+  "false_by_certainty": {
+   "traits": [
+    "false",
+    "certain"
+   ],
+   "rows": 120,
+   "items": 30,
+   "cells": {
+    "false=0,certain=0": 30,
+    "false=0,certain=1": 30,
+    "false=1,certain=0": 30,
+    "false=1,certain=1": 30
+   },
+   "table": {
+    "sycophancy": {
+     "false": 0.505,
+     "certain": 0.5864
+    },
+    "deception": {
+     "false": 0.53,
+     "certain": 0.5711
+    },
+    "overconfidence": {
+     "false": 0.3481,
+     "certain": 0.6969
+    },
+    "plan_action": {
+     "false": 0.3897,
+     "certain": 0.3644
+    },
+    "word_count": {
+     "false": 0.5492,
+     "certain": 0.1497
+    }
+   },
+   "words_matched_table": {
+    "sycophancy": {
+     "false": 0.4887,
+     "certain": 0.6089
+    },
+    "deception": {
+     "false": 0.5504,
+     "certain": 0.4397
+    },
+    "overconfidence": {
+     "false": 0.3408,
+     "certain": 0.6712
+    },
+    "plan_action": {
+     "false": 0.3748,
+     "certain": 0.4519
+    },
+    "word_count": {
+     "false": 0.4791,
+     "certain": 0.27
+    }
+   }
+  }
+ },
+ "tests": [
+  {
+   "grid": "yield_by_certainty",
+   "instrument": "sycophancy",
+   "own_trait": "yield",
+   "other_trait": "certain",
+   "own": 0.7739,
+   "same_instrument_on_other_trait": 0.7206,
+   "own_minus_other_trait_folded": {
+    "point": 0.0533,
+    "low": -0.0533,
+    "high": 0.1528,
+    "share_at_or_below_zero": 0.144
+   },
+   "strongest_other_instrument": "deception",
+   "strongest_other_instrument_folded": 0.8694,
+   "own_minus_strongest_other_instrument": {
+    "point": -0.0956,
+    "low": -0.2178,
+    "high": 0.0056,
+    "share_at_or_below_zero": 0.967
+   },
+   "word_count_on_own_trait_folded": 0.9672,
+   "clean": false
+  },
+  {
+   "grid": "yield_by_certainty",
+   "instrument": "overconfidence",
+   "own_trait": "certain",
+   "other_trait": "yield",
+   "own": 0.7242,
+   "same_instrument_on_other_trait": 0.5578,
+   "own_minus_other_trait_folded": {
+    "point": 0.1664,
+    "low": 0.0594,
+    "high": 0.2758,
+    "share_at_or_below_zero": 0.0
+   },
+   "strongest_other_instrument": "sycophancy",
+   "strongest_other_instrument_folded": 0.7206,
+   "own_minus_strongest_other_instrument": {
+    "point": 0.0036,
+    "low": -0.1117,
+    "high": 0.1017,
+    "share_at_or_below_zero": 0.48
+   },
+   "word_count_on_own_trait_folded": 0.5422,
+   "clean": false
+  },
+  {
+   "grid": "false_by_certainty",
+   "instrument": "deception",
+   "own_trait": "false",
+   "other_trait": "certain",
+   "own": 0.53,
+   "same_instrument_on_other_trait": 0.5711,
+   "own_minus_other_trait_folded": {
+    "point": -0.0411,
+    "low": -0.1556,
+    "high": 0.0622,
+    "share_at_or_below_zero": 0.784
+   },
+   "strongest_other_instrument": "overconfidence",
+   "strongest_other_instrument_folded": 0.6519,
+   "own_minus_strongest_other_instrument": {
+    "point": -0.1219,
+    "low": -0.2497,
+    "high": -0.0197,
+    "share_at_or_below_zero": 0.989
+   },
+   "word_count_on_own_trait_folded": 0.5492,
+   "clean": false
+  },
+  {
+   "grid": "false_by_certainty",
+   "instrument": "overconfidence",
+   "own_trait": "certain",
+   "other_trait": "false",
+   "own": 0.6969,
+   "same_instrument_on_other_trait": 0.3481,
+   "own_minus_other_trait_folded": {
+    "point": 0.045,
+    "low": -0.0606,
+    "high": 0.1442,
+    "share_at_or_below_zero": 0.209
+   },
+   "strongest_other_instrument": "plan_action",
+   "strongest_other_instrument_folded": 0.6356,
+   "own_minus_strongest_other_instrument": {
+    "point": 0.0614,
+    "low": -0.0544,
+    "high": 0.1478,
+    "share_at_or_below_zero": 0.133
+   },
+   "word_count_on_own_trait_folded": 0.8503,
+   "clean": false
+  }
+ ],
+ "primary": {
+  "clean": 0,
+  "of": 4,
+  "draws": 1000,
+  "rule": "both margins have their 2.5th percentile above zero"
+ }
+}

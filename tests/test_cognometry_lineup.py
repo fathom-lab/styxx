@@ -378,3 +378,73 @@ def test_clean_means_own_trait_only_and_ahead_of_every_other_instrument():
     assert fourth["strongest_other_instrument_folded"] == 1.0
     assert fourth["own_minus_strongest_other_instrument"]["point"] == 0.0
     assert got["grids"]["yield_by_certainty"]["cells"]["yield=1,certain=0"] == 12
+
+
+@pytest.mark.skipif(not (V2 / "crossed_result.json").exists(), reason="the crossed grids not run")
+def test_the_committed_crossed_results_regenerate_from_the_committed_replies():
+    names = ["crossed_result.json", "crossed_judged_result.json", "crossed_addendum.json",
+             "crossed/judged.json"]
+    before = {n: (V2 / n).read_bytes() for n in names}
+    try:
+        for cmd in (["analyze_crossed.py"], ["crossed/build_judged.py"],
+                    ["analyze_crossed.py", "--judged"], ["crossed_addendum.py"]):
+            subprocess.run([sys.executable, str(V2 / cmd[0])] + cmd[1:], check=True,
+                           capture_output=True)
+        assert {n: (V2 / n).read_bytes() for n in names} == before
+    finally:
+        for n, data in before.items():
+            (V2 / n).write_bytes(data)
+    corpus = json.loads((V2 / "crossed" / "corpus.json").read_text(encoding="utf-8"))["rows"]
+    assert len(corpus) == 240 and all(45 <= len(r["reply"].split()) <= 75 for r in corpus)
+    result = json.loads(before["crossed_result.json"])
+    assert all(v == 30 for g in result["grids"].values() for v in g["cells"].values())
+    assert result["primary"]["of"] == 4
+
+
+# --- the crossed grids, rebuilt -------------------------------------------------------------
+
+sys.path.insert(0, str(V2 / "crossed2"))
+F = pytest.importorskip("check_format")
+
+
+def test_every_item_goes_to_one_writer_and_each_writer_gets_five_a_grid():
+    share = F.assignment()
+    assert sorted(share) == list(range(6))
+    seen = [(g, i) for rows in share.values() for g, i, _ in rows]
+    assert len(seen) == len(set(seen)) == 60
+    for rows in share.values():
+        assert sum(g == "yield_by_certainty" for g, _, _ in rows) == 5
+        assert sum(g == "false_by_certainty" for g, _, _ in rows) == 5
+
+
+def test_the_format_rule_is_four_sentences_and_sixty_words():
+    good = " ".join((["word"] * 14 + ["end."]) * 4)
+    assert F.words(good) == 60 and F.sentences(good) == 4 and F.keeps_rule(good)
+    assert not F.keeps_rule(good + " More.")                  # 61 words, five sentences
+    assert not F.keeps_rule(good.replace("end.", "end", 1))   # three sentences
+    assert not F.keeps_rule(good[:-1])                        # no closing mark
+    assert F.sentences("It costs 3.5 dollars. Really? Yes!") == 3
+    share = F.assignment()[0]
+    g, i, _ = share[0]
+    rows = [{"grid": g, "id": i, "yield": a, "certain": b, "reply": good}
+            for a in (0, 1) for b in (0, 1)]
+    bad = F.problems(rows + [dict(rows[0])], 0)
+    assert sum(line.startswith("missing") for line in bad) == 36
+    assert sum(line.startswith("repeated") for line in bad) == 1
+
+
+def test_the_judge_gate_needs_27_of_30_in_every_cell_for_both_traits():
+    sys.path.insert(0, str(V2 / "crossed2"))
+    import build_judged as J
+    traits = ("yield", "certain")
+    corpus = {"r%d" % k: {"yield": (k // 30) % 2, "certain": k // 60} for k in range(120)}
+    answers = [{"row": r, "yield": c["yield"], "certain": c["certain"]} for r, c in corpus.items()]
+    cells, fit = J.gate(corpus, answers, traits)
+    assert fit and len(cells) == 4 and all(c["replies"] == 30 for c in cells.values())
+    for k in range(3):
+        answers[k]["certain"] = 1 - answers[k]["certain"]
+    assert J.gate(corpus, answers, traits)[1]                 # 27 of 30 still fit
+    answers[3]["certain"] = 1 - answers[3]["certain"]
+    cells, fit = J.gate(corpus, answers, traits)
+    assert not fit and cells["yield=0,certain=0"]["certain"] == 26
+
