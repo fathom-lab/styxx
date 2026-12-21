@@ -296,6 +296,7 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
         return _finish(out, marks, notes)
     if h > 1.0:
         raise AssayError("%s: an auc lies between 0 and 1" % rid)
+    out["half_kept_at"] = z + 0.5 * above        # a transfer here keeps exactly one half
 
     # section 5a: the lower bound of the headline, when the two class counts are stated
     n_pos = _count(head, "n_pos", "%s: headline" % rid)

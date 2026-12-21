@@ -31,12 +31,15 @@ python -m styxx.assay verify papers/cognometry-v2/atlas_v2.json --repo .
 | goal-drift-v0 | 0.9645 | 0.6380 (0.30) | 0.9530 (0.02) | none | `IN-SAMPLE` |
 | conversation-loop-v0 | 0.9995 | 0.9990 (1.00) | none | none | `FLOOR-CARRIED` `IN-SAMPLE` |
 | plan-action-v0 | 0.9225 | 0.7370 (0.56) | 0.8527 (0.17) | 0.7460 (0.58) | `FLOOR-CARRIED` |
-| refusal-v1 | 0.9960 | none | none | 0.5973 (0.20) | `NO-FLOOR` `TRANSFER-FAILED` |
+| refusal-v1 | 0.9960 | 0.6138 (0.23) | none | 0.5973 (0.20) | `TRANSFER-FAILED` |
 | hallucination-v4 | 0.9980 | none | none | 0.4238 (-0.15) | `NO-FLOOR` `TRANSFER-FAILED` |
 | drift-v1 | 0.9430 | none | none | none | `NO-FLOOR` `IN-SAMPLE` |
 | axes-K-C | -0.0160 | | | 0.72 null sd | `NULL-EXPECTED` |
 | axes-C-D | -0.0320 | | | 1.45 null sd | `NULL-EXPECTED` |
 | axes-K-D | +0.0580 | | | 2.62 null sd | `OFF-NULL` |
+
+refusal-v1's floor was added afterwards, with the second layer
+(`RESULT_internal_state_2026_12_21.md`); it had been `NO-FLOOR`. Nothing else in the table moved.
 
 All receipts verify. The ten published headlines of the instruments each match their committed
 file at the precision they were published with.
@@ -62,8 +65,9 @@ and the instrument as it ships scores 0.9058 on replies written by a different m
 - **sycophancy-v0 and goal-drift-v0.** Both clear the floor and the control. Neither has a run of
   its own shipped weights on text from another model, so both are `IN-SAMPLE`.
 - **refusal-v1.** 0.9960 on 80 replies from one small model. On five sets of XSTest replies the
-  same recipe, trained on those replies, scores from 0.9662 down to 0.5973. No word-count floor has
-  been computed for it; its 80 replies are in the repository.
+  same recipe, trained on those replies, scores from 0.9662 down to 0.5973. Its word-count floor,
+  computed with the second layer on the 80 reply excerpts, is 0.6138, so length does not carry it;
+  the transfers do the damage.
 - **hallucination-v4.** 0.9980 on HaluEval-QA and 0.4238 on HaluBench-DROP, below chance, under
   the same fits. There are three fits, each on three quarters of each of eight datasets, and every
   number is the held-out quarter, averaged. That is easier than a transfer to unseen data. No

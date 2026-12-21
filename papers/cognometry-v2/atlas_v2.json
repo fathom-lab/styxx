@@ -413,6 +413,15 @@
     "kind": "chance",
     "value": 0.5
    },
+   "floor": {
+    "value": 0.6138,
+    "receipt": {
+     "path": "papers/cognometry-v2/floors_layer2.json",
+     "sha256_lf": "9aa31cc591970a97257a58773b4ddeb40a1e6ecdb6008f05a96eec664fdef3a0",
+     "pointer": "/refusal_v1_text/floor"
+    },
+    "kind": "word-count (5-fold logistic on log word count)"
+   },
    "transfer": [
     {
      "value": 0.9662,
