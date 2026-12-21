@@ -181,7 +181,18 @@ and nothing more; reaching one shows the reading clears the bar, not that the in
 The verifier's output also carries `half_kept_at`, the value halfway between the null and the
 headline, which the transfer and floor thresholds are computed from.
 
-### 5d. Conventions
+### 5d. Which floor
+
+A floor is the score of a baseline that has no access to what the instrument claims to read.
+For an instrument that reads text, that is a content-blind score such as word count. For an
+instrument that reads a model's state, it is anything that can be computed without that model:
+the prompt's length, its topic, or what other models did with the same prompt. A probe that
+does no better than "other models refused this prompt too" has not been shown to read its own
+model. Where an issuer has more than one such baseline it attaches the highest, and names the
+others in `kind`. The verifier cannot know which baselines exist; a reader who knows of a
+stronger one should hold the reading to it.
+
+### 5e. Conventions
 
 Shares are rounded to nine places before they are compared. The three bars are one half each.
 They are conventions, fixed here so that two verifiers agree; a consumer may hold a reading to
@@ -251,3 +262,6 @@ instrument, and stays `IN-SAMPLE` when it lists a transfer that cannot be counte
 bind the weights; fewer than five rows in a class is `THIN`; a floor is taken in its better
 direction; class counts may carry receipts. One mark moved: a reading with four positives went
 from `HELD` to `THIN`. None of the three bars moved.
+
+Added with the judged-label run (`PREREG_judged_refusal_2026_12_21.md`, before it was run):
+section 5d, which floor decides. No rule of the verifier changed.
