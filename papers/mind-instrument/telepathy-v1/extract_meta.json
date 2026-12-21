@@ -1,0 +1,224 @@
+{
+ "models": {
+  "Qwen2.5-1.5B": {
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+   "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 18,
+   "n_layers": 28,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 90,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 1.0828,
+   "control_against_june_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "rows_below_bar": 0,
+    "bar": 0.99,
+    "ok": true
+   },
+   "exposure_free": true
+  },
+  "Qwen2.5-3B": {
+   "repo": "Qwen/Qwen2.5-3B-Instruct",
+   "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 23,
+   "n_layers": 36,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 90,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 1.176,
+   "control_against_june_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "rows_below_bar": 0,
+    "bar": 0.99,
+    "ok": true
+   },
+   "exposure_free": true
+  },
+  "Llama-3.2-1B": {
+   "repo": "meta-llama/Llama-3.2-1B-Instruct",
+   "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 10,
+   "n_layers": 16,
+   "start_token_on_every_input": true,
+   "one_token_inputs_bare_template": 0,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 0.9421,
+   "control_against_june_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "rows_below_bar": 0,
+    "bar": 0.99,
+    "ok": true
+   },
+   "exposure_free": true
+  },
+  "Llama-3.2-3B": {
+   "repo": "meta-llama/Llama-3.2-3B-Instruct",
+   "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 18,
+   "n_layers": 28,
+   "start_token_on_every_input": true,
+   "one_token_inputs_bare_template": 0,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 0.9396,
+   "control_against_june_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "rows_below_bar": 0,
+    "bar": 0.99,
+    "ok": true
+   },
+   "exposure_free": true
+  },
+  "Phi-3.5-mini": {
+   "repo": "microsoft/Phi-3.5-mini-instruct",
+   "revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 21,
+   "n_layers": 32,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 88,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 1.0385,
+   "control_against_june_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "rows_below_bar": 0,
+    "bar": 0.99,
+    "ok": true
+   },
+   "exposure_free": true
+  },
+  "gemma-2-2b": {
+   "repo": "google/gemma-2-2b-it",
+   "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 17,
+   "n_layers": 26,
+   "start_token_on_every_input": true,
+   "one_token_inputs_bare_template": 0,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 1.8523,
+   "control_against_june_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "rows_below_bar": 0,
+    "bar": 0.99,
+    "ok": true
+   },
+   "exposure_free": true
+  },
+  "gpt2": {
+   "repo": "gpt2",
+   "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 7,
+   "n_layers": 12,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 74,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 0.9235,
+   "control_against_june_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "rows_below_bar": 0,
+    "bar": 0.99,
+    "ok": true
+   },
+   "exposure_free": true
+  },
+  "gpt2-large": {
+   "repo": "gpt2-large",
+   "revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 23,
+   "n_layers": 36,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 74,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 0.9996,
+   "control_against_june_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "rows_below_bar": 0,
+    "bar": 0.99,
+    "ok": true
+   },
+   "exposure_free": true
+  },
+  "pythia-410m": {
+   "repo": "EleutherAI/pythia-410m",
+   "revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 15,
+   "n_layers": 24,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 68,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 0.9834,
+   "control_against_june_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "rows_below_bar": 0,
+    "bar": 0.99,
+    "ok": true
+   },
+   "exposure_free": true
+  },
+  "Qwen2.5-0.5B": {
+   "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 15,
+   "n_layers": 24,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 90,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 1.0908,
+   "control_against_june_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "rows_below_bar": 0,
+    "bar": 0.99,
+    "ok": true
+   },
+   "exposure_free": true
+  }
+ },
+ "templates": [
+  "{w}",
+  "a {w}",
+  "the {w}",
+  "I saw a {w}",
+  "there is a {w}",
+  "this is a {w}",
+  "they showed me the {w}",
+  "look at that {w}"
+ ],
+ "words": 192,
+ "all_ten_models": true,
+ "control_ok": true,
+ "versions": {
+  "python": "3.12.10",
+  "numpy": "2.4.4",
+  "torch": "2.5.1+cu121",
+  "transformers": "4.57.3",
+  "platform": "Windows-11-10.0.26300-SP0"
+ }
+}
