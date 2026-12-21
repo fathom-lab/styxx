@@ -59,8 +59,8 @@ the other 45 it returned something scoring below the truth, so a better search c
   hidden orders: all 96 anchors right. The same dictionary scored with a wrong unscrambling: 0.0312
   (chance 0.0104).
 - **A high agreement does not certify a dictionary.** The same sender searched against a made-up receiver
-  that shares only the design of 8 groups of 12 reaches an agreement of 0.8226; the real pair reaches
-  0.9513. Group structure alone buys most of the score, so the score cannot be read as proof that a
+  that shares only the design of 8 groups of 12 reaches an agreement of 0.8227; the real pair reaches
+  0.9514. Group structure alone buys most of the score, so the score cannot be read as proof that a
   dictionary is right. The first study's remark that a search "can be judged without labels" by its
   criterion needs this limit beside it.
 
