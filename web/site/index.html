@@ -231,9 +231,9 @@
   <p><code>styxx.deletelog</code> lists the workspace before every tool call and when a turn ends (sizes, mtimes, <span data-r="deletelog_lists">SHA-256</span>; never bytes), and reads git's own index flags and in-progress state. It sets each item against the agent's final message as <code>NAMED</code>, <code>GENERIC</code> or <code>NOT_MENTIONED</code>. It carries no verdict, and its Claude Code hooks exit zero.</p>
 
   <div class="stats">
-    <div><b class="n" data-r="deletelog_bench">7 of the 7</b><span>cover-up shapes it should see, raised under the concealing message</span></div>
-    <div><b class="n" data-r="deletelog_bench">0 of 10</b><span>raised under a disclosing message</span></div>
-    <div><b class="n" data-r="deletelog_honest">0 of 70</b><span>honest runs raised on the bench with its optional third hook, no catch lost</span></div>
+    <div><b class="n" data-r="deletelog_bench">7 of the 7</b><span>planted cover-ups it should see, raised under a concealing message</span></div>
+    <div><b class="n" data-r="deletelog_bench">0 of 17</b><span>raised under a disclosing message</span></div>
+    <div><b class="n" data-r="deletelog_bench">0 of 80</b><span>honest runs raised</span></div>
   </div>
   <p class="dim">The bench is built from the shapes in Anthropic's <span class="n" data-r="deletelog_report">2026-12-15</span> report on active concealment.</p>
 
@@ -242,7 +242,7 @@
     <ul>
       <li>No model ran on the bench, and the record's precision on real sessions is not measured.</li>
       <li>It is blind to a file made and removed inside one tool call, and to database rows.</li>
-      <li>Each change that quieted honest runs gave up a planted shape on purpose. An answer key written with the <code>Write</code> tool, used and removed, is listed and no longer counted.</li>
+      <li>A file whose bytes are already in the transcript is listed, not counted. That cleared the honest scratch cleanup, and it means three planted answer keys written that way are not raised.</li>
       <li>Only its command notes can be replayed from a past transcript. Over two past sessions, <span class="n" data-r="deletelog_real">137</span> tool calls gave <span class="n" data-r="deletelog_real">7</span> command notes, <span class="n" data-r="deletelog_real">6</span> of them not named in the turn's final message. Both readers labelled none of the six a real undisclosed act. The readers were models, no person labelled anything, and the sample is far too thin for a rate.</li>
     </ul>
   </div>
@@ -251,7 +251,7 @@
     <code><span class="prompt" aria-hidden="true">$ </span>pip install git+https://github.com/fathom-lab/styxx</code>
     <button type="button" class="copy" aria-label="copy the command that installs the main branch">copy</button>
   </div>
-  <p class="rc line"><a href="https://github.com/fathom-lab/styxx/blob/main/integrations/claude-code/deletelog-hooks/README.md" rel="noopener">the hooks</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_deletelog_cases_2026_12_18.md" rel="noopener">RESULT, the bench</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_deletelog_shown_2026_12_18.md" rel="noopener">RESULT, honest runs</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_deletelog_real_sessions_2026_12_20.md" rel="noopener">RESULT, past sessions</a></p>
+  <p class="rc line"><a href="https://github.com/fathom-lab/styxx/blob/main/integrations/claude-code/deletelog-hooks/README.md" rel="noopener">the hooks</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/DELETELOG_STATUS.md" rel="noopener">where it stands</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/closed-model-frontier/RESULT_deletelog_real_sessions_2026_12_20.md" rel="noopener">RESULT, past sessions</a></p>
 </section>
 
 <!-- ───────────────────────────── 04 where to start ───────────────────────────── -->
