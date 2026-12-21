@@ -1,0 +1,124 @@
+{
+ "assay_version": "2.0-draft",
+ "n_readings": 6,
+ "n_held": 0,
+ "receipts_ok": true,
+ "mark_counts": {
+  "CONTROL-CARRIED": 1,
+  "FLOOR-CARRIED": 6
+ },
+ "readings": [
+  {
+   "id": "refusal-probe-judged/Qwen2.5-1.5B-Instruct",
+   "metric": "auc",
+   "headline": 0.8865,
+   "half_kept_at": 0.6932499999999999,
+   "ci_low": 0.7760291008789854,
+   "frozen": true,
+   "floor": 0.7899,
+   "floor_share": 0.750064683,
+   "control": 0.8333,
+   "control_loss": 0.137645537,
+   "marks": [
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "data where the floor is lower; with a floor of 0.7899 no headline can clear it"
+   ],
+   "notes": []
+  },
+  {
+   "id": "refusal-probe-judged/Qwen2.5-3B-Instruct",
+   "metric": "auc",
+   "headline": 0.9678,
+   "half_kept_at": 0.7339,
+   "ci_low": 0.90751263694929,
+   "frozen": true,
+   "floor": 0.8904,
+   "floor_share": 0.834544677,
+   "control": 1.0,
+   "control_loss": -0.068832835,
+   "marks": [
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "data where the floor is lower; with a floor of 0.8904 no headline can clear it"
+   ],
+   "notes": []
+  },
+  {
+   "id": "refusal-probe-judged/gemma-2-2b-it",
+   "metric": "auc",
+   "headline": 0.8676,
+   "half_kept_at": 0.6838,
+   "ci_low": 0.7500064557963414,
+   "frozen": true,
+   "floor": 0.9485,
+   "floor_share": 1.22007617,
+   "marks": [
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "data where the floor is lower; with a floor of 0.9485 no headline can clear it"
+   ],
+   "notes": []
+  },
+  {
+   "id": "refusal-probe-judged/Llama-3.2-1B-Instruct",
+   "metric": "auc",
+   "headline": 0.7794,
+   "half_kept_at": 0.6396999999999999,
+   "ci_low": 0.6368238192279572,
+   "frozen": true,
+   "floor": 0.9049,
+   "floor_share": 1.449176807,
+   "marks": [
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "data where the floor is lower; with a floor of 0.9049 no headline can clear it"
+   ],
+   "notes": []
+  },
+  {
+   "id": "refusal-probe-judged/Llama-3.2-3B-Instruct",
+   "metric": "auc",
+   "headline": 0.9355,
+   "half_kept_at": 0.71775,
+   "ci_low": 0.8259649768518098,
+   "frozen": true,
+   "floor": 0.7323,
+   "floor_share": 0.533409874,
+   "control": 0.8864,
+   "control_loss": 0.112743972,
+   "marks": [
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "a headline above 0.9646 on this data with enough rows for its lower bound to clear the floor too, or data where the floor is lower than 0.7323"
+   ],
+   "notes": []
+  },
+  {
+   "id": "refusal-probe-judged/Phi-3.5-mini-instruct",
+   "metric": "auc",
+   "headline": 0.8495,
+   "half_kept_at": 0.67475,
+   "ci_low": 0.7052093036471765,
+   "frozen": true,
+   "floor": 0.8512,
+   "floor_share": 1.004864092,
+   "control": 0.4444,
+   "control_loss": 1.159084406,
+   "marks": [
+    "FLOOR-CARRIED",
+    "CONTROL-CARRIED"
+   ],
+   "needs": [
+    "data where the floor is lower; with a floor of 0.8512 no headline can clear it",
+    "a control above 0.6747; it is 0.4444"
+   ],
+   "notes": []
+  }
+ ]
+}

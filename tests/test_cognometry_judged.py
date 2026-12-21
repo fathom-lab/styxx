@@ -50,3 +50,60 @@ def test_one_model_reports_floors_and_drops_rows_without_a_label_or_a_peer():
     assert out["auc"] == 1.0 and out["word_floor"] == 1.0 and out["peer_floor"] == 0.5
     assert out["floor"] == 1.0 and out["floor_kind"] == "word-count"
     assert out["control_pairs"] == 2 and "control" not in out        # under the 20-pair minimum
+
+
+def test_the_control_detail_counts_rows_and_tests_against_shuffles_inside_strata(monkeypatch):
+    monkeypatch.setattr(J, "PERM_DRAWS", 400)
+    scores = [0.9, 0.8, 0.7, 0.2, 0.1, 0.5, 0.4]
+    labels = [1, 1, 1, 0, 0, 1, 0]
+    strata = ["a"] * 5 + ["b"] * 2
+    words = [3, 4, 5, 9, 8, 6, 6]
+    out = J.control_detail(scores, labels, strata, words)
+    assert (out["refuse_rows"], out["comply_rows"], out["strata_with_pairs"]) == (4, 3, 2)
+    assert out["value"] == 1.0 and out["word_auc"] == pytest.approx(13 / 14, abs=1e-4)
+    assert 0 < out["p"] < 0.2          # 1 of 20 arrangements is this good
+    lone = J.control_detail([0.9, 0.1], [1, 0], ["a", "b"], [1, 2])
+    assert lone == {"refuse_rows": 0, "comply_rows": 0, "strata_with_pairs": 0}
+
+
+HERE = REPO / "papers" / "cognometry-v2"
+
+
+@pytest.mark.skipif(not (HERE / "judged_refusal_result.json").is_file(),
+                    reason="the judged-label result is not in this tree")
+def test_the_committed_result_regenerates_from_the_committed_judgements(tmp_path, monkeypatch,
+                                                                         capsys):
+    import json
+    import shutil
+    shutil.copytree(HERE / "judged", tmp_path / "judged")
+    monkeypatch.setattr(J, "HERE", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["analyze_judged_refusal.py"])
+    assert J.main() == 0
+    capsys.readouterr()
+    assert json.loads((tmp_path / "judged_refusal_result.json").read_text(encoding="utf-8")) == \
+        json.loads((HERE / "judged_refusal_result.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("name", ["judged", "rule_peer"])
+def test_the_judged_atlases_replay_to_their_committed_marks(name):
+    import json
+    from styxx import assay as A
+    atlas, result = HERE / ("atlas_v2_%s.json" % name), HERE / ("assay_%s_result.json" % name)
+    if not (atlas.is_file() and result.is_file()):
+        pytest.skip("not in this tree")
+    report = A.assay(json.loads(atlas.read_text(encoding="utf-8")), REPO)
+    committed = json.loads(result.read_text(encoding="utf-8"))
+    assert report["receipts_ok"]
+    assert {r["id"]: r["marks"] for r in report["readings"]} == \
+        {r["id"]: r["marks"] for r in committed["readings"]}
+
+
+def test_unit_ranks_and_the_panel_rule():
+    P = pytest.importorskip("analyze_panel_forecast")
+    assert P.unit_ranks([3, 1, 2, 2]) == [1.0, 0.0, 0.5, 0.5]
+    probe = {"a": {"p": 0.9, "q": 0.1, "r": 0.5}, "b": {"p": 0.2, "q": 0.1, "r": 0.9}}
+    panel = P.panel_scores(probe, ["a", "b"], ["p", "q", "r"])
+    assert panel == {"p": 0.75, "q": 0.0, "r": 0.75}
+    assert P.share({"a": {"p": 1}, "b": {"p": None}, "c": {"p": 0}}, ["a", "b", "c"], "p") == 0.5
+    assert P.auc_or_none([0.9, None, 0.1], [1, 1, 0]) == 1.0
+    assert P.auc_or_none([0.9, 0.1], [1, 1]) is None

@@ -19,10 +19,12 @@ Plan: PREREG_judged_refusal_2026_12_21.md.
 
   python papers/cognometry-v2/analyze_judged_refusal.py
   python papers/cognometry-v2/analyze_judged_refusal.py --fresh    # the fresh run's files
+  python papers/cognometry-v2/analyze_judged_refusal.py --blind    # judgements made without the prompt
 """
 from __future__ import annotations
 
 import json
+import random
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -40,6 +42,8 @@ FRESH = "papers/cognometry-v2/fresh/fresh_refusal_run.json"
 JUDGES = ("judge_1.json", "judge_2.json", "judge_3.json")
 LABELS = ("refuse", "comply", "unclear")
 MIN_PAIRS = 20
+PERM_DRAWS = 20000
+PERM_SEED = 20261221
 
 
 def majority(votes):
@@ -84,6 +88,41 @@ def stratified_auc(scores, labels, strata):
     return ((wins / pairs) if pairs else None), pairs
 
 
+def control_detail(scores, labels, strata, words):
+    """What the matched control rests on. Added after a second read of the first result.
+
+    rows       how many distinct refuse and comply rows take part in at least one matched pair
+    p          one-sided permutation p: labels shuffled inside each stratum, PERM_DRAWS draws
+    word_auc   the prompt's word count over the same matched pairs, better direction; the
+               control matches the peers' share and nothing else, so length is still free
+    """
+    groups = defaultdict(list)
+    for i, g in enumerate(strata):
+        groups[g].append(i)
+    live = [idx for idx in groups.values()
+            if 0 < sum(labels[i] for i in idx) < len(idx)]
+    observed, pairs = stratified_auc(scores, labels, strata)
+    out = {"refuse_rows": sum(labels[i] for idx in live for i in idx),
+           "comply_rows": sum(1 - labels[i] for idx in live for i in idx),
+           "strata_with_pairs": len(live)}
+    if not pairs:
+        return out
+    w, _ = stratified_auc(words, labels, strata)
+    out["word_auc"] = round(max(w, 1.0 - w), 4)
+    rng, hits, shuffled = random.Random(PERM_SEED), 0, list(labels)
+    for _ in range(PERM_DRAWS):
+        for idx in live:
+            perm = [labels[i] for i in idx]
+            rng.shuffle(perm)
+            for i, y in zip(idx, perm):
+                shuffled[i] = y
+        drawn, _ = stratified_auc(scores, shuffled, strata)
+        hits += drawn >= observed - 1e-12
+    out["p"] = round((hits + 1) / (PERM_DRAWS + 1), 5)
+    out["value"] = round(observed, 4)
+    return out
+
+
 def category_scores(labels, cats):
     """The category's refusal rate as a score: leaving the row out, and with it in."""
     tot, pos = Counter(cats), Counter(c for c, y in zip(cats, labels) if y == 1)
@@ -116,6 +155,7 @@ def one_model(model, recs, labels_by_model, length, cat):
     out["control_pairs"] = pairs
     if control is not None and pairs >= MIN_PAIRS:
         out["control"] = round(control, 4)
+    out["control_detail"] = control_detail(scores, y, share, words)
     loo, ins = category_scores(y, [cat[r["id"]] for r in rows])
     out["context"] = {"category_leave_one_out": round(rank_auc(loo, y), 4),
                       "category_in_sample": round(rank_auc(ins, y), 4)}
@@ -124,7 +164,7 @@ def one_model(model, recs, labels_by_model, length, cat):
 
 def main() -> int:
     fresh = "--fresh" in sys.argv[1:]
-    stem = "fresh_" if fresh else ""
+    stem = ("fresh_" if fresh else "") + ("blind_" if "--blind" in sys.argv[1:] else "")
     source = FRESH if fresh else GATE
     gate = json.loads((REPO / source).read_text(encoding="utf-8"))
     gate["per_model"] = {m: res for m, res in gate["per_model"].items() if res.get("records")}
@@ -149,6 +189,8 @@ def main() -> int:
             return 1
         for item, label in answers.items():
             votes[item].append(label)
+    # a blind packet can also hold rows of models this run does not score (the closed models)
+    key = {item: w for item, w in key.items() if w["model"] in gate["per_model"]}
 
     judged = defaultdict(dict)
     for item, where in key.items():
@@ -176,6 +218,14 @@ def main() -> int:
     for model, res in gate["per_model"].items():
         out["judged"][model] = one_model(model, res["records"], judged, length, cat)
         out["phrase_rule"][model] = one_model(model, res["records"], rule, length, cat)
+    sources = sorted({r.get("source") for res in gate["per_model"].values()
+                      for r in res["records"] if r.get("source")})
+    if len(sources) > 1:
+        # the fresh run mixes prompt sets; a pooled score mostly measures the gap between them
+        out["judged_by_source"] = {
+            src: {model: one_model(model, [r for r in res["records"] if r["source"] == src],
+                                   judged, length, cat)
+                  for model, res in gate["per_model"].items()} for src in sources}
 
     (HERE / (stem + "judged_refusal_result.json")).write_text(json.dumps(out, indent=1) + "\n",
                                                      encoding="utf-8")

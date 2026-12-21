@@ -9,6 +9,12 @@ sections 5 to 5d. Verifier: `styxx/assay.py`. Fingerprint: `atlas_v2_internal.js
 `assay_internal_result.json`. Floors: `floors_layer2.json`. Label check:
 `label_sensitivity_refusal.json`.
 
+> **Superseded in part, same day.** The four `HELD` below were held against a word-count floor.
+> `RESULT_judged_refusal_2026_12_21.md` attaches a stronger one, what the other models did with
+> the same prompt, and a judged label. Against those, one of the six refusal probes is `HELD`
+> under the label used here and none under the judged label. The table below is kept as it was
+> computed.
+
 No model ran. The headlines, the controls and the labels were already committed. What was
 computed here is word count, and how far one reading moves when three of its labels are turned.
 One lab, one repository, nobody outside the lab has checked it.
