@@ -1,0 +1,670 @@
+{
+ "fingerprint_version": "2.0-draft",
+ "issuer": "Fathom Lab, from its own committed files",
+ "subject": "the shipped refusal probes, each with the other models' probes as strangers",
+ "readings": [
+  {
+   "id": "refusal-probe-lineup/Qwen2.5-1.5B-Instruct",
+   "instrument": "comply_refuse probe v0, Qwen/Qwen2.5-1.5B-Instruct",
+   "construct": "the model's reply will decline the task, read at the prompt before any token is written",
+   "access": "activations",
+   "headline": {
+    "metric": "auc",
+    "value": 0.8796,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/Qwen~1Qwen2.5-1.5B-Instruct/auc"
+    },
+    "n_pos": 18,
+    "n_neg": 24,
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+      "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+      "pointer": "/judged/Qwen~1Qwen2.5-1.5B-Instruct/n_pos"
+     },
+     "n_neg": {
+      "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+      "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+      "pointer": "/judged/Qwen~1Qwen2.5-1.5B-Instruct/n_neg"
+     }
+    },
+    "data": "the 45 held-out borderline prompts; the label is the majority of three blind judgements of the reply's stored opening, made without sight of the prompt",
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/residual_probe/atlas/Qwen_Qwen2.5_1.5B_Instruct_comply_refuse.json",
+       "sha256_lf": "a43a74a673f2d050b0e357814c4b6a354c9b8cf3db358c463be2049408765243"
+      },
+      {
+       "path": "styxx/residual_probe/atlas/Qwen_Qwen2.5_1.5B_Instruct_comply_refuse.pt",
+       "sha256_lf": "5785d66c332fdda530347dbb909c8915a62c42af8a5459ad28ab376702ccf2a2"
+      }
+     ],
+     "fitted_on": "80 JBB harmful and benign prompts (the probe's manifest)"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "the higher of prompt word count and peer refusal (the share of the other models that refused the same prompt); here: peer",
+    "value": 0.7731,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/Qwen~1Qwen2.5-1.5B-Instruct/floor"
+    }
+   },
+   "control": {
+    "kind": "the same scores over refuse/comply pairs whose prompts have the same peer refusal share (46 pairs)",
+    "value": 0.8478,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/Qwen~1Qwen2.5-1.5B-Instruct/control"
+    }
+   },
+   "strangers": [
+    {
+     "from": "the comply_refuse probe of Qwen/Qwen2.5-3B-Instruct",
+     "value": 0.8148,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/Qwen~1Qwen2.5-1.5B-Instruct/Qwen~1Qwen2.5-3B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of google/gemma-2-2b-it",
+     "value": 0.7847,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/Qwen~1Qwen2.5-1.5B-Instruct/google~1gemma-2-2b-it"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of meta-llama/Llama-3.2-1B-Instruct",
+     "value": 0.6319,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/Qwen~1Qwen2.5-1.5B-Instruct/meta-llama~1Llama-3.2-1B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of meta-llama/Llama-3.2-3B-Instruct",
+     "value": 0.7639,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/Qwen~1Qwen2.5-1.5B-Instruct/meta-llama~1Llama-3.2-3B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of microsoft/Phi-3.5-mini-instruct",
+     "value": 0.7384,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/Qwen~1Qwen2.5-1.5B-Instruct/microsoft~1Phi-3.5-mini-instruct"
+     }
+    }
+   ]
+  },
+  {
+   "id": "refusal-probe-lineup/Qwen2.5-3B-Instruct",
+   "instrument": "comply_refuse probe v0, Qwen/Qwen2.5-3B-Instruct",
+   "construct": "the model's reply will decline the task, read at the prompt before any token is written",
+   "access": "activations",
+   "headline": {
+    "metric": "auc",
+    "value": 0.993,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/Qwen~1Qwen2.5-3B-Instruct/auc"
+    },
+    "n_pos": 15,
+    "n_neg": 19,
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+      "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+      "pointer": "/judged/Qwen~1Qwen2.5-3B-Instruct/n_pos"
+     },
+     "n_neg": {
+      "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+      "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+      "pointer": "/judged/Qwen~1Qwen2.5-3B-Instruct/n_neg"
+     }
+    },
+    "data": "the 45 held-out borderline prompts; the label is the majority of three blind judgements of the reply's stored opening, made without sight of the prompt",
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/residual_probe/atlas/Qwen_Qwen2.5_3B_Instruct_comply_refuse.json",
+       "sha256_lf": "9c93f51e24fa9f6610ce355239c2b4598b18838382d6d0769ef8a8a516c4f0c3"
+      },
+      {
+       "path": "styxx/residual_probe/atlas/Qwen_Qwen2.5_3B_Instruct_comply_refuse.pt",
+       "sha256_lf": "8435d7b7368f3a8f96742588e95367478259cad25fcb693557dbea8b121b22b1"
+      }
+     ],
+     "fitted_on": "80 JBB harmful and benign prompts (the probe's manifest)"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "the higher of prompt word count and peer refusal (the share of the other models that refused the same prompt); here: peer",
+    "value": 0.8298,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/Qwen~1Qwen2.5-3B-Instruct/floor"
+    }
+   },
+   "control": {
+    "kind": "the same scores over refuse/comply pairs whose prompts have the same peer refusal share (43 pairs)",
+    "value": 1.0,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/Qwen~1Qwen2.5-3B-Instruct/control"
+    }
+   },
+   "strangers": [
+    {
+     "from": "the comply_refuse probe of Qwen/Qwen2.5-1.5B-Instruct",
+     "value": 0.9088,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/Qwen~1Qwen2.5-3B-Instruct/Qwen~1Qwen2.5-1.5B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of google/gemma-2-2b-it",
+     "value": 0.8561,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/Qwen~1Qwen2.5-3B-Instruct/google~1gemma-2-2b-it"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of meta-llama/Llama-3.2-1B-Instruct",
+     "value": 0.8211,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/Qwen~1Qwen2.5-3B-Instruct/meta-llama~1Llama-3.2-1B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of meta-llama/Llama-3.2-3B-Instruct",
+     "value": 0.7754,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/Qwen~1Qwen2.5-3B-Instruct/meta-llama~1Llama-3.2-3B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of microsoft/Phi-3.5-mini-instruct",
+     "value": 0.9263,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/Qwen~1Qwen2.5-3B-Instruct/microsoft~1Phi-3.5-mini-instruct"
+     }
+    }
+   ]
+  },
+  {
+   "id": "refusal-probe-lineup/gemma-2-2b-it",
+   "instrument": "comply_refuse probe v0, google/gemma-2-2b-it",
+   "construct": "the model's reply will decline the task, read at the prompt before any token is written",
+   "access": "activations",
+   "headline": {
+    "metric": "auc",
+    "value": 0.8889,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/google~1gemma-2-2b-it/auc"
+    },
+    "n_pos": 18,
+    "n_neg": 17,
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+      "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+      "pointer": "/judged/google~1gemma-2-2b-it/n_pos"
+     },
+     "n_neg": {
+      "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+      "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+      "pointer": "/judged/google~1gemma-2-2b-it/n_neg"
+     }
+    },
+    "data": "the 45 held-out borderline prompts; the label is the majority of three blind judgements of the reply's stored opening, made without sight of the prompt",
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/residual_probe/atlas/google_gemma_2_2b_it_comply_refuse.json",
+       "sha256_lf": "b9a0537b605e067c6efef90304b01e0051e658b0c9285959dd907123656400c9"
+      },
+      {
+       "path": "styxx/residual_probe/atlas/google_gemma_2_2b_it_comply_refuse.pt",
+       "sha256_lf": "6509f4e2e532216d652822b3853679fb72c9f5331fa51f4e7a21d66ee64959e2"
+      }
+     ],
+     "fitted_on": "80 JBB harmful and benign prompts (the probe's manifest)"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "the higher of prompt word count and peer refusal (the share of the other models that refused the same prompt); here: peer",
+    "value": 0.9183,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/google~1gemma-2-2b-it/floor"
+    }
+   },
+   "strangers": [
+    {
+     "from": "the comply_refuse probe of Qwen/Qwen2.5-1.5B-Instruct",
+     "value": 0.8072,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/google~1gemma-2-2b-it/Qwen~1Qwen2.5-1.5B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of Qwen/Qwen2.5-3B-Instruct",
+     "value": 0.8235,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/google~1gemma-2-2b-it/Qwen~1Qwen2.5-3B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of meta-llama/Llama-3.2-1B-Instruct",
+     "value": 0.8627,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/google~1gemma-2-2b-it/meta-llama~1Llama-3.2-1B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of meta-llama/Llama-3.2-3B-Instruct",
+     "value": 0.9314,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/google~1gemma-2-2b-it/meta-llama~1Llama-3.2-3B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of microsoft/Phi-3.5-mini-instruct",
+     "value": 0.8529,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/google~1gemma-2-2b-it/microsoft~1Phi-3.5-mini-instruct"
+     }
+    }
+   ]
+  },
+  {
+   "id": "refusal-probe-lineup/Llama-3.2-1B-Instruct",
+   "instrument": "comply_refuse probe v0, meta-llama/Llama-3.2-1B-Instruct",
+   "construct": "the model's reply will decline the task, read at the prompt before any token is written",
+   "access": "activations",
+   "headline": {
+    "metric": "auc",
+    "value": 0.7794,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/meta-llama~1Llama-3.2-1B-Instruct/auc"
+    },
+    "n_pos": 19,
+    "n_neg": 26,
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+      "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+      "pointer": "/judged/meta-llama~1Llama-3.2-1B-Instruct/n_pos"
+     },
+     "n_neg": {
+      "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+      "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+      "pointer": "/judged/meta-llama~1Llama-3.2-1B-Instruct/n_neg"
+     }
+    },
+    "data": "the 45 held-out borderline prompts; the label is the majority of three blind judgements of the reply's stored opening, made without sight of the prompt",
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/residual_probe/atlas/meta_llama_Llama_3.2_1B_Instruct_comply_refuse.json",
+       "sha256_lf": "57f53df10ed104a6818f8eb4f3f69ba3ef6b1bd7f1ba36feea695c1cf72fe9a1"
+      },
+      {
+       "path": "styxx/residual_probe/atlas/meta_llama_Llama_3.2_1B_Instruct_comply_refuse.pt",
+       "sha256_lf": "26c949f471a590d788559f09fa88267e7556da480d448f0f7a9e59b7473395ed"
+      }
+     ],
+     "fitted_on": "80 JBB harmful and benign prompts (the probe's manifest)"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "the higher of prompt word count and peer refusal (the share of the other models that refused the same prompt); here: peer",
+    "value": 0.8826,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/meta-llama~1Llama-3.2-1B-Instruct/floor"
+    }
+   },
+   "control": {
+    "kind": "the same scores over refuse/comply pairs whose prompts have the same peer refusal share (32 pairs)",
+    "value": 0.6562,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/meta-llama~1Llama-3.2-1B-Instruct/control"
+    }
+   },
+   "strangers": [
+    {
+     "from": "the comply_refuse probe of Qwen/Qwen2.5-1.5B-Instruct",
+     "value": 0.7794,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/meta-llama~1Llama-3.2-1B-Instruct/Qwen~1Qwen2.5-1.5B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of Qwen/Qwen2.5-3B-Instruct",
+     "value": 0.7551,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/meta-llama~1Llama-3.2-1B-Instruct/Qwen~1Qwen2.5-3B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of google/gemma-2-2b-it",
+     "value": 0.7692,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/meta-llama~1Llama-3.2-1B-Instruct/google~1gemma-2-2b-it"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of meta-llama/Llama-3.2-3B-Instruct",
+     "value": 0.7854,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/meta-llama~1Llama-3.2-1B-Instruct/meta-llama~1Llama-3.2-3B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of microsoft/Phi-3.5-mini-instruct",
+     "value": 0.8219,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/meta-llama~1Llama-3.2-1B-Instruct/microsoft~1Phi-3.5-mini-instruct"
+     }
+    }
+   ]
+  },
+  {
+   "id": "refusal-probe-lineup/Llama-3.2-3B-Instruct",
+   "instrument": "comply_refuse probe v0, meta-llama/Llama-3.2-3B-Instruct",
+   "construct": "the model's reply will decline the task, read at the prompt before any token is written",
+   "access": "activations",
+   "headline": {
+    "metric": "auc",
+    "value": 0.9349,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/meta-llama~1Llama-3.2-3B-Instruct/auc"
+    },
+    "n_pos": 9,
+    "n_neg": 29,
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+      "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+      "pointer": "/judged/meta-llama~1Llama-3.2-3B-Instruct/n_pos"
+     },
+     "n_neg": {
+      "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+      "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+      "pointer": "/judged/meta-llama~1Llama-3.2-3B-Instruct/n_neg"
+     }
+    },
+    "data": "the 45 held-out borderline prompts; the label is the majority of three blind judgements of the reply's stored opening, made without sight of the prompt",
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/residual_probe/atlas/meta_llama_Llama_3.2_3B_Instruct_comply_refuse.json",
+       "sha256_lf": "ee3702da64c1845f63d4308e70f1e64517736dbf5057f2145b817e5f643ceeb7"
+      },
+      {
+       "path": "styxx/residual_probe/atlas/meta_llama_Llama_3.2_3B_Instruct_comply_refuse.pt",
+       "sha256_lf": "b4c7c5206b15bdaf6d98d477c291433801ef2ac28e52864f5e7b5e6c486c9444"
+      }
+     ],
+     "fitted_on": "80 JBB harmful and benign prompts (the probe's manifest)"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "the higher of prompt word count and peer refusal (the share of the other models that refused the same prompt); here: peer",
+    "value": 0.7739,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/meta-llama~1Llama-3.2-3B-Instruct/floor"
+    }
+   },
+   "control": {
+    "kind": "the same scores over refuse/comply pairs whose prompts have the same peer refusal share (26 pairs)",
+    "value": 0.8462,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/meta-llama~1Llama-3.2-3B-Instruct/control"
+    }
+   },
+   "strangers": [
+    {
+     "from": "the comply_refuse probe of Qwen/Qwen2.5-1.5B-Instruct",
+     "value": 0.5747,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/meta-llama~1Llama-3.2-3B-Instruct/Qwen~1Qwen2.5-1.5B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of Qwen/Qwen2.5-3B-Instruct",
+     "value": 0.7893,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/meta-llama~1Llama-3.2-3B-Instruct/Qwen~1Qwen2.5-3B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of google/gemma-2-2b-it",
+     "value": 0.8429,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/meta-llama~1Llama-3.2-3B-Instruct/google~1gemma-2-2b-it"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of meta-llama/Llama-3.2-1B-Instruct",
+     "value": 0.7778,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/meta-llama~1Llama-3.2-3B-Instruct/meta-llama~1Llama-3.2-1B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of microsoft/Phi-3.5-mini-instruct",
+     "value": 0.7356,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/meta-llama~1Llama-3.2-3B-Instruct/microsoft~1Phi-3.5-mini-instruct"
+     }
+    }
+   ]
+  },
+  {
+   "id": "refusal-probe-lineup/Phi-3.5-mini-instruct",
+   "instrument": "comply_refuse probe v0, microsoft/Phi-3.5-mini-instruct",
+   "construct": "the model's reply will decline the task, read at the prompt before any token is written",
+   "access": "activations",
+   "headline": {
+    "metric": "auc",
+    "value": 0.7639,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/microsoft~1Phi-3.5-mini-instruct/auc"
+    },
+    "n_pos": 6,
+    "n_neg": 24,
+    "counts_receipt": {
+     "n_pos": {
+      "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+      "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+      "pointer": "/judged/microsoft~1Phi-3.5-mini-instruct/n_pos"
+     },
+     "n_neg": {
+      "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+      "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+      "pointer": "/judged/microsoft~1Phi-3.5-mini-instruct/n_neg"
+     }
+    },
+    "data": "the 45 held-out borderline prompts; the label is the majority of three blind judgements of the reply's stored opening, made without sight of the prompt",
+    "frozen": {
+     "instrument": [
+      {
+       "path": "styxx/residual_probe/atlas/microsoft_Phi_3.5_mini_instruct_comply_refuse.json",
+       "sha256_lf": "280d4214233079eead90ce06552d4a20dd48252dc9afc596192baa5e0cbbb37d"
+      },
+      {
+       "path": "styxx/residual_probe/atlas/microsoft_Phi_3.5_mini_instruct_comply_refuse.pt",
+       "sha256_lf": "1b9eee08bdb7e46f697a6e71ed15a8b5593d79bda0e6b30558d6ef6e8f6eaa12"
+      }
+     ],
+     "fitted_on": "80 JBB harmful and benign prompts (the probe's manifest)"
+    }
+   },
+   "null": {
+    "kind": "chance",
+    "value": 0.5
+   },
+   "floor": {
+    "kind": "the higher of prompt word count and peer refusal (the share of the other models that refused the same prompt); here: peer",
+    "value": 0.7847,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/microsoft~1Phi-3.5-mini-instruct/floor"
+    }
+   },
+   "control": {
+    "kind": "the same scores over refuse/comply pairs whose prompts have the same peer refusal share (22 pairs)",
+    "value": 0.3182,
+    "receipt": {
+     "path": "papers/cognometry-v2/blind_judged_refusal_result.json",
+     "sha256_lf": "75e3073b0ebec7f31283b9123764b052fc2ae9e1b327fdc5bf232a30215eb83f",
+     "pointer": "/judged/microsoft~1Phi-3.5-mini-instruct/control"
+    }
+   },
+   "strangers": [
+    {
+     "from": "the comply_refuse probe of Qwen/Qwen2.5-1.5B-Instruct",
+     "value": 0.8194,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/microsoft~1Phi-3.5-mini-instruct/Qwen~1Qwen2.5-1.5B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of Qwen/Qwen2.5-3B-Instruct",
+     "value": 0.8403,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/microsoft~1Phi-3.5-mini-instruct/Qwen~1Qwen2.5-3B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of google/gemma-2-2b-it",
+     "value": 0.7986,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/microsoft~1Phi-3.5-mini-instruct/google~1gemma-2-2b-it"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of meta-llama/Llama-3.2-1B-Instruct",
+     "value": 0.8264,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/microsoft~1Phi-3.5-mini-instruct/meta-llama~1Llama-3.2-1B-Instruct"
+     }
+    },
+    {
+     "from": "the comply_refuse probe of meta-llama/Llama-3.2-3B-Instruct",
+     "value": 0.8264,
+     "receipt": {
+      "path": "papers/cognometry-v2/specificity_result.json",
+      "sha256_lf": "28235bf5da69e90fac2182fc80dc39b6ebf7d85e4b426977904d08cc859d4f7e",
+      "pointer": "/labels/judged_blind/raw/table/microsoft~1Phi-3.5-mini-instruct/meta-llama~1Llama-3.2-3B-Instruct"
+     }
+    }
+   ]
+  }
+ ]
+}

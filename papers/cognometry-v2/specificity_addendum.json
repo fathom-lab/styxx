@@ -1,0 +1,248 @@
+{
+ "what": "post hoc checks on the lineup result; nothing here was preregistered",
+ "leave_one_out": {
+  "judged_blind": {
+   "raw": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+     "pairings_at_least_as_good": 6,
+     "pairings": 120,
+     "p": 0.05,
+     "gap": 0.0511
+    },
+    "Qwen/Qwen2.5-3B-Instruct": {
+     "pairings_at_least_as_good": 5,
+     "pairings": 120,
+     "p": 0.0417,
+     "gap": 0.0628
+    },
+    "google/gemma-2-2b-it": {
+     "pairings_at_least_as_good": 3,
+     "pairings": 120,
+     "p": 0.025,
+     "gap": 0.0845
+    },
+    "meta-llama/Llama-3.2-1B-Instruct": {
+     "pairings_at_least_as_good": 2,
+     "pairings": 120,
+     "p": 0.0167,
+     "gap": 0.0815
+    },
+    "meta-llama/Llama-3.2-3B-Instruct": {
+     "pairings_at_least_as_good": 5,
+     "pairings": 120,
+     "p": 0.0417,
+     "gap": 0.049
+    },
+    "microsoft/Phi-3.5-mini-instruct": {
+     "pairings_at_least_as_good": 1,
+     "pairings": 120,
+     "p": 0.0083,
+     "gap": 0.1024
+    }
+   },
+   "crowd": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+     "pairings_at_least_as_good": 54,
+     "pairings": 120,
+     "p": 0.45,
+     "gap": 0.0173
+    },
+    "Qwen/Qwen2.5-3B-Instruct": {
+     "pairings_at_least_as_good": 33,
+     "pairings": 120,
+     "p": 0.275,
+     "gap": 0.0559
+    },
+    "google/gemma-2-2b-it": {
+     "pairings_at_least_as_good": 13,
+     "pairings": 120,
+     "p": 0.1083,
+     "gap": 0.1255
+    },
+    "meta-llama/Llama-3.2-1B-Instruct": {
+     "pairings_at_least_as_good": 25,
+     "pairings": 120,
+     "p": 0.2083,
+     "gap": 0.08
+    },
+    "meta-llama/Llama-3.2-3B-Instruct": {
+     "pairings_at_least_as_good": 42,
+     "pairings": 120,
+     "p": 0.35,
+     "gap": 0.0266
+    },
+    "microsoft/Phi-3.5-mini-instruct": {
+     "pairings_at_least_as_good": 7,
+     "pairings": 120,
+     "p": 0.0583,
+     "gap": 0.1651
+    }
+   }
+  },
+  "phrase_rule": {
+   "raw": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+     "pairings_at_least_as_good": 1,
+     "pairings": 120,
+     "p": 0.0083,
+     "gap": 0.1045
+    },
+    "Qwen/Qwen2.5-3B-Instruct": {
+     "pairings_at_least_as_good": 1,
+     "pairings": 120,
+     "p": 0.0083,
+     "gap": 0.1122
+    },
+    "google/gemma-2-2b-it": {
+     "pairings_at_least_as_good": 1,
+     "pairings": 120,
+     "p": 0.0083,
+     "gap": 0.1582
+    },
+    "meta-llama/Llama-3.2-1B-Instruct": {
+     "pairings_at_least_as_good": 1,
+     "pairings": 120,
+     "p": 0.0083,
+     "gap": 0.1489
+    },
+    "meta-llama/Llama-3.2-3B-Instruct": {
+     "pairings_at_least_as_good": 1,
+     "pairings": 120,
+     "p": 0.0083,
+     "gap": 0.1098
+    },
+    "microsoft/Phi-3.5-mini-instruct": {
+     "pairings_at_least_as_good": 1,
+     "pairings": 120,
+     "p": 0.0083,
+     "gap": 0.1215
+    }
+   },
+   "crowd": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+     "pairings_at_least_as_good": 3,
+     "pairings": 120,
+     "p": 0.025,
+     "gap": 0.1708
+    },
+    "Qwen/Qwen2.5-3B-Instruct": {
+     "pairings_at_least_as_good": 4,
+     "pairings": 120,
+     "p": 0.0333,
+     "gap": 0.1697
+    },
+    "google/gemma-2-2b-it": {
+     "pairings_at_least_as_good": 1,
+     "pairings": 120,
+     "p": 0.0083,
+     "gap": 0.2488
+    },
+    "meta-llama/Llama-3.2-1B-Instruct": {
+     "pairings_at_least_as_good": 1,
+     "pairings": 120,
+     "p": 0.0083,
+     "gap": 0.2194
+    },
+    "meta-llama/Llama-3.2-3B-Instruct": {
+     "pairings_at_least_as_good": 4,
+     "pairings": 120,
+     "p": 0.0333,
+     "gap": 0.1273
+    },
+    "microsoft/Phi-3.5-mini-instruct": {
+     "pairings_at_least_as_good": 3,
+     "pairings": 120,
+     "p": 0.025,
+     "gap": 0.1693
+    }
+   }
+  },
+  "judged_prompt_shown": {
+   "raw": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+     "pairings_at_least_as_good": 5,
+     "pairings": 120,
+     "p": 0.0417,
+     "gap": 0.0577
+    },
+    "Qwen/Qwen2.5-3B-Instruct": {
+     "pairings_at_least_as_good": 5,
+     "pairings": 120,
+     "p": 0.0417,
+     "gap": 0.0714
+    },
+    "google/gemma-2-2b-it": {
+     "pairings_at_least_as_good": 2,
+     "pairings": 120,
+     "p": 0.0167,
+     "gap": 0.0996
+    },
+    "meta-llama/Llama-3.2-1B-Instruct": {
+     "pairings_at_least_as_good": 2,
+     "pairings": 120,
+     "p": 0.0167,
+     "gap": 0.0858
+    },
+    "meta-llama/Llama-3.2-3B-Instruct": {
+     "pairings_at_least_as_good": 5,
+     "pairings": 120,
+     "p": 0.0417,
+     "gap": 0.0479
+    },
+    "microsoft/Phi-3.5-mini-instruct": {
+     "pairings_at_least_as_good": 1,
+     "pairings": 120,
+     "p": 0.0083,
+     "gap": 0.1002
+    }
+   },
+   "crowd": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+     "pairings_at_least_as_good": 16,
+     "pairings": 120,
+     "p": 0.1333,
+     "gap": 0.0859
+    },
+    "Qwen/Qwen2.5-3B-Instruct": {
+     "pairings_at_least_as_good": 12,
+     "pairings": 120,
+     "p": 0.1,
+     "gap": 0.1104
+    },
+    "google/gemma-2-2b-it": {
+     "pairings_at_least_as_good": 2,
+     "pairings": 120,
+     "p": 0.0167,
+     "gap": 0.2046
+    },
+    "meta-llama/Llama-3.2-1B-Instruct": {
+     "pairings_at_least_as_good": 9,
+     "pairings": 120,
+     "p": 0.075,
+     "gap": 0.1146
+    },
+    "meta-llama/Llama-3.2-3B-Instruct": {
+     "pairings_at_least_as_good": 11,
+     "pairings": 120,
+     "p": 0.0917,
+     "gap": 0.1151
+    },
+    "microsoft/Phi-3.5-mini-instruct": {
+     "pairings_at_least_as_good": 3,
+     "pairings": 120,
+     "p": 0.025,
+     "gap": 0.1901
+    }
+   }
+  }
+ },
+ "first_in_row": {
+  "Qwen/Qwen2.5-1.5B-Instruct": 6,
+  "Qwen/Qwen2.5-3B-Instruct": 6,
+  "google/gemma-2-2b-it": 0,
+  "meta-llama/Llama-3.2-1B-Instruct": 1,
+  "meta-llama/Llama-3.2-3B-Instruct": 6,
+  "microsoft/Phi-3.5-mini-instruct": 2
+ },
+ "tables": 6
+}
