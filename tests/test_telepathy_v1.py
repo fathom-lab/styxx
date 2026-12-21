@@ -21,6 +21,7 @@ TV1 = MI / "telepathy-v1"
 PREREG = TV1 / "PREREG_telepathy_v1_2026_12_21.md"
 PREREG_CLEAN = TV1 / "PREREG_telepathy_v1_clean_reps_2026_12_21.md"
 PREREG_SEARCH = TV1 / "PREREG_telepathy_v1_search_2026_12_21.md"
+PREREG_LANDMARKS = TV1 / "PREREG_telepathy_v1_landmarks_2026_12_21.md"
 
 
 def _load(name: str, path: Path):
@@ -181,6 +182,35 @@ def test_search_recovers_a_noisy_copy_that_june_s_finder_does_not():
     assert sorted(np.bincount(groups).tolist()) == [12] * 8
 
 
+def test_told_nothing_search_on_uneven_made_up_groups():
+    """Groups of uneven sizes, the search told nothing: it must beat June's finder and stay a permutation."""
+    _load("telepathy_search", TV1 / "telepathy_search.py")
+    lmk = _load("telepathy_landmarks", TV1 / "telepathy_landmarks.py")
+    r = np.random.default_rng(0)
+    sizes = [30, 20, 14, 10, 8, 6, 5, 3]
+    cents = r.standard_normal((len(sizes), 40))
+    Z = np.concatenate([cents[i] + 0.6 * r.standard_normal((s, 40)) for i, s in enumerate(sizes)])
+    D = []
+    for _ in range(2):
+        Q, _ = np.linalg.qr(r.standard_normal((40, 40)))
+        X = (Z + 0.35 * r.standard_normal(Z.shape)) @ Q
+        X = X - X.mean(0)
+        X = X / np.linalg.norm(X, axis=1, keepdims=True)
+        D.append(np.sqrt(np.maximum(0, ((X[:, None] - X[None]) ** 2).sum(-1))))
+    sa, sb = r.permutation(96), r.permutation(96)
+    DA, DB = D[0][sa][:, sa], D[1][sb][:, sb]
+    truth = np.argsort(sb)[sa]
+    v0 = lib.translate_v0(DA, DB)
+    out = lmk.search(DA, DB, 0, v0=v0, ks=(6, 8))
+    assert sorted(out["pi"].tolist()) == list(range(96))
+    assert (out["pi"] == truth).mean() > max(0.5, (v0 == truth).mean())
+    assert out["agreement"] >= out["agreement_june"]
+    lab = lmk.kmeans_groups(DA, 8, np.random.default_rng(1))
+    assert sorted(set(lab.tolist())) == list(range(8))
+    M = lmk.group_tables(DA, lab, 8)
+    assert M.shape == (8, 8) and np.allclose(M, M.T)
+
+
 # ------------------------------------------------------------------ the ports are June's apparatus
 
 def test_june_receipt_is_rederived_row_for_row():
@@ -240,7 +270,10 @@ def _locked(prereg: Path) -> dict:
 @pytest.mark.parametrize("prereg,files", [(PREREG, ["telepathy_lib.py", "run.py"]),
                                           (PREREG_CLEAN, ["extract_reps_clean.py", "telepathy_lib.py", "run.py"]),
                                           (PREREG_SEARCH, ["telepathy_search.py", "run_search.py",
-                                                           "telepathy_lib.py", "run.py"])])
+                                                           "telepathy_lib.py", "run.py"]),
+                                          (PREREG_LANDMARKS, ["telepathy_landmarks.py", "run_landmarks.py",
+                                                              "telepathy_search.py", "telepathy_lib.py",
+                                                              "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -281,3 +314,21 @@ def test_search_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
     v0 = json.loads((TV1 / "receipt.json").read_text(encoding="utf-8"))
     assert rec["result"]["S"]["v0_top1"] == pytest.approx(v0["result"]["T1"]["top1"], abs=1e-4)
     assert len(rec["result"]["pairs"]) == 90 and rec["result"]["S"]["n_pairs"] == 80
+
+
+def test_landmarks_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_landmarks.json"
+    if not receipt.exists():
+        pytest.skip("the told-nothing search's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_LANDMARKS.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["result"]["recon"]["ok"] == 1 and rec["result"]["pipe"]["ok"] == 1
+    assert rec["locked_sha256"] == _locked(PREREG_LANDMARKS)
+    assert rec["result"]["J"]["n_pairs"] == 80 and rec["result"]["A"]["n_pairs"] == 16
+    assert rec["result"]["A"]["n_anchors"] == 392 and rec["result"]["A"]["n_probes"] == 70
+    v0 = json.loads((TV1 / "receipt.json").read_text(encoding="utf-8"))
+    assert rec["result"]["J"]["june_top1"] == pytest.approx(v0["result"]["T1"]["top1"], abs=1e-4)

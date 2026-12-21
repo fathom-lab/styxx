@@ -1,0 +1,8 @@
+8x12        noise 0.35 seed 0 | june 0.25 | search 0.85 | agree 0.957 truth 0.960 | landmarks k=8 | 8s
+8x12        noise 0.35 seed 1 | june 0.15 | search 0.77 | agree 0.937 truth 0.945 | landmarks k=8 | 8s
+uneven96    noise 0.35 seed 0 | june 0.31 | search 0.69 | agree 0.954 truth 0.960 | landmarks k=8 | 9s
+uneven96    noise 0.35 seed 1 | june 0.21 | search 0.75 | agree 0.932 truth 0.942 | landmarks k=8 | 8s
+nogroups96  noise 0.35 seed 0 | june 0.10 | search 0.03 | agree 0.416 truth 0.847 | landmarks+anneal k=8 | 12s
+nogroups96  noise 0.35 seed 1 | june 0.06 | search 0.03 | agree 0.415 truth 0.841 | landmarks+anneal k=6 | 12s
+uneven240   noise 0.35 seed 0 | june 0.34 | search 0.91 | agree 0.945 truth 0.947 | landmarks k=12 | 53s
+uneven240   noise 0.35 seed 1 | june 0.38 | search 0.96 | agree 0.936 truth 0.938 | june+anneal k=0 | 54s
