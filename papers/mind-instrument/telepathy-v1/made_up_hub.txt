@@ -1,0 +1,26 @@
+part 1, 8 even groups, dropped: the crowd joins one at a time
+  newcomer 0: pairwise mean 0.767 | joins the hub of size k right on  1: 0.80  2: 0.77  3: 0.66  4: 0.71  5: 0.67  6: 0.70  7: 0.71  8: 0.71  9: 0.72 | members right on 0.669
+  newcomer 4: pairwise mean 0.601 | joins the hub of size k right on  1: 0.67  2: 0.68  3: 0.67  4: 0.70  5: 0.71  6: 0.75  7: 0.72  8: 0.72  9: 0.68 | members right on 0.740
+  newcomer 9: pairwise mean 0.591 | joins the hub of size k right on  1: 0.67  2: 0.64  3: 0.70  4: 0.72  5: 0.77  6: 0.79  7: 0.80  8: 0.80  9: 0.80 | members right on 0.831
+  newcomer 7: pairwise mean 0.744 | joins the hub of size k right on  1: 0.83  2: 0.89  3: 0.88  4: 0.90  5: 0.88  6: 0.85  7: 0.86  8: 0.90  9: 0.90 | members right on 0.755
+part 2, 8 even groups, the ceiling: the hub under the true dictionaries
+  newcomer 0: joins the hub of size k right on  1: 0.83  2: 0.91  3: 0.89  5: 0.94  9: 0.98
+  newcomer 4: joins the hub of size k right on  1: 0.61  2: 0.67  3: 0.69  5: 0.73  9: 0.73
+  newcomer 9: joins the hub of size k right on  1: 0.56  2: 0.70  3: 0.72  5: 0.76  9: 0.80
+  newcomer 7: joins the hub of size k right on  1: 0.83  2: 0.93  3: 0.90  5: 0.86  9: 0.89
+part 3, 8 even groups, used: the hub from the crowd's voted dictionaries
+  newcomer 0: pairwise mean 0.767, best 0.917 | joins the hub right on 0.885 | members right on 0.814, after joining once more 0.830
+  newcomer 4: pairwise mean 0.601, best 0.719 | joins the hub right on 0.719 | members right on 0.859, after joining once more 0.876
+  newcomer 9: pairwise mean 0.591, best 0.677 | joins the hub right on 0.854 | members right on 0.863, after joining once more 0.859
+  newcomer 7: pairwise mean 0.744, best 0.865 | joins the hub right on 0.896 | members right on 0.832, after joining once more 0.851
+part 2, 8 uneven groups, the ceiling: the hub under the true dictionaries
+  newcomer 0: joins the hub of size k right on  1: 0.75  2: 0.83  3: 0.85  5: 0.83  9: 0.85
+  newcomer 4: joins the hub of size k right on  1: 0.66  2: 0.62  3: 0.65  5: 0.70  9: 0.75
+  newcomer 9: joins the hub of size k right on  1: 0.54  2: 0.54  3: 0.67  5: 0.66  9: 0.71
+  newcomer 7: joins the hub of size k right on  1: 0.74  2: 0.78  3: 0.82  5: 0.84  9: 0.83
+part 3, 8 uneven groups, used: the hub from the crowd's voted dictionaries
+  newcomer 0: pairwise mean 0.676, best 0.781 | joins the hub right on 0.771 | members right on 0.664, after joining once more 0.718
+  newcomer 4: pairwise mean 0.509, best 0.656 | joins the hub right on 0.625 | members right on 0.720, after joining once more 0.777
+  newcomer 9: pairwise mean 0.478, best 0.542 | joins the hub right on 0.604 | members right on 0.742, after joining once more 0.771
+  newcomer 7: pairwise mean 0.622, best 0.740 | joins the hub right on 0.781 | members right on 0.703, after joining once more 0.757
+1698 seconds

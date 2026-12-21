@@ -16,6 +16,9 @@ dictionary found without labels.
 | `PREREG_telepathy_v1_vote_2026_12_21.md` | a fifth sealed plan: can the network of models correct its own dictionaries by vote, tell which pairings to trust, and notice a model that holds other words, with no labels |
 | `telepathy_vote.py`, `run_vote.py`, `receipt_vote.json`, `RESULT_telepathy_v1_vote_2026_12_21.md` | its locked code (numpy only), the run and what it says |
 | `made_up_vote.py`, `made_up_vote.txt` | the vote on made-up networks, and a dropped arm: searching again and comparing cannot tell a right dictionary from a wrong one |
+| `PREREG_telepathy_v1_hub_2026_12_21.md` | a sixth sealed plan: is a crowd of models a better interlocutor than any one of them; a new model joins a hub built with no labels by models of other families |
+| `telepathy_hub.py`, `run_hub.py` | its locked code (numpy only); `receipt_hub.json`, `dictionaries_landmarks.npz` and its RESULT are added after the seal |
+| `made_up_hub.py`, `made_up_hub.txt` | the hub on made-up networks: a dropped way of building it, the ceiling under true dictionaries, and the build the plan uses |
 | `made_up_landmarks.py`, `made_up_landmarks.txt` | that search on made-up word sets, including one with no groups, where it fails |
 | `checks_after_run.py`, `checks_after_run.json` | two checks made after the search's run, outside its plan |
 | `PREREG_telepathy_v1_clean_reps_2026_12_21.md` | a second sealed plan, **not yet run**: June's gate on arrays re-extracted without the bare-word template |

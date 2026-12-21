@@ -23,6 +23,7 @@ PREREG_CLEAN = TV1 / "PREREG_telepathy_v1_clean_reps_2026_12_21.md"
 PREREG_SEARCH = TV1 / "PREREG_telepathy_v1_search_2026_12_21.md"
 PREREG_LANDMARKS = TV1 / "PREREG_telepathy_v1_landmarks_2026_12_21.md"
 PREREG_VOTE = TV1 / "PREREG_telepathy_v1_vote_2026_12_21.md"
+PREREG_HUB = TV1 / "PREREG_telepathy_v1_hub_2026_12_21.md"
 
 
 def _load(name: str, path: Path):
@@ -263,6 +264,39 @@ def test_vote_private_orders_round_trip_and_readings():
     assert np.allclose(tvote.decode_subset(msg, prof, pi, keep), want)
 
 
+def test_hub_consensus_routes_and_a_join():
+    _load("telepathy_search", TV1 / "telepathy_search.py")
+    _load("telepathy_landmarks", TV1 / "telepathy_landmarks.py")
+    hub = _load("telepathy_hub", TV1 / "telepathy_hub.py")
+    r = np.random.default_rng(2)
+    n = 96
+    cents = r.standard_normal((8, 40))
+    Z = np.repeat(cents, 12, 0) + 0.6 * r.standard_normal((n, 40))
+
+    def dist(noise):
+        Q, _ = np.linalg.qr(r.standard_normal((40, 40)))
+        X = (Z + noise * r.standard_normal(Z.shape)) @ Q
+        X = X - X.mean(0)
+        X = X / np.linalg.norm(X, axis=1, keepdims=True)
+        return np.sqrt(np.maximum(0, 2 - 2 * X @ X.T)) * (1 - np.eye(n))
+    Ds = {"a": dist(0.2), "b": dist(0.2), "c": dist(0.2)}
+    S = hub.scale(Ds["a"])
+    assert S.sum() / (n * (n - 1)) == pytest.approx(1.0)
+    ident = np.arange(n)
+    orders = {m: r.permutation(n) for m in Ds}                  # a member's own order: position -> true word
+    own = {m: D[o][:, o] for (m, D), o in zip(Ds.items(), orders.values())}
+    joins = {m: orders[m] for m in Ds}                          # true dictionaries into the hub's (true) order
+    C = hub.consensus(own, joins)
+    assert np.allclose(C, sum(hub.scale(D) for D in Ds.values()) / 3)
+    assert np.allclose(hub.consensus(own, joins, leave_out="c"), (hub.scale(Ds["a"]) + hub.scale(Ds["b"])) / 2)
+    rt = hub.route(joins, "a", "b")                             # a's position -> b's position, same word
+    assert np.array_equal(orders["b"][rt], orders["a"])
+    f = hub.join(own["c"], hub.consensus(own, joins, leave_out="c"), [5])
+    assert sorted(f.tolist()) == list(range(n))
+    assert (f == orders["c"]).mean() > 0.8                      # a low-noise newcomer finds the hub
+    assert (hub.join(Ds["a"], hub.scale(Ds["a"]), [6]) == ident).mean() >= 0.99
+
+
 # ------------------------------------------------------------------ the ports are June's apparatus
 
 def test_june_receipt_is_rederived_row_for_row():
@@ -328,7 +362,10 @@ def _locked(prereg: Path) -> dict:
                                                               "run.py"]),
                                           (PREREG_VOTE, ["telepathy_vote.py", "run_vote.py",
                                                          "telepathy_landmarks.py", "run_landmarks.py",
-                                                         "telepathy_search.py", "telepathy_lib.py", "run.py"])])
+                                                         "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_HUB, ["telepathy_hub.py", "run_hub.py", "telepathy_vote.py",
+                                                        "run_vote.py", "telepathy_landmarks.py", "run_landmarks.py",
+                                                        "telepathy_search.py", "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -406,3 +443,23 @@ def test_vote_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
     assert rec["result"]["J"]["search_top1"] == pytest.approx(lm["result"]["J"]["top1"], abs=1e-4)
     assert rec["result"]["A"]["search_top1"] == pytest.approx(lm["result"]["A"]["top1"], abs=1e-4)
     assert rec["result"]["J"]["impostor_pairs"] == 180
+
+
+
+def test_hub_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_hub.json"
+    if not receipt.exists():
+        pytest.skip("the hub's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_HUB.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["result"]["recon"]["ok"] == 1 and rec["result"]["recon"]["rows"] == 110
+    assert rec["locked_sha256"] == _locked(PREREG_HUB)
+    assert rec["result"]["J"]["n_newcomers"] == 10 and rec["result"]["J"]["n_routes"] == 160
+    assert rec["result"]["A"]["n_newcomers"] == 5 and rec["result"]["A"]["n_routes"] == 32
+    lm = json.loads((TV1 / "receipt_landmarks.json").read_text(encoding="utf-8"))
+    assert rec["result"]["J"]["pairwise_top1"] == pytest.approx(lm["result"]["J"]["top1"], abs=1e-4)
+    assert rec["result"]["A"]["pairwise_top1"] == pytest.approx(lm["result"]["A"]["top1"], abs=1e-4)
