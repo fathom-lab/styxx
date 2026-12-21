@@ -1,0 +1,465 @@
+"""papers/mind-instrument/telepathy-v1: the code the sealed study runs, held to what its PREREG says.
+
+Reads committed files only. No model, tokenizer, scipy or torch is needed.
+"""
+from __future__ import annotations
+
+import ast
+import hashlib
+import importlib.util
+import itertools
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+MI = ROOT / "papers" / "mind-instrument"
+TV1 = MI / "telepathy-v1"
+PREREG = TV1 / "PREREG_telepathy_v1_2026_12_21.md"
+PREREG_CLEAN = TV1 / "PREREG_telepathy_v1_clean_reps_2026_12_21.md"
+PREREG_SEARCH = TV1 / "PREREG_telepathy_v1_search_2026_12_21.md"
+PREREG_LANDMARKS = TV1 / "PREREG_telepathy_v1_landmarks_2026_12_21.md"
+PREREG_VOTE = TV1 / "PREREG_telepathy_v1_vote_2026_12_21.md"
+PREREG_HUB = TV1 / "PREREG_telepathy_v1_hub_2026_12_21.md"
+
+
+def _load(name: str, path: Path):
+    if str(TV1) not in sys.path:
+        sys.path.insert(0, str(TV1))
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+lib = _load("telepathy_lib", TV1 / "telepathy_lib.py")
+run = _load("telepathy_v1_run", TV1 / "run.py")
+ext = _load("telepathy_v1_extract", TV1 / "extract_reps_clean.py")
+
+
+def _assigned(tree: ast.Module, name: str):
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == name for t in node.targets):
+            return ast.literal_eval(node.value)
+    raise AssertionError(f"{name} not found")
+
+
+# ------------------------------------------------------------------ the assignment solver
+
+def test_lsa_is_optimal_on_small_matrices():
+    rng = np.random.default_rng(0)
+    for _ in range(300):
+        n = int(rng.integers(1, 7))
+        C = rng.standard_normal((n, n))
+        col = lib.lsa(C)
+        best = min(sum(C[i, p[i]] for i in range(n)) for p in itertools.permutations(range(n)))
+        assert sorted(col.tolist()) == list(range(n))
+        assert abs(sum(C[i, col[i]] for i in range(n)) - best) < 1e-9
+
+
+def test_lsa_matches_scipy_where_scipy_is_installed():
+    lsa_scipy = pytest.importorskip("scipy.optimize").linear_sum_assignment
+    rng = np.random.default_rng(1)
+    for _ in range(20):
+        C = rng.standard_normal((96, 96))
+        assert np.array_equal(lib.lsa(C), lsa_scipy(C)[1])
+
+
+def test_lsa_refuses_what_it_cannot_solve():
+    with pytest.raises(ValueError):
+        lib.lsa(np.zeros((3, 4)))
+    with pytest.raises(ValueError):
+        lib.lsa(np.array([[0.0, np.nan], [1.0, 2.0]]))
+
+
+# ------------------------------------------------------------------ the readings
+
+def test_read_scores_on_a_hand_made_matrix():
+    n = 96
+    S = np.zeros((n, n))
+    S[np.arange(n), np.arange(n)] = 1.0          # every word decoded
+    r = lib.read_scores(S)
+    assert r == {"top1": 1.0, "top5": 1.0, "kind": 1.0, "within_kind": 1.0}
+    # send every word to the first word of the NEXT category, but keep the right word best inside its own
+    S = np.zeros((n, n))
+    S[np.arange(n), np.arange(n)] = 1.0
+    S[np.arange(n), ((np.arange(n) // 12 + 1) % 8) * 12] = 2.0
+    r = lib.read_scores(S)
+    assert r["top1"] == 0.0 and r["kind"] == 0.0 and r["within_kind"] == 1.0 and r["top5"] == 1.0
+    # the right category, the wrong word in it
+    S = np.zeros((n, n))
+    S[np.arange(n), (np.arange(n) // 12) * 12 + (np.arange(n) + 1) % 12] = 1.0
+    r = lib.read_scores(S)
+    assert r["top1"] == 0.0 and r["kind"] == 1.0 and r["within_kind"] == 0.0
+
+
+def test_kind_scramble_keeps_the_category_and_moves_every_word():
+    rng = np.random.default_rng(2)
+    for _ in range(50):
+        tau = lib.kind_scramble(96, rng)
+        assert sorted(tau.tolist()) == list(range(96))
+        assert np.all(tau // 12 == np.arange(96) // 12)
+        assert not np.any(tau == np.arange(96))
+        d = lib.derangement(96, rng)
+        assert sorted(d.tolist()) == list(range(96)) and not np.any(d == np.arange(96))
+
+
+def test_null_p_counts_ties_against_the_result():
+    assert lib.null_p(0.5, [0.1, 0.2, 0.3]) == pytest.approx(1 / 4)
+    assert lib.null_p(0.2, [0.1, 0.2, 0.3]) == pytest.approx(3 / 4)
+    assert lib.null_p(0.0, [0.1, 0.2, 0.3]) == 1.0
+
+
+def test_the_finder_recovers_a_copy_in_a_hidden_order():
+    rng = np.random.default_rng(3)
+    X = np.repeat(rng.standard_normal((8, 30)), 12, 0) + 0.5 * rng.standard_normal((96, 30))
+    X = X - X.mean(0)
+    X = X / np.linalg.norm(X, axis=1, keepdims=True)
+    D = np.sqrt(np.maximum(0, ((X[:, None] - X[None]) ** 2).sum(-1)))
+    perm = rng.permutation(96)
+    pi = lib.translate_v0(D, D[perm][:, perm])
+    assert np.array_equal(perm[pi], np.arange(96))
+    # started at a given dictionary it only refines: the truth is a fixed point of an exact copy
+    pi = lib.translate_v0(D, D[perm][:, perm], init=np.argsort(perm))
+    assert np.array_equal(perm[pi], np.arange(96))
+
+
+def test_network_consensus_on_made_up_models():
+    """Exact copies in hidden orders: pairwise dictionaries are right and the consensus keeps them. With
+    some pairwise dictionaries broken, the consensus restores them from the routes through other models."""
+    rng = np.random.default_rng(5)
+    X = np.repeat(rng.standard_normal((8, 30)), 12, 0) + 0.5 * rng.standard_normal((96, 30))
+    X = X - X.mean(0)
+    X = X / np.linalg.norm(X, axis=1, keepdims=True)
+    D = np.sqrt(np.maximum(0, ((X[:, None] - X[None]) ** 2).sum(-1)))
+    names = list("abcdef")
+    order = {m: rng.permutation(96) for m in names}             # hidden position p holds true word order[m][p]
+    inv = {m: np.argsort(order[m]) for m in names}
+    truth = {(a, b): inv[b][order[a]] for a in names for b in names if a != b}
+    pis = {k: lib.translate_v0(D[order[k[0]]][:, order[k[0]]], D[order[k[1]]][:, order[k[1]]]) for k in truth}
+    assert all(np.array_equal(pis[k], truth[k]) for k in truth)
+    net = lib.net_consensus(pis, names)
+    assert all(np.array_equal(net[k], truth[k]) for k in truth)
+    broken = dict(pis)
+    for k in [("a", "b"), ("b", "a"), ("c", "d")]:
+        broken[k] = lib.derangement(96, rng)[truth[k]]
+    net = lib.net_consensus(broken, names)
+    assert all(np.array_equal(net[k], truth[k]) for k in truth)
+
+
+def test_sign_test():
+    assert lib.sign_test_p(0, 0) == 1.0
+    assert lib.sign_test_p(5, 5) == 1.0
+    assert lib.sign_test_p(27, 13) < 0.05 < lib.sign_test_p(26, 14)
+    assert lib.sign_test_p(10, 0) == pytest.approx(2 / 2 ** 10)
+
+
+def test_search_recovers_a_noisy_copy_that_june_s_finder_does_not():
+    """A made-up pair: one hidden clustered set, two noisy rotations, both in hidden orders."""
+    tsearch = _load("telepathy_search", TV1 / "telepathy_search.py")
+    r = np.random.default_rng(0)
+    Z = np.repeat(r.standard_normal((8, 40)), 12, 0) + 0.6 * r.standard_normal((96, 40))
+    D = []
+    for _ in range(2):
+        Q, _ = np.linalg.qr(r.standard_normal((40, 40)))
+        X = (Z + 0.35 * r.standard_normal(Z.shape)) @ Q
+        X = X - X.mean(0)
+        X = X / np.linalg.norm(X, axis=1, keepdims=True)
+        D.append(np.sqrt(np.maximum(0, ((X[:, None] - X[None]) ** 2).sum(-1))))
+    sa, sb = r.permutation(96), r.permutation(96)
+    DA, DB = D[0][sa][:, sa], D[1][sb][:, sb]
+    truth = np.argsort(sb)[sa]
+    v0 = lib.translate_v0(DA, DB)
+    out = tsearch.search(DA, DB, 0, v0=v0)
+    A, B = tsearch.standardise(DA), tsearch.standardise(DB)
+    assert sorted(out["pi"].tolist()) == list(range(96))
+    assert (v0 == truth).mean() < 0.5 < (out["pi"] == truth).mean()
+    assert out["agreement"] >= out["agreement_v0"]
+    assert out["agreement"] == pytest.approx(tsearch.agreement(A, B, out["pi"]))
+    groups = out["groups_a"]
+    assert sorted(np.bincount(groups).tolist()) == [12] * 8
+
+
+def test_told_nothing_search_on_uneven_made_up_groups():
+    """Groups of uneven sizes, the search told nothing: it must beat June's finder and stay a permutation."""
+    _load("telepathy_search", TV1 / "telepathy_search.py")
+    lmk = _load("telepathy_landmarks", TV1 / "telepathy_landmarks.py")
+    r = np.random.default_rng(0)
+    sizes = [30, 20, 14, 10, 8, 6, 5, 3]
+    cents = r.standard_normal((len(sizes), 40))
+    Z = np.concatenate([cents[i] + 0.6 * r.standard_normal((s, 40)) for i, s in enumerate(sizes)])
+    D = []
+    for _ in range(2):
+        Q, _ = np.linalg.qr(r.standard_normal((40, 40)))
+        X = (Z + 0.35 * r.standard_normal(Z.shape)) @ Q
+        X = X - X.mean(0)
+        X = X / np.linalg.norm(X, axis=1, keepdims=True)
+        D.append(np.sqrt(np.maximum(0, ((X[:, None] - X[None]) ** 2).sum(-1))))
+    sa, sb = r.permutation(96), r.permutation(96)
+    DA, DB = D[0][sa][:, sa], D[1][sb][:, sb]
+    truth = np.argsort(sb)[sa]
+    v0 = lib.translate_v0(DA, DB)
+    out = lmk.search(DA, DB, 0, v0=v0, ks=(6, 8))
+    assert sorted(out["pi"].tolist()) == list(range(96))
+    assert (out["pi"] == truth).mean() > max(0.5, (v0 == truth).mean())
+    assert out["agreement"] >= out["agreement_june"]
+    lab = lmk.kmeans_groups(DA, 8, np.random.default_rng(1))
+    assert sorted(set(lab.tolist())) == list(range(8))
+    M = lmk.group_tables(DA, lab, 8)
+    assert M.shape == (8, 8) and np.allclose(M, M.T)
+
+
+def _vote_network(m=6, n=24, seed=0):
+    """True dictionaries between m made-up models, each in its own private order."""
+    r = np.random.default_rng(seed)
+    names = [f"m{i}" for i in range(m)]
+    orders = {a: r.permutation(n) for a in names}               # orders[a][p]: the true word at position p
+    inv = {a: np.argsort(o) for a, o in orders.items()}
+    P = {(a, b): inv[b][orders[a]] for a in names for b in names if a != b}
+    return names, orders, P
+
+
+def test_vote_keeps_a_consistent_network_and_repairs_one_wrong_dictionary():
+    tvote = _load("telepathy_vote", TV1 / "telepathy_vote.py")
+    names, orders, P = _vote_network()
+    n = 24
+    V = tvote.vote(P, names, n)
+    for k in P:
+        assert np.array_equal(V[k][0], P[k]) and np.all(V[k][1] == 1.0) and V[k][2] == 2 + 2 * 4
+    bad = dict(P)
+    truth = P[("m0", "m1")]
+    wrong = truth.copy()
+    wrong[[0, 1, 2]] = truth[[1, 2, 0]]                         # three anchors paired wrongly, one pair only
+    bad[("m0", "m1")] = wrong
+    V = tvote.vote(bad, names, n)
+    pi, share, _ = V[("m0", "m1")]
+    assert np.array_equal(pi, truth)                            # the network outvotes the pair
+    assert np.all(share[[0, 1, 2]] < 1.0) and np.all(share[3:] == 1.0)
+    one = tvote.vote(bad, names, n, pairs=[("m2", "m3")], hops=lambda a, b: ["m4"])
+    assert list(one) == [("m2", "m3")] and one[("m2", "m3")][2] == 4
+
+
+def test_vote_private_orders_round_trip_and_readings():
+    tvote = _load("telepathy_vote", TV1 / "telepathy_vote.py")
+    r = np.random.default_rng(1)
+    names = ["a", "b", "c"]
+    n = 12
+    P = {(x, y): r.permutation(n) for x in names for y in names if x != y}
+    orders = {m: r.permutation(n) for m in names}
+    H = tvote.hide(P, orders)
+    for (x, y), pi in H.items():
+        assert np.array_equal(tvote.unhide(pi, x, y, orders), P[(x, y)])
+    assert tvote.auc([3, 4], [1, 2]) == 1.0 and tvote.auc([1, 2], [1, 2]) == 0.5
+    assert tvote.spearman([1, 2, 3, 4], [10, 20, 30, 40]) == pytest.approx(1.0)
+    assert tvote.spearman([1, 2, 3, 4], [4, 3, 2, 1]) == pytest.approx(-1.0)
+    msg, prof = r.standard_normal((5, n)), r.standard_normal((5, n))
+    keep = np.zeros(n, dtype=bool)
+    keep[:6] = True
+    pi = r.permutation(n)
+    want = lib.decode_scores(msg[:, :6], prof[:, pi[:6]], np.arange(6))
+    assert np.allclose(tvote.decode_subset(msg, prof, pi, keep), want)
+
+
+def test_hub_consensus_routes_and_a_join():
+    _load("telepathy_search", TV1 / "telepathy_search.py")
+    _load("telepathy_landmarks", TV1 / "telepathy_landmarks.py")
+    hub = _load("telepathy_hub", TV1 / "telepathy_hub.py")
+    r = np.random.default_rng(2)
+    n = 96
+    cents = r.standard_normal((8, 40))
+    Z = np.repeat(cents, 12, 0) + 0.6 * r.standard_normal((n, 40))
+
+    def dist(noise):
+        Q, _ = np.linalg.qr(r.standard_normal((40, 40)))
+        X = (Z + noise * r.standard_normal(Z.shape)) @ Q
+        X = X - X.mean(0)
+        X = X / np.linalg.norm(X, axis=1, keepdims=True)
+        return np.sqrt(np.maximum(0, 2 - 2 * X @ X.T)) * (1 - np.eye(n))
+    Ds = {"a": dist(0.2), "b": dist(0.2), "c": dist(0.2)}
+    S = hub.scale(Ds["a"])
+    assert S.sum() / (n * (n - 1)) == pytest.approx(1.0)
+    ident = np.arange(n)
+    orders = {m: r.permutation(n) for m in Ds}                  # a member's own order: position -> true word
+    own = {m: D[o][:, o] for (m, D), o in zip(Ds.items(), orders.values())}
+    joins = {m: orders[m] for m in Ds}                          # true dictionaries into the hub's (true) order
+    C = hub.consensus(own, joins)
+    assert np.allclose(C, sum(hub.scale(D) for D in Ds.values()) / 3)
+    assert np.allclose(hub.consensus(own, joins, leave_out="c"), (hub.scale(Ds["a"]) + hub.scale(Ds["b"])) / 2)
+    rt = hub.route(joins, "a", "b")                             # a's position -> b's position, same word
+    assert np.array_equal(orders["b"][rt], orders["a"])
+    f = hub.join(own["c"], hub.consensus(own, joins, leave_out="c"), [5])
+    assert sorted(f.tolist()) == list(range(n))
+    assert (f == orders["c"]).mean() > 0.8                      # a low-noise newcomer finds the hub
+    assert (hub.join(Ds["a"], hub.scale(Ds["a"]), [6]) == ident).mean() >= 0.99
+
+
+# ------------------------------------------------------------------ the ports are June's apparatus
+
+def test_june_receipt_is_rederived_row_for_row():
+    """G_recon of the PREREG: all 90 rows of telepathy_v0_result.json from the committed arrays."""
+    z = np.load(MI / "telepathy_reps.npz")
+    pre = {m: lib.profiles(z[m]) for m in run.MINDS}
+    rec = run.reconcile(pre, run.v0_dictionaries(pre))
+    assert rec["rows"] == 90 and rec["rows_equal"] == 90 and rec["ok"] == 1, rec["differing_rows"]
+
+
+def test_copied_lists_match_their_sources():
+    v0 = ast.parse((MI / "run_telepathy_v0.py").read_text(encoding="utf-8"))
+    gav = ast.parse((MI / "run_gavagai_v0.py").read_text(encoding="utf-8"))
+    probes = _assigned(v0, "_PROBES")
+    minds = _assigned(v0, "MINDS")
+    assert [w for ws in probes.values() for w in ws] == ext.PROBES
+    assert list(probes) == run.PROBE_KINDS
+    assert all(len(ws) == 12 for ws in probes.values())
+    assert [tuple(m) for m in minds] == ext.MINDS
+    assert [m[0] for m in minds] == run.MINDS
+    assert _assigned(gav, "FAMILY") == run.FAMILY
+    sys.path.insert(0, str(ROOT))
+    from styxx import mind
+    assert list(mind.TEMPLATES) == ext.TEMPLATES and ext.TEMPLATES[0] == "{w}"
+    assert mind.BATTERY[:len(ext.BATTERY)] == ext.BATTERY
+    cats = mind.BATTERY_CATEGORY
+    assert len(mind.BATTERY) == 96 and all(len(set(cats[i:i + 12])) == 1 for i in range(0, 96, 12))
+    assert ext.words() == list(mind.BATTERY) + ext.PROBES
+
+
+# ------------------------------------------------------------------ the extractor's array functions
+
+def test_combine_and_control_on_made_up_states():
+    rng = np.random.default_rng(4)
+    states = rng.standard_normal((192, 8, 16)).astype(np.float32)
+    states /= np.linalg.norm(states, axis=2, keepdims=True)
+    reps8, reps7 = ext.combine(states)
+    assert np.allclose(reps8, states.mean(1)) and np.allclose(reps7, states[:, 1:].mean(1))
+    assert ext.control(reps8, reps8.copy())["ok"] is True
+    c = ext.control(reps8, rng.standard_normal(reps8.shape))
+    assert c["ok"] is False and c["rows_below_bar"] > 0
+    with pytest.raises(ValueError):
+        ext.combine(states[:, :7])
+
+
+# ------------------------------------------------------------------ the seal and the receipt
+
+def _locked(prereg: Path) -> dict:
+    out = {}
+    for line in prereg.read_text(encoding="utf-8").splitlines():
+        if line.startswith("- `") and line.rstrip().endswith("`") and line.count("`") == 4:
+            _, name, _, sha, _ = line.split("`")
+            out[name] = sha
+    return out
+
+
+@pytest.mark.parametrize("prereg,files", [(PREREG, ["telepathy_lib.py", "run.py"]),
+                                          (PREREG_CLEAN, ["extract_reps_clean.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_SEARCH, ["telepathy_search.py", "run_search.py",
+                                                           "telepathy_lib.py", "run.py"]),
+                                          (PREREG_LANDMARKS, ["telepathy_landmarks.py", "run_landmarks.py",
+                                                              "telepathy_search.py", "telepathy_lib.py",
+                                                              "run.py"]),
+                                          (PREREG_VOTE, ["telepathy_vote.py", "run_vote.py",
+                                                         "telepathy_landmarks.py", "run_landmarks.py",
+                                                         "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_HUB, ["telepathy_hub.py", "run_hub.py", "telepathy_vote.py",
+                                                        "run_vote.py", "telepathy_landmarks.py", "run_landmarks.py",
+                                                        "telepathy_search.py", "telepathy_lib.py", "run.py"])])
+def test_locked_files_are_the_sealed_bytes(prereg, files):
+    locked = _locked(prereg)
+    assert sorted(locked) == sorted(files)
+    for name in files:
+        data = (TV1 / name).read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(data).hexdigest() == locked[name], name
+
+
+def test_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt.json"
+    if not receipt.exists():
+        pytest.skip("the sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["result"]["recon"]["ok"] == 1 and rec["result"]["pipe"]["ok"] == 1
+    assert rec["lib_sha256"] == _locked(PREREG)["telepathy_lib.py"]
+    assert rec["runner_sha256"] == _locked(PREREG)["run.py"]
+    assert rec["reps"]["sha256"] == hashlib.sha256((MI / "telepathy_reps.npz").read_bytes()).hexdigest()
+    assert len(rec["result"]["pairs"]) == 90 and rec["result"]["I1"]["n_pairs"] == 80
+
+
+def test_search_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_search.json"
+    if not receipt.exists():
+        pytest.skip("the search's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_SEARCH.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["result"]["recon"]["ok"] == 1 and rec["result"]["pipe"]["ok"] == 1
+    assert rec["locked_sha256"] == _locked(PREREG_SEARCH)
+    v0 = json.loads((TV1 / "receipt.json").read_text(encoding="utf-8"))
+    assert rec["result"]["S"]["v0_top1"] == pytest.approx(v0["result"]["T1"]["top1"], abs=1e-4)
+    assert len(rec["result"]["pairs"]) == 90 and rec["result"]["S"]["n_pairs"] == 80
+
+
+def test_landmarks_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_landmarks.json"
+    if not receipt.exists():
+        pytest.skip("the told-nothing search's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_LANDMARKS.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["result"]["recon"]["ok"] == 1 and rec["result"]["pipe"]["ok"] == 1
+    assert rec["locked_sha256"] == _locked(PREREG_LANDMARKS)
+    assert rec["result"]["J"]["n_pairs"] == 80 and rec["result"]["A"]["n_pairs"] == 16
+    assert rec["result"]["A"]["n_anchors"] == 392 and rec["result"]["A"]["n_probes"] == 70
+    v0 = json.loads((TV1 / "receipt.json").read_text(encoding="utf-8"))
+    assert rec["result"]["J"]["june_top1"] == pytest.approx(v0["result"]["T1"]["top1"], abs=1e-4)
+
+
+def test_vote_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_vote.json"
+    if not receipt.exists():
+        pytest.skip("the network vote's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_VOTE.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["result"]["recon"]["ok"] == 1 and rec["result"]["recon"]["rows"] == 110
+    assert rec["locked_sha256"] == _locked(PREREG_VOTE)
+    assert rec["result"]["J"]["n_pairs"] == 80 and rec["result"]["A"]["n_pairs"] == 16
+    lm = json.loads((TV1 / "receipt_landmarks.json").read_text(encoding="utf-8"))
+    assert rec["result"]["J"]["search_top1"] == pytest.approx(lm["result"]["J"]["top1"], abs=1e-4)
+    assert rec["result"]["A"]["search_top1"] == pytest.approx(lm["result"]["A"]["top1"], abs=1e-4)
+    assert rec["result"]["J"]["impostor_pairs"] == 180
+
+
+
+def test_hub_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_hub.json"
+    if not receipt.exists():
+        pytest.skip("the hub's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_HUB.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["result"]["recon"]["ok"] == 1 and rec["result"]["recon"]["rows"] == 110
+    assert rec["locked_sha256"] == _locked(PREREG_HUB)
+    assert rec["result"]["J"]["n_newcomers"] == 10 and rec["result"]["J"]["n_routes"] == 160
+    assert rec["result"]["A"]["n_newcomers"] == 5 and rec["result"]["A"]["n_routes"] == 32
+    lm = json.loads((TV1 / "receipt_landmarks.json").read_text(encoding="utf-8"))
+    assert rec["result"]["J"]["pairwise_top1"] == pytest.approx(lm["result"]["J"]["top1"], abs=1e-4)
+    assert rec["result"]["A"]["pairwise_top1"] == pytest.approx(lm["result"]["A"]["top1"], abs=1e-4)
