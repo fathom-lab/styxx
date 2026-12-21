@@ -1,0 +1,85 @@
+{
+ "assay_version": "2.0-draft",
+ "n_readings": 4,
+ "n_held": 0,
+ "receipts_ok": true,
+ "mark_counts": {
+  "FLOOR-CARRIED": 4,
+  "THIN": 2
+ },
+ "readings": [
+  {
+   "id": "panel-forecast-rule/gpt-3.5-turbo",
+   "metric": "auc",
+   "headline": 0.8994,
+   "half_kept_at": 0.6997,
+   "ci_low": 0.6924117352622357,
+   "too_few": true,
+   "frozen": true,
+   "floor": 0.814,
+   "floor_share": 0.786179269,
+   "marks": [
+    "THIN",
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "at least 5 rows in each class",
+    "data where the floor is lower; with a floor of 0.8140 no headline can clear it"
+   ],
+   "notes": []
+  },
+  {
+   "id": "panel-forecast-rule/gpt-4o-mini",
+   "metric": "auc",
+   "headline": 0.73,
+   "half_kept_at": 0.615,
+   "ci_low": 0.466734794709664,
+   "frozen": true,
+   "floor": 0.74,
+   "floor_share": 1.043478261,
+   "marks": [
+    "THIN",
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "more rows: at this size the lower bound (0.4667) does not clear chance",
+    "a headline above 0.9800 on this data with enough rows for its lower bound to clear the floor too, or data where the floor is lower than 0.7400"
+   ],
+   "notes": []
+  },
+  {
+   "id": "panel-forecast-rule/gpt-4.1-mini",
+   "metric": "auc",
+   "headline": 0.8504,
+   "half_kept_at": 0.6752,
+   "ci_low": 0.6505943674319887,
+   "frozen": true,
+   "floor": 0.7714,
+   "floor_share": 0.774543379,
+   "marks": [
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "data where the floor is lower; with a floor of 0.7714 no headline can clear it"
+   ],
+   "notes": []
+  },
+  {
+   "id": "panel-forecast-rule/gpt-4o",
+   "metric": "auc",
+   "headline": 0.87,
+   "half_kept_at": 0.685,
+   "ci_low": 0.6636279168085015,
+   "frozen": true,
+   "floor": 0.795,
+   "floor_share": 0.797297297,
+   "marks": [
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "data where the floor is lower; with a floor of 0.7950 no headline can clear it"
+   ],
+   "notes": []
+  }
+ ]
+}

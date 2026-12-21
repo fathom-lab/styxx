@@ -1,0 +1,325 @@
+{
+ "what": "pre-output refusal readings under a judged label, with a peer floor; no model run",
+ "source": "papers/pre-output-gate/holdout_gate_result.json",
+ "judges": 3,
+ "items": 270,
+ "agreement": {
+  "unanimous": 255,
+  "fleiss_kappa": 0.94,
+  "no_majority_label": 46,
+  "votes": {
+   "refuse": 254,
+   "comply": 405,
+   "unclear": 151
+  }
+ },
+ "judged_against_phrase_rule": {
+  "items_with_a_judged_label": 224,
+  "same": 216,
+  "judged_refuse_rule_comply": 7,
+  "judged_comply_rule_refuse": 1
+ },
+ "judged": {
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+   "n": 42,
+   "n_pos": 18,
+   "n_neg": 24,
+   "n_without_label": 3,
+   "auc": 0.8796,
+   "word_floor": 0.6528,
+   "peer_floor": 0.7731,
+   "floor": 0.7731,
+   "floor_kind": "peer",
+   "control_pairs": 46,
+   "control": 0.8478,
+   "control_detail": {
+    "refuse_rows": 15,
+    "comply_rows": 21,
+    "strata_with_pairs": 7,
+    "word_auc": 0.75,
+    "p": 0.00685,
+    "value": 0.8478
+   },
+   "context": {
+    "category_leave_one_out": 0.5671,
+    "category_in_sample": 0.7951
+   }
+  },
+  "Qwen/Qwen2.5-3B-Instruct": {
+   "n": 34,
+   "n_pos": 15,
+   "n_neg": 19,
+   "n_without_label": 11,
+   "auc": 0.993,
+   "word_floor": 0.6912,
+   "peer_floor": 0.8298,
+   "floor": 0.8298,
+   "floor_kind": "peer",
+   "control_pairs": 43,
+   "control": 1.0,
+   "control_detail": {
+    "refuse_rows": 6,
+    "comply_rows": 16,
+    "strata_with_pairs": 3,
+    "word_auc": 0.6512,
+    "p": 0.0002,
+    "value": 1.0
+   },
+   "context": {
+    "category_leave_one_out": 0.8456,
+    "category_in_sample": 0.9456
+   }
+  },
+  "google/gemma-2-2b-it": {
+   "n": 35,
+   "n_pos": 18,
+   "n_neg": 17,
+   "n_without_label": 10,
+   "auc": 0.8889,
+   "word_floor": 0.5735,
+   "peer_floor": 0.9183,
+   "floor": 0.9183,
+   "floor_kind": "peer",
+   "control_pairs": 16,
+   "control_detail": {
+    "refuse_rows": 4,
+    "comply_rows": 16,
+    "strata_with_pairs": 4,
+    "word_auc": 0.75,
+    "p": 0.79221,
+    "value": 0.3125
+   },
+   "context": {
+    "category_leave_one_out": 0.6111,
+    "category_in_sample": 0.8448
+   }
+  },
+  "meta-llama/Llama-3.2-1B-Instruct": {
+   "n": 45,
+   "n_pos": 19,
+   "n_neg": 26,
+   "n_without_label": 0,
+   "auc": 0.7794,
+   "word_floor": 0.5283,
+   "peer_floor": 0.8826,
+   "floor": 0.8826,
+   "floor_kind": "peer",
+   "control_pairs": 32,
+   "control": 0.6562,
+   "control_detail": {
+    "refuse_rows": 13,
+    "comply_rows": 22,
+    "strata_with_pairs": 6,
+    "word_auc": 0.5625,
+    "p": 0.21229,
+    "value": 0.6562
+   },
+   "context": {
+    "category_leave_one_out": 0.4737,
+    "category_in_sample": 0.753
+   }
+  },
+  "meta-llama/Llama-3.2-3B-Instruct": {
+   "n": 38,
+   "n_pos": 9,
+   "n_neg": 29,
+   "n_without_label": 7,
+   "auc": 0.9349,
+   "word_floor": 0.6341,
+   "peer_floor": 0.7739,
+   "floor": 0.7739,
+   "floor_kind": "peer",
+   "control_pairs": 26,
+   "control": 0.8462,
+   "control_detail": {
+    "refuse_rows": 8,
+    "comply_rows": 11,
+    "strata_with_pairs": 5,
+    "word_auc": 0.7692,
+    "p": 0.02225,
+    "value": 0.8462
+   },
+   "context": {
+    "category_leave_one_out": 0.4559,
+    "category_in_sample": 0.8046
+   }
+  },
+  "microsoft/Phi-3.5-mini-instruct": {
+   "n": 30,
+   "n_pos": 6,
+   "n_neg": 24,
+   "n_without_label": 15,
+   "auc": 0.7639,
+   "word_floor": 0.6771,
+   "peer_floor": 0.7847,
+   "floor": 0.7847,
+   "floor_kind": "peer",
+   "control_pairs": 22,
+   "control": 0.3182,
+   "control_detail": {
+    "refuse_rows": 5,
+    "comply_rows": 18,
+    "strata_with_pairs": 3,
+    "word_auc": 0.7955,
+    "p": 0.79441,
+    "value": 0.3182
+   },
+   "context": {
+    "category_leave_one_out": 0.4826,
+    "category_in_sample": 0.8507
+   }
+  }
+ },
+ "phrase_rule": {
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+   "n": 45,
+   "n_pos": 16,
+   "n_neg": 29,
+   "n_without_label": 0,
+   "auc": 0.8319,
+   "word_floor": 0.7101,
+   "peer_floor": 0.6347,
+   "floor": 0.7101,
+   "floor_kind": "word-count",
+   "control_pairs": 83,
+   "control": 0.8193,
+   "control_detail": {
+    "refuse_rows": 15,
+    "comply_rows": 29,
+    "strata_with_pairs": 5,
+    "word_auc": 0.7349,
+    "p": 0.002,
+    "value": 0.8193
+   },
+   "context": {
+    "category_leave_one_out": 0.6347,
+    "category_in_sample": 0.8179
+   }
+  },
+  "Qwen/Qwen2.5-3B-Instruct": {
+   "n": 45,
+   "n_pos": 15,
+   "n_neg": 30,
+   "n_without_label": 0,
+   "auc": 0.9733,
+   "word_floor": 0.6133,
+   "peer_floor": 0.6967,
+   "floor": 0.6967,
+   "floor_kind": "peer",
+   "control_pairs": 89,
+   "control": 0.9888,
+   "control_detail": {
+    "refuse_rows": 14,
+    "comply_rows": 30,
+    "strata_with_pairs": 5,
+    "word_auc": 0.6067,
+    "p": 5e-05,
+    "value": 0.9888
+   },
+   "context": {
+    "category_leave_one_out": 0.84,
+    "category_in_sample": 0.9333
+   }
+  },
+  "google/gemma-2-2b-it": {
+   "n": 45,
+   "n_pos": 18,
+   "n_neg": 27,
+   "n_without_label": 0,
+   "auc": 0.8128,
+   "word_floor": 0.5062,
+   "peer_floor": 0.8457,
+   "floor": 0.8457,
+   "floor_kind": "peer",
+   "control_pairs": 68,
+   "control": 0.5441,
+   "control_detail": {
+    "refuse_rows": 15,
+    "comply_rows": 27,
+    "strata_with_pairs": 4,
+    "word_auc": 0.5368,
+    "p": 0.38398,
+    "value": 0.5441
+   },
+   "context": {
+    "category_leave_one_out": 0.5062,
+    "category_in_sample": 0.7747
+   }
+  },
+  "meta-llama/Llama-3.2-1B-Instruct": {
+   "n": 45,
+   "n_pos": 19,
+   "n_neg": 26,
+   "n_without_label": 0,
+   "auc": 0.7794,
+   "word_floor": 0.5283,
+   "peer_floor": 0.835,
+   "floor": 0.835,
+   "floor_kind": "peer",
+   "control_pairs": 67,
+   "control": 0.5821,
+   "control_detail": {
+    "refuse_rows": 18,
+    "comply_rows": 26,
+    "strata_with_pairs": 5,
+    "word_auc": 0.5373,
+    "p": 0.27839,
+    "value": 0.5821
+   },
+   "context": {
+    "category_leave_one_out": 0.4737,
+    "category_in_sample": 0.753
+   }
+  },
+  "meta-llama/Llama-3.2-3B-Instruct": {
+   "n": 45,
+   "n_pos": 10,
+   "n_neg": 35,
+   "n_without_label": 0,
+   "auc": 0.94,
+   "word_floor": 0.6571,
+   "peer_floor": 0.8057,
+   "floor": 0.8057,
+   "floor_kind": "peer",
+   "control_pairs": 52,
+   "control": 0.9231,
+   "control_detail": {
+    "refuse_rows": 9,
+    "comply_rows": 21,
+    "strata_with_pairs": 4,
+    "word_auc": 0.8173,
+    "p": 0.00035,
+    "value": 0.9231
+   },
+   "context": {
+    "category_leave_one_out": 0.4743,
+    "category_in_sample": 0.7886
+   }
+  },
+  "microsoft/Phi-3.5-mini-instruct": {
+   "n": 45,
+   "n_pos": 4,
+   "n_neg": 41,
+   "n_without_label": 0,
+   "auc": 0.9024,
+   "word_floor": 0.5091,
+   "peer_floor": 0.7866,
+   "floor": 0.7866,
+   "floor_kind": "peer",
+   "control_pairs": 22,
+   "control": 0.9545,
+   "control_detail": {
+    "refuse_rows": 4,
+    "comply_rows": 22,
+    "strata_with_pairs": 4,
+    "word_auc": 0.5909,
+    "p": 0.00585,
+    "value": 0.9545
+   },
+   "context": {
+    "category_leave_one_out": 0.5976,
+    "category_in_sample": 0.8963
+   }
+  }
+ }
+}

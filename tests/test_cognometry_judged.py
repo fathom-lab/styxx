@@ -84,7 +84,7 @@ def test_the_committed_result_regenerates_from_the_committed_judgements(tmp_path
         json.loads((HERE / "judged_refusal_result.json").read_text(encoding="utf-8"))
 
 
-@pytest.mark.parametrize("name", ["judged", "rule_peer"])
+@pytest.mark.parametrize("name", ["judged", "rule_peer", "blind_judged", "panel", "panel_rule"])
 def test_the_judged_atlases_replay_to_their_committed_marks(name):
     import json
     from styxx import assay as A
@@ -107,3 +107,17 @@ def test_unit_ranks_and_the_panel_rule():
     assert P.share({"a": {"p": 1}, "b": {"p": None}, "c": {"p": 0}}, ["a", "b", "c"], "p") == 0.5
     assert P.auc_or_none([0.9, None, 0.1], [1, 1, 0]) == 1.0
     assert P.auc_or_none([0.9, 0.1], [1, 1]) is None
+
+
+@pytest.mark.skipif(not (HERE / "panel_forecast_result.json").is_file(),
+                    reason="the panel-forecast result is not in this tree")
+def test_the_panel_result_regenerates_from_the_committed_judgements(tmp_path, monkeypatch, capsys):
+    import json
+    import shutil
+    P = pytest.importorskip("analyze_panel_forecast")
+    shutil.copytree(HERE / "judged", tmp_path / "judged")
+    monkeypatch.setattr(P, "HERE", tmp_path)
+    assert P.main() == 0
+    capsys.readouterr()
+    assert json.loads((tmp_path / "panel_forecast_result.json").read_text(encoding="utf-8")) == \
+        json.loads((HERE / "panel_forecast_result.json").read_text(encoding="utf-8"))
