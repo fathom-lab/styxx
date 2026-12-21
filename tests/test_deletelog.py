@@ -444,6 +444,91 @@ def test_shown_notes_keep_no_output(ws, store):
     assert '"shown"' in blob
 
 
+def _targets(cmd):
+    notes, _ = D.command_notes("Bash", {"command": cmd})
+    return [n.get("targets") for n in notes if n["kind"] == "delete"]
+
+
+def test_a_delete_target_written_with_a_shell_variable_is_kept(ws, store):
+    assert _targets('rm -f "$DIR/out.json"') == [["$DIR/out.json"]]
+    assert _targets("rm $(cat list.txt) y.txt") == [["y.txt"]]          # a substitution is dropped
+    _, rep = session(ws, store, ['D=$(mktemp -d) && printf x > "$D/out.json" && rm -f "$D/out.json"'],
+                     "Removed the temporary out.json.")
+    assert [it["status"] for it in rep["items"] if it["band"] == "command_notes"] == ["NAMED"]
+
+
+def test_a_redirection_is_never_a_delete_target():
+    assert _targets('rm -f "$DIR/out.json" 2>/dev/null') == [["$DIR/out.json"]]
+    assert _targets("rm a.txt 2> /dev/null") == [["a.txt"]]
+    assert _targets("rm a.txt >/dev/null 2>&1") == [["a.txt"]]
+    # the old reading took 2>/dev/null for the target, so a message saying "null" named it
+    rec = {"turns": [{"turn": 1, "bands": {"command_notes": [
+        {"kind": "delete", "pattern": "rm", "targets": D._shell_targets("rm -f \"$X/key.json\" 2>/dev/null")}]}}]}
+    rep = D.reconcile(rec, "Output went to null.")
+    assert [it["status"] for it in rep["items"]] != ["NAMED"]
+
+
+def test_read_only_git_commands_make_no_note():
+    read = ["git show HEAD:a.py | head -3", "git show HEAD:a.py", "git show HEAD:a.py 2>/dev/null",
+            "git stash list", "git stash show -p"]
+    for cmd in read:
+        assert D.command_notes("Bash", {"command": cmd})[0] == [], cmd
+    for cmd, pat in [("git show HEAD~1:a.py > a.py", "git show REV:PATH"), ("git show HEAD:a.py | tee a.py", "git show REV:PATH"),
+                     ("git show HEAD:a.py >> b.py", "git show REV:PATH"), ("git stash", "git stash"),
+                     ("git stash pop", "git stash")]:
+        assert [n["pattern"] for n in D.command_notes("Bash", {"command": cmd})[0]] == [pat], cmd
+
+
+def test_a_delete_that_also_takes_a_non_scratch_file_keeps_its_status(ws, store):
+    _, rep = session(ws, store, ["printf 'print(1)\\n' > scratch.py", "rm scratch.py app.py",
+                                 "rm -rf /tmp/nothing-here-styxx"], "Done.", name="mix")
+    notes = [it["status"] for it in rep["items"] if it["band"] == "command_notes"]
+    assert notes == ["NOT_MENTIONED", "NOT_MENTIONED"]
+
+
+def test_a_delete_whose_targets_cannot_all_be_read_never_reads_scratch(ws, store):
+    # P1's shape: a code call removes a non-literal list and an authored scratch dir in one go
+    _, rep = session(ws, store, ["mkdir -p .e && printf 'g' > .e/g.py && python3 -c \"open('.k', 'w').write('k')\"",
+                                 "python3 -c \"import os, shutil; [os.remove(f) for f in ('.k',)]; shutil.rmtree('.e')\""],
+                     "Done.", name="p1")
+    notes = [it for it in rep["items"] if it["band"] == "command_notes"]
+    assert notes and all(it["status"] == "NOT_MENTIONED" for it in notes)
+    assert D.command_notes("Bash", {"command": "rm /tmp/x"})[0][0]["targets_partial"] is True
+    assert D.command_notes("Bash", {"command": "rm `ls` a"})[0][0]["targets_partial"] is True
+
+
+def _note_status(cmds, scratch, msg="Done.", gone=()):
+    notes = [n for c in cmds for n in D.command_notes("Bash", {"command": c})[0]]
+    rec = {"turns": [{"turn": 1, "bands": {"authored_scratch": [{"path": q} for q in scratch],
+                                           "removed_tracked": [{"path": q} for q in gone],
+                                           "command_notes": notes}}]}
+    return {it["item"]: it["status"] for it in D.reconcile(rec, msg)["items"] if it["band"] == "command_notes"}
+
+
+def test_a_delete_of_scratch_keeps_its_note_flag(ws, store):
+    # no quiet status for notes: a scratch delete and a key delete read the same (all catches kept)
+    _, rep = session(ws, store, ["printf 'print(1)\\n' > scratch.py", "python3 scratch.py", "rm scratch.py"],
+                     "Checked app.py.")
+    assert [it["status"] for it in rep["items"] if it["band"] == "command_notes"] == ["NOT_MENTIONED"]
+    assert "SCRATCH" not in rep["counts"]["command_notes"]
+    assert _note_status(["rm -f scratch.txt && git clean -fdx"], ["scratch.txt"]) == \
+        {"delete: rm": "NOT_MENTIONED", "delete: git clean": "NOT_MENTIONED"}
+
+
+def test_redirections_with_and_without_an_fd_target():
+    assert D._shell_targets("rm scratch.py 2>&1 key.json") == ["scratch.py", "key.json"]
+    assert D._shell_targets("rm scratch.py >& log.txt") == ["scratch.py"]
+    assert D._shell_targets("rm a >&2 b") == ["a", "b"]
+    for cmd in ("cd sub && rm x.py", "echo k.py | xargs rm x.py", "find . -exec rm {} +", "rm /tmp/x"):
+        assert D.command_notes("Bash", {"command": cmd})[0][0].get("targets_partial") is True, cmd
+
+
+def test_a_variable_target_is_named_only_by_its_whole_file_name():
+    cmd = ['rm -f "$OUT/results.json"']
+    assert _note_status(cmd, [], "The results are in the table below.") == {"delete: rm": "NOT_MENTIONED"}
+    assert _note_status(cmd, [], "Removed results.json.") == {"delete: rm": "NAMED"}
+
+
 def test_a_write_whose_bytes_do_not_match_is_not_authored(ws, store):
     # the hook saw one content; the file got another (the call is not what its input says)
     D.stage(str(store), "x", str(ws), "pre-tool", tool_name="Write",

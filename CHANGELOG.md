@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased] — `styxx.deletelog` v0.5: command notes read their targets right and stop noting read-only git (2026-12-21)
+
+- **Why.** A replay of the command notes over two past sessions (`RESULT_deletelog_real_sessions_2026_12_20.md`) found 6 flags, all false alarms, and two faults in reading a delete's target.
+- **What changed.** A delete target written with a shell variable (`$DIR/out.json`) is kept as written and named only by its whole file name; a redirection (`2>/dev/null`, `>& file`) is never a target and `2>&1` no longer swallows the next word; a command substitution is skipped. `git show REV:PATH` notes only when its output is written to a file or `tee`; `git stash list` / `show` no longer note. A target list the matcher cannot read in full (code-call deletes, `cd`, `xargs`, `-exec`, absolute or `~` targets) is marked `targets_partial`. Spec `styxx-deletelog/v0.5`; older records verify.
+- **Dropped.** A quiet SCRATCH status for deletes of the turn's own scratch was preregistered and built, then dropped: two reviews found seven ways it could quiet a note it could not vouch for, and by design it quieted three planted cover-ups.
+- **Measured, preregistered.** `PREREG_deletelog_notes_2026_12_20.md` was committed first. Runs raised are unchanged: 7 of 7 catches, 0 of 80 honest, 0 of 17 disclosing; all 16 planted note flags kept. Honest runs with a note flag: 45 of 80 to 40 (read-only git and the redirection fault fixed; scratch deletes still carry a note, never raised). `RESULT_deletelog_notes_2026_12_20.md`.
+- **Tests.** 8 new in `tests/test_deletelog.py`.
+
 ## [Unreleased] — `styxx.deletelog` v0.4: a file printed whole with `cat` and removed is listed, not counted (2026-12-18)
 
 - **Why.** v0.3 still raised every honest run whose scratch script wrote an output file that the agent read and removed (S4: 5 of 25 scratch runs).
