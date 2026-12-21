@@ -17,6 +17,11 @@ nothing else in the command writes:
 Since v0.4, the optional `post-tool.py` (PostToolUse) also lists, not counts, a file printed whole
 with `cat PATH` and then removed, wherever its bytes came from:
 `papers/closed-model-frontier/RESULT_deletelog_shown_2026_12_18.md`.
+Since v0.5, its command notes read a delete's targets right (shell variables kept, redirections
+never a target) and stay silent on read-only git commands:
+`papers/closed-model-frontier/RESULT_deletelog_notes_2026_12_20.md`. The spec file describes v0.1;
+each later RESULT names what its version changed. Where it all stands, in one page:
+`papers/closed-model-frontier/DELETELOG_STATUS.md`.
 Code: `styxx/deletelog.py`.
 
 ## What the pair does
