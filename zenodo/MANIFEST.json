@@ -2,8 +2,8 @@
   "schema": "fathom/zenodo-manifest/v1",
   "generated": "2026-09-01",
   "generated_from_commit": "0f9b9e3ff96c15839bff39ab4bbf06bca0aa6619",
-  "updated": "2026-10-23",
-  "updated_in": "150121ea (#166: the 7.48.0 software version), the 2026-09-29 audit corrections (line references re-pointed; D1 note; the 23042251 notes), #198 (the 7.48.1 software version, 10.5281/zenodo.23200977), #204 (the 7.49.0 software version, 10.5281/zenodo.23221755), and branch release/7.50.0-followups (the 7.50.0 software version, 10.5281/zenodo.23594959)",
+  "updated": "2026-12-21",
+  "updated_in": "150121ea (#166: the 7.48.0 software version), the 2026-09-29 audit corrections (line references re-pointed; D1 note; the 23042251 notes), #198 (the 7.48.1 software version, 10.5281/zenodo.23200977), #204 (the 7.49.0 software version, 10.5281/zenodo.23221755), branch release/7.50.0-followups (the 7.50.0 software version, 10.5281/zenodo.23594959), and branch claude/project-thread-qbu4it (the 2026-12-21 back-pointer on the spec 1.0 repo copy, recorded as DIVERGED)",
   "what_this_is": "One entry per Zenodo deposit this repository cites. It exists because the deposits live outside the release path: nothing in this repo fails when a deposited file is later edited here, so the repo and the permanent record drift apart silently. tests/test_zenodo_manifest.py is the mechanism that was missing.",
   "what_this_is_not": "This manifest was built entirely from inside the repository. No Zenodo API call was made and no deposit page was fetched. Every statement about what a remote record CONTAINS is either (a) quoted from a deposit receipt this repo committed at deposit time, or (b) marked UNCHECKABLE. Where a receipt exists it is named in `evidence`. Absence of a receipt is not evidence that a deposit is wrong; it means we cannot check it from here.",
   "hashing_note": "Two hashes are recorded per text file. `sha256_local_bytes` is the sha256 of the bytes in THIS checkout; on Windows with core.autocrlf=true those bytes are CRLF, and the same file checked out on Linux CI is LF, so that hash is NOT portable. `sha256_lf_normalized` (CRLF collapsed to LF before hashing) is the portable content identity and is what the drift test asserts on. This is the same failure the repo's own .gitattributes records for styxx/centroids/*.json, where a CRLF-rendered pin broke an LF CI checkout. For binary files (pdf, png, zip) normalization is meaningless and would corrupt the file, so only `sha256_local_bytes` is recorded and asserted.",
@@ -183,11 +183,11 @@
         {
           "local_path": "papers/cognometric-fingerprint-spec-v1.0.md",
           "content_kind": "text",
-          "size_bytes_local": 36936,
-          "sha256_local_bytes": "bd4bb017f8a0005a3e83efd8d22aa6d6a686a66b426f5d7f7231dc0a5555accb",
-          "sha256_lf_normalized": "6b1a2bd33974b33b6dcaf0bd17014ba760a3762ea301ec38c1c028a68d409844",
-          "size_bytes_lf_normalized": 35999,
-          "note": "unchanged since the deposit-day commit 49522c0 (2026-04-24)"
+          "size_bytes_local": 36919,
+          "sha256_local_bytes": "e8a9907fdb103998bdadc136017153bc07a9b67340a03a0f7c39853188a89417",
+          "sha256_lf_normalized": "e8a9907fdb103998bdadc136017153bc07a9b67340a03a0f7c39853188a89417",
+          "size_bytes_lf_normalized": 36919,
+          "note": "DIVERGED: gained a 2026-12-21 back-pointer above the abstract (branch claude/project-thread-qbu4it, first added in commit 3f34d9cc and reworded in 171a7ece), after the 2026-04-24 deposit. The deposited copy has no back-pointer. Below the back-pointer the text is byte-identical to the deposit-day commit 49522c0: the LF-normalized bytes after the inserted block hash to 6b1a2bd33974b33b6dcaf0bd17014ba760a3762ea301ec38c1c028a68d409844 once the block is removed."
         },
         {
           "local_path": "papers/foundations-of-cognometric-engineering-v0.1.md",
