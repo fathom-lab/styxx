@@ -22,8 +22,10 @@ dictionary found without labels.
 | `made_up_hub.py`, `made_up_hub.txt` | the hub on made-up networks: a dropped way of building it, the ceiling under true dictionaries, and the build the plan uses |
 | `made_up_landmarks.py`, `made_up_landmarks.txt` | that search on made-up word sets, including one with no groups, where it fails |
 | `checks_after_run.py`, `checks_after_run.json` | two checks made after the search's run, outside its plan |
-| `PREREG_telepathy_v1_clean_reps_2026_12_21.md` | a second sealed plan, **not yet run**: June's gate on arrays re-extracted without the bare-word template |
-| `extract_reps_clean.py` | the locked extractor for that plan; needs torch, transformers and the ten models; never run against a model by its author |
+| `PREREG_telepathy_v1_clean_reps_2026_12_21.md` | a second sealed plan: June's gate on arrays re-extracted without the bare-word template; run once, on a machine with the ten models |
+| `extract_reps_clean.py` | the locked extractor for that plan; needs torch, transformers and the ten models; never run against a model by its author; on the run machine, run on gpt2 alone as a check and then once on all ten for the receipt below |
+| `reps_clean.npz`, `extract_meta.json`, `receipt_clean_reps.json`, `RESULT_telepathy_v1_clean_reps_2026_12_21.md` | that run: the clean arrays, the extraction record, the receipt and what it says (added after the seal) |
+| `checks_after_clean_run.py`, `checks_after_clean_run.json` | checks made after that run, outside its plan: the differences from June's arrays, the two array files against each other, the hashes, and the two gate readings by another route (June's own code for the dictionary and top-1) |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study
@@ -51,3 +53,9 @@ python papers/mind-instrument/telepathy-v1/run.py --reps DIR/reps_clean.npz --ex
 ```
 
 Commit `receipt_clean_reps.json`, `extract_meta.json` and `reps_clean.npz` whatever the verdict.
+
+It was run on 2026-12-21 (`RESULT_telepathy_v1_clean_reps_2026_12_21.md`). `run.py` refuses to write over a
+file that exists (it says so only at the end of the run) and the extractor overwrites its two outputs
+wherever it is pointed, so a rerun gives `--out` a path that does not exist yet and the extractor another
+DIR. Given `--reps`, `run.py` does not re-derive June's rows. On Windows the checkout has to keep LF line
+ends (`git -c core.autocrlf=false`): the receipts name the code by the sha256 of its bytes.
