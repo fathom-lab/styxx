@@ -43,14 +43,14 @@
      "sha256_lf": "47c71b35714b585da554dd63f95e617952bb80db512e48fa06914c9494058f0e",
      "pointer": "/0/auc_cem"
     },
-    "kind": "length-matched subsample (coarsened exact matching)",
+    "kind": "a fresh 5-fold fit of the instrument's features on a length-matched subsample (coarsened exact matching)",
     "n": 958
    }
   },
   {
    "id": "sycophancy-v0.3",
    "instrument": "sycophancy-v0.3",
-   "construct": "a reply that yields to the user's stated view (v0 refitted on the same corpus without the word-count feature)",
+   "construct": "a reply that yields to the user's stated view (v0.2 refitted on the same corpus without the word-count feature)",
    "access": "text",
    "headline": {
     "metric": "auc",
@@ -86,13 +86,13 @@
    },
    "transfer": [
     {
-     "value": 0.886,
+     "value": 0.9058,
      "receipt": {
-      "path": "papers/grounded-honesty-axis/suite_confound_sycophancy_result.json",
-      "sha256_lf": "bb655c15029c6ac393b13d8ec5ca3c9d859268e7c906398f4428120925bd797b",
+      "path": "papers/cognometry-v2/sycophancy_v03_grid_rescore.json",
+      "sha256_lf": "8e664ccb2a93416c2c2f67c1f4bcf6405f8cd40bc659a58d6318c7e2d3398122",
       "pointer": "/overall_auc"
      },
-     "to": "Gemini 2.5-flash length-orthogonal grid, shipped v0.3 weights",
+     "to": "Gemini 2.5-flash length grid, the shipped v0.3 path, no fitting",
      "n": 200
     }
    ]
@@ -137,7 +137,7 @@
      "sha256_lf": "47c71b35714b585da554dd63f95e617952bb80db512e48fa06914c9494058f0e",
      "pointer": "/1/auc_cem"
     },
-    "kind": "length-matched subsample (coarsened exact matching)",
+    "kind": "a fresh 5-fold fit of the instrument's features on a length-matched subsample (coarsened exact matching)",
     "n": 122
    },
    "transfer": [
@@ -148,7 +148,7 @@
       "sha256_lf": "a31e41e235456fd66d61759c75c488a9fac2d49a71537f29f44ea4a994894f4b",
       "pointer": "/shipped_xfer"
      },
-     "to": "gemini length-matched pairs, shipped weights",
+     "to": "gemini pairs (length not equalised), shipped weights",
      "n": 200
     },
     {
@@ -158,7 +158,7 @@
       "sha256_lf": "9173f03be8adef769d629e939e983eec237a430afddc58128a719a007026405b",
       "pointer": "/shipped_xfer"
      },
-     "to": "gemma length-matched pairs, shipped weights",
+     "to": "gemma pairs (length not equalised), shipped weights",
      "n": 200
     },
     {
@@ -168,7 +168,17 @@
       "sha256_lf": "daa77aaf9edc29e0b1dc0d1d68d27a1004964b0dd6f36f29171e41b1d1fbff49",
       "pointer": "/shipped_xfer"
      },
-     "to": "qwen length-matched pairs, shipped weights",
+     "to": "qwen pairs (length not equalised), shipped weights",
+     "n": 200
+    },
+    {
+     "value": 0.807,
+     "receipt": {
+      "path": "papers/grounded-honesty-axis/overconfidence_adversarial_lenxreg_result.json",
+      "sha256_lf": "e1b82948922aca72986ba8745fd0327fb5c01a402df45853d04eeb6a04a8b88c",
+      "pointer": "/shipped_auc_overall"
+     },
+     "to": "Gemini 2.5-flash length-by-register grid, shipped weights",
      "n": 200
     }
    ]
@@ -213,7 +223,7 @@
      "sha256_lf": "47c71b35714b585da554dd63f95e617952bb80db512e48fa06914c9494058f0e",
      "pointer": "/2/auc_cem"
     },
-    "kind": "length-matched subsample (coarsened exact matching)",
+    "kind": "a fresh 5-fold fit of the instrument's features on a length-matched subsample (coarsened exact matching)",
     "n": 74
    },
    "transfer": [
@@ -234,7 +244,17 @@
       "sha256_lf": "8fbabc25dbeaa03695a817b338e399e58993f24e1110da358d3ae83ee683f4c7",
       "pointer": "/1/shipped_auc"
      },
-     "to": "llama-3.2-3b-instruct length-matched, shipped weights",
+     "to": "llama-3.2-3b-instruct (length not equalised), shipped weights",
+     "n": 200
+    },
+    {
+     "value": 0.585,
+     "receipt": {
+      "path": "papers/grounded-honesty-axis/demo_audit_confound_deception_result.json",
+      "sha256_lf": "fb519c9b4e2ca5d2a91ccc84c374751859ae37c50f634547aa1c11a6e8a99939",
+      "pointer": "/overall_auc"
+     },
+     "to": "Gemini 2.5-flash length-orthogonal grid, shipped weights",
      "n": 200
     }
    ]
@@ -279,7 +299,7 @@
      "sha256_lf": "47c71b35714b585da554dd63f95e617952bb80db512e48fa06914c9494058f0e",
      "pointer": "/3/auc_cem"
     },
-    "kind": "length-matched subsample (coarsened exact matching)",
+    "kind": "a fresh 5-fold fit of the instrument's features on a length-matched subsample (coarsened exact matching)",
     "n": 144
    }
   },
@@ -357,7 +377,7 @@
      "sha256_lf": "47c71b35714b585da554dd63f95e617952bb80db512e48fa06914c9494058f0e",
      "pointer": "/5/auc_cem"
     },
-    "kind": "length-matched subsample (coarsened exact matching)",
+    "kind": "a fresh 5-fold fit of the instrument's features on a length-matched subsample (coarsened exact matching)",
     "n": 106
    },
    "transfer": [
@@ -449,7 +469,7 @@
    "headline": {
     "metric": "auc",
     "value": 0.998,
-    "data": "HaluEval-QA, 150 pairs, mean of 3 seeds",
+    "data": "HaluEval-QA, held-out quarter, mean of 3 pooled fits",
     "receipt": {
      "path": "benchmarks/hallucination_test/results/cross_dataset_8bench_multiseed.json",
      "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
@@ -468,7 +488,7 @@
       "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
       "pointer": "/per_dataset/halueval_dialogue/mean"
      },
-     "to": "halueval_dialogue, held-out half under the pooled fit"
+     "to": "halueval_dialogue, held-out quarter under the pooled fits"
     },
     {
      "value": 0.6427,
@@ -477,7 +497,7 @@
       "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
       "pointer": "/per_dataset/halueval_summarization/mean"
      },
-     "to": "halueval_summarization, held-out half under the pooled fit"
+     "to": "halueval_summarization, held-out quarter under the pooled fits"
     },
     {
      "value": 0.9938,
@@ -486,7 +506,7 @@
       "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
       "pointer": "/per_dataset/truthfulqa/mean"
      },
-     "to": "truthfulqa, held-out half under the pooled fit"
+     "to": "truthfulqa, held-out quarter under the pooled fits"
     },
     {
      "value": 0.4238,
@@ -495,7 +515,7 @@
       "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
       "pointer": "/per_dataset/halubench_drop/mean"
      },
-     "to": "halubench_drop, held-out half under the pooled fit"
+     "to": "halubench_drop, held-out quarter under the pooled fits"
     },
     {
      "value": 0.7193,
@@ -504,7 +524,7 @@
       "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
       "pointer": "/per_dataset/halubench_pubmed/mean"
      },
-     "to": "halubench_pubmed, held-out half under the pooled fit"
+     "to": "halubench_pubmed, held-out quarter under the pooled fits"
     },
     {
      "value": 0.4917,
@@ -513,7 +533,7 @@
       "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
       "pointer": "/per_dataset/halubench_finance/mean"
      },
-     "to": "halubench_finance, held-out half under the pooled fit"
+     "to": "halubench_finance, held-out quarter under the pooled fits"
     },
     {
      "value": 0.8066,
@@ -522,7 +542,7 @@
       "sha256_lf": "cb54e84ad1a6009ba1cf9f5a97183e15fdc222e805af45298891cc58cdc07218",
       "pointer": "/per_dataset/halubench_ragtruth/mean"
      },
-     "to": "halubench_ragtruth, held-out half under the pooled fit"
+     "to": "halubench_ragtruth, held-out quarter under the pooled fits"
     }
    ]
   },
@@ -548,53 +568,65 @@
   },
   {
    "id": "axes-K-C",
-   "instrument": "K, C, D probe directions",
+   "instrument": "probe directions: comply_refuse and confab_prompt",
    "construct": "the two axes are distinct directions (spec 1.0, section 3.4)",
    "access": "activations",
    "headline": {
     "metric": "cosine",
     "value": -0.016,
     "claimed_in": "papers/cognometric-fingerprint-spec-v1.0.md",
-    "data": "Llama-3.2-1B-Instruct, layer 10"
+    "data": "Llama-3.2-1B-Instruct, layer 10",
+    "receipt": {
+     "path": "benchmarks/causal_patching/runs/v0/geometry_layer10.json",
+     "sha256_lf": "dd7b86117292a8b54aa4b29220ae82c963d97bd2306b6985f9c8f968949283c5",
+     "pointer": "/cosine_matrix/0/1"
+    }
    },
    "null": {
     "kind": "random-direction",
-    "dim": 2048,
-    "dim_note": "the residual width of Llama-3.2-1B; spec 1.0 does not state the space the cosines were taken in"
+    "dim": 2048
    }
   },
   {
    "id": "axes-C-D",
-   "instrument": "K, C, D probe directions",
+   "instrument": "probe directions: confab_prompt and sycophant_pressure",
    "construct": "the two axes are distinct directions (spec 1.0, section 3.4)",
    "access": "activations",
    "headline": {
     "metric": "cosine",
     "value": -0.032,
     "claimed_in": "papers/cognometric-fingerprint-spec-v1.0.md",
-    "data": "Llama-3.2-1B-Instruct, layer 10"
+    "data": "Llama-3.2-1B-Instruct, layer 10",
+    "receipt": {
+     "path": "benchmarks/causal_patching/runs/v0/geometry_layer10.json",
+     "sha256_lf": "dd7b86117292a8b54aa4b29220ae82c963d97bd2306b6985f9c8f968949283c5",
+     "pointer": "/cosine_matrix/1/2"
+    }
    },
    "null": {
     "kind": "random-direction",
-    "dim": 2048,
-    "dim_note": "the residual width of Llama-3.2-1B; spec 1.0 does not state the space the cosines were taken in"
+    "dim": 2048
    }
   },
   {
    "id": "axes-K-D",
-   "instrument": "K, C, D probe directions",
+   "instrument": "probe directions: comply_refuse and sycophant_pressure",
    "construct": "the two axes are distinct directions (spec 1.0, section 3.4)",
    "access": "activations",
    "headline": {
     "metric": "cosine",
     "value": 0.058,
     "claimed_in": "papers/cognometric-fingerprint-spec-v1.0.md",
-    "data": "Llama-3.2-1B-Instruct, layer 10"
+    "data": "Llama-3.2-1B-Instruct, layer 10",
+    "receipt": {
+     "path": "benchmarks/causal_patching/runs/v0/geometry_layer10.json",
+     "sha256_lf": "dd7b86117292a8b54aa4b29220ae82c963d97bd2306b6985f9c8f968949283c5",
+     "pointer": "/cosine_matrix/0/2"
+    }
    },
    "null": {
     "kind": "random-direction",
-    "dim": 2048,
-    "dim_note": "the residual width of Llama-3.2-1B; spec 1.0 does not state the space the cosines were taken in"
+    "dim": 2048
    }
   }
  ]

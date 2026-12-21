@@ -7,8 +7,8 @@
   "IN-SAMPLE": 4,
   "NO-FLOOR": 3,
   "NULL-EXPECTED": 2,
-  "TRANSFER-FAILED": 3,
-  "UNRECEIPTED": 3
+  "OFF-NULL": 1,
+  "TRANSFER-FAILED": 3
  },
  "n_held": 1,
  "n_readings": 13,
@@ -36,9 +36,9 @@
    ],
    "metric": "auc",
    "notes": [],
-   "transfer_kept": 0.805005214,
-   "transfer_min": 0.886,
-   "transfer_min_to": "Gemini 2.5-flash length-orthogonal grid, shipped v0.3 weights",
+   "transfer_kept": 0.846298227,
+   "transfer_min": 0.9058,
+   "transfer_min_to": "Gemini 2.5-flash length grid, the shipped v0.3 path, no fitting",
    "transfer_n": 1
   },
   {
@@ -56,8 +56,8 @@
    "notes": [],
    "transfer_kept": 0.733900814,
    "transfer_min": 0.6983,
-   "transfer_min_to": "qwen length-matched pairs, shipped weights",
-   "transfer_n": 3
+   "transfer_min_to": "qwen pairs (length not equalised), shipped weights",
+   "transfer_n": 4
   },
   {
    "control": 0.8112,
@@ -72,10 +72,10 @@
    ],
    "metric": "auc",
    "notes": [],
-   "transfer_kept": 0.190131579,
-   "transfer_min": 0.5867,
-   "transfer_min_to": "qwen2.5-3b-instruct length-matched, shipped weights",
-   "transfer_n": 2
+   "transfer_kept": 0.186403509,
+   "transfer_min": 0.585,
+   "transfer_min_to": "Gemini 2.5-flash length-orthogonal grid, shipped weights",
+   "transfer_n": 3
   },
   {
    "control": 0.953,
@@ -144,7 +144,7 @@
    "notes": [],
    "transfer_kept": -0.153012048,
    "transfer_min": 0.4238,
-   "transfer_min_to": "halubench_drop, held-out half under the pooled fit",
+   "transfer_min_to": "halubench_drop, held-out quarter under the pooled fits",
    "transfer_n": 7
   },
   {
@@ -161,7 +161,6 @@
    "headline": -0.016,
    "id": "axes-K-C",
    "marks": [
-    "UNRECEIPTED",
     "NULL-EXPECTED"
    ],
    "metric": "cosine",
@@ -173,7 +172,6 @@
    "headline": -0.032,
    "id": "axes-C-D",
    "marks": [
-    "UNRECEIPTED",
     "NULL-EXPECTED"
    ],
    "metric": "cosine",
@@ -185,7 +183,7 @@
    "headline": 0.058,
    "id": "axes-K-D",
    "marks": [
-    "UNRECEIPTED"
+    "OFF-NULL"
    ],
    "metric": "cosine",
    "notes": [],
