@@ -420,6 +420,10 @@ def test_a_frozen_headline_needs_no_transfer_but_its_instrument_file_must_verify
     r["transfer"] = []
     assert marks(r, repo) == ["IN-SAMPLE"]
     r["headline"]["frozen"] = {"instrument": inst, "fitted_on": "another prompt set"}
+    with pytest.raises(A.AssayError):          # a frozen headline must state its class counts
+        A.assay_reading(r, repo)
+    r["headline"]["n_pos"] = 300
+    r["headline"]["n_neg"] = 300
     out = A.assay_reading(r, repo)
     assert out["marks"] == ["HELD"] and out["frozen"] is True
     r["headline"]["frozen"] = {"instrument": dict(inst, sha256_lf="0" * 64), "fitted_on": "x"}
@@ -436,6 +440,8 @@ def test_a_frozen_headline_still_answers_to_its_floor_and_its_transfers(repo):
     (repo / "probe.json").write_text("{}", encoding="utf-8")
     inst = {"path": "probe.json", "sha256_lf": A.sha256_lf((repo / "probe.json").read_bytes())}
     r = base(repo)
+    r["headline"]["n_pos"] = 300
+    r["headline"]["n_neg"] = 300
     r["headline"]["frozen"] = {"instrument": inst, "fitted_on": "another prompt set"}
     r["floor"] = {"kind": "word-count", "value": 0.80, "receipt": rc(repo, "/floor_big")}
     r["transfer"] = [{"to": "weak", "value": 0.60, "receipt": rc(repo, "/xfer_low")}]
@@ -470,6 +476,85 @@ def test_the_needs_flag_prints_them(repo, capsys):
     path.write_text(json.dumps(doc), encoding="utf-8")
     assert A.main(["verify", str(path), "--repo", str(repo), "--needs"]) == 0
     assert "needs x: the instrument, frozen" in capsys.readouterr().out
+
+
+# --- closed after a second read of the second layer (2026-12-21) --------------------------------
+
+def _frozen(repo):
+    (repo / "probe.json").write_text('{"weights": "w.pt"}', encoding="utf-8")
+    (repo / "w.pt").write_bytes(b"\x00\x01weights")
+    pins = [{"path": name, "sha256_lf": A.sha256_lf((repo / name).read_bytes())}
+            for name in ("probe.json", "w.pt")]
+    r = base(repo)
+    r["transfer"] = []
+    r["headline"]["n_pos"] = 300
+    r["headline"]["n_neg"] = 300
+    r["headline"]["frozen"] = {"instrument": pins, "fitted_on": "another prompt set"}
+    return r
+
+
+def test_a_frozen_pin_can_bind_the_weights_and_every_pin_must_verify(repo):
+    r = _frozen(repo)
+    assert marks(r, repo) == ["HELD"]
+    (repo / "w.pt").write_bytes(b"other weights")
+    assert "MISMATCH" in marks(r, repo)
+
+
+def test_a_result_file_cannot_stand_in_as_the_frozen_instrument(repo):
+    r = _frozen(repo)
+    own = r["headline"]["receipt"]
+    r["headline"]["frozen"]["instrument"] = {"path": own["path"], "sha256_lf": own["sha256_lf"]}
+    out = A.assay_reading(r, repo)
+    assert out["marks"] == ["IN-SAMPLE"] and "frozen" not in out
+    assert any("one of this reading's result files" in n for n in out["notes"])
+
+
+def test_a_frozen_reading_with_a_listed_transfer_that_cannot_be_counted_is_in_sample(repo):
+    r = _frozen(repo)
+    r["transfer"] = [{"to": "elsewhere", "value": 0.95}]          # no receipt
+    assert "IN-SAMPLE" in marks(r, repo)
+
+
+def test_fewer_than_five_in_a_class_is_thin_whatever_the_bound_says(repo):
+    r = base(repo)
+    r["headline"]["n_pos"] = 4
+    r["headline"]["n_neg"] = 4000
+    out = A.assay_reading(r, repo)
+    assert out["ci_low"] > 0.60 and out["marks"] == ["THIN"]
+    assert any("at least 5 rows in each class" in n for n in out["needs"])
+
+
+def test_a_floor_below_chance_is_folded_to_its_better_direction(repo):
+    (repo / "low.json").write_text(json.dumps({"f": 0.15}), encoding="utf-8")
+    r = base(repo)                                      # headline 0.90
+    r["floor"] = {"kind": "word-count", "value": 0.15,
+                  "receipt": {"path": "low.json", "pointer": "/f",
+                              "sha256_lf": A.sha256_lf((repo / "low.json").read_bytes())}}
+    out = A.assay_reading(r, repo)
+    assert out["floor"] == pytest.approx(0.85)
+    assert "FLOOR-CARRIED" in out["marks"]
+
+
+def test_class_counts_can_carry_receipts_and_n_must_be_their_sum(repo):
+    (repo / "counts.json").write_text(json.dumps({"pos": 300, "neg": 300}), encoding="utf-8")
+    digest = A.sha256_lf((repo / "counts.json").read_bytes())
+    r = base(repo)
+    r["headline"]["n_pos"] = 300
+    r["headline"]["n_neg"] = 300
+    out = A.assay_reading(r, repo)
+    assert any("class counts carry no receipt" in n for n in out["notes"])
+    r["headline"]["counts_receipt"] = {
+        "n_pos": {"path": "counts.json", "sha256_lf": digest, "pointer": "/pos"},
+        "n_neg": {"path": "counts.json", "sha256_lf": digest, "pointer": "/neg"}}
+    out = A.assay_reading(r, repo)
+    assert out["marks"] == ["HELD"]
+    assert not any("class counts carry no receipt" in n for n in out["notes"])
+    r["headline"]["n_pos"] = 900                        # the file says 300
+    assert "MISMATCH" in marks(r, repo)
+    r["headline"]["n_pos"] = 300
+    r["headline"]["n"] = 601
+    with pytest.raises(A.AssayError):
+        A.assay_reading(r, repo)
 
 
 INTERNAL = REPO / "papers" / "cognometry-v2" / "atlas_v2_internal.json"

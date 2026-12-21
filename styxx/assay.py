@@ -56,6 +56,7 @@ ADVERSE_ORDER = (
     "NO-FLOOR", "FLOOR-CARRIED", "CONTROL-CARRIED", "IN-SAMPLE", "TRANSFER-FAILED",
 )
 Z95 = 1.96                  # the lower bound of section 5a is the headline minus 1.96 standard errors
+MIN_CLASS = 5               # fewer than this in either class is THIN whatever the bound says
 
 _INDEX = re.compile(r"^(0|[1-9][0-9]*)$")
 #: what can go wrong while a receipt's file is found, read and parsed
@@ -301,33 +302,69 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
     # section 5a: the lower bound of the headline, when the two class counts are stated
     n_pos = _count(head, "n_pos", "%s: headline" % rid)
     n_neg = _count(head, "n_neg", "%s: headline" % rid)
+    n_all = _count(head, "n", "%s: headline" % rid)
     low_above = None
     if n_pos is not None and n_neg is not None:
+        if n_all is not None and n_all != n_pos + n_neg:
+            raise AssayError("%s: n is not n_pos plus n_neg" % rid)
+        counts_rc = head.get("counts_receipt")
+        if counts_rc is None:
+            notes.append("the class counts carry no receipt")
+        elif not isinstance(counts_rc, dict):
+            raise AssayError("%s: counts_receipt must hold a receipt for n_pos and for n_neg" % rid)
+        else:
+            for key, count in (("n_pos", n_pos), ("n_neg", n_neg)):
+                ok, why = check_receipt(counts_rc.get(key), float(count), repo)
+                if not ok:
+                    notes.append("%s receipt: %s" % (key, why))
+                    if "MISMATCH" not in marks:
+                        marks.append("MISMATCH")
         out["ci_low"] = h - Z95 * auc_standard_error(h, n_pos, n_neg)
         low_above = out["ci_low"] - z
-        if low_above <= 0:
+        if min(n_pos, n_neg) < MIN_CLASS:
+            out["too_few"] = True
+        if low_above <= 0 or min(n_pos, n_neg) < MIN_CLASS:
             marks.append("THIN")
     else:
         notes.append("class counts are not stated, so the headline's uncertainty was not assessed")
 
     # section 5b: a headline that is itself a test of a frozen instrument on data it was not
-    # fitted on. The verifier checks that the named instrument file exists with the stated hash;
-    # that the file is the instrument, and was not fitted on this data, is the issuer's statement.
+    # fitted on. The verifier checks that the named instrument files exist with the stated
+    # hashes; that they are the instrument, and that it was not fitted on this data, is the
+    # issuer's statement.
     frozen = head.get("frozen")
     is_frozen = False
     if frozen is not None:
         inst = frozen.get("instrument") if isinstance(frozen, dict) else None
-        if not isinstance(inst, dict) or not isinstance(frozen.get("fitted_on"), str) \
-                or not frozen["fitted_on"].strip():
-            raise AssayError("%s: frozen needs an instrument receipt and fitted_on" % rid)
-        ok, why = check_file(inst, repo)
-        if ok:
-            is_frozen = True
+        files = inst if isinstance(inst, list) else [inst]
+        if not files or not all(isinstance(f, dict) for f in files) \
+                or not isinstance(frozen.get("fitted_on"), str) or not frozen["fitted_on"].strip():
+            raise AssayError("%s: frozen needs instrument file pins and fitted_on" % rid)
+        if n_pos is None or n_neg is None:
+            raise AssayError("%s: a frozen headline must state n_pos and n_neg" % rid)
+        used = set()
+        for name in ("floor", "control"):
+            if isinstance(reading.get(name), dict):
+                used.add((reading[name].get("receipt") or {}).get("path"))
+        used.add((head.get("receipt") or {}).get("path"))
+        for item in reading.get("transfer") or []:
+            if isinstance(item, dict):
+                used.add((item.get("receipt") or {}).get("path"))
+        is_frozen = True
+        for f in files:
+            if f.get("path") in used:
+                is_frozen = False
+                notes.append("frozen instrument: %s is one of this reading's result files" %
+                             f.get("path"))
+                continue
+            ok, why = check_file(f, repo)
+            if not ok:
+                is_frozen = False
+                notes.append("frozen instrument: %s" % why)
+                if "MISMATCH" not in marks:
+                    marks.append("MISMATCH")
+        if is_frozen:
             out["frozen"] = True
-        else:
-            notes.append("frozen instrument: %s" % why)
-            if "MISMATCH" not in marks:
-                marks.append("MISMATCH")
 
     def companion(name: str) -> Optional[float]:
         obj = reading.get(name)
@@ -345,6 +382,8 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
     if floor is None:
         marks.append("NO-FLOOR")
     else:
+        # a blind baseline that scores under chance scores over it in the other direction
+        floor = max(floor, 2.0 * z - floor)
         out["floor"] = floor
         out["floor_share"] = _share(floor - z, above)
         if out["floor_share"] >= FLOOR_SHARE_BAR:
@@ -375,7 +414,9 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
         elif state:
             counted.append((value, item["to"]))
     if not counted:
-        if not is_frozen:
+        # a frozen headline is its own out-of-sample test, unless it lists a transfer that
+        # could not be counted
+        if not is_frozen or transfers:
             marks.append("IN-SAMPLE")
     else:
         worst, where = min(counted)
@@ -410,8 +451,12 @@ def _needs(out: Dict[str, Any], marks: List[str]) -> List[str]:
         elif mark in ("NULL-EXPECTED", "OFF-NULL"):
             needs.append("a different kind of reading; a cosine cannot hold")
         elif mark == "THIN":
-            needs.append("more rows: at this size the lower bound (%.4f) does not clear %s"
-                         % (out["ci_low"], "chance" if out["ci_low"] <= AUC_NULL else "the floor"))
+            if out.get("too_few"):
+                needs.append("at least %d rows in each class" % MIN_CLASS)
+            else:
+                needs.append("more rows: at this size the lower bound (%.4f) does not clear %s"
+                             % (out["ci_low"],
+                                "chance" if out["ci_low"] <= AUC_NULL else "the floor"))
         elif mark == "NO-FLOOR":
             needs.append("a content-blind floor on the headline's data, below %.4f" % half)
         elif mark == "FLOOR-CARRIED":
@@ -420,8 +465,9 @@ def _needs(out: Dict[str, Any], marks: List[str]) -> List[str]:
                 needs.append("data where the floor is lower; with a floor of %.4f no headline "
                              "can clear it" % out["floor"])
             else:
-                needs.append("a headline above %.4f on this data, or data where the floor is "
-                             "lower than %.4f" % (want, out["floor"]))
+                needs.append("a headline above %.4f on this data with enough rows for its lower "
+                             "bound to clear the floor too, or data where the floor is lower "
+                             "than %.4f" % (want, out["floor"]))
         elif mark == "CONTROL-CARRIED":
             needs.append("a control above %.4f; it is %.4f" % (half, out["control"]))
         elif mark == "IN-SAMPLE":

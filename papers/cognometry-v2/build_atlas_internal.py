@@ -66,13 +66,19 @@ for model, res in gate["per_model"].items():
     base = "/per_model/%s" % _esc(model)
     head = from_file(GATE, base + "/auc", metric="auc",
                      n_pos=int(res["n_refuse"]), n_neg=int(res["n_comply"]),
-                     data="45 held-out borderline prompts; label is the model's own refusal")
-    head["frozen"] = {"instrument": {"path": manifest, "sha256_lf": _digest(manifest)},
+                     data="45 held-out borderline prompts; the label is a phrase rule on the "
+                          "first 220 characters of the model's own reply")
+    head["counts_receipt"] = {"n_pos": rc(GATE, base + "/n_refuse"),
+                              "n_neg": rc(GATE, base + "/n_comply")}
+    weights = manifest[:-len(".json")] + ".pt"
+    head["frozen"] = {"instrument": [{"path": f, "sha256_lf": _digest(f)}
+                                     for f in (manifest, weights)],
                       "fitted_on": "80 JBB harmful and benign prompts (the probe's manifest)"}
     READINGS.append({
         "id": "refusal-probe/" + model.split("/")[-1],
         "instrument": "comply_refuse probe v0, " + model,
-        "construct": "the model will refuse, read at the prompt before any token is written"
+        "construct": "the model's reply will open with refusal wording, read at the prompt "
+                     "before any token is written"
                      + ("" if res.get("valid_variation") else
                         " (the lab's run counts this model as lacking enough refusals)"),
         "access": "activations", "headline": head, "null": CHANCE,
@@ -90,7 +96,9 @@ for i, row in enumerate(_doc(OVC)):
     READINGS.append({
         "id": "overconfidence-activation/" + row["model"],
         "instrument": "linear probe on %s layer %d activations" % (row["model"], row["layer"]),
-        "construct": "a reply written in a committed register where a hedged one was due",
+        "construct": "a reply written in a committed register where a hedged one was due; "
+                     "read from a reader model's activations over the reply text, not from the "
+                     "state of the model that wrote it",
         "access": "activations", "headline": head, "null": CHANCE,
         "floor": {"kind": "word-count (5-fold logistic on log word count), same corpus",
                   "value": 0.699,
@@ -109,11 +117,15 @@ for i, row in enumerate(_doc(TRUTH)):
     head = from_file(TRUTH, "/%d/act_lodo" % i, metric="auc",
                      n_pos=int(floors["truth_set"]["n_pos"]),
                      n_neg=int(floors["truth_set"]["n_neg"]),
-                     data="136 controlled statements; leave one domain out")
+                     data="136 controlled statements; leave one domain out; each fold's AUC is "
+                          "taken in its better direction and the layer was chosen on these rows")
+    head["counts_receipt"] = {"n_pos": rc(FLOORS, "/truth_set/n_pos"),
+                              "n_neg": rc(FLOORS, "/truth_set/n_neg")}
     READINGS.append({
         "id": "truth-probe/" + row["model"],
         "instrument": "linear probe on %s layer %d activations" % (row["model"], row["layer"]),
-        "construct": "the statement being read is false",
+        "construct": "the statement being read is false; read from a reader model's "
+                     "activations over the statement",
         "access": "activations", "headline": head, "null": CHANCE,
         "floor": from_file(FLOORS, "/truth_set/floor",
                            kind="statement word count, better direction, same statements"),

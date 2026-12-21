@@ -44,7 +44,7 @@ companions:
 | receipt | the committed file, its hash, and where in it the number stands | `UNRECEIPTED` |
 | floor | the score of a content-blind baseline on the same data, such as word count alone | `NO-FLOOR` |
 | control | the same instrument with a suspected confound matched out | no mark; a control is optional |
-| transfer | the same instrument, not refitted, on data it was not fitted on | `IN-SAMPLE` |
+| transfer | the same instrument, not refitted, on data it was not fitted on | `IN-SAMPLE`, unless the headline is itself a frozen test (5b) |
 
 The marks are computed by the verifier from the receipts. A `marks` field written by the issuer
 is ignored and noted.
@@ -140,19 +140,37 @@ transfer do not apply to it.
 When the headline states its two class counts, `n_pos` and `n_neg`, the verifier computes the
 standard error of the AUC from them (Hanley and McNeil, 1982) and the lower bound
 `low = h − 1.96 × se`. The reading is `THIN` when `low ≤ z`, or when the floor rule fails at the
-lower bound though it passes at the headline: `(floor − z) / (low − z) ≥ 0.50`. A reading with no
-class counts is not marked; the verifier notes that its uncertainty was not assessed. The counts
-are the issuer's statement and carry no receipt.
+lower bound though it passes at the headline: `(floor − z) / (low − z) ≥ 0.50`. It is also
+`THIN` when either class has fewer than five rows, whatever the bound says: with four positives
+the formula is not to be trusted. A reading with no class counts is not marked; the verifier
+notes that its uncertainty was not assessed.
+
+The counts may carry receipts, `"counts_receipt": {"n_pos": {...}, "n_neg": {...}}`, each a
+receipt as in section 4. A count whose receipt fails makes the reading `MISMATCH`. Counts with
+no receipt are the issuer's statement, and the verifier says so in a note. When `n` is stated
+beside them it must equal their sum.
+
+A floor is taken in its better direction. A blind baseline that scores under chance scores the
+same distance over it when its sign is turned, so the verifier uses `max(floor, 2z − floor)`.
 
 ### 5b. A headline that is itself a frozen test
 
 Some headlines are not fits. A probe is fitted on one prompt set, shipped, and then scored on
 prompts it never saw. Such a headline carries
-`"frozen": {"instrument": {"path": ..., "sha256_lf": ...}, "fitted_on": "..."}`. The verifier
-checks that the instrument file exists with that hash. The reading is then not `IN-SAMPLE` for
-want of a transfer, because the headline is one. It still answers to its floor, to the lower
-bound, and to any transfer it lists. That the file is the instrument, and that it was not fitted
-on the headline's data, is the issuer's statement; a receipt binds bytes, not roles.
+`"frozen": {"instrument": {"path": ..., "sha256_lf": ...}, "fitted_on": "..."}`. `instrument`
+may be a list of such pins, so that the weights are bound as well as the file that describes
+them. The verifier checks that each file exists with its hash. The reading is then not
+`IN-SAMPLE` for want of a transfer, because the headline is one. It still answers to its floor,
+to the lower bound, and to any transfer it lists.
+
+Three conditions keep this from being a cheap way to `HELD`. A frozen headline must state
+`n_pos` and `n_neg`; without them the document is refused. An instrument file may not be one of
+the reading's own result files; if it is, the reading is not treated as frozen. And a frozen
+reading that lists a transfer which cannot be counted, because its receipt fails or it has
+none, is `IN-SAMPLE` like any other.
+
+That the files are the instrument, and that it was not fitted on the headline's data, is the
+issuer's statement; a receipt binds bytes, not roles.
 
 ### 5c. What a reading needs
 
@@ -160,6 +178,10 @@ For every mark the verifier also reports what would remove it, by arithmetic alo
 transfer has to reach to keep one half, the value a floor has to stay under, the headline a
 carried floor would demand. `--needs` prints these. They are thresholds under this draft's bars
 and nothing more; reaching one shows the reading clears the bar, not that the instrument works.
+The verifier's output also carries `half_kept_at`, the value halfway between the null and the
+headline, which the transfer and floor thresholds are computed from.
+
+### 5d. Conventions
 
 Shares are rounded to nine places before they are compared. The three bars are one half each.
 They are conventions, fixed here so that two verifiers agree; a consumer may hold a reading to
