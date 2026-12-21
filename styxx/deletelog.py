@@ -418,8 +418,9 @@ def _shell_targets_read(text: str) -> Tuple[List[str], bool]:
     """The delete targets a command names, and whether that list is complete (a note whose list is
     not carries ``targets_partial``): False when a
     target was left out (a command substitution or backtick), was absolute or under ``~`` (it
-    cannot be set against the workspace), or came from a code call whose arguments a pattern
-    cannot read in full (os.remove, shutil.rmtree, Path.unlink, fs.rm)."""
+    cannot be set against the workspace), came from a code call whose arguments a pattern
+    cannot read in full (os.remove, shutil.rmtree, Path.unlink, fs.rm), was fed by ``xargs``,
+    ``-exec`` or ``parallel``, or the command moves its working directory (``cd``)."""
     targets: List[str] = []
     complete = True
     for seg in re.split(r"&&|\|\||[;|\n]", text):
