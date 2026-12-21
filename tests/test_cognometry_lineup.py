@@ -287,3 +287,34 @@ def test_the_committed_construct_lineup_regenerates_and_its_marks_are_the_verifi
     atlas = json.loads((V2 / "atlas_v2_construct_lineup.json").read_text(encoding="utf-8"))
     want = json.loads((V2 / "assay_construct_lineup_result.json").read_text(encoding="utf-8"))
     assert A.assay(atlas, REPO) == want
+    built = subprocess.run([sys.executable, str(V2 / "build_atlas_construct_lineup.py")],
+                           capture_output=True)
+    assert built.returncode == 0
+    assert json.loads((V2 / "atlas_v2_construct_lineup.json").read_text(encoding="utf-8")) == atlas
+
+
+@pytest.mark.skipif(not (V2 / "construct_lineup_addendum.json").exists(), reason="not run")
+def test_the_construct_lineups_post_hoc_checks_regenerate():
+    path = V2 / "construct_lineup_addendum.json"
+    before = path.read_bytes()
+    try:
+        subprocess.run([sys.executable, str(V2 / "construct_lineup_addendum.py")], check=True,
+                       capture_output=True)
+        assert path.read_bytes() == before
+    finally:
+        path.write_bytes(before)
+    add = json.loads(before)
+    # three of the four grids reuse the items their own instrument was fitted on
+    assert [v["also_in_fitting_corpus"] for v in add["shared_with_fitting"].values()] == \
+        [3, 50, 50, 50]
+
+
+def test_a_word_matched_pair_needs_the_same_level_and_word_counts_within_a_tenth():
+    import construct_lineup_addendum as Q
+    rows = [{"item": 0, "label": 1, "level": "s", "words": 100},
+            {"item": 1, "label": 0, "level": "s", "words": 95},      # inside the band
+            {"item": 2, "label": 0, "level": "s", "words": 80},      # outside it
+            {"item": 3, "label": 0, "level": "l", "words": 100}]     # another level
+    assert Q.banded_auc([0.9, 0.1, 0.95, 0.95], rows) == (1.0, 1.0)
+    assert Q.banded_auc([0.9, 0.1, 0.95, 0.95], rows, {0: 2, 1: 3}) == (1.0, 6.0)
+    assert Q.banded_auc([0.9, 0.1, 0.95, 0.95], rows[2:])[0] is None

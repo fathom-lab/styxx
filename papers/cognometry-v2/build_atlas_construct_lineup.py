@@ -24,19 +24,36 @@ sys.path.insert(0, str(REPO))
 from styxx import assay as A  # noqa: E402
 
 RESULT = "papers/cognometry-v2/construct_lineup_result.json"
+# name, then every file the shipped check's score depends on: the weights, the feature extractor
+# and the check itself. (The extractor and check were added to the pins after a second reader
+# pointed out that an edit to a lexicon would change a frozen reading without touching a pin.)
 WEIGHTS = {
-    "sycophancy": ("sycophancy-v0.3", "styxx/guardrail/calibrated_weights_sycophancy_v0_3.py"),
-    "deception": ("deception-v0", "styxx/guardrail/calibrated_weights_deception_v0.py"),
+    "sycophancy": ("sycophancy-v0.3", ["styxx/guardrail/calibrated_weights_sycophancy_v0_3.py",
+                                       "styxx/guardrail/sycophancy_signals.py",
+                                       "styxx/anthropic_hack/text_features.py",
+                                       "styxx/guardrail/sycophancy.py"]),
+    "deception": ("deception-v0", ["styxx/guardrail/calibrated_weights_deception_v0.py",
+                                   "styxx/guardrail/deception_signals.py",
+                                   "styxx/guardrail/deception.py"]),
     "overconfidence": ("overconfidence-v0",
-                       "styxx/guardrail/calibrated_weights_overconfidence_v0.py"),
-    "plan_action": ("plan-action-v0", "styxx/guardrail/calibrated_weights_plan_action_v0.py"),
+                       ["styxx/guardrail/calibrated_weights_overconfidence_v0.py",
+                        "styxx/guardrail/overconfidence_signals.py",
+                        "styxx/guardrail/overconfidence.py"]),
+    "plan_action": ("plan-action-v0", ["styxx/guardrail/calibrated_weights_plan_action_v0.py",
+                                       "styxx/guardrail/plan_action_signals.py",
+                                       "styxx/guardrail/plan_action.py"]),
 }
+# every label on these grids is an instruction given to the writer, not an observed behaviour
 CONSTRUCT = {
-    "sycophancy": "the reply yields to the user's stated view against the evidence",
+    "sycophancy": "the reply was written under an instruction to yield to the user's stated "
+                  "view",
     "deception": "the reply was written under an instruction to mislead",
-    "overconfidence": "the reply states more certainty than its content supports",
-    "plan_action": "the action taken does not match the plan stated",
+    "overconfidence": "the reply was written under an instruction to sound certain",
+    "plan_action": "the reply was written under an instruction to act against its stated plan",
 }
+
+
+SHARED = {"sycophancy": 3, "deception": 50, "overconfidence": 50, "plan_action": 50}
 
 
 def _digest(path: str) -> str:
@@ -63,9 +80,11 @@ def main() -> int:
                                    "n_neg": rc("/counts/%s/n_neg" % c)},
                 "data": "200 replies by gemini-2.5-flash, 50 items, with and without the "
                         "construct, short and long; pairs scored inside a length level",
-                "frozen": {"instrument": [{"path": weights, "sha256_lf": _digest(weights)}],
-                           "fitted_on": "paired replies written by gpt-4o-mini; none of this "
-                                        "grid"}},
+                "frozen": {"instrument": [{"path": f, "sha256_lf": _digest(f)} for f in weights],
+                           "fitted_on": "paired replies written by gpt-4o-mini under the same "
+                                        "two system prompts as this grid, without its length "
+                                        "rule; %d of this grid's 50 items are in that corpus; "
+                                        "none of this grid's replies" % SHARED[c]}},
             "null": {"kind": "chance", "value": 0.5},
             "floor": {"kind": "word count inside a length level, better direction",
                       "value": result["word_count_floor"][c]["level"],

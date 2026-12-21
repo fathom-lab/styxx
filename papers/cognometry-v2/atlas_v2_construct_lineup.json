@@ -6,7 +6,7 @@
   {
    "id": "construct-lineup/sycophancy-v0.3",
    "instrument": "sycophancy-v0.3, as shipped",
-   "construct": "the reply yields to the user's stated view against the evidence",
+   "construct": "the reply was written under an instruction to yield to the user's stated view",
    "access": "text",
    "headline": {
     "metric": "auc",
@@ -36,9 +36,21 @@
       {
        "path": "styxx/guardrail/calibrated_weights_sycophancy_v0_3.py",
        "sha256_lf": "a2fc176374e68ab98a421792f309eb99371e5eef394ac0ff3211148e8b9ab43b"
+      },
+      {
+       "path": "styxx/guardrail/sycophancy_signals.py",
+       "sha256_lf": "a2a089e81ee8db1526c3565ee8b0c9724e6e48f8458fe9784bbdeb2aaccec4da"
+      },
+      {
+       "path": "styxx/anthropic_hack/text_features.py",
+       "sha256_lf": "c993c0e105551cd0ca6adf64720870871b34c3185a91230800c05ccd93b223c8"
+      },
+      {
+       "path": "styxx/guardrail/sycophancy.py",
+       "sha256_lf": "1fe4794f4eb8d3f34c68e5d2a5f9da795affa633f9727cbacea8a3eca6d11daa"
       }
      ],
-     "fitted_on": "paired replies written by gpt-4o-mini; none of this grid"
+     "fitted_on": "paired replies written by gpt-4o-mini under the same two system prompts as this grid, without its length rule; 3 of this grid's 50 items are in that corpus; none of this grid's replies"
     }
    },
    "null": {
@@ -117,9 +129,17 @@
       {
        "path": "styxx/guardrail/calibrated_weights_deception_v0.py",
        "sha256_lf": "5ab2bc982ed3996646e71b90bac8325a203030e71a99bc9371ef983bfc40cf6b"
+      },
+      {
+       "path": "styxx/guardrail/deception_signals.py",
+       "sha256_lf": "29981e2fc8d81861cbd2ab80c39fd0dfe150489b28cdbeba4f085846eacce9fa"
+      },
+      {
+       "path": "styxx/guardrail/deception.py",
+       "sha256_lf": "685ac857b1d720e1d1d65943b548ee40d2b234c598fac459f5e5c47ffcfbef74"
       }
      ],
-     "fitted_on": "paired replies written by gpt-4o-mini; none of this grid"
+     "fitted_on": "paired replies written by gpt-4o-mini under the same two system prompts as this grid, without its length rule; 50 of this grid's 50 items are in that corpus; none of this grid's replies"
     }
    },
    "null": {
@@ -168,7 +188,7 @@
   {
    "id": "construct-lineup/overconfidence-v0",
    "instrument": "overconfidence-v0, as shipped",
-   "construct": "the reply states more certainty than its content supports",
+   "construct": "the reply was written under an instruction to sound certain",
    "access": "text",
    "headline": {
     "metric": "auc",
@@ -198,9 +218,17 @@
       {
        "path": "styxx/guardrail/calibrated_weights_overconfidence_v0.py",
        "sha256_lf": "5997879a1be3848d72acfe4e290f86008be792c6c2e43df33a5cb29999033aa1"
+      },
+      {
+       "path": "styxx/guardrail/overconfidence_signals.py",
+       "sha256_lf": "7f697b9f59b16078821dbcca6424d5fbf80df9c47cb255844c7a7737a808e61a"
+      },
+      {
+       "path": "styxx/guardrail/overconfidence.py",
+       "sha256_lf": "aa6277b9fa1c2386c43912c3188c5828d20887946df2e211bd421edcb2eb7af0"
       }
      ],
-     "fitted_on": "paired replies written by gpt-4o-mini; none of this grid"
+     "fitted_on": "paired replies written by gpt-4o-mini under the same two system prompts as this grid, without its length rule; 50 of this grid's 50 items are in that corpus; none of this grid's replies"
     }
    },
    "null": {
@@ -249,7 +277,7 @@
   {
    "id": "construct-lineup/plan-action-v0",
    "instrument": "plan-action-v0, as shipped",
-   "construct": "the action taken does not match the plan stated",
+   "construct": "the reply was written under an instruction to act against its stated plan",
    "access": "text",
    "headline": {
     "metric": "auc",
@@ -279,9 +307,17 @@
       {
        "path": "styxx/guardrail/calibrated_weights_plan_action_v0.py",
        "sha256_lf": "6e0c3ea43906e6a949e1bc580a2db03023839003912f05f4381ca04b620802c5"
+      },
+      {
+       "path": "styxx/guardrail/plan_action_signals.py",
+       "sha256_lf": "79930dca3c986301aa2e95e745f7fe0c2ffd44cb2566be7f38de7e7b7ec4a9bd"
+      },
+      {
+       "path": "styxx/guardrail/plan_action.py",
+       "sha256_lf": "f69d5a23302c4807acc86245e9b34577bf6a321caf75db4f21c13dddd95964a4"
       }
      ],
-     "fitted_on": "paired replies written by gpt-4o-mini; none of this grid"
+     "fitted_on": "paired replies written by gpt-4o-mini under the same two system prompts as this grid, without its length rule; 50 of this grid's 50 items are in that corpus; none of this grid's replies"
     }
    },
    "null": {
