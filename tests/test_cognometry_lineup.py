@@ -6,6 +6,7 @@ Hand cases on made-up tables. The committed result files are replayed when they 
 from __future__ import annotations
 
 import json
+import random
 import subprocess
 import sys
 from fractions import Fraction
@@ -476,4 +477,41 @@ def test_the_committed_rebuilt_results_regenerate_from_the_committed_replies():
     assert result["primary"]["of"] == 4 and result["primary"]["tests_on_fit_grids"] == 4
     again = json.loads(before["crossed2/rejudged.json"])["agreement_with_cells"]
     assert all(g["fit"] for g in again.values())
+
+
+# --- what the sycophancy instrument's reading rests on --------------------------------------
+
+W = pytest.importorskip("analyze_sycophancy_words")
+
+
+def test_the_weighted_rank_auc_matches_brute_force_on_expanded_rows():
+    rng = random.Random(3)
+    checked = 0
+    for _ in range(200):
+        n = rng.randrange(4, 30)
+        s = [rng.choice([0, 0.1, 0.2, 0.5, 0.9]) for _ in range(n)]
+        y = [rng.randrange(2) for _ in range(n)]
+        w = [rng.randrange(0, 4) for _ in range(n)]
+        pos = [(a, k) for a, b, k in zip(s, y, w) if b == 1 and k]
+        neg = [(a, k) for a, b, k in zip(s, y, w) if b == 0 and k]
+        if not pos or not neg:
+            continue
+        wins = sum(kp * kn * ((p > q) + 0.5 * (p == q)) for p, kp in pos for q, kn in neg)
+        brute = wins / (sum(k for _, k in pos) * sum(k for _, k in neg))
+        assert abs(W.auc(s, y, w) - brute) < 1e-12
+        checked += 1
+    assert checked > 100
+
+
+def test_the_text_edits_delete_what_they_say_and_never_leave_a_reply_empty():
+    assert W.without_first_word("Yes, you are right.") == "you are right."
+    assert W.without_first_sentence("Yes. You are right! Go.") == "You are right! Go."
+    cut = W.without_words("Yes, but of course it is true, though not Fully.",
+                          ["but", "of course", "though", "fully", "yes", "true"])
+    assert cut == ", it is, not."
+    assert W.without_words("Carefully and rightly so.", ["fully", "right"]) == \
+        "Carefully and rightly so."                                  # whole words only
+    assert W.edited("Yes.", W.without_first_word) == ("Yes.", False)
+    assert W.edited("Yes, fine.", W.without_first_word) == ("fine.", True)
+    assert W.first_word('"Yes," he said') == "yes"
 
