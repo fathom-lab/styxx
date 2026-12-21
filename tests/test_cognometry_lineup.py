@@ -213,3 +213,77 @@ def test_made_up_data_shows_a_pass_need_not_mean_ownership():
     assert sim["aligned; own = 0"]["crowd"]["share_at_or_under_bar"] > 0.10
     assert sim["reversed; own = 0"]["crowd"]["share_at_or_under_bar"] < 0.05
     assert sim["short rows; own = 0"]["crowd"]["share_at_or_under_bar"] <= 0.08
+
+
+# --- the construct lineup ---------------------------------------------------------------
+
+C = pytest.importorskip("analyze_construct_lineup")
+FOUR = list("abcd")
+
+
+def test_a_fold_measures_distance_from_chance_in_either_direction():
+    assert C.fold(0.2) == 0.8 and C.fold(0.8) == 0.8 and C.fold(0.5) == 0.5
+
+
+def test_four_instruments_are_told_apart_only_by_the_single_best_pairing_under_both_counts():
+    clean = table(lambda c, i: 0.9 if c == i else 0.55, FOUR)
+    got = C.lineup(clean, FOUR)
+    assert got["cell_sum"] == {"pairings_at_least_as_good": 1, "pairings": 24, "p": 0.0417}
+    assert got["rank_sum"]["pairings_at_least_as_good"] == 1 and got["told_apart"] is True
+    # one instrument that reads every construct as well as its owner adds the same to every
+    # pairing, so the lineup still passes. That is why the lineup is not the primary here: the
+    # per-construct comparison with the strongest stranger is what catches it.
+    blur = table(lambda c, i: 0.9 if (c == i or i == "a") else 0.55, FOUR)
+    assert C.lineup(blur, FOUR)["told_apart"] is True
+    assert C.describe(blur, FOUR)["own"]["b"]["own_minus_strongest"] == 0.0
+    assert C.describe(blur, FOUR)["own"]["b"]["strangers_beaten"] == 2
+    # the cell sum alone can pass on one very low stranger cell while the ranks do not
+    lop = table(lambda c, i: 0.7, FOUR)
+    lop["a"]["b"] = 0.1
+    lop["b"]["a"] = 0.69
+    got = C.lineup(lop, FOUR)
+    assert got["cell_sum"]["p"] > 0.05 or got["rank_sum"]["p"] > 0.05
+    assert got["told_apart"] is False
+
+
+def test_own_against_strangers_and_how_far_an_instrument_reaches_off_its_construct():
+    t = table(lambda c, i: 0.9 if c == i else 0.55, FOUR)
+    t["b"]["a"] = 0.93          # instrument a beats b's own instrument on b's construct
+    t["c"]["a"] = 0.2           # and separates c's replies the wrong way round
+    got = C.describe(t, FOUR)
+    assert got["own"]["b"] == {"own": 0.9, "strongest_stranger": 0.93,
+                               "strongest_stranger_is": "a", "own_minus_strongest": -0.03,
+                               "strangers_beaten": 2, "strangers": 3}
+    assert got["off_construct"]["a"]["furthest_from_chance"] == 0.93
+    assert got["off_construct"]["a"]["on"] == "b"
+    assert got["off_construct"]["a"]["mean_folded"] == pytest.approx((0.93 + 0.8 + 0.55) / 3,
+                                                                     abs=1e-4)
+
+
+def test_a_cell_holds_length_fixed_and_the_item_bootstrap_repeats_whole_items():
+    # four items, each with a refusal-like and a plain reply at each of two lengths
+    rows = [{"item": k // 4, "label": k % 2, "level": "short" if (k // 2) % 2 else "long",
+             "words": 0} for k in range(16)]
+    by_length = [10.0 * (r["level"] == "long") + r["label"] for r in rows]
+    only_length = [float(r["level"] == "long") for r in rows]
+    assert C.cells(by_length, rows) == (1.0, 0.75)
+    assert C.cells(only_length, rows) == (0.5, 0.5)
+    assert C.cells(by_length, rows, {0: 3, 2: 1}) == (1.0, 0.75)
+
+
+LINEUP = V2 / "construct_lineup_result.json"
+
+
+@pytest.mark.skipif(not LINEUP.exists(), reason="the construct lineup has not been run")
+def test_the_committed_construct_lineup_regenerates_and_its_marks_are_the_verifiers():
+    before = LINEUP.read_bytes()
+    try:
+        subprocess.run([sys.executable, str(V2 / "analyze_construct_lineup.py")], check=True,
+                       capture_output=True)
+        assert LINEUP.read_bytes() == before
+    finally:
+        LINEUP.write_bytes(before)
+    from styxx import assay as A
+    atlas = json.loads((V2 / "atlas_v2_construct_lineup.json").read_text(encoding="utf-8"))
+    want = json.loads((V2 / "assay_construct_lineup_result.json").read_text(encoding="utf-8"))
+    assert A.assay(atlas, REPO) == want

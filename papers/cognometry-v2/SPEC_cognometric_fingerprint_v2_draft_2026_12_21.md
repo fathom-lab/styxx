@@ -228,6 +228,10 @@ stranger stated in full could hide a tie. A stranger therefore matches when it i
 unit of the coarser of the two stated precisions, never coarser than two decimals. State both
 at the precision of their files.
 
+A stranger can also be an instrument built for another construct, scored on this construct's
+data: a deception instrument on sycophancy replies. That is the discriminant validity of
+Campbell and Fiske's multitrait-multimethod matrix (1959), asked of one reading at a time.
+
 What the verifier cannot check, and a reader must:
 
 - **The list.** The mark is only as complete as the list. An issuer who lists only weak
@@ -336,3 +340,7 @@ instrument quality and subject difficulty add; a stranger matches within the sta
 stranger's value must lie between 0 and 1; `strangers` on a cosine reading is refused; the same
 `from` twice is refused whatever its case or spacing; the two things the verifier cannot check
 about a stranger are named. No mark of any committed reading moved.
+
+Added with the construct lineup (`PREREG_construct_lineup_2026_12_21.md`, before it was run):
+one paragraph in 5f naming an instrument built for another construct as a stranger, and its
+lineage. No rule changed.
