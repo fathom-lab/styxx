@@ -52,9 +52,10 @@ AUC_NULL = 0.5              # the auc null is fixed in this draft; an issuer may
 MAX_DIM = 10 ** 9
 
 ADVERSE_ORDER = (
-    "MISMATCH", "UNRECEIPTED", "DERIVED", "AT-NULL", "NULL-EXPECTED", "OFF-NULL", "NO-FLOOR",
-    "FLOOR-CARRIED", "CONTROL-CARRIED", "IN-SAMPLE", "TRANSFER-FAILED",
+    "MISMATCH", "UNRECEIPTED", "DERIVED", "AT-NULL", "NULL-EXPECTED", "OFF-NULL", "THIN",
+    "NO-FLOOR", "FLOOR-CARRIED", "CONTROL-CARRIED", "IN-SAMPLE", "TRANSFER-FAILED",
 )
+Z95 = 1.96                  # the lower bound of section 5a is the headline minus 1.96 standard errors
 
 _INDEX = re.compile(r"^(0|[1-9][0-9]*)$")
 #: what can go wrong while a receipt's file is found, read and parsed
@@ -113,26 +114,41 @@ def _resolve_pointer(doc: Any, pointer: str) -> Any:
     return cur
 
 
-def check_receipt(receipt: Any, value: float, repo: Path) -> Tuple[bool, str]:
-    """Check one receipt against the files under ``repo``. Returns (ok, reason)."""
+def _read_pinned(receipt: Any, repo: Path) -> Tuple[Optional[bytes], str]:
+    """The bytes of the file a receipt names, if it is inside the repository and its hash holds."""
     if not isinstance(receipt, dict):
-        return False, "receipt is not an object"
+        return None, "receipt is not an object"
     rel = receipt.get("path")
     want = receipt.get("sha256_lf")
     if not isinstance(rel, str) or not isinstance(want, str):
-        return False, "receipt needs path and sha256_lf"
+        return None, "receipt needs path and sha256_lf"
     try:
         root = repo.resolve()
         target = (root / rel).resolve()
         if root != target and root not in target.parents:
-            return False, "receipt path leaves the repository"
+            return None, "receipt path leaves the repository"
         if not target.is_file():
-            return False, "no such file: %s" % rel
+            return None, "no such file: %s" % rel
         data = target.read_bytes()
     except _READ_ERRORS:
-        return False, "cannot read the receipt's file"
+        return None, "cannot read the receipt's file"
     if sha256_lf(data) != want:
-        return False, "hash differs for %s" % rel
+        return None, "hash differs for %s" % rel
+    return data, "ok"
+
+
+def check_file(receipt: Any, repo: Path) -> Tuple[bool, str]:
+    """Check that a named file exists under ``repo`` with the stated hash. No value is read."""
+    data, why = _read_pinned(receipt, repo)
+    return data is not None, why
+
+
+def check_receipt(receipt: Any, value: float, repo: Path) -> Tuple[bool, str]:
+    """Check one receipt against the files under ``repo``. Returns (ok, reason)."""
+    data, why = _read_pinned(receipt, repo)
+    if data is None:
+        return False, why
+    rel = receipt["path"]
     if "pointer" in receipt:
         try:
             found = _resolve_pointer(json.loads(data.decode("utf-8")), str(receipt["pointer"]))
@@ -178,6 +194,24 @@ def _number(obj: Any, where: str) -> float:
     if math.isnan(number) or math.isinf(number):
         raise AssayError("%s needs a finite value" % where)
     return number
+
+
+def auc_standard_error(auc: float, n_pos: int, n_neg: int) -> float:
+    """Hanley and McNeil's (1982) standard error of an AUC from the two class counts."""
+    q1 = auc / (2.0 - auc)
+    q2 = 2.0 * auc * auc / (1.0 + auc)
+    var = (auc * (1.0 - auc) + (n_pos - 1) * (q1 - auc * auc)
+           + (n_neg - 1) * (q2 - auc * auc)) / (n_pos * n_neg)
+    return math.sqrt(max(var, 0.0))
+
+
+def _count(obj: Dict[str, Any], key: str, where: str) -> Optional[int]:
+    value = obj.get(key)
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= MAX_DIM:
+        raise AssayError("%s: %s must be a positive whole number" % (where, key))
+    return value
 
 
 def _same_place(a: Any, b: Any) -> bool:
@@ -260,6 +294,39 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
     if above <= 0:
         marks.append("AT-NULL")
         return _finish(out, marks, notes)
+    if h > 1.0:
+        raise AssayError("%s: an auc lies between 0 and 1" % rid)
+
+    # section 5a: the lower bound of the headline, when the two class counts are stated
+    n_pos = _count(head, "n_pos", "%s: headline" % rid)
+    n_neg = _count(head, "n_neg", "%s: headline" % rid)
+    low_above = None
+    if n_pos is not None and n_neg is not None:
+        out["ci_low"] = h - Z95 * auc_standard_error(h, n_pos, n_neg)
+        low_above = out["ci_low"] - z
+        if low_above <= 0:
+            marks.append("THIN")
+    else:
+        notes.append("class counts are not stated, so the headline's uncertainty was not assessed")
+
+    # section 5b: a headline that is itself a test of a frozen instrument on data it was not
+    # fitted on. The verifier checks that the named instrument file exists with the stated hash;
+    # that the file is the instrument, and was not fitted on this data, is the issuer's statement.
+    frozen = head.get("frozen")
+    is_frozen = False
+    if frozen is not None:
+        inst = frozen.get("instrument") if isinstance(frozen, dict) else None
+        if not isinstance(inst, dict) or not isinstance(frozen.get("fitted_on"), str) \
+                or not frozen["fitted_on"].strip():
+            raise AssayError("%s: frozen needs an instrument receipt and fitted_on" % rid)
+        ok, why = check_file(inst, repo)
+        if ok:
+            is_frozen = True
+            out["frozen"] = True
+        else:
+            notes.append("frozen instrument: %s" % why)
+            if "MISMATCH" not in marks:
+                marks.append("MISMATCH")
 
     def companion(name: str) -> Optional[float]:
         obj = reading.get(name)
@@ -281,6 +348,10 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
         out["floor_share"] = _share(floor - z, above)
         if out["floor_share"] >= FLOOR_SHARE_BAR:
             marks.append("FLOOR-CARRIED")
+        elif low_above is not None and low_above > 0 \
+                and _share(floor - z, low_above) >= FLOOR_SHARE_BAR and "THIN" not in marks:
+            # the headline clears the floor, but its lower bound does not
+            marks.append("THIN")
 
     control = companion("control")
     if control is not None:
@@ -303,7 +374,8 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
         elif state:
             counted.append((value, item["to"]))
     if not counted:
-        marks.append("IN-SAMPLE")
+        if not is_frozen:
+            marks.append("IN-SAMPLE")
     else:
         worst, where = min(counted)
         out["transfer_n"] = len(counted)
@@ -320,9 +392,50 @@ def _share(part: float, whole: float) -> float:
     return round(part / whole, 9)
 
 
+def _needs(out: Dict[str, Any], marks: List[str]) -> List[str]:
+    """For each adverse mark, the number or the file that would remove it. Arithmetic only."""
+    needs: List[str] = []
+    h = out["headline"]
+    half = AUC_NULL + 0.5 * (h - AUC_NULL)          # the value that keeps exactly one half
+    for mark in marks:
+        if mark == "MISMATCH":
+            needs.append("a receipt that matches its file")
+        elif mark == "UNRECEIPTED":
+            needs.append("a committed result file holding the headline")
+        elif mark == "DERIVED":
+            needs.append("a run on the model itself; a derived number cannot hold")
+        elif mark == "AT-NULL":
+            needs.append("a headline above chance")
+        elif mark in ("NULL-EXPECTED", "OFF-NULL"):
+            needs.append("a different kind of reading; a cosine cannot hold")
+        elif mark == "THIN":
+            needs.append("more rows: at this size the lower bound (%.4f) does not clear %s"
+                         % (out["ci_low"], "chance" if out["ci_low"] <= AUC_NULL else "the floor"))
+        elif mark == "NO-FLOOR":
+            needs.append("a content-blind floor on the headline's data, below %.4f" % half)
+        elif mark == "FLOOR-CARRIED":
+            want = AUC_NULL + 2.0 * (out["floor"] - AUC_NULL)
+            if want >= 1.0:
+                needs.append("data where the floor is lower; with a floor of %.4f no headline "
+                             "can clear it" % out["floor"])
+            else:
+                needs.append("a headline above %.4f on this data, or data where the floor is "
+                             "lower than %.4f" % (want, out["floor"]))
+        elif mark == "CONTROL-CARRIED":
+            needs.append("a control above %.4f; it is %.4f" % (half, out["control"]))
+        elif mark == "IN-SAMPLE":
+            needs.append("the instrument, frozen, on data it was not fitted on, scoring at "
+                         "least %.4f" % half)
+        elif mark == "TRANSFER-FAILED":
+            needs.append("its weakest transfer at or above %.4f; it is %.4f (%s)"
+                         % (half, out["transfer_min"], out["transfer_min_to"]))
+    return needs
+
+
 def _finish(out: Dict[str, Any], marks: List[str], notes: List[str]) -> Dict[str, Any]:
     ordered = [m for m in ADVERSE_ORDER if m in marks]
     out["marks"] = ordered or ["HELD"]
+    out["needs"] = _needs(out, ordered)
     out["notes"] = notes
     return out
 
@@ -367,7 +480,7 @@ def _fmt(value: Any, share: Any = None) -> str:
     return "%s (%s)" % (text, ("%.2f" % share).replace("-0.00", "0.00"))
 
 
-def render(report: Dict[str, Any]) -> str:
+def render(report: Dict[str, Any], needs: bool = False) -> str:
     rows = [("reading", "headline", "floor (share)", "control (loss)", "worst transfer (kept)",
              "marks")]
     for r in report["readings"]:
@@ -379,7 +492,8 @@ def render(report: Dict[str, Any]) -> str:
             r["id"], _fmt(r["headline"]),
             _fmt(r.get("floor"), r.get("floor_share")),
             _fmt(r.get("control"), r.get("control_loss")),
-            _fmt(r.get("transfer_min"), r.get("transfer_kept")),
+            _fmt(r.get("transfer_min"), r.get("transfer_kept"))
+            if "transfer_min" in r else ("frozen test" if r.get("frozen") else "-"),
             " ".join(r["marks"]),
         ))
     widths = [max(len(row[i]) for row in rows) for i in range(len(rows[0]))]
@@ -389,6 +503,10 @@ def render(report: Dict[str, Any]) -> str:
     for r in report["readings"]:
         for note in r["notes"]:
             lines.append("note  %s: %s" % (r["id"], note))
+    if needs:
+        for r in report["readings"]:
+            for need in r["needs"]:
+                lines.append("needs %s: %s" % (r["id"], need))
     lines.append("")
     lines.append("%d of %d readings HELD. Receipts: %s." % (
         report["n_held"], report["n_readings"],
@@ -447,6 +565,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_verify.add_argument("fingerprint")
     p_verify.add_argument("--repo", default=".", help="root the receipt paths are read from")
     p_verify.add_argument("--json", action="store_true", help="print the report as JSON")
+    p_verify.add_argument("--needs", action="store_true",
+                          help="also print, for each mark, what would remove it")
     try:
         args = parser.parse_args(argv)
     except SystemExit as exc:
@@ -472,7 +592,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.json:
         print(json.dumps(report, indent=1, sort_keys=True))
     else:
-        print(render(report))
+        print(render(report, needs=args.needs))
     return 0 if report["receipts_ok"] else 1
 
 

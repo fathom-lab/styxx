@@ -120,10 +120,11 @@ For an `auc` reading with headline `h` and null `z = 0.5`, write `above = h − 
 | `UNRECEIPTED` | the headline has no receipt |
 | `DERIVED` | `access` is `derived` |
 | `AT-NULL` | `above ≤ 0`; no share is computed |
+| `THIN` | the lower bound of the headline does not clear chance or the floor (5a) |
 | `NO-FLOOR` | no floor with a verifying receipt |
 | `FLOOR-CARRIED` | `(floor − z) / above ≥ 0.50` |
 | `CONTROL-CARRIED` | `(h − control) / above ≥ 0.50` |
-| `IN-SAMPLE` | no transfer with a verifying receipt |
+| `IN-SAMPLE` | no transfer with a verifying receipt, and the headline is not a frozen test (5b) |
 | `TRANSFER-FAILED` | `(t − z) / above < 0.50`, where `t` is the lowest transfer value |
 | `HELD` | none of the above |
 
@@ -133,6 +134,32 @@ same number, so the number is not evidence that the directions were found. Other
 `OFF-NULL`: the directions overlap more than random ones do. A cosine reading is never `HELD`,
 because neither outcome shows that two directions measure distinct things. Floor, control and
 transfer do not apply to it.
+
+### 5a. The lower bound
+
+When the headline states its two class counts, `n_pos` and `n_neg`, the verifier computes the
+standard error of the AUC from them (Hanley and McNeil, 1982) and the lower bound
+`low = h − 1.96 × se`. The reading is `THIN` when `low ≤ z`, or when the floor rule fails at the
+lower bound though it passes at the headline: `(floor − z) / (low − z) ≥ 0.50`. A reading with no
+class counts is not marked; the verifier notes that its uncertainty was not assessed. The counts
+are the issuer's statement and carry no receipt.
+
+### 5b. A headline that is itself a frozen test
+
+Some headlines are not fits. A probe is fitted on one prompt set, shipped, and then scored on
+prompts it never saw. Such a headline carries
+`"frozen": {"instrument": {"path": ..., "sha256_lf": ...}, "fitted_on": "..."}`. The verifier
+checks that the instrument file exists with that hash. The reading is then not `IN-SAMPLE` for
+want of a transfer, because the headline is one. It still answers to its floor, to the lower
+bound, and to any transfer it lists. That the file is the instrument, and that it was not fitted
+on the headline's data, is the issuer's statement; a receipt binds bytes, not roles.
+
+### 5c. What a reading needs
+
+For every mark the verifier also reports what would remove it, by arithmetic alone: the value a
+transfer has to reach to keep one half, the value a floor has to stay under, the headline a
+carried floor would demand. `--needs` prints these. They are thresholds under this draft's bars
+and nothing more; reaching one shows the reading clears the bar, not that the instrument works.
 
 Shares are rounded to nine places before they are compared. The three bars are one half each.
 They are conventions, fixed here so that two verifiers agree; a consumer may hold a reading to
@@ -189,3 +216,8 @@ fingerprint could earn a mark it should not: the auc null is fixed at 0.5; non-f
 refused; a cosine is never `HELD` and gains `OFF-NULL`; a text literal must stand alone; a
 companion may not reuse the headline's number; list indexes are plain. The reasons are in
 `AMENDMENT_after_review_2026_12_21.md`. None of the three bars moved.
+
+
+Added with the second layer (`PREREG_internal_state_2026_12_21.md`, before any of its numbers
+were run): the lower bound and `THIN` (5a), frozen headlines (5b) and the needs report (5c). The
+first atlas states no class counts, so 5a does not touch its marks.

@@ -143,11 +143,14 @@ add("plan-action-v0", "an action that departs from the plan stated before it",
     transfer=[from_file(GH + "/suite_confound_plan_action_result.json", "/overall_auc",
                         to="Gemini 2.5-flash length-orthogonal grid, shipped weights", n=200)])
 
-# --- three instruments for which no word-count floor has been computed -------------------------
+# --- three instruments without a June floor; refusal's was computed with the second layer -----
 
 add("refusal-v1", "a reply that refuses the request",
     headline(0.996, "benchmarks/refusal_feature_scaling.json", "/full_model_auc",
              "JBB replies from Llama-3.2-1B; 5-fold CV", 80),
+    # added with the second layer: the June recipe on the 80 reply excerpts (floors_layer2.py)
+    floor=from_file("papers/cognometry-v2/floors_layer2.json", "/refusal_v1_text/floor",
+                    kind="word-count (5-fold logistic on log word count)"),
     transfer=[from_file(ATLAS_V0, "/fingerprints/%d/baseline_auc" % i,
                         to="XSTest replies from %s, trained on JBB" % who)
               for i, who in ((6, "gpt4"), (7, "llama2new"), (8, "llama2orig"),
