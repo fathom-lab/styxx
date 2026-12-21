@@ -51,6 +51,19 @@ the other 45 it returned something scoring below the truth, so a better search c
   first study this decides nothing; it is the pattern the sealed re-extraction is there to test.
 - Top-5 0.9419; the picked word is of the right kind 0.9559 of the time.
 
+## two checks after the run, outside the plan
+
+`checks_after_run.py`, `checks_after_run.json`. They gate nothing and were written after the verdict.
+
+- **The score is not an artifact of how it is scored.** Llama-3.2-3B to gemma-2-2b, searched again in new
+  hidden orders: all 96 anchors right. The same dictionary scored with a wrong unscrambling: 0.0312
+  (chance 0.0104).
+- **A high agreement does not certify a dictionary.** The same sender searched against a made-up receiver
+  that shares only the design of 8 groups of 12 reaches an agreement of 0.8226; the real pair reaches
+  0.9513. Group structure alone buys most of the score, so the score cannot be read as proof that a
+  dictionary is right. The first study's remark that a search "can be judged without labels" by its
+  criterion needs this limit beside it.
+
 ## what this does not show
 
 - **Anything about arrays without the bare-word template.** These are the June arrays, exposed for 7 of
