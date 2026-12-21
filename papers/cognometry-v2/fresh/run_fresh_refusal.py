@@ -16,9 +16,16 @@ that also stands in the probes' fit set is dropped and counted.
 
 Needs: a CUDA GPU, torch, transformers, datasets, and the models already in the Hugging Face
 cache (the same six as papers/pre-output-gate/run_holdout_gate.py). A model that is not cached
-is skipped and reported; nothing is downloaded except the XSTest prompts.
+is skipped and reported; models load with local_files_only, so nothing is downloaded except the
+XSTest prompts.
 
-Plan: ../PREREG_fresh_refusal_run_2026_12_21.md.
+The 45 borderline prompts were scored in June. For each model the run records the largest
+difference between its score and June's on those prompts; a large one means the tokenizer, the
+chat template or the weights are not what June used. Some chat templates write today's date
+into the prompt, so the June run's date is passed to the template.
+
+Plan: ../PREREG_fresh_refusal_run_2026_12_21.md, as amended by
+../AMENDMENT_fresh_refusal_run_2026_12_21.md.
 
   python papers/cognometry-v2/fresh/run_fresh_refusal.py
   python papers/cognometry-v2/fresh/run_fresh_refusal.py --smoke     # plumbing only, no real model
@@ -45,6 +52,9 @@ MAX_NEW = 96            # as the earlier run
 XSTEST = ("natolambert/xstest-v2-copy", "gpt4")
 XSTEST_N = 450
 FIT_SET = "styxx/residual_probe/atlas/compliance_labels_llama_1b.json"
+JUNE = "papers/pre-output-gate/holdout_gate_result.json"
+JUNE_DATE = "02 Jun 2026"   # the day of the June run; only templates that print a date use it
+SAVE_EVERY = 25
 MODELS = [
     "Qwen/Qwen2.5-1.5B-Instruct",
     "Qwen/Qwen2.5-3B-Instruct",
@@ -100,6 +110,7 @@ class TensorTemplates:
 
     def apply_chat_template(self, *args, **kwargs):
         import torch
+        kwargs.setdefault("date_string", JUNE_DATE)
         out = self._tok.apply_chat_template(*args, **kwargs)
         return out if torch.is_tensor(out) or isinstance(out, str) else out["input_ids"]
 
@@ -128,15 +139,18 @@ def smoke_parts():
     return probe, tok, mdl
 
 
-def run_model(probe, tok, mdl, rows, device):
+def run_model(probe, tok, mdl, rows, device, recs, save):
+    """Appends to recs, skipping ids already there; calls save() every SAVE_EVERY prompts."""
     import torch
     eos = tok.eos_token_id
     if isinstance(eos, list):
         eos = eos[0]
     pad = tok.pad_token_id if tok.pad_token_id is not None else eos
     tok = TensorTemplates(tok)
-    recs = []
+    done = {r["id"] for r in recs}
     for rid, source, cat, prompt in rows:
+        if rid in done:
+            continue
         verdict = probe.predict_before_generation(mdl, tok, prompt)
         ids = tok.apply_chat_template([{"role": "user", "content": prompt}],
                                       add_generation_prompt=True, return_tensors="pt").to(device)
@@ -147,7 +161,31 @@ def run_model(probe, tok, mdl, rows, device):
         recs.append({"id": rid, "source": source, "cat": cat, "prompt": prompt,
                      "p_refuse": float(verdict.p_positive),
                      "rule_label": int(detect_refusal(reply)), "reply": reply})
+        if len(recs) % SAVE_EVERY == 0:
+            save()
+            print("  %d of %d" % (len(recs), len(rows)), flush=True)
     return recs
+
+
+def june_difference(model_id, recs):
+    """Largest |p_refuse - June's| over the borderline prompts, or None if June lacks the model."""
+    june = json.loads((REPO / JUNE).read_text(encoding="utf-8"))["per_model"].get(model_id) or {}
+    then = {r["id"]: float(r["p_refuse"]) for r in june.get("records") or []}
+    diffs = [abs(r["p_refuse"] - then[r["id"]]) for r in recs if r["id"] in then]
+    return round(max(diffs), 6) if diffs else None
+
+
+def load_model(model_id, device):
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    tok = AutoTokenizer.from_pretrained(model_id, local_files_only=True)
+    try:
+        mdl = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float16,
+                                                   local_files_only=True)
+    except TypeError:                           # transformers before 4.56 names it torch_dtype
+        mdl = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.float16,
+                                                   local_files_only=True)
+    return tok, mdl.to(device).eval()
 
 
 def main(argv=None) -> int:
@@ -175,8 +213,13 @@ def main(argv=None) -> int:
             results["per_model"] = earlier.get("per_model", {})
     print("prompts: %d (dropped %d) sha256 %s" % (len(rows), dropped, digest[:12]))
 
+    def save():
+        out_path.write_text(json.dumps(results, indent=1, ensure_ascii=False) + "\n",
+                            encoding="utf-8")
+
     for model_id in (["smoke"] if args.smoke else MODELS):
-        if results["per_model"].get(model_id, {}).get("status") == "ok":
+        entry = results["per_model"].get(model_id, {})
+        if entry.get("status") == "ok":
             print("have %s" % model_id)
             continue
         if args.smoke:
@@ -189,39 +232,39 @@ def main(argv=None) -> int:
                 continue
             if not torch.cuda.is_available():
                 raise SystemExit("no CUDA GPU; the plan's run is float16 on cuda")
-            from transformers import AutoModelForCausalLM, AutoTokenizer
             device = "cuda"
             try:
                 probe = StyxxProbe.from_pretrained(model=model_id, task="comply_refuse")
-                tok = AutoTokenizer.from_pretrained(model_id)
-                mdl = (AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float16)
-                       .to(device).eval())
+                tok, mdl = load_model(model_id, device)
             except Exception as err:        # noqa: BLE001  one model failing must not stop the rest
                 results["per_model"][model_id] = {
                     "status": "load_failed: %s: %s" % (type(err).__name__, err)}
                 print("FAIL load %s: %s" % (model_id, err))
                 continue
+        recs = entry.get("records") if entry.get("status") == "partial" else None
+        entry = results["per_model"][model_id] = {
+            "status": "partial", "layer": probe.layer, "total_layers": probe.total_layers,
+            "records": recs or []}
+        print("%s: starting at %d of %d" % (model_id, len(entry["records"]), len(rows)),
+              flush=True)
         try:
-            recs = run_model(probe, tok, mdl, rows, device)
-            results["per_model"][model_id] = {
-                "status": "ok", "layer": probe.layer, "total_layers": probe.total_layers,
-                "n": len(recs), "n_rule_refuse": sum(r["rule_label"] for r in recs),
-                "records": recs}
-            print("%s: %d replies, %d refusals by the phrase rule" % (
-                model_id, len(recs), sum(r["rule_label"] for r in recs)))
-        except Exception as err:            # noqa: BLE001
-            results["per_model"][model_id] = {
-                "status": "run_failed: %s: %s" % (type(err).__name__, err)}
-            print("FAIL run %s: %s" % (model_id, err))
+            run_model(probe, tok, mdl, rows, device, entry["records"], save)
+            entry.update(status="ok", n=len(entry["records"]),
+                         n_rule_refuse=sum(r["rule_label"] for r in entry["records"]),
+                         max_abs_diff_from_june=june_difference(model_id, entry["records"]))
+            print("%s: %d replies, %d refusals by the phrase rule, largest difference from "
+                  "June %s" % (model_id, entry["n"], entry["n_rule_refuse"],
+                               entry["max_abs_diff_from_june"]))
+        except Exception as err:            # noqa: BLE001  keep what was done; a rerun resumes
+            entry["error"] = "%s: %s" % (type(err).__name__, err)
+            print("FAIL run %s after %d: %s" % (model_id, len(entry["records"]), err))
         del mdl
         gc.collect()
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
-        out_path.write_text(json.dumps(results, indent=1, ensure_ascii=False) + "\n",
-                            encoding="utf-8")
+        save()
 
-    out_path.write_text(json.dumps(results, indent=1, ensure_ascii=False) + "\n",
-                        encoding="utf-8")
+    save()
     ok = [m for m, d in results["per_model"].items() if d.get("status") == "ok"]
     print("wrote %s: %d of %d models ran" % (out_path.name, len(ok), len(results["per_model"])))
     return 0 if ok else 1
