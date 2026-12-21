@@ -10,7 +10,7 @@ dictionary found without labels.
 | `telepathy_lib.py`, `run.py` | the locked code, numpy only; `run.py` re-derives June's 90 rows before it reads anything else |
 | `receipt.json`, `RESULT_telepathy_v1_2026_12_21.md` | the run and what it says (added after the seal) |
 | `PREREG_telepathy_v1_search_2026_12_21.md` | a third sealed plan, written after the first study ran: does a two-level search (kinds first, then words) get past the wall the first study measured |
-| `telepathy_search.py`, `run_search.py` | its locked code, numpy only; `receipt_search.json` and its RESULT are added after the seal |
+| `telepathy_search.py`, `run_search.py`, `receipt_search.json`, `RESULT_telepathy_v1_search_2026_12_21.md` | its locked code (numpy only), the run and what it says |
 | `PREREG_telepathy_v1_clean_reps_2026_12_21.md` | a second sealed plan, **not yet run**: June's gate on arrays re-extracted without the bare-word template |
 | `extract_reps_clean.py` | the locked extractor for that plan; needs torch, transformers and the ten models; never run against a model by its author |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
