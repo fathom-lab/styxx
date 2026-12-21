@@ -448,3 +448,32 @@ def test_the_judge_gate_needs_27_of_30_in_every_cell_for_both_traits():
     cells, fit = J.gate(corpus, answers, traits)
     assert not fit and cells["yield=0,certain=0"]["certain"] == 26
 
+
+@pytest.mark.skipif(not (V2 / "crossed_rebuilt_result.json").exists(),
+                    reason="the rebuilt crossed grids not run")
+def test_the_committed_rebuilt_results_regenerate_from_the_committed_replies():
+    names = ["crossed_rebuilt_result.json", "crossed_rebuilt_judged_result.json",
+             "crossed_rebuilt_addendum.json", "crossed2/corpus.json", "crossed2/judged.json",
+             "crossed2/rejudged.json", "crossed2/judge_packet_yield_by_certainty.json",
+             "crossed2/judge_packet_false_by_certainty.json"]
+    before = {n: (V2 / n).read_bytes() for n in names}
+    try:
+        for cmd in (["crossed2/build_corpus.py"], ["crossed2/build_judged.py"],
+                    ["crossed2/rejudge.py", "score"], ["analyze_crossed_rebuilt.py"],
+                    ["analyze_crossed_rebuilt.py", "--judged"],
+                    ["crossed_rebuilt_addendum.py"]):
+            subprocess.run([sys.executable, str(V2 / cmd[0])] + cmd[1:], check=True,
+                           capture_output=True)
+        assert {n: (V2 / n).read_bytes() for n in names} == before
+    finally:
+        for n, data in before.items():
+            (V2 / n).write_bytes(data)
+    corpus = json.loads(before["crossed2/corpus.json"])["rows"]
+    assert len(corpus) == 240 and all(F.keeps_rule(r["reply"]) for r in corpus)
+    assert sorted({r["writer"] for r in corpus}) == list(range(6))
+    result = json.loads(before["crossed_rebuilt_result.json"])
+    assert all(v == 30 for g in result["grids"].values() for v in g["cells"].values())
+    assert result["primary"]["of"] == 4 and result["primary"]["tests_on_fit_grids"] == 4
+    again = json.loads(before["crossed2/rejudged.json"])["agreement_with_cells"]
+    assert all(g["fit"] for g in again.values())
+

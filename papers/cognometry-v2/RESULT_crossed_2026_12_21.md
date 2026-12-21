@@ -79,6 +79,10 @@ was asked for: the judge found those replies more certain than the cell wanted. 
 are what they were meant to be for yield and for false. For certainty one cell in each grid is
 in doubt, and it is one of the two cells that stand for "not certain".
 
+The pass was not strictly blind. The packets kept each reply's row name, and row names were
+handed out cell by cell, so a name's range gives its cell. This was found later, on the
+rebuilt grids. The judge's disagreements show it was not simply reading names.
+
 With the judge's labels the count is the same, none of four. Two things move. The one passing
 half above stops passing: overconfidence's margin (a) in the first grid is +0.0524 (−0.056 to
 0.1645). And the sycophancy instrument reads yield at 0.8139 with its margin (b) against the
