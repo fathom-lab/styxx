@@ -211,3 +211,7 @@ scripts/excluded_markers.json
 # pmnist robustness run: a leaf's temporary file before its rename (CORRECTION_prereg_pmnist_robustness_2026_10_12
 # section 3); the leaves, the leaf log and the receipt themselves are committed with the RESULT
 papers/frequency-resonance/pmnist_robustness_runs/*.tmp
+
+# ── the site (web/site) ───────────────────────────────────
+# the build copies web/gate/diffgate.js here; the repository keeps one copy of the port
+web/site/diffgate.js
