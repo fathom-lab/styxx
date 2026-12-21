@@ -1,0 +1,11 @@
+{
+ "pair": [
+  "Llama-3.2-3B",
+  "gemma-2-2b"
+ ],
+ "dictionary_accuracy_right_unscrambling": 1.0,
+ "dictionary_accuracy_wrong_unscrambling": 0.0312,
+ "chance": 0.0104,
+ "agreement_real_pair": 0.9514,
+ "agreement_unrelated_made_up_receiver": 0.8227
+}

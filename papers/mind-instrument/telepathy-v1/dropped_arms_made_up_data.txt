@@ -1,0 +1,25 @@
+two made-up models, dictionary accuracy, mean of 4 worlds
+noise   v0     faq    wp_k8  wp_k16 wp_k32
+0.15    0.953  0.073  0.479  0.435  0.284
+0.25    0.544  0.078  0.068  0.182  0.219
+0.35    0.227  0.026  0.000  0.016  0.120
+ten made-up models, mean dictionary accuracy over the 90 ordered pairs, mean of 2 worlds
+noise   v0_pairwise  net_consensus
+0.25    0.555        0.673
+0.35    0.238        0.252
+0.45    0.115        0.112
+two made-up models: v0's criterion at the found and at the true dictionary
+noise seed  v0_acc  crit_found  crit_truth  from_truth_acc  best_of_33_acc  best_of_33_crit
+0.2   0     0.792   0.975       0.990       1.000           0.792           0.975
+0.2   1     0.823   0.975       0.988       1.000           0.823           0.975
+0.2   2     0.802   0.983       0.990       1.000           0.802           0.983
+0.2   3     0.771   0.978       0.991       1.000           0.771           0.978
+0.35  0     0.167   0.598       0.970       1.000           0.000           0.887
+0.35  1     0.188   0.530       0.962       1.000           0.188           0.530
+0.35  2     0.302   0.932       0.971       1.000           0.302           0.932
+0.35  3     0.250   0.934       0.972       1.000           0.250           0.934
+0.5   0     0.135   0.766       0.940       1.000           0.135           0.766
+0.5   1     0.042   0.445       0.926       1.000           0.042           0.445
+0.5   2     0.125   0.869       0.941       1.000           0.125           0.869
+0.5   3     0.104   0.409       0.945       1.000           0.104           0.409
+truth scored higher in 12 of 12; refinement started at the truth stayed there in 12 of 12

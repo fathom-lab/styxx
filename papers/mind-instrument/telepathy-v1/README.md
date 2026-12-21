@@ -1,0 +1,53 @@
+# telepathy v1
+
+Six studies of the lab's June "telepathy" protocol (`../PREREG_telepathy_v0_2026_06_10.md`): a new word is
+sent from one language model to another as its 96 distances to the sender's anchor words, through a
+dictionary found without labels.
+
+| file | what it is |
+|---|---|
+| `PREREG_telepathy_v1_2026_12_21.md` | the sealed plan of the study that ran here: does the word cross or only its kind, is the wall the search or the criterion, and does a network of ten models agree on a better dictionary than pairs find |
+| `telepathy_lib.py`, `run.py` | the locked code, numpy only; `run.py` re-derives June's 90 rows before it reads anything else |
+| `receipt.json`, `RESULT_telepathy_v1_2026_12_21.md` | the run and what it says (added after the seal) |
+| `PREREG_telepathy_v1_search_2026_12_21.md` | a third sealed plan, written after the first study ran: does a two-level search (kinds first, then words) get past the wall the first study measured |
+| `telepathy_search.py`, `run_search.py`, `receipt_search.json`, `RESULT_telepathy_v1_search_2026_12_21.md` | its locked code (numpy only), the run and what it says |
+| `PREREG_telepathy_v1_landmarks_2026_12_21.md` | a fourth sealed plan: a search that is told nothing about the word set, on the June words and on the larger August bank of `papers/disjoint-worlds` |
+| `telepathy_landmarks.py`, `run_landmarks.py`, `receipt_landmarks.json`, `RESULT_telepathy_v1_landmarks_2026_12_21.md` | its locked code (numpy only), the run and what it says |
+| `PREREG_telepathy_v1_vote_2026_12_21.md` | a fifth sealed plan: can the network of models correct its own dictionaries by vote, tell which pairings to trust, and notice a model that holds other words, with no labels |
+| `telepathy_vote.py`, `run_vote.py`, `receipt_vote.json`, `RESULT_telepathy_v1_vote_2026_12_21.md` | its locked code (numpy only), the run and what it says |
+| `made_up_vote.py`, `made_up_vote.txt` | the vote on made-up networks, and a dropped arm: searching again and comparing cannot tell a right dictionary from a wrong one |
+| `PREREG_telepathy_v1_hub_2026_12_21.md` | a sixth sealed plan: is a crowd of models a better interlocutor than any one of them; a new model joins a hub built with no labels by models of other families |
+| `telepathy_hub.py`, `run_hub.py`, `receipt_hub.json`, `RESULT_telepathy_v1_hub_2026_12_21.md` | its locked code (numpy only), the run and what it says: one gate of three passed |
+| `dictionaries_landmarks.npz` | the 110 dictionaries of `receipt_landmarks.json` as the hub run found them again (keys `J|sender|receiver`, `A|sender|receiver`) |
+| `made_up_hub.py`, `made_up_hub.txt` | the hub on made-up networks: a dropped way of building it, the ceiling under true dictionaries, and the build the plan uses |
+| `made_up_landmarks.py`, `made_up_landmarks.txt` | that search on made-up word sets, including one with no groups, where it fails |
+| `checks_after_run.py`, `checks_after_run.json` | two checks made after the search's run, outside its plan |
+| `PREREG_telepathy_v1_clean_reps_2026_12_21.md` | a second sealed plan, **not yet run**: June's gate on arrays re-extracted without the bare-word template |
+| `extract_reps_clean.py` | the locked extractor for that plan; needs torch, transformers and the ten models; never run against a model by its author |
+| `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
+
+## re-running the sealed study
+
+No model and no download. About a minute and a half on one CPU core:
+
+```
+python papers/mind-instrument/telepathy-v1/run.py --out /tmp/receipt_again.json
+python -m pytest tests/test_telepathy_v1.py -q
+```
+
+`run.py` refuses to overwrite `receipt.json`; give it another path. The draws are seeded, so a rerun under the
+same numpy should print the same receipt apart from its timing.
+
+## running the second study
+
+On a machine with the models (the two Llama-3.2 repositories and gemma-2-2b-it are gated):
+
+```
+python papers/mind-instrument/telepathy-v1/extract_reps_clean.py --out DIR --only gpt2     # a first check
+python papers/mind-instrument/telepathy-v1/extract_reps_clean.py --out DIR
+python papers/mind-instrument/telepathy-v1/run.py --reps DIR/reps_clean.npz --extract-meta DIR/extract_meta.json \
+    --prereg papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_clean_reps_2026_12_21.md \
+    --out papers/mind-instrument/telepathy-v1/receipt_clean_reps.json
+```
+
+Commit `receipt_clean_reps.json`, `extract_meta.json` and `reps_clean.npz` whatever the verdict.
