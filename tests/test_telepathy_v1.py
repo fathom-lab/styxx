@@ -1,0 +1,237 @@
+"""papers/mind-instrument/telepathy-v1: the code the sealed study runs, held to what its PREREG says.
+
+Reads committed files only. No model, tokenizer, scipy or torch is needed.
+"""
+from __future__ import annotations
+
+import ast
+import hashlib
+import importlib.util
+import itertools
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+MI = ROOT / "papers" / "mind-instrument"
+TV1 = MI / "telepathy-v1"
+PREREG = TV1 / "PREREG_telepathy_v1_2026_12_21.md"
+PREREG_CLEAN = TV1 / "PREREG_telepathy_v1_clean_reps_2026_12_21.md"
+
+
+def _load(name: str, path: Path):
+    if str(TV1) not in sys.path:
+        sys.path.insert(0, str(TV1))
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+lib = _load("telepathy_lib", TV1 / "telepathy_lib.py")
+run = _load("telepathy_v1_run", TV1 / "run.py")
+ext = _load("telepathy_v1_extract", TV1 / "extract_reps_clean.py")
+
+
+def _assigned(tree: ast.Module, name: str):
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == name for t in node.targets):
+            return ast.literal_eval(node.value)
+    raise AssertionError(f"{name} not found")
+
+
+# ------------------------------------------------------------------ the assignment solver
+
+def test_lsa_is_optimal_on_small_matrices():
+    rng = np.random.default_rng(0)
+    for _ in range(300):
+        n = int(rng.integers(1, 7))
+        C = rng.standard_normal((n, n))
+        col = lib.lsa(C)
+        best = min(sum(C[i, p[i]] for i in range(n)) for p in itertools.permutations(range(n)))
+        assert sorted(col.tolist()) == list(range(n))
+        assert abs(sum(C[i, col[i]] for i in range(n)) - best) < 1e-9
+
+
+def test_lsa_matches_scipy_where_scipy_is_installed():
+    lsa_scipy = pytest.importorskip("scipy.optimize").linear_sum_assignment
+    rng = np.random.default_rng(1)
+    for _ in range(20):
+        C = rng.standard_normal((96, 96))
+        assert np.array_equal(lib.lsa(C), lsa_scipy(C)[1])
+
+
+def test_lsa_refuses_what_it_cannot_solve():
+    with pytest.raises(ValueError):
+        lib.lsa(np.zeros((3, 4)))
+    with pytest.raises(ValueError):
+        lib.lsa(np.array([[0.0, np.nan], [1.0, 2.0]]))
+
+
+# ------------------------------------------------------------------ the readings
+
+def test_read_scores_on_a_hand_made_matrix():
+    n = 96
+    S = np.zeros((n, n))
+    S[np.arange(n), np.arange(n)] = 1.0          # every word decoded
+    r = lib.read_scores(S)
+    assert r == {"top1": 1.0, "top5": 1.0, "kind": 1.0, "within_kind": 1.0}
+    # send every word to the first word of the NEXT category, but keep the right word best inside its own
+    S = np.zeros((n, n))
+    S[np.arange(n), np.arange(n)] = 1.0
+    S[np.arange(n), ((np.arange(n) // 12 + 1) % 8) * 12] = 2.0
+    r = lib.read_scores(S)
+    assert r["top1"] == 0.0 and r["kind"] == 0.0 and r["within_kind"] == 1.0 and r["top5"] == 1.0
+    # the right category, the wrong word in it
+    S = np.zeros((n, n))
+    S[np.arange(n), (np.arange(n) // 12) * 12 + (np.arange(n) + 1) % 12] = 1.0
+    r = lib.read_scores(S)
+    assert r["top1"] == 0.0 and r["kind"] == 1.0 and r["within_kind"] == 0.0
+
+
+def test_kind_scramble_keeps_the_category_and_moves_every_word():
+    rng = np.random.default_rng(2)
+    for _ in range(50):
+        tau = lib.kind_scramble(96, rng)
+        assert sorted(tau.tolist()) == list(range(96))
+        assert np.all(tau // 12 == np.arange(96) // 12)
+        assert not np.any(tau == np.arange(96))
+        d = lib.derangement(96, rng)
+        assert sorted(d.tolist()) == list(range(96)) and not np.any(d == np.arange(96))
+
+
+def test_null_p_counts_ties_against_the_result():
+    assert lib.null_p(0.5, [0.1, 0.2, 0.3]) == pytest.approx(1 / 4)
+    assert lib.null_p(0.2, [0.1, 0.2, 0.3]) == pytest.approx(3 / 4)
+    assert lib.null_p(0.0, [0.1, 0.2, 0.3]) == 1.0
+
+
+def test_the_finder_recovers_a_copy_in_a_hidden_order():
+    rng = np.random.default_rng(3)
+    X = np.repeat(rng.standard_normal((8, 30)), 12, 0) + 0.5 * rng.standard_normal((96, 30))
+    X = X - X.mean(0)
+    X = X / np.linalg.norm(X, axis=1, keepdims=True)
+    D = np.sqrt(np.maximum(0, ((X[:, None] - X[None]) ** 2).sum(-1)))
+    perm = rng.permutation(96)
+    pi = lib.translate_v0(D, D[perm][:, perm])
+    assert np.array_equal(perm[pi], np.arange(96))
+    # started at a given dictionary it only refines: the truth is a fixed point of an exact copy
+    pi = lib.translate_v0(D, D[perm][:, perm], init=np.argsort(perm))
+    assert np.array_equal(perm[pi], np.arange(96))
+
+
+def test_network_consensus_on_made_up_models():
+    """Exact copies in hidden orders: pairwise dictionaries are right and the consensus keeps them. With
+    some pairwise dictionaries broken, the consensus restores them from the routes through other models."""
+    rng = np.random.default_rng(5)
+    X = np.repeat(rng.standard_normal((8, 30)), 12, 0) + 0.5 * rng.standard_normal((96, 30))
+    X = X - X.mean(0)
+    X = X / np.linalg.norm(X, axis=1, keepdims=True)
+    D = np.sqrt(np.maximum(0, ((X[:, None] - X[None]) ** 2).sum(-1)))
+    names = list("abcdef")
+    order = {m: rng.permutation(96) for m in names}             # hidden position p holds true word order[m][p]
+    inv = {m: np.argsort(order[m]) for m in names}
+    truth = {(a, b): inv[b][order[a]] for a in names for b in names if a != b}
+    pis = {k: lib.translate_v0(D[order[k[0]]][:, order[k[0]]], D[order[k[1]]][:, order[k[1]]]) for k in truth}
+    assert all(np.array_equal(pis[k], truth[k]) for k in truth)
+    net = lib.net_consensus(pis, names)
+    assert all(np.array_equal(net[k], truth[k]) for k in truth)
+    broken = dict(pis)
+    for k in [("a", "b"), ("b", "a"), ("c", "d")]:
+        broken[k] = lib.derangement(96, rng)[truth[k]]
+    net = lib.net_consensus(broken, names)
+    assert all(np.array_equal(net[k], truth[k]) for k in truth)
+
+
+def test_sign_test():
+    assert lib.sign_test_p(0, 0) == 1.0
+    assert lib.sign_test_p(5, 5) == 1.0
+    assert lib.sign_test_p(27, 13) < 0.05 < lib.sign_test_p(26, 14)
+    assert lib.sign_test_p(10, 0) == pytest.approx(2 / 2 ** 10)
+
+
+# ------------------------------------------------------------------ the ports are June's apparatus
+
+def test_june_receipt_is_rederived_row_for_row():
+    """G_recon of the PREREG: all 90 rows of telepathy_v0_result.json from the committed arrays."""
+    z = np.load(MI / "telepathy_reps.npz")
+    pre = {m: lib.profiles(z[m]) for m in run.MINDS}
+    rec = run.reconcile(pre, run.v0_dictionaries(pre))
+    assert rec["rows"] == 90 and rec["rows_equal"] == 90 and rec["ok"] == 1, rec["differing_rows"]
+
+
+def test_copied_lists_match_their_sources():
+    v0 = ast.parse((MI / "run_telepathy_v0.py").read_text(encoding="utf-8"))
+    gav = ast.parse((MI / "run_gavagai_v0.py").read_text(encoding="utf-8"))
+    probes = _assigned(v0, "_PROBES")
+    minds = _assigned(v0, "MINDS")
+    assert [w for ws in probes.values() for w in ws] == ext.PROBES
+    assert list(probes) == run.PROBE_KINDS
+    assert all(len(ws) == 12 for ws in probes.values())
+    assert [tuple(m) for m in minds] == ext.MINDS
+    assert [m[0] for m in minds] == run.MINDS
+    assert _assigned(gav, "FAMILY") == run.FAMILY
+    sys.path.insert(0, str(ROOT))
+    from styxx import mind
+    assert list(mind.TEMPLATES) == ext.TEMPLATES and ext.TEMPLATES[0] == "{w}"
+    assert mind.BATTERY[:len(ext.BATTERY)] == ext.BATTERY
+    cats = mind.BATTERY_CATEGORY
+    assert len(mind.BATTERY) == 96 and all(len(set(cats[i:i + 12])) == 1 for i in range(0, 96, 12))
+    assert ext.words() == list(mind.BATTERY) + ext.PROBES
+
+
+# ------------------------------------------------------------------ the extractor's array functions
+
+def test_combine_and_control_on_made_up_states():
+    rng = np.random.default_rng(4)
+    states = rng.standard_normal((192, 8, 16)).astype(np.float32)
+    states /= np.linalg.norm(states, axis=2, keepdims=True)
+    reps8, reps7 = ext.combine(states)
+    assert np.allclose(reps8, states.mean(1)) and np.allclose(reps7, states[:, 1:].mean(1))
+    assert ext.control(reps8, reps8.copy())["ok"] is True
+    c = ext.control(reps8, rng.standard_normal(reps8.shape))
+    assert c["ok"] is False and c["rows_below_bar"] > 0
+    with pytest.raises(ValueError):
+        ext.combine(states[:, :7])
+
+
+# ------------------------------------------------------------------ the seal and the receipt
+
+def _locked(prereg: Path) -> dict:
+    out = {}
+    for line in prereg.read_text(encoding="utf-8").splitlines():
+        if line.startswith("- `") and line.rstrip().endswith("`") and line.count("`") == 4:
+            _, name, _, sha, _ = line.split("`")
+            out[name] = sha
+    return out
+
+
+@pytest.mark.parametrize("prereg,files", [(PREREG, ["telepathy_lib.py", "run.py"]),
+                                          (PREREG_CLEAN, ["extract_reps_clean.py", "telepathy_lib.py", "run.py"])])
+def test_locked_files_are_the_sealed_bytes(prereg, files):
+    locked = _locked(prereg)
+    assert sorted(locked) == sorted(files)
+    for name in files:
+        data = (TV1 / name).read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(data).hexdigest() == locked[name], name
+
+
+def test_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt.json"
+    if not receipt.exists():
+        pytest.skip("the sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["result"]["recon"]["ok"] == 1 and rec["result"]["pipe"]["ok"] == 1
+    assert rec["lib_sha256"] == _locked(PREREG)["telepathy_lib.py"]
+    assert rec["runner_sha256"] == _locked(PREREG)["run.py"]
+    assert rec["reps"]["sha256"] == hashlib.sha256((MI / "telepathy_reps.npz").read_bytes()).hexdigest()
+    assert len(rec["result"]["pairs"]) == 90 and rec["result"]["I1"]["n_pairs"] == 80

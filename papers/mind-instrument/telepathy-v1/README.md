@@ -1,0 +1,40 @@
+# telepathy v1
+
+Two studies of the lab's June "telepathy" protocol (`../PREREG_telepathy_v0_2026_06_10.md`): a new word is
+sent from one language model to another as its 96 distances to the sender's anchor words, through a
+dictionary found without labels.
+
+| file | what it is |
+|---|---|
+| `PREREG_telepathy_v1_2026_12_21.md` | the sealed plan of the study that ran here: does the word cross or only its kind, is the wall the search or the criterion, and does a network of ten models agree on a better dictionary than pairs find |
+| `telepathy_lib.py`, `run.py` | the locked code, numpy only; `run.py` re-derives June's 90 rows before it reads anything else |
+| `receipt.json`, `RESULT_telepathy_v1_2026_12_21.md` | the run and what it says (added after the seal) |
+| `PREREG_telepathy_v1_clean_reps_2026_12_21.md` | a second sealed plan, **not yet run**: June's gate on arrays re-extracted without the bare-word template |
+| `extract_reps_clean.py` | the locked extractor for that plan; needs torch, transformers and the ten models; never run against a model by its author |
+| `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
+
+## re-running the sealed study
+
+No model and no download. About a minute and a half on one CPU core:
+
+```
+python papers/mind-instrument/telepathy-v1/run.py --out /tmp/receipt_again.json
+python -m pytest tests/test_telepathy_v1.py -q
+```
+
+`run.py` refuses to overwrite `receipt.json`; give it another path. The draws are seeded, so a rerun under the
+same numpy should print the same receipt apart from its timing.
+
+## running the second study
+
+On a machine with the models (the two Llama-3.2 repositories and gemma-2-2b-it are gated):
+
+```
+python papers/mind-instrument/telepathy-v1/extract_reps_clean.py --out DIR --only gpt2     # a first check
+python papers/mind-instrument/telepathy-v1/extract_reps_clean.py --out DIR
+python papers/mind-instrument/telepathy-v1/run.py --reps DIR/reps_clean.npz --extract-meta DIR/extract_meta.json \
+    --prereg papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_clean_reps_2026_12_21.md \
+    --out papers/mind-instrument/telepathy-v1/receipt_clean_reps.json
+```
+
+Commit `receipt_clean_reps.json`, `extract_meta.json` and `reps_clean.npz` whatever the verdict.
