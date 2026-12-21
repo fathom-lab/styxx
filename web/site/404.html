@@ -6,21 +6,36 @@
 <title>not found · styxx</title>
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+  :root { --bg: #0a0a0c; --ink: #e9e4d8; --dim: #9a9487; --line: #26262c; --red: #ff2330; --on-red: #0a0a0c; }
+  @media (prefers-color-scheme: light) { :root { --bg: #f4efe4; --ink: #17171b; --dim: #5b564c; --line: #cfc7b4; --red: #c9102a; --on-red: #fffaf0; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.7 ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+  main { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; max-width: 1080px; margin: 0 auto; padding: clamp(18px, 4.5vw, 44px); }
+  pre { margin: 0; font-size: clamp(7.5px, 2.75vw, 19px); line-height: 1.14; white-space: pre; overflow: hidden; }
+  .xx { color: var(--red); }
+  .tag, .dim { color: var(--dim); }
+  .tag { margin: 18px 0 40px; letter-spacing: .04em; }
+  h1 { font-size: clamp(19px, 3vw, 28px); margin: 0 0 .5em; }
+  p { margin: 0 0 1em; max-width: 70ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  a { display: inline-block; text-decoration: none; font-weight: 700; font-size: 13px; color: var(--ink); border: 1px solid var(--line); border-radius: 3px; padding: 9px 16px; }
+  a.primary { background: var(--red); border-color: var(--red); color: var(--on-red); }
+  a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+</style>
 </head>
 <body>
-<main class="lost">
-<pre class="logo" aria-hidden="true">███████╗████████╗██╗   ██╗<span class="xx">██╗  ██╗██╗  ██╗</span>
+<main>
+<pre aria-hidden="true">███████╗████████╗██╗   ██╗<span class="xx">██╗  ██╗██╗  ██╗</span>
 ██╔════╝╚══██╔══╝╚██╗ ██╔╝<span class="xx">╚██╗██╔╝╚██╗██╔╝</span>
 ███████╗   ██║    ╚████╔╝ <span class="xx"> ╚███╔╝  ╚███╔╝</span>
 ╚════██║   ██║     ╚██╔╝  <span class="xx"> ██╔██╗  ██╔██╗</span>
 ███████║   ██║      ██║   <span class="xx">██╔╝ ██╗██╔╝ ██╗</span>
 ╚══════╝   ╚═╝      ╚═╝   <span class="xx">╚═╝  ╚═╝╚═╝  ╚═╝</span></pre>
   <p class="tag">nothing crosses unseen.</p>
-  <h1 class="big">Nothing is at this address.</h1>
+  <h1>Nothing is at this address.</h1>
   <p class="dim">The page you asked for is not on this site. Nothing was hidden: it is not here.</p>
-  <p class="actions"><a class="btn primary" href="/">the front page</a> <a class="btn" href="https://github.com/fathom-lab/styxx" rel="noopener">the repository</a></p>
+  <p class="actions"><a class="primary" href="/">the front page</a> <a href="https://github.com/fathom-lab/styxx" rel="noopener">the repository</a></p>
 </main>
 </body>
 </html>

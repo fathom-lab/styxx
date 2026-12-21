@@ -306,9 +306,6 @@ h3 { font-size: 15px; }
 .drawer-quote::before { content: "“"; color: var(--red); }
 .drawer-quote::after { content: "”"; color: var(--red); }
 
-/* ── not found ───────────────────────────────────────── */
-.lost { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; max-width: 1080px; margin: 0 auto; padding: var(--pad); }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .flow, .cursor { animation: none; }

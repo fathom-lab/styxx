@@ -18,7 +18,8 @@ What is checked
 7. the page asks no other site for a script, a style, an image, a font or a frame, and its script
    makes one request, for receipts.json, from the page's own site;
 8. ``scripts/surface_lint.py`` reports nothing on the page's text;
-9. the deploy config copies the one committed port of the gate next to the page;
+9. ``web/site/assemble.sh`` builds what a host serves from the one committed port of the gate and
+   leaves the exhibit branch's files as they are, and the workflow that runs it starts by hand only;
 10. the lines the playground shows before any click carry the marks and claim kinds the port
     returns for the built example (skipped where ``node`` is not installed).
 
@@ -205,14 +206,41 @@ def test_the_word_lint_reports_nothing():
     assert run.returncode == 0, run.stdout + run.stderr
 
 
-def test_the_deploy_copies_the_one_committed_port():
-    toml = (ROOT / "netlify.toml").read_text(encoding="utf-8")
-    assert 'publish = "web/site"' in toml
-    assert "cp web/gate/diffgate.js web/site/diffgate.js" in toml
-    assert "styxxDiffgateJS" in (ROOT / "web" / "gate" / "diffgate.js").read_text(encoding="utf-8")
+def test_the_site_is_assembled_from_the_one_committed_port(tmp_path):
+    """assemble.sh builds what a host serves: the exhibit branch as it is, its index kept as
+    exhibit.html, the front page at the root and the port copied from web/gate."""
+    assert "web/site/diffgate.js" in (ROOT / ".gitignore").read_text(encoding="utf-8").split()
     assert 'src="diffgate.js"' in INDEX.read_text(encoding="utf-8")
-    ignored = (ROOT / ".gitignore").read_text(encoding="utf-8").split()
-    assert "web/site/diffgate.js" in ignored
+    bash = shutil.which("bash")
+    if bash is None or sys.platform.startswith("win"):
+        pytest.skip("assemble.sh needs bash, find and sed")
+    exhibit = tmp_path / "exhibit"
+    (exhibit / "ledger").mkdir(parents=True)
+    (exhibit / ".git").mkdir()
+    (exhibit / "index.html").write_text("the exhibit's own index", encoding="utf-8")
+    (exhibit / "ledger" / "ledger.jsonl").write_text("{}\n", encoding="utf-8")
+    out = tmp_path / "out"
+    run = subprocess.run([bash, str(SITE / "assemble.sh"), str(exhibit), str(out), "/styxx/"],
+                         capture_output=True, text=True, encoding="utf-8")
+    assert run.returncode == 0, run.stderr
+    assert (out / "exhibit.html").read_text(encoding="utf-8") == "the exhibit's own index"
+    assert (out / "ledger" / "ledger.jsonl").read_text(encoding="utf-8") == "{}\n"
+    assert not (out / ".git").exists() and not (out / "README.md").exists()
+    assert (out / "index.html").read_bytes() == INDEX.read_bytes()
+    assert (out / "diffgate.js").read_bytes() == (ROOT / "web" / "gate" / "diffgate.js").read_bytes()
+    assert 'href="/styxx/"' in (out / "404.html").read_text(encoding="utf-8")
+    # a file of the front page's name on the exhibit branch stops the build, it is not replaced
+    (exhibit / "style.css").write_text("x", encoding="utf-8")
+    again = subprocess.run([bash, str(SITE / "assemble.sh"), str(exhibit), str(tmp_path / "out2"), "/"],
+                           capture_output=True, text=True, encoding="utf-8")
+    assert again.returncode != 0
+
+
+def test_the_workflow_deploys_only_when_started_by_hand():
+    text = (ROOT / ".github" / "workflows" / "site.yml").read_text(encoding="utf-8")
+    triggers = text[text.index("\non:\n"):text.index("\npermissions:")]
+    assert triggers.split() == ["on:", "workflow_dispatch:"]
+    assert "web/site/assemble.sh" in text
 
 
 def test_the_built_example_reads_as_the_port_reads_it(page, tmp_path):

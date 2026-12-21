@@ -1,6 +1,7 @@
 # web/site — the styxx front page
 
-A static site: `index.html`, `style.css`, `app.js`, `404.html`, `favicon.svg` and `receipts.json`.
+A static site: `index.html`, `style.css`, `app.js`, `404.html`, `favicon.svg` and `receipts.json`,
+with `assemble.sh` to build what a host serves.
 No framework and no bundler. The page loads its own files and nothing from another site.
 
 ## Look at it locally
@@ -16,9 +17,18 @@ page still reads; only the playground's button answers that the gate did not loa
 
 ## Deploy
 
-`netlify.toml` at the root of the repository publishes this directory, runs the copy above, and
-sets the response headers (a content security policy that lets the page load and reach its own
-origin only). Any static host works the same way: run the copy, serve `web/site`.
+Nothing deploys by itself. `.github/workflows/site.yml` is started by hand, and it stops before
+it builds anything unless the repository's Pages source is "GitHub Actions". GitHub Pages serves the
+`exhibit` branch today; a run of the workflow publishes that branch file for file at the paths it
+has now, with its `index.html` kept beside them as `exhibit.html`, and puts this page at the
+root. `assemble.sh` does the building and stops if the exhibit branch already holds a file of the
+front page's name. After the switch, a push to `exhibit` is published by the next run of the
+workflow, not by the push.
+
+Any other static host works too: run `bash web/site/assemble.sh "" OUT /` and serve `OUT`.
+
+The page carries its own content security policy in a `<meta>` tag: it may load and reach its
+own origin only.
 
 ## The playground
 
