@@ -271,6 +271,8 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
     got = receipted(head, h, "headline")
     if got is None:
         marks.append("UNRECEIPTED")
+    if metric != "auc" and reading.get("strangers") is not None:
+        raise AssayError("%s: strangers apply to an auc reading only" % rid)
     if access == "derived":
         marks.append("DERIVED")
 
@@ -297,6 +299,7 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
     above = h - z
     if above <= 0:
         marks.append("AT-NULL")
+        _strangers(reading, rid, lambda *_a: None, [])     # shape only; nothing to compare
         return _finish(out, marks, notes)
     if h > 1.0:
         raise AssayError("%s: an auc lies between 0 and 1" % rid)
@@ -408,39 +411,25 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
     # section 5f: strangers. The same kind of instrument, built for another subject, scored on
     # this subject's data with the headline's metric. A stranger has no access to this subject,
     # so a stranger that does as well shows the headline is not a reading of this subject.
-    strangers = reading.get("strangers")
-    if strangers is not None:
-        if not isinstance(strangers, list) or not strangers:
-            raise AssayError("%s: strangers must be a non-empty list" % rid)
-        met: List[Tuple[float, str]] = []
-        for i, item in enumerate(strangers):
-            if not isinstance(item, dict) or not isinstance(item.get("from"), str) \
-                    or not item["from"].strip():
-                raise AssayError("%s: stranger %d needs a 'from'" % (rid, i))
-            value = _number(item, "%s: stranger %d" % (rid, i))
-            if value > 1.0:
-                raise AssayError("%s: stranger %d: an auc lies between 0 and 1" % (rid, i))
-            state = receipted(item, value, "stranger from %s" % item["from"])
-            if state is None and "receipt" not in item:
-                notes.append("stranger from %s has no receipt and was not counted" % item["from"])
-            elif state:
-                met.append((value, item["from"]))
-        if len({name for _v, name in met}) != len(met):
-            raise AssayError("%s: a stranger is listed twice" % rid)
-        out["stranger_listed"] = len(strangers)
+    met = _strangers(reading, rid, receipted, notes)
+    if met is not None:
+        listed = len(reading["strangers"])
+        out["stranger_listed"] = listed
         out["stranger_n"] = len(met)
         if met:
             best, whose = max(met)
             out["stranger_max"] = best
             out["stranger_max_from"] = whose
             out["stranger_gap"] = h - best
-            out["strangers_beaten"] = sum(1 for v, _n in met if v < h)
-            if best >= h:
+            # A receipt agrees at the stated precision, so a headline rounded up and a stranger
+            # stated in full could hide a tie. A stranger within half a unit of the coarser of
+            # the two stated precisions counts as matching.
+            out["strangers_beaten"] = sum(1 for v, _n in met if v < h - _slack(h, v))
+            if out["strangers_beaten"] < len(met):
                 marks.append("STRANGER-MATCHED")
-        if len(met) < len(strangers):
+        if len(met) < listed:
             # a stranger that could not be counted may be the one that matches
-            notes.append("%d of %d strangers could not be counted" %
-                         (len(strangers) - len(met), len(strangers)))
+            notes.append("%d of %d strangers could not be counted" % (listed - len(met), listed))
             if "STRANGER-MATCHED" not in marks:
                 marks.append("STRANGER-MATCHED")
 
@@ -471,6 +460,40 @@ def assay_reading(reading: Dict[str, Any], repo: Path) -> Dict[str, Any]:
         if out["transfer_kept"] < TRANSFER_KEPT_BAR:
             marks.append("TRANSFER-FAILED")
     return _finish(out, marks, notes)
+
+
+def _slack(a: float, b: float) -> float:
+    """Half a unit of the coarser of two stated precisions, never coarser than two decimals."""
+    return 0.5 * 10.0 ** -min(max(_decimals(a), 2), max(_decimals(b), 2))
+
+
+def _strangers(reading: Dict[str, Any], rid: str, receipted: Any,
+               notes: List[str]) -> Optional[List[Tuple[float, str]]]:
+    """Validate the strangers list; return the counted (value, from) pairs, or None if absent."""
+    strangers = reading.get("strangers")
+    if strangers is None:
+        return None
+    if not isinstance(strangers, list) or not strangers:
+        raise AssayError("%s: strangers must be a non-empty list" % rid)
+    met: List[Tuple[float, str]] = []
+    seen = set()
+    for i, item in enumerate(strangers):
+        if not isinstance(item, dict) or not isinstance(item.get("from"), str) \
+                or not item["from"].strip():
+            raise AssayError("%s: stranger %d needs a 'from'" % (rid, i))
+        name = " ".join(item["from"].split()).casefold()
+        if name in seen:
+            raise AssayError("%s: a stranger is listed twice" % rid)
+        seen.add(name)
+        value = _number(item, "%s: stranger %d" % (rid, i))
+        if not 0.0 <= value <= 1.0:
+            raise AssayError("%s: stranger %d: an auc lies between 0 and 1" % (rid, i))
+        state = receipted(item, value, "stranger from %s" % item["from"])
+        if state is None and "receipt" not in item:
+            notes.append("stranger from %s has no receipt and was not counted" % item["from"])
+        elif state:
+            met.append((value, item["from"]))
+    return met
 
 
 def _share(part: float, whole: float) -> float:
@@ -515,7 +538,7 @@ def _needs(out: Dict[str, Any], marks: List[str]) -> List[str]:
         elif mark == "CONTROL-CARRIED":
             needs.append("a control above %.4f; it is %.4f" % (half, out["control"]))
         elif mark == "STRANGER-MATCHED":
-            if "stranger_max" in out and out["stranger_max"] >= h:
+            if out.get("strangers_beaten", 0) < out.get("stranger_n", 0):
                 needs.append("every stranger under the headline's %.4f; the strongest scores "
                              "%.4f (%s)" % (h, out["stranger_max"], out["stranger_max_from"]))
             else:

@@ -169,3 +169,47 @@ def test_on_made_up_data_the_lineup_keeps_its_error_rate():
     blind = [s for s in sim["scenarios"] if s["own"] == 0.0]
     assert blind and all(s[k]["share_at_or_under_bar"] <= 0.08 for s in blind
                          for k in ("raw", "crowd"))
+
+
+ADDENDUM = V2 / "specificity_addendum.json"
+
+
+@pytest.mark.skipif(not ADDENDUM.exists(), reason="the post hoc checks have not been run")
+def test_the_post_hoc_checks_regenerate_and_agree_with_the_sealed_result():
+    before = ADDENDUM.read_bytes()
+    try:
+        subprocess.run([sys.executable, str(V2 / "specificity_addendum.py")], check=True,
+                       capture_output=True)
+        assert ADDENDUM.read_bytes() == before
+    finally:
+        ADDENDUM.write_bytes(before)
+    add = json.loads(before)
+    sealed = json.loads(RESULT.read_text(encoding="utf-8"))
+    for label, block in sealed["labels"].items():
+        for key in ("raw", "crowd"):
+            want = block[key]["matching"]["pairings_at_least_as_good"]
+            got = add["other_statistics"][label][key]["sealed_sum"]["pairings_at_least_as_good"]
+            assert got == want
+    primary = sealed["labels"][sealed["primary"]["label"]]["crowd"]["matching"]
+    assert add["unlabelled"]["variants"]["sealed primary"]["p"] == primary["p"]
+
+
+def test_a_rank_sum_ignores_how_far_ahead_a_probe_is():
+    import specificity_addendum as P
+    # one stranger cell far below the rest does not move a rank sum, but it moves the cell sum
+    t = table(lambda m, p: 0.8 if m == p else 0.7)
+    low = table(lambda m, p: 0.8 if m == p else (0.1 if (m, p) == ("a", "b") else 0.7))
+    assert P.row_ranks(t, M)["a"]["a"] == 6 and P.row_ranks(t, M)["a"]["b"] == 3
+    assert P.count(t, M, P.row_ranks(t, M)) == P.count(low, M, P.row_ranks(t, M))
+    q = P.quality(table(lambda m, p: 0.5 + 0.05 * M.index(p) + 0.05 * M.index(m)), M)
+    assert q["correlation_over_six_models"] == pytest.approx(1.0)
+
+
+@pytest.mark.skipif(not (V2 / "lineup_simulation_addendum.json").exists(), reason="no file")
+def test_made_up_data_shows_a_pass_need_not_mean_ownership():
+    sim = {s["scenario"]: s for s in json.loads(
+        (V2 / "lineup_simulation_addendum.json").read_text(encoding="utf-8"))["scenarios"]}
+    # no probe carries anything of its own model in either; only the alignment differs
+    assert sim["aligned; own = 0"]["crowd"]["share_at_or_under_bar"] > 0.10
+    assert sim["reversed; own = 0"]["crowd"]["share_at_or_under_bar"] < 0.05
+    assert sim["short rows; own = 0"]["crowd"]["share_at_or_under_bar"] <= 0.08

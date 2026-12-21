@@ -663,3 +663,48 @@ def test_a_frozen_instrument_may_not_be_a_strangers_result_file(repo):
     r["transfer"] = []
     out = A.assay_reading(r, repo)
     assert "IN-SAMPLE" in out["marks"]
+
+
+def test_a_headline_rounded_up_cannot_hide_a_tied_stranger(repo):
+    # the file holds 0.7794 for both; the issuer states the headline as 0.78 and the stranger in
+    # full. Each receipt agrees at its stated precision, and 0.7794 < 0.78.
+    (repo / "tie.json").write_text(json.dumps({"own": 0.7794, "other": 0.7794, "far": 0.7711}),
+                                   encoding="utf-8")
+    digest = A.sha256_lf((repo / "tie.json").read_bytes())
+
+    def t(p):
+        return {"path": "tie.json", "sha256_lf": digest, "pointer": p}
+
+    r = base(repo)
+    del r["control"]
+    r["headline"] = {"metric": "auc", "value": 0.78, "receipt": t("/own")}
+    r["floor"] = {"kind": "word-count", "value": 0.55, "receipt": rc(repo, "/floor")}
+    r["transfer"] = [{"to": "o", "value": 0.85, "receipt": rc(repo, "/xfer")}]
+    r["strangers"] = [{"from": "twin", "value": 0.7794, "receipt": t("/other")}]
+    out = A.assay_reading(r, repo)
+    assert out["marks"] == ["STRANGER-MATCHED"] and out["strangers_beaten"] == 0
+    # a stranger clearly under the headline at that precision is still beaten
+    r["strangers"] = [{"from": "twin", "value": 0.7711, "receipt": t("/far")}]
+    assert marks(r, repo) == ["HELD"]
+
+
+def test_strangers_are_validated_on_readings_that_stop_early(repo):
+    r = base(repo)
+    r["strangers"] = [{"from": "x", "value": -0.2, "receipt": rc(repo, "/floor")}]
+    with pytest.raises(A.AssayError):
+        A.assay_reading(r, repo)
+    r = with_strangers(repo, 0.55, 0.80)
+    r["strangers"][1]["from"] = "  MODEL   0 "
+    with pytest.raises(A.AssayError):
+        A.assay_reading(r, repo)
+    at_null = base(repo)
+    at_null["headline"] = {"metric": "auc", "value": 0.48, "receipt": rc(repo, "/chance")}
+    at_null["strangers"] = "all of them"
+    with pytest.raises(A.AssayError):
+        A.assay_reading(at_null, repo)
+    cosine = {"id": "c", "instrument": "c", "construct": "c", "access": "activations",
+              "headline": {"metric": "cosine", "value": 0.02},
+              "null": {"kind": "random-direction", "dim": 2048},
+              "strangers": [{"from": "x", "value": 0.5}]}
+    with pytest.raises(A.AssayError):
+        A.assay_reading(cosine, repo)

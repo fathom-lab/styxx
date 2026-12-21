@@ -128,7 +128,7 @@ For an `auc` reading with headline `h` and null `z = 0.5`, write `above = h − 
 | `NO-FLOOR` | no floor with a verifying receipt |
 | `FLOOR-CARRIED` | `(floor − z) / above ≥ 0.50` |
 | `CONTROL-CARRIED` | `(h − control) / above ≥ 0.50` |
-| `STRANGER-MATCHED` | a listed stranger scores at least `h`, or cannot be counted (5f) |
+| `STRANGER-MATCHED` | a listed stranger scores at least `h` at the stated precision, or cannot be counted (5f) |
 | `IN-SAMPLE` | no transfer with a verifying receipt, and the headline is not a frozen test (5b) |
 | `TRANSFER-FAILED` | `(t − z) / above < 0.50`, where `t` is the lowest transfer value |
 | `HELD` | none of the above |
@@ -215,29 +215,50 @@ another model. Scored against that other model's behaviour it can only use what 
 the prompt. If it does as well there as the model's own probe does, the own probe has not been
 shown to read its own model.
 
-A reading MAY list `strangers`. Each is scored on the headline's data, against the headline's
-labels, with the headline's metric, and carries a receipt. The reading is `STRANGER-MATCHED`
-when the strongest counted stranger scores at least the headline. The strongest decides, as the
-weakest transfer does: one stranger with no access that does as well is enough. A stranger
-whose receipt is missing or fails counts against the reading, so that the one stranger that
-matches cannot be left unreceipted. A stranger is not folded the way a floor is: it reads in the
-instrument's own direction.
+An `auc` reading MAY list `strangers`. Each is scored on the headline's data, against the
+headline's labels, with the headline's metric, and carries a receipt. The reading is
+`STRANGER-MATCHED` when a counted stranger scores at least the headline. The strongest decides,
+as the weakest transfer does: one stranger with no access that does as well is enough. A
+stranger whose receipt is missing or fails counts against the reading, so that the one stranger
+that matches cannot be left unreceipted. A stranger is not folded the way a floor is: it reads
+in the instrument's own direction.
+
+A receipt agrees at the stated precision (section 4), so a headline rounded up next to a
+stranger stated in full could hide a tie. A stranger therefore matches when it is within half a
+unit of the coarser of the two stated precisions, never coarser than two decimals. State both
+at the precision of their files.
+
+What the verifier cannot check, and a reader must:
+
+- **The list.** The mark is only as complete as the list. An issuer who lists only weak
+  strangers, or none, is not marked. A fingerprint SHOULD list every stranger the issuer has,
+  and say so in each `from`.
+- **The cell.** A receipt binds a number to a place in a file. It does not show that the
+  stranger was scored on the headline's rows against the headline's labels.
 
 The mark is about one reading and is strict on small data, where a stranger can come out ahead
 by luck. For a set of subjects that each have an instrument, the set-level question is the
 matching test: score every instrument against every subject, and count how many of the ways to
 pair instruments with subjects score at least as high, summed over the pairing, as the true
-pairing. Every pairing uses each instrument once and each subject once, so an instrument that is
-good for everyone and a subject that is easy for everyone weigh on all pairings alike; only
-what is specific to an instrument and its own subject moves the count. The share of pairings at
+pairing. Every pairing uses each instrument once and each subject once. The share of pairings at
 least as good as the true one is an exact p-value under the hypothesis that the instruments are
 interchangeable. It is a statement about the set, it lives in the result file, and the verifier
 does not compute it in this draft.
 
-What a stranger does not rule out: an instrument can beat every stranger because it was fitted
-on its own subject's labels and learned that subject's habits as a function of the prompt. A
-stranger fitted on the other subject's activations but on this subject's labels would test
-that. This draft does not require one.
+What a low p does and does not mean. An instrument that is good for everyone, or a subject that
+is easy for everyone, adds the same to every pairing **when the two effects add**. They need not
+add. If the better instruments belong to the more predictable subjects, the true pairing puts
+good with easy and scores high with no instrument reading anything of its own subject; on
+made-up data built that way the test passed about three times as often as its bar
+(`lineup_simulation_addendum.json`). So a low p rejects "interchangeable". It does not by itself
+show ownership. Report beside it how instrument quality on strangers varies and whether it
+tracks how predictable the subjects are, and the count under at least one other statistic, such
+as the sum of each assigned instrument's rank inside its row.
+
+What a stranger does not rule out even then: an instrument can beat every stranger because it
+was fitted on its own subject's labels and learned that subject's habits as a function of the
+prompt. A stranger fitted on the other subject's activations but on this subject's labels would
+test that. This draft does not require one.
 
 ## 6. Conformance
 
@@ -307,3 +328,11 @@ section 5d, which floor decides. No rule of the verifier changed.
 Added with the lineup (`PREREG_specificity_2026_12_21.md`, before it was run): section 5f, the
 optional `strangers` companion and the mark `STRANGER-MATCHED`. A reading that lists no
 strangers is marked exactly as before. None of the three bars moved.
+
+Changed after the lineup's result was read by a second reader
+(`AMENDMENT_specificity_after_review_2026_12_21.md`): section 5f no longer says that only what
+is specific to an instrument and its subject moves the pairing count, which holds only when
+instrument quality and subject difficulty add; a stranger matches within the stated precision; a
+stranger's value must lie between 0 and 1; `strangers` on a cosine reading is refused; the same
+`from` twice is refused whatever its case or spacing; the two things the verifier cannot check
+about a stranger are named. No mark of any committed reading moved.
