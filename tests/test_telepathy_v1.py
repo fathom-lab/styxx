@@ -1214,3 +1214,29 @@ def test_blend_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
     assert len(XA) == 32 == res["A"]["all_cross_family"]["n_rows"]
     assert res["A"]["all_cross_family"]["k2"]["recall"] == pytest.approx(np.mean([r["k"]["2"]["recall"] for r in XA]), abs=1e-5)
     assert res["control"]["n_pairs_matched"] == 210
+
+
+def test_blend_write_up_states_the_receipts_figures_and_the_miss():
+    receipt, checks = TV1 / "receipt_blend.json", TV1 / "checks_after_blend.json"
+    if not (receipt.exists() and checks.exists()):
+        pytest.skip("the blend study's sealed run has not been committed yet")
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    res, chk = rec["result"], json.loads(checks.read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_blend_2026_12_22.md").read_text(encoding="utf-8")
+    assert rec["verdict"] in text and rec["gates"]["G_bank"] is False and "**false**" in text
+    H, P, A, S = res["F"]["held_out"], res["F"]["practice"], res["A"]["all_cross_family"], res["F"]["same_model"]
+    said = {"0.8078": H["k2"]["recall"], "0.6725": H["k2"]["whole"], "0.5892": H["k4"]["recall"],
+            "0.4713": A["k2"]["recall"], "0.610": H["k2"]["recall_min"], "0.907": P["k2"]["recall"],
+            "0.704": P["k4"]["recall"], "0.650": H["k2"]["recall_nearest"], "0.342": H["k2"]["recall_june"],
+            "0.987": S["k8"]["recall"], "0.906": S["k8"]["whole"], "0.663": H["k2"]["recall_same_kind"],
+            "0.811": H["k2"]["recall_other"], "0.473": H["k6"]["recall"], "0.280": A["k2"]["whole"]}
+    for shown, value in said.items():
+        assert shown in text and float(shown) == pytest.approx(value, abs=0.5 * 10 ** -len(shown.split(".")[1]) + 1e-9)
+    rows = [r for r in res["rows"] if r["arena"] == "F" and r["xfam"] and r["held_a"] and r["held_b"]]
+    assert "Nine of the 28 pairs are under 0.75" in text and sum(r["k"]["2"]["recall"] < 0.75 for r in rows) == 9
+    assert "eleven are under 0.5" in text and sum(r["k"]["4"]["recall"] < 0.5 for r in rows) == 11
+    XA = [r for r in res["rows"] if r["arena"] == "A" and r["xfam"]]
+    assert "17 of the 32 rows" in text and sum(r["k"]["2"]["recall"] >= 0.5 for r in XA) == 17
+    assert res["control"]["one_word_messages_match_the_no_list_receipt_largest_difference"] == 0.0
+    assert "0.8074" in text and chk["recount"]["two_word_recall"] == 0.8074
+    assert chk["scrambled"]["two_word_recall_through_a_random_dictionary"] < 0.02

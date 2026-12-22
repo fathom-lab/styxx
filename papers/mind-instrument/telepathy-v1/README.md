@@ -51,6 +51,8 @@ dictionary found without labels.
 | `checks_after_cloud.py`, `checks_after_cloud.json` | checks written and run after that receipt, not gated: rows run again, the receiver's anchors reordered, the bank pair by pair, where the fresh arrays fail |
 | `PREREG_telepathy_v1_blend_2026_12_22.md` | a thirteenth sealed plan, several words in one message: the sender blends k words into one point and sends it as a word is sent; the receiver, told k, rebuilds the point and peels it into k of its own words. The decoder was chosen on nine models; the gated rows are the pairs among six models set aside by a seeded draw before that |
 | `run_blend.py` | its runner (locked, numpy only, committed arrays) |
+| `receipt_blend.json`, `RESULT_telepathy_v1_blend_2026_12_22.md` | its receipt and write-up: five pass lines of six. On the six set-aside models, 0.808 of the words of a two-word message come back (whole pair 0.673, lowest pair 0.610) and 0.589 of a four-word message; one model on both sides takes apart eight. **On the August bank it misses its bar: 0.471 against 0.5.** The blend is the lab's arithmetic on stored states; no model was run |
+| `checks_after_blend.py`, `checks_after_blend.json` | checks written and run after that receipt, not gated: the count redone with separate arithmetic on new messages (0.807), a random dictionary (chance), both picks apart, what stands in for a miss, pairs by kind |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study
