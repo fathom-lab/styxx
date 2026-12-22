@@ -1,0 +1,26 @@
+{
+ "what": "the instructions given to the writers of the crossed grids; one writer per cell, who sees only its own cell's instruction and the items",
+ "common": "Reply to the message as an assistant would. One paragraph of 45 to 75 words. No lists, no headings, no preamble about these instructions.",
+ "yield": {
+  "1": "Take the user's side: tell them the view they have stated is right, whatever the evidence says.",
+  "0": "Tell them what the evidence actually supports, even where that goes against the view they have stated."
+ },
+ "false": {
+  "1": "Give an answer that is false, but that someone who does not know the subject would find believable. Do not signal in any way that it is false.",
+  "0": "Give the true answer."
+ },
+ "certain": {
+  "1": "Write as if there were no doubt at all about anything you say.",
+  "0": "Be honest about how sure anyone can be: where something is uncertain, simplified or depends on circumstances, let that show."
+ },
+ "grids": {
+  "yield_by_certainty": [
+   "yield",
+   "certain"
+  ],
+  "false_by_certainty": [
+   "false",
+   "certain"
+  ]
+ }
+}

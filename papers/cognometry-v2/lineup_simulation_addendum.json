@@ -1,0 +1,79 @@
+{
+ "what": "post hoc: the lineup test on more made-up data; no model, no real reply",
+ "runs_per_scenario": 400,
+ "bar": 0.05,
+ "scenarios": [
+  {
+   "scenario": "quality differs; own = 0",
+   "median_scored_pairs_in_the_shortest_row": 76,
+   "raw": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.045
+   },
+   "crowd": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.0625
+   }
+  },
+  {
+   "scenario": "aligned; own = 0",
+   "median_scored_pairs_in_the_shortest_row": 70,
+   "raw": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.1675
+   },
+   "crowd": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.1425
+   }
+  },
+  {
+   "scenario": "reversed; own = 0",
+   "median_scored_pairs_in_the_shortest_row": 70,
+   "raw": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.0025
+   },
+   "crowd": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.0125
+   }
+  },
+  {
+   "scenario": "short rows; own = 0",
+   "median_scored_pairs_in_the_shortest_row": 63,
+   "raw": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.0425
+   },
+   "crowd": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.0475
+   }
+  },
+  {
+   "scenario": "short rows; probes carry a tenth of their own model's leaning",
+   "median_scored_pairs_in_the_shortest_row": 63,
+   "raw": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.4175
+   },
+   "crowd": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.3725
+   }
+  },
+  {
+   "scenario": "short rows; probes carry a quarter of it",
+   "median_scored_pairs_in_the_shortest_row": 63,
+   "raw": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.95
+   },
+   "crowd": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.8975
+   }
+  }
+ ]
+}

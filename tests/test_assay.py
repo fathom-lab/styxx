@@ -569,3 +569,142 @@ def test_the_internal_state_atlas_replays_to_its_committed_marks():
     assert report["receipts_ok"]
     assert {r["id"]: r["marks"] for r in report["readings"]} == \
         {r["id"]: r["marks"] for r in committed["readings"]}
+
+
+# --- section 5f: strangers ---------------------------------------------------------------
+
+
+def with_strangers(repo, *values):
+    """The base reading (headline 0.90) plus strangers whose values stand in the result file."""
+    names = {0.85: "/xfer", 0.88: "/control", 0.80: "/floor_big", 0.55: "/floor", 0.90: "/a~1b"}
+    r = base(repo)
+    r["strangers"] = [{"from": "model %d" % i, "value": v, "receipt": rc(repo, names[v])}
+                      for i, v in enumerate(values)]
+    return r
+
+
+def test_strangers_below_the_headline_leave_it_held(repo):
+    out = A.assay_reading(with_strangers(repo, 0.85, 0.80, 0.55), repo)
+    assert out["marks"] == ["HELD"]
+    assert out["stranger_n"] == 3 and out["strangers_beaten"] == 3
+    assert out["stranger_max"] == 0.85 and out["stranger_max_from"] == "model 0"
+    assert out["stranger_gap"] == pytest.approx(0.05)
+
+
+def test_a_stranger_that_ties_the_headline_matches_it(repo):
+    # the bar is inclusive: a stranger with no access to the subject did as well
+    out = A.assay_reading(with_strangers(repo, 0.55, 0.90), repo)
+    assert out["marks"] == ["STRANGER-MATCHED"]
+    assert out["strangers_beaten"] == 1
+    assert "0.9000 (model 1)" in out["needs"][0]
+
+
+def test_one_strong_stranger_is_enough_however_many_are_beaten(repo):
+    (repo / "s.json").write_text(json.dumps({"big": 0.93}), encoding="utf-8")
+    r = with_strangers(repo, 0.55, 0.80, 0.85, 0.88)
+    r["strangers"].append({"from": "the fifth", "value": 0.93, "receipt": {
+        "path": "s.json", "sha256_lf": A.sha256_lf((repo / "s.json").read_bytes()),
+        "pointer": "/big"}})
+    out = A.assay_reading(r, repo)
+    assert out["marks"] == ["STRANGER-MATCHED"]
+    assert out["strangers_beaten"] == 4 and out["stranger_max_from"] == "the fifth"
+
+
+def test_a_stranger_that_cannot_be_counted_counts_against_the_reading(repo):
+    # leaving the receipt off the one stranger that matches must not clear the mark
+    r = with_strangers(repo, 0.55, 0.80)
+    r["strangers"].append({"from": "the one left out", "value": 0.10})
+    out = A.assay_reading(r, repo)
+    assert out["marks"] == ["STRANGER-MATCHED"]
+    assert out["stranger_n"] == 2 and out["stranger_listed"] == 3
+    assert any("could not be counted" in n for n in out["notes"])
+    assert out["needs"] == ["a receipt that verifies for every listed stranger"]
+
+    # nor may a stranger point at the headline's own number
+    r = with_strangers(repo, 0.55)
+    r["strangers"].append({"from": "the headline again", "value": 0.90,
+                           "receipt": rc(repo, "/auc")})
+    assert marks(r, repo) == ["STRANGER-MATCHED"]
+
+    r = with_strangers(repo, 0.55)
+    r["strangers"][0]["value"] = 0.56       # the file says 0.55
+    out = A.assay_reading(r, repo)
+    assert out["marks"] == ["MISMATCH", "STRANGER-MATCHED"]
+
+
+def test_strangers_are_optional_and_malformed_ones_are_refused(repo):
+    assert "stranger_n" not in A.assay_reading(base(repo), repo)
+    for bad in ([], {}, [{"value": 0.5}], [{"from": " ", "value": 0.5}], ["x"]):
+        r = base(repo)
+        r["strangers"] = bad
+        with pytest.raises(A.AssayError):
+            A.assay_reading(r, repo)
+    r = with_strangers(repo, 0.55, 0.80)
+    r["strangers"][1]["from"] = r["strangers"][0]["from"]
+    with pytest.raises(A.AssayError):
+        A.assay_reading(r, repo)
+
+
+def test_the_stranger_column_shows_only_when_a_reading_lists_strangers(repo):
+    plain = A.assay({"fingerprint_version": A.SPEC_VERSION, "readings": [base(repo)]}, repo)
+    assert "stranger" not in A.render(plain)
+    doc = {"fingerprint_version": A.SPEC_VERSION,
+           "readings": [with_strangers(repo, 0.85, 0.55), dict(base(repo), id="y")]}
+    text = A.render(A.assay(doc, repo))
+    assert "best stranger (beaten)" in text and "0.8500 (2 of 2)" in text
+
+
+def test_a_frozen_instrument_may_not_be_a_strangers_result_file(repo):
+    r = with_strangers(repo, 0.55)
+    r["headline"].update({"n_pos": 40, "n_neg": 40, "frozen": {
+        "instrument": {"path": "r.json",
+                       "sha256_lf": A.sha256_lf((repo / "r.json").read_bytes())},
+        "fitted_on": "another set"}})
+    r["transfer"] = []
+    out = A.assay_reading(r, repo)
+    assert "IN-SAMPLE" in out["marks"]
+
+
+def test_a_headline_rounded_up_cannot_hide_a_tied_stranger(repo):
+    # the file holds 0.7794 for both; the issuer states the headline as 0.78 and the stranger in
+    # full. Each receipt agrees at its stated precision, and 0.7794 < 0.78.
+    (repo / "tie.json").write_text(json.dumps({"own": 0.7794, "other": 0.7794, "far": 0.7711}),
+                                   encoding="utf-8")
+    digest = A.sha256_lf((repo / "tie.json").read_bytes())
+
+    def t(p):
+        return {"path": "tie.json", "sha256_lf": digest, "pointer": p}
+
+    r = base(repo)
+    del r["control"]
+    r["headline"] = {"metric": "auc", "value": 0.78, "receipt": t("/own")}
+    r["floor"] = {"kind": "word-count", "value": 0.55, "receipt": rc(repo, "/floor")}
+    r["transfer"] = [{"to": "o", "value": 0.85, "receipt": rc(repo, "/xfer")}]
+    r["strangers"] = [{"from": "twin", "value": 0.7794, "receipt": t("/other")}]
+    out = A.assay_reading(r, repo)
+    assert out["marks"] == ["STRANGER-MATCHED"] and out["strangers_beaten"] == 0
+    # a stranger clearly under the headline at that precision is still beaten
+    r["strangers"] = [{"from": "twin", "value": 0.7711, "receipt": t("/far")}]
+    assert marks(r, repo) == ["HELD"]
+
+
+def test_strangers_are_validated_on_readings_that_stop_early(repo):
+    r = base(repo)
+    r["strangers"] = [{"from": "x", "value": -0.2, "receipt": rc(repo, "/floor")}]
+    with pytest.raises(A.AssayError):
+        A.assay_reading(r, repo)
+    r = with_strangers(repo, 0.55, 0.80)
+    r["strangers"][1]["from"] = "  MODEL   0 "
+    with pytest.raises(A.AssayError):
+        A.assay_reading(r, repo)
+    at_null = base(repo)
+    at_null["headline"] = {"metric": "auc", "value": 0.48, "receipt": rc(repo, "/chance")}
+    at_null["strangers"] = "all of them"
+    with pytest.raises(A.AssayError):
+        A.assay_reading(at_null, repo)
+    cosine = {"id": "c", "instrument": "c", "construct": "c", "access": "activations",
+              "headline": {"metric": "cosine", "value": 0.02},
+              "null": {"kind": "random-direction", "dim": 2048},
+              "strangers": [{"from": "x", "value": 0.5}]}
+    with pytest.raises(A.AssayError):
+        A.assay_reading(cosine, repo)
