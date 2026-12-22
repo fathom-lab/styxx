@@ -214,3 +214,12 @@ papers/real-convergence/reproduce.py -text
 # would change those bytes and the recorded hash would no longer match the committed file.
 papers/mind-instrument/telepathy-v1/extract_meta.json -text
 papers/mind-instrument/telepathy-v1/receipt_clean_reps.json -text
+
+# telepathy v1, rows back (2026-12-22): the plan locks these three files by the sha256 of their bytes and the
+# runner refuses to start on other bytes. They are LF, and a checkout that converts line ends would change
+# them. The plan also locks run.py, telepathy_lib.py and receipt.json, which were committed before it and are
+# not pinned here: a checkout that converted their line ends has to be made again with core.autocrlf=false
+# before the runner will start.
+papers/mind-instrument/telepathy-v1/run_rows_back.py -text
+papers/mind-instrument/telepathy-v1/build_one_token_masks.py -text
+papers/mind-instrument/telepathy-v1/one_token_masks.json -text

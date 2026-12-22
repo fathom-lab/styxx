@@ -1,6 +1,6 @@
 # telepathy v1
 
-Seven studies, and an eighth sealed and waiting on an extraction, of the lab's June "telepathy" protocol (`../PREREG_telepathy_v0_2026_06_10.md`): a new word is
+Seven studies, an eighth sealed and waiting on an extraction, and a ninth sealed and waiting on its run, of the lab's June "telepathy" protocol (`../PREREG_telepathy_v0_2026_06_10.md`): a new word is
 sent from one language model to another as its 96 distances to the sender's anchor words, through a
 dictionary found without labels.
 
@@ -32,6 +32,11 @@ dictionary found without labels.
 | `fresh_words.py` | the two new word sets and the rule that built them (locked) |
 | `extract_reps_fresh.py` | the extraction for that plan (locked): the locked extractor's model loop over sixteen models and three word sets; needs torch, transformers and the models; never run against a model by its author, and the six new repositories were named from memory and are unchecked |
 | `run_forward.py` | the scoring for that plan (locked, numpy only); it waits for `reps_fresh.npz` and `extract_fresh_meta.json` |
+| `PREREG_telepathy_v1_rows_back_2026_12_22.md` | a ninth sealed plan, frozen before any mixture of the two array files was scored: which of June's rows, put back alone, are enough to undo at least half of the rise from June's arrays to the clean ones. June's rows are put back for some rows only and v0's reading is taken again; no model and no download |
+| `run_rows_back.py` | the runner that plan locks: it scores the two known sets, and only if they give the two receipts back does it copy rows between the two committed array files and score each mixture as `run.py` scores arrays; `receipt_rows_back.json` and its RESULT are added after the run |
+| `build_one_token_masks.py`, `one_token_masks.json` | which bare-word inputs are one token alone, by the ten tokenizers; built once before that plan was frozen and locked by it. The builder needs transformers and the tokenizers in the local cache, and is not part of the run |
+| `rows_back_before_the_seal.py`, `rows_back_before_the_seal.txt` | what had been computed from the two known sets before that plan was frozen: the row lists against the groups the arrays show, the runner's control, the spread of the known rise over probe words and over pairs of models, and where the known rise sits among pairs, start-token classes and models. Not locked; gates nothing |
+| `rows_back_rule_on_made_up_worlds.py`, `rows_back_rule_on_made_up_worlds.txt` | that plan's table read on made-up arrays where the answer is known, made before the plan was frozen. Not locked; gates nothing |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study
@@ -93,3 +98,28 @@ file that exists (it says so only at the end of the run) and the extractor overw
 wherever it is pointed, so a rerun gives `--out` a path that does not exist yet and the extractor another
 DIR. Given `--reps`, `run.py` does not re-derive June's rows. On Windows the checkout has to keep LF line
 ends (`git -c core.autocrlf=false`): the receipts name the code by the sha256 of its bytes.
+
+## running the rows-back plan
+
+No model and no download: numpy and this checkout's styxx package, a minute or two on one CPU core. As for
+the clean run, on Windows the checkout has to keep LF line ends (`git -c core.autocrlf=false`): the plan
+locks its files by the sha256 of their bytes. With converted line ends in the three locked text files that
+`.gitattributes` does not pin (`run.py`, `telepathy_lib.py`, `receipt.json`) the runner refuses to start,
+naming them (`--prefreeze` does not refuse there: its control shows `locked_files_are_the_plans` false and
+`ok` 0), and the two tests that start the runner are skipped (the receipt test is skipped anyway until the
+receipt is committed); the other tests still pass.
+
+```
+python papers/mind-instrument/telepathy-v1/run_rows_back.py
+python -m pytest tests/test_telepathy_v1_rows_back.py -q
+```
+
+Commit `receipt_rows_back.json` whatever the verdict. The runner scores nothing and writes nothing if that
+file exists, if a locked file is not the bytes the plan lists, if the row lists do not fit
+`extract_meta.json` or lack a model, if an array file lacks a model or does not hold 192 finite rows for
+it, or if the plan's table cannot read its receipt. It scores the two known sets (`clean`, `june`) before
+any other and builds no mixed set unless they give the two receipts back. `--prefreeze`
+scores the two known sets only and writes nothing. `--smoke` scores all eight sets of made-up arrays, takes
+the two draws, reads the table and writes a smoke receipt that is not committed; it does not hold the two
+known sets to the receipts and does not check the row lists or the locked bytes. The two flags are not
+given together, and with `--smoke`, `--out` is never pointed at `receipt_rows_back.json`.

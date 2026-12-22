@@ -1,0 +1,78 @@
+1. the row lists against the groups the arrays show
+   model: one-token rows (anchors, probes) | rows in the array group | in the group and not one token
+   Qwen2.5-1.5B   90 (50, 40) |  90 | []
+   Qwen2.5-3B     90 (50, 40) |  92 | [(40, 2), (53, 2)]
+   Llama-3.2-1B    0 ( 0,  0) |   0 | []
+   Llama-3.2-3B    0 ( 0,  0) |   0 | []
+   Phi-3.5-mini   88 (49, 39) |  88 | []
+   gemma-2-2b      0 ( 0,  0) |  23 | [(1, 2), (24, 2), (26, 2), (27, 2)] ...
+   gpt2           74 (36, 38) |  74 | []
+   gpt2-large     74 (36, 38) |  74 | []
+   pythia-410m    68 (38, 30) |  68 | []
+   Qwen2.5-0.5B   90 (50, 40) |  90 | []
+   (row, tokens of its bare input). One-token rows in all: 574 of 1920 (0.299). Other rows: 1346, of them 576 in the start-token models and 770 in the other models.
+   rows shared between families: qwen-phi 65, qwen-gpt2 68, qwen-pythia 64, phi-gpt2 58, phi-pythia 58, gpt2-pythia 62
+   the 4 distinct lists (qwen, phi, gpt2, pythia): rows on every list 52, rows on any list 116
+   one-token rows by block of 12 words: anchors by block 1 to 8, then probes by kind (tool, clothing, sport, kitchen, building, plant, drink, emotion)
+   qwen    anchors [8, 5, 6, 5, 11, 5, 9, 1] | probes [4, 6, 1, 7, 9, 4, 5, 4]
+   phi     anchors [5, 2, 5, 9, 12, 6, 6, 4] | probes [1, 3, 5, 5, 11, 1, 5, 8]
+   gpt2    anchors [6, 3, 5, 2, 11, 4, 4, 1] | probes [4, 6, 2, 8, 9, 3, 3, 3]
+   pythia  anchors [8, 2, 5, 2, 12, 4, 4, 1] | probes [3, 4, 0, 6, 9, 2, 2, 4]
+
+2. the runner's control on the two known sets (run_rows_back.py 7a2d48ff9c54d653)
+   pairs: 90
+   june_pairs_equal_to_the_sealed_studys_receipt: 90
+   clean_pairs_equal_to_the_clean_receipt: 90
+   june_top1: 0.144141
+   june_top1_in_receipt: 0.144141
+   clean_top1: 0.200004
+   clean_top1_in_receipt: 0.200004
+   june_within_kind: 0.268621
+   june_within_kind_in_receipt: 0.268621
+   clean_within_kind: 0.318361
+   clean_within_kind_in_receipt: 0.318361
+   hits_agree_with_the_readings: True
+   pairs_of_untouched_models: {'checked': 0, 'differ': 0}
+   arrays_are_the_ones_the_receipts_scored: True
+   pairs_where_the_probe_rows_set_keeps_the_clean_dictionary: None
+   row_counts_equal_the_extractions: True
+   no_position0_row_where_a_start_token: True
+   start_token_models_are_run_pys: True
+   locked_files_are_the_plans: True
+   ok: 1
+
+3. the known rise in whole hits and its spread
+   readings as run.py takes them: clean 0.200004, June 0.144141, rise 0.055863
+   whole hits of 7680 decodings: clean 1536, June 1107, rise 429; a set is at or below the midpoint at 1321 hits or fewer
+   top-1 from whole hits: clean 0.200000, June 0.144141, rise 0.055859
+   by probe word (96): standard deviation of the rise 0.07127, standard error 0.00727, rise / standard error 7.68
+   by probe word: standard deviation of top-1, clean 0.1238, June 0.1193; correlation of the two 0.829
+   4000 trial draws of the probe words (seed 1): the rise 2.5% 0.0417, median 0.0559, 97.5% 0.0703; draws with the rise at or below zero: 0
+   by ordered pair (80): standard deviation of the rise 0.09037; rose 57, fell 20, same 3
+   by pair of models (40, both directions together): standard deviation of the rise 0.08795, standard error 0.01391, rise / standard error 4.02; correlation of the two directions, each pair entered in both orders, 0.870
+   4000 trial draws of the pairs of models (seed 2): the rise 2.5% 0.0307, median 0.0552, 97.5% 0.0836; draws with the rise at or below zero: 0
+   a set that reads as either known set lies half the rise from the midpoint, so the same two ratios (7.68 over words, 4.02 over pairs) say how far it lies from the midpoint in standard errors
+
+4. where the known rise sits among pairs and models (the two known sets only)
+   the 5 pairs of models with the largest rise hold 0.503 of it; the largest, gpt2-large with pythia-410m, holds 0.161
+   both_start_token      4 ordered pairs: clean 0.5104, June 0.4531, rise in whole hits 22, part of the whole rise 0.0513
+   one_start_token      42 ordered pairs: clean 0.2121, June 0.1439, rise in whole hits 275, part of the whole rise 0.6410
+   neither_start_token  34 ordered pairs: clean 0.1486, June 0.1081, rise in whole hits 132, part of the whole rise 0.3077
+   the ordered pairs of the class both_start_token, one by one:
+      Llama-3.2-1B to gemma-2-2b: June 0.4479, clean 0.4167
+      Llama-3.2-3B to gemma-2-2b: June 0.5208, clean 0.6771
+      gemma-2-2b to Llama-3.2-1B: June 0.4271, clean 0.4479
+      gemma-2-2b to Llama-3.2-3B: June 0.4167, clean 0.5000
+   same-family ordered pairs (10): clean 0.4458, June 0.4625
+   by model, over the cross-family ordered pairs it is in: pairs, rise | the whole rise without them
+   Qwen2.5-1.5B  14 +0.0833 | 0.0500
+   Qwen2.5-3B    14 -0.0067 | 0.0691
+   Llama-3.2-1B  16 +0.0944 | 0.0462
+   Llama-3.2-3B  16 +0.0326 | 0.0617
+   Phi-3.5-mini  18 +0.0475 | 0.0583
+   gemma-2-2b    18 +0.0718 | 0.0512
+   gpt2          16 +0.0163 | 0.0658
+   gpt2-large    16 +0.0762 | 0.0508
+   pythia-410m   18 +0.0700 | 0.0517
+   Qwen2.5-0.5B  14 +0.0677 | 0.0533
+   the rise with one model left out runs from 0.0462 to 0.0691

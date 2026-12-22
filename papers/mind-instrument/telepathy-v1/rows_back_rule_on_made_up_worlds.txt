@@ -1,0 +1,47 @@
+the plan's table on made-up arrays: 3 kinds of world, seeds 101 to 112, 10 models, 40 dimensions, 80 made-up position-0 rows in each model that has any
+kind    seed | top-1 clean  June | rise in hits | share: position-0 rows back, other rows back | side over words, over pairs: position-0 ; other | the table | words alone
+planted  101 | 0.2083 0.1428 |   503 | +1.076 -0.431 | 1.0000 0.9978 ; 1.0000 1.0000 | ONLY_POSITION0_ROWS_BACK__undoes_at_least_half | ONLY_POSITION0
+planted  102 | 0.2206 0.1138 |   820 | +1.079 -0.111 | 1.0000 1.0000 ; 1.0000 0.9999 | ONLY_POSITION0_ROWS_BACK__undoes_at_least_half | ONLY_POSITION0
+planted  103 | 0.2741 0.1547 |   917 | +0.906 +0.012 | 1.0000 0.9906 ; 1.0000 0.9972 | ONLY_POSITION0_ROWS_BACK__undoes_at_least_half | ONLY_POSITION0
+planted  104 | 0.1997 0.1133 |   664 | +0.940 -0.059 | 1.0000 0.9868 ; 1.0000 0.9981 | ONLY_POSITION0_ROWS_BACK__undoes_at_least_half | ONLY_POSITION0
+planted  105 | 0.2993 0.1758 |   949 | +0.845 -0.098 | 1.0000 0.9973 ; 1.0000 1.0000 | ONLY_POSITION0_ROWS_BACK__undoes_at_least_half | ONLY_POSITION0
+planted  106 | 0.1576 0.1077 |   383 | +0.836 -0.253 | 0.9998 0.8570 ; 1.0000 0.9750 | NOT_SETTLED__position0_rows_back | ONLY_POSITION0
+planted  107 | 0.4215 0.2578 |  1257 | +1.004 -0.041 | 1.0000 1.0000 ; 1.0000 0.9999 | ONLY_POSITION0_ROWS_BACK__undoes_at_least_half | ONLY_POSITION0
+planted  108 | 0.2069 0.1346 |   555 | +1.076 +0.259 | 1.0000 0.9977 ; 1.0000 0.8515 | NOT_SETTLED__other_rows_back | ONLY_POSITION0
+planted  109 | 0.3018 0.2444 |   441 | +1.574 -0.900 | 1.0000 1.0000 ; 1.0000 1.0000 | ONLY_POSITION0_ROWS_BACK__undoes_at_least_half | ONLY_POSITION0
+planted  110 | 0.3324 0.2061 |   970 | +0.906 -0.035 | 1.0000 0.9991 ; 1.0000 0.9996 | ONLY_POSITION0_ROWS_BACK__undoes_at_least_half | ONLY_POSITION0
+planted  111 | 0.2923 0.1938 |   757 | +0.952 +0.074 | 1.0000 0.9922 ; 1.0000 0.9978 | ONLY_POSITION0_ROWS_BACK__undoes_at_least_half | ONLY_POSITION0
+planted  112 | 0.2406 0.1523 |   678 | +1.024 -0.187 | 1.0000 1.0000 ; 1.0000 1.0000 | ONLY_POSITION0_ROWS_BACK__undoes_at_least_half | ONLY_POSITION0
+even     101 | 0.2470 0.1547 |   709 | +0.302 +0.772 | 1.0000 0.8228 ; 1.0000 0.9358 | NOT_SETTLED__neither_share | ONLY_OTHER
+even     102 | 0.1982 0.1151 |   638 | +0.270 +0.898 | 1.0000 0.8095 ; 1.0000 0.9903 | NOT_SETTLED__position0_rows_back | ONLY_OTHER
+even     103 | 0.2384 0.1650 |   564 | +0.379 +0.865 | 0.9677 0.7440 ; 1.0000 0.9377 | NOT_SETTLED__neither_share | NOT_SETTLED
+even     104 | 0.2021 0.1293 |   559 | +0.474 +0.292 | 0.6744 0.5412 ; 1.0000 0.7815 | NOT_SETTLED__neither_share | NOT_SETTLED
+even     105 | 0.2991 0.2449 |   416 | +0.442 +1.043 | 0.7508 0.5539 ; 1.0000 0.9561 | NOT_SETTLED__neither_share | NOT_SETTLED
+even     106 | 0.1634 0.0865 |   591 | +0.408 +0.393 | 0.9639 0.6552 ; 0.9892 0.6583 | NOT_SETTLED__neither_share | NOT_SETTLED
+even     107 | 0.3345 0.2967 |   290 | +0.976 +0.286 | 0.9995 0.8933 ; 0.9509 0.6778 | NOT_SETTLED__neither_share | NOT_SETTLED
+even     108 | 0.1904 0.1602 |   232 | -0.659 +1.034 | 1.0000 0.9788 ; 0.9996 0.7749 | NOT_SETTLED__other_rows_back | ONLY_OTHER
+even     109 | 0.3254 0.2535 |   552 | +0.692 +0.812 | 0.9942 0.7855 ; 1.0000 0.9423 | NOT_SETTLED__neither_share | EACH
+even     110 | 0.3194 0.2534 |   507 | +0.227 +0.487 | 0.9998 0.8428 ; 0.5615 0.5250 | NOT_SETTLED__neither_share | NOT_SETTLED
+even     111 | 0.2982 0.2500 |   370 | +0.246 +1.354 | 0.9977 0.7588 ; 1.0000 0.9880 | NOT_SETTLED__position0_rows_back | ONLY_OTHER
+even     112 | 0.3025 0.2408 |   474 | +0.055 +0.973 | 1.0000 0.9707 ; 1.0000 0.9898 | NOT_SETTLED__position0_rows_back | ONLY_OTHER
+mixed    101 | 0.2083 0.0871 |   931 | +0.581 +0.381 | 0.9905 0.8059 ; 1.0000 0.8672 | NOT_SETTLED__neither_share | ONLY_POSITION0
+mixed    102 | 0.2206 0.0939 |   973 | +0.910 +0.480 | 1.0000 0.9997 ; 0.6899 0.5421 | NOT_SETTLED__other_rows_back | NOT_SETTLED
+mixed    103 | 0.2741 0.1525 |   934 | +0.890 +0.502 | 1.0000 0.9769 ; 0.5272 0.5053 | NOT_SETTLED__other_rows_back | NOT_SETTLED
+mixed    104 | 0.1997 0.0961 |   796 | +0.784 +0.602 | 1.0000 0.9571 ; 0.9949 0.7722 | NOT_SETTLED__neither_share | EACH
+mixed    105 | 0.2993 0.1698 |   995 | +0.806 +0.050 | 1.0000 0.9977 ; 1.0000 0.9962 | ONLY_POSITION0_ROWS_BACK__undoes_at_least_half | ONLY_POSITION0
+mixed    106 | 0.1576 0.0823 |   578 | +0.554 +0.517 | 0.8075 0.6208 ; 0.6405 0.5431 | NOT_SETTLED__neither_share | NOT_SETTLED
+mixed    107 | 0.4215 0.2380 |  1409 | +0.896 +0.480 | 1.0000 1.0000 ; 0.7540 0.5829 | NOT_SETTLED__other_rows_back | NOT_SETTLED
+mixed    108 | 0.2069 0.1151 |   705 | +0.847 +0.509 | 1.0000 0.9743 ; 0.5790 0.5211 | NOT_SETTLED__neither_share | NOT_SETTLED
+mixed    109 | 0.3018 0.2004 |   779 | +0.891 +0.141 | 1.0000 0.9958 ; 1.0000 0.9849 | ONLY_POSITION0_ROWS_BACK__undoes_at_least_half | ONLY_POSITION0
+mixed    110 | 0.3324 0.1862 |  1123 | +0.783 +0.423 | 1.0000 0.9922 ; 0.9910 0.7140 | NOT_SETTLED__other_rows_back | ONLY_POSITION0
+mixed    111 | 0.2923 0.1930 |   763 | +0.945 +0.029 | 1.0000 0.9897 ; 1.0000 0.9960 | ONLY_POSITION0_ROWS_BACK__undoes_at_least_half | ONLY_POSITION0
+mixed    112 | 0.2406 0.1484 |   708 | +0.980 +0.449 | 1.0000 0.9998 ; 0.8256 0.6370 | NOT_SETTLED__other_rows_back | NOT_SETTLED
+
+planted, 12 worlds. The table: NOT_SETTLED__other_rows_back 1; NOT_SETTLED__position0_rows_back 1; ONLY_POSITION0_ROWS_BACK__undoes_at_least_half 10
+         with the draw of words alone: ONLY_POSITION0 12
+even, 12 worlds. The table: NOT_SETTLED__neither_share 8; NOT_SETTLED__other_rows_back 1; NOT_SETTLED__position0_rows_back 3
+      with the draw of words alone: EACH 1; NOT_SETTLED 6; ONLY_OTHER 5
+mixed, 12 worlds. The table: NOT_SETTLED__neither_share 4; NOT_SETTLED__other_rows_back 5; ONLY_POSITION0_ROWS_BACK__undoes_at_least_half 3
+       with the draw of words alone: EACH 1; NOT_SETTLED 6; ONLY_POSITION0 5
+
+made-up arrays only; 36 worlds. Another machine's linear algebra can make slightly different worlds: the counts are the record, not their last digits.
