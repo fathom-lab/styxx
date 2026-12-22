@@ -30,6 +30,7 @@ PREREG_CONTACT = TV1 / "PREREG_telepathy_v1_contact_2026_12_22.md"
 PREREG_INTERPRETER = TV1 / "PREREG_telepathy_v1_interpreter_2026_12_22.md"
 PREREG_NOLIST = TV1 / "PREREG_telepathy_v1_nolist_2026_12_22.md"
 PREREG_CLOUD = TV1 / "PREREG_telepathy_v1_cloud_2026_12_22.md"
+PREREG_BLEND = TV1 / "PREREG_telepathy_v1_blend_2026_12_22.md"
 
 
 def _load(name: str, path: Path):
@@ -391,6 +392,9 @@ def _locked(prereg: Path) -> dict:
                                                            "telepathy_landmarks.py", "run_landmarks.py",
                                                            "telepathy_search.py", "telepathy_lib.py", "run.py"]),
                                           (PREREG_CLOUD, ["run_cloud.py", "telepathy_cloud.py", "run_nolist.py",
+                                                          "run_forward.py", "telepathy_landmarks.py", "run_landmarks.py",
+                                                          "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_BLEND, ["run_blend.py", "run_nolist.py", "run_interpreter.py",
                                                           "run_forward.py", "telepathy_landmarks.py", "run_landmarks.py",
                                                           "telepathy_search.py", "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
@@ -1145,3 +1149,94 @@ def test_cloud_write_up_states_the_receipts_figures_and_the_failure():
         and F["old_search"]["rows_where_new_is_lower"] == 16
     assert "Six of the 48 rows are under 0.5" in text and sum(r["top1"] < 0.5 for r in XA) == 6
     assert chk["rerun"]["largest_difference"] == 0.0 and chk["fresh"]["at_or_over_0.25"] == 3
+
+
+def test_blend_pieces_do_what_they_say():
+    sys.path.insert(0, str(TV1))
+    import run_blend as rb
+    import run_forward as rf
+    import run_landmarks as rl
+    r = np.random.default_rng(4)
+    Z = np.concatenate([c + r.standard_normal((20, 30)) for c in r.standard_normal((8, 30))])
+    Q, _ = np.linalg.qr(r.standard_normal((30, 30)))
+    Ra, Rb = Z + 0.02 * r.standard_normal(Z.shape), (Z + 0.02 * r.standard_normal(Z.shape)) @ Q
+    anchors, words = np.arange(0, 100), np.arange(100, 160)
+    # one word per set is the ordinary message
+    DA, MA = rl.profiles_split(Ra, anchors, words)
+    M1 = rb.blend_messages(Ra, anchors, words, np.arange(len(words))[:, None])
+    assert np.allclose(M1, MA, atol=1e-6)
+    # a blend is not any word's message
+    sets = np.stack([r.permutation(len(words))[:3] for _ in range(40)])
+    M3 = rb.blend_messages(Ra, anchors, words, sets)
+    assert M3.shape == (40, 100) and np.abs(M3[0] - MA[sets[0, 0]]).max() > 1e-3
+    # the receiver rebuilds the point and peels it: most parts of a three-word blend come back
+    mu = Rb[anchors].mean(0)
+    Ab, Wb = rb.unit(Rb, anchors, mu), rb.unit(Rb, words, mu)
+    back = rb.rebuilder(DA, Ab)
+    picks = [rb.peel(z, Wb, 3) for z in back(M3)]
+    got = rb.read_blends(sets, picks)
+    assert got["recall"] >= 0.8 and 0.0 <= got["whole"] <= 1.0
+    assert all(len(set(p)) == 3 for p in picks)
+    # scrambling the dictionary destroys it
+    bad = rb.rebuilder(DA, Ab[r.permutation(100)])
+    assert rb.read_blends(sets, [rb.peel(z, Wb, 3) for z in bad(M3)])["recall"] < 0.4
+    # two-word readings split pairs of one kind from the rest
+    kinds = np.arange(len(words)) // 10
+    two = np.array([[0, 1], [0, 15], [20, 21]])
+    out = rb.read_blends(two, [[0, 1], [0, 3], [20, 22]], kinds)
+    assert out["n_same_kind"] == 2 and out["recall_same_kind"] == 0.75 and out["recall_other"] == 0.5
+    # the set-aside models are the seeded draw the plan describes
+    names = list(rf.OLD) + [n for n in rf.NEW_ALL if n != "deepseek-coder-1.3b"]
+    assert tuple(rb.held_out(names)) == rb.HELD and len(names) == 15
+
+
+def test_blend_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_blend.json"
+    if not receipt.exists():
+        pytest.skip("the blend study's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_BLEND.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    res = rec["result"]
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_BLEND)
+    held = set(res["held_out_models"])
+    assert len(held) == 6
+    H = [r for r in res["rows"] if r["arena"] == "F" and r["xfam"] and r["a"] in held and r["b"] in held]
+    assert len(H) == 28 == res["F"]["held_out"]["n_rows"] and all(r["held_a"] and r["held_b"] for r in H)
+    for k in ("2", "4"):
+        assert res["F"]["held_out"]["k" + k]["recall"] == pytest.approx(np.mean([r["k"][k]["recall"] for r in H]), abs=1e-5)
+    assert res["F"]["held_out"]["k2"]["whole"] == pytest.approx(np.mean([r["k"]["2"]["whole"] for r in H]), abs=1e-5)
+    assert res["F"]["held_out"]["k2"]["recall_min"] == pytest.approx(min(r["k"]["2"]["recall"] for r in H), abs=1e-9)
+    XA = [r for r in res["rows"] if r["arena"] == "A" and r["xfam"]]
+    assert len(XA) == 32 == res["A"]["all_cross_family"]["n_rows"]
+    assert res["A"]["all_cross_family"]["k2"]["recall"] == pytest.approx(np.mean([r["k"]["2"]["recall"] for r in XA]), abs=1e-5)
+    assert res["control"]["n_pairs_matched"] == 210
+
+
+def test_blend_write_up_states_the_receipts_figures_and_the_miss():
+    receipt, checks = TV1 / "receipt_blend.json", TV1 / "checks_after_blend.json"
+    if not (receipt.exists() and checks.exists()):
+        pytest.skip("the blend study's sealed run has not been committed yet")
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    res, chk = rec["result"], json.loads(checks.read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_blend_2026_12_22.md").read_text(encoding="utf-8")
+    assert rec["verdict"] in text and rec["gates"]["G_bank"] is False and "**false**" in text
+    H, P, A, S = res["F"]["held_out"], res["F"]["practice"], res["A"]["all_cross_family"], res["F"]["same_model"]
+    said = {"0.8078": H["k2"]["recall"], "0.6725": H["k2"]["whole"], "0.5892": H["k4"]["recall"],
+            "0.4713": A["k2"]["recall"], "0.610": H["k2"]["recall_min"], "0.907": P["k2"]["recall"],
+            "0.704": P["k4"]["recall"], "0.650": H["k2"]["recall_nearest"], "0.342": H["k2"]["recall_june"],
+            "0.987": S["k8"]["recall"], "0.906": S["k8"]["whole"], "0.663": H["k2"]["recall_same_kind"],
+            "0.811": H["k2"]["recall_other"], "0.473": H["k6"]["recall"], "0.280": A["k2"]["whole"]}
+    for shown, value in said.items():
+        assert shown in text and float(shown) == pytest.approx(value, abs=0.5 * 10 ** -len(shown.split(".")[1]) + 1e-9)
+    rows = [r for r in res["rows"] if r["arena"] == "F" and r["xfam"] and r["held_a"] and r["held_b"]]
+    assert "Nine of the 28 pairs are under 0.75" in text and sum(r["k"]["2"]["recall"] < 0.75 for r in rows) == 9
+    assert "eleven are under 0.5" in text and sum(r["k"]["4"]["recall"] < 0.5 for r in rows) == 11
+    XA = [r for r in res["rows"] if r["arena"] == "A" and r["xfam"]]
+    assert "17 of the 32 rows" in text and sum(r["k"]["2"]["recall"] >= 0.5 for r in XA) == 17
+    assert res["control"]["one_word_messages_match_the_no_list_receipt_largest_difference"] == 0.0
+    assert "0.8074" in text and chk["recount"]["two_word_recall"] == 0.8074
+    assert chk["scrambled"]["two_word_recall_through_a_random_dictionary"] < 0.02

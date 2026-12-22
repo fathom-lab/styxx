@@ -1,0 +1,38 @@
+{
+ "note": "run after the sealed receipt existed; nothing here is a pass line",
+ "seed": 20270104,
+ "pairs": 28,
+ "messages_per_pair": 200,
+ "recount": {
+  "two_word_recall": 0.8074,
+  "receipt": 0.807768,
+  "lowest_pair": 0.61,
+  "receipt_lowest_pair": 0.61
+ },
+ "scrambled": {
+  "two_word_recall_through_a_random_dictionary": 0.0069,
+  "chance": 0.0069
+ },
+ "first_pick": {
+  "first_peeled_word_is_one_of_the_two": 0.8432,
+  "second_peeled_word_is_one_of_the_two": 0.7716
+ },
+ "misses": {
+  "missed_words_with_a_kind": 1817,
+  "a_wrong_pick_of_the_same_kind_stands_in": 0.6203
+ },
+ "by_kind": {
+  "one_kind": {
+   "messages": 145,
+   "recall": 0.6517
+  },
+  "two_kinds": {
+   "messages": 2258,
+   "recall": 0.7369
+  },
+  "with_a_drawn_word": {
+   "messages": 3197,
+   "recall": 0.8642
+  }
+ }
+}
