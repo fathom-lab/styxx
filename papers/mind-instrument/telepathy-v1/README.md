@@ -53,6 +53,9 @@ dictionary found without labels.
 | `run_blend.py` | its runner (locked, numpy only, committed arrays) |
 | `receipt_blend.json`, `RESULT_telepathy_v1_blend_2026_12_22.md` | its receipt and write-up: five pass lines of six. On the six set-aside models, 0.808 of the words of a two-word message come back (whole pair 0.673, lowest pair 0.610) and 0.589 of a four-word message; one model on both sides takes apart eight. **On the August bank it misses its bar: 0.471 against 0.5.** The blend is the lab's arithmetic on stored states; no model was run |
 | `checks_after_blend.py`, `checks_after_blend.json` | checks written and run after that receipt, not gated: the count redone with separate arithmetic on new messages (0.807), a random dictionary (chance), both picks apart, what stands in for a miss, pairs by kind |
+| `PREREG_telepathy_v1_own_2026_12_22.md` | sealed plan, **not run yet**: a model's own state for two words. Each model reads phrases that hold two words, and the one state it formed is sent and taken apart; nobody averages anything. The gates are on the first word, the one the model has moved past, and on the whole pair |
+| `extract_pairs_own.py`, `own_pairs.py` | its laptop step (fifteen models already in the cache, no downloads, needs a GPU) and the word pairs and frames both scripts read |
+| `run_own.py` | its scoring, numpy only; picks the sender's reading on nine practice models and reads the gates on six set-aside ones |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study
@@ -114,6 +117,26 @@ python papers/mind-instrument/telepathy-v1/run_forward.py --cache /tmp/forward_c
 ```
 
 It writes `receipt_forward.json` and `dictionaries_forward.npz`. Commit both whatever the verdict.
+
+## running the two-word study
+
+Not run yet. On the machine that holds the fifteen models, from the repository root, with LF line ends kept
+(`git -c core.autocrlf=false`), nothing upgraded and nothing downloaded:
+
+```
+python papers/mind-instrument/telepathy-v1/extract_pairs_own.py --check       # opens each model, prints the projected time; writes nothing
+python papers/mind-instrument/telepathy-v1/extract_pairs_own.py --out DIR     # fifteen models; the same command goes on after a stop
+```
+
+Commit `DIR/pairs_own_word.npz`, `DIR/pairs_own_after.npz` (about 23 MB each) and
+`DIR/extract_pairs_own_meta.json` into this folder as written, without looking at a value in them. Then,
+anywhere, numpy only:
+
+```
+python papers/mind-instrument/telepathy-v1/run_own.py
+```
+
+It writes `receipt_own.json`. Commit it whatever the verdict.
 
 ## running the second study
 

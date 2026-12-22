@@ -31,6 +31,7 @@ PREREG_INTERPRETER = TV1 / "PREREG_telepathy_v1_interpreter_2026_12_22.md"
 PREREG_NOLIST = TV1 / "PREREG_telepathy_v1_nolist_2026_12_22.md"
 PREREG_CLOUD = TV1 / "PREREG_telepathy_v1_cloud_2026_12_22.md"
 PREREG_BLEND = TV1 / "PREREG_telepathy_v1_blend_2026_12_22.md"
+PREREG_OWN = TV1 / "PREREG_telepathy_v1_own_2026_12_22.md"
 
 
 def _load(name: str, path: Path):
@@ -396,7 +397,12 @@ def _locked(prereg: Path) -> dict:
                                                           "telepathy_search.py", "telepathy_lib.py", "run.py"]),
                                           (PREREG_BLEND, ["run_blend.py", "run_nolist.py", "run_interpreter.py",
                                                           "run_forward.py", "telepathy_landmarks.py", "run_landmarks.py",
-                                                          "telepathy_search.py", "telepathy_lib.py", "run.py"])])
+                                                          "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_OWN, ["run_own.py", "own_pairs.py", "extract_pairs_own.py",
+                                                        "extract_reps_clean.py", "fresh_words.py", "run_blend.py",
+                                                        "run_nolist.py", "run_interpreter.py", "run_forward.py",
+                                                        "telepathy_landmarks.py", "run_landmarks.py",
+                                                        "telepathy_search.py", "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -1240,3 +1246,138 @@ def test_blend_write_up_states_the_receipts_figures_and_the_miss():
     assert res["control"]["one_word_messages_match_the_no_list_receipt_largest_difference"] == 0.0
     assert "0.8074" in text and chk["recount"]["two_word_recall"] == 0.8074
     assert chk["scrambled"]["two_word_recall_through_a_random_dictionary"] < 0.02
+
+
+def test_own_pairs_are_rings_and_no_test_word_is_in_calibration():
+    import own_pairs as op
+    cal, test = op.pairs()
+    assert cal.shape == (576, 2) and test.shape == (288, 2) and len(op.words()) == 576
+    for ring, idx in ((cal[:288], op.anchors()), (cal[288:], op.anchors()), (test, op.others())):
+        for col in (0, 1):                                  # every word once as the first word, once as the second
+            assert sorted(ring[:, col].tolist()) == sorted(idx.tolist())
+        assert (ring[:, 0] != ring[:, 1]).all()
+    assert not set(cal.ravel().tolist()) & set(test.ravel().tolist())
+    assert not set(op.CHECK_WORDS) & set(op.words())
+    X = np.random.default_rng(3).standard_normal((50, 20)) * np.linspace(0.1, 40, 20)
+    assert np.abs(op.unpack(*op.pack(X)) - X).max(0).max() <= (np.ptp(X, axis=0) / 255).max()
+
+
+def _made_up_reader(seed, d=48, breaks=False):
+    """A stand-in for a language model: one token a word, and a state that keeps a fading trace of the words
+    before it. With `breaks` its tokenizer cuts the word before " together" differently."""
+    ids, r = {}, np.random.default_rng(seed)
+    vec = r.standard_normal((4000, d))
+
+    def encode(text):
+        out = [ids.setdefault(w, len(ids) + 1) for w in text.split()]
+        if breaks and text.endswith("together"):
+            out[-2] = ids.setdefault(text.split()[-2] + "#", len(ids) + 1)
+        return [0] + out
+
+    def read(tokens):
+        h, rows = np.zeros(d), []
+        for t in tokens:
+            h = 0.6 * h + vec[t]
+            rows.append(h.copy())
+        return np.stack(rows)
+    return encode, read
+
+
+def test_own_extraction_reads_the_right_tokens_and_goes_on_after_a_failure(tmp_path):
+    import extract_pairs_own as xo
+    import extract_reps_clean as ext
+    import own_pairs as op
+    wl, readers = op.words(), {"good": _made_up_reader(1), "cut": _made_up_reader(2, breaks=True)}
+    seen, broken = [], {"cut"}
+
+    def opener(repo, revision):
+        seen.append(repo)
+        if repo in broken:
+            raise OSError("not in the cache")
+        return (*readers[repo], {"repo": repo, "revision": revision, "layer": 7, "n_layers": 12}, lambda: None)
+
+    def stored(name):
+        enc, read = readers[name]
+        return np.stack([np.mean([xo._unit(read(enc(t.format(w=wl[i])))[-1]) for t in ext.TEMPLATES[1:]], 0)
+                         for i in op.SINGLES])
+    todo = [("good", "good", "r1", 7), ("cut", "cut", "r2", 7)]
+    m = xo.run(tmp_path, opener, stored, todo)
+    assert m["written"] is False and list(m["failed"]) == ["cut"] and not (tmp_path / xo.OUT_FILES[0]).exists()
+    broken.clear()
+    m = xo.run(tmp_path, opener, stored, todo)              # only the missing model is opened again
+    assert m["written"] is True and seen == ["good", "cut", "cut"] and m["control_ok"] is True and not m["failed"]
+    assert m["models"]["good"]["head_read_alone"] == 0 and m["models"]["cut"]["head_read_alone"] == 864 * 7
+    cal, test = op.pairs()
+    i, j = test[5]
+    enc, read = readers["good"]
+    z = np.load(tmp_path / "pairs_own_word.npz"), np.load(tmp_path / "pairs_own_after.npz")
+    want = [np.mean([xo._unit(read(enc(t[k]))[-1]) for t in op.texts(wl[i], wl[j])], 0) for k in (0, 1)]
+    for zz, w in zip(z, want):
+        got = op.unpack(zz["good|q"], zz["good|lo"], zz["good|step"])
+        assert got.shape == (864, 48) and np.abs(got[len(cal) + 5] - w).max() < 0.02
+    # a wrong layer, or word states that are not the stored ones, do not pass quietly
+    assert "layer" in xo.run(tmp_path / "b", opener, stored, [("good", "good", "r1", 8)])["failed"]["good"]
+    off = xo.run(tmp_path / "c", opener, lambda n: np.roll(stored(n), 1, axis=0), todo[:1])
+    assert off["control_ok"] is False
+
+
+def test_own_plan_names_the_models_and_revisions_on_record():
+    import extract_pairs_own as xo
+    import run_blend as rb
+    got = xo.models()
+    assert len(got) == 15 and set(rb.HELD) <= {n for n, *_ in got} and all(len(rev) == 40 for _, _, rev, _ in got)
+    src = (TV1 / "extract_pairs_own.py").read_text(encoding="utf-8")
+    assert src.count("local_files_only=True)") + src.count("local_files_only=True,") == 2
+
+
+def test_own_readings_find_the_first_word_only_when_the_state_holds_it():
+    import own_pairs as op
+    import run_blend as rb
+    import run_own as ro
+    r = np.random.default_rng(8)
+    X = r.standard_normal((576, 60))
+    cal, test = op.pairs()
+    allp = np.concatenate([cal, test])
+    mix, off = np.eye(60) + 0.3 * r.standard_normal((60, 60)) / 60 ** 0.5, 2 * r.standard_normal(60)
+    both = (0.6 * X[allp[:, 0]] + X[allp[:, 1]]) @ mix + off
+    last = X[allp[:, 1]] @ mix + off                        # a state that holds only the word it is on
+    anchors, words = op.anchors(), op.others()
+    pos = {int(i): n for n, i in enumerate(words)}
+    sets = np.array([[pos[int(a)], pos[int(b)]] for a, b in test])
+    Wb = rb.unit(X, words, X[anchors].mean(0))
+
+    def read(own, key):
+        P, fits, _ = ro.sender_points(X, {"word": own, "after": own}, anchors, cal, test)
+        picks = [rb.peel(z, Wb, 2) for z in P[key]]
+        coef = [np.linalg.lstsq(Wb[p].T, z, rcond=None)[0] for p, z in zip(picks, P[key])]
+        return ro.score(picks, np.asarray(coef), sets)
+    good = read(both, "word/fitted")
+    assert good["first"] > 0.8 and good["whole"] > 0.8
+    for key in ("word/centre", "word/fitted"):
+        bad = read(last, key)
+        assert bad["second"] > 0.9 and bad["first"] < 0.05, "the reading put a first word there by itself"
+    assert read(both, "second_alone")["first"] < 0.05 and read(both, "arithmetic")["whole"] > 0.9
+
+
+def test_own_choice_is_made_on_practice_models_only():
+    import run_own as ro
+
+    def row(a, b, ha, hb, best):
+        v = {k: {"first": 0.5, "second": 0.5, "recall": 0.5, "whole": 0.9 if k == best else 0.2,
+                 "heavier_is_second_when_whole": None} for k in ro.MENU + ["arithmetic", "second_alone"]}
+        return {"a": a, "b": b, "self": a == b, "xfam": a != b, "held_a": ha, "held_b": hb, "read": v}
+    rows = [row("p", "q", False, False, "word/centre"), row("h", "k", True, True, "after/fitted"),
+            row("h", "h", True, True, "after/fitted")]
+    s = ro.summarise(rows)
+    assert s["chosen_on_practice_models"] == "word/centre" and s["held_out"]["whole"] == 0.2
+
+
+def test_own_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_own.json"
+    if not receipt.exists():
+        pytest.skip("the two-word extraction has not been run yet")
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_OWN.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None and sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_OWN)
