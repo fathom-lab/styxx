@@ -208,3 +208,9 @@ papers/tests-pass-ci/** -text
 papers/real-convergence/artifact_2026_11_10/** -text
 papers/real-convergence/lex_tokens.json -text
 papers/real-convergence/reproduce.py -text
+
+# telepathy v1 on clean arrays (2026-12-21): the receipt names extract_meta.json by the sha256 of its bytes as
+# written, and the run was made on Windows, so both JSON files carry CRLF line ends. A line-ending conversion
+# would change those bytes and the recorded hash would no longer match the committed file.
+papers/mind-instrument/telepathy-v1/extract_meta.json -text
+papers/mind-instrument/telepathy-v1/receipt_clean_reps.json -text
