@@ -1,0 +1,450 @@
+{
+ "note": "run after the sealed receipt existed; nothing here is a pass line",
+ "seed": 20261230,
+ "words": {
+  "n": 576,
+  "distinct": 576,
+  "duplicates": []
+ },
+ "recount": {
+  "pairs": 200,
+  "mean": 0.921858,
+  "receipt_mean": 0.921858,
+  "largest_difference_from_the_receipt_pair_by_pair": 0.0
+ },
+ "controls": {
+  "random_dictionary": 0.0037,
+  "set_kept_shuffled_inside": 0.01632,
+  "set_kept_shuffled_inside__right_set": 0.56894,
+  "chance": 0.00347
+ },
+ "anchors": {
+  "anchors_J_only": 0.8163,
+  "anchors_N_only": 0.7197,
+  "anchors_R_only": 0.9097,
+  "all_288": 0.921858
+ },
+ "errors": {
+  "wrong_picks": 4501,
+  "of": 57600,
+  "in_the_same_set": 0.8518,
+  "same_kind_among_wrong_picks_of_kinded_words": 0.7281,
+  "wrong_picks_of_kinded_words": 4211
+ },
+ "who": {
+  "old_to_old": {
+   "pairs": 80,
+   "name_top1": 0.9158,
+   "name_top1_min": 0.7083,
+   "J": 0.9174,
+   "N": 0.845,
+   "R": 0.9848,
+   "open_auc": 0.818,
+   "gist": 0.7199
+  },
+  "old_to_new": {
+   "pairs": 50,
+   "name_top1": 0.9324,
+   "name_top1_min": 0.7882,
+   "J": 0.9371,
+   "N": 0.8704,
+   "R": 0.9896,
+   "open_auc": 0.8272,
+   "gist": 0.7264
+  },
+  "new_to_old": {
+   "pairs": 50,
+   "name_top1": 0.9183,
+   "name_top1_min": 0.7604,
+   "J": 0.9315,
+   "N": 0.8433,
+   "R": 0.9802,
+   "open_auc": 0.8169,
+   "gist": 0.697
+  },
+  "new_to_new": {
+   "pairs": 20,
+   "name_top1": 0.9288,
+   "name_top1_min": 0.8229,
+   "J": 0.9349,
+   "N": 0.8661,
+   "R": 0.9854,
+   "open_auc": 0.8182,
+   "gist": 0.7061
+  },
+  "pairs_under_half": 0,
+  "lowest_pairs": [
+   [
+    "Phi-3.5-mini",
+    "gpt2",
+    0.7083
+   ],
+   [
+    "Phi-3.5-mini",
+    "pythia-410m",
+    0.7465
+   ],
+   [
+    "gemma-2-2b",
+    "gpt2",
+    0.75
+   ],
+   [
+    "granite-3.1-2b",
+    "gpt2",
+    0.7604
+   ],
+   [
+    "mamba-790m",
+    "gpt2",
+    0.7708
+   ]
+  ]
+ },
+ "open": {
+  "halvings": 600,
+  "auc_at_or_over_0.8": 381,
+  "auc_under_0.7": 18,
+  "by_receiver": {
+   "Qwen2.5-1.5B": 0.8465,
+   "Qwen2.5-3B": 0.8242,
+   "Llama-3.2-1B": 0.865,
+   "Llama-3.2-3B": 0.8612,
+   "Phi-3.5-mini": 0.8118,
+   "gemma-2-2b": 0.8385,
+   "gpt2": 0.7349,
+   "gpt2-large": 0.7789,
+   "pythia-410m": 0.8048,
+   "Qwen2.5-0.5B": 0.812,
+   "SmolLM2-1.7B": 0.8536,
+   "TinyLlama-1.1B": 0.8044,
+   "OLMo-2-1B": 0.8398,
+   "granite-3.1-2b": 0.8252,
+   "mamba-790m": 0.8
+  },
+  "balanced_accuracy_at_the_handshake_cut_by_receiver": {
+   "Qwen2.5-1.5B": 0.7232,
+   "Qwen2.5-3B": 0.7131,
+   "Llama-3.2-1B": 0.7427,
+   "Llama-3.2-3B": 0.7209,
+   "Phi-3.5-mini": 0.7042,
+   "gemma-2-2b": 0.7133,
+   "gpt2": 0.6489,
+   "gpt2-large": 0.6824,
+   "pythia-410m": 0.6993,
+   "Qwen2.5-0.5B": 0.7022,
+   "SmolLM2-1.7B": 0.7201,
+   "TinyLlama-1.1B": 0.7036,
+   "OLMo-2-1B": 0.7177,
+   "granite-3.1-2b": 0.7042,
+   "mamba-790m": 0.6849
+  },
+  "recount_auc": 0.820032,
+  "auc_by_set_of_the_sent_word": {
+   "J": 0.842,
+   "N": 0.7682,
+   "R": 0.8601
+  }
+ },
+ "teach": {
+  "triples": 60,
+  "taught_top1_fresh_halves": 0.874,
+  "taught_top1_teacher_through_a_random_dictionary": 0.0,
+  "triples_under_half_in_the_receipt": 37,
+  "of": 2352,
+  "lowest_in_the_receipt": [
+   [
+    "gpt2",
+    "TinyLlama-1.1B",
+    "Phi-3.5-mini",
+    0.3079
+   ],
+   [
+    "gpt2",
+    "gemma-2-2b",
+    "OLMo-2-1B",
+    0.3287
+   ],
+   [
+    "gpt2",
+    "TinyLlama-1.1B",
+    "gemma-2-2b",
+    0.3565
+   ]
+  ]
+ },
+ "bank": {
+  "pairs": 32,
+  "pairs_under_half": 12,
+  "by_pair": [
+   [
+    "Llama-3.2-3B",
+    "Qwen2.5-3B",
+    1,
+    0.2256,
+    0.3214,
+    0.5054
+   ],
+   [
+    "gemma-2-2b",
+    "Qwen2.5-1.5B",
+    0,
+    0.2331,
+    0.3061,
+    0.5162
+   ],
+   [
+    "Qwen2.5-3B",
+    "Llama-3.2-3B",
+    0,
+    0.2932,
+    0.4694,
+    0.5408
+   ],
+   [
+    "Llama-3.2-3B",
+    "Qwen2.5-3B",
+    0,
+    0.3045,
+    0.4031,
+    0.5608
+   ],
+   [
+    "Llama-3.2-1B",
+    "Qwen2.5-3B",
+    1,
+    0.3459,
+    0.3827,
+    0.5269
+   ],
+   [
+    "Qwen2.5-3B",
+    "gemma-2-2b",
+    0,
+    0.3609,
+    0.5102,
+    0.559
+   ],
+   [
+    "gemma-2-2b",
+    "Qwen2.5-3B",
+    0,
+    0.3647,
+    0.602,
+    0.5743
+   ],
+   [
+    "Qwen2.5-3B",
+    "Llama-3.2-1B",
+    0,
+    0.3797,
+    0.5918,
+    0.5766
+   ],
+   [
+    "Qwen2.5-3B",
+    "Llama-3.2-3B",
+    1,
+    0.4286,
+    0.5816,
+    0.598
+   ],
+   [
+    "Llama-3.2-1B",
+    "Qwen2.5-3B",
+    0,
+    0.4323,
+    0.6071,
+    0.5856
+   ],
+   [
+    "gemma-2-2b",
+    "Qwen2.5-3B",
+    1,
+    0.4474,
+    0.7551,
+    0.5667
+   ],
+   [
+    "Qwen2.5-1.5B",
+    "gemma-2-2b",
+    1,
+    0.4511,
+    0.4031,
+    0.5622
+   ],
+   [
+    "Llama-3.2-3B",
+    "Qwen2.5-1.5B",
+    0,
+    0.5075,
+    0.7653,
+    0.5911
+   ],
+   [
+    "Qwen2.5-1.5B",
+    "Llama-3.2-3B",
+    0,
+    0.5301,
+    0.6224,
+    0.6121
+   ],
+   [
+    "Qwen2.5-3B",
+    "gemma-2-2b",
+    1,
+    0.5301,
+    0.5867,
+    0.5567
+   ],
+   [
+    "Qwen2.5-3B",
+    "Llama-3.2-1B",
+    1,
+    0.5301,
+    0.7959,
+    0.6502
+   ],
+   [
+    "gemma-2-2b",
+    "Qwen2.5-1.5B",
+    1,
+    0.5338,
+    0.9133,
+    0.6543
+   ],
+   [
+    "Llama-3.2-3B",
+    "Qwen2.5-1.5B",
+    1,
+    0.5526,
+    0.9133,
+    0.6456
+   ],
+   [
+    "Llama-3.2-1B",
+    "Qwen2.5-1.5B",
+    0,
+    0.6203,
+    0.898,
+    0.6396
+   ],
+   [
+    "Qwen2.5-1.5B",
+    "gemma-2-2b",
+    0,
+    0.6692,
+    0.8776,
+    0.6566
+   ],
+   [
+    "Qwen2.5-1.5B",
+    "Llama-3.2-1B",
+    0,
+    0.6692,
+    0.8724,
+    0.6473
+   ],
+   [
+    "Llama-3.2-1B",
+    "Qwen2.5-1.5B",
+    1,
+    0.6692,
+    0.949,
+    0.675
+   ],
+   [
+    "Qwen2.5-1.5B",
+    "Llama-3.2-3B",
+    1,
+    0.718,
+    0.9133,
+    0.6719
+   ],
+   [
+    "gemma-2-2b",
+    "Llama-3.2-1B",
+    0,
+    0.7293,
+    0.9286,
+    0.697
+   ],
+   [
+    "Qwen2.5-1.5B",
+    "Llama-3.2-1B",
+    1,
+    0.7406,
+    0.9439,
+    0.7161
+   ],
+   [
+    "gemma-2-2b",
+    "Llama-3.2-1B",
+    1,
+    0.7744,
+    0.9796,
+    0.7712
+   ],
+   [
+    "Llama-3.2-1B",
+    "gemma-2-2b",
+    0,
+    0.7895,
+    0.699,
+    0.6552
+   ],
+   [
+    "gemma-2-2b",
+    "Llama-3.2-3B",
+    0,
+    0.8684,
+    0.9796,
+    0.7928
+   ],
+   [
+    "Llama-3.2-1B",
+    "gemma-2-2b",
+    1,
+    0.8684,
+    0.9898,
+    0.7285
+   ],
+   [
+    "gemma-2-2b",
+    "Llama-3.2-3B",
+    1,
+    0.8835,
+    0.9592,
+    0.7937
+   ],
+   [
+    "Llama-3.2-3B",
+    "gemma-2-2b",
+    0,
+    0.8985,
+    0.9337,
+    0.793
+   ],
+   [
+    "Llama-3.2-3B",
+    "gemma-2-2b",
+    1,
+    0.9323,
+    0.9133,
+    0.7901
+   ]
+  ],
+  "by_pair_columns": [
+   "sender",
+   "receiver",
+   "anchor draw",
+   "name_top1",
+   "dictionary_right",
+   "open auc"
+  ],
+  "true_dictionary_name_top1": {
+   "august_anchors_as_words": 0.6476,
+   "august_probes": 0.6634
+  }
+ }
+}

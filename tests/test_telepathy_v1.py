@@ -1003,3 +1003,35 @@ def test_nolist_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
     lows = [s["name_top1"] for k in ("F", "A") for s in res["detail"][k]["same_model"]]
     assert res["control"]["ok"] == int(min(lows) >= 0.99) and res["control"]["n"] == len(lows) == 25
 
+
+
+def test_nolist_write_up_figures_are_the_receipts_and_the_checks_recount_agrees():
+    receipt, checks = TV1 / "receipt_nolist.json", TV1 / "checks_after_nolist.json"
+    if not (receipt.exists() and checks.exists()):
+        pytest.skip("the no-list study's sealed run has not been committed yet")
+    rec = json.loads(receipt.read_text(encoding="utf-8"))["result"]
+    chk = json.loads(checks.read_text(encoding="utf-8"))
+    # the after-run recount (separate arithmetic) is the receipt's naming rate, pair by pair
+    assert chk["recount"]["pairs"] == 200 and chk["recount"]["mean"] == pytest.approx(rec["F"]["name"]["top1"], abs=1e-6)
+    assert chk["recount"]["largest_difference_from_the_receipt_pair_by_pair"] <= 1e-4
+    assert chk["open"]["recount_auc"] == pytest.approx(rec["F"]["open"]["auc"], abs=1e-6)
+    assert chk["words"]["distinct"] == chk["words"]["n"] == 576
+    assert chk["controls"]["random_dictionary"] < 0.01 < 0.5 < rec["F"]["name"]["top1"]
+    # the figures the RESULT states, including the ones that cut against it
+    text = (TV1 / "RESULT_telepathy_v1_nolist_2026_12_22.md").read_text(encoding="utf-8")
+    X = [p for p in rec["detail"]["F"]["pairs"] if p["xfam"]]
+    O = [o for p in X for o in p["open"]]
+    XA = [p for p in rec["detail"]["A"]["pairs"] if p["xfam"]]
+    OA = [o for p in XA for o in p["open"]]
+    said = {"0.9219": rec["F"]["name"]["top1"], "0.8200": rec["F"]["open"]["auc"], "0.7144": rec["F"]["gist"]["same_kind"],
+            "0.8644": rec["F"]["teach"]["taught_top1"], "0.5713": rec["A"]["name"]["top1"],
+            "0.705": rec["F"]["open"]["balanced_accuracy_at_handshake_cut"],
+            "0.536": rec["F"]["open"]["known_kept_and_right"], "0.638": rec["A"]["open"]["auc"],
+            "0.393": rec["A"]["teach"]["taught_top1"]}
+    for shown, value in said.items():
+        assert shown in text and float(shown) == pytest.approx(value, abs=0.5 * 10 ** -len(shown.split(".")[1]) + 1e-9)
+    assert "381 of 600" in text and sum(o["auc"] >= 0.8 for o in O) == 381
+    assert "12 of the 32 rows are under" in text and sum(p["name_top1"] < 0.5 for p in XA) == 12
+    assert "3 of 96 halvings" in text and sum(o["auc"] >= 0.8 for o in OA) == 3
+    assert "33 of 48 triples under 0.5" in text and sum(t["taught_top1"] < 0.5 for t in rec["detail"]["A"]["teach"]) == 33
+    assert "37 of 2,352" in text and sum(t["taught_top1"] < 0.5 for t in rec["detail"]["F"]["teach"]) == 37

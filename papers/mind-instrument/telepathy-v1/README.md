@@ -43,6 +43,8 @@ dictionary found without labels.
 | `made_up_interpreter.py`, `made_up_interpreter.txt` | made-up data before the seal: how the blind interpreter was chosen (rebuild a point in its own space, against forwarding likeness scores) |
 | `PREREG_telepathy_v1_nolist_2026_12_22.md` | an eleventh sealed plan, no agreed candidate list: the receiver names a word from everything it holds (288 words on the fresh arrays, 266 on the bank), has to tell a word it holds from one it lacks, is read for the gist of a word it lacks, and is taught words by one model and tested on them by another |
 | `run_nolist.py` | its runner (locked, numpy only, committed arrays; the fresh arrays' anchors are paired by the forward run's committed dictionaries) |
+| `receipt_nolist.json`, `RESULT_telepathy_v1_nolist_2026_12_22.md` | its receipt and write-up: six pass lines of six. Naming among all 288 words 0.922 on the fresh arrays; a held word ranked above a missing one at 0.820 (bar 0.8; 0.705 as a yes or no at the cut the receiver can set itself); the kind of a missing word 0.714; a taught word 0.864; naming among 266 on the bank 0.571, with 12 of 32 rows under half and the bank's other readings under the fresh arrays' bars |
+| `checks_after_nolist.py`, `checks_after_nolist.json` | checks written and run after that receipt, not gated: the count redone with separate arithmetic, a random dictionary (chance), the anchors of one set only, where the misses land, the open reading by word set |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study
