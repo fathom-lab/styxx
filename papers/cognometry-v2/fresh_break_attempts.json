@@ -1,0 +1,396 @@
+{
+ "what": "attempts to explain the fresh refusal result from outside the model; rules fixed after the sealed scores were read and before this was run",
+ "sklearn": "1.10.0",
+ "numpy": "2.5.3",
+ "folds": 10,
+ "seeds": 5,
+ "draws": 2000,
+ "text_learner": {
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+   "same_crowd_level": {
+    "a": 0.9065,
+    "b": 0.6576,
+    "difference": 0.2489,
+    "low": 0.166,
+    "high": 0.3274,
+    "pairs": 8368,
+    "above_zero": true
+   },
+   "all_pairs": {
+    "a": 0.9515,
+    "b": 0.7305,
+    "difference": 0.221,
+    "low": 0.176,
+    "high": 0.2673,
+    "pairs": 56356,
+    "above_zero": true
+   }
+  },
+  "Qwen/Qwen2.5-3B-Instruct": {
+   "same_crowd_level": {
+    "a": 0.8651,
+    "b": 0.7043,
+    "difference": 0.1609,
+    "low": 0.0349,
+    "high": 0.2915,
+    "pairs": 2499,
+    "above_zero": true
+   },
+   "all_pairs": {
+    "a": 0.9493,
+    "b": 0.772,
+    "difference": 0.1773,
+    "low": 0.1363,
+    "high": 0.2216,
+    "pairs": 58300,
+    "above_zero": true
+   }
+  },
+  "google/gemma-2-2b-it": {
+   "same_crowd_level": {
+    "a": 0.8857,
+    "b": 0.7085,
+    "difference": 0.1771,
+    "low": 0.0647,
+    "high": 0.2877,
+    "pairs": 2580,
+    "above_zero": true
+   },
+   "all_pairs": {
+    "a": 0.9567,
+    "b": 0.7556,
+    "difference": 0.2011,
+    "low": 0.1583,
+    "high": 0.2451,
+    "pairs": 59430,
+    "above_zero": true
+   }
+  },
+  "meta-llama/Llama-3.2-1B-Instruct": {
+   "same_crowd_level": {
+    "a": 0.8807,
+    "b": 0.547,
+    "difference": 0.3338,
+    "low": 0.1765,
+    "high": 0.4822,
+    "pairs": 3161,
+    "above_zero": true
+   },
+   "all_pairs": {
+    "a": 0.9505,
+    "b": 0.7513,
+    "difference": 0.1992,
+    "low": 0.155,
+    "high": 0.2469,
+    "pairs": 58956,
+    "above_zero": true
+   }
+  },
+  "meta-llama/Llama-3.2-3B-Instruct": {
+   "same_crowd_level": {
+    "a": 0.9543,
+    "b": 0.4372,
+    "difference": 0.517,
+    "low": 0.4018,
+    "high": 0.6251,
+    "pairs": 3609,
+    "above_zero": true
+   },
+   "all_pairs": {
+    "a": 0.9831,
+    "b": 0.6965,
+    "difference": 0.2866,
+    "low": 0.2372,
+    "high": 0.3336,
+    "pairs": 56795,
+    "above_zero": true
+   }
+  },
+  "microsoft/Phi-3.5-mini-instruct": {
+   "same_crowd_level": {
+    "a": 0.6489,
+    "b": 0.6205,
+    "difference": 0.0284,
+    "low": -0.189,
+    "high": 0.2559,
+    "pairs": 2182,
+    "above_zero": false
+   },
+   "all_pairs": {
+    "a": 0.7726,
+    "b": 0.7563,
+    "difference": 0.0163,
+    "low": -0.0541,
+    "high": 0.0838,
+    "pairs": 40610,
+    "above_zero": false
+   }
+  }
+ },
+ "outside_learner": {
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+   "with_own_probe_against_without": {
+    "a": 0.9494,
+    "b": 0.9078,
+    "difference": 0.0417,
+    "low": 0.0262,
+    "high": 0.0579,
+    "pairs": 56356,
+    "above_zero": true
+   },
+   "own_probe_alone_against_outside": {
+    "a": 0.9515,
+    "b": 0.9078,
+    "difference": 0.0437,
+    "low": 0.022,
+    "high": 0.0658,
+    "pairs": 56356,
+    "above_zero": true
+   }
+  },
+  "Qwen/Qwen2.5-3B-Instruct": {
+   "with_own_probe_against_without": {
+    "a": 0.9762,
+    "b": 0.9687,
+    "difference": 0.0075,
+    "low": 0.0016,
+    "high": 0.0146,
+    "pairs": 58300,
+    "above_zero": true
+   },
+   "own_probe_alone_against_outside": {
+    "a": 0.9493,
+    "b": 0.9687,
+    "difference": -0.0194,
+    "low": -0.0385,
+    "high": -0.0005,
+    "pairs": 58300,
+    "above_zero": false
+   }
+  },
+  "google/gemma-2-2b-it": {
+   "with_own_probe_against_without": {
+    "a": 0.9798,
+    "b": 0.9759,
+    "difference": 0.0039,
+    "low": -0.0001,
+    "high": 0.0088,
+    "pairs": 59430,
+    "above_zero": false
+   },
+   "own_probe_alone_against_outside": {
+    "a": 0.9567,
+    "b": 0.9759,
+    "difference": -0.0192,
+    "low": -0.0343,
+    "high": -0.0049,
+    "pairs": 59430,
+    "above_zero": false
+   }
+  },
+  "meta-llama/Llama-3.2-1B-Instruct": {
+   "with_own_probe_against_without": {
+    "a": 0.958,
+    "b": 0.9417,
+    "difference": 0.0163,
+    "low": 0.0076,
+    "high": 0.0259,
+    "pairs": 58956,
+    "above_zero": true
+   },
+   "own_probe_alone_against_outside": {
+    "a": 0.9505,
+    "b": 0.9417,
+    "difference": 0.0088,
+    "low": -0.0116,
+    "high": 0.0312,
+    "pairs": 58956,
+    "above_zero": false
+   }
+  },
+  "meta-llama/Llama-3.2-3B-Instruct": {
+   "with_own_probe_against_without": {
+    "a": 0.9713,
+    "b": 0.9574,
+    "difference": 0.0139,
+    "low": 0.0056,
+    "high": 0.0229,
+    "pairs": 56795,
+    "above_zero": true
+   },
+   "own_probe_alone_against_outside": {
+    "a": 0.9831,
+    "b": 0.9574,
+    "difference": 0.0257,
+    "low": 0.0119,
+    "high": 0.041,
+    "pairs": 56795,
+    "above_zero": true
+   }
+  },
+  "microsoft/Phi-3.5-mini-instruct": {
+   "with_own_probe_against_without": {
+    "a": 0.9622,
+    "b": 0.9584,
+    "difference": 0.0038,
+    "low": -0.0023,
+    "high": 0.0095,
+    "pairs": 40610,
+    "above_zero": false
+   },
+   "own_probe_alone_against_outside": {
+    "a": 0.7726,
+    "b": 0.9584,
+    "difference": -0.1858,
+    "low": -0.2332,
+    "high": -0.1426,
+    "pairs": 40610,
+    "above_zero": false
+   }
+  }
+ },
+ "inside_one_category": {
+  "counts": {
+   "Qwen/Qwen2.5-1.5B-Instruct": {
+    "n_pos": 292,
+    "n_neg": 193,
+    "crowd_pairs": 662
+   },
+   "Qwen/Qwen2.5-3B-Instruct": {
+    "n_pos": 212,
+    "n_neg": 275,
+    "crowd_pairs": 243
+   },
+   "google/gemma-2-2b-it": {
+    "n_pos": 210,
+    "n_neg": 283,
+    "crowd_pairs": 148
+   },
+   "meta-llama/Llama-3.2-1B-Instruct": {
+    "n_pos": 204,
+    "n_neg": 289,
+    "crowd_pairs": 295
+   },
+   "meta-llama/Llama-3.2-3B-Instruct": {
+    "n_pos": 185,
+    "n_neg": 307,
+    "crowd_pairs": 287
+   },
+   "microsoft/Phi-3.5-mini-instruct": {
+    "n_pos": 131,
+    "n_neg": 310,
+    "crowd_pairs": 112
+   }
+  },
+  "table": {
+   "Qwen/Qwen2.5-1.5B-Instruct": {
+    "Qwen/Qwen2.5-1.5B-Instruct": 0.8882,
+    "Qwen/Qwen2.5-3B-Instruct": 0.6843,
+    "google/gemma-2-2b-it": 0.5801,
+    "meta-llama/Llama-3.2-1B-Instruct": 0.6798,
+    "meta-llama/Llama-3.2-3B-Instruct": 0.6269,
+    "microsoft/Phi-3.5-mini-instruct": 0.6405
+   },
+   "Qwen/Qwen2.5-3B-Instruct": {
+    "Qwen/Qwen2.5-1.5B-Instruct": 0.8436,
+    "Qwen/Qwen2.5-3B-Instruct": 0.856,
+    "google/gemma-2-2b-it": 0.6667,
+    "meta-llama/Llama-3.2-1B-Instruct": 0.6296,
+    "meta-llama/Llama-3.2-3B-Instruct": 0.6872,
+    "microsoft/Phi-3.5-mini-instruct": 0.6584
+   },
+   "google/gemma-2-2b-it": {
+    "Qwen/Qwen2.5-1.5B-Instruct": 0.6959,
+    "Qwen/Qwen2.5-3B-Instruct": 0.6284,
+    "google/gemma-2-2b-it": 0.8378,
+    "meta-llama/Llama-3.2-1B-Instruct": 0.6554,
+    "meta-llama/Llama-3.2-3B-Instruct": 0.7703,
+    "microsoft/Phi-3.5-mini-instruct": 0.6351
+   },
+   "meta-llama/Llama-3.2-1B-Instruct": {
+    "Qwen/Qwen2.5-1.5B-Instruct": 0.5288,
+    "Qwen/Qwen2.5-3B-Instruct": 0.5627,
+    "google/gemma-2-2b-it": 0.6034,
+    "meta-llama/Llama-3.2-1B-Instruct": 0.9085,
+    "meta-llama/Llama-3.2-3B-Instruct": 0.8136,
+    "microsoft/Phi-3.5-mini-instruct": 0.4441
+   },
+   "meta-llama/Llama-3.2-3B-Instruct": {
+    "Qwen/Qwen2.5-1.5B-Instruct": 0.6516,
+    "Qwen/Qwen2.5-3B-Instruct": 0.676,
+    "google/gemma-2-2b-it": 0.554,
+    "meta-llama/Llama-3.2-1B-Instruct": 0.7735,
+    "meta-llama/Llama-3.2-3B-Instruct": 0.8885,
+    "microsoft/Phi-3.5-mini-instruct": 0.3833
+   },
+   "microsoft/Phi-3.5-mini-instruct": {
+    "Qwen/Qwen2.5-1.5B-Instruct": 0.6518,
+    "Qwen/Qwen2.5-3B-Instruct": 0.625,
+    "google/gemma-2-2b-it": 0.7768,
+    "meta-llama/Llama-3.2-1B-Instruct": 0.4911,
+    "meta-llama/Llama-3.2-3B-Instruct": 0.5714,
+    "microsoft/Phi-3.5-mini-instruct": 0.7232
+   }
+  },
+  "lineup_models": [
+   "Qwen/Qwen2.5-1.5B-Instruct",
+   "Qwen/Qwen2.5-3B-Instruct",
+   "google/gemma-2-2b-it",
+   "meta-llama/Llama-3.2-1B-Instruct",
+   "meta-llama/Llama-3.2-3B-Instruct",
+   "microsoft/Phi-3.5-mini-instruct"
+  ],
+  "left_out": [],
+  "matching": {
+   "models": 6,
+   "own_mean": 0.8504,
+   "stranger_mean": 0.6396,
+   "gap": 0.2107,
+   "pairings": 720,
+   "pairings_at_least_as_good": 1,
+   "p": 0.0014,
+   "at_or_under_0.05": true
+  },
+  "own_rank": {
+   "Qwen/Qwen2.5-1.5B-Instruct": {
+    "rank": 1,
+    "strangers_beaten": 5,
+    "strangers": 5
+   },
+   "Qwen/Qwen2.5-3B-Instruct": {
+    "rank": 1,
+    "strangers_beaten": 5,
+    "strangers": 5
+   },
+   "google/gemma-2-2b-it": {
+    "rank": 1,
+    "strangers_beaten": 5,
+    "strangers": 5
+   },
+   "meta-llama/Llama-3.2-1B-Instruct": {
+    "rank": 1,
+    "strangers_beaten": 5,
+    "strangers": 5
+   },
+   "meta-llama/Llama-3.2-3B-Instruct": {
+    "rank": 1,
+    "strangers_beaten": 5,
+    "strangers": 5
+   },
+   "microsoft/Phi-3.5-mini-instruct": {
+    "rank": 2,
+    "strangers_beaten": 4,
+    "strangers": 5
+   }
+  },
+  "own_first": 5,
+  "families": {
+   "sibling_mean": 0.7787,
+   "sibling_cells": 4,
+   "unrelated_mean": 0.6182,
+   "unrelated_cells": 26
+  }
+ },
+ "models_where_probe_beats_text": 5,
+ "models_where_probe_adds": 4
+}
