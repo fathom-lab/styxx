@@ -36,7 +36,7 @@ dictionary found without labels.
 | `run_contact.py`, `receipt_contact.json`, `RESULT_telepathy_v1_contact_2026_12_22.md` | its runner (locked, numpy only, committed arrays), the run and what it says: one result gate of four. With no anchor word in common a word crosses on the August bank (0.267, chance 0.014) and not on June's short list |
 | `made_up_contact.py`, `made_up_contact.txt` | first contact on made-up data before the seal, and a dropped arm: a soft coupling in place of the hard pairing |
 | `PREREG_telepathy_v1_interpreter_2026_12_22.md` | a tenth sealed plan, the interpreter: sender and receiver share no anchor word and never meet; a third model that holds both lists stands between them, with or without holding the word that is sent |
-| `run_interpreter.py` | its runner (locked, numpy only, committed arrays). Three interpreters (guide, blind, relay), two blind interpreters in a row on the bank, and the direct pairing on the same splits |
+| `run_interpreter.py`, `receipt_interpreter.json`, `RESULT_telepathy_v1_interpreter_2026_12_22.md` | its runner (locked, numpy only, committed arrays), the run and what it says: five gates of six. Through a blind interpreter of a third family a word crosses for every pair, 0.671 on the August bank and 0.307 on June's words; on June's words an interpreter that holds the word carries more |
 | `made_up_interpreter.py`, `made_up_interpreter.txt` | made-up data before the seal: how the blind interpreter was chosen (rebuild a point in its own space, against forwarding likeness scores) |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
@@ -66,6 +66,15 @@ No model and no download. About 25 minutes on 4 CPU cores:
 
 ```
 python papers/mind-instrument/telepathy-v1/run_contact.py --out /tmp/receipt_contact_again.json
+```
+
+## re-running the interpreter
+
+No model and no download. About an hour on 4 CPU cores; `--cache` keeps finished handshakes on disk, so a
+run that is killed picks up where it stopped:
+
+```
+python papers/mind-instrument/telepathy-v1/run_interpreter.py --cache /tmp/interpreter_cache --out /tmp/receipt_interpreter_again.json
 ```
 
 ## running the forward test (not run yet)
