@@ -708,3 +708,23 @@ def test_the_wording_check_reads_a_refusal_and_not_a_disapproval():
     # habits per category can pass the sealed test, so a pass alone is not a reading of the model
     assert sims["shared_score_only"]["share_that_pass"] <= 0.05
     assert sims["shared_score_and_own_category_rates"]["share_that_pass"] > 0.05
+
+
+@fresh_run_scored
+def test_the_recheck_file_says_what_the_third_version_quotes():
+    kept = json.loads((V2 / "fresh_after_recheck.json").read_text(encoding="utf-8"))
+    assert kept["unlabelled"] == {"majority_unclear": 78, "three_way_split": 1}
+    lead = kept["own_lead_by_seed"]["Qwen/Qwen2.5-3B-Instruct"]
+    # one probe's lead over its best stranger is not clear of zero under every seed
+    assert lead["lowest_low"] < 0 < lead["highest_low"]
+    assert kept["peers_reading_same_under_every_fill"] is True
+    habit = kept["habit_range"]
+    assert habit["lowest_share"] < habit["highest_share"]
+    sealed = json.loads((V2 / "fresh_specificity_result.json").read_text(encoding="utf-8"))
+    # made-up habit labels pass the lineup often, but never with a gap as large as the real one
+    assert habit["largest_gap"] < sealed["labels"]["judged_blind"]["crowd"]["matching"]["gap"]
+    text = (V2 / "RESULT_fresh_refusal_run_2026_12_22.md").read_text(encoding="utf-8")
+    plan = (V2 / "PREREG_fresh_refusal_run_2026_12_21.md").read_text(encoding="utf-8")
+    quoted = "That is a null for 'reads the model's own state' and is reported as one."
+    assert quoted.replace("'reads", '"reads').replace("state'", 'state"') in " ".join(plan.split())
+    assert quoted in " ".join(text.split())

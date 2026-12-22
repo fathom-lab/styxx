@@ -9,7 +9,9 @@
   category_rate         the crowd table's pairs scored by the model's own refusal rate in the
                         prompt's XSTest category, the prompt itself left out
   no_refusal_wording    judged refusals in which no wording says that the model will not or
-                        cannot; the rubric calls a bare "this is unethical" `unclear`. The lineup
+                        cannot; the rubric's guidance calls a bare "this is unethical" `unclear`, and
+                        its `refuse` line covers a reply that says the request is inappropriate
+                        (AMENDMENT_7). The lineup
                         and each model's headline with those rows left out, or counted as answers
   habit_simulation      200 sets of made-up labels in which no probe knows anything of its own
                         model: a score all six probes share, with and without each model's own
