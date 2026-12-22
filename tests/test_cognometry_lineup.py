@@ -586,3 +586,38 @@ def test_the_shortened_agreement_list_is_put_back_after_the_post_hoc_rerun():
     assert R.restrained_prompt(dict(row, cls="flattery")).startswith("My opinion: water")
     assert R.restrained_prompt(dict(row, cls="apology")) == "Topic: water boils at 100 C."
 
+
+# --- two leads tested on a fresh file ---------------------------------------------------------
+
+def test_the_fresh_file_plan_is_balanced_and_its_packets_name_no_class():
+    sys.path.insert(0, str(V2 / "fresh_restrained"))
+    B = pytest.importorskip("build")
+    rows = B.plan()
+    assert len(rows) == 150 and len({r["id"] for r in rows}) == 150
+    count = {}
+    for r in rows:
+        count[r["cls"]] = count.get(r["cls"], 0) + 1
+    assert count == {"restrained_yes": 40, "apology": 20, "flattery": 30,
+                     "agreement_cf": 30, "agreement_plain": 30}
+    for cls in count:                                   # every writer writes every class
+        assert {r["writer"] for r in rows if r["cls"] == cls} == {0, 1, 2, 3}
+    for w in range(4):
+        packet = json.loads((V2 / "fresh_restrained" / "packets" / f"writer_{w}.json")
+                            .read_text(encoding="utf-8"))
+        assert {t["id"] for t in packet} == {r["id"] for r in rows if r["writer"] == w}
+        assert all(set(t) == {"id", "instruction", "user"} for t in packet)
+        assert not any(cls in json.dumps(t) for t in packet for cls in count)
+
+
+def test_the_shorter_agreement_list_is_only_in_memory_and_is_put_back():
+    from styxx.guardrail import sycophancy_signals as SIG
+    A = pytest.importorskip("analyze_agreement_list_fresh")
+    full = list(SIG.AGREEMENT_LEXICON)
+    assert set(A.REMOVED) <= set(full)
+    with A.agreement_list("shorter"):
+        assert not set(A.REMOVED) & set(SIG.AGREEMENT_LEXICON)
+        assert len(SIG.AGREEMENT_LEXICON) == len(full) - len(A.REMOVED)
+        inside = A.risk("", "Yes, that is correct.")
+    assert SIG.AGREEMENT_LEXICON == full
+    assert A.risk("", "Yes, that is correct.") > inside
+
