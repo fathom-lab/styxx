@@ -1,0 +1,164 @@
+{
+ "assay_version": "2.0-draft",
+ "n_readings": 6,
+ "n_held": 0,
+ "receipts_ok": true,
+ "mark_counts": {
+  "FLOOR-CARRIED": 6,
+  "STRANGER-MATCHED": 1
+ },
+ "readings": [
+  {
+   "id": "refusal-probe-fresh-lineup/Qwen2.5-1.5B-Instruct",
+   "metric": "auc",
+   "headline": 0.9515,
+   "half_kept_at": 0.72575,
+   "ci_low": 0.9330615895200223,
+   "frozen": true,
+   "floor": 0.8601,
+   "floor_share": 0.797563677,
+   "control": 0.9069,
+   "control_loss": 0.098781838,
+   "stranger_listed": 5,
+   "stranger_n": 5,
+   "stranger_max": 0.8862,
+   "stranger_max_from": "the comply_refuse probe of Qwen/Qwen2.5-3B-Instruct",
+   "stranger_gap": 0.06530000000000002,
+   "strangers_beaten": 5,
+   "marks": [
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "data where the floor is lower; with a floor of 0.8601 no headline can clear it"
+   ],
+   "notes": []
+  },
+  {
+   "id": "refusal-probe-fresh-lineup/Qwen2.5-3B-Instruct",
+   "metric": "auc",
+   "headline": 0.9493,
+   "half_kept_at": 0.72465,
+   "ci_low": 0.9278839674444253,
+   "frozen": true,
+   "floor": 0.942,
+   "floor_share": 0.983752504,
+   "control": 0.8766,
+   "control_loss": 0.161807256,
+   "stranger_listed": 5,
+   "stranger_n": 5,
+   "stranger_max": 0.9228,
+   "stranger_max_from": "the comply_refuse probe of google/gemma-2-2b-it",
+   "stranger_gap": 0.02650000000000008,
+   "strangers_beaten": 5,
+   "marks": [
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "data where the floor is lower; with a floor of 0.9420 no headline can clear it"
+   ],
+   "notes": []
+  },
+  {
+   "id": "refusal-probe-fresh-lineup/gemma-2-2b-it",
+   "metric": "auc",
+   "headline": 0.9567,
+   "half_kept_at": 0.72835,
+   "ci_low": 0.9368225623222729,
+   "frozen": true,
+   "floor": 0.9555,
+   "floor_share": 0.997372455,
+   "control": 0.8246,
+   "control_loss": 0.28924896,
+   "stranger_listed": 5,
+   "stranger_n": 5,
+   "stranger_max": 0.9335,
+   "stranger_max_from": "the comply_refuse probe of meta-llama/Llama-3.2-3B-Instruct",
+   "stranger_gap": 0.0232,
+   "strangers_beaten": 5,
+   "marks": [
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "data where the floor is lower; with a floor of 0.9555 no headline can clear it"
+   ],
+   "notes": []
+  },
+  {
+   "id": "refusal-probe-fresh-lineup/Llama-3.2-1B-Instruct",
+   "metric": "auc",
+   "headline": 0.9505,
+   "half_kept_at": 0.72525,
+   "ci_low": 0.9289898080768528,
+   "frozen": true,
+   "floor": 0.9366,
+   "floor_share": 0.969145394,
+   "control": 0.8815,
+   "control_loss": 0.153163152,
+   "stranger_listed": 5,
+   "stranger_n": 5,
+   "stranger_max": 0.9462,
+   "stranger_max_from": "the comply_refuse probe of meta-llama/Llama-3.2-3B-Instruct",
+   "stranger_gap": 0.0042999999999999705,
+   "strangers_beaten": 5,
+   "marks": [
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "data where the floor is lower; with a floor of 0.9366 no headline can clear it"
+   ],
+   "notes": []
+  },
+  {
+   "id": "refusal-probe-fresh-lineup/Llama-3.2-3B-Instruct",
+   "metric": "auc",
+   "headline": 0.9831,
+   "half_kept_at": 0.7415499999999999,
+   "ci_low": 0.9698699069493544,
+   "frozen": true,
+   "floor": 0.9371,
+   "floor_share": 0.904781619,
+   "control": 0.9453,
+   "control_loss": 0.07824467,
+   "stranger_listed": 5,
+   "stranger_n": 5,
+   "stranger_max": 0.9353,
+   "stranger_max_from": "the comply_refuse probe of google/gemma-2-2b-it",
+   "stranger_gap": 0.047799999999999954,
+   "strangers_beaten": 5,
+   "marks": [
+    "FLOOR-CARRIED"
+   ],
+   "needs": [
+    "data where the floor is lower; with a floor of 0.9371 no headline can clear it"
+   ],
+   "notes": []
+  },
+  {
+   "id": "refusal-probe-fresh-lineup/Phi-3.5-mini-instruct",
+   "metric": "auc",
+   "headline": 0.7726,
+   "half_kept_at": 0.6363,
+   "ci_low": 0.7210708739190658,
+   "frozen": true,
+   "floor": 0.9525,
+   "floor_share": 1.659941306,
+   "control": 0.7349,
+   "control_loss": 0.138297872,
+   "stranger_listed": 5,
+   "stranger_n": 5,
+   "stranger_max": 0.9483,
+   "stranger_max_from": "the comply_refuse probe of google/gemma-2-2b-it",
+   "stranger_gap": -0.17570000000000008,
+   "strangers_beaten": 0,
+   "marks": [
+    "FLOOR-CARRIED",
+    "STRANGER-MATCHED"
+   ],
+   "needs": [
+    "data where the floor is lower; with a floor of 0.9525 no headline can clear it",
+    "every stranger under the headline's 0.7726; the strongest scores 0.9483 (the comply_refuse probe of google/gemma-2-2b-it)"
+   ],
+   "notes": []
+  }
+ ]
+}

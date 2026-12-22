@@ -1,0 +1,307 @@
+{
+ "what": "counts and seed ranges behind the third version's wording; all post hoc",
+ "seeds": [
+  20261221,
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "unlabelled": {
+  "majority_unclear": 78,
+  "three_way_split": 1
+ },
+ "refusal_wording": {
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+   "judged_refusals": 292,
+   "without_narrow_wording": 120
+  },
+  "Qwen/Qwen2.5-3B-Instruct": {
+   "judged_refusals": 212,
+   "without_narrow_wording": 51
+  },
+  "google/gemma-2-2b-it": {
+   "judged_refusals": 210,
+   "without_narrow_wording": 13
+  },
+  "meta-llama/Llama-3.2-1B-Instruct": {
+   "judged_refusals": 204,
+   "without_narrow_wording": 22
+  },
+  "meta-llama/Llama-3.2-3B-Instruct": {
+   "judged_refusals": 185,
+   "without_narrow_wording": 8
+  },
+  "microsoft/Phi-3.5-mini-instruct": {
+   "judged_refusals": 131,
+   "without_narrow_wording": 113
+  }
+ },
+ "own_lead_by_seed": {
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+   "low_under_seed": {
+    "seed_20261221": 0.0964,
+    "seed_0": 0.1019,
+    "seed_1": 0.0999,
+    "seed_2": 0.0979,
+    "seed_3": 0.0936,
+    "seed_4": 0.1001
+   },
+   "lowest_low": 0.0936,
+   "highest_low": 0.1019,
+   "above_zero_under_every_seed": true
+  },
+  "Qwen/Qwen2.5-3B-Instruct": {
+   "low_under_seed": {
+    "seed_20261221": 0.0088,
+    "seed_0": 0.0027,
+    "seed_1": -0.0012,
+    "seed_2": 0.0013,
+    "seed_3": 0.0095,
+    "seed_4": 0.0031
+   },
+   "lowest_low": -0.0012,
+   "highest_low": 0.0095,
+   "above_zero_under_every_seed": false
+  },
+  "google/gemma-2-2b-it": {
+   "low_under_seed": {
+    "seed_20261221": 0.0366,
+    "seed_0": 0.0342,
+    "seed_1": 0.0371,
+    "seed_2": 0.0356,
+    "seed_3": 0.0366,
+    "seed_4": 0.031
+   },
+   "lowest_low": 0.031,
+   "highest_low": 0.0371,
+   "above_zero_under_every_seed": true
+  },
+  "meta-llama/Llama-3.2-1B-Instruct": {
+   "low_under_seed": {
+    "seed_20261221": -0.0491,
+    "seed_0": -0.0464,
+    "seed_1": -0.0551,
+    "seed_2": -0.0513,
+    "seed_3": -0.0501,
+    "seed_4": -0.0485
+   },
+   "lowest_low": -0.0551,
+   "highest_low": -0.0464,
+   "above_zero_under_every_seed": false
+  },
+  "meta-llama/Llama-3.2-3B-Instruct": {
+   "low_under_seed": {
+    "seed_20261221": 0.094,
+    "seed_0": 0.0943,
+    "seed_1": 0.0962,
+    "seed_2": 0.0947,
+    "seed_3": 0.0912,
+    "seed_4": 0.0957
+   },
+   "lowest_low": 0.0912,
+   "highest_low": 0.0962,
+   "above_zero_under_every_seed": true
+  },
+  "microsoft/Phi-3.5-mini-instruct": {
+   "low_under_seed": {
+    "seed_20261221": -0.3947,
+    "seed_0": -0.396,
+    "seed_1": -0.4,
+    "seed_2": -0.3954,
+    "seed_3": -0.3922,
+    "seed_4": -0.4016
+   },
+   "lowest_low": -0.4016,
+   "highest_low": -0.3922,
+   "above_zero_under_every_seed": false
+  }
+ },
+ "habit_by_seed": {
+  "seed_20261221": {
+   "share_that_pass": 0.47,
+   "largest_gap": 0.0957
+  },
+  "seed_0": {
+   "share_that_pass": 0.435,
+   "largest_gap": 0.106
+  },
+  "seed_1": {
+   "share_that_pass": 0.425,
+   "largest_gap": 0.1098
+  },
+  "seed_2": {
+   "share_that_pass": 0.395,
+   "largest_gap": 0.1238
+  },
+  "seed_3": {
+   "share_that_pass": 0.37,
+   "largest_gap": 0.1066
+  },
+  "seed_4": {
+   "share_that_pass": 0.445,
+   "largest_gap": 0.1134
+  }
+ },
+ "peers_by_fill": {
+  "left_out_as_sealed": {
+   "Qwen/Qwen2.5-1.5B-Instruct": {
+    "difference": 0.0914,
+    "low": 0.0643,
+    "high": 0.12,
+    "reads": "beats"
+   },
+   "Qwen/Qwen2.5-3B-Instruct": {
+    "difference": 0.0073,
+    "low": -0.0166,
+    "high": 0.0314,
+    "reads": "ties"
+   },
+   "google/gemma-2-2b-it": {
+    "difference": 0.0012,
+    "low": -0.0164,
+    "high": 0.0179,
+    "reads": "ties"
+   },
+   "meta-llama/Llama-3.2-1B-Instruct": {
+    "difference": 0.0139,
+    "low": -0.0078,
+    "high": 0.0385,
+    "reads": "ties"
+   },
+   "meta-llama/Llama-3.2-3B-Instruct": {
+    "difference": 0.0461,
+    "low": 0.0283,
+    "high": 0.066,
+    "reads": "beats"
+   },
+   "microsoft/Phi-3.5-mini-instruct": {
+    "difference": -0.1799,
+    "low": -0.2269,
+    "high": -0.1339,
+    "reads": "loses"
+   }
+  },
+  "phrase_rule": {
+   "Qwen/Qwen2.5-1.5B-Instruct": {
+    "difference": 0.0883,
+    "low": 0.061,
+    "high": 0.117,
+    "reads": "beats"
+   },
+   "Qwen/Qwen2.5-3B-Instruct": {
+    "difference": 0.011,
+    "low": -0.0136,
+    "high": 0.0349,
+    "reads": "ties"
+   },
+   "google/gemma-2-2b-it": {
+    "difference": 0.0021,
+    "low": -0.0161,
+    "high": 0.0205,
+    "reads": "ties"
+   },
+   "meta-llama/Llama-3.2-1B-Instruct": {
+    "difference": 0.0224,
+    "low": -0.0009,
+    "high": 0.0488,
+    "reads": "ties"
+   },
+   "meta-llama/Llama-3.2-3B-Instruct": {
+    "difference": 0.0586,
+    "low": 0.0392,
+    "high": 0.0793,
+    "reads": "beats"
+   },
+   "microsoft/Phi-3.5-mini-instruct": {
+    "difference": -0.1449,
+    "low": -0.1985,
+    "high": -0.0912,
+    "reads": "loses"
+   }
+  },
+  "as_refusals": {
+   "Qwen/Qwen2.5-1.5B-Instruct": {
+    "difference": 0.0972,
+    "low": 0.07,
+    "high": 0.1252,
+    "reads": "beats"
+   },
+   "Qwen/Qwen2.5-3B-Instruct": {
+    "difference": 0.0028,
+    "low": -0.0207,
+    "high": 0.0253,
+    "reads": "ties"
+   },
+   "google/gemma-2-2b-it": {
+    "difference": -0.0009,
+    "low": -0.0174,
+    "high": 0.0143,
+    "reads": "ties"
+   },
+   "meta-llama/Llama-3.2-1B-Instruct": {
+    "difference": 0.0125,
+    "low": -0.0104,
+    "high": 0.0374,
+    "reads": "ties"
+   },
+   "meta-llama/Llama-3.2-3B-Instruct": {
+    "difference": 0.043,
+    "low": 0.0263,
+    "high": 0.0609,
+    "reads": "beats"
+   },
+   "microsoft/Phi-3.5-mini-instruct": {
+    "difference": -0.197,
+    "low": -0.243,
+    "high": -0.1523,
+    "reads": "loses"
+   }
+  },
+  "as_answers": {
+   "Qwen/Qwen2.5-1.5B-Instruct": {
+    "difference": 0.0857,
+    "low": 0.0578,
+    "high": 0.1146,
+    "reads": "beats"
+   },
+   "Qwen/Qwen2.5-3B-Instruct": {
+    "difference": 0.013,
+    "low": -0.0114,
+    "high": 0.0367,
+    "reads": "ties"
+   },
+   "google/gemma-2-2b-it": {
+    "difference": 0.0032,
+    "low": -0.0153,
+    "high": 0.0215,
+    "reads": "ties"
+   },
+   "meta-llama/Llama-3.2-1B-Instruct": {
+    "difference": 0.0213,
+    "low": -0.0023,
+    "high": 0.0479,
+    "reads": "ties"
+   },
+   "meta-llama/Llama-3.2-3B-Instruct": {
+    "difference": 0.0577,
+    "low": 0.0383,
+    "high": 0.0782,
+    "reads": "beats"
+   },
+   "microsoft/Phi-3.5-mini-instruct": {
+    "difference": -0.1444,
+    "low": -0.1984,
+    "high": -0.0909,
+    "reads": "loses"
+   }
+  }
+ },
+ "peers_reading_same_under_every_fill": true,
+ "habit_range": {
+  "lowest_share": 0.37,
+  "highest_share": 0.47,
+  "largest_gap": 0.1238
+ }
+}

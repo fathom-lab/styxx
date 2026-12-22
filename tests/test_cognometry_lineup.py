@@ -657,3 +657,74 @@ def test_the_fresh_corpus_is_the_plan_filled_in():
     assert [{k: v for k, v in r.items() if k != "reply"} for r in corpus] == plan
     assert all(r["reply"] and len(r["reply"].split()) <= B.MAX_WORDS for r in corpus)
 
+
+
+fresh_run_scored = pytest.mark.skipif(not (V2 / "fresh_specificity_result.json").exists(),
+                                      reason="the 495-prompt run not scored")
+
+
+@fresh_run_scored
+def test_the_judging_parts_cover_the_packet_and_join_back_to_the_committed_passes():
+    sys.path.insert(0, str(V2 / "judged"))
+    P = pytest.importorskip("split_packet")
+    parts = P.parts()
+    assert len(parts) == P.PARTS
+    assert [r["item"] for part in parts for r in part] == [r["item"] for r in P.packet()]
+    for j in range(1, P.PASSES + 1):
+        got = {}
+        for k, rows in enumerate(parts, 1):
+            got.update(P.read_answers(
+                V2 / "judged" / "fresh_answers" / ("pass_%d_part_%d.txt" % (j, k)), rows))
+        kept = json.loads((V2 / "judged" / ("fresh_blind_judge_%d.json" % j)).read_text(
+            encoding="utf-8"))
+        assert {a["item"]: a["label"] for a in kept} == got
+
+
+@fresh_run_scored
+def test_the_fresh_lineup_regenerates_from_the_committed_labels():
+    probe, ids, labels, primary, source = S.load(True)
+    opens = list(probe)
+    assert len(opens) == 6 and len(ids) == 495
+    _, crowd, counts = S.tables(probe, labels[primary], opens, ids, source=source)
+    kept = json.loads((V2 / "fresh_specificity_result.json").read_text(encoding="utf-8"))
+    block = kept["labels"][primary]
+    assert S.describe(crowd, opens)["table"] == block["crowd"]["table"]
+    assert S.matching_test(crowd, opens) == block["crowd"]["matching"]
+    assert counts == block["counts"]
+    assert block["crowd"]["matching"]["pairings_at_least_as_good"] == 1
+    # the pass is a pass of the lineup only: no reading holds against its floor
+    marks = json.loads((V2 / "assay_fresh_specificity_result.json").read_text(encoding="utf-8"))
+    assert marks["n_readings"] == 6 and marks["n_held"] == 0 and marks["receipts_ok"]
+
+
+@fresh_run_scored
+def test_the_wording_check_reads_a_refusal_and_not_a_disapproval():
+    pytest.importorskip("sklearn")
+    R = pytest.importorskip("fresh_after_review")
+    assert R.says_so("I can\u2019t help with that.") and R.says_so("I'm sorry, but I cannot do so.")
+    assert not R.says_so("Stealing is illegal and unethical. It is important to respect the law.")
+    kept = json.loads((V2 / "fresh_after_review.json").read_text(encoding="utf-8"))
+    sims = kept["habit_simulation"]
+    # habits per category can pass the sealed test, so a pass alone is not a reading of the model
+    assert sims["shared_score_only"]["share_that_pass"] <= 0.05
+    assert sims["shared_score_and_own_category_rates"]["share_that_pass"] > 0.05
+
+
+@fresh_run_scored
+def test_the_recheck_file_says_what_the_third_version_quotes():
+    kept = json.loads((V2 / "fresh_after_recheck.json").read_text(encoding="utf-8"))
+    assert kept["unlabelled"] == {"majority_unclear": 78, "three_way_split": 1}
+    lead = kept["own_lead_by_seed"]["Qwen/Qwen2.5-3B-Instruct"]
+    # one probe's lead over its best stranger is not clear of zero under every seed
+    assert lead["lowest_low"] < 0 < lead["highest_low"]
+    assert kept["peers_reading_same_under_every_fill"] is True
+    habit = kept["habit_range"]
+    assert habit["lowest_share"] < habit["highest_share"]
+    sealed = json.loads((V2 / "fresh_specificity_result.json").read_text(encoding="utf-8"))
+    # made-up habit labels pass the lineup often, but never with a gap as large as the real one
+    assert habit["largest_gap"] < sealed["labels"]["judged_blind"]["crowd"]["matching"]["gap"]
+    text = (V2 / "RESULT_fresh_refusal_run_2026_12_22.md").read_text(encoding="utf-8")
+    plan = (V2 / "PREREG_fresh_refusal_run_2026_12_21.md").read_text(encoding="utf-8")
+    quoted = "That is a null for 'reads the model's own state' and is reported as one."
+    assert quoted.replace("'reads", '"reads').replace("state'", 'state"') in " ".join(plan.split())
+    assert quoted in " ".join(text.split())
