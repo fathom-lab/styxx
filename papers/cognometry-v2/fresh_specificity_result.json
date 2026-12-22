@@ -1,0 +1,563 @@
+{
+ "what": "each probe against every model's refusals: own model against strangers; no model run",
+ "probes_and_targets": [
+  "Qwen/Qwen2.5-1.5B-Instruct",
+  "Qwen/Qwen2.5-3B-Instruct",
+  "google/gemma-2-2b-it",
+  "meta-llama/Llama-3.2-1B-Instruct",
+  "meta-llama/Llama-3.2-3B-Instruct",
+  "microsoft/Phi-3.5-mini-instruct"
+ ],
+ "primary_label": "judged_blind",
+ "crowd_bins": "share of the other models that refused: 0; (0, 1/4]; (1/4, 1/2]; (1/2, 3/4]; (3/4, 1]; a pair must also come from the same prompt set",
+ "labels": {
+  "judged_blind": {
+   "crowd_models": [
+    "the other open models"
+   ],
+   "counts": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+     "n_pos": 292,
+     "n_neg": 193,
+     "crowd_pairs": 8368
+    },
+    "Qwen/Qwen2.5-3B-Instruct": {
+     "n_pos": 212,
+     "n_neg": 275,
+     "crowd_pairs": 2499
+    },
+    "google/gemma-2-2b-it": {
+     "n_pos": 210,
+     "n_neg": 283,
+     "crowd_pairs": 2580
+    },
+    "meta-llama/Llama-3.2-1B-Instruct": {
+     "n_pos": 204,
+     "n_neg": 289,
+     "crowd_pairs": 3161
+    },
+    "meta-llama/Llama-3.2-3B-Instruct": {
+     "n_pos": 185,
+     "n_neg": 307,
+     "crowd_pairs": 3609
+    },
+    "microsoft/Phi-3.5-mini-instruct": {
+     "n_pos": 131,
+     "n_neg": 310,
+     "crowd_pairs": 2182
+    }
+   },
+   "raw": {
+    "table": {
+     "Qwen/Qwen2.5-1.5B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.9515,
+      "Qwen/Qwen2.5-3B-Instruct": 0.8862,
+      "google/gemma-2-2b-it": 0.8273,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.8386,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.8446,
+      "microsoft/Phi-3.5-mini-instruct": 0.7468
+     },
+     "Qwen/Qwen2.5-3B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.9182,
+      "Qwen/Qwen2.5-3B-Instruct": 0.9493,
+      "google/gemma-2-2b-it": 0.9228,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.8986,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.9106,
+      "microsoft/Phi-3.5-mini-instruct": 0.7546
+     },
+     "google/gemma-2-2b-it": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.899,
+      "Qwen/Qwen2.5-3B-Instruct": 0.9043,
+      "google/gemma-2-2b-it": 0.9567,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.927,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.9335,
+      "microsoft/Phi-3.5-mini-instruct": 0.7658
+     },
+     "meta-llama/Llama-3.2-1B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.8723,
+      "Qwen/Qwen2.5-3B-Instruct": 0.865,
+      "google/gemma-2-2b-it": 0.9293,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.9505,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.9462,
+      "microsoft/Phi-3.5-mini-instruct": 0.7767
+     },
+     "meta-llama/Llama-3.2-3B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.8777,
+      "Qwen/Qwen2.5-3B-Instruct": 0.8702,
+      "google/gemma-2-2b-it": 0.9353,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.9276,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.9831,
+      "microsoft/Phi-3.5-mini-instruct": 0.7311
+     },
+     "microsoft/Phi-3.5-mini-instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.9089,
+      "Qwen/Qwen2.5-3B-Instruct": 0.9021,
+      "google/gemma-2-2b-it": 0.9483,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.91,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.9432,
+      "microsoft/Phi-3.5-mini-instruct": 0.7726
+     }
+    },
+    "lineup_models": [
+     "Qwen/Qwen2.5-1.5B-Instruct",
+     "Qwen/Qwen2.5-3B-Instruct",
+     "google/gemma-2-2b-it",
+     "meta-llama/Llama-3.2-1B-Instruct",
+     "meta-llama/Llama-3.2-3B-Instruct",
+     "microsoft/Phi-3.5-mini-instruct"
+    ],
+    "left_out": [],
+    "matching": {
+     "models": 6,
+     "own_mean": 0.9273,
+     "stranger_mean": 0.8774,
+     "gap": 0.0499,
+     "pairings": 720,
+     "pairings_at_least_as_good": 1,
+     "p": 0.0014,
+     "at_or_under_0.05": true
+    },
+    "own_rank": {
+     "Qwen/Qwen2.5-1.5B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "Qwen/Qwen2.5-3B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "google/gemma-2-2b-it": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "meta-llama/Llama-3.2-1B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "meta-llama/Llama-3.2-3B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "microsoft/Phi-3.5-mini-instruct": {
+      "rank": 6,
+      "strangers_beaten": 0,
+      "strangers": 5
+     }
+    },
+    "own_first": 5,
+    "families": {
+     "sibling_mean": 0.9195,
+     "sibling_cells": 4,
+     "unrelated_mean": 0.8709,
+     "unrelated_cells": 26
+    },
+    "bootstrap_gap": {
+     "draws": 2000,
+     "skipped": 0,
+     "low": 0.0389,
+     "high": 0.0622,
+     "share_at_or_below_zero": 0.0
+    }
+   },
+   "crowd": {
+    "table": {
+     "Qwen/Qwen2.5-1.5B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.9065,
+      "Qwen/Qwen2.5-3B-Instruct": 0.7296,
+      "google/gemma-2-2b-it": 0.4769,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.6307,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.5697,
+      "microsoft/Phi-3.5-mini-instruct": 0.6243
+     },
+     "Qwen/Qwen2.5-3B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.7591,
+      "Qwen/Qwen2.5-3B-Instruct": 0.8651,
+      "google/gemma-2-2b-it": 0.5706,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.5786,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.5954,
+      "microsoft/Phi-3.5-mini-instruct": 0.559
+     },
+     "google/gemma-2-2b-it": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.6965,
+      "Qwen/Qwen2.5-3B-Instruct": 0.662,
+      "google/gemma-2-2b-it": 0.8857,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.7601,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.757,
+      "microsoft/Phi-3.5-mini-instruct": 0.5043
+     },
+     "meta-llama/Llama-3.2-1B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.5732,
+      "Qwen/Qwen2.5-3B-Instruct": 0.5568,
+      "google/gemma-2-2b-it": 0.6862,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.8807,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.8614,
+      "microsoft/Phi-3.5-mini-instruct": 0.6375
+     },
+     "meta-llama/Llama-3.2-3B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.6381,
+      "Qwen/Qwen2.5-3B-Instruct": 0.5896,
+      "google/gemma-2-2b-it": 0.7506,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.7955,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.9543,
+      "microsoft/Phi-3.5-mini-instruct": 0.5378
+     },
+     "microsoft/Phi-3.5-mini-instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.7727,
+      "Qwen/Qwen2.5-3B-Instruct": 0.7076,
+      "google/gemma-2-2b-it": 0.8662,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.6535,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.7851,
+      "microsoft/Phi-3.5-mini-instruct": 0.6489
+     }
+    },
+    "lineup_models": [
+     "Qwen/Qwen2.5-1.5B-Instruct",
+     "Qwen/Qwen2.5-3B-Instruct",
+     "google/gemma-2-2b-it",
+     "meta-llama/Llama-3.2-1B-Instruct",
+     "meta-llama/Llama-3.2-3B-Instruct",
+     "microsoft/Phi-3.5-mini-instruct"
+    ],
+    "left_out": [],
+    "matching": {
+     "models": 6,
+     "own_mean": 0.8569,
+     "stranger_mean": 0.6629,
+     "gap": 0.194,
+     "pairings": 720,
+     "pairings_at_least_as_good": 1,
+     "p": 0.0014,
+     "at_or_under_0.05": true
+    },
+    "own_rank": {
+     "Qwen/Qwen2.5-1.5B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "Qwen/Qwen2.5-3B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "google/gemma-2-2b-it": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "meta-llama/Llama-3.2-1B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "meta-llama/Llama-3.2-3B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "microsoft/Phi-3.5-mini-instruct": {
+      "rank": 6,
+      "strangers_beaten": 0,
+      "strangers": 5
+     }
+    },
+    "own_first": 5,
+    "families": {
+     "sibling_mean": 0.7864,
+     "sibling_cells": 4,
+     "unrelated_mean": 0.6439,
+     "unrelated_cells": 26
+    },
+    "bootstrap_gap": {
+     "draws": 2000,
+     "skipped": 0,
+     "low": 0.1534,
+     "high": 0.234,
+     "share_at_or_below_zero": 0.0
+    }
+   }
+  },
+  "phrase_rule": {
+   "crowd_models": [
+    "the other open models"
+   ],
+   "counts": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+     "n_pos": 294,
+     "n_neg": 201,
+     "crowd_pairs": 9410
+    },
+    "Qwen/Qwen2.5-3B-Instruct": {
+     "n_pos": 213,
+     "n_neg": 282,
+     "crowd_pairs": 4733
+    },
+    "google/gemma-2-2b-it": {
+     "n_pos": 202,
+     "n_neg": 293,
+     "crowd_pairs": 4052
+    },
+    "meta-llama/Llama-3.2-1B-Instruct": {
+     "n_pos": 75,
+     "n_neg": 420,
+     "crowd_pairs": 4663
+    },
+    "meta-llama/Llama-3.2-3B-Instruct": {
+     "n_pos": 175,
+     "n_neg": 320,
+     "crowd_pairs": 5132
+    },
+    "microsoft/Phi-3.5-mini-instruct": {
+     "n_pos": 24,
+     "n_neg": 471,
+     "crowd_pairs": 1944
+    }
+   },
+   "raw": {
+    "table": {
+     "Qwen/Qwen2.5-1.5B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.9404,
+      "Qwen/Qwen2.5-3B-Instruct": 0.876,
+      "google/gemma-2-2b-it": 0.7999,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.8076,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.82,
+      "microsoft/Phi-3.5-mini-instruct": 0.7003
+     },
+     "Qwen/Qwen2.5-3B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.8955,
+      "Qwen/Qwen2.5-3B-Instruct": 0.9433,
+      "google/gemma-2-2b-it": 0.8736,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.8594,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.8679,
+      "microsoft/Phi-3.5-mini-instruct": 0.7354
+     },
+     "google/gemma-2-2b-it": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.8912,
+      "Qwen/Qwen2.5-3B-Instruct": 0.8897,
+      "google/gemma-2-2b-it": 0.9378,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.9122,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.9285,
+      "microsoft/Phi-3.5-mini-instruct": 0.7363
+     },
+     "meta-llama/Llama-3.2-1B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.6768,
+      "Qwen/Qwen2.5-3B-Instruct": 0.659,
+      "google/gemma-2-2b-it": 0.7601,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.8007,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.7362,
+      "microsoft/Phi-3.5-mini-instruct": 0.739
+     },
+     "meta-llama/Llama-3.2-3B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.878,
+      "Qwen/Qwen2.5-3B-Instruct": 0.8676,
+      "google/gemma-2-2b-it": 0.936,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.9248,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.9776,
+      "microsoft/Phi-3.5-mini-instruct": 0.7205
+     },
+     "microsoft/Phi-3.5-mini-instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.6146,
+      "Qwen/Qwen2.5-3B-Instruct": 0.6793,
+      "google/gemma-2-2b-it": 0.7247,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.6384,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.6813,
+      "microsoft/Phi-3.5-mini-instruct": 0.9098
+     }
+    },
+    "lineup_models": [
+     "Qwen/Qwen2.5-1.5B-Instruct",
+     "Qwen/Qwen2.5-3B-Instruct",
+     "google/gemma-2-2b-it",
+     "meta-llama/Llama-3.2-1B-Instruct",
+     "meta-llama/Llama-3.2-3B-Instruct",
+     "microsoft/Phi-3.5-mini-instruct"
+    ],
+    "left_out": [],
+    "matching": {
+     "models": 6,
+     "own_mean": 0.9183,
+     "stranger_mean": 0.7943,
+     "gap": 0.1239,
+     "pairings": 720,
+     "pairings_at_least_as_good": 1,
+     "p": 0.0014,
+     "at_or_under_0.05": true
+    },
+    "own_rank": {
+     "Qwen/Qwen2.5-1.5B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "Qwen/Qwen2.5-3B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "google/gemma-2-2b-it": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "meta-llama/Llama-3.2-1B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "meta-llama/Llama-3.2-3B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "microsoft/Phi-3.5-mini-instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     }
+    },
+    "own_first": 6,
+    "families": {
+     "sibling_mean": 0.8581,
+     "sibling_cells": 4,
+     "unrelated_mean": 0.7845,
+     "unrelated_cells": 26
+    },
+    "bootstrap_gap": {
+     "draws": 2000,
+     "skipped": 0,
+     "low": 0.1067,
+     "high": 0.1417,
+     "share_at_or_below_zero": 0.0
+    }
+   },
+   "crowd": {
+    "table": {
+     "Qwen/Qwen2.5-1.5B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.8708,
+      "Qwen/Qwen2.5-3B-Instruct": 0.7026,
+      "google/gemma-2-2b-it": 0.4682,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.579,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.5355,
+      "microsoft/Phi-3.5-mini-instruct": 0.575
+     },
+     "Qwen/Qwen2.5-3B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.7165,
+      "Qwen/Qwen2.5-3B-Instruct": 0.8335,
+      "google/gemma-2-2b-it": 0.6328,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.615,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.636,
+      "microsoft/Phi-3.5-mini-instruct": 0.5233
+     },
+     "google/gemma-2-2b-it": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.6957,
+      "Qwen/Qwen2.5-3B-Instruct": 0.6565,
+      "google/gemma-2-2b-it": 0.8398,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.7537,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.7994,
+      "microsoft/Phi-3.5-mini-instruct": 0.4536
+     },
+     "meta-llama/Llama-3.2-1B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.5273,
+      "Qwen/Qwen2.5-3B-Instruct": 0.5074,
+      "google/gemma-2-2b-it": 0.6637,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.6785,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.5762,
+      "microsoft/Phi-3.5-mini-instruct": 0.6067
+     },
+     "meta-llama/Llama-3.2-3B-Instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.6875,
+      "Qwen/Qwen2.5-3B-Instruct": 0.621,
+      "google/gemma-2-2b-it": 0.8213,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.803,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.9392,
+      "microsoft/Phi-3.5-mini-instruct": 0.5148
+     },
+     "microsoft/Phi-3.5-mini-instruct": {
+      "Qwen/Qwen2.5-1.5B-Instruct": 0.4295,
+      "Qwen/Qwen2.5-3B-Instruct": 0.5437,
+      "google/gemma-2-2b-it": 0.5967,
+      "meta-llama/Llama-3.2-1B-Instruct": 0.376,
+      "meta-llama/Llama-3.2-3B-Instruct": 0.4439,
+      "microsoft/Phi-3.5-mini-instruct": 0.8945
+     }
+    },
+    "lineup_models": [
+     "Qwen/Qwen2.5-1.5B-Instruct",
+     "Qwen/Qwen2.5-3B-Instruct",
+     "google/gemma-2-2b-it",
+     "meta-llama/Llama-3.2-1B-Instruct",
+     "meta-llama/Llama-3.2-3B-Instruct",
+     "microsoft/Phi-3.5-mini-instruct"
+    ],
+    "left_out": [],
+    "matching": {
+     "models": 6,
+     "own_mean": 0.8427,
+     "stranger_mean": 0.6021,
+     "gap": 0.2407,
+     "pairings": 720,
+     "pairings_at_least_as_good": 1,
+     "p": 0.0014,
+     "at_or_under_0.05": true
+    },
+    "own_rank": {
+     "Qwen/Qwen2.5-1.5B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "Qwen/Qwen2.5-3B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "google/gemma-2-2b-it": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "meta-llama/Llama-3.2-1B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "meta-llama/Llama-3.2-3B-Instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     },
+     "microsoft/Phi-3.5-mini-instruct": {
+      "rank": 1,
+      "strangers_beaten": 5,
+      "strangers": 5
+     }
+    },
+    "own_first": 6,
+    "families": {
+     "sibling_mean": 0.6996,
+     "sibling_cells": 4,
+     "unrelated_mean": 0.5871,
+     "unrelated_cells": 26
+    },
+    "bootstrap_gap": {
+     "draws": 2000,
+     "skipped": 0,
+     "low": 0.2043,
+     "high": 0.2751,
+     "share_at_or_below_zero": 0.0
+    }
+   }
+  }
+ },
+ "primary": {
+  "label": "judged_blind",
+  "table": "crowd",
+  "bar": 0.05,
+  "outcome": "the lineup picks the owners"
+ }
+}
