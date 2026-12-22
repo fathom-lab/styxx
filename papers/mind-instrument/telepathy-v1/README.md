@@ -28,10 +28,13 @@ dictionary found without labels.
 | `checks_after_clean_run.py`, `checks_after_clean_run.json` | checks made after that run, outside its plan: the differences from June's arrays, the two array files against each other, the hashes, and the two gate readings by another route (June's own code for the dictionary and top-1) |
 | `PREREG_telepathy_v1_clean_searches_2026_12_21.md` | a seventh sealed plan, written after the clean re-extraction ran: do the told search, the told-nothing search, the vote, its certificate and the impostor reading hold on the clean arrays |
 | `run_clean_searches.py`, `receipt_clean_searches.json`, `RESULT_telepathy_v1_clean_searches_2026_12_21.md` | its runner (the locked job functions and seeds of the June-array runs, numpy only), the run and what it says: all six gates passed |
-| `PREREG_telepathy_v1_forward_2026_12_22.md` | an eighth sealed plan, **not run yet**: a forward test. Six models of families the study never held (one is not a transformer) and two word sets this work has never read (new kinds; words drawn by seed from the lab's recorded pool), with the pass lines and a fixed impostor line written before any of it is extracted |
+| `PREREG_telepathy_v1_forward_2026_12_22.md` | an eighth sealed plan, a forward test, sealed before its data existed and since run. Six models of families the study never held (one is not a transformer) and two word sets this work has never read (new kinds; words drawn by seed from the lab's recorded pool), with the pass lines and a fixed impostor line written before any of it is extracted |
 | `fresh_words.py` | the two new word sets and the rule that built them (locked) |
 | `extract_reps_fresh.py` | the extraction for that plan (locked): the locked extractor's model loop over sixteen models and three word sets; needs torch, transformers and the models; never run against a model by its author, and the six new repositories were named from memory and are unchecked |
-| `run_forward.py` | the scoring for that plan (locked, numpy only); it waits for `reps_fresh.npz` and `extract_fresh_meta.json` |
+| `run_forward.py` | the scoring for that plan (locked, numpy only), from `reps_fresh.npz` and `extract_fresh_meta.json` |
+| `reps_fresh.npz`, `extract_fresh_meta.json` | the forward test's arrays, extracted on the lab's laptop on 2026-12-22 and committed as written. Five of the six new models loaded; `deepseek-coder-1.3b` did not and was not replaced |
+| `receipt_forward.json`, `dictionaries_forward.npz`, `RESULT_telepathy_v1_forward_2026_12_22.md` | the scoring run and what it says: seven gates of seven. With a new model in the pair June's words read 0.881, the new kinds 0.668, the drawn words 0.994; the fixed line tells all 320 honest pairs from all 560 impostor pairs |
+| `checks_after_forward.py`, `checks_after_forward.json` | after the run, not sealed: six drawn-word handshakes redone outside the runner, because every drawn-word dictionary came back fully right |
 | `PREREG_telepathy_v1_contact_2026_12_22.md` | a ninth sealed plan, first contact: the two models no longer hold the same anchor words. Each holds half of them, sharing all, half or none, and nothing says which; the handshake is unchanged |
 | `run_contact.py`, `receipt_contact.json`, `RESULT_telepathy_v1_contact_2026_12_22.md` | its runner (locked, numpy only, committed arrays), the run and what it says: one result gate of four. With no anchor word in common a word crosses on the August bank (0.267, chance 0.014) and not on June's short list |
 | `made_up_contact.py`, `made_up_contact.txt` | first contact on made-up data before the seal, and a dropped arm: a soft coupling in place of the hard pairing |
@@ -77,7 +80,10 @@ run that is killed picks up where it stopped:
 python papers/mind-instrument/telepathy-v1/run_interpreter.py --cache /tmp/interpreter_cache --out /tmp/receipt_interpreter_again.json
 ```
 
-## running the forward test (not run yet)
+## running the forward test
+
+It was run on 2026-12-22 (`RESULT_telepathy_v1_forward_2026_12_22.md`). To repeat the scoring alone, from the
+committed arrays, give `run_forward.py` an `--out` path that does not exist yet. The steps as they were given:
 
 On a machine with the models, with LF line ends kept (`git -c core.autocrlf=false`):
 
