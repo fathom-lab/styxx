@@ -28,6 +28,7 @@ PREREG_CLEAN_SEARCHES = TV1 / "PREREG_telepathy_v1_clean_searches_2026_12_21.md"
 PREREG_FORWARD = TV1 / "PREREG_telepathy_v1_forward_2026_12_22.md"
 PREREG_CONTACT = TV1 / "PREREG_telepathy_v1_contact_2026_12_22.md"
 PREREG_INTERPRETER = TV1 / "PREREG_telepathy_v1_interpreter_2026_12_22.md"
+PREREG_NOLIST = TV1 / "PREREG_telepathy_v1_nolist_2026_12_22.md"
 
 
 def _load(name: str, path: Path):
@@ -384,7 +385,10 @@ def _locked(prereg: Path) -> dict:
                                                             "telepathy_lib.py", "run.py"]),
                                           (PREREG_INTERPRETER, ["run_interpreter.py", "telepathy_landmarks.py",
                                                                 "run_landmarks.py", "telepathy_search.py",
-                                                                "telepathy_lib.py", "run.py"])])
+                                                                "telepathy_lib.py", "run.py"]),
+                                          (PREREG_NOLIST, ["run_nolist.py", "run_interpreter.py", "run_forward.py",
+                                                           "telepathy_landmarks.py", "run_landmarks.py",
+                                                           "telepathy_search.py", "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -907,3 +911,127 @@ def test_interpreter_receipt_verdict_is_the_sealed_table_reading_of_its_numbers(
     assert res["every_pair_ok"] == int(res["J"]["pairs"]["every_pair_at_bar"] and res["A"]["pairs"]["every_pair_at_bar"])
     assert res["blind_keeps_ok"] == int(min(res["J"]["blind_over_relay"], res["A"]["blind_over_relay"]) >= 0.8)
 
+
+# ------------------------------------------------------------------ no agreed candidate list
+
+
+def _nolist():
+    for name in ("telepathy_search", "telepathy_landmarks"):
+        _load(name, TV1 / f"{name}.py")
+    return _load("run_nolist", TV1 / "run_nolist.py")
+
+
+def test_nolist_helpers_read_what_they_say():
+    rn = _nolist()
+    assert rn.auc([3, 4, 5], [0, 1, 2]) == 1.0 and rn.auc([0, 1], [2, 3]) == 0.0
+    assert rn.auc([1, 1], [1, 1]) == 0.5 and rn.auc([2, 1], [1, 0]) == pytest.approx(0.875)
+    assert rn.auc([], [1.0]) is None
+    cut = rn.best_threshold(np.array([0.8, 0.9, 0.7]), np.array([0.1, 0.2, 0.3]))
+    assert 0.3 < cut <= 0.7
+    # one made-up model against itself: every word is named, a held word always scores above a missing one
+    r = np.random.default_rng(5)
+    R = r.standard_normal((120, 30))
+    anchors, words = np.arange(40), np.arange(40, 120)
+    D, M = rn.rl.profiles_split(R, anchors, words)
+    ident = np.arange(40)
+    K = np.zeros(80, dtype=bool)
+    K[r.permutation(80)[:40]] = True
+    tau = rn.handshake_threshold(D, D, ident)
+    row = rn.read_pair(lib.decode_scores(M, M, ident), None, [K], tau)
+    assert row["name_top1"] == 1.0 and row["open"][0]["auc"] == 1.0 and row["open"][0]["known_top1"] == 1.0
+    assert 0.0 < tau <= 1.0 and row["open"][0]["balanced_accuracy_at_handshake_cut"] > 0.5
+    # teaching with one model in all three seats: a taught entry is the word's own profile
+    t = rn.teach_read(M, M, M, ident, ident, K)
+    assert t == {"taught_top1": 1.0, "native_top1": 1.0, "taught_picked_among_taught": 1.0}
+    # a dictionary that is wrong scrambles the taught entries and leaves the learner's own words alone
+    wrong = r.permutation(40)
+    t2 = rn.teach_read(M, M, M, wrong, ident, K)
+    assert t2["native_top1"] == 1.0 and t2["taught_top1"] < 0.5
+    # the rebuild decoder names a model's own words
+    assert (rn.rebuild_scores(R, R, anchors, words, ident).argmax(1) == np.arange(80)).all()
+
+
+def test_nolist_fresh_world_and_arena_on_made_up_data():
+    rn = _nolist()
+    names, R, anchors, words, kinds, dict_of, stamp = rn.fresh_world(True)
+    assert stamp is None and len(names) == 15 and all(R[m].shape[0] == 576 for m in names)
+    assert len(anchors) == len(words) == 288 and not set(anchors) & set(words)
+    assert sorted(set(anchors) | set(words)) == list(range(576))
+    assert (kinds[:96] == np.arange(96) // 12).all() and (kinds[96:192] == 8 + np.arange(96) // 12).all()
+    assert (kinds[192:] == -1).all()
+    a, b, c = "Qwen2.5-1.5B", "Llama-3.2-1B", "gpt2"
+    pi = dict_of(0, a, b)
+    assert sorted(pi) == list(range(288)) and all((pi[96 * i:96 * (i + 1)] // 96 == i).all() for i in range(3))
+    pairs, teach, selfs = rn.run_arena("F", [a, b, c], R, lambda sp: anchors, words, kinds, dict_of, 1)
+    assert len(pairs) == 6 and len(teach) == 6 and len(selfs) == 3 and all(p["xfam"] for p in pairs)
+    assert all(s["name_top1"] == 1.0 for s in selfs)
+    p = pairs[0]
+    assert len(p["open"]) == rn.SPLITS and p["dictionary_right"] == pytest.approx(1 - 8 / 96, abs=1e-4)
+    assert all(0.0 <= o["gist_chance"] < 0.1 and o["gist_n"] > 60 for o in p["open"])
+    s = rn.summarise(pairs, teach, selfs, len(words), True)
+    assert s["chance"] == pytest.approx(1 / 288, abs=1e-6) and s["n_pairs"] == 6 and s["open"]["n"] == 18
+    assert s["name"]["top1"] == pytest.approx(np.mean([q["name_top1"] for q in pairs]), abs=1e-5)
+    again = rn.run_arena("F", [a, b, c], R, lambda sp: anchors, words, kinds, dict_of, 1)
+    assert again[0] == pairs and again[1] == teach                 # every draw is seeded
+    assert not rn._three_families("Qwen2.5-1.5B", "Qwen2.5-3B", "gpt2") and rn._three_families(a, b, c)
+
+
+def test_nolist_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_nolist.json"
+    if not receipt.exists():
+        pytest.skip("the no-list study's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_NOLIST.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    res = rec["result"]
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_NOLIST)
+    for f in ("reps_fresh.npz", "reps_clean.npz", "dictionaries_forward.npz"):
+        assert rec["arrays_sha256"][f] == hashlib.sha256((TV1 / f).read_bytes()).hexdigest()
+    for arena, n_pairs, n_words in (("F", 200, 288), ("A", 32, 266)):
+        X = [p for p in res["detail"][arena]["pairs"] if p["xfam"]]
+        assert len(X) == n_pairs == res[arena]["n_pairs"] and res[arena]["n_words"] == n_words
+        assert res[arena]["name"]["top1"] == pytest.approx(np.mean([p["name_top1"] for p in X]), abs=1e-5)
+        O = [o for p in X for o in p["open"]]
+        assert res[arena]["open"]["auc"] == pytest.approx(np.mean([o["auc"] for o in O]), abs=1e-5)
+        T = res["detail"][arena]["teach"]
+        assert res[arena]["teach"]["taught_top1"] == pytest.approx(np.mean([t["taught_top1"] for t in T]), abs=1e-5)
+    O = [o for p in res["detail"]["F"]["pairs"] if p["xfam"] for o in p["open"]]
+    assert res["F"]["gist"]["same_kind"] == pytest.approx(np.mean([o["gist_same_kind"] for o in O]), abs=1e-5)
+    lows = [s["name_top1"] for k in ("F", "A") for s in res["detail"][k]["same_model"]]
+    assert res["control"]["ok"] == int(min(lows) >= 0.99) and res["control"]["n"] == len(lows) == 25
+
+
+
+def test_nolist_write_up_figures_are_the_receipts_and_the_checks_recount_agrees():
+    receipt, checks = TV1 / "receipt_nolist.json", TV1 / "checks_after_nolist.json"
+    if not (receipt.exists() and checks.exists()):
+        pytest.skip("the no-list study's sealed run has not been committed yet")
+    rec = json.loads(receipt.read_text(encoding="utf-8"))["result"]
+    chk = json.loads(checks.read_text(encoding="utf-8"))
+    # the after-run recount (separate arithmetic) is the receipt's naming rate, pair by pair
+    assert chk["recount"]["pairs"] == 200 and chk["recount"]["mean"] == pytest.approx(rec["F"]["name"]["top1"], abs=1e-6)
+    assert chk["recount"]["largest_difference_from_the_receipt_pair_by_pair"] <= 1e-4
+    assert chk["open"]["recount_auc"] == pytest.approx(rec["F"]["open"]["auc"], abs=1e-6)
+    assert chk["words"]["distinct"] == chk["words"]["n"] == 576
+    assert chk["controls"]["random_dictionary"] < 0.01 < 0.5 < rec["F"]["name"]["top1"]
+    # the figures the RESULT states, including the ones that cut against it
+    text = (TV1 / "RESULT_telepathy_v1_nolist_2026_12_22.md").read_text(encoding="utf-8")
+    X = [p for p in rec["detail"]["F"]["pairs"] if p["xfam"]]
+    O = [o for p in X for o in p["open"]]
+    XA = [p for p in rec["detail"]["A"]["pairs"] if p["xfam"]]
+    OA = [o for p in XA for o in p["open"]]
+    said = {"0.9219": rec["F"]["name"]["top1"], "0.8200": rec["F"]["open"]["auc"], "0.7144": rec["F"]["gist"]["same_kind"],
+            "0.8644": rec["F"]["teach"]["taught_top1"], "0.5713": rec["A"]["name"]["top1"],
+            "0.705": rec["F"]["open"]["balanced_accuracy_at_handshake_cut"],
+            "0.536": rec["F"]["open"]["known_kept_and_right"], "0.638": rec["A"]["open"]["auc"],
+            "0.393": rec["A"]["teach"]["taught_top1"]}
+    for shown, value in said.items():
+        assert shown in text and float(shown) == pytest.approx(value, abs=0.5 * 10 ** -len(shown.split(".")[1]) + 1e-9)
+    assert "381 of 600" in text and sum(o["auc"] >= 0.8 for o in O) == 381
+    assert "12 of the 32 rows are under" in text and sum(p["name_top1"] < 0.5 for p in XA) == 12
+    assert "3 of 96 halvings" in text and sum(o["auc"] >= 0.8 for o in OA) == 3
+    assert "33 of 48 triples under 0.5" in text and sum(t["taught_top1"] < 0.5 for t in rec["detail"]["A"]["teach"]) == 33
+    assert "37 of 2,352" in text and sum(t["taught_top1"] < 0.5 for t in rec["detail"]["F"]["teach"]) == 37
