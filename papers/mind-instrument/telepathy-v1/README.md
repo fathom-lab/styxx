@@ -33,7 +33,7 @@ dictionary found without labels.
 | `extract_reps_fresh.py` | the extraction for that plan (locked): the locked extractor's model loop over sixteen models and three word sets; needs torch, transformers and the models; never run against a model by its author, and the six new repositories were named from memory and are unchecked |
 | `run_forward.py` | the scoring for that plan (locked, numpy only); it waits for `reps_fresh.npz` and `extract_fresh_meta.json` |
 | `PREREG_telepathy_v1_contact_2026_12_22.md` | a ninth sealed plan, first contact: the two models no longer hold the same anchor words. Each holds half of them, sharing all, half or none, and nothing says which; the handshake is unchanged |
-| `run_contact.py` | its runner (locked, numpy only, committed arrays) |
+| `run_contact.py`, `receipt_contact.json`, `RESULT_telepathy_v1_contact_2026_12_22.md` | its runner (locked, numpy only, committed arrays), the run and what it says: one result gate of four. With no anchor word in common a word crosses on the August bank (0.267, chance 0.014) and not on June's short list |
 | `made_up_contact.py`, `made_up_contact.txt` | first contact on made-up data before the seal, and a dropped arm: a soft coupling in place of the hard pairing |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
@@ -55,6 +55,14 @@ No model and no download. About 15 minutes on 4 CPU cores:
 
 ```
 python papers/mind-instrument/telepathy-v1/run_clean_searches.py --out /tmp/receipt_clean_searches_again.json
+```
+
+## re-running first contact
+
+No model and no download. About 25 minutes on 4 CPU cores:
+
+```
+python papers/mind-instrument/telepathy-v1/run_contact.py --out /tmp/receipt_contact_again.json
 ```
 
 ## running the forward test (not run yet)
