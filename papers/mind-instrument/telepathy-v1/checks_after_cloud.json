@@ -1,0 +1,234 @@
+{
+ "note": "run after the sealed receipt existed; nothing here is a pass line",
+ "seed": 20270101,
+ "rerun": {
+  "rows": 12,
+  "receipt_mean": 0.7274,
+  "rerun_mean": 0.7274,
+  "largest_difference": 0.0
+ },
+ "order": {
+  "rows": 12,
+  "receipt_mean": 0.7274,
+  "receiver_anchors_reordered_and_a_new_seed_mean": 0.6762,
+  "lowest_reordered_row": 0.4143
+ },
+ "bank": {
+  "by_pair_columns": [
+   "sender",
+   "receiver",
+   "new mean of 3",
+   "new lowest",
+   "old mean of 3",
+   "sighted rotation mean"
+  ],
+  "by_pair": [
+   [
+    "Qwen2.5-3B",
+    "Llama-3.2-3B",
+    0.4714,
+    0.4286,
+    0.0143,
+    0.8714
+   ],
+   [
+    "Llama-3.2-1B",
+    "Qwen2.5-3B",
+    0.4952,
+    0.4,
+    0.0286,
+    0.7762
+   ],
+   [
+    "gemma-2-2b",
+    "Qwen2.5-1.5B",
+    0.5476,
+    0.5143,
+    0.3286,
+    0.8428
+   ],
+   [
+    "gemma-2-2b",
+    "Qwen2.5-3B",
+    0.5857,
+    0.4571,
+    0.1286,
+    0.8143
+   ],
+   [
+    "Qwen2.5-3B",
+    "gemma-2-2b",
+    0.5952,
+    0.4571,
+    0.1619,
+    0.8571
+   ],
+   [
+    "Llama-3.2-3B",
+    "Qwen2.5-3B",
+    0.6238,
+    0.6143,
+    0.3238,
+    0.8
+   ],
+   [
+    "Llama-3.2-3B",
+    "Qwen2.5-1.5B",
+    0.6333,
+    0.6,
+    0.3048,
+    0.8572
+   ],
+   [
+    "Llama-3.2-1B",
+    "Qwen2.5-1.5B",
+    0.6666,
+    0.5714,
+    0.219,
+    0.8334
+   ],
+   [
+    "Qwen2.5-1.5B",
+    "Llama-3.2-3B",
+    0.6762,
+    0.6,
+    0.2857,
+    0.8905
+   ],
+   [
+    "Qwen2.5-3B",
+    "Llama-3.2-1B",
+    0.6857,
+    0.6571,
+    0.1524,
+    0.8524
+   ],
+   [
+    "Qwen2.5-1.5B",
+    "gemma-2-2b",
+    0.7238,
+    0.5857,
+    0.0429,
+    0.9
+   ],
+   [
+    "gemma-2-2b",
+    "Llama-3.2-1B",
+    0.7857,
+    0.7429,
+    0.6429,
+    0.8762
+   ],
+   [
+    "Qwen2.5-1.5B",
+    "Llama-3.2-1B",
+    0.8143,
+    0.7714,
+    0.2048,
+    0.8952
+   ],
+   [
+    "Llama-3.2-1B",
+    "gemma-2-2b",
+    0.8905,
+    0.8714,
+    0.7333,
+    0.9476
+   ],
+   [
+    "gemma-2-2b",
+    "Llama-3.2-3B",
+    0.8952,
+    0.8714,
+    0.5524,
+    0.9333
+   ],
+   [
+    "Llama-3.2-3B",
+    "gemma-2-2b",
+    0.9286,
+    0.9,
+    0.7381,
+    0.9857
+   ]
+  ],
+  "old_rows_under_ten_times_chance": 23,
+  "new_rows_under_half": 6,
+  "new_over_sighted_rotation": 0.7908
+ },
+ "fresh": {
+  "rows": 200,
+  "at_or_over_0.25": 3,
+  "at_or_over_0.1": 56,
+  "under_ten_times_chance": 79,
+  "highest_row": 0.3229,
+  "median_row": 0.0538,
+  "old_to_old": {
+   "rows": 80,
+   "top1": 0.0632,
+   "sighted_rotation": 0.4115
+  },
+  "with_a_new_model": {
+   "rows": 120,
+   "top1": 0.0769,
+   "sighted_rotation": 0.4576
+  },
+  "highest_rows": [
+   [
+    "Llama-3.2-3B",
+    "TinyLlama-1.1B",
+    0.3229
+   ],
+   [
+    "Llama-3.2-1B",
+    "gemma-2-2b",
+    0.2569
+   ],
+   [
+    "granite-3.1-2b",
+    "gemma-2-2b",
+    0.2569
+   ],
+   [
+    "OLMo-2-1B",
+    "SmolLM2-1.7B",
+    0.2465
+   ],
+   [
+    "Llama-3.2-1B",
+    "gpt2-large",
+    0.2431
+   ]
+  ],
+  "by_word_set_on_24_rows": {
+   "J": 0.0668,
+   "N": 0.0451,
+   "R": 0.0881
+  },
+  "sender_anchors_per_set_mean_on_24_rows": {
+   "J": 47.6,
+   "N": 47.5,
+   "R": 49.0
+  }
+ },
+ "frame": {
+  "fresh_cross_family": {
+   "fit": 0.0714,
+   "sighted_rotation": 0.4392,
+   "sighted_pairing_june": 0.4329
+  },
+  "fresh_same_model": {
+   "rows": 15,
+   "fit": 0.2042,
+   "sighted_rotation": 0.7014,
+   "fit_lowest": 0.0174,
+   "fit_highest": 0.4549
+  },
+  "bank_same_model": {
+   "rows": 15,
+   "fit": 0.9686,
+   "sighted_rotation": 0.9962,
+   "fit_lowest": 0.9143
+  }
+ }
+}

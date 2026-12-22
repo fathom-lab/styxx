@@ -1118,3 +1118,30 @@ def test_cloud_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
         assert len(O) == n_old == res[arena]["old_search"]["n_rows"]
         gain = np.mean([r["top1"] for r in O]) - np.mean([r["old_search_top1"] for r in O])
         assert res[arena]["gain_over_old_search"] == pytest.approx(gain, abs=1e-5)
+
+
+def test_cloud_write_up_states_the_receipts_figures_and_the_failure():
+    receipt, checks = TV1 / "receipt_cloud.json", TV1 / "checks_after_cloud.json"
+    if not (receipt.exists() and checks.exists()):
+        pytest.skip("the cloud-fit study's sealed run has not been committed yet")
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    res, chk = rec["result"], json.loads(checks.read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_cloud_2026_12_22.md").read_text(encoding="utf-8")
+    assert rec["verdict"] in text and rec["gates"]["G_fresh"] is False and "**false**" in text
+    A, F = res["A"], res["F"]
+    said = {"0.6887": A["top1"], "0.3039": A["old_search"]["old_top1"], "0.3848": A["gain_over_old_search"],
+            "0.0714": F["top1"], "0.871": A["sighted_rotation_top1"], "0.439": F["sighted_rotation_top1"],
+            "0.058": F["old_search"]["old_top1"], "0.073": F["old_search"]["new_top1_same_rows"],
+            "0.969": A["same_model"]["top1"], "0.204": F["same_model"]["top1"]}
+    for shown, value in said.items():
+        assert shown in text and float(shown) == pytest.approx(value, abs=0.5 * 10 ** -len(shown.split(".")[1]) + 1e-9)
+    XA = [r for r in res["rows"] if r["arena"] == "A" and r["xfam"]]
+    XF = [r for r in res["rows"] if r["arena"] == "F" and r["xfam"]]
+    assert "48 of 48" in text and A["rows_at_or_above_ten_times_chance"] == 48
+    assert "25 of 48" in text and A["old_search"]["old_rows_at_or_above_ten_times_chance"] == 25
+    assert "3 of 200" in text and sum(r["top1"] >= 0.25 for r in XF) == 3
+    assert "79 of 200" in text and sum(r["top1"] < 10 / 288 for r in XF) == 79
+    assert "higher in 21 and lower in 16" in text and F["old_search"]["rows_where_new_is_higher"] == 21 \
+        and F["old_search"]["rows_where_new_is_lower"] == 16
+    assert "Six of the 48 rows are under 0.5" in text and sum(r["top1"] < 0.5 for r in XA) == 6
+    assert chk["rerun"]["largest_difference"] == 0.0 and chk["fresh"]["at_or_over_0.25"] == 3

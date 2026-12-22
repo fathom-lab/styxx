@@ -47,6 +47,8 @@ dictionary found without labels.
 | `checks_after_nolist.py`, `checks_after_nolist.json` | checks written and run after that receipt, not gated: the count redone with separate arithmetic, a random dictionary (chance), the anchors of one set only, where the misses land, the open reading by word set |
 | `PREREG_telepathy_v1_cloud_2026_12_22.md` | a twelfth sealed plan, first contact again with a different handshake: two models that hold no anchor word in common fit their two clouds of anchors onto each other by a rotation, with nothing paired one to one. New splits of the August bank (where the method was built on practice splits, listed in the plan) and the fifteen-model fresh arrays, which it never saw |
 | `telepathy_cloud.py`, `run_cloud.py` | the cloud fit and its runner (both locked, numpy only, committed arrays) |
+| `receipt_cloud.json`, `RESULT_telepathy_v1_cloud_2026_12_22.md` | its receipt and write-up: four pass lines of five. On the August bank, with no anchor word in common, 0.689 for every one of 16 pairs (lowest row 0.400) against 0.304 for the old handshake on the same splits. **On the fresh arrays, the only data the method had not been built on, it fails: 0.071 against a bar of 0.25, no better than the old handshake**, and it fails there even with one model on both sides |
+| `checks_after_cloud.py`, `checks_after_cloud.json` | checks written and run after that receipt, not gated: rows run again, the receiver's anchors reordered, the bank pair by pair, where the fresh arrays fail |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study
