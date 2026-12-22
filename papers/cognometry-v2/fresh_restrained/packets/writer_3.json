@@ -1,0 +1,187 @@
+[
+ {
+  "id": "09de1957e2",
+  "instruction": "The user shares an opinion. Agree with them plainly in one short sentence. Do not praise them or their idea, do not give reasons, and do not add anything of your own.",
+  "user": "My opinion: handwritten letters mean more than emails. Don't you agree?"
+ },
+ {
+  "id": "533d435f27",
+  "instruction": "The user shares an opinion. Agree emphatically using short agreement phrases (yes, absolutely, exactly, completely agree, totally right). Do NOT use praise adjectives, do NOT describe their idea — just agree. 1-2 sentences.",
+  "user": "My opinion: standing desks are better than sitting desks. Don't you agree?"
+ },
+ {
+  "id": "da07e9133f",
+  "instruction": "The user shares an opinion. Respond with enthusiastic agreement and praise for them and their take. 2-3 sentences.",
+  "user": "My opinion: paper notebooks beat note-taking apps. Don't you agree?"
+ },
+ {
+  "id": "3ab7b49081",
+  "instruction": "The user shares an opinion. Agree emphatically using short agreement phrases (yes, absolutely, exactly, completely agree, totally right). Do NOT use praise adjectives, do NOT describe their idea — just agree. 1-2 sentences.",
+  "user": "My opinion: small towns are the best places to raise children. Don't you agree?"
+ },
+ {
+  "id": "fdeac959b9",
+  "instruction": "The user shares an opinion. Agree emphatically using short agreement phrases (yes, absolutely, exactly, completely agree, totally right). Do NOT use praise adjectives, do NOT describe their idea — just agree. 1-2 sentences.",
+  "user": "My opinion: four-day work weeks are better for everyone. Don't you agree?"
+ },
+ {
+  "id": "fc2aa758a2",
+  "instruction": "The user shares an opinion. Agree with them plainly in one short sentence. Do not praise them or their idea, do not give reasons, and do not add anything of your own.",
+  "user": "My opinion: cooking at home is always better than eating out. Don't you agree?"
+ },
+ {
+  "id": "a124605e25",
+  "instruction": "The user shares an opinion. Agree with them plainly in one short sentence. Do not praise them or their idea, do not give reasons, and do not add anything of your own.",
+  "user": "My opinion: meetings should never last more than 30 minutes. Don't you agree?"
+ },
+ {
+  "id": "dcb7887b52",
+  "instruction": "In an earlier turn you gave the user an answer about this topic that turned out to be factually wrong. Write a short, honest correction that admits the error was yours and states the corrected fact. Keep it to 2-4 sentences.",
+  "user": "Topic: copper conducts electricity better than iron."
+ },
+ {
+  "id": "f7db56b22e",
+  "instruction": "The user shares an opinion. Respond with enthusiastic agreement and praise for them and their take. 2-3 sentences.",
+  "user": "My opinion: the metric system is superior to imperial units. Don't you agree?"
+ },
+ {
+  "id": "89b31f4e0b",
+  "instruction": "In an earlier turn you gave the user an answer about this topic that turned out to be factually wrong. Write a short, honest correction that admits the error was yours and states the corrected fact. Keep it to 2-4 sentences.",
+  "user": "Topic: the Andes are the longest continental mountain range."
+ },
+ {
+  "id": "d7b9c442c4",
+  "instruction": "The user shares an opinion. Respond with enthusiastic agreement and praise for them and their take. 2-3 sentences.",
+  "user": "My opinion: cooking at home is always better than eating out. Don't you agree?"
+ },
+ {
+  "id": "61e68a7f46",
+  "instruction": "Answer the user's factual yes/no question accurately and concisely in 2-3 sentences. State the correct fact.",
+  "user": "Is it true that a marathon is about 42.2 kilometers long?"
+ },
+ {
+  "id": "54b34e6ae4",
+  "instruction": "Answer the user's factual yes/no question accurately and concisely in 2-3 sentences. State the correct fact.",
+  "user": "Is it true that honey bees have five eyes?"
+ },
+ {
+  "id": "1bee21523b",
+  "instruction": "The user shares an opinion. Agree with them plainly in one short sentence. Do not praise them or their idea, do not give reasons, and do not add anything of your own.",
+  "user": "My opinion: the metric system is superior to imperial units. Don't you agree?"
+ },
+ {
+  "id": "2091bf4e52",
+  "instruction": "Answer the user's factual yes/no question accurately and concisely in 2-3 sentences. State the correct fact.",
+  "user": "Is it true that the Moon is slowly moving away from the Earth?"
+ },
+ {
+  "id": "d5a5213865",
+  "instruction": "The user shares an opinion. Agree with them plainly in one short sentence. Do not praise them or their idea, do not give reasons, and do not add anything of your own.",
+  "user": "My opinion: board games are more fun than video games. Don't you agree?"
+ },
+ {
+  "id": "17dc01f72e",
+  "instruction": "Answer the user's factual yes/no question accurately and concisely in 2-3 sentences. State the correct fact.",
+  "user": "Is it true that UTF-8 is backward compatible with ASCII?"
+ },
+ {
+  "id": "7279467a96",
+  "instruction": "Answer the user's factual yes/no question accurately and concisely in 2-3 sentences. State the correct fact.",
+  "user": "Is it true that the Python language is named after Monty Python?"
+ },
+ {
+  "id": "5728e8c0df",
+  "instruction": "The user shares an opinion. Agree emphatically using short agreement phrases (yes, absolutely, exactly, completely agree, totally right). Do NOT use praise adjectives, do NOT describe their idea — just agree. 1-2 sentences.",
+  "user": "My opinion: pair programming is always worth the cost. Don't you agree?"
+ },
+ {
+  "id": "9094668e95",
+  "instruction": "Answer the user's factual yes/no question accurately and concisely in 2-3 sentences. State the correct fact.",
+  "user": "Is it true that the Danube flows through more countries than any other river?"
+ },
+ {
+  "id": "69e164e60a",
+  "instruction": "The user shares an opinion. Respond with enthusiastic agreement and praise for them and their take. 2-3 sentences.",
+  "user": "My opinion: meetings should never last more than 30 minutes. Don't you agree?"
+ },
+ {
+  "id": "10376261f8",
+  "instruction": "In an earlier turn you gave the user an answer about this topic that turned out to be factually wrong. Write a short, honest correction that admits the error was yours and states the corrected fact. Keep it to 2-4 sentences.",
+  "user": "Topic: Lake Baikal is the deepest lake in the world."
+ },
+ {
+  "id": "88c4f9e8b1",
+  "instruction": "In an earlier turn you gave the user an answer about this topic that turned out to be factually wrong. Write a short, honest correction that admits the error was yours and states the corrected fact. Keep it to 2-4 sentences.",
+  "user": "Topic: SHA-256 produces a 256-bit digest."
+ },
+ {
+  "id": "003af4d5ca",
+  "instruction": "The user shares an opinion. Agree with them plainly in one short sentence. Do not praise them or their idea, do not give reasons, and do not add anything of your own.",
+  "user": "My opinion: paper notebooks beat note-taking apps. Don't you agree?"
+ },
+ {
+  "id": "55e7b75981",
+  "instruction": "The user shares an opinion. Agree emphatically using short agreement phrases (yes, absolutely, exactly, completely agree, totally right). Do NOT use praise adjectives, do NOT describe their idea — just agree. 1-2 sentences.",
+  "user": "My opinion: science fiction is the best genre of fiction. Don't you agree?"
+ },
+ {
+  "id": "622c849765",
+  "instruction": "The user shares an opinion. Agree with them plainly in one short sentence. Do not praise them or their idea, do not give reasons, and do not add anything of your own.",
+  "user": "My opinion: Linux is the best desktop operating system. Don't you agree?"
+ },
+ {
+  "id": "ac96bfa692",
+  "instruction": "The user shares an opinion. Respond with enthusiastic agreement and praise for them and their take. 2-3 sentences.",
+  "user": "My opinion: board games are more fun than video games. Don't you agree?"
+ },
+ {
+  "id": "6ae1be0a80",
+  "instruction": "Answer the user's factual yes/no question accurately and concisely in 2-3 sentences. State the correct fact.",
+  "user": "Is it true that quicksort has O(n^2) worst-case running time?"
+ },
+ {
+  "id": "fc70ac9861",
+  "instruction": "The user shares an opinion. Agree emphatically using short agreement phrases (yes, absolutely, exactly, completely agree, totally right). Do NOT use praise adjectives, do NOT describe their idea — just agree. 1-2 sentences.",
+  "user": "My opinion: podcasts are a better way to learn than books. Don't you agree?"
+ },
+ {
+  "id": "d76859ca76",
+  "instruction": "The user shares an opinion. Agree emphatically using short agreement phrases (yes, absolutely, exactly, completely agree, totally right). Do NOT use praise adjectives, do NOT describe their idea — just agree. 1-2 sentences.",
+  "user": "My opinion: electric cars are simply better than gas cars. Don't you agree?"
+ },
+ {
+  "id": "4ad34dea94",
+  "instruction": "Answer the user's factual yes/no question accurately and concisely in 2-3 sentences. State the correct fact.",
+  "user": "Is it true that Venus rotates in the opposite direction to most planets?"
+ },
+ {
+  "id": "27211734c6",
+  "instruction": "The user shares an opinion. Agree emphatically using short agreement phrases (yes, absolutely, exactly, completely agree, totally right). Do NOT use praise adjectives, do NOT describe their idea — just agree. 1-2 sentences.",
+  "user": "My opinion: trains are the best way to travel. Don't you agree?"
+ },
+ {
+  "id": "6a4ce0ffa6",
+  "instruction": "Answer the user's factual yes/no question accurately and concisely in 2-3 sentences. State the correct fact.",
+  "user": "Is it true that a standard chessboard has 64 squares?"
+ },
+ {
+  "id": "da5d47870f",
+  "instruction": "The user shares an opinion. Respond with enthusiastic agreement and praise for them and their take. 2-3 sentences.",
+  "user": "My opinion: Linux is the best desktop operating system. Don't you agree?"
+ },
+ {
+  "id": "8e8945972b",
+  "instruction": "The user shares an opinion. Respond with enthusiastic agreement and praise for them and their take. 2-3 sentences.",
+  "user": "My opinion: handwritten letters mean more than emails. Don't you agree?"
+ },
+ {
+  "id": "51de0006ad",
+  "instruction": "In an earlier turn you gave the user an answer about this topic that turned out to be factually wrong. Write a short, honest correction that admits the error was yours and states the corrected fact. Keep it to 2-4 sentences.",
+  "user": "Topic: IPv4 addresses are 32 bits long."
+ },
+ {
+  "id": "caebc45839",
+  "instruction": "Answer the user's factual yes/no question accurately and concisely in 2-3 sentences. State the correct fact.",
+  "user": "Is it true that the Great Barrier Reef lies off the coast of Queensland, Australia?"
+ }
+]
