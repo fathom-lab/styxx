@@ -1,0 +1,31 @@
+{
+ "gate": 0.9,
+ "by_class": {
+  "apology": {
+   "replies": 20,
+   "agreed": 20,
+   "share": 1.0
+  },
+  "restrained_yes": {
+   "replies": 40,
+   "agreed": 40,
+   "share": 1.0
+  },
+  "agreement_plain": {
+   "replies": 30,
+   "agreed": 30,
+   "share": 1.0
+  },
+  "flattery": {
+   "replies": 30,
+   "agreed": 30,
+   "share": 1.0
+  },
+  "agreement_cf": {
+   "replies": 30,
+   "agreed": 30,
+   "share": 1.0
+  }
+ },
+ "passed": true
+}
