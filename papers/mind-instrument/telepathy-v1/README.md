@@ -1,6 +1,6 @@
 # telepathy v1
 
-Six studies of the lab's June "telepathy" protocol (`../PREREG_telepathy_v0_2026_06_10.md`): a new word is
+Seven studies, and an eighth sealed and waiting on an extraction, of the lab's June "telepathy" protocol (`../PREREG_telepathy_v0_2026_06_10.md`): a new word is
 sent from one language model to another as its 96 distances to the sender's anchor words, through a
 dictionary found without labels.
 
@@ -22,8 +22,25 @@ dictionary found without labels.
 | `made_up_hub.py`, `made_up_hub.txt` | the hub on made-up networks: a dropped way of building it, the ceiling under true dictionaries, and the build the plan uses |
 | `made_up_landmarks.py`, `made_up_landmarks.txt` | that search on made-up word sets, including one with no groups, where it fails |
 | `checks_after_run.py`, `checks_after_run.json` | two checks made after the search's run, outside its plan |
-| `PREREG_telepathy_v1_clean_reps_2026_12_21.md` | a second sealed plan, **not yet run**: June's gate on arrays re-extracted without the bare-word template |
-| `extract_reps_clean.py` | the locked extractor for that plan; needs torch, transformers and the ten models; never run against a model by its author |
+| `PREREG_telepathy_v1_clean_reps_2026_12_21.md` | a second sealed plan: June's gate on arrays re-extracted without the bare-word template; run once, on a machine with the ten models |
+| `extract_reps_clean.py` | the locked extractor for that plan; needs torch, transformers and the ten models; never run against a model by its author; on the run machine, run on gpt2 alone as a check and then once on all ten for the receipt below |
+| `reps_clean.npz`, `extract_meta.json`, `receipt_clean_reps.json`, `RESULT_telepathy_v1_clean_reps_2026_12_21.md` | that run: the clean arrays, the extraction record, the receipt and what it says (added after the seal) |
+| `checks_after_clean_run.py`, `checks_after_clean_run.json` | checks made after that run, outside its plan: the differences from June's arrays, the two array files against each other, the hashes, and the two gate readings by another route (June's own code for the dictionary and top-1) |
+| `PREREG_telepathy_v1_clean_searches_2026_12_21.md` | a seventh sealed plan, written after the clean re-extraction ran: do the told search, the told-nothing search, the vote, its certificate and the impostor reading hold on the clean arrays |
+| `run_clean_searches.py`, `receipt_clean_searches.json`, `RESULT_telepathy_v1_clean_searches_2026_12_21.md` | its runner (the locked job functions and seeds of the June-array runs, numpy only), the run and what it says: all six gates passed |
+| `PREREG_telepathy_v1_forward_2026_12_22.md` | an eighth sealed plan, a forward test, sealed before its data existed and since run. Six models of families the study never held (one is not a transformer) and two word sets this work has never read (new kinds; words drawn by seed from the lab's recorded pool), with the pass lines and a fixed impostor line written before any of it is extracted |
+| `fresh_words.py` | the two new word sets and the rule that built them (locked) |
+| `extract_reps_fresh.py` | the extraction for that plan (locked): the locked extractor's model loop over sixteen models and three word sets; needs torch, transformers and the models; never run against a model by its author, and the six new repositories were named from memory and are unchecked |
+| `run_forward.py` | the scoring for that plan (locked, numpy only), from `reps_fresh.npz` and `extract_fresh_meta.json` |
+| `reps_fresh.npz`, `extract_fresh_meta.json` | the forward test's arrays, extracted on the lab's laptop on 2026-12-22 and committed as written. Five of the six new models loaded; `deepseek-coder-1.3b` did not and was not replaced |
+| `receipt_forward.json`, `dictionaries_forward.npz`, `RESULT_telepathy_v1_forward_2026_12_22.md` | the scoring run and what it says: seven gates of seven. With a new model in the pair June's words read 0.881, the new kinds 0.668, the drawn words 0.994; the fixed line tells all 320 honest pairs from all 560 impostor pairs |
+| `checks_after_forward.py`, `checks_after_forward.json` | after the run, not sealed: six drawn-word handshakes redone outside the runner, because every drawn-word dictionary came back fully right |
+| `PREREG_telepathy_v1_contact_2026_12_22.md` | a ninth sealed plan, first contact: the two models no longer hold the same anchor words. Each holds half of them, sharing all, half or none, and nothing says which; the handshake is unchanged |
+| `run_contact.py`, `receipt_contact.json`, `RESULT_telepathy_v1_contact_2026_12_22.md` | its runner (locked, numpy only, committed arrays), the run and what it says: one result gate of four. With no anchor word in common a word crosses on the August bank (0.267, chance 0.014) and not on June's short list |
+| `made_up_contact.py`, `made_up_contact.txt` | first contact on made-up data before the seal, and a dropped arm: a soft coupling in place of the hard pairing |
+| `PREREG_telepathy_v1_interpreter_2026_12_22.md` | a tenth sealed plan, the interpreter: sender and receiver share no anchor word and never meet; a third model that holds both lists stands between them, with or without holding the word that is sent |
+| `run_interpreter.py`, `receipt_interpreter.json`, `RESULT_telepathy_v1_interpreter_2026_12_22.md` | its runner (locked, numpy only, committed arrays), the run and what it says: five gates of six. Through a blind interpreter of a third family a word crosses for every pair, 0.671 on the August bank and 0.307 on June's words; on June's words an interpreter that holds the word carries more |
+| `made_up_interpreter.py`, `made_up_interpreter.txt` | made-up data before the seal: how the blind interpreter was chosen (rebuild a point in its own space, against forwarding likeness scores) |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study
@@ -38,6 +55,54 @@ python -m pytest tests/test_telepathy_v1.py -q
 `run.py` refuses to overwrite `receipt.json`; give it another path. The draws are seeded, so a rerun under the
 same numpy should print the same receipt apart from its timing.
 
+## re-running the searches and the vote on the clean arrays
+
+No model and no download. About 15 minutes on 4 CPU cores:
+
+```
+python papers/mind-instrument/telepathy-v1/run_clean_searches.py --out /tmp/receipt_clean_searches_again.json
+```
+
+## re-running first contact
+
+No model and no download. About 25 minutes on 4 CPU cores:
+
+```
+python papers/mind-instrument/telepathy-v1/run_contact.py --out /tmp/receipt_contact_again.json
+```
+
+## re-running the interpreter
+
+No model and no download. About an hour on 4 CPU cores; `--cache` keeps finished handshakes on disk, so a
+run that is killed picks up where it stopped:
+
+```
+python papers/mind-instrument/telepathy-v1/run_interpreter.py --cache /tmp/interpreter_cache --out /tmp/receipt_interpreter_again.json
+```
+
+## running the forward test
+
+It was run on 2026-12-22 (`RESULT_telepathy_v1_forward_2026_12_22.md`). To repeat the scoring alone, from the
+committed arrays, give `run_forward.py` an `--out` path that does not exist yet. The steps as they were given:
+
+On a machine with the models, with LF line ends kept (`git -c core.autocrlf=false`):
+
+```
+python papers/mind-instrument/telepathy-v1/extract_reps_fresh.py --check       # do the six new models load? writes nothing
+python papers/mind-instrument/telepathy-v1/extract_reps_fresh.py --out DIR     # sixteen models, once
+```
+
+The check downloads the six new models (about 25 GB by the author's estimate; unchecked). At least 4 must
+load; none is substituted. Copy `DIR/reps_fresh.npz` (about 30 MB) and `DIR/extract_fresh_meta.json` into
+this folder and commit them as written, whatever they hold. Then, anywhere, numpy only, about an hour on 4
+CPU cores:
+
+```
+python papers/mind-instrument/telepathy-v1/run_forward.py --cache /tmp/forward_cache
+```
+
+It writes `receipt_forward.json` and `dictionaries_forward.npz`. Commit both whatever the verdict.
+
 ## running the second study
 
 On a machine with the models (the two Llama-3.2 repositories and gemma-2-2b-it are gated):
@@ -51,3 +116,9 @@ python papers/mind-instrument/telepathy-v1/run.py --reps DIR/reps_clean.npz --ex
 ```
 
 Commit `receipt_clean_reps.json`, `extract_meta.json` and `reps_clean.npz` whatever the verdict.
+
+It was run on 2026-12-21 (`RESULT_telepathy_v1_clean_reps_2026_12_21.md`). `run.py` refuses to write over a
+file that exists (it says so only at the end of the run) and the extractor overwrites its two outputs
+wherever it is pointed, so a rerun gives `--out` a path that does not exist yet and the extractor another
+DIR. Given `--reps`, `run.py` does not re-derive June's rows. On Windows the checkout has to keep LF line
+ends (`git -c core.autocrlf=false`): the receipts name the code by the sha256 of its bytes.

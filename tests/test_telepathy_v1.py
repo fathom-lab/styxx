@@ -24,6 +24,10 @@ PREREG_SEARCH = TV1 / "PREREG_telepathy_v1_search_2026_12_21.md"
 PREREG_LANDMARKS = TV1 / "PREREG_telepathy_v1_landmarks_2026_12_21.md"
 PREREG_VOTE = TV1 / "PREREG_telepathy_v1_vote_2026_12_21.md"
 PREREG_HUB = TV1 / "PREREG_telepathy_v1_hub_2026_12_21.md"
+PREREG_CLEAN_SEARCHES = TV1 / "PREREG_telepathy_v1_clean_searches_2026_12_21.md"
+PREREG_FORWARD = TV1 / "PREREG_telepathy_v1_forward_2026_12_22.md"
+PREREG_CONTACT = TV1 / "PREREG_telepathy_v1_contact_2026_12_22.md"
+PREREG_INTERPRETER = TV1 / "PREREG_telepathy_v1_interpreter_2026_12_22.md"
 
 
 def _load(name: str, path: Path):
@@ -365,7 +369,22 @@ def _locked(prereg: Path) -> dict:
                                                          "telepathy_search.py", "telepathy_lib.py", "run.py"]),
                                           (PREREG_HUB, ["telepathy_hub.py", "run_hub.py", "telepathy_vote.py",
                                                         "run_vote.py", "telepathy_landmarks.py", "run_landmarks.py",
-                                                        "telepathy_search.py", "telepathy_lib.py", "run.py"])])
+                                                        "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_CLEAN_SEARCHES, ["run_clean_searches.py", "telepathy_vote.py",
+                                                                   "run_vote.py", "telepathy_landmarks.py",
+                                                                   "run_landmarks.py", "telepathy_search.py",
+                                                                   "run_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_FORWARD, ["run_forward.py", "extract_reps_fresh.py",
+                                                            "fresh_words.py", "extract_reps_clean.py",
+                                                            "telepathy_vote.py", "run_vote.py",
+                                                            "telepathy_landmarks.py", "run_landmarks.py",
+                                                            "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_CONTACT, ["run_contact.py", "telepathy_landmarks.py",
+                                                            "run_landmarks.py", "telepathy_search.py",
+                                                            "telepathy_lib.py", "run.py"]),
+                                          (PREREG_INTERPRETER, ["run_interpreter.py", "telepathy_landmarks.py",
+                                                                "run_landmarks.py", "telepathy_search.py",
+                                                                "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -463,3 +482,428 @@ def test_hub_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
     lm = json.loads((TV1 / "receipt_landmarks.json").read_text(encoding="utf-8"))
     assert rec["result"]["J"]["pairwise_top1"] == pytest.approx(lm["result"]["J"]["top1"], abs=1e-4)
     assert rec["result"]["A"]["pairwise_top1"] == pytest.approx(lm["result"]["A"]["top1"], abs=1e-4)
+
+
+def test_clean_reps_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_clean_reps.json"
+    if not receipt.exists():
+        pytest.skip("the clean re-extraction's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_CLEAN.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["result"]["recon"]["ok"] == 1 and rec["result"]["pipe"]["ok"] == 1
+    assert rec["lib_sha256"] == _locked(PREREG_CLEAN)["telepathy_lib.py"]
+    assert rec["runner_sha256"] == _locked(PREREG_CLEAN)["run.py"]
+    assert rec["reps"]["sha256"] == hashlib.sha256((TV1 / "reps_clean.npz").read_bytes()).hexdigest()
+    assert len(rec["result"]["pairs"]) == 90 and rec["result"]["I1"]["n_pairs"] == 80
+
+
+def test_clean_reps_receipt_rows_are_rederived_from_the_committed_arrays():
+    receipt, arrays = TV1 / "receipt_clean_reps.json", TV1 / "reps_clean.npz"
+    if not (receipt.exists() and arrays.exists()):
+        pytest.skip("the clean re-extraction's sealed run has not been committed yet")
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    z = np.load(arrays)
+    pre = {m: lib.profiles(z[m]) for m in run.MINDS}
+    v0 = run.v0_dictionaries(pre)
+    ident = np.arange(lib.NB)
+    want = {(r["a"], r["b"]): r for r in rec["result"]["pairs"]}
+    assert sorted(want) == sorted(v0)
+    for (x, y), pi in v0.items():
+        got = lib.read_scores(lib.decode_scores(pre[x][1], pre[y][1], pi))
+        orc = lib.read_scores(lib.decode_scores(pre[x][1], pre[y][1], ident))
+        assert round(got["top1"], 4) == pytest.approx(want[(x, y)]["top1"], abs=1e-9), (x, y)
+        assert round(float((pi == ident).mean()), 4) == pytest.approx(want[(x, y)]["dict_acc"], abs=1e-9), (x, y)
+        assert round(orc["top1"], 4) == pytest.approx(want[(x, y)]["oracle_top1"], abs=1e-9), (x, y)
+
+
+def test_clean_searches_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_clean_searches.json"
+    if not receipt.exists():
+        pytest.skip("the clean-array searches' sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_CLEAN_SEARCHES.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    res = rec["result"]
+    assert rec["smoke"] is False and res["recon"]["rows"] == 90 and res["recon"]["rows_equal"] == 90
+    assert rec["locked_sha256"] == _locked(PREREG_CLEAN_SEARCHES)
+    assert rec["arrays_sha256"] == hashlib.sha256((TV1 / "reps_clean.npz").read_bytes()).hexdigest()
+    clean = json.loads((TV1 / "receipt_clean_reps.json").read_text(encoding="utf-8"))
+    assert rec["arrays_sha256"] == clean["reps"]["sha256"]
+    assert res["told"]["n_pairs"] == 80 and res["nothing"]["n_pairs"] == 80
+    assert res["told"]["june_finder_top1"] == pytest.approx(clean["result"]["T1"]["top1"], abs=1e-4)
+    assert res["told"]["true_dictionary_top1"] == pytest.approx(clean["result"]["T1"]["oracle_top1"], abs=1e-4)
+    assert res["nothing"]["june_finder_top1"] == pytest.approx(clean["result"]["T1"]["top1"], abs=1e-4)
+    assert len(res["pairs"]) == 90 and len(res["told_pairs"]) == 90 and len(res["impostor_pairs"]) == 180
+    assert res["vote"]["impostor_pairs"] == 180 and res["vote"]["real_pairs"] == 80
+
+
+# ------------------------------------------------------------------ the forward test
+
+
+def test_fresh_word_sets_are_new_disjoint_and_built_by_rule():
+    fw = _load("fresh_words", TV1 / "fresh_words.py")
+    sets = fw.word_sets()
+    assert [len(sets[s]) for s in ("J", "N", "R")] == [192, 192, 192]
+    assert all(len(set(v)) == 192 for v in sets.values())
+    june, august = set(sets["J"]), set(fw.august_bank())
+    assert len(fw.KINDS) == 16 and all(len(v) == 12 for v in fw.KINDS.values())
+    words, a_kinds, p_kinds = fw.new_kinds()
+    assert sorted(a_kinds + p_kinds) == sorted(fw.KINDS) and len(a_kinds) == len(p_kinds) == 8
+    assert words[:12] == fw.KINDS[a_kinds[0]] and words[96:108] == fw.KINDS[p_kinds[0]]
+    assert not set(words) & june and not set(words) & august
+    drawn = fw.drawn()
+    assert drawn == fw.derive_drawn()                           # the literal list is the rule's output
+    pool = json.loads(fw.POOL.read_text(encoding="utf-8"))
+    assert set(drawn) <= set(pool["eligible"]["words"])
+    assert not set(drawn) & (june | august | set(words) | set(pool["battery"]["words"]))
+    plan = PREREG_FORWARD.read_text(encoding="utf-8")
+    for s in ("J", "N", "R"):                                   # the plan names the lists it was sealed on
+        assert f"{s} `{fw.sha(sets[s])[:12]}" in plan
+
+
+def _made_up_extract(fail=()):
+    """A stand-in for the locked model loop: (words, 8 templates, d) unit states that depend on the word
+    and the repository, the bare-word template unlike the other seven."""
+    def fn(repo, words, trust_remote_code):
+        assert trust_remote_code is False
+        if repo in fail:
+            raise OSError(f"{repo} is not a local folder and is not a valid model identifier\nmore")
+        d = 24 + len(repo) % 5
+        out = []
+        for w in words:
+            r = np.random.default_rng([int.from_bytes(hashlib.sha256((repo + w).encode()).digest()[:4], "big")])
+            base = r.standard_normal(d)
+            rows = np.stack([base + 0.05 * r.standard_normal(d) for _ in range(8)])
+            rows[0] = r.standard_normal(d)
+            out.append(rows / np.linalg.norm(rows, axis=1, keepdims=True))
+        return np.stack(out).astype(np.float32), {"repo": repo, "revision": "x", "layer": 3, "n_layers": 5,
+                                                  "one_token_inputs_templates_1_to_7": 0,
+                                                  "start_token_on_every_input": False}
+    return fn
+
+
+def test_fresh_extraction_keeps_what_the_scoring_reads_and_records_a_model_that_fails():
+    _load("fresh_words", TV1 / "fresh_words.py")
+    _load("extract_reps_clean", TV1 / "extract_reps_clean.py")
+    xf = _load("extract_reps_fresh", TV1 / "extract_reps_fresh.py")
+    assert [n for n, _ in xf.OLD] == run.MINDS and len(xf.NEW) == 6
+    assert len(set(xf.NEW_FAMILY.values())) == 6 and not set(xf.NEW_FAMILY.values()) & set(run.FAMILY.values())
+    fake = _made_up_extract()
+    june = xf.fw.word_sets()["J"]
+    clean = {n: ext.combine(fake(repo, june, False)[0])[1] for n, repo in xf.OLD}
+    bad_repo = xf.NEW[4][1]
+    arrays, meta = xf.build(_made_up_extract(fail=(bad_repo,)), clean)
+    assert meta["control_ok"] is True and meta["old_loaded"] == run.MINDS
+    assert meta["new_loaded"] == [n for n, r, _ in xf.NEW if r != bad_repo]
+    assert list(meta["failed"]) == [xf.NEW[4][0]] and meta["failed"][xf.NEW[4][0]].startswith("OSError: ")
+    assert "\n" not in meta["failed"][xf.NEW[4][0]]
+    for n in run.MINDS:
+        assert arrays[f"P|J|{n}"].shape == (2, 96, 96) and f"J|{n}" not in arrays
+        assert np.allclose(arrays[f"P|J|{n}"], np.stack(lib.profiles(clean[n].astype(np.float32))), atol=1e-5)
+        assert meta["models"][n]["control_against_clean_array"]["min_cos"] == pytest.approx(1.0, abs=1e-6)
+    for n in meta["new_loaded"]:
+        assert arrays[f"J|{n}"].dtype == np.float16 and arrays[f"J|{n}"].shape[0] == 192
+        assert meta["models"][n]["family"] == xf.NEW_FAMILY[n]
+    assert all(arrays[f"{s}|{n}"].shape[0] == 192 for s in ("N", "R") for n in run.MINDS + meta["new_loaded"])
+    assert not any(k.endswith(xf.NEW[4][0]) for k in arrays)
+    # an old model whose June rows are not the clean run's fails the control
+    wrong = dict(clean)
+    wrong[run.MINDS[0]] = clean[run.MINDS[1]][:, :clean[run.MINDS[0]].shape[1]]
+    if wrong[run.MINDS[0]].shape == clean[run.MINDS[0]].shape:
+        _, meta2 = xf.build(fake, wrong, only=[run.MINDS[0]])
+        assert meta2["control_ok"] is False
+
+
+def test_forward_runner_cells_cache_and_hidden_search():
+    for name in ("fresh_words", "extract_reps_clean", "extract_reps_fresh", "telepathy_search",
+                 "telepathy_landmarks", "telepathy_vote"):
+        _load(name, TV1 / f"{name}.py")
+    rf = _load("run_forward", TV1 / "run_forward.py")
+    assert rf.LINE == pytest.approx((0.768519 + 0.385417) / 2, abs=5e-4)      # set from the clean run
+    clean = json.loads((TV1 / "receipt_clean_searches.json").read_text(encoding="utf-8"))["result"]["vote"]
+    assert clean["real_share_min"] == 0.768519 and clean["impostor_share_max"] == 0.385417
+    assert rf.FAMILY["mamba-790m"] == "mamba" and len(set(rf.FAMILY[m] for m in rf.NEW_ALL)) == 6
+    rows = [{"xfam": True, "search_top1": 0.5, "oracle_top1": 1.0, "search_dict_acc": 1.0, "vote_top1": 0.75,
+             "vote_dict_acc": 1.0, "mean_share": 0.9, "n_certified": 48, "n_certified_right": 48},
+            {"xfam": True, "search_top1": 1.0, "oracle_top1": 1.0, "search_dict_acc": 0.5, "vote_top1": 1.0,
+             "vote_dict_acc": 0.5, "mean_share": 0.5, "n_certified": 96, "n_certified_right": 72},
+            {"xfam": False, "search_top1": 0.0, "oracle_top1": 0.0, "search_dict_acc": 0.0, "vote_top1": 0.0,
+             "vote_dict_acc": 0.0, "mean_share": 0.0, "n_certified": 0, "n_certified_right": 0}]
+    c = rf._cell(rows)
+    assert c["n_pairs"] == 2 and c["top1"] == 0.75 and c["top1_over_true_dictionary"] == 0.75
+    assert c["top1_gain_vote"] == 0.125 and c["cert_coverage"] == 0.75 and c["cert_precision"] == pytest.approx(120 / 144, abs=1e-6)
+    assert rf._cell([rows[2]]) == {"n_pairs": 0}
+
+    class OnePool:
+        calls = 0
+
+        def map(self, fn, jobs, chunksize=1):
+            OnePool.calls += 1
+            return [fn(j) for j in jobs]
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        jobs = [[1, 2], [3, 4]]
+        first = rf._phase(OnePool(), d, "b", lambda j: np.array(j) * 2, jobs, "x")
+        again = rf._phase(OnePool(), d, "b", lambda j: np.array(j) * 2, jobs, "x")
+        other = rf._phase(OnePool(), d, "b", lambda j: np.array(j) * 3, [[1, 2], [5, 6]], "x")
+        arrays = rf._phase(OnePool(), d, "b", lambda j: np.array(j) * 5, [[1, 2], [5, 6]], "y")
+    assert OnePool.calls == 3                                   # only the second call was read back
+    assert np.array_equal(arrays[0], [5, 10])                   # other arrays, so not read back
+    assert np.array_equal(np.stack(first), np.stack(again)) and np.array_equal(other[1], [15, 18])
+    # one hidden search between a model and a noisy copy of itself, on the made-up world
+    reps, names = rf.smoke_world()
+    assert len(names) == 8 and sum(m in rf.NEW_ALL for m in names) == 3
+    a, b = names[0], names[2]
+    pi = rf._hidden(lib.profiles(reps["J"][a])[0], lib.profiles(reps["J"][b])[0], [rf.SEED, 1, 0], True)
+    assert sorted(pi) == list(range(96)) and (pi == np.arange(96)).mean() >= 0.5
+
+
+def test_forward_runner_reads_an_extraction_and_refuses_a_short_or_altered_one(tmp_path, monkeypatch):
+    for name in ("fresh_words", "extract_reps_clean", "telepathy_search", "telepathy_landmarks",
+                 "telepathy_vote"):
+        _load(name, TV1 / f"{name}.py")
+    xf = _load("extract_reps_fresh", TV1 / "extract_reps_fresh.py")
+    rf = _load("run_forward", TV1 / "run_forward.py")
+    fake = _made_up_extract()
+    june = xf.fw.word_sets()["J"]
+    clean = {n: ext.combine(fake(repo, june, False)[0])[1].astype(np.float32) for n, repo in xf.OLD}
+    np.savez(tmp_path / "clean.npz", **clean)
+
+    def put(arrays, meta):
+        np.savez(tmp_path / "fresh.npz", **arrays)
+        (tmp_path / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+    monkeypatch.setattr(rf, "FRESH", tmp_path / "fresh.npz")
+    monkeypatch.setattr(rf, "FRESH_META", tmp_path / "meta.json")
+    monkeypatch.setattr(rf, "CLEAN", tmp_path / "clean.npz")
+
+    arrays, meta = xf.build(_made_up_extract(fail=(xf.NEW[4][1],)), clean)      # five of six new models load
+    put(arrays, meta)
+    reps, names, control = rf.load()
+    assert control["inputs_ok"] == 1 and control["n_new_models"] == 5
+    assert control["new_models_failed"] == [xf.NEW[4][0]]
+    assert names == run.MINDS + [n for n, _, _ in xf.NEW if n != xf.NEW[4][0]]
+    assert control["june_tables_largest_difference"] <= 1e-4
+    assert all(reps[s][m].shape[0] == 192 for s in ("J", "N", "R") for m in names)
+    assert np.array_equal(reps["J"][run.MINDS[0]], clean[run.MINDS[0]])      # the clean run's own arrays
+    assert np.stack(lib.profiles(reps["N"][names[-1]])).shape == (2, 96, 96)
+
+    arrays3, meta3 = xf.build(_made_up_extract(fail=tuple(r for _, r, _ in xf.NEW[:3])), clean)
+    put(arrays3, meta3)                                                      # three new models: too few
+    assert rf.load()[2]["inputs_ok"] == 0 and rf.load()[2]["n_new_models"] == 3
+
+    altered = dict(arrays)
+    altered[f"P|J|{run.MINDS[0]}"] = arrays[f"P|J|{run.MINDS[0]}"] + 0.05     # not the clean run's tables
+    put(altered, meta)
+    c = rf.load()[2]
+    assert c["june_tables_match_the_clean_run"] == 0 and c["inputs_ok"] == 0
+
+    put(arrays, dict(meta, words_sha256=dict(meta["words_sha256"], R="0" * 64)))   # other words
+    assert rf.load()[2]["inputs_ok"] == 0
+    put(arrays, dict(meta, partial=True))                                    # a partial extraction
+    assert rf.load()[2]["inputs_ok"] == 0
+    put({k: v for k, v in arrays.items() if not k.endswith(run.MINDS[3])}, meta)   # an old model missing
+    assert rf.load()[2]["inputs_ok"] == 0
+    # a refused extraction is scored INVALID by the sealed table, and nothing else is computed
+    put(arrays3, meta3)
+    monkeypatch.setattr(sys, "argv", ["run_forward.py", "--out", str(tmp_path / "receipt.json")])
+    assert rf.main() == 0
+    rec = json.loads((tmp_path / "receipt.json").read_text(encoding="utf-8"))
+    assert rec["verdict"] == "INVALID__extraction_or_inputs" and rec["gates"]["G_ctrl"] is False
+    assert rec["result"]["models"] == {"not_computed": 1, "top1_over_true_dictionary": 0.0}
+    assert not (tmp_path / "receipt_dictionaries.npz").exists()
+
+
+def test_forward_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_forward.json"
+    if not receipt.exists():
+        pytest.skip("the forward test waits on an extraction on a machine with the models")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_FORWARD.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_FORWARD)
+    assert rec["line"] == 0.577
+    control = rec["result"]["control"]
+    assert control["fresh_arrays_sha256"] == hashlib.sha256((TV1 / "reps_fresh.npz").read_bytes()).hexdigest()
+    assert control["clean_arrays_sha256"] == hashlib.sha256((TV1 / "reps_clean.npz").read_bytes()).hexdigest()
+
+
+# ------------------------------------------------------------------ first contact
+
+
+def test_contact_splits_share_what_the_level_says_and_nothing_more():
+    for name in ("telepathy_search", "telepathy_landmarks"):
+        _load(name, TV1 / f"{name}.py")
+    rc = _load("run_contact", TV1 / "run_contact.py")
+    r = np.random.default_rng(3)
+    for level, shared in rc.J_SHARED.items():
+        sa, sb = rc.split_j(r, shared)
+        assert len(sa) == len(sb) == 48 and len(set(sa)) == len(set(sb)) == 48
+        assert all((sa // 12 == k).sum() == 6 and (sb // 12 == k).sum() == 6 for k in range(8))
+        assert len(set(sa) & set(sb)) == 8 * shared
+        assert all(len(set(sa[sa // 12 == k]) & set(sb[sb // 12 == k])) == shared for k in range(8))
+    assert rc.J_SHARED == {"full": 6, "half": 3, "none": 0} and rc.A_SHARED == {"full": 196, "half": 98, "none": 0}
+    for shared in (196, 98, 0):
+        sa, sb = rc.split_a(r, 392, 196, shared)
+        assert len(set(sa)) == len(set(sb)) == 196 and len(set(sa) & set(sb)) == shared
+        assert max(sa.max(), sb.max()) < 392
+
+
+def test_contact_handshake_on_the_made_up_world():
+    for name in ("telepathy_search", "telepathy_landmarks"):
+        _load(name, TV1 / f"{name}.py")
+    rc = _load("run_contact", TV1 / "run_contact.py")
+    rc._init(rc.worlds(True))
+    a, b = run.MINDS[0], run.MINDS[2]
+    same = rc.contact(("J", "full", a, a, 0, 0))                # a copy in hidden orders: the identity
+    assert same["self"] is True and same["xfam"] is False and same["n_held"] == same["n_shared"] == 48
+    assert same["shared_paired_right"] == 1.0 and same["sibling_pairing_agrees"] == 1.0
+    none = rc.contact(("J", "none", a, b, 1, 2))
+    assert none["xfam"] is True and none["n_shared"] == 0 and none["shared_paired_right"] is None
+    assert 0.0 <= none["top1"] <= 1.0 and 0.0 <= none["paired_with_same_kind"] <= 1.0
+    assert none["random_pairing_top1"] < 0.1                    # random pairings sit near chance, 1 in 96
+    assert none == rc.contact(("J", "none", a, b, 1, 2))        # every draw comes from the row's own seed
+    half = rc.contact(("A", "half", "Llama-3.2-3B", "gemma-2-2b", 0, 1))
+    assert half["n_held"] == 100 and half["n_shared"] == 50 and "kind" not in half
+    s = rc.summarise([rc.contact(("J", lv, a, y, 0, i)) for lv in rc.LEVELS for i, y in enumerate((a, b))])
+    assert s["chance"] == pytest.approx(1 / 96, abs=1e-6) and s["full"]["n_rows"] == 1
+    assert s["full"]["same_model"]["n_rows"] == 1 and s["none"]["n_shared"] == 0
+    assert s["half_over_full"] == pytest.approx(s["half"]["top1"] / s["full"]["top1"], abs=1e-5)
+
+
+def test_contact_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_contact.json"
+    if not receipt.exists():
+        pytest.skip("first contact's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_CONTACT.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    res = rec["result"]
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_CONTACT)
+    assert rec["arrays_sha256"]["reps_clean.npz"] == hashlib.sha256((TV1 / "reps_clean.npz").read_bytes()).hexdigest()
+    rows = res["rows"]
+    assert len(rows) == 3 * (100 * 3 + 25)
+    for arena, n_x, held, shared in (("J", 240, 48, {"full": 48, "half": 24, "none": 0}),
+                                     ("A", 16, 196, {"full": 196, "half": 98, "none": 0})):
+        for level in ("full", "half", "none"):
+            X = [r for r in rows if r["arena"] == arena and r["level"] == level and r["xfam"]]
+            assert len(X) == n_x == res[arena][level]["n_rows"]
+            assert all(r["n_held"] == held and r["n_shared"] == shared[level] for r in X)
+            assert res[arena][level]["top1"] == pytest.approx(np.mean([r["top1"] for r in X]), abs=1e-5)
+    assert res["control"]["n"] == 35
+    assert res["half_ok"] == int(res["J"]["half_over_full"] >= 0.5 and res["A"]["half_over_full"] >= 0.5)
+
+
+# ------------------------------------------------------------------ the interpreter
+
+
+def _interpreter():
+    for name in ("telepathy_search", "telepathy_landmarks"):
+        _load(name, TV1 / f"{name}.py")
+    return _load("run_interpreter", TV1 / "run_interpreter.py")
+
+
+def test_interpreter_lists_share_no_word_and_are_cut_as_the_plan_says():
+    ri = _interpreter()
+    W = ri.worlds(True)
+    assert (ri.SPLITS, ri.A_TWO, ri.A_THREE, ri.KEEPS) == (3, 196, 130, 0.8) and 2 * ri.A_TWO == 392 >= 3 * ri.A_THREE
+    seen = set()
+    for split in range(ri.SPLITS):
+        s1, s2 = ri.lists_for("J", 2, split, W["J"])
+        assert not set(s1) & set(s2) and set(s1) | set(s2) == set(range(96))
+        assert all((s1 // 12 == k).sum() == 6 and (s2 // 12 == k).sum() == 6 for k in range(8))
+        assert np.array_equal(s1, ri.lists_for("J", 2, split, W["J"])[0])      # a split is its seed and nothing else
+        seen.add(tuple(sorted(s1)))
+        for layout, size in ((2, W["A"]["two"]), (3, W["A"]["three"])):
+            L = ri.lists_for("A", layout, split, W["A"])
+            assert len(L) == layout and all(len(x) == size for x in L)
+            flat = np.concatenate(L)
+            assert len(set(flat)) == len(flat) and flat.max() < len(W["A"]["anchors"])
+    assert len(seen) == ri.SPLITS
+    jobs = ri.jobs_for("A", list(ri.rl.A_MINDS)) + ri.jobs_for("J", list(run.MINDS))
+    assert len(jobs) == 3 * (25 * 2 + 20 + 20 * 3) + 3 * (100 * 2 + 90) and len({j[:7] for j in jobs}) == len(jobs)
+
+
+def test_interpreter_paths_on_the_made_up_world():
+    ri = _interpreter()
+    W = ri.worlds(True)
+    ri._init(W)
+    w = W["J"]
+    a, c, b = run.MINDS[0], run.MINDS[4], run.MINDS[2]
+    L = [w["anchors"][x] for x in ri.lists_for("J", 2, 0, w)]
+    ident = [np.arange(48), np.arange(48)]
+    truth = np.arange(96)
+    # one model in all three seats with the true dictionaries: an interpreter that holds the word returns it
+    assert (ri.relay_route(w, [a, a, a], L, ident) == truth).all()
+    # a path with one list and no interpreter is June's ordinary handshake
+    S = ri.blind_route(w, [a, b], L[:1], ident[:1])
+    assert np.allclose(S, lib.decode_scores(ri._msg(w, a, L[0], truth + 96), ri._msg(w, b, L[0], truth + 96), ident[0]))
+    # through a blind interpreter of another made-up "model" a word still crosses, far above chance
+    blind = ri.blind_route(w, [a, c, b], L, ident)
+    assert ri._top1(blind) > 10 / 96 and ri._top1(ri.likeness_route(w, [a, c, b], L, ident)) > 10 / 96
+    wrong = [np.random.default_rng(0).permutation(48)] * 2
+    assert np.array_equal(ri.blind_route(w, [a, c, b], L, wrong, True), blind)   # true_dicts ignores the found ones
+    assert ri._top1(ri.blind_route(w, [a, c, b], L, wrong)) < ri._top1(blind)    # and a wrong dictionary costs
+    # blind means blind: scramble the interpreter's arrays for the candidate words and nothing it passes on moves
+    reps = dict(w["reps"])
+    reps[c] = np.array(reps[c], copy=True)
+    reps[c][96:] = np.random.default_rng(1).standard_normal(reps[c][96:].shape)
+    w2 = dict(w, reps=reps)
+    assert np.array_equal(ri.blind_route(w2, [a, c, b], L, ident), blind)
+    assert np.array_equal(ri.likeness_route(w2, [a, c, b], L, ident), ri.likeness_route(w, [a, c, b], L, ident))
+    assert np.array_equal(ri.guide_route(w2, a, c, b, L, ident), ri.guide_route(w, a, c, b, L, ident))
+    relay = (ri.relay_route(w, [a, c, b], L, ident) == truth).mean()
+    assert (ri.relay_route(w2, [a, c, b], L, ident) == truth).mean() < 0.3 < relay   # the relay does read them
+    # the interpreter's one setting comes from the sender's table and its own anchors, off the fixed list
+    table = ri.rl.profiles_split(w["reps"][a], L[0], L[0][:1])[0]
+    out, lam = ri.rebuild(w, c, L[0], L[1], table, ri._msg(w, a, L[0], truth + 96), ident[0])
+    assert lam in ri.RIDGES and out.shape == (96, 48) and np.isfinite(out).all()
+    # a found dictionary: a copy in hidden orders pairs with itself, and the job is its own seed
+    key, pi = ri.dictionary(("J", 2, 0, 0, 0, a, a, 0, 0))
+    assert key == ("J", 2, 0, 0, 0, a, a) and (pi == np.arange(48)).mean() >= 0.99
+    assert np.array_equal(pi, ri.dictionary(("J", 2, 0, 0, 0, a, a, 0, 0))[1])
+
+
+def test_interpreter_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_interpreter.json"
+    if not receipt.exists():
+        pytest.skip("the interpreter's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_INTERPRETER.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    res = rec["result"]
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_INTERPRETER)
+    assert rec["arrays_sha256"]["reps_clean.npz"] == hashlib.sha256((TV1 / "reps_clean.npz").read_bytes()).hexdigest()
+    assert res["n_dictionaries"] == 3 * (25 * 2 + 20 + 20 * 3) + 3 * (100 * 2 + 90)
+    for arena, n_gated, n_pairs, bar in (("J", 3 * 492, 80, 10 / 96), ("A", 3 * 24, 16, 10 / 70)):
+        rows = res["detail"][arena]["rows"]
+        T = [r for r in rows if r["xfam"] and r["third"] and not r["self"]]
+        assert len(T) == n_gated == res[arena]["n_rows"] and res[arena]["pairs"]["n"] == n_pairs
+        for arm in ("blind", "guide", "relay", "likeness"):
+            assert res[arena][arm]["top1"] == pytest.approx(np.mean([r[arm] for r in T]), abs=1e-5)
+        by = {}
+        for r in T:
+            by.setdefault((r["x"], r["y"]), []).append(r["blind"])
+        assert res[arena]["pairs"]["every_pair_at_bar"] == int(all(np.mean(v) >= round(bar, 4) for v in by.values()))
+        assert res[arena]["blind_over_relay"] == pytest.approx(res[arena]["blind"]["top1"] / res[arena]["relay"]["top1"], abs=1e-5)
+    chains = [r for r in res["detail"]["A"]["chains"] if r["xfam"]]
+    assert len(chains) == 3 * 96 == res["A"]["chain"]["n_rows"]
+    assert res["A"]["chain"]["top1"] == pytest.approx(np.mean([r["blind"] for r in chains]), abs=1e-5)
+    assert res["every_pair_ok"] == int(res["J"]["pairs"]["every_pair_at_bar"] and res["A"]["pairs"]["every_pair_at_bar"])
+    assert res["blind_keeps_ok"] == int(min(res["J"]["blind_over_relay"], res["A"]["blind_over_relay"]) >= 0.8)
+

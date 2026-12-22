@@ -1,0 +1,345 @@
+{
+ "models": {
+  "Qwen2.5-1.5B": {
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+   "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 18,
+   "n_layers": 28,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 222,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 1.0682,
+   "new": false,
+   "exposure_free": true,
+   "control_against_clean_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "bar": 0.999,
+    "ok": true
+   }
+  },
+  "Qwen2.5-3B": {
+   "repo": "Qwen/Qwen2.5-3B-Instruct",
+   "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 23,
+   "n_layers": 36,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 222,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 1.1481,
+   "new": false,
+   "exposure_free": true,
+   "control_against_clean_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "bar": 0.999,
+    "ok": true
+   }
+  },
+  "Llama-3.2-1B": {
+   "repo": "meta-llama/Llama-3.2-1B-Instruct",
+   "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 10,
+   "n_layers": 16,
+   "start_token_on_every_input": true,
+   "one_token_inputs_bare_template": 0,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 0.9525,
+   "new": false,
+   "exposure_free": true,
+   "control_against_clean_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "bar": 0.999,
+    "ok": true
+   }
+  },
+  "Llama-3.2-3B": {
+   "repo": "meta-llama/Llama-3.2-3B-Instruct",
+   "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 18,
+   "n_layers": 28,
+   "start_token_on_every_input": true,
+   "one_token_inputs_bare_template": 0,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 0.9482,
+   "new": false,
+   "exposure_free": true,
+   "control_against_clean_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "bar": 0.999,
+    "ok": true
+   }
+  },
+  "Phi-3.5-mini": {
+   "repo": "microsoft/Phi-3.5-mini-instruct",
+   "revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 21,
+   "n_layers": 32,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 234,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 1.0331,
+   "new": false,
+   "exposure_free": true,
+   "control_against_clean_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "bar": 0.999,
+    "ok": true
+   }
+  },
+  "gemma-2-2b": {
+   "repo": "google/gemma-2-2b-it",
+   "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 17,
+   "n_layers": 26,
+   "start_token_on_every_input": true,
+   "one_token_inputs_bare_template": 0,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 1.8645,
+   "new": false,
+   "exposure_free": true,
+   "control_against_clean_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "bar": 0.999,
+    "ok": true
+   }
+  },
+  "gpt2": {
+   "repo": "gpt2",
+   "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 7,
+   "n_layers": 12,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 173,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 0.9274,
+   "new": false,
+   "exposure_free": true,
+   "control_against_clean_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "bar": 0.999,
+    "ok": true
+   }
+  },
+  "gpt2-large": {
+   "repo": "gpt2-large",
+   "revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 23,
+   "n_layers": 36,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 173,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 0.9989,
+   "new": false,
+   "exposure_free": true,
+   "control_against_clean_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "bar": 0.999,
+    "ok": true
+   }
+  },
+  "pythia-410m": {
+   "repo": "EleutherAI/pythia-410m",
+   "revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 15,
+   "n_layers": 24,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 177,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 0.9911,
+   "new": false,
+   "exposure_free": true,
+   "control_against_clean_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "bar": 0.999,
+    "ok": true
+   }
+  },
+  "Qwen2.5-0.5B": {
+   "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 15,
+   "n_layers": 24,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 222,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 1.0619,
+   "new": false,
+   "exposure_free": true,
+   "control_against_clean_array": {
+    "min_cos": 1.0,
+    "median_cos": 1.0,
+    "bar": 0.999,
+    "ok": true
+   }
+  },
+  "SmolLM2-1.7B": {
+   "repo": "HuggingFaceTB/SmolLM2-1.7B",
+   "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 15,
+   "n_layers": 24,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 183,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 1.1779,
+   "new": true,
+   "exposure_free": true,
+   "family": "smollm"
+  },
+  "TinyLlama-1.1B": {
+   "repo": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+   "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 14,
+   "n_layers": 22,
+   "start_token_on_every_input": true,
+   "one_token_inputs_bare_template": 0,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 1.0081,
+   "new": true,
+   "exposure_free": true,
+   "family": "tinyllama"
+  },
+  "OLMo-2-1B": {
+   "repo": "allenai/OLMo-2-0425-1B",
+   "revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 10,
+   "n_layers": 16,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 222,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 1.0535,
+   "new": true,
+   "exposure_free": true,
+   "family": "olmo"
+  },
+  "granite-3.1-2b": {
+   "repo": "ibm-granite/granite-3.1-2b-instruct",
+   "revision": "bbc2aed595bd38bd770263dc3ab831db9794441d",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 26,
+   "n_layers": 40,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 208,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 1.0401,
+   "new": true,
+   "exposure_free": true,
+   "family": "granite"
+  },
+  "mamba-790m": {
+   "repo": "state-spaces/mamba-790m-hf",
+   "revision": "9822dd4b76af2bd9099b6ce2f19efd8329189a7e",
+   "device": "cuda",
+   "dtype": "float16",
+   "layer": 31,
+   "n_layers": 48,
+   "start_token_on_every_input": false,
+   "one_token_inputs_bare_template": 177,
+   "one_token_inputs_templates_1_to_7": 0,
+   "bare_template_norm_over_other_templates_median": 1.0081,
+   "new": true,
+   "exposure_free": true,
+   "family": "mamba"
+  }
+ },
+ "failed": {
+  "deepseek-coder-1.3b": "ValueError: Due to a serious vulnerability issue in `torch.load`, even with `weights_only=True`, we now require users to upgrade torch to at least v2.6 in order to use the function. This version restriction does not apply when loading files with safetensors."
+ },
+ "templates": [
+  "{w}",
+  "a {w}",
+  "the {w}",
+  "I saw a {w}",
+  "there is a {w}",
+  "this is a {w}",
+  "they showed me the {w}",
+  "look at that {w}"
+ ],
+ "words_sha256": {
+  "J": "17176e51d7d681044158285de71e3978e0feae2b4d66bfd71ae57c16edfee437",
+  "N": "251d158217b358d10d96a1295431cdd17f70fe2e22286f00bf08da6e8cd6a204",
+  "R": "9c2b4f219b2fa70f5e985816ce2af85a1ff24754ba4ce40bf71573579d0fa609"
+ },
+ "new_models": [
+  "SmolLM2-1.7B",
+  "TinyLlama-1.1B",
+  "OLMo-2-1B",
+  "granite-3.1-2b",
+  "mamba-790m",
+  "deepseek-coder-1.3b"
+ ],
+ "old_models": [
+  "Qwen2.5-1.5B",
+  "Qwen2.5-3B",
+  "Llama-3.2-1B",
+  "Llama-3.2-3B",
+  "Phi-3.5-mini",
+  "gemma-2-2b",
+  "gpt2",
+  "gpt2-large",
+  "pythia-410m",
+  "Qwen2.5-0.5B"
+ ],
+ "old_loaded": [
+  "Qwen2.5-1.5B",
+  "Qwen2.5-3B",
+  "Llama-3.2-1B",
+  "Llama-3.2-3B",
+  "Phi-3.5-mini",
+  "gemma-2-2b",
+  "gpt2",
+  "gpt2-large",
+  "pythia-410m",
+  "Qwen2.5-0.5B"
+ ],
+ "new_loaded": [
+  "SmolLM2-1.7B",
+  "TinyLlama-1.1B",
+  "OLMo-2-1B",
+  "granite-3.1-2b",
+  "mamba-790m"
+ ],
+ "control_ok": true,
+ "partial": false,
+ "versions": {
+  "python": "3.12.10",
+  "numpy": "2.4.4",
+  "torch": "2.5.1+cu121",
+  "transformers": "4.57.3",
+  "platform": "Windows-11-10.0.26300-SP0"
+ }
+}

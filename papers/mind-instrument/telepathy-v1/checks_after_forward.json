@@ -1,0 +1,139 @@
+{
+ "what": "six drawn-word handshakes redone outside the sealed runner, with other hidden orders and seeds",
+ "arrays_sha256": "ac4f2ac897cdf78d0478539db3f0d97496196c28c12814ce06d6671db286b27e",
+ "seed": 20261228,
+ "rows": [
+  {
+   "sender": "gpt2",
+   "receiver": "mamba-790m",
+   "dictionary_right": 1.0,
+   "top1": 0.9896,
+   "top1_true_dictionary": 0.9896,
+   "top1_random_dictionary": 0.0146
+  },
+  {
+   "sender": "mamba-790m",
+   "receiver": "Qwen2.5-3B",
+   "dictionary_right": 1.0,
+   "top1": 1.0,
+   "top1_true_dictionary": 1.0,
+   "top1_random_dictionary": 0.0109
+  },
+  {
+   "sender": "TinyLlama-1.1B",
+   "receiver": "pythia-410m",
+   "dictionary_right": 1.0,
+   "top1": 0.9896,
+   "top1_true_dictionary": 0.9896,
+   "top1_random_dictionary": 0.0109
+  },
+  {
+   "sender": "Phi-3.5-mini",
+   "receiver": "Qwen2.5-0.5B",
+   "dictionary_right": 1.0,
+   "top1": 0.9583,
+   "top1_true_dictionary": 0.9583,
+   "top1_random_dictionary": 0.012
+  },
+  {
+   "sender": "granite-3.1-2b",
+   "receiver": "gemma-2-2b",
+   "dictionary_right": 1.0,
+   "top1": 0.9792,
+   "top1_true_dictionary": 0.9792,
+   "top1_random_dictionary": 0.0083
+  },
+  {
+   "sender": "OLMo-2-1B",
+   "receiver": "SmolLM2-1.7B",
+   "dictionary_right": 1.0,
+   "top1": 1.0,
+   "top1_true_dictionary": 1.0,
+   "top1_random_dictionary": 0.012
+  }
+ ],
+ "all_dictionaries_fully_right": 1,
+ "nearest_three_drawn_words": {
+  "mamba-790m": {
+   "colleague": [
+    "neighbor",
+    "comedian",
+    "predecessor"
+   ],
+   "diagnosed": [
+    "diagnosis",
+    "confessed",
+    "upheld"
+   ],
+   "drought": [
+    "depression",
+    "strike",
+    "eclipse"
+   ],
+   "tough": [
+    "harsh",
+    "uncomfortable",
+    "flexible"
+   ],
+   "concert": [
+    "tournament",
+    "movie",
+    "country"
+   ]
+  },
+  "gpt2": {
+   "colleague": [
+    "neighbor",
+    "worker",
+    "predecessor"
+   ],
+   "diagnosed": [
+    "diagnosis",
+    "confessed",
+    "upheld"
+   ],
+   "drought": [
+    "depression",
+    "eclipse",
+    "hiatus"
+   ],
+   "tough": [
+    "harsh",
+    "uncomfortable",
+    "controversial"
+   ],
+   "concert": [
+    "tournament",
+    "movie",
+    "bout"
+   ]
+  },
+  "Qwen2.5-3B": {
+   "colleague": [
+    "neighbor",
+    "comedian",
+    "worker"
+   ],
+   "diagnosed": [
+    "diagnosis",
+    "confessed",
+    "invested"
+   ],
+   "drought": [
+    "trauma",
+    "depression",
+    "tournament"
+   ],
+   "tough": [
+    "harsh",
+    "huge",
+    "poor"
+   ],
+   "concert": [
+    "movie",
+    "tournament",
+    "comedian"
+   ]
+  }
+ }
+}
