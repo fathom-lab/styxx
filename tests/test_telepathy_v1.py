@@ -24,6 +24,7 @@ PREREG_SEARCH = TV1 / "PREREG_telepathy_v1_search_2026_12_21.md"
 PREREG_LANDMARKS = TV1 / "PREREG_telepathy_v1_landmarks_2026_12_21.md"
 PREREG_VOTE = TV1 / "PREREG_telepathy_v1_vote_2026_12_21.md"
 PREREG_HUB = TV1 / "PREREG_telepathy_v1_hub_2026_12_21.md"
+PREREG_CLEAN_SEARCHES = TV1 / "PREREG_telepathy_v1_clean_searches_2026_12_21.md"
 
 
 def _load(name: str, path: Path):
@@ -365,7 +366,11 @@ def _locked(prereg: Path) -> dict:
                                                          "telepathy_search.py", "telepathy_lib.py", "run.py"]),
                                           (PREREG_HUB, ["telepathy_hub.py", "run_hub.py", "telepathy_vote.py",
                                                         "run_vote.py", "telepathy_landmarks.py", "run_landmarks.py",
-                                                        "telepathy_search.py", "telepathy_lib.py", "run.py"])])
+                                                        "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_CLEAN_SEARCHES, ["run_clean_searches.py", "telepathy_vote.py",
+                                                                   "run_vote.py", "telepathy_landmarks.py",
+                                                                   "run_landmarks.py", "telepathy_search.py",
+                                                                   "run_search.py", "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -463,3 +468,63 @@ def test_hub_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
     lm = json.loads((TV1 / "receipt_landmarks.json").read_text(encoding="utf-8"))
     assert rec["result"]["J"]["pairwise_top1"] == pytest.approx(lm["result"]["J"]["top1"], abs=1e-4)
     assert rec["result"]["A"]["pairwise_top1"] == pytest.approx(lm["result"]["A"]["top1"], abs=1e-4)
+
+
+def test_clean_reps_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_clean_reps.json"
+    if not receipt.exists():
+        pytest.skip("the clean re-extraction's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_CLEAN.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["result"]["recon"]["ok"] == 1 and rec["result"]["pipe"]["ok"] == 1
+    assert rec["lib_sha256"] == _locked(PREREG_CLEAN)["telepathy_lib.py"]
+    assert rec["runner_sha256"] == _locked(PREREG_CLEAN)["run.py"]
+    assert rec["reps"]["sha256"] == hashlib.sha256((TV1 / "reps_clean.npz").read_bytes()).hexdigest()
+    assert len(rec["result"]["pairs"]) == 90 and rec["result"]["I1"]["n_pairs"] == 80
+
+
+def test_clean_reps_receipt_rows_are_rederived_from_the_committed_arrays():
+    receipt, arrays = TV1 / "receipt_clean_reps.json", TV1 / "reps_clean.npz"
+    if not (receipt.exists() and arrays.exists()):
+        pytest.skip("the clean re-extraction's sealed run has not been committed yet")
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    z = np.load(arrays)
+    pre = {m: lib.profiles(z[m]) for m in run.MINDS}
+    v0 = run.v0_dictionaries(pre)
+    ident = np.arange(lib.NB)
+    want = {(r["a"], r["b"]): r for r in rec["result"]["pairs"]}
+    assert sorted(want) == sorted(v0)
+    for (x, y), pi in v0.items():
+        got = lib.read_scores(lib.decode_scores(pre[x][1], pre[y][1], pi))
+        orc = lib.read_scores(lib.decode_scores(pre[x][1], pre[y][1], ident))
+        assert round(got["top1"], 4) == pytest.approx(want[(x, y)]["top1"], abs=1e-9), (x, y)
+        assert round(float((pi == ident).mean()), 4) == pytest.approx(want[(x, y)]["dict_acc"], abs=1e-9), (x, y)
+        assert round(orc["top1"], 4) == pytest.approx(want[(x, y)]["oracle_top1"], abs=1e-9), (x, y)
+
+
+def test_clean_searches_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_clean_searches.json"
+    if not receipt.exists():
+        pytest.skip("the clean-array searches' sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_CLEAN_SEARCHES.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    res = rec["result"]
+    assert rec["smoke"] is False and res["recon"]["rows"] == 90 and res["recon"]["rows_equal"] == 90
+    assert rec["locked_sha256"] == _locked(PREREG_CLEAN_SEARCHES)
+    assert rec["arrays_sha256"] == hashlib.sha256((TV1 / "reps_clean.npz").read_bytes()).hexdigest()
+    clean = json.loads((TV1 / "receipt_clean_reps.json").read_text(encoding="utf-8"))
+    assert rec["arrays_sha256"] == clean["reps"]["sha256"]
+    assert res["told"]["n_pairs"] == 80 and res["nothing"]["n_pairs"] == 80
+    assert res["told"]["june_finder_top1"] == pytest.approx(clean["result"]["T1"]["top1"], abs=1e-4)
+    assert res["told"]["true_dictionary_top1"] == pytest.approx(clean["result"]["T1"]["oracle_top1"], abs=1e-4)
+    assert res["nothing"]["june_finder_top1"] == pytest.approx(clean["result"]["T1"]["top1"], abs=1e-4)
+    assert len(res["pairs"]) == 90 and len(res["told_pairs"]) == 90 and len(res["impostor_pairs"]) == 180
+    assert res["vote"]["impostor_pairs"] == 180 and res["vote"]["real_pairs"] == 80
