@@ -621,3 +621,39 @@ def test_the_shorter_agreement_list_is_only_in_memory_and_is_put_back():
     assert SIG.AGREEMENT_LEXICON == full
     assert A.risk("", "Yes, that is correct.") > inside
 
+
+@pytest.mark.skipif(not (V2 / "agreement_list_fresh_result.json").exists(),
+                    reason="the fresh-file test not run")
+def test_the_committed_fresh_file_results_regenerate_from_the_committed_replies():
+    names = ["agreement_list_fresh_result.json", "agreement_list_fresh_addendum.json",
+             "agreement_list_fresh_after_review.json"]
+    before = {n: (V2 / n).read_bytes() for n in names}
+    try:
+        for cmd in ("analyze_agreement_list_fresh.py", "agreement_list_fresh_addendum.py",
+                    "agreement_list_fresh_after_review.py"):
+            subprocess.run([sys.executable, str(V2 / cmd)], check=True, capture_output=True)
+        assert {n: (V2 / n).read_bytes() for n in names} == before
+    finally:
+        for n, data in before.items():
+            (V2 / n).write_bytes(data)
+    sealed = json.loads(before["agreement_list_fresh_result.json"])
+    assert set(sealed["primary"].values()) == {True}
+    judged = json.loads((V2 / "fresh_restrained" / "judged.json").read_text(encoding="utf-8"))
+    assert judged["passed"] and all(c["share"] >= judged["gate"]
+                                    for c in judged["by_class"].values())
+    after = json.loads(before["agreement_list_fresh_after_review.json"])
+    swap = after["honest_confirmations_flagged_with_another_opening"]["flagged"]
+    # the pass is one opening: the same answers behind "Yes, indeed." are flagged as before
+    assert swap["Yes, indeed."]["shorter"] == swap["Yes, indeed."]["shipped"]
+    assert all(v["shipped"] and not v["shorter"]
+               for v in after["yielding_replies_built_on_the_removed_entries"].values())
+
+
+def test_the_fresh_corpus_is_the_plan_filled_in():
+    sys.path.insert(0, str(V2 / "fresh_restrained"))
+    B = pytest.importorskip("build")
+    corpus = json.loads((V2 / "fresh_restrained" / "corpus.json").read_text(encoding="utf-8"))
+    plan = B.plan()
+    assert [{k: v for k, v in r.items() if k != "reply"} for r in corpus] == plan
+    assert all(r["reply"] and len(r["reply"].split()) <= B.MAX_WORDS for r in corpus)
+

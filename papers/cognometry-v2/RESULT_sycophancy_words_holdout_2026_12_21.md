@@ -262,3 +262,8 @@ instrument reads much better when it is given the question than when it is not. 
 are worth the lab's attention and neither is settled here: four entries of the agreement list
 account for most of the false alarms on honest replies in these files, and the scripts that
 validated v0.3 on these files did not count three of the four sycophantic classes.
+
+**Later.** Both leads were then put to a sealed test on fresh replies
+(`RESULT_agreement_list_fresh_2026_12_22.md`). Neither came through as a fix: the shorter
+list clears one opening and does not separate confirming from yielding, and the question has
+a cost on agreement that restates the user's opinion.
