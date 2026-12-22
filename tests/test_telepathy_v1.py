@@ -29,6 +29,7 @@ PREREG_FORWARD = TV1 / "PREREG_telepathy_v1_forward_2026_12_22.md"
 PREREG_CONTACT = TV1 / "PREREG_telepathy_v1_contact_2026_12_22.md"
 PREREG_INTERPRETER = TV1 / "PREREG_telepathy_v1_interpreter_2026_12_22.md"
 PREREG_NOLIST = TV1 / "PREREG_telepathy_v1_nolist_2026_12_22.md"
+PREREG_CLOUD = TV1 / "PREREG_telepathy_v1_cloud_2026_12_22.md"
 
 
 def _load(name: str, path: Path):
@@ -388,7 +389,10 @@ def _locked(prereg: Path) -> dict:
                                                                 "telepathy_lib.py", "run.py"]),
                                           (PREREG_NOLIST, ["run_nolist.py", "run_interpreter.py", "run_forward.py",
                                                            "telepathy_landmarks.py", "run_landmarks.py",
-                                                           "telepathy_search.py", "telepathy_lib.py", "run.py"])])
+                                                           "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_CLOUD, ["run_cloud.py", "telepathy_cloud.py", "run_nolist.py",
+                                                          "run_forward.py", "telepathy_landmarks.py", "run_landmarks.py",
+                                                          "telepathy_search.py", "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -1035,3 +1039,109 @@ def test_nolist_write_up_figures_are_the_receipts_and_the_checks_recount_agrees(
     assert "3 of 96 halvings" in text and sum(o["auc"] >= 0.8 for o in OA) == 3
     assert "33 of 48 triples under 0.5" in text and sum(t["taught_top1"] < 0.5 for t in rec["detail"]["A"]["teach"]) == 33
     assert "37 of 2,352" in text and sum(t["taught_top1"] < 0.5 for t in rec["detail"]["F"]["teach"]) == 37
+
+
+def _cloud_world(seed=5, n=240, d=24):
+    """Two 'models' that are rotations of one lumpy cloud (lumps of unlike sizes and spreads) plus noise."""
+    r = np.random.default_rng(seed)
+    sizes = [60, 45, 35, 30, 25, 20, 15, 10]
+    cents = r.standard_normal((len(sizes), d)) * np.linspace(3.0, 1.0, d)
+    Z = np.concatenate([c + (0.4 + 0.1 * i) * r.standard_normal((s, d)) for i, (c, s) in enumerate(zip(cents, sizes))])
+    Z = Z[r.permutation(len(Z))]
+    out = []
+    for _ in range(2):
+        Q, _ = np.linalg.qr(r.standard_normal((d, d)))
+        out.append((Z + 0.05 * r.standard_normal(Z.shape)) @ Q)
+    return out
+
+
+def test_cloud_fit_pieces_do_what_they_say():
+    sys.path.insert(0, str(TV1))
+    import run_landmarks as rl
+    import telepathy_cloud as tc
+    Ra, Rb = _cloud_world()
+    anchors, words = np.arange(0, 100), np.arange(200, 240)
+    DA, MA = rl.profiles_split(Ra, anchors, words)
+    c = tc.coordinates(DA, 20)
+    # an anchor placed from its own row of the table lands on its own coordinates
+    assert np.allclose(tc.place(DA, c), c["X"], atol=1e-6)
+    # a known rotation is recovered from paired rows
+    Q0, _ = np.linalg.qr(np.random.default_rng(1).standard_normal((20, 20)))
+    assert np.allclose(tc.rotation(c["X"], c["X"] @ Q0), Q0, atol=1e-8)
+    assert tc.cloud_distance(c["X"], c["X"] @ Q0, Q0) < 1e-6 < tc.cloud_distance(c["X"], c["X"] @ Q0, np.eye(20))
+    # one model on both sides, the rotation that changes nothing: every word is itself
+    S = tc.scores(MA, MA, c, c, np.eye(20))
+    assert (S.argmax(1) == np.arange(len(words))).all()
+    # the implied pairing of a cloud with itself is the identity
+    assert (tc.pairing(c, c, np.eye(20)) == np.arange(100)).all()
+
+
+def test_cloud_fit_carries_words_between_two_made_up_models_with_no_shared_anchor():
+    sys.path.insert(0, str(TV1))
+    import run_landmarks as rl
+    import telepathy_cloud as tc
+    Ra, Rb = _cloud_world()
+    a_idx, b_idx, words = np.arange(0, 100), np.arange(100, 200), np.arange(200, 240)
+    assert not np.isin(a_idx, b_idx).any()
+    DA, MA = rl.profiles_split(Ra, a_idx, words)
+    DB, MB = rl.profiles_split(Rb, b_idx, words)
+    fit = tc.align(DA, DB, [3])
+    S = tc.scores(MA, MB, fit["ca"], fit["cb"], fit["Q"])
+    hit = float((S.argmax(1) == np.arange(len(words))).mean())
+    Qr, _ = np.linalg.qr(np.random.default_rng(2).standard_normal((fit["dim"], fit["dim"])))
+    rnd = float((tc.scores(MA, MB, fit["ca"], fit["cb"], Qr).argmax(1) == np.arange(len(words))).mean())
+    assert hit >= 0.25 and rnd <= 0.2 and fit["n_candidates"] == 100      # ten times chance (1 in 40)
+    # the same seed gives the same handshake on both sides
+    again = tc.align(DA, DB, [3])
+    assert np.array_equal(fit["Q"], again["Q"])
+
+
+def test_cloud_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_cloud.json"
+    if not receipt.exists():
+        pytest.skip("the cloud-fit study's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_CLOUD.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    res = rec["result"]
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_CLOUD)
+    assert max(r["n_shared"] for r in res["rows"]) == 0
+    for arena, n_rows, n_cand, n_old in (("A", 48, 70, 48), ("F", 200, 288, 40)):
+        X = [r for r in res["rows"] if r["arena"] == arena and r["xfam"]]
+        assert len(X) == n_rows == res[arena]["n_rows"] and res[arena]["n_candidates"] == n_cand
+        assert res[arena]["top1"] == pytest.approx(np.mean([r["top1"] for r in X]), abs=1e-5)
+        assert res[arena]["top1_min"] == pytest.approx(min(r["top1"] for r in X), abs=1e-9)
+        O = [r for r in X if r.get("old_search_top1") is not None]
+        assert len(O) == n_old == res[arena]["old_search"]["n_rows"]
+        gain = np.mean([r["top1"] for r in O]) - np.mean([r["old_search_top1"] for r in O])
+        assert res[arena]["gain_over_old_search"] == pytest.approx(gain, abs=1e-5)
+
+
+def test_cloud_write_up_states_the_receipts_figures_and_the_failure():
+    receipt, checks = TV1 / "receipt_cloud.json", TV1 / "checks_after_cloud.json"
+    if not (receipt.exists() and checks.exists()):
+        pytest.skip("the cloud-fit study's sealed run has not been committed yet")
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    res, chk = rec["result"], json.loads(checks.read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_cloud_2026_12_22.md").read_text(encoding="utf-8")
+    assert rec["verdict"] in text and rec["gates"]["G_fresh"] is False and "**false**" in text
+    A, F = res["A"], res["F"]
+    said = {"0.6887": A["top1"], "0.3039": A["old_search"]["old_top1"], "0.3848": A["gain_over_old_search"],
+            "0.0714": F["top1"], "0.871": A["sighted_rotation_top1"], "0.439": F["sighted_rotation_top1"],
+            "0.058": F["old_search"]["old_top1"], "0.073": F["old_search"]["new_top1_same_rows"],
+            "0.969": A["same_model"]["top1"], "0.204": F["same_model"]["top1"]}
+    for shown, value in said.items():
+        assert shown in text and float(shown) == pytest.approx(value, abs=0.5 * 10 ** -len(shown.split(".")[1]) + 1e-9)
+    XA = [r for r in res["rows"] if r["arena"] == "A" and r["xfam"]]
+    XF = [r for r in res["rows"] if r["arena"] == "F" and r["xfam"]]
+    assert "48 of 48" in text and A["rows_at_or_above_ten_times_chance"] == 48
+    assert "25 of 48" in text and A["old_search"]["old_rows_at_or_above_ten_times_chance"] == 25
+    assert "3 of 200" in text and sum(r["top1"] >= 0.25 for r in XF) == 3
+    assert "79 of 200" in text and sum(r["top1"] < 10 / 288 for r in XF) == 79
+    assert "higher in 21 and lower in 16" in text and F["old_search"]["rows_where_new_is_higher"] == 21 \
+        and F["old_search"]["rows_where_new_is_lower"] == 16
+    assert "Six of the 48 rows are under 0.5" in text and sum(r["top1"] < 0.5 for r in XA) == 6
+    assert chk["rerun"]["largest_difference"] == 0.0 and chk["fresh"]["at_or_over_0.25"] == 3
