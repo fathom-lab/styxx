@@ -1,6 +1,6 @@
 # telepathy v1
 
-Six studies of the lab's June "telepathy" protocol (`../PREREG_telepathy_v0_2026_06_10.md`): a new word is
+Seven studies of the lab's June "telepathy" protocol (`../PREREG_telepathy_v0_2026_06_10.md`): a new word is
 sent from one language model to another as its 96 distances to the sender's anchor words, through a
 dictionary found without labels.
 
@@ -26,6 +26,8 @@ dictionary found without labels.
 | `extract_reps_clean.py` | the locked extractor for that plan; needs torch, transformers and the ten models; never run against a model by its author; on the run machine, run on gpt2 alone as a check and then once on all ten for the receipt below |
 | `reps_clean.npz`, `extract_meta.json`, `receipt_clean_reps.json`, `RESULT_telepathy_v1_clean_reps_2026_12_21.md` | that run: the clean arrays, the extraction record, the receipt and what it says (added after the seal) |
 | `checks_after_clean_run.py`, `checks_after_clean_run.json` | checks made after that run, outside its plan: the differences from June's arrays, the two array files against each other, the hashes, and the two gate readings by another route (June's own code for the dictionary and top-1) |
+| `PREREG_telepathy_v1_clean_searches_2026_12_21.md` | a seventh sealed plan, written after the clean re-extraction ran: do the told search, the told-nothing search, the vote, its certificate and the impostor reading hold on the clean arrays |
+| `run_clean_searches.py`, `receipt_clean_searches.json`, `RESULT_telepathy_v1_clean_searches_2026_12_21.md` | its runner (the locked job functions and seeds of the June-array runs, numpy only), the run and what it says: all six gates passed |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study
@@ -39,6 +41,14 @@ python -m pytest tests/test_telepathy_v1.py -q
 
 `run.py` refuses to overwrite `receipt.json`; give it another path. The draws are seeded, so a rerun under the
 same numpy should print the same receipt apart from its timing.
+
+## re-running the searches and the vote on the clean arrays
+
+No model and no download. About 15 minutes on 4 CPU cores:
+
+```
+python papers/mind-instrument/telepathy-v1/run_clean_searches.py --out /tmp/receipt_clean_searches_again.json
+```
 
 ## running the second study
 
