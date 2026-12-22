@@ -41,6 +41,8 @@ dictionary found without labels.
 | `PREREG_telepathy_v1_interpreter_2026_12_22.md` | a tenth sealed plan, the interpreter: sender and receiver share no anchor word and never meet; a third model that holds both lists stands between them, with or without holding the word that is sent |
 | `run_interpreter.py`, `receipt_interpreter.json`, `RESULT_telepathy_v1_interpreter_2026_12_22.md` | its runner (locked, numpy only, committed arrays), the run and what it says: five gates of six. Through a blind interpreter of a third family a word crosses for every pair, 0.671 on the August bank and 0.307 on June's words; on June's words an interpreter that holds the word carries more |
 | `made_up_interpreter.py`, `made_up_interpreter.txt` | made-up data before the seal: how the blind interpreter was chosen (rebuild a point in its own space, against forwarding likeness scores) |
+| `PREREG_telepathy_v1_nolist_2026_12_22.md` | an eleventh sealed plan, no agreed candidate list: the receiver names a word from everything it holds (288 words on the fresh arrays, 266 on the bank), has to tell a word it holds from one it lacks, is read for the gist of a word it lacks, and is taught words by one model and tested on them by another |
+| `run_nolist.py` | its runner (locked, numpy only, committed arrays; the fresh arrays' anchors are paired by the forward run's committed dictionaries) |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study
