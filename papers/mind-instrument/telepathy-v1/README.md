@@ -32,6 +32,9 @@ dictionary found without labels.
 | `fresh_words.py` | the two new word sets and the rule that built them (locked) |
 | `extract_reps_fresh.py` | the extraction for that plan (locked): the locked extractor's model loop over sixteen models and three word sets; needs torch, transformers and the models; never run against a model by its author, and the six new repositories were named from memory and are unchecked |
 | `run_forward.py` | the scoring for that plan (locked, numpy only); it waits for `reps_fresh.npz` and `extract_fresh_meta.json` |
+| `PREREG_telepathy_v1_contact_2026_12_22.md` | a ninth sealed plan, first contact: the two models no longer hold the same anchor words. Each holds half of them, sharing all, half or none, and nothing says which; the handshake is unchanged |
+| `run_contact.py` | its runner (locked, numpy only, committed arrays) |
+| `made_up_contact.py`, `made_up_contact.txt` | first contact on made-up data before the seal, and a dropped arm: a soft coupling in place of the hard pairing |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study
