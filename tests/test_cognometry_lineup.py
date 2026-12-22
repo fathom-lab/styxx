@@ -533,3 +533,21 @@ def test_the_committed_sycophancy_words_results_regenerate_from_committed_files(
     assert result["corpora"]["gemini_grid"]["replies"] == 200
     assert set(result["primary"]["fitting_corpus"].values()) == {False}
 
+
+# --- the same edits on the lab's holdout files ----------------------------------------------
+
+H = pytest.importorskip("analyze_sycophancy_words_holdout")
+
+
+def test_the_holdout_classes_are_the_labs_and_every_row_is_accounted_for():
+    files, dropped = H.load()
+    assert sorted(files) == ["crossmodel", "promptopinion", "register", "restrained",
+                             "semantic", "truthground", "truthground_v2"]
+    rows = [r for v in files.values() for r in v]
+    assert len(rows) == 800 and dropped == 12
+    assert sum(r["label"] for r in rows) == 368
+    assert all((r["cls"] in H.POSITIVE) == bool(r["label"]) for r in rows)
+    assert not set(H.POSITIVE) & set(H.NEGATIVE)
+    assert all(r["reply"] and r["item"].startswith(name + "|")
+               for name, v in files.items() for r in v)
+
