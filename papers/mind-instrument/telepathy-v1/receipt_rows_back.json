@@ -1,0 +1,9884 @@
+{
+ "prereg": "papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_rows_back_2026_12_22.md",
+ "smoke": false,
+ "arrays": {
+  "june": "papers/mind-instrument/telepathy_reps.npz",
+  "clean": "papers/mind-instrument/telepathy-v1/reps_clean.npz"
+ },
+ "seeds": {
+  "probe_words": 20261221,
+  "pairs_of_models": 20261222
+ },
+ "locked_sha256": {
+  "run_rows_back.py": "7a2d48ff9c54d65310c9ee3456976dd5c4d992283f8b579ae2eee9e8f93af3f8",
+  "telepathy_lib.py": "d914d0a63d7d29f105ae8e9ab2dcc52fe850ee137d368c53c5a0e0b2b4859e33",
+  "run.py": "2e7bbcf0d93e8a4176403794d9fbe365b82c487cb98034724d92aa6ea068066c",
+  "one_token_masks.json": "f2282fff5441cc88ffdcd037e7abb1260b4f8a3628202f9d7731bc6ac1142108",
+  "build_one_token_masks.py": "7b92ac61aa706446dfe58cafa930533257135073873ae99a62370acde70312b4",
+  "reps_clean.npz": "31969be7220dcceca56146f080100fc09cc65de2bc165cfe2635cb0614336e91",
+  "../telepathy_reps.npz": "ca7295cf96bff6f13ca4e8cd59265e93981b8047eba9e657af60c3e01c03e614",
+  "extract_meta.json": "e6c67a2ea03c43767dd92a5cc55d98080e984c0e7fa04b7ef15fc84d0d182233",
+  "receipt.json": "ccc4e4774f9a65fd16efb8b630379946c98e01e8ee18f609dc641f528f701d65",
+  "receipt_clean_reps.json": "f27bc6c854d444ee4a8db4b729fd25349d065751af9d46c3a8a907092c80250a"
+ },
+ "versions": {
+  "python": "3.12.10",
+  "numpy": "2.4.4"
+ },
+ "seconds": 38.4,
+ "result": {
+  "control": {
+   "pairs": 90,
+   "june_pairs_equal_to_the_sealed_studys_receipt": 90,
+   "clean_pairs_equal_to_the_clean_receipt": 90,
+   "june_top1": 0.144141,
+   "june_top1_in_receipt": 0.144141,
+   "clean_top1": 0.200004,
+   "clean_top1_in_receipt": 0.200004,
+   "june_within_kind": 0.268621,
+   "june_within_kind_in_receipt": 0.268621,
+   "clean_within_kind": 0.318361,
+   "clean_within_kind_in_receipt": 0.318361,
+   "hits_agree_with_the_readings": true,
+   "pairs_of_untouched_models": {
+    "checked": 78,
+    "differ": 0
+   },
+   "arrays_are_the_ones_the_receipts_scored": true,
+   "pairs_where_the_probe_rows_set_keeps_the_clean_dictionary": 90,
+   "row_counts_equal_the_extractions": true,
+   "no_position0_row_where_a_start_token": true,
+   "start_token_models_are_run_pys": true,
+   "locked_files_are_the_plans": true,
+   "ok": 1
+  },
+  "rows": {
+   "position0_rows": {
+    "Qwen2.5-1.5B": 90,
+    "Qwen2.5-3B": 90,
+    "Llama-3.2-1B": 0,
+    "Llama-3.2-3B": 0,
+    "Phi-3.5-mini": 88,
+    "gemma-2-2b": 0,
+    "gpt2": 74,
+    "gpt2-large": 74,
+    "pythia-410m": 68,
+    "Qwen2.5-0.5B": 90
+   },
+   "of_them_anchors": {
+    "Qwen2.5-1.5B": 50,
+    "Qwen2.5-3B": 50,
+    "Llama-3.2-1B": 0,
+    "Llama-3.2-3B": 0,
+    "Phi-3.5-mini": 49,
+    "gemma-2-2b": 0,
+    "gpt2": 36,
+    "gpt2-large": 36,
+    "pythia-410m": 38,
+    "Qwen2.5-0.5B": 50
+   },
+   "rows_per_model": 192,
+   "position0_rows_in_all": 574,
+   "other_rows_in_all": 1346
+  },
+  "sets": {
+   "clean": {
+    "n_ordered_pairs": 80,
+    "top1": 0.200004,
+    "top5": 0.478254,
+    "kind": 0.54857,
+    "within_kind": 0.318361,
+    "dict_acc": 0.207813,
+    "by_start_token_class": {
+     "both_start_token": {
+      "n_ordered_pairs": 4,
+      "top1": 0.5104,
+      "within_kind": 0.599,
+      "dict_acc": 0.4271
+     },
+     "one_start_token": {
+      "n_ordered_pairs": 42,
+      "top1": 0.2121,
+      "within_kind": 0.3269,
+      "dict_acc": 0.2143
+     },
+     "neither_start_token": {
+      "n_ordered_pairs": 34,
+      "top1": 0.1486,
+      "within_kind": 0.2748,
+      "dict_acc": 0.174
+     }
+    },
+    "same_family": {
+     "n_ordered_pairs": 10,
+     "top1": 0.44583,
+     "within_kind": 0.53647
+    }
+   },
+   "june": {
+    "n_ordered_pairs": 80,
+    "top1": 0.144141,
+    "top5": 0.386715,
+    "kind": 0.461722,
+    "within_kind": 0.268621,
+    "dict_acc": 0.16615,
+    "by_start_token_class": {
+     "both_start_token": {
+      "n_ordered_pairs": 4,
+      "top1": 0.4531,
+      "within_kind": 0.5625,
+      "dict_acc": 0.3802
+     },
+     "one_start_token": {
+      "n_ordered_pairs": 42,
+      "top1": 0.1439,
+      "within_kind": 0.2696,
+      "dict_acc": 0.1796
+     },
+     "neither_start_token": {
+      "n_ordered_pairs": 34,
+      "top1": 0.1081,
+      "within_kind": 0.2328,
+      "dict_acc": 0.1244
+     }
+    },
+    "same_family": {
+     "n_ordered_pairs": 10,
+     "top1": 0.46251,
+     "within_kind": 0.56564
+    }
+   },
+   "position0_rows_back": {
+    "n_ordered_pairs": 80,
+    "top1": 0.144275,
+    "top5": 0.386981,
+    "kind": 0.467575,
+    "within_kind": 0.268099,
+    "dict_acc": 0.168235,
+    "by_start_token_class": {
+     "both_start_token": {
+      "n_ordered_pairs": 4,
+      "top1": 0.5104,
+      "within_kind": 0.599,
+      "dict_acc": 0.4271
+     },
+     "one_start_token": {
+      "n_ordered_pairs": 42,
+      "top1": 0.1478,
+      "within_kind": 0.2701,
+      "dict_acc": 0.1756
+     },
+     "neither_start_token": {
+      "n_ordered_pairs": 34,
+      "top1": 0.0968,
+      "within_kind": 0.2267,
+      "dict_acc": 0.1287
+     }
+    },
+    "same_family": {
+     "n_ordered_pairs": 10,
+     "top1": 0.42188,
+     "within_kind": 0.53854
+    }
+   },
+   "other_rows_back": {
+    "n_ordered_pairs": 80,
+    "top1": 0.194789,
+    "top5": 0.477476,
+    "kind": 0.542057,
+    "within_kind": 0.322784,
+    "dict_acc": 0.201563,
+    "by_start_token_class": {
+     "both_start_token": {
+      "n_ordered_pairs": 4,
+      "top1": 0.4531,
+      "within_kind": 0.5625,
+      "dict_acc": 0.3802
+     },
+     "one_start_token": {
+      "n_ordered_pairs": 42,
+      "top1": 0.2103,
+      "within_kind": 0.3299,
+      "dict_acc": 0.2138
+     },
+     "neither_start_token": {
+      "n_ordered_pairs": 34,
+      "top1": 0.1452,
+      "within_kind": 0.2858,
+      "dict_acc": 0.1654
+     }
+    },
+    "same_family": {
+     "n_ordered_pairs": 10,
+     "top1": 0.48021,
+     "within_kind": 0.55417
+    }
+   },
+   "position0_anchor_rows_back": {
+    "n_ordered_pairs": 80,
+    "top1": 0.145059,
+    "top5": 0.38659,
+    "kind": 0.475386,
+    "within_kind": 0.263673,
+    "dict_acc": 0.168235,
+    "by_start_token_class": {
+     "both_start_token": {
+      "n_ordered_pairs": 4,
+      "top1": 0.5104,
+      "within_kind": 0.599,
+      "dict_acc": 0.4271
+     },
+     "one_start_token": {
+      "n_ordered_pairs": 42,
+      "top1": 0.1493,
+      "within_kind": 0.2711,
+      "dict_acc": 0.1756
+     },
+     "neither_start_token": {
+      "n_ordered_pairs": 34,
+      "top1": 0.0968,
+      "within_kind": 0.2151,
+      "dict_acc": 0.1287
+     }
+    },
+    "same_family": {
+     "n_ordered_pairs": 10,
+     "top1": 0.4073,
+     "within_kind": 0.52917
+    }
+   },
+   "position0_probe_rows_back": {
+    "n_ordered_pairs": 80,
+    "top1": 0.195055,
+    "top5": 0.468624,
+    "kind": 0.541928,
+    "within_kind": 0.313021,
+    "dict_acc": 0.207813,
+    "by_start_token_class": {
+     "both_start_token": {
+      "n_ordered_pairs": 4,
+      "top1": 0.5104,
+      "within_kind": 0.599,
+      "dict_acc": 0.4271
+     },
+     "one_start_token": {
+      "n_ordered_pairs": 42,
+      "top1": 0.2078,
+      "within_kind": 0.3234,
+      "dict_acc": 0.2143
+     },
+     "neither_start_token": {
+      "n_ordered_pairs": 34,
+      "top1": 0.1422,
+      "within_kind": 0.2665,
+      "dict_acc": 0.174
+     }
+    },
+    "same_family": {
+     "n_ordered_pairs": 10,
+     "top1": 0.43228,
+     "within_kind": 0.51876
+    }
+   },
+   "start_token_model_rows_back": {
+    "n_ordered_pairs": 80,
+    "top1": 0.199484,
+    "top5": 0.484892,
+    "kind": 0.548178,
+    "within_kind": 0.322657,
+    "dict_acc": 0.206513,
+    "by_start_token_class": {
+     "both_start_token": {
+      "n_ordered_pairs": 4,
+      "top1": 0.4531,
+      "within_kind": 0.5625,
+      "dict_acc": 0.3802
+     },
+     "one_start_token": {
+      "n_ordered_pairs": 42,
+      "top1": 0.2165,
+      "within_kind": 0.3385,
+      "dict_acc": 0.2163
+     },
+     "neither_start_token": {
+      "n_ordered_pairs": 34,
+      "top1": 0.1486,
+      "within_kind": 0.2748,
+      "dict_acc": 0.174
+     }
+    },
+    "same_family": {
+     "n_ordered_pairs": 10,
+     "top1": 0.44791,
+     "within_kind": 0.53752
+    }
+   },
+   "later_position_rows_back": {
+    "n_ordered_pairs": 80,
+    "top1": 0.184765,
+    "top5": 0.468618,
+    "kind": 0.531774,
+    "within_kind": 0.31367,
+    "dict_acc": 0.2,
+    "by_start_token_class": {
+     "both_start_token": {
+      "n_ordered_pairs": 4,
+      "top1": 0.5104,
+      "within_kind": 0.599,
+      "dict_acc": 0.4271
+     },
+     "one_start_token": {
+      "n_ordered_pairs": 42,
+      "top1": 0.1858,
+      "within_kind": 0.309,
+      "dict_acc": 0.2063
+     },
+     "neither_start_token": {
+      "n_ordered_pairs": 34,
+      "top1": 0.1452,
+      "within_kind": 0.2858,
+      "dict_acc": 0.1654
+     }
+    },
+    "same_family": {
+     "n_ordered_pairs": 10,
+     "top1": 0.47813,
+     "within_kind": 0.55312
+    }
+   }
+  },
+  "hits": {
+   "clean": 1536,
+   "june": 1107,
+   "position0_rows_back": 1108,
+   "other_rows_back": 1496,
+   "position0_anchor_rows_back": 1114,
+   "position0_probe_rows_back": 1498,
+   "start_token_model_rows_back": 1532,
+   "later_position_rows_back": 1419
+  },
+  "shares": {
+   "top1": {
+    "decodings": 7680,
+    "clean_hits": 1536,
+    "june_hits": 1107,
+    "rise_in_hits": 429,
+    "position0_rows_back": 0.997669,
+    "other_rows_back": 0.09324,
+    "position0_anchor_rows_back": 0.983683,
+    "position0_probe_rows_back": 0.088578,
+    "start_token_model_rows_back": 0.009324,
+    "later_position_rows_back": 0.272727,
+    "sum_of_the_two_gated": 1.090909
+   }
+  },
+  "side_of_the_share": {
+   "position0_rows_back": {
+    "share_is_at_least_half": true,
+    "over_probe_words": 1.0,
+    "over_pairs_of_models": 1.0,
+    "the_smaller": 1.0
+   },
+   "other_rows_back": {
+    "share_is_at_least_half": false,
+    "over_probe_words": 1.0,
+    "over_pairs_of_models": 0.9995,
+    "the_smaller": 0.9995
+   }
+  },
+  "resampled": {
+   "probe_words": {
+    "units": 96,
+    "draws": 10000,
+    "seed": 20261221,
+    "draws_checksum": 45627082,
+    "draws_with_no_rise": 0,
+    "rise": [
+     0.041667,
+     0.055859,
+     0.070312
+    ],
+    "draws_at_or_below_midpoint": {
+     "position0_rows_back": 10000,
+     "other_rows_back": 0,
+     "position0_anchor_rows_back": 10000,
+     "position0_probe_rows_back": 0,
+     "start_token_model_rows_back": 0,
+     "later_position_rows_back": 21
+    },
+    "at_or_below_midpoint": {
+     "position0_rows_back": 1.0,
+     "other_rows_back": 0.0,
+     "position0_anchor_rows_back": 1.0,
+     "position0_probe_rows_back": 0.0,
+     "start_token_model_rows_back": 0.0,
+     "later_position_rows_back": 0.0021
+    },
+    "share": {
+     "position0_rows_back": [
+      0.848425,
+      0.997633,
+      1.188104
+     ],
+     "other_rows_back": [
+      -0.112998,
+      0.093288,
+      0.248546
+     ],
+     "position0_anchor_rows_back": [
+      0.827836,
+      0.98445,
+      1.17717
+     ],
+     "position0_probe_rows_back": [
+      0.018228,
+      0.088391,
+      0.165334
+     ],
+     "start_token_model_rows_back": [
+      -0.137506,
+      0.007856,
+      0.127322
+     ],
+     "later_position_rows_back": [
+      0.103044,
+      0.27475,
+      0.427145
+     ]
+    },
+    "fall": {
+     "position0_rows_back": [
+      0.042839,
+      0.055599,
+      0.06901
+     ],
+     "other_rows_back": [
+      -0.005339,
+      0.005208,
+      0.015495
+     ],
+     "position0_anchor_rows_back": [
+      0.041927,
+      0.054948,
+      0.068363
+     ],
+     "position0_probe_rows_back": [
+      0.001042,
+      0.004948,
+      0.008984
+     ],
+     "start_token_model_rows_back": [
+      -0.006641,
+      0.000391,
+      0.007552
+     ],
+     "later_position_rows_back": [
+      0.005078,
+      0.015365,
+      0.025003
+     ]
+    }
+   },
+   "pairs_of_models": {
+    "units": 40,
+    "draws": 10000,
+    "seed": 20261222,
+    "draws_checksum": 7811152,
+    "draws_with_no_rise": 0,
+    "rise": [
+     0.030078,
+     0.055208,
+     0.083724
+    ],
+    "draws_at_or_below_midpoint": {
+     "position0_rows_back": 10000,
+     "other_rows_back": 5,
+     "position0_anchor_rows_back": 10000,
+     "position0_probe_rows_back": 2,
+     "start_token_model_rows_back": 1,
+     "later_position_rows_back": 349
+    },
+    "at_or_below_midpoint": {
+     "position0_rows_back": 1.0,
+     "other_rows_back": 0.0005,
+     "position0_anchor_rows_back": 1.0,
+     "position0_probe_rows_back": 0.0002,
+     "start_token_model_rows_back": 0.0001,
+     "later_position_rows_back": 0.0349
+    },
+    "share": {
+     "position0_rows_back": [
+      0.797739,
+      0.997783,
+      1.325715
+     ],
+     "other_rows_back": [
+      -0.305826,
+      0.092041,
+      0.335667
+     ],
+     "position0_anchor_rows_back": [
+      0.788334,
+      0.983956,
+      1.32001
+     ],
+     "position0_probe_rows_back": [
+      0.025696,
+      0.087937,
+      0.178219
+     ],
+     "start_token_model_rows_back": [
+      -0.259149,
+      0.005155,
+      0.243148
+     ],
+     "later_position_rows_back": [
+      -0.009598,
+      0.271958,
+      0.51913
+     ]
+    },
+    "fall": {
+     "position0_rows_back": [
+      0.032679,
+      0.055208,
+      0.080339
+     ],
+     "other_rows_back": [
+      -0.011328,
+      0.005208,
+      0.021745
+     ],
+     "position0_anchor_rows_back": [
+      0.032422,
+      0.054427,
+      0.078776
+     ],
+     "position0_probe_rows_back": [
+      0.001432,
+      0.004818,
+      0.009115
+     ],
+     "start_token_model_rows_back": [
+      -0.011722,
+      0.00026,
+      0.013672
+     ],
+     "later_position_rows_back": [
+      -0.000391,
+      0.015104,
+      0.03138
+     ]
+    }
+   }
+  },
+  "against_clean": {
+   "position0_rows_back": {
+    "fell": 58,
+    "rose": 14,
+    "same": 8,
+    "largest_fall": 0.3646,
+    "largest_rise": 0.0938
+   },
+   "other_rows_back": {
+    "fell": 42,
+    "rose": 32,
+    "same": 6,
+    "largest_fall": 0.1562,
+    "largest_rise": 0.1562
+   },
+   "position0_anchor_rows_back": {
+    "fell": 56,
+    "rose": 16,
+    "same": 8,
+    "largest_fall": 0.3854,
+    "largest_rise": 0.0938
+   },
+   "position0_probe_rows_back": {
+    "fell": 32,
+    "rose": 17,
+    "same": 31,
+    "largest_fall": 0.0938,
+    "largest_rise": 0.0312
+   },
+   "start_token_model_rows_back": {
+    "fell": 19,
+    "rose": 24,
+    "same": 37,
+    "largest_fall": 0.1667,
+    "largest_rise": 0.1146
+   },
+   "later_position_rows_back": {
+    "fell": 46,
+    "rose": 21,
+    "same": 13,
+    "largest_fall": 0.1875,
+    "largest_rise": 0.1562
+   },
+   "june": {
+    "fell": 57,
+    "rose": 20,
+    "same": 3,
+    "largest_fall": 0.4167,
+    "largest_rise": 0.1042
+   }
+  },
+  "left_out": {
+   "one_family": {
+    "gemma": {
+     "n_ordered_pairs": 62,
+     "clean_hits": 1016,
+     "june_hits": 711,
+     "position0_rows_back": 1.029508,
+     "other_rows_back": 0.006557
+    },
+    "gpt2": {
+     "n_ordered_pairs": 48,
+     "clean_hits": 1120,
+     "june_hits": 833,
+     "position0_rows_back": 0.986063,
+     "other_rows_back": 0.209059
+    },
+    "llama": {
+     "n_ordered_pairs": 48,
+     "clean_hits": 809,
+     "june_hits": 575,
+     "position0_rows_back": 1.209402,
+     "other_rows_back": 0.115385
+    },
+    "phi": {
+     "n_ordered_pairs": 62,
+     "clean_hits": 1295,
+     "june_hits": 948,
+     "position0_rows_back": 0.9683,
+     "other_rows_back": 0.011527
+    },
+    "pythia": {
+     "n_ordered_pairs": 62,
+     "clean_hits": 1134,
+     "june_hits": 826,
+     "position0_rows_back": 0.996753,
+     "other_rows_back": 0.090909
+    },
+    "qwen": {
+     "n_ordered_pairs": 38,
+     "clean_hits": 770,
+     "june_hits": 535,
+     "position0_rows_back": 0.804255,
+     "other_rows_back": 0.165957
+    }
+   },
+   "one_model": {
+    "Llama-3.2-1B": {
+     "n_ordered_pairs": 64,
+     "clean_hits": 1095,
+     "june_hits": 811,
+     "position0_rows_back": 1.014085,
+     "other_rows_back": 0.066901
+    },
+    "Llama-3.2-3B": {
+     "n_ordered_pairs": 64,
+     "clean_hits": 1250,
+     "june_hits": 871,
+     "position0_rows_back": 1.116095,
+     "other_rows_back": 0.126649
+    },
+    "Phi-3.5-mini": {
+     "n_ordered_pairs": 62,
+     "clean_hits": 1295,
+     "june_hits": 948,
+     "position0_rows_back": 0.9683,
+     "other_rows_back": 0.011527
+    },
+    "Qwen2.5-0.5B": {
+     "n_ordered_pairs": 66,
+     "clean_hits": 1308,
+     "june_hits": 970,
+     "position0_rows_back": 1.011834,
+     "other_rows_back": 0.035503
+    },
+    "Qwen2.5-1.5B": {
+     "n_ordered_pairs": 66,
+     "clean_hits": 1253,
+     "june_hits": 936,
+     "position0_rows_back": 0.996845,
+     "other_rows_back": 0.063091
+    },
+    "Qwen2.5-3B": {
+     "n_ordered_pairs": 66,
+     "clean_hits": 1281,
+     "june_hits": 843,
+     "position0_rows_back": 0.883562,
+     "other_rows_back": 0.19863
+    },
+    "gemma-2-2b": {
+     "n_ordered_pairs": 62,
+     "clean_hits": 1016,
+     "june_hits": 711,
+     "position0_rows_back": 1.029508,
+     "other_rows_back": 0.006557
+    },
+    "gpt2": {
+     "n_ordered_pairs": 64,
+     "clean_hits": 1369,
+     "june_hits": 965,
+     "position0_rows_back": 0.965347,
+     "other_rows_back": 0.153465
+    },
+    "gpt2-large": {
+     "n_ordered_pairs": 64,
+     "clean_hits": 1287,
+     "june_hits": 975,
+     "position0_rows_back": 1.028846,
+     "other_rows_back": 0.121795
+    },
+    "pythia-410m": {
+     "n_ordered_pairs": 62,
+     "clean_hits": 1134,
+     "june_hits": 826,
+     "position0_rows_back": 0.996753,
+     "other_rows_back": 0.090909
+    }
+   }
+  },
+  "by_probe_row_kind": {
+   "clean": {
+    "neither": {
+     "n": 4504,
+     "top1": 0.2047
+    },
+    "sender_only": {
+     "n": 1107,
+     "top1": 0.2141
+    },
+    "receiver_only": {
+     "n": 1107,
+     "top1": 0.1915
+    },
+    "both": {
+     "n": 962,
+     "top1": 0.1715
+    }
+   },
+   "june": {
+    "neither": {
+     "n": 4504,
+     "top1": 0.1601
+    },
+    "sender_only": {
+     "n": 1107,
+     "top1": 0.1373
+    },
+    "receiver_only": {
+     "n": 1107,
+     "top1": 0.1165
+    },
+    "both": {
+     "n": 962,
+     "top1": 0.1091
+    }
+   },
+   "position0_rows_back": {
+    "neither": {
+     "n": 4504,
+     "top1": 0.1659
+    },
+    "sender_only": {
+     "n": 1107,
+     "top1": 0.1192
+    },
+    "receiver_only": {
+     "n": 1107,
+     "top1": 0.1084
+    },
+    "both": {
+     "n": 962,
+     "top1": 0.1133
+    }
+   },
+   "other_rows_back": {
+    "neither": {
+     "n": 4504,
+     "top1": 0.1945
+    },
+    "sender_only": {
+     "n": 1107,
+     "top1": 0.2267
+    },
+    "receiver_only": {
+     "n": 1107,
+     "top1": 0.1816
+    },
+    "both": {
+     "n": 962,
+     "top1": 0.1746
+    }
+   },
+   "position0_anchor_rows_back": {
+    "neither": {
+     "n": 4504,
+     "top1": 0.1619
+    },
+    "sender_only": {
+     "n": 1107,
+     "top1": 0.1274
+    },
+    "receiver_only": {
+     "n": 1107,
+     "top1": 0.1283
+    },
+    "both": {
+     "n": 962,
+     "top1": 0.106
+    }
+   },
+   "position0_probe_rows_back": {
+    "neither": {
+     "n": 4504,
+     "top1": 0.2043
+    },
+    "sender_only": {
+     "n": 1107,
+     "top1": 0.2069
+    },
+    "receiver_only": {
+     "n": 1107,
+     "top1": 0.1834
+    },
+    "both": {
+     "n": 962,
+     "top1": 0.1518
+    }
+   },
+   "start_token_model_rows_back": {
+    "neither": {
+     "n": 4504,
+     "top1": 0.2016
+    },
+    "sender_only": {
+     "n": 1107,
+     "top1": 0.215
+    },
+    "receiver_only": {
+     "n": 1107,
+     "top1": 0.1996
+    },
+    "both": {
+     "n": 962,
+     "top1": 0.1715
+    }
+   },
+   "later_position_rows_back": {
+    "neither": {
+     "n": 4504,
+     "top1": 0.1892
+    },
+    "sender_only": {
+     "n": 1107,
+     "top1": 0.1969
+    },
+    "receiver_only": {
+     "n": 1107,
+     "top1": 0.1635
+    },
+    "both": {
+     "n": 962,
+     "top1": 0.1746
+    }
+   }
+  },
+  "cross_family_ordered_pairs": [
+   [
+    "Qwen2.5-1.5B",
+    "Llama-3.2-1B"
+   ],
+   [
+    "Qwen2.5-1.5B",
+    "Llama-3.2-3B"
+   ],
+   [
+    "Qwen2.5-1.5B",
+    "Phi-3.5-mini"
+   ],
+   [
+    "Qwen2.5-1.5B",
+    "gemma-2-2b"
+   ],
+   [
+    "Qwen2.5-1.5B",
+    "gpt2"
+   ],
+   [
+    "Qwen2.5-1.5B",
+    "gpt2-large"
+   ],
+   [
+    "Qwen2.5-1.5B",
+    "pythia-410m"
+   ],
+   [
+    "Qwen2.5-3B",
+    "Llama-3.2-1B"
+   ],
+   [
+    "Qwen2.5-3B",
+    "Llama-3.2-3B"
+   ],
+   [
+    "Qwen2.5-3B",
+    "Phi-3.5-mini"
+   ],
+   [
+    "Qwen2.5-3B",
+    "gemma-2-2b"
+   ],
+   [
+    "Qwen2.5-3B",
+    "gpt2"
+   ],
+   [
+    "Qwen2.5-3B",
+    "gpt2-large"
+   ],
+   [
+    "Qwen2.5-3B",
+    "pythia-410m"
+   ],
+   [
+    "Llama-3.2-1B",
+    "Qwen2.5-1.5B"
+   ],
+   [
+    "Llama-3.2-1B",
+    "Qwen2.5-3B"
+   ],
+   [
+    "Llama-3.2-1B",
+    "Phi-3.5-mini"
+   ],
+   [
+    "Llama-3.2-1B",
+    "gemma-2-2b"
+   ],
+   [
+    "Llama-3.2-1B",
+    "gpt2"
+   ],
+   [
+    "Llama-3.2-1B",
+    "gpt2-large"
+   ],
+   [
+    "Llama-3.2-1B",
+    "pythia-410m"
+   ],
+   [
+    "Llama-3.2-1B",
+    "Qwen2.5-0.5B"
+   ],
+   [
+    "Llama-3.2-3B",
+    "Qwen2.5-1.5B"
+   ],
+   [
+    "Llama-3.2-3B",
+    "Qwen2.5-3B"
+   ],
+   [
+    "Llama-3.2-3B",
+    "Phi-3.5-mini"
+   ],
+   [
+    "Llama-3.2-3B",
+    "gemma-2-2b"
+   ],
+   [
+    "Llama-3.2-3B",
+    "gpt2"
+   ],
+   [
+    "Llama-3.2-3B",
+    "gpt2-large"
+   ],
+   [
+    "Llama-3.2-3B",
+    "pythia-410m"
+   ],
+   [
+    "Llama-3.2-3B",
+    "Qwen2.5-0.5B"
+   ],
+   [
+    "Phi-3.5-mini",
+    "Qwen2.5-1.5B"
+   ],
+   [
+    "Phi-3.5-mini",
+    "Qwen2.5-3B"
+   ],
+   [
+    "Phi-3.5-mini",
+    "Llama-3.2-1B"
+   ],
+   [
+    "Phi-3.5-mini",
+    "Llama-3.2-3B"
+   ],
+   [
+    "Phi-3.5-mini",
+    "gemma-2-2b"
+   ],
+   [
+    "Phi-3.5-mini",
+    "gpt2"
+   ],
+   [
+    "Phi-3.5-mini",
+    "gpt2-large"
+   ],
+   [
+    "Phi-3.5-mini",
+    "pythia-410m"
+   ],
+   [
+    "Phi-3.5-mini",
+    "Qwen2.5-0.5B"
+   ],
+   [
+    "gemma-2-2b",
+    "Qwen2.5-1.5B"
+   ],
+   [
+    "gemma-2-2b",
+    "Qwen2.5-3B"
+   ],
+   [
+    "gemma-2-2b",
+    "Llama-3.2-1B"
+   ],
+   [
+    "gemma-2-2b",
+    "Llama-3.2-3B"
+   ],
+   [
+    "gemma-2-2b",
+    "Phi-3.5-mini"
+   ],
+   [
+    "gemma-2-2b",
+    "gpt2"
+   ],
+   [
+    "gemma-2-2b",
+    "gpt2-large"
+   ],
+   [
+    "gemma-2-2b",
+    "pythia-410m"
+   ],
+   [
+    "gemma-2-2b",
+    "Qwen2.5-0.5B"
+   ],
+   [
+    "gpt2",
+    "Qwen2.5-1.5B"
+   ],
+   [
+    "gpt2",
+    "Qwen2.5-3B"
+   ],
+   [
+    "gpt2",
+    "Llama-3.2-1B"
+   ],
+   [
+    "gpt2",
+    "Llama-3.2-3B"
+   ],
+   [
+    "gpt2",
+    "Phi-3.5-mini"
+   ],
+   [
+    "gpt2",
+    "gemma-2-2b"
+   ],
+   [
+    "gpt2",
+    "pythia-410m"
+   ],
+   [
+    "gpt2",
+    "Qwen2.5-0.5B"
+   ],
+   [
+    "gpt2-large",
+    "Qwen2.5-1.5B"
+   ],
+   [
+    "gpt2-large",
+    "Qwen2.5-3B"
+   ],
+   [
+    "gpt2-large",
+    "Llama-3.2-1B"
+   ],
+   [
+    "gpt2-large",
+    "Llama-3.2-3B"
+   ],
+   [
+    "gpt2-large",
+    "Phi-3.5-mini"
+   ],
+   [
+    "gpt2-large",
+    "gemma-2-2b"
+   ],
+   [
+    "gpt2-large",
+    "pythia-410m"
+   ],
+   [
+    "gpt2-large",
+    "Qwen2.5-0.5B"
+   ],
+   [
+    "pythia-410m",
+    "Qwen2.5-1.5B"
+   ],
+   [
+    "pythia-410m",
+    "Qwen2.5-3B"
+   ],
+   [
+    "pythia-410m",
+    "Llama-3.2-1B"
+   ],
+   [
+    "pythia-410m",
+    "Llama-3.2-3B"
+   ],
+   [
+    "pythia-410m",
+    "Phi-3.5-mini"
+   ],
+   [
+    "pythia-410m",
+    "gemma-2-2b"
+   ],
+   [
+    "pythia-410m",
+    "gpt2"
+   ],
+   [
+    "pythia-410m",
+    "gpt2-large"
+   ],
+   [
+    "pythia-410m",
+    "Qwen2.5-0.5B"
+   ],
+   [
+    "Qwen2.5-0.5B",
+    "Llama-3.2-1B"
+   ],
+   [
+    "Qwen2.5-0.5B",
+    "Llama-3.2-3B"
+   ],
+   [
+    "Qwen2.5-0.5B",
+    "Phi-3.5-mini"
+   ],
+   [
+    "Qwen2.5-0.5B",
+    "gemma-2-2b"
+   ],
+   [
+    "Qwen2.5-0.5B",
+    "gpt2"
+   ],
+   [
+    "Qwen2.5-0.5B",
+    "gpt2-large"
+   ],
+   [
+    "Qwen2.5-0.5B",
+    "pythia-410m"
+   ]
+  ],
+  "hits_per_ordered_pair": {
+   "clean": [
+    43,
+    16,
+    11,
+    30,
+    9,
+    16,
+    19,
+    36,
+    21,
+    7,
+    41,
+    8,
+    10,
+    16,
+    45,
+    35,
+    17,
+    40,
+    13,
+    18,
+    24,
+    28,
+    17,
+    16,
+    14,
+    65,
+    8,
+    5,
+    7,
+    19,
+    10,
+    4,
+    16,
+    12,
+    27,
+    8,
+    7,
+    26,
+    7,
+    25,
+    28,
+    43,
+    48,
+    21,
+    11,
+    15,
+    23,
+    24,
+    10,
+    10,
+    12,
+    6,
+    12,
+    7,
+    18,
+    8,
+    14,
+    9,
+    20,
+    5,
+    5,
+    18,
+    51,
+    6,
+    18,
+    14,
+    21,
+    12,
+    29,
+    21,
+    22,
+    43,
+    19,
+    30,
+    15,
+    8,
+    33,
+    5,
+    7,
+    19
+   ],
+   "june": [
+    20,
+    9,
+    10,
+    13,
+    6,
+    12,
+    17,
+    35,
+    26,
+    6,
+    38,
+    5,
+    6,
+    26,
+    17,
+    30,
+    8,
+    43,
+    8,
+    4,
+    20,
+    12,
+    13,
+    25,
+    6,
+    50,
+    8,
+    6,
+    11,
+    6,
+    11,
+    7,
+    7,
+    6,
+    11,
+    4,
+    9,
+    9,
+    11,
+    13,
+    28,
+    41,
+    40,
+    15,
+    7,
+    10,
+    19,
+    16,
+    8,
+    5,
+    9,
+    11,
+    6,
+    8,
+    23,
+    8,
+    8,
+    7,
+    7,
+    4,
+    9,
+    10,
+    11,
+    7,
+    14,
+    20,
+    23,
+    10,
+    13,
+    17,
+    18,
+    14,
+    7,
+    12,
+    5,
+    11,
+    17,
+    8,
+    8,
+    9
+   ],
+   "position0_rows_back": [
+    22,
+    8,
+    11,
+    13,
+    9,
+    15,
+    16,
+    21,
+    27,
+    6,
+    29,
+    3,
+    6,
+    18,
+    18,
+    24,
+    11,
+    40,
+    12,
+    6,
+    21,
+    19,
+    12,
+    25,
+    9,
+    65,
+    8,
+    9,
+    16,
+    10,
+    6,
+    5,
+    4,
+    5,
+    15,
+    2,
+    8,
+    9,
+    6,
+    16,
+    26,
+    43,
+    48,
+    14,
+    13,
+    4,
+    18,
+    11,
+    9,
+    6,
+    9,
+    8,
+    2,
+    9,
+    16,
+    4,
+    8,
+    6,
+    5,
+    5,
+    11,
+    9,
+    16,
+    5,
+    8,
+    12,
+    26,
+    13,
+    18,
+    20,
+    16,
+    18,
+    11,
+    20,
+    13,
+    7,
+    13,
+    3,
+    11,
+    9
+   ],
+   "other_rows_back": [
+    38,
+    13,
+    11,
+    27,
+    15,
+    13,
+    23,
+    43,
+    35,
+    12,
+    37,
+    7,
+    10,
+    24,
+    32,
+    33,
+    20,
+    43,
+    11,
+    22,
+    18,
+    24,
+    15,
+    28,
+    18,
+    50,
+    9,
+    9,
+    4,
+    20,
+    8,
+    8,
+    14,
+    14,
+    22,
+    4,
+    5,
+    11,
+    6,
+    20,
+    35,
+    41,
+    40,
+    17,
+    13,
+    12,
+    20,
+    24,
+    12,
+    5,
+    10,
+    10,
+    7,
+    12,
+    33,
+    6,
+    13,
+    8,
+    20,
+    6,
+    8,
+    19,
+    47,
+    5,
+    23,
+    17,
+    25,
+    6,
+    15,
+    24,
+    29,
+    43,
+    13,
+    26,
+    17,
+    5,
+    26,
+    6,
+    7,
+    15
+   ],
+   "position0_anchor_rows_back": [
+    24,
+    5,
+    10,
+    14,
+    8,
+    11,
+    13,
+    22,
+    27,
+    5,
+    31,
+    6,
+    5,
+    17,
+    18,
+    22,
+    13,
+    40,
+    14,
+    7,
+    22,
+    21,
+    12,
+    25,
+    11,
+    65,
+    9,
+    8,
+    15,
+    10,
+    5,
+    5,
+    4,
+    5,
+    12,
+    4,
+    8,
+    9,
+    6,
+    14,
+    28,
+    43,
+    48,
+    10,
+    13,
+    5,
+    18,
+    12,
+    9,
+    6,
+    12,
+    9,
+    3,
+    9,
+    20,
+    6,
+    9,
+    7,
+    6,
+    4,
+    12,
+    10,
+    14,
+    6,
+    9,
+    9,
+    22,
+    14,
+    17,
+    20,
+    17,
+    24,
+    10,
+    18,
+    11,
+    8,
+    16,
+    3,
+    6,
+    9
+   ],
+   "position0_probe_rows_back": [
+    43,
+    16,
+    8,
+    32,
+    9,
+    14,
+    20,
+    35,
+    21,
+    5,
+    39,
+    9,
+    12,
+    16,
+    45,
+    35,
+    17,
+    40,
+    12,
+    18,
+    23,
+    28,
+    17,
+    16,
+    12,
+    65,
+    7,
+    3,
+    7,
+    17,
+    9,
+    5,
+    13,
+    12,
+    25,
+    9,
+    9,
+    26,
+    6,
+    26,
+    27,
+    43,
+    48,
+    22,
+    12,
+    13,
+    25,
+    25,
+    9,
+    9,
+    12,
+    6,
+    13,
+    6,
+    20,
+    6,
+    17,
+    9,
+    20,
+    5,
+    5,
+    17,
+    48,
+    7,
+    18,
+    13,
+    21,
+    12,
+    26,
+    20,
+    20,
+    34,
+    19,
+    31,
+    15,
+    5,
+    30,
+    4,
+    6,
+    19
+   ],
+   "start_token_model_rows_back": [
+    34,
+    11,
+    11,
+    28,
+    9,
+    16,
+    19,
+    35,
+    29,
+    7,
+    30,
+    8,
+    10,
+    16,
+    29,
+    34,
+    28,
+    43,
+    16,
+    24,
+    25,
+    33,
+    16,
+    26,
+    14,
+    50,
+    9,
+    8,
+    8,
+    21,
+    10,
+    4,
+    22,
+    12,
+    25,
+    8,
+    7,
+    26,
+    7,
+    27,
+    22,
+    41,
+    40,
+    26,
+    6,
+    16,
+    21,
+    24,
+    10,
+    10,
+    11,
+    9,
+    12,
+    8,
+    18,
+    8,
+    14,
+    9,
+    18,
+    10,
+    5,
+    25,
+    51,
+    6,
+    18,
+    14,
+    23,
+    6,
+    29,
+    23,
+    22,
+    43,
+    19,
+    32,
+    19,
+    8,
+    30,
+    5,
+    7,
+    19
+   ],
+   "later_position_rows_back": [
+    29,
+    16,
+    11,
+    29,
+    15,
+    13,
+    23,
+    28,
+    26,
+    12,
+    31,
+    7,
+    10,
+    24,
+    27,
+    26,
+    14,
+    40,
+    10,
+    17,
+    23,
+    24,
+    16,
+    24,
+    10,
+    65,
+    6,
+    6,
+    6,
+    16,
+    8,
+    8,
+    14,
+    11,
+    29,
+    4,
+    5,
+    11,
+    6,
+    26,
+    32,
+    43,
+    48,
+    27,
+    5,
+    15,
+    21,
+    22,
+    12,
+    5,
+    8,
+    6,
+    7,
+    6,
+    33,
+    6,
+    13,
+    8,
+    12,
+    5,
+    8,
+    17,
+    47,
+    5,
+    23,
+    17,
+    24,
+    6,
+    15,
+    22,
+    29,
+    43,
+    13,
+    25,
+    15,
+    5,
+    17,
+    6,
+    7,
+    15
+   ]
+  },
+  "hits_per_probe_word": {
+   "clean": [
+    20,
+    47,
+    13,
+    21,
+    15,
+    15,
+    20,
+    15,
+    4,
+    6,
+    23,
+    19,
+    6,
+    3,
+    12,
+    17,
+    15,
+    9,
+    12,
+    11,
+    16,
+    4,
+    17,
+    25,
+    29,
+    28,
+    18,
+    13,
+    13,
+    8,
+    11,
+    18,
+    68,
+    10,
+    12,
+    11,
+    4,
+    18,
+    25,
+    17,
+    8,
+    12,
+    14,
+    34,
+    3,
+    18,
+    11,
+    15,
+    29,
+    31,
+    17,
+    43,
+    12,
+    21,
+    21,
+    22,
+    27,
+    11,
+    18,
+    8,
+    8,
+    13,
+    12,
+    10,
+    7,
+    12,
+    6,
+    7,
+    5,
+    13,
+    13,
+    7,
+    30,
+    11,
+    15,
+    11,
+    35,
+    19,
+    22,
+    7,
+    19,
+    9,
+    15,
+    14,
+    26,
+    7,
+    23,
+    11,
+    7,
+    6,
+    18,
+    14,
+    16,
+    15,
+    19,
+    11
+   ],
+   "june": [
+    10,
+    39,
+    7,
+    29,
+    7,
+    13,
+    19,
+    8,
+    4,
+    5,
+    23,
+    17,
+    1,
+    4,
+    13,
+    10,
+    12,
+    10,
+    9,
+    5,
+    8,
+    3,
+    8,
+    6,
+    14,
+    23,
+    16,
+    9,
+    3,
+    7,
+    7,
+    9,
+    75,
+    13,
+    5,
+    9,
+    6,
+    8,
+    13,
+    7,
+    8,
+    9,
+    9,
+    14,
+    3,
+    8,
+    5,
+    9,
+    28,
+    34,
+    17,
+    28,
+    9,
+    22,
+    12,
+    21,
+    11,
+    10,
+    11,
+    5,
+    2,
+    8,
+    17,
+    10,
+    6,
+    11,
+    5,
+    10,
+    7,
+    13,
+    3,
+    5,
+    24,
+    6,
+    10,
+    8,
+    15,
+    9,
+    11,
+    1,
+    14,
+    9,
+    8,
+    9,
+    9,
+    5,
+    13,
+    11,
+    9,
+    8,
+    8,
+    21,
+    11,
+    5,
+    11,
+    8
+   ],
+   "position0_rows_back": [
+    16,
+    48,
+    8,
+    22,
+    5,
+    12,
+    17,
+    6,
+    2,
+    9,
+    22,
+    12,
+    4,
+    4,
+    10,
+    7,
+    11,
+    12,
+    10,
+    6,
+    11,
+    5,
+    8,
+    7,
+    12,
+    22,
+    14,
+    8,
+    5,
+    4,
+    11,
+    13,
+    66,
+    9,
+    8,
+    11,
+    6,
+    8,
+    14,
+    7,
+    11,
+    5,
+    9,
+    9,
+    3,
+    9,
+    11,
+    12,
+    27,
+    36,
+    19,
+    33,
+    9,
+    11,
+    23,
+    11,
+    10,
+    5,
+    10,
+    6,
+    4,
+    7,
+    11,
+    9,
+    6,
+    5,
+    5,
+    12,
+    10,
+    12,
+    5,
+    4,
+    21,
+    8,
+    12,
+    9,
+    21,
+    10,
+    17,
+    4,
+    13,
+    7,
+    8,
+    9,
+    11,
+    5,
+    13,
+    9,
+    5,
+    4,
+    10,
+    18,
+    12,
+    6,
+    15,
+    10
+   ],
+   "other_rows_back": [
+    17,
+    46,
+    10,
+    33,
+    11,
+    15,
+    23,
+    12,
+    4,
+    4,
+    27,
+    27,
+    10,
+    7,
+    13,
+    15,
+    18,
+    13,
+    8,
+    6,
+    17,
+    7,
+    11,
+    18,
+    26,
+    24,
+    26,
+    17,
+    11,
+    9,
+    13,
+    14,
+    74,
+    13,
+    9,
+    13,
+    10,
+    22,
+    18,
+    15,
+    8,
+    9,
+    14,
+    24,
+    5,
+    15,
+    9,
+    11,
+    32,
+    34,
+    18,
+    42,
+    11,
+    18,
+    17,
+    21,
+    26,
+    16,
+    22,
+    12,
+    15,
+    17,
+    11,
+    9,
+    5,
+    11,
+    6,
+    10,
+    7,
+    13,
+    4,
+    4,
+    31,
+    9,
+    16,
+    9,
+    28,
+    18,
+    16,
+    4,
+    13,
+    11,
+    10,
+    10,
+    16,
+    10,
+    32,
+    11,
+    6,
+    6,
+    12,
+    17,
+    17,
+    8,
+    15,
+    9
+   ],
+   "position0_anchor_rows_back": [
+    13,
+    49,
+    8,
+    23,
+    5,
+    11,
+    16,
+    8,
+    2,
+    6,
+    17,
+    14,
+    7,
+    6,
+    9,
+    8,
+    11,
+    12,
+    9,
+    6,
+    10,
+    7,
+    8,
+    8,
+    12,
+    24,
+    17,
+    6,
+    6,
+    5,
+    12,
+    12,
+    65,
+    9,
+    8,
+    13,
+    5,
+    9,
+    19,
+    4,
+    13,
+    4,
+    13,
+    13,
+    3,
+    8,
+    8,
+    11,
+    24,
+    35,
+    20,
+    27,
+    14,
+    14,
+    22,
+    12,
+    14,
+    6,
+    12,
+    5,
+    3,
+    6,
+    9,
+    8,
+    6,
+    6,
+    5,
+    10,
+    11,
+    12,
+    5,
+    5,
+    15,
+    7,
+    8,
+    9,
+    21,
+    14,
+    13,
+    4,
+    12,
+    6,
+    8,
+    9,
+    10,
+    10,
+    14,
+    10,
+    5,
+    3,
+    10,
+    18,
+    13,
+    8,
+    15,
+    9
+   ],
+   "position0_probe_rows_back": [
+    17,
+    49,
+    13,
+    20,
+    17,
+    15,
+    20,
+    14,
+    4,
+    5,
+    23,
+    18,
+    5,
+    3,
+    14,
+    16,
+    15,
+    9,
+    11,
+    12,
+    17,
+    5,
+    17,
+    24,
+    29,
+    25,
+    15,
+    14,
+    12,
+    9,
+    11,
+    18,
+    68,
+    10,
+    12,
+    11,
+    4,
+    17,
+    28,
+    15,
+    7,
+    10,
+    13,
+    31,
+    3,
+    18,
+    10,
+    15,
+    25,
+    32,
+    19,
+    37,
+    8,
+    18,
+    22,
+    22,
+    25,
+    11,
+    18,
+    8,
+    10,
+    16,
+    12,
+    10,
+    7,
+    12,
+    6,
+    7,
+    5,
+    13,
+    12,
+    4,
+    27,
+    12,
+    14,
+    11,
+    35,
+    17,
+    26,
+    7,
+    19,
+    10,
+    15,
+    14,
+    23,
+    10,
+    21,
+    10,
+    7,
+    7,
+    17,
+    12,
+    16,
+    14,
+    19,
+    8
+   ],
+   "start_token_model_rows_back": [
+    23,
+    51,
+    18,
+    27,
+    14,
+    15,
+    22,
+    16,
+    1,
+    8,
+    27,
+    25,
+    7,
+    5,
+    15,
+    21,
+    14,
+    14,
+    12,
+    6,
+    17,
+    6,
+    19,
+    19,
+    33,
+    23,
+    17,
+    13,
+    12,
+    7,
+    9,
+    16,
+    69,
+    14,
+    10,
+    8,
+    3,
+    19,
+    25,
+    13,
+    9,
+    13,
+    13,
+    31,
+    3,
+    17,
+    7,
+    13,
+    31,
+    30,
+    17,
+    42,
+    11,
+    26,
+    22,
+    20,
+    25,
+    14,
+    19,
+    8,
+    10,
+    14,
+    13,
+    11,
+    7,
+    9,
+    4,
+    9,
+    5,
+    15,
+    6,
+    5,
+    31,
+    9,
+    14,
+    11,
+    28,
+    24,
+    23,
+    5,
+    14,
+    9,
+    17,
+    10,
+    22,
+    8,
+    22,
+    10,
+    9,
+    8,
+    11,
+    17,
+    14,
+    12,
+    17,
+    15
+   ],
+   "later_position_rows_back": [
+    12,
+    45,
+    6,
+    33,
+    12,
+    13,
+    16,
+    10,
+    7,
+    7,
+    30,
+    27,
+    11,
+    3,
+    14,
+    11,
+    14,
+    11,
+    9,
+    11,
+    9,
+    6,
+    11,
+    22,
+    26,
+    24,
+    19,
+    16,
+    8,
+    10,
+    10,
+    17,
+    72,
+    10,
+    10,
+    12,
+    8,
+    17,
+    19,
+    18,
+    11,
+    9,
+    12,
+    28,
+    3,
+    12,
+    11,
+    7,
+    27,
+    37,
+    19,
+    41,
+    7,
+    13,
+    20,
+    19,
+    25,
+    10,
+    20,
+    10,
+    12,
+    15,
+    8,
+    8,
+    3,
+    10,
+    7,
+    11,
+    4,
+    12,
+    6,
+    4,
+    33,
+    8,
+    14,
+    8,
+    27,
+    17,
+    22,
+    6,
+    15,
+    9,
+    12,
+    10,
+    18,
+    10,
+    31,
+    12,
+    6,
+    3,
+    15,
+    17,
+    11,
+    7,
+    15,
+    6
+   ]
+  },
+  "pairs": {
+   "clean": [
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.3854,
+     "top5": 0.7188,
+     "kind": 0.7604,
+     "within_kind": 0.4896,
+     "dict_acc": 0.3333
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.4479,
+     "top5": 0.7917,
+     "kind": 0.7396,
+     "within_kind": 0.5312,
+     "dict_acc": 0.3229
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.5208,
+     "kind": 0.5625,
+     "within_kind": 0.3021,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.3958,
+     "kind": 0.4688,
+     "within_kind": 0.25,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.3125,
+     "top5": 0.6562,
+     "kind": 0.6875,
+     "within_kind": 0.4583,
+     "dict_acc": 0.2708
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3021,
+     "kind": 0.4792,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1042
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.4479,
+     "kind": 0.5312,
+     "within_kind": 0.2708,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1979,
+     "top5": 0.5104,
+     "kind": 0.5417,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.5104,
+     "top5": 0.8229,
+     "kind": 0.7708,
+     "within_kind": 0.6146,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.4479,
+     "top5": 0.8021,
+     "kind": 0.8021,
+     "within_kind": 0.5521,
+     "dict_acc": 0.3333
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.375,
+     "top5": 0.75,
+     "kind": 0.7812,
+     "within_kind": 0.4896,
+     "dict_acc": 0.3229
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.2188,
+     "top5": 0.5417,
+     "kind": 0.5833,
+     "within_kind": 0.3646,
+     "dict_acc": 0.2604
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2917,
+     "kind": 0.4062,
+     "within_kind": 0.1771,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.4271,
+     "top5": 0.6979,
+     "kind": 0.7083,
+     "within_kind": 0.5521,
+     "dict_acc": 0.3021
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.25,
+     "kind": 0.375,
+     "within_kind": 0.1875,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.3438,
+     "kind": 0.4479,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.4479,
+     "kind": 0.4688,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.2917,
+     "top5": 0.7188,
+     "kind": 0.6354,
+     "within_kind": 0.4271,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.4688,
+     "top5": 0.7188,
+     "kind": 0.7917,
+     "within_kind": 0.5312,
+     "dict_acc": 0.3229
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.3646,
+     "top5": 0.6562,
+     "kind": 0.7292,
+     "within_kind": 0.4583,
+     "dict_acc": 0.3229
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Llama-3.2-3B",
+     "xfam": false,
+     "top1": 0.7917,
+     "top5": 0.9792,
+     "kind": 0.9479,
+     "within_kind": 0.8333,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.5104,
+     "kind": 0.4375,
+     "within_kind": 0.2812,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.4167,
+     "top5": 0.7812,
+     "kind": 0.8021,
+     "within_kind": 0.4792,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.3958,
+     "kind": 0.5521,
+     "within_kind": 0.2188,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.4583,
+     "kind": 0.5938,
+     "within_kind": 0.3229,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.25,
+     "top5": 0.4792,
+     "kind": 0.5833,
+     "within_kind": 0.3333,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.2917,
+     "top5": 0.6771,
+     "kind": 0.6667,
+     "within_kind": 0.4271,
+     "dict_acc": 0.2917
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.4688,
+     "kind": 0.5417,
+     "within_kind": 0.3333,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.5729,
+     "kind": 0.6771,
+     "within_kind": 0.2917,
+     "dict_acc": 0.2604
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": false,
+     "top1": 0.8125,
+     "top5": 0.9583,
+     "kind": 0.9896,
+     "within_kind": 0.8229,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.4479,
+     "kind": 0.4167,
+     "within_kind": 0.2604,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.6771,
+     "top5": 0.9062,
+     "kind": 0.8646,
+     "within_kind": 0.7188,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2812,
+     "kind": 0.5312,
+     "within_kind": 0.1771,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1875,
+     "kind": 0.2917,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2917,
+     "kind": 0.3646,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1979,
+     "top5": 0.5104,
+     "kind": 0.6042,
+     "within_kind": 0.3125,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.3542,
+     "kind": 0.4375,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0417,
+     "top5": 0.2396,
+     "kind": 0.3438,
+     "within_kind": 0.125,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.4375,
+     "kind": 0.4792,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.4167,
+     "kind": 0.5625,
+     "within_kind": 0.25,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.2812,
+     "top5": 0.6354,
+     "kind": 0.7083,
+     "within_kind": 0.375,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2396,
+     "kind": 0.4167,
+     "within_kind": 0.2292,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2812,
+     "kind": 0.3854,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.5208,
+     "kind": 0.7188,
+     "within_kind": 0.3542,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2604,
+     "kind": 0.3438,
+     "within_kind": 0.1875,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.2604,
+     "top5": 0.6354,
+     "kind": 0.7083,
+     "within_kind": 0.3854,
+     "dict_acc": 0.2708
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.2917,
+     "top5": 0.6146,
+     "kind": 0.7396,
+     "within_kind": 0.3854,
+     "dict_acc": 0.3021
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.4479,
+     "top5": 0.7812,
+     "kind": 0.7083,
+     "within_kind": 0.5833,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.5,
+     "top5": 0.9271,
+     "kind": 0.8438,
+     "within_kind": 0.6146,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.2188,
+     "top5": 0.6354,
+     "kind": 0.7083,
+     "within_kind": 0.3333,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.3542,
+     "kind": 0.5104,
+     "within_kind": 0.2396,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.5208,
+     "kind": 0.5833,
+     "within_kind": 0.2812,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2396,
+     "top5": 0.5521,
+     "kind": 0.7188,
+     "within_kind": 0.3542,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.25,
+     "top5": 0.6667,
+     "kind": 0.7396,
+     "within_kind": 0.3438,
+     "dict_acc": 0.2396
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.2917,
+     "kind": 0.4375,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1042
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.2604,
+     "kind": 0.3021,
+     "within_kind": 0.2292,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3542,
+     "kind": 0.4896,
+     "within_kind": 0.2083,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2708,
+     "kind": 0.4479,
+     "within_kind": 0.1146,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gpt2",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3125,
+     "kind": 0.3229,
+     "within_kind": 0.2292,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "gpt2",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.3125,
+     "kind": 0.4479,
+     "within_kind": 0.1667,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "gpt2",
+     "b": "gpt2-large",
+     "xfam": false,
+     "top1": 0.1979,
+     "top5": 0.5104,
+     "kind": 0.6146,
+     "within_kind": 0.3542,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "gpt2",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.5312,
+     "kind": 0.5312,
+     "within_kind": 0.3958,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2604,
+     "kind": 0.2188,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.3958,
+     "kind": 0.4271,
+     "within_kind": 0.2708,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3125,
+     "kind": 0.5104,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.4792,
+     "kind": 0.5729,
+     "within_kind": 0.3229,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1979,
+     "kind": 0.2812,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.3542,
+     "kind": 0.2396,
+     "within_kind": 0.2812,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.6354,
+     "kind": 0.6458,
+     "within_kind": 0.375,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gpt2",
+     "xfam": false,
+     "top1": 0.1979,
+     "top5": 0.4688,
+     "kind": 0.5833,
+     "within_kind": 0.3021,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "gpt2-large",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.5312,
+     "top5": 0.8542,
+     "kind": 0.875,
+     "within_kind": 0.5938,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.1771,
+     "kind": 0.2812,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.4479,
+     "kind": 0.5729,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.3854,
+     "kind": 0.4688,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2188,
+     "top5": 0.5521,
+     "kind": 0.5417,
+     "within_kind": 0.3229,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3646,
+     "kind": 0.5,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.3021,
+     "top5": 0.6771,
+     "kind": 0.6875,
+     "within_kind": 0.4062,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.2188,
+     "top5": 0.6562,
+     "kind": 0.7396,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.2292,
+     "top5": 0.5,
+     "kind": 0.6354,
+     "within_kind": 0.3542,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.4479,
+     "top5": 0.7604,
+     "kind": 0.8021,
+     "within_kind": 0.5312,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1979,
+     "top5": 0.4792,
+     "kind": 0.5312,
+     "within_kind": 0.2917,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.5208,
+     "top5": 0.8125,
+     "kind": 0.8125,
+     "within_kind": 0.625,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.3021,
+     "top5": 0.6875,
+     "kind": 0.7396,
+     "within_kind": 0.3438,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.3125,
+     "top5": 0.6667,
+     "kind": 0.6979,
+     "within_kind": 0.4271,
+     "dict_acc": 0.2917
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.4792,
+     "kind": 0.5833,
+     "within_kind": 0.25,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2396,
+     "kind": 0.4167,
+     "within_kind": 0.2083,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.3438,
+     "top5": 0.7396,
+     "kind": 0.7812,
+     "within_kind": 0.4167,
+     "dict_acc": 0.2396
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.2396,
+     "kind": 0.3021,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2083,
+     "kind": 0.3125,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1979,
+     "top5": 0.5,
+     "kind": 0.3958,
+     "within_kind": 0.3958,
+     "dict_acc": 0.1771
+    }
+   ],
+   "june": [
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.5729,
+     "top5": 0.9271,
+     "kind": 0.8229,
+     "within_kind": 0.6875,
+     "dict_acc": 0.4167
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.5521,
+     "kind": 0.6354,
+     "within_kind": 0.3125,
+     "dict_acc": 0.2396
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3333,
+     "kind": 0.3646,
+     "within_kind": 0.2083,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.3438,
+     "kind": 0.3646,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.4688,
+     "kind": 0.3958,
+     "within_kind": 0.3125,
+     "dict_acc": 0.2396
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2604,
+     "kind": 0.4062,
+     "within_kind": 0.1667,
+     "dict_acc": 0.0625
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3438,
+     "kind": 0.4375,
+     "within_kind": 0.2396,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.4583,
+     "kind": 0.5,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.6042,
+     "top5": 0.9271,
+     "kind": 0.8229,
+     "within_kind": 0.7083,
+     "dict_acc": 0.4375
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.5833,
+     "top5": 0.9271,
+     "kind": 0.7917,
+     "within_kind": 0.6875,
+     "dict_acc": 0.4167
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.3646,
+     "top5": 0.6979,
+     "kind": 0.7083,
+     "within_kind": 0.4688,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.6458,
+     "kind": 0.6562,
+     "within_kind": 0.4062,
+     "dict_acc": 0.2604
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.3021,
+     "kind": 0.4688,
+     "within_kind": 0.1875,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.3958,
+     "top5": 0.7708,
+     "kind": 0.6979,
+     "within_kind": 0.5312,
+     "dict_acc": 0.3438
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1771,
+     "kind": 0.3125,
+     "within_kind": 0.1771,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2708,
+     "kind": 0.2917,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.6354,
+     "kind": 0.6875,
+     "within_kind": 0.3854,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.2292,
+     "top5": 0.4792,
+     "kind": 0.5,
+     "within_kind": 0.3542,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.5,
+     "kind": 0.5521,
+     "within_kind": 0.3021,
+     "dict_acc": 0.2396
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.3125,
+     "top5": 0.6562,
+     "kind": 0.7292,
+     "within_kind": 0.3854,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Llama-3.2-3B",
+     "xfam": false,
+     "top1": 0.8333,
+     "top5": 0.9792,
+     "kind": 0.9896,
+     "within_kind": 0.8438,
+     "dict_acc": 0.5104
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2708,
+     "kind": 0.3333,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.4479,
+     "top5": 0.8125,
+     "kind": 0.8021,
+     "within_kind": 0.5312,
+     "dict_acc": 0.375
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.3125,
+     "kind": 0.3125,
+     "within_kind": 0.2292,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0417,
+     "top5": 0.25,
+     "kind": 0.3438,
+     "within_kind": 0.1667,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.5312,
+     "kind": 0.5729,
+     "within_kind": 0.3854,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3854,
+     "kind": 0.4792,
+     "within_kind": 0.25,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.3958,
+     "kind": 0.3646,
+     "within_kind": 0.2604,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.2604,
+     "top5": 0.6562,
+     "kind": 0.7396,
+     "within_kind": 0.3438,
+     "dict_acc": 0.2604
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": false,
+     "top1": 0.7917,
+     "top5": 0.9688,
+     "kind": 0.9583,
+     "within_kind": 0.8229,
+     "dict_acc": 0.5104
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2188,
+     "kind": 0.375,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.5208,
+     "top5": 0.8229,
+     "kind": 0.7917,
+     "within_kind": 0.625,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.3438,
+     "kind": 0.5,
+     "within_kind": 0.1979,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2396,
+     "kind": 0.3125,
+     "within_kind": 0.1771,
+     "dict_acc": 0.0729
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.4167,
+     "kind": 0.4479,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.25,
+     "kind": 0.2917,
+     "within_kind": 0.1458,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.25,
+     "kind": 0.2708,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2292,
+     "kind": 0.3438,
+     "within_kind": 0.1562,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2396,
+     "kind": 0.3542,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.1562,
+     "kind": 0.2396,
+     "within_kind": 0.1667,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.5208,
+     "kind": 0.5938,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0417,
+     "top5": 0.1146,
+     "kind": 0.2083,
+     "within_kind": 0.1354,
+     "dict_acc": 0.0521
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.25,
+     "kind": 0.3438,
+     "within_kind": 0.2188,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.2604,
+     "kind": 0.2917,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.3125,
+     "kind": 0.3646,
+     "within_kind": 0.2292,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.4583,
+     "kind": 0.5,
+     "within_kind": 0.2708,
+     "dict_acc": 0.2396
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.2917,
+     "top5": 0.6979,
+     "kind": 0.6458,
+     "within_kind": 0.4792,
+     "dict_acc": 0.3438
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.4271,
+     "top5": 0.8125,
+     "kind": 0.6979,
+     "within_kind": 0.5833,
+     "dict_acc": 0.375
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.4167,
+     "top5": 0.8542,
+     "kind": 0.8021,
+     "within_kind": 0.5104,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.5729,
+     "kind": 0.5521,
+     "within_kind": 0.3229,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.3125,
+     "kind": 0.4375,
+     "within_kind": 0.1771,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.25,
+     "kind": 0.4896,
+     "within_kind": 0.1667,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1979,
+     "top5": 0.4583,
+     "kind": 0.5312,
+     "within_kind": 0.3438,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.4375,
+     "kind": 0.6146,
+     "within_kind": 0.2292,
+     "dict_acc": 0.2396
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.1875,
+     "kind": 0.3646,
+     "within_kind": 0.1771,
+     "dict_acc": 0.0625
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1667,
+     "kind": 0.3958,
+     "within_kind": 0.1875,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3125,
+     "kind": 0.3854,
+     "within_kind": 0.2188,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.3542,
+     "kind": 0.5312,
+     "within_kind": 0.1875,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "gpt2",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2188,
+     "kind": 0.3125,
+     "within_kind": 0.1354,
+     "dict_acc": 0.0521
+    },
+    {
+     "a": "gpt2",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2708,
+     "kind": 0.4688,
+     "within_kind": 0.1875,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "gpt2",
+     "b": "gpt2-large",
+     "xfam": false,
+     "top1": 0.1042,
+     "top5": 0.3229,
+     "kind": 0.4271,
+     "within_kind": 0.25,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "gpt2",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2396,
+     "top5": 0.5521,
+     "kind": 0.5833,
+     "within_kind": 0.4167,
+     "dict_acc": 0.3021
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2396,
+     "kind": 0.3229,
+     "within_kind": 0.2188,
+     "dict_acc": 0.0417
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2708,
+     "kind": 0.3229,
+     "within_kind": 0.1979,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2292,
+     "kind": 0.2292,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.125,
+     "kind": 0.2083,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0417,
+     "top5": 0.1146,
+     "kind": 0.2083,
+     "within_kind": 0.1562,
+     "dict_acc": 0.0729
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3333,
+     "kind": 0.4479,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.2812,
+     "kind": 0.3438,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gpt2",
+     "xfam": false,
+     "top1": 0.0729,
+     "top5": 0.3021,
+     "kind": 0.4062,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "gpt2-large",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.375,
+     "kind": 0.3646,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.1875,
+     "kind": 0.3646,
+     "within_kind": 0.1875,
+     "dict_acc": 0.0729
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.4479,
+     "kind": 0.4062,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.5521,
+     "kind": 0.6771,
+     "within_kind": 0.3229,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2396,
+     "top5": 0.5312,
+     "kind": 0.6042,
+     "within_kind": 0.375,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.3646,
+     "kind": 0.5521,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.3021,
+     "kind": 0.4167,
+     "within_kind": 0.25,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.4688,
+     "kind": 0.5521,
+     "within_kind": 0.3333,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.6354,
+     "kind": 0.7083,
+     "within_kind": 0.3229,
+     "dict_acc": 0.3021
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.3854,
+     "kind": 0.625,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2812,
+     "kind": 0.3542,
+     "within_kind": 0.2812,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.6146,
+     "top5": 0.875,
+     "kind": 0.8229,
+     "within_kind": 0.7188,
+     "dict_acc": 0.4375
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.2188,
+     "top5": 0.4479,
+     "kind": 0.4896,
+     "within_kind": 0.3438,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3958,
+     "kind": 0.5312,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.25,
+     "kind": 0.3125,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.3021,
+     "kind": 0.5,
+     "within_kind": 0.2396,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.5625,
+     "kind": 0.5938,
+     "within_kind": 0.3229,
+     "dict_acc": 0.2396
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.1979,
+     "kind": 0.3646,
+     "within_kind": 0.1667,
+     "dict_acc": 0.0417
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.1979,
+     "kind": 0.375,
+     "within_kind": 0.2292,
+     "dict_acc": 0.0729
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3333,
+     "kind": 0.3542,
+     "within_kind": 0.2396,
+     "dict_acc": 0.0938
+    }
+   ],
+   "position0_rows_back": [
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.3646,
+     "top5": 0.8333,
+     "kind": 0.6875,
+     "within_kind": 0.5625,
+     "dict_acc": 0.3438
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2292,
+     "top5": 0.6146,
+     "kind": 0.6042,
+     "within_kind": 0.3646,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.375,
+     "kind": 0.3542,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.2812,
+     "kind": 0.3958,
+     "within_kind": 0.2812,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.4688,
+     "kind": 0.5312,
+     "within_kind": 0.2708,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3438,
+     "kind": 0.4479,
+     "within_kind": 0.2083,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.3646,
+     "kind": 0.5417,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.4479,
+     "kind": 0.4479,
+     "within_kind": 0.3125,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.5417,
+     "top5": 0.8438,
+     "kind": 0.8021,
+     "within_kind": 0.6771,
+     "dict_acc": 0.4583
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.4375,
+     "top5": 0.8021,
+     "kind": 0.7917,
+     "within_kind": 0.5938,
+     "dict_acc": 0.3438
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2188,
+     "top5": 0.6667,
+     "kind": 0.5833,
+     "within_kind": 0.3958,
+     "dict_acc": 0.2708
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.2812,
+     "top5": 0.6354,
+     "kind": 0.6458,
+     "within_kind": 0.4167,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2083,
+     "kind": 0.3438,
+     "within_kind": 0.1875,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.3021,
+     "top5": 0.5521,
+     "kind": 0.5417,
+     "within_kind": 0.4167,
+     "dict_acc": 0.3021
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0312,
+     "top5": 0.25,
+     "kind": 0.3438,
+     "within_kind": 0.1667,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2188,
+     "kind": 0.3021,
+     "within_kind": 0.25,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.4479,
+     "kind": 0.4792,
+     "within_kind": 0.3229,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.25,
+     "top5": 0.5104,
+     "kind": 0.5521,
+     "within_kind": 0.4062,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.6042,
+     "kind": 0.6354,
+     "within_kind": 0.2917,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.25,
+     "top5": 0.5521,
+     "kind": 0.625,
+     "within_kind": 0.3333,
+     "dict_acc": 0.2708
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Llama-3.2-3B",
+     "xfam": false,
+     "top1": 0.7917,
+     "top5": 0.9792,
+     "kind": 0.9479,
+     "within_kind": 0.8333,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.3333,
+     "kind": 0.3125,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.4167,
+     "top5": 0.7812,
+     "kind": 0.8021,
+     "within_kind": 0.4792,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3333,
+     "kind": 0.4583,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.1979,
+     "kind": 0.2812,
+     "within_kind": 0.1771,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2188,
+     "top5": 0.4792,
+     "kind": 0.5,
+     "within_kind": 0.3854,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1979,
+     "top5": 0.4375,
+     "kind": 0.6146,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3542,
+     "kind": 0.4271,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.2604,
+     "top5": 0.6458,
+     "kind": 0.6875,
+     "within_kind": 0.3438,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": false,
+     "top1": 0.8125,
+     "top5": 0.9583,
+     "kind": 0.9896,
+     "within_kind": 0.8229,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.25,
+     "kind": 0.3646,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.6771,
+     "top5": 0.9062,
+     "kind": 0.8646,
+     "within_kind": 0.7188,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2292,
+     "kind": 0.4479,
+     "within_kind": 0.1771,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.2812,
+     "kind": 0.2812,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.5,
+     "kind": 0.5,
+     "within_kind": 0.3229,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.375,
+     "kind": 0.5521,
+     "within_kind": 0.1875,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2604,
+     "kind": 0.3125,
+     "within_kind": 0.1979,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1979,
+     "kind": 0.2604,
+     "within_kind": 0.1562,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.0417,
+     "top5": 0.2083,
+     "kind": 0.3021,
+     "within_kind": 0.1771,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.125,
+     "kind": 0.2812,
+     "within_kind": 0.25,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.4167,
+     "kind": 0.5312,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0208,
+     "top5": 0.0938,
+     "kind": 0.1354,
+     "within_kind": 0.1562,
+     "dict_acc": 0.0312
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.3125,
+     "kind": 0.4896,
+     "within_kind": 0.2083,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.25,
+     "kind": 0.3542,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2083,
+     "kind": 0.25,
+     "within_kind": 0.1562,
+     "dict_acc": 0.0625
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.4375,
+     "kind": 0.5625,
+     "within_kind": 0.2917,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.5521,
+     "kind": 0.625,
+     "within_kind": 0.3646,
+     "dict_acc": 0.3021
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.4479,
+     "top5": 0.7812,
+     "kind": 0.7083,
+     "within_kind": 0.5833,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.5,
+     "top5": 0.9271,
+     "kind": 0.8438,
+     "within_kind": 0.6146,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.5,
+     "kind": 0.5312,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.3854,
+     "kind": 0.5625,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0417,
+     "top5": 0.2292,
+     "kind": 0.2604,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.5417,
+     "kind": 0.6354,
+     "within_kind": 0.3021,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.3438,
+     "kind": 0.4896,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.2917,
+     "kind": 0.3958,
+     "within_kind": 0.2292,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2188,
+     "kind": 0.3958,
+     "within_kind": 0.1875,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3125,
+     "kind": 0.4896,
+     "within_kind": 0.1667,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.3125,
+     "kind": 0.4271,
+     "within_kind": 0.1979,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "gpt2",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0208,
+     "top5": 0.2188,
+     "kind": 0.2083,
+     "within_kind": 0.125,
+     "dict_acc": 0.0312
+    },
+    {
+     "a": "gpt2",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.375,
+     "kind": 0.5729,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "gpt2",
+     "b": "gpt2-large",
+     "xfam": false,
+     "top1": 0.125,
+     "top5": 0.3958,
+     "kind": 0.4792,
+     "within_kind": 0.2917,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "gpt2",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.5938,
+     "kind": 0.5521,
+     "within_kind": 0.3333,
+     "dict_acc": 0.3229
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0417,
+     "top5": 0.1667,
+     "kind": 0.2188,
+     "within_kind": 0.2188,
+     "dict_acc": 0.0521
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.3646,
+     "kind": 0.5104,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.25,
+     "kind": 0.2812,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1979,
+     "kind": 0.25,
+     "within_kind": 0.1667,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1667,
+     "kind": 0.2812,
+     "within_kind": 0.1458,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.3958,
+     "kind": 0.5104,
+     "within_kind": 0.2396,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.2188,
+     "kind": 0.3125,
+     "within_kind": 0.25,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gpt2",
+     "xfam": false,
+     "top1": 0.0833,
+     "top5": 0.2917,
+     "kind": 0.375,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "gpt2-large",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.4688,
+     "kind": 0.4375,
+     "within_kind": 0.3333,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.2604,
+     "kind": 0.375,
+     "within_kind": 0.1771,
+     "dict_acc": 0.0729
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.4271,
+     "kind": 0.4375,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3958,
+     "kind": 0.6771,
+     "within_kind": 0.1875,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.5521,
+     "kind": 0.7083,
+     "within_kind": 0.3854,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.5104,
+     "kind": 0.5208,
+     "within_kind": 0.2604,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.4271,
+     "kind": 0.4583,
+     "within_kind": 0.3333,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.5729,
+     "kind": 0.625,
+     "within_kind": 0.3333,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.5521,
+     "kind": 0.6667,
+     "within_kind": 0.2812,
+     "dict_acc": 0.3229
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.4062,
+     "kind": 0.6146,
+     "within_kind": 0.2604,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.2708,
+     "kind": 0.4375,
+     "within_kind": 0.2812,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.5729,
+     "top5": 0.8646,
+     "kind": 0.8333,
+     "within_kind": 0.6354,
+     "dict_acc": 0.4583
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.2396,
+     "top5": 0.5729,
+     "kind": 0.5521,
+     "within_kind": 0.3542,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.4271,
+     "kind": 0.6146,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.3646,
+     "kind": 0.5833,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2083,
+     "kind": 0.3333,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0625
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.4062,
+     "kind": 0.4167,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0312,
+     "top5": 0.2083,
+     "kind": 0.2188,
+     "within_kind": 0.1667,
+     "dict_acc": 0.0521
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.2396,
+     "kind": 0.4375,
+     "within_kind": 0.1771,
+     "dict_acc": 0.0729
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.2708,
+     "kind": 0.3854,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1146
+    }
+   ],
+   "other_rows_back": [
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.4688,
+     "top5": 0.75,
+     "kind": 0.8021,
+     "within_kind": 0.5521,
+     "dict_acc": 0.3333
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.3958,
+     "top5": 0.6771,
+     "kind": 0.6667,
+     "within_kind": 0.5208,
+     "dict_acc": 0.3229
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.4688,
+     "kind": 0.5521,
+     "within_kind": 0.2396,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.4167,
+     "kind": 0.3854,
+     "within_kind": 0.2917,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.2812,
+     "top5": 0.6458,
+     "kind": 0.7188,
+     "within_kind": 0.4167,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.375,
+     "kind": 0.4583,
+     "within_kind": 0.2708,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.4062,
+     "kind": 0.4792,
+     "within_kind": 0.2917,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2396,
+     "top5": 0.5521,
+     "kind": 0.6354,
+     "within_kind": 0.3125,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.5833,
+     "top5": 0.9062,
+     "kind": 0.8958,
+     "within_kind": 0.6458,
+     "dict_acc": 0.5104
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.4479,
+     "top5": 0.7083,
+     "kind": 0.8229,
+     "within_kind": 0.5417,
+     "dict_acc": 0.3333
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.4479,
+     "top5": 0.7604,
+     "kind": 0.7396,
+     "within_kind": 0.5521,
+     "dict_acc": 0.3333
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.3646,
+     "top5": 0.6562,
+     "kind": 0.6458,
+     "within_kind": 0.5312,
+     "dict_acc": 0.2917
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3333,
+     "kind": 0.4792,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.3854,
+     "top5": 0.7396,
+     "kind": 0.6979,
+     "within_kind": 0.5521,
+     "dict_acc": 0.3542
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.1875,
+     "kind": 0.375,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.3542,
+     "kind": 0.4583,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.25,
+     "top5": 0.5625,
+     "kind": 0.6875,
+     "within_kind": 0.3333,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.2604,
+     "top5": 0.5417,
+     "kind": 0.5833,
+     "within_kind": 0.3438,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.3333,
+     "top5": 0.6875,
+     "kind": 0.6771,
+     "within_kind": 0.4167,
+     "dict_acc": 0.3229
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.3438,
+     "top5": 0.7292,
+     "kind": 0.7917,
+     "within_kind": 0.4479,
+     "dict_acc": 0.3333
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Llama-3.2-3B",
+     "xfam": false,
+     "top1": 0.8333,
+     "top5": 0.9792,
+     "kind": 0.9896,
+     "within_kind": 0.8438,
+     "dict_acc": 0.5104
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.5417,
+     "kind": 0.6562,
+     "within_kind": 0.3438,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.4479,
+     "top5": 0.8125,
+     "kind": 0.8021,
+     "within_kind": 0.5312,
+     "dict_acc": 0.375
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.3438,
+     "kind": 0.4583,
+     "within_kind": 0.1979,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.2292,
+     "top5": 0.5104,
+     "kind": 0.6771,
+     "within_kind": 0.3125,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.4583,
+     "kind": 0.5625,
+     "within_kind": 0.3333,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.25,
+     "top5": 0.625,
+     "kind": 0.6354,
+     "within_kind": 0.3854,
+     "dict_acc": 0.2708
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.5208,
+     "kind": 0.5521,
+     "within_kind": 0.2604,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.2917,
+     "top5": 0.6771,
+     "kind": 0.7188,
+     "within_kind": 0.4062,
+     "dict_acc": 0.2917
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": false,
+     "top1": 0.7917,
+     "top5": 0.9688,
+     "kind": 0.9583,
+     "within_kind": 0.8229,
+     "dict_acc": 0.5104
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.4375,
+     "kind": 0.4062,
+     "within_kind": 0.3438,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.5208,
+     "top5": 0.8229,
+     "kind": 0.7917,
+     "within_kind": 0.625,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.2604,
+     "kind": 0.4688,
+     "within_kind": 0.1979,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3125,
+     "kind": 0.3542,
+     "within_kind": 0.1979,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.0417,
+     "top5": 0.2604,
+     "kind": 0.3958,
+     "within_kind": 0.1562,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.4792,
+     "kind": 0.5729,
+     "within_kind": 0.3229,
+     "dict_acc": 0.2396
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.3021,
+     "kind": 0.375,
+     "within_kind": 0.2396,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2396,
+     "kind": 0.3958,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.4479,
+     "kind": 0.5312,
+     "within_kind": 0.3125,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.4688,
+     "kind": 0.5625,
+     "within_kind": 0.2604,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.2292,
+     "top5": 0.5833,
+     "kind": 0.625,
+     "within_kind": 0.3438,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0417,
+     "top5": 0.2292,
+     "kind": 0.25,
+     "within_kind": 0.2083,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.2708,
+     "kind": 0.3125,
+     "within_kind": 0.25,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.2917,
+     "kind": 0.375,
+     "within_kind": 0.25,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2604,
+     "kind": 0.3542,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.5938,
+     "kind": 0.6667,
+     "within_kind": 0.3229,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.3646,
+     "top5": 0.6354,
+     "kind": 0.7188,
+     "within_kind": 0.4583,
+     "dict_acc": 0.3542
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.4271,
+     "top5": 0.8125,
+     "kind": 0.6979,
+     "within_kind": 0.5833,
+     "dict_acc": 0.375
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.4167,
+     "top5": 0.8542,
+     "kind": 0.8021,
+     "within_kind": 0.5104,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.5521,
+     "kind": 0.6562,
+     "within_kind": 0.3021,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.4062,
+     "kind": 0.5417,
+     "within_kind": 0.25,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.5625,
+     "kind": 0.6562,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.5417,
+     "kind": 0.5521,
+     "within_kind": 0.3438,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.25,
+     "top5": 0.5938,
+     "kind": 0.7292,
+     "within_kind": 0.3229,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3021,
+     "kind": 0.3854,
+     "within_kind": 0.2708,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1771,
+     "kind": 0.2604,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.3125,
+     "kind": 0.4688,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.3229,
+     "kind": 0.5104,
+     "within_kind": 0.1771,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "gpt2",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2083,
+     "kind": 0.1771,
+     "within_kind": 0.2188,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.375,
+     "kind": 0.5417,
+     "within_kind": 0.2292,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gpt2",
+     "b": "gpt2-large",
+     "xfam": false,
+     "top1": 0.3438,
+     "top5": 0.7708,
+     "kind": 0.7188,
+     "within_kind": 0.4583,
+     "dict_acc": 0.3438
+    },
+    {
+     "a": "gpt2",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.3438,
+     "top5": 0.6979,
+     "kind": 0.625,
+     "within_kind": 0.5104,
+     "dict_acc": 0.3542
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.25,
+     "kind": 0.3542,
+     "within_kind": 0.1875,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.4792,
+     "kind": 0.4792,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.3438,
+     "kind": 0.4375,
+     "within_kind": 0.2812,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.5833,
+     "kind": 0.6562,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2188,
+     "kind": 0.3333,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2812,
+     "kind": 0.2812,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1979,
+     "top5": 0.5417,
+     "kind": 0.6562,
+     "within_kind": 0.3438,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gpt2",
+     "xfam": false,
+     "top1": 0.3125,
+     "top5": 0.6771,
+     "kind": 0.7083,
+     "within_kind": 0.4375,
+     "dict_acc": 0.3438
+    },
+    {
+     "a": "gpt2-large",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.4896,
+     "top5": 0.8333,
+     "kind": 0.8646,
+     "within_kind": 0.5729,
+     "dict_acc": 0.5
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1979,
+     "kind": 0.2604,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.2396,
+     "top5": 0.5417,
+     "kind": 0.6979,
+     "within_kind": 0.2812,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.5625,
+     "kind": 0.6979,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2604,
+     "top5": 0.5521,
+     "kind": 0.6146,
+     "within_kind": 0.3854,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.3854,
+     "kind": 0.5,
+     "within_kind": 0.1667,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.3958,
+     "kind": 0.3438,
+     "within_kind": 0.3333,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.25,
+     "top5": 0.5521,
+     "kind": 0.6354,
+     "within_kind": 0.3646,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.3021,
+     "top5": 0.6354,
+     "kind": 0.6979,
+     "within_kind": 0.4375,
+     "dict_acc": 0.3542
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.4479,
+     "top5": 0.8438,
+     "kind": 0.8229,
+     "within_kind": 0.5417,
+     "dict_acc": 0.5
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.4479,
+     "kind": 0.4792,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.5833,
+     "top5": 0.9167,
+     "kind": 0.9062,
+     "within_kind": 0.6354,
+     "dict_acc": 0.5104
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.1771,
+     "top5": 0.4375,
+     "kind": 0.5104,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.5417,
+     "kind": 0.5417,
+     "within_kind": 0.4062,
+     "dict_acc": 0.2708
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.5312,
+     "kind": 0.5312,
+     "within_kind": 0.3229,
+     "dict_acc": 0.2396
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.2604,
+     "kind": 0.3542,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.5729,
+     "kind": 0.5625,
+     "within_kind": 0.4167,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.3125,
+     "kind": 0.5312,
+     "within_kind": 0.1979,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2083,
+     "kind": 0.25,
+     "within_kind": 0.2604,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.4688,
+     "kind": 0.5104,
+     "within_kind": 0.3646,
+     "dict_acc": 0.1667
+    }
+   ],
+   "position0_anchor_rows_back": [
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.3542,
+     "top5": 0.7604,
+     "kind": 0.6458,
+     "within_kind": 0.5625,
+     "dict_acc": 0.3438
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.25,
+     "top5": 0.5729,
+     "kind": 0.6146,
+     "within_kind": 0.3646,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.3542,
+     "kind": 0.2708,
+     "within_kind": 0.25,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.3125,
+     "kind": 0.3646,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.4688,
+     "kind": 0.4688,
+     "within_kind": 0.3021,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.3125,
+     "kind": 0.4375,
+     "within_kind": 0.1875,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.4375,
+     "kind": 0.5833,
+     "within_kind": 0.25,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.4271,
+     "kind": 0.4583,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.5312,
+     "top5": 0.8333,
+     "kind": 0.8229,
+     "within_kind": 0.6146,
+     "dict_acc": 0.4583
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.4062,
+     "top5": 0.8021,
+     "kind": 0.7812,
+     "within_kind": 0.5625,
+     "dict_acc": 0.3438
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2292,
+     "top5": 0.6875,
+     "kind": 0.6042,
+     "within_kind": 0.4167,
+     "dict_acc": 0.2708
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.2812,
+     "top5": 0.5729,
+     "kind": 0.6667,
+     "within_kind": 0.3854,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1771,
+     "kind": 0.3021,
+     "within_kind": 0.1771,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.3229,
+     "top5": 0.5521,
+     "kind": 0.5625,
+     "within_kind": 0.4375,
+     "dict_acc": 0.3021
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.25,
+     "kind": 0.3646,
+     "within_kind": 0.1771,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.2083,
+     "kind": 0.25,
+     "within_kind": 0.2292,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.4375,
+     "kind": 0.4583,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.2396,
+     "top5": 0.5208,
+     "kind": 0.5833,
+     "within_kind": 0.4271,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.6146,
+     "kind": 0.6562,
+     "within_kind": 0.3125,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.2292,
+     "top5": 0.5521,
+     "kind": 0.6458,
+     "within_kind": 0.3125,
+     "dict_acc": 0.2708
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Llama-3.2-3B",
+     "xfam": false,
+     "top1": 0.7917,
+     "top5": 0.9792,
+     "kind": 0.9479,
+     "within_kind": 0.8333,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.3229,
+     "kind": 0.3438,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.4167,
+     "top5": 0.7812,
+     "kind": 0.8021,
+     "within_kind": 0.4792,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.3333,
+     "kind": 0.4792,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2708,
+     "kind": 0.3542,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2292,
+     "top5": 0.4792,
+     "kind": 0.5521,
+     "within_kind": 0.3542,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.2188,
+     "top5": 0.4583,
+     "kind": 0.625,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3438,
+     "kind": 0.4271,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.2604,
+     "top5": 0.6146,
+     "kind": 0.7083,
+     "within_kind": 0.3646,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": false,
+     "top1": 0.8125,
+     "top5": 0.9583,
+     "kind": 0.9896,
+     "within_kind": 0.8229,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.2708,
+     "kind": 0.3854,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.6771,
+     "top5": 0.9062,
+     "kind": 0.8646,
+     "within_kind": 0.7188,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.25,
+     "kind": 0.4271,
+     "within_kind": 0.1979,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2292,
+     "kind": 0.25,
+     "within_kind": 0.2083,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.4896,
+     "kind": 0.4583,
+     "within_kind": 0.3021,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.3646,
+     "kind": 0.5833,
+     "within_kind": 0.1771,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.2812,
+     "kind": 0.3125,
+     "within_kind": 0.25,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1771,
+     "kind": 0.2604,
+     "within_kind": 0.1458,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.0417,
+     "top5": 0.1667,
+     "kind": 0.2812,
+     "within_kind": 0.1667,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1771,
+     "kind": 0.2812,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.4062,
+     "kind": 0.5521,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0417,
+     "top5": 0.1042,
+     "kind": 0.1979,
+     "within_kind": 0.1562,
+     "dict_acc": 0.0312
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.3542,
+     "kind": 0.5729,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.2604,
+     "kind": 0.4479,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2083,
+     "kind": 0.2812,
+     "within_kind": 0.1562,
+     "dict_acc": 0.0625
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.4479,
+     "kind": 0.5729,
+     "within_kind": 0.25,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.2917,
+     "top5": 0.5521,
+     "kind": 0.6354,
+     "within_kind": 0.375,
+     "dict_acc": 0.3021
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.4479,
+     "top5": 0.7812,
+     "kind": 0.7083,
+     "within_kind": 0.5833,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.5,
+     "top5": 0.9271,
+     "kind": 0.8438,
+     "within_kind": 0.6146,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.4688,
+     "kind": 0.5104,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.3854,
+     "kind": 0.5625,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.25,
+     "kind": 0.2396,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.5208,
+     "kind": 0.6354,
+     "within_kind": 0.2917,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3542,
+     "kind": 0.4792,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.2917,
+     "kind": 0.3646,
+     "within_kind": 0.2188,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2083,
+     "kind": 0.4271,
+     "within_kind": 0.1667,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3125,
+     "kind": 0.4896,
+     "within_kind": 0.1771,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3021,
+     "kind": 0.4271,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "gpt2",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0312,
+     "top5": 0.1979,
+     "kind": 0.2292,
+     "within_kind": 0.1667,
+     "dict_acc": 0.0312
+    },
+    {
+     "a": "gpt2",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3646,
+     "kind": 0.5625,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "gpt2",
+     "b": "gpt2-large",
+     "xfam": false,
+     "top1": 0.0938,
+     "top5": 0.3854,
+     "kind": 0.375,
+     "within_kind": 0.3125,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "gpt2",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.6354,
+     "kind": 0.6042,
+     "within_kind": 0.3333,
+     "dict_acc": 0.3229
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.1667,
+     "kind": 0.2188,
+     "within_kind": 0.2083,
+     "dict_acc": 0.0521
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3438,
+     "kind": 0.5312,
+     "within_kind": 0.1875,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2188,
+     "kind": 0.3229,
+     "within_kind": 0.1458,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2188,
+     "kind": 0.3229,
+     "within_kind": 0.1562,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0417,
+     "top5": 0.1875,
+     "kind": 0.2708,
+     "within_kind": 0.1458,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.4479,
+     "kind": 0.5521,
+     "within_kind": 0.2188,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.2604,
+     "kind": 0.4271,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gpt2",
+     "xfam": false,
+     "top1": 0.0833,
+     "top5": 0.3125,
+     "kind": 0.4167,
+     "within_kind": 0.1875,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "gpt2-large",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.4792,
+     "kind": 0.5104,
+     "within_kind": 0.2604,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.1667,
+     "kind": 0.3333,
+     "within_kind": 0.1458,
+     "dict_acc": 0.0729
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.375,
+     "kind": 0.4583,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.4062,
+     "kind": 0.6458,
+     "within_kind": 0.1771,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2292,
+     "top5": 0.5625,
+     "kind": 0.6562,
+     "within_kind": 0.3646,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.5,
+     "kind": 0.5208,
+     "within_kind": 0.3021,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.4271,
+     "kind": 0.4062,
+     "within_kind": 0.3125,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.5521,
+     "kind": 0.6458,
+     "within_kind": 0.3125,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.5417,
+     "kind": 0.6875,
+     "within_kind": 0.2812,
+     "dict_acc": 0.3229
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.25,
+     "top5": 0.5312,
+     "kind": 0.6771,
+     "within_kind": 0.3229,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.2812,
+     "kind": 0.4792,
+     "within_kind": 0.25,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.5417,
+     "top5": 0.8438,
+     "kind": 0.8333,
+     "within_kind": 0.625,
+     "dict_acc": 0.4583
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.2188,
+     "top5": 0.5625,
+     "kind": 0.5312,
+     "within_kind": 0.3438,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.4479,
+     "kind": 0.5729,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.3438,
+     "kind": 0.5208,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.1354,
+     "kind": 0.375,
+     "within_kind": 0.2083,
+     "dict_acc": 0.0625
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.4375,
+     "kind": 0.4167,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0312,
+     "top5": 0.2083,
+     "kind": 0.2812,
+     "within_kind": 0.125,
+     "dict_acc": 0.0521
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2188,
+     "kind": 0.3958,
+     "within_kind": 0.1667,
+     "dict_acc": 0.0729
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.2812,
+     "kind": 0.3542,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1146
+    }
+   ],
+   "position0_probe_rows_back": [
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.3854,
+     "top5": 0.75,
+     "kind": 0.7708,
+     "within_kind": 0.4896,
+     "dict_acc": 0.3333
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.4479,
+     "top5": 0.7917,
+     "kind": 0.7396,
+     "within_kind": 0.5625,
+     "dict_acc": 0.3229
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.5208,
+     "kind": 0.5625,
+     "within_kind": 0.3125,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.3958,
+     "kind": 0.4271,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.3333,
+     "top5": 0.6562,
+     "kind": 0.7188,
+     "within_kind": 0.4583,
+     "dict_acc": 0.2708
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.2604,
+     "kind": 0.4792,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1042
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.4375,
+     "kind": 0.5,
+     "within_kind": 0.2708,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.4896,
+     "kind": 0.5417,
+     "within_kind": 0.3229,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.5104,
+     "top5": 0.8229,
+     "kind": 0.7604,
+     "within_kind": 0.6042,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.4271,
+     "top5": 0.8021,
+     "kind": 0.7708,
+     "within_kind": 0.5417,
+     "dict_acc": 0.3333
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.3646,
+     "top5": 0.75,
+     "kind": 0.7812,
+     "within_kind": 0.4792,
+     "dict_acc": 0.3229
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.2188,
+     "top5": 0.5312,
+     "kind": 0.5729,
+     "within_kind": 0.3542,
+     "dict_acc": 0.2604
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.3125,
+     "kind": 0.3958,
+     "within_kind": 0.1667,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.4062,
+     "top5": 0.7083,
+     "kind": 0.6979,
+     "within_kind": 0.5312,
+     "dict_acc": 0.3021
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.2396,
+     "kind": 0.3646,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3125,
+     "kind": 0.4479,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.4479,
+     "kind": 0.4792,
+     "within_kind": 0.2917,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.2708,
+     "top5": 0.7083,
+     "kind": 0.625,
+     "within_kind": 0.4062,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.4688,
+     "top5": 0.7292,
+     "kind": 0.7812,
+     "within_kind": 0.5521,
+     "dict_acc": 0.3229
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.3646,
+     "top5": 0.6667,
+     "kind": 0.7292,
+     "within_kind": 0.4583,
+     "dict_acc": 0.3229
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Llama-3.2-3B",
+     "xfam": false,
+     "top1": 0.7917,
+     "top5": 0.9792,
+     "kind": 0.9479,
+     "within_kind": 0.8333,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.4896,
+     "kind": 0.4583,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.4167,
+     "top5": 0.7812,
+     "kind": 0.8021,
+     "within_kind": 0.4792,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.4062,
+     "kind": 0.5521,
+     "within_kind": 0.2292,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.4167,
+     "kind": 0.5729,
+     "within_kind": 0.3125,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2396,
+     "top5": 0.4896,
+     "kind": 0.5729,
+     "within_kind": 0.3333,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.2917,
+     "top5": 0.6875,
+     "kind": 0.6458,
+     "within_kind": 0.4375,
+     "dict_acc": 0.2917
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.4479,
+     "kind": 0.5208,
+     "within_kind": 0.3125,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.5625,
+     "kind": 0.6771,
+     "within_kind": 0.2917,
+     "dict_acc": 0.2604
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": false,
+     "top1": 0.8125,
+     "top5": 0.9583,
+     "kind": 0.9896,
+     "within_kind": 0.8229,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.4375,
+     "kind": 0.3854,
+     "within_kind": 0.2396,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.6771,
+     "top5": 0.9062,
+     "kind": 0.8646,
+     "within_kind": 0.7188,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2292,
+     "kind": 0.5,
+     "within_kind": 0.1667,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0312,
+     "top5": 0.1771,
+     "kind": 0.2188,
+     "within_kind": 0.1771,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2917,
+     "kind": 0.3542,
+     "within_kind": 0.2812,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.4792,
+     "kind": 0.5938,
+     "within_kind": 0.3021,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3438,
+     "kind": 0.4271,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.2396,
+     "kind": 0.3333,
+     "within_kind": 0.1458,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.4375,
+     "kind": 0.4479,
+     "within_kind": 0.2917,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3854,
+     "kind": 0.5625,
+     "within_kind": 0.2396,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.2604,
+     "top5": 0.6146,
+     "kind": 0.7083,
+     "within_kind": 0.3438,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.2188,
+     "kind": 0.4167,
+     "within_kind": 0.1979,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.2604,
+     "kind": 0.4167,
+     "within_kind": 0.25,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.5417,
+     "kind": 0.7083,
+     "within_kind": 0.3646,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2292,
+     "kind": 0.3438,
+     "within_kind": 0.1771,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.6562,
+     "kind": 0.7188,
+     "within_kind": 0.3854,
+     "dict_acc": 0.2708
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.2812,
+     "top5": 0.6042,
+     "kind": 0.7396,
+     "within_kind": 0.375,
+     "dict_acc": 0.3021
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.4479,
+     "top5": 0.7812,
+     "kind": 0.7083,
+     "within_kind": 0.5833,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.5,
+     "top5": 0.9271,
+     "kind": 0.8438,
+     "within_kind": 0.6146,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.2292,
+     "top5": 0.5938,
+     "kind": 0.7292,
+     "within_kind": 0.3125,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3542,
+     "kind": 0.5104,
+     "within_kind": 0.2396,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.5,
+     "kind": 0.5938,
+     "within_kind": 0.2604,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2604,
+     "top5": 0.5521,
+     "kind": 0.7188,
+     "within_kind": 0.375,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.2604,
+     "top5": 0.6458,
+     "kind": 0.7604,
+     "within_kind": 0.3542,
+     "dict_acc": 0.2396
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3021,
+     "kind": 0.4271,
+     "within_kind": 0.1875,
+     "dict_acc": 0.1042
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.2396,
+     "kind": 0.2708,
+     "within_kind": 0.2083,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3542,
+     "kind": 0.4896,
+     "within_kind": 0.2188,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2604,
+     "kind": 0.4479,
+     "within_kind": 0.1146,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gpt2",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.3021,
+     "kind": 0.3229,
+     "within_kind": 0.2292,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "gpt2",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.3021,
+     "kind": 0.4583,
+     "within_kind": 0.1458,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "gpt2",
+     "b": "gpt2-large",
+     "xfam": false,
+     "top1": 0.1562,
+     "top5": 0.4479,
+     "kind": 0.6146,
+     "within_kind": 0.2917,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "gpt2",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.4896,
+     "kind": 0.5312,
+     "within_kind": 0.3958,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.25,
+     "kind": 0.1771,
+     "within_kind": 0.1979,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.4062,
+     "kind": 0.4583,
+     "within_kind": 0.3125,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3229,
+     "kind": 0.4479,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.4271,
+     "kind": 0.5104,
+     "within_kind": 0.3438,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1875,
+     "kind": 0.2604,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.3229,
+     "kind": 0.2188,
+     "within_kind": 0.2812,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.5833,
+     "kind": 0.6146,
+     "within_kind": 0.3438,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gpt2",
+     "xfam": false,
+     "top1": 0.1562,
+     "top5": 0.4271,
+     "kind": 0.5417,
+     "within_kind": 0.2396,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "gpt2-large",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.5,
+     "top5": 0.8125,
+     "kind": 0.8333,
+     "within_kind": 0.5938,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.1667,
+     "kind": 0.3333,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.4688,
+     "kind": 0.5625,
+     "within_kind": 0.2812,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.3646,
+     "kind": 0.4792,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2188,
+     "top5": 0.5625,
+     "kind": 0.5312,
+     "within_kind": 0.3229,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3646,
+     "kind": 0.4896,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.6875,
+     "kind": 0.6875,
+     "within_kind": 0.375,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.6354,
+     "kind": 0.7188,
+     "within_kind": 0.2917,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.2083,
+     "top5": 0.5,
+     "kind": 0.6146,
+     "within_kind": 0.3125,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.3542,
+     "top5": 0.7292,
+     "kind": 0.7917,
+     "within_kind": 0.4583,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1979,
+     "top5": 0.4688,
+     "kind": 0.5312,
+     "within_kind": 0.2812,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.5104,
+     "top5": 0.8021,
+     "kind": 0.8021,
+     "within_kind": 0.6146,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.3021,
+     "top5": 0.6562,
+     "kind": 0.7604,
+     "within_kind": 0.3438,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.3229,
+     "top5": 0.6771,
+     "kind": 0.7083,
+     "within_kind": 0.4062,
+     "dict_acc": 0.2917
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.4896,
+     "kind": 0.5833,
+     "within_kind": 0.25,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.2083,
+     "kind": 0.4062,
+     "within_kind": 0.1771,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.3125,
+     "top5": 0.7396,
+     "kind": 0.7708,
+     "within_kind": 0.4062,
+     "dict_acc": 0.2396
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0417,
+     "top5": 0.1875,
+     "kind": 0.2917,
+     "within_kind": 0.1771,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2292,
+     "kind": 0.3542,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1979,
+     "top5": 0.5104,
+     "kind": 0.4062,
+     "within_kind": 0.375,
+     "dict_acc": 0.1771
+    }
+   ],
+   "start_token_model_rows_back": [
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.3854,
+     "top5": 0.7188,
+     "kind": 0.7604,
+     "within_kind": 0.4896,
+     "dict_acc": 0.3333
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.3542,
+     "top5": 0.7083,
+     "kind": 0.6979,
+     "within_kind": 0.4896,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.3958,
+     "kind": 0.4167,
+     "within_kind": 0.2812,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.3958,
+     "kind": 0.4688,
+     "within_kind": 0.25,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.2917,
+     "top5": 0.6979,
+     "kind": 0.6875,
+     "within_kind": 0.4375,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3021,
+     "kind": 0.4792,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1042
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.4479,
+     "kind": 0.5312,
+     "within_kind": 0.2708,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1979,
+     "top5": 0.5104,
+     "kind": 0.5417,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.5104,
+     "top5": 0.8229,
+     "kind": 0.7708,
+     "within_kind": 0.6146,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.4479,
+     "top5": 0.8021,
+     "kind": 0.8021,
+     "within_kind": 0.5521,
+     "dict_acc": 0.3333
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.3646,
+     "top5": 0.7292,
+     "kind": 0.6875,
+     "within_kind": 0.5208,
+     "dict_acc": 0.3438
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.3021,
+     "top5": 0.625,
+     "kind": 0.625,
+     "within_kind": 0.4688,
+     "dict_acc": 0.2708
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2917,
+     "kind": 0.4062,
+     "within_kind": 0.1771,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.3125,
+     "top5": 0.6667,
+     "kind": 0.625,
+     "within_kind": 0.4896,
+     "dict_acc": 0.3021
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.25,
+     "kind": 0.375,
+     "within_kind": 0.1875,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.3438,
+     "kind": 0.4479,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.4479,
+     "kind": 0.4688,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.2917,
+     "top5": 0.7188,
+     "kind": 0.6354,
+     "within_kind": 0.4271,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.3021,
+     "top5": 0.625,
+     "kind": 0.6875,
+     "within_kind": 0.4479,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.3542,
+     "top5": 0.625,
+     "kind": 0.7083,
+     "within_kind": 0.4792,
+     "dict_acc": 0.3438
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Llama-3.2-3B",
+     "xfam": false,
+     "top1": 0.8333,
+     "top5": 0.9792,
+     "kind": 0.9896,
+     "within_kind": 0.8438,
+     "dict_acc": 0.5104
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.2917,
+     "top5": 0.6562,
+     "kind": 0.6979,
+     "within_kind": 0.3854,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.4479,
+     "top5": 0.8125,
+     "kind": 0.8021,
+     "within_kind": 0.5312,
+     "dict_acc": 0.375
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.3958,
+     "kind": 0.4896,
+     "within_kind": 0.2917,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.25,
+     "top5": 0.5312,
+     "kind": 0.6458,
+     "within_kind": 0.3438,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2604,
+     "top5": 0.5729,
+     "kind": 0.6562,
+     "within_kind": 0.3854,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.3438,
+     "top5": 0.6875,
+     "kind": 0.7396,
+     "within_kind": 0.4688,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.4479,
+     "kind": 0.4583,
+     "within_kind": 0.2917,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.6562,
+     "kind": 0.6979,
+     "within_kind": 0.375,
+     "dict_acc": 0.2708
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": false,
+     "top1": 0.7917,
+     "top5": 0.9688,
+     "kind": 0.9583,
+     "within_kind": 0.8229,
+     "dict_acc": 0.5104
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.3958,
+     "kind": 0.3125,
+     "within_kind": 0.2812,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.5208,
+     "top5": 0.8229,
+     "kind": 0.7917,
+     "within_kind": 0.625,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3542,
+     "kind": 0.5104,
+     "within_kind": 0.1875,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2604,
+     "kind": 0.3333,
+     "within_kind": 0.1979,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.3125,
+     "kind": 0.3438,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.2188,
+     "top5": 0.5729,
+     "kind": 0.5938,
+     "within_kind": 0.3125,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.3542,
+     "kind": 0.4375,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0417,
+     "top5": 0.2396,
+     "kind": 0.3438,
+     "within_kind": 0.125,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2292,
+     "top5": 0.5312,
+     "kind": 0.6354,
+     "within_kind": 0.3542,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.4479,
+     "kind": 0.5312,
+     "within_kind": 0.2812,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.2604,
+     "top5": 0.6146,
+     "kind": 0.75,
+     "within_kind": 0.3646,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2396,
+     "kind": 0.4167,
+     "within_kind": 0.2292,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2812,
+     "kind": 0.3854,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.5208,
+     "kind": 0.7188,
+     "within_kind": 0.3542,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2604,
+     "kind": 0.3438,
+     "within_kind": 0.1875,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.2812,
+     "top5": 0.6562,
+     "kind": 0.7917,
+     "within_kind": 0.3542,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.2292,
+     "top5": 0.6354,
+     "kind": 0.6042,
+     "within_kind": 0.3958,
+     "dict_acc": 0.3021
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.4271,
+     "top5": 0.8125,
+     "kind": 0.6979,
+     "within_kind": 0.5833,
+     "dict_acc": 0.375
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.4167,
+     "top5": 0.8542,
+     "kind": 0.8021,
+     "within_kind": 0.5104,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.625,
+     "kind": 0.6562,
+     "within_kind": 0.375,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2604,
+     "kind": 0.4583,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.5104,
+     "kind": 0.6771,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2188,
+     "top5": 0.5417,
+     "kind": 0.6458,
+     "within_kind": 0.3333,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.25,
+     "top5": 0.6771,
+     "kind": 0.6875,
+     "within_kind": 0.3333,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.2917,
+     "kind": 0.4375,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1042
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.2604,
+     "kind": 0.3021,
+     "within_kind": 0.2292,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.3854,
+     "kind": 0.3958,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3333,
+     "kind": 0.5625,
+     "within_kind": 0.1771,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "gpt2",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3125,
+     "kind": 0.3229,
+     "within_kind": 0.2292,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "gpt2",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2917,
+     "kind": 0.5,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2",
+     "b": "gpt2-large",
+     "xfam": false,
+     "top1": 0.1979,
+     "top5": 0.5104,
+     "kind": 0.6146,
+     "within_kind": 0.3542,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "gpt2",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.5312,
+     "kind": 0.5312,
+     "within_kind": 0.3958,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2604,
+     "kind": 0.2188,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.3958,
+     "kind": 0.4271,
+     "within_kind": 0.2708,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0938,
+     "top5": 0.3125,
+     "kind": 0.5104,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.5833,
+     "kind": 0.6458,
+     "within_kind": 0.2917,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.25,
+     "kind": 0.4479,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.3542,
+     "kind": 0.2396,
+     "within_kind": 0.2812,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.2604,
+     "top5": 0.6042,
+     "kind": 0.6875,
+     "within_kind": 0.3646,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gpt2",
+     "xfam": false,
+     "top1": 0.1979,
+     "top5": 0.4688,
+     "kind": 0.5833,
+     "within_kind": 0.3021,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "gpt2-large",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.5312,
+     "top5": 0.8542,
+     "kind": 0.875,
+     "within_kind": 0.5938,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.1771,
+     "kind": 0.2812,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1875,
+     "top5": 0.4479,
+     "kind": 0.5729,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.3854,
+     "kind": 0.4688,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2396,
+     "top5": 0.5729,
+     "kind": 0.625,
+     "within_kind": 0.3958,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.3542,
+     "kind": 0.4792,
+     "within_kind": 0.1875,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.3021,
+     "top5": 0.6771,
+     "kind": 0.6875,
+     "within_kind": 0.4062,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.2396,
+     "top5": 0.6146,
+     "kind": 0.5938,
+     "within_kind": 0.3438,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.2292,
+     "top5": 0.5,
+     "kind": 0.6354,
+     "within_kind": 0.3542,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.4479,
+     "top5": 0.7604,
+     "kind": 0.8021,
+     "within_kind": 0.5312,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1979,
+     "top5": 0.4792,
+     "kind": 0.5312,
+     "within_kind": 0.2917,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.5208,
+     "top5": 0.8125,
+     "kind": 0.8125,
+     "within_kind": 0.625,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.3021,
+     "top5": 0.6875,
+     "kind": 0.7396,
+     "within_kind": 0.3438,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.3333,
+     "top5": 0.7292,
+     "kind": 0.7292,
+     "within_kind": 0.4271,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1979,
+     "top5": 0.5417,
+     "kind": 0.6562,
+     "within_kind": 0.2708,
+     "dict_acc": 0.2292
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2396,
+     "kind": 0.4167,
+     "within_kind": 0.2083,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.3125,
+     "top5": 0.7396,
+     "kind": 0.75,
+     "within_kind": 0.4271,
+     "dict_acc": 0.25
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.2396,
+     "kind": 0.3021,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2083,
+     "kind": 0.3125,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1979,
+     "top5": 0.5,
+     "kind": 0.3958,
+     "within_kind": 0.3958,
+     "dict_acc": 0.1771
+    }
+   ],
+   "later_position_rows_back": [
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.4688,
+     "top5": 0.75,
+     "kind": 0.8021,
+     "within_kind": 0.5521,
+     "dict_acc": 0.3333
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.3021,
+     "top5": 0.6146,
+     "kind": 0.5833,
+     "within_kind": 0.4375,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.5521,
+     "kind": 0.5521,
+     "within_kind": 0.3438,
+     "dict_acc": 0.2396
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.4167,
+     "kind": 0.3854,
+     "within_kind": 0.2917,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.3021,
+     "top5": 0.6667,
+     "kind": 0.6667,
+     "within_kind": 0.3958,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.375,
+     "kind": 0.4583,
+     "within_kind": 0.2708,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.4062,
+     "kind": 0.4792,
+     "within_kind": 0.2917,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2396,
+     "top5": 0.5521,
+     "kind": 0.6354,
+     "within_kind": 0.3125,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "Qwen2.5-1.5B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.5833,
+     "top5": 0.9062,
+     "kind": 0.8958,
+     "within_kind": 0.6458,
+     "dict_acc": 0.5104
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.4479,
+     "top5": 0.7083,
+     "kind": 0.8229,
+     "within_kind": 0.5417,
+     "dict_acc": 0.3333
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2917,
+     "top5": 0.6562,
+     "kind": 0.6875,
+     "within_kind": 0.4167,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.6354,
+     "kind": 0.6354,
+     "within_kind": 0.3958,
+     "dict_acc": 0.3021
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3333,
+     "kind": 0.4792,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.3229,
+     "top5": 0.7812,
+     "kind": 0.6979,
+     "within_kind": 0.4688,
+     "dict_acc": 0.3438
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.1875,
+     "kind": 0.375,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.3542,
+     "kind": 0.4583,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.25,
+     "top5": 0.5625,
+     "kind": 0.6875,
+     "within_kind": 0.3333,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": false,
+     "top1": 0.2604,
+     "top5": 0.5417,
+     "kind": 0.5833,
+     "within_kind": 0.3438,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.2812,
+     "top5": 0.5833,
+     "kind": 0.6771,
+     "within_kind": 0.3646,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.6354,
+     "kind": 0.6667,
+     "within_kind": 0.3854,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Llama-3.2-3B",
+     "xfam": false,
+     "top1": 0.7917,
+     "top5": 0.9792,
+     "kind": 0.9479,
+     "within_kind": 0.8333,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.5,
+     "kind": 0.5104,
+     "within_kind": 0.2812,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.4167,
+     "top5": 0.7812,
+     "kind": 0.8021,
+     "within_kind": 0.4792,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.3229,
+     "kind": 0.4792,
+     "within_kind": 0.1875,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.3958,
+     "kind": 0.5312,
+     "within_kind": 0.25,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2396,
+     "top5": 0.4792,
+     "kind": 0.5417,
+     "within_kind": 0.3646,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "Llama-3.2-1B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.25,
+     "top5": 0.6042,
+     "kind": 0.6771,
+     "within_kind": 0.3542,
+     "dict_acc": 0.2708
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.5104,
+     "kind": 0.5104,
+     "within_kind": 0.3229,
+     "dict_acc": 0.2396
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.25,
+     "top5": 0.5938,
+     "kind": 0.7083,
+     "within_kind": 0.3125,
+     "dict_acc": 0.3021
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Llama-3.2-1B",
+     "xfam": false,
+     "top1": 0.8125,
+     "top5": 0.9583,
+     "kind": 0.9896,
+     "within_kind": 0.8229,
+     "dict_acc": 0.4479
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1042,
+     "top5": 0.3854,
+     "kind": 0.3438,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.6771,
+     "top5": 0.9062,
+     "kind": 0.8646,
+     "within_kind": 0.7188,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2604,
+     "kind": 0.4375,
+     "within_kind": 0.1979,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.25,
+     "kind": 0.2708,
+     "within_kind": 0.1771,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.4271,
+     "kind": 0.4688,
+     "within_kind": 0.2083,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "Llama-3.2-3B",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1667,
+     "top5": 0.4792,
+     "kind": 0.4688,
+     "within_kind": 0.2917,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.3021,
+     "kind": 0.375,
+     "within_kind": 0.2396,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2396,
+     "kind": 0.3958,
+     "within_kind": 0.2292,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.1458,
+     "top5": 0.4479,
+     "kind": 0.5312,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.4271,
+     "kind": 0.5521,
+     "within_kind": 0.2396,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.3021,
+     "top5": 0.625,
+     "kind": 0.7292,
+     "within_kind": 0.4167,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0417,
+     "top5": 0.2292,
+     "kind": 0.25,
+     "within_kind": 0.2083,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.2708,
+     "kind": 0.3125,
+     "within_kind": 0.25,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1146,
+     "top5": 0.2917,
+     "kind": 0.375,
+     "within_kind": 0.25,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "Phi-3.5-mini",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.2604,
+     "kind": 0.3542,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.2708,
+     "top5": 0.6354,
+     "kind": 0.7812,
+     "within_kind": 0.375,
+     "dict_acc": 0.2812
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.3333,
+     "top5": 0.7083,
+     "kind": 0.7917,
+     "within_kind": 0.4375,
+     "dict_acc": 0.3438
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.4479,
+     "top5": 0.7812,
+     "kind": 0.7083,
+     "within_kind": 0.5833,
+     "dict_acc": 0.3854
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.5,
+     "top5": 0.9271,
+     "kind": 0.8438,
+     "within_kind": 0.6146,
+     "dict_acc": 0.4688
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.2812,
+     "top5": 0.6667,
+     "kind": 0.7396,
+     "within_kind": 0.3646,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.25,
+     "kind": 0.3646,
+     "within_kind": 0.2292,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.5417,
+     "kind": 0.6042,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.2188,
+     "top5": 0.5833,
+     "kind": 0.5938,
+     "within_kind": 0.3646,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.2292,
+     "top5": 0.5312,
+     "kind": 0.6875,
+     "within_kind": 0.3229,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.3021,
+     "kind": 0.3854,
+     "within_kind": 0.2708,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1771,
+     "kind": 0.2604,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.3125,
+     "kind": 0.4375,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "gpt2",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.3125,
+     "kind": 0.4792,
+     "within_kind": 0.1562,
+     "dict_acc": 0.125
+    },
+    {
+     "a": "gpt2",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2083,
+     "kind": 0.1771,
+     "within_kind": 0.2188,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "gpt2",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.25,
+     "kind": 0.3854,
+     "within_kind": 0.1667,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "gpt2",
+     "b": "gpt2-large",
+     "xfam": false,
+     "top1": 0.3438,
+     "top5": 0.7708,
+     "kind": 0.7188,
+     "within_kind": 0.4583,
+     "dict_acc": 0.3438
+    },
+    {
+     "a": "gpt2",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.3438,
+     "top5": 0.6979,
+     "kind": 0.625,
+     "within_kind": 0.5104,
+     "dict_acc": 0.3542
+    },
+    {
+     "a": "gpt2",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.25,
+     "kind": 0.3542,
+     "within_kind": 0.1875,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.4792,
+     "kind": 0.4792,
+     "within_kind": 0.2708,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.3438,
+     "kind": 0.4375,
+     "within_kind": 0.2812,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.125,
+     "top5": 0.4271,
+     "kind": 0.5729,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1979,
+     "kind": 0.3333,
+     "within_kind": 0.1979,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0833,
+     "top5": 0.2812,
+     "kind": 0.2812,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1354
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.5521,
+     "kind": 0.625,
+     "within_kind": 0.3333,
+     "dict_acc": 0.1979
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gpt2",
+     "xfam": false,
+     "top1": 0.3125,
+     "top5": 0.6771,
+     "kind": 0.7083,
+     "within_kind": 0.4375,
+     "dict_acc": 0.3438
+    },
+    {
+     "a": "gpt2-large",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.4896,
+     "top5": 0.8333,
+     "kind": 0.8646,
+     "within_kind": 0.5729,
+     "dict_acc": 0.5
+    },
+    {
+     "a": "gpt2-large",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.1979,
+     "kind": 0.2604,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-1.5B",
+     "xfam": true,
+     "top1": 0.2396,
+     "top5": 0.5417,
+     "kind": 0.6979,
+     "within_kind": 0.2812,
+     "dict_acc": 0.1458
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-3B",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.5625,
+     "kind": 0.6979,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.25,
+     "top5": 0.5417,
+     "kind": 0.6146,
+     "within_kind": 0.4062,
+     "dict_acc": 0.2188
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.4062,
+     "kind": 0.4167,
+     "within_kind": 0.2188,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.3958,
+     "kind": 0.3438,
+     "within_kind": 0.3333,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.2292,
+     "top5": 0.5729,
+     "kind": 0.6771,
+     "within_kind": 0.3333,
+     "dict_acc": 0.1562
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.3021,
+     "top5": 0.6354,
+     "kind": 0.6979,
+     "within_kind": 0.4375,
+     "dict_acc": 0.3542
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.4479,
+     "top5": 0.8438,
+     "kind": 0.8229,
+     "within_kind": 0.5417,
+     "dict_acc": 0.5
+    },
+    {
+     "a": "pythia-410m",
+     "b": "Qwen2.5-0.5B",
+     "xfam": true,
+     "top1": 0.1354,
+     "top5": 0.4479,
+     "kind": 0.4792,
+     "within_kind": 0.3021,
+     "dict_acc": 0.1667
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-1.5B",
+     "xfam": false,
+     "top1": 0.5833,
+     "top5": 0.9167,
+     "kind": 0.9062,
+     "within_kind": 0.6354,
+     "dict_acc": 0.5104
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Qwen2.5-3B",
+     "xfam": false,
+     "top1": 0.1771,
+     "top5": 0.4375,
+     "kind": 0.5104,
+     "within_kind": 0.2604,
+     "dict_acc": 0.1875
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-1B",
+     "xfam": true,
+     "top1": 0.2604,
+     "top5": 0.5417,
+     "kind": 0.6354,
+     "within_kind": 0.3646,
+     "dict_acc": 0.2708
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Llama-3.2-3B",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.4375,
+     "kind": 0.5417,
+     "within_kind": 0.25,
+     "dict_acc": 0.2083
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "Phi-3.5-mini",
+     "xfam": true,
+     "top1": 0.0521,
+     "top5": 0.2604,
+     "kind": 0.3542,
+     "within_kind": 0.1979,
+     "dict_acc": 0.0833
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gemma-2-2b",
+     "xfam": true,
+     "top1": 0.1771,
+     "top5": 0.5625,
+     "kind": 0.5833,
+     "within_kind": 0.3333,
+     "dict_acc": 0.1771
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2",
+     "xfam": true,
+     "top1": 0.0625,
+     "top5": 0.3125,
+     "kind": 0.5312,
+     "within_kind": 0.1979,
+     "dict_acc": 0.1146
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "gpt2-large",
+     "xfam": true,
+     "top1": 0.0729,
+     "top5": 0.2083,
+     "kind": 0.25,
+     "within_kind": 0.2604,
+     "dict_acc": 0.0938
+    },
+    {
+     "a": "Qwen2.5-0.5B",
+     "b": "pythia-410m",
+     "xfam": true,
+     "top1": 0.1562,
+     "top5": 0.4688,
+     "kind": 0.5104,
+     "within_kind": 0.3646,
+     "dict_acc": 0.1667
+    }
+   ]
+  }
+ },
+ "verdict": "ONLY_POSITION0_ROWS_BACK__undoes_at_least_half",
+ "gates": {
+  "G_control": true,
+  "G_position0_half": true,
+  "G_position0_settled": true,
+  "G_others_half": false,
+  "G_others_settled": true
+ },
+ "gates_sha256": "2af90ddc74faafd2045b72324ac1e89372805dad50218e22fc0245c9f35df9a9"
+}

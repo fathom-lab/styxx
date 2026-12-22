@@ -223,3 +223,7 @@ papers/mind-instrument/telepathy-v1/receipt_clean_reps.json -text
 papers/mind-instrument/telepathy-v1/run_rows_back.py -text
 papers/mind-instrument/telepathy-v1/build_one_token_masks.py -text
 papers/mind-instrument/telepathy-v1/one_token_masks.json -text
+
+# The rows-back run's receipt is committed byte for byte as the runner wrote it:
+# checks_after_rows_back_run.json records the sha256 of those bytes.
+papers/mind-instrument/telepathy-v1/receipt_rows_back.json -text
