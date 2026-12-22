@@ -1,0 +1,8 @@
+June-like made-up world (16 kinds of 12 with sub-kinds), each side 6 anchors per kind, 4 pairs, 96 candidates, chance 0.0104
+  shared 6 of 6 per kind: top-1 through the found pairing 0.784  kind 1.000  anchors paired within their kind 1.000  sibling pairing 0.792  |  soft, uniform start 0.008  soft, best of two starts 0.789
+  shared 3 of 6 per kind: top-1 through the found pairing 0.458  kind 0.880  anchors paired within their kind 0.938  sibling pairing 0.604  |  soft, uniform start 0.133  soft, best of two starts 0.500
+  shared 0 of 6 per kind: top-1 through the found pairing 0.328  kind 0.776  anchors paired within their kind 0.938  sibling pairing 0.492  |  soft, uniform start 0.068  soft, best of two starts 0.299
+bank-like made-up world (uneven clusters, no sub-structure), each side a random 100 of 200 anchors, 3 pairs, 40 candidates, chance 0.0250
+  shared 100 of 100: top-1 through the found pairing 1.000  sibling pairing 1.000  |  soft, uniform start 1.000  soft, best of two starts 1.000
+  shared 50 of 100: top-1 through the found pairing 0.300  sibling pairing 0.917  |  soft, uniform start 0.317  soft, best of two starts 0.300
+  shared 0 of 100: top-1 through the found pairing 0.142  sibling pairing 0.775  |  soft, uniform start 0.250  soft, best of two starts 0.250

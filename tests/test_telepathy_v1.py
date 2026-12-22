@@ -26,6 +26,7 @@ PREREG_VOTE = TV1 / "PREREG_telepathy_v1_vote_2026_12_21.md"
 PREREG_HUB = TV1 / "PREREG_telepathy_v1_hub_2026_12_21.md"
 PREREG_CLEAN_SEARCHES = TV1 / "PREREG_telepathy_v1_clean_searches_2026_12_21.md"
 PREREG_FORWARD = TV1 / "PREREG_telepathy_v1_forward_2026_12_22.md"
+PREREG_CONTACT = TV1 / "PREREG_telepathy_v1_contact_2026_12_22.md"
 
 
 def _load(name: str, path: Path):
@@ -376,7 +377,10 @@ def _locked(prereg: Path) -> dict:
                                                             "fresh_words.py", "extract_reps_clean.py",
                                                             "telepathy_vote.py", "run_vote.py",
                                                             "telepathy_landmarks.py", "run_landmarks.py",
-                                                            "telepathy_search.py", "telepathy_lib.py", "run.py"])])
+                                                            "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_CONTACT, ["run_contact.py", "telepathy_landmarks.py",
+                                                            "run_landmarks.py", "telepathy_search.py",
+                                                            "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -727,3 +731,72 @@ def test_forward_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
     control = rec["result"]["control"]
     assert control["fresh_arrays_sha256"] == hashlib.sha256((TV1 / "reps_fresh.npz").read_bytes()).hexdigest()
     assert control["clean_arrays_sha256"] == hashlib.sha256((TV1 / "reps_clean.npz").read_bytes()).hexdigest()
+
+
+# ------------------------------------------------------------------ first contact
+
+
+def test_contact_splits_share_what_the_level_says_and_nothing_more():
+    for name in ("telepathy_search", "telepathy_landmarks"):
+        _load(name, TV1 / f"{name}.py")
+    rc = _load("run_contact", TV1 / "run_contact.py")
+    r = np.random.default_rng(3)
+    for level, shared in rc.J_SHARED.items():
+        sa, sb = rc.split_j(r, shared)
+        assert len(sa) == len(sb) == 48 and len(set(sa)) == len(set(sb)) == 48
+        assert all((sa // 12 == k).sum() == 6 and (sb // 12 == k).sum() == 6 for k in range(8))
+        assert len(set(sa) & set(sb)) == 8 * shared
+        assert all(len(set(sa[sa // 12 == k]) & set(sb[sb // 12 == k])) == shared for k in range(8))
+    assert rc.J_SHARED == {"full": 6, "half": 3, "none": 0} and rc.A_SHARED == {"full": 196, "half": 98, "none": 0}
+    for shared in (196, 98, 0):
+        sa, sb = rc.split_a(r, 392, 196, shared)
+        assert len(set(sa)) == len(set(sb)) == 196 and len(set(sa) & set(sb)) == shared
+        assert max(sa.max(), sb.max()) < 392
+
+
+def test_contact_handshake_on_the_made_up_world():
+    for name in ("telepathy_search", "telepathy_landmarks"):
+        _load(name, TV1 / f"{name}.py")
+    rc = _load("run_contact", TV1 / "run_contact.py")
+    rc._init(rc.worlds(True))
+    a, b = run.MINDS[0], run.MINDS[2]
+    same = rc.contact(("J", "full", a, a, 0, 0))                # a copy in hidden orders: the identity
+    assert same["self"] is True and same["xfam"] is False and same["n_held"] == same["n_shared"] == 48
+    assert same["shared_paired_right"] == 1.0 and same["sibling_pairing_agrees"] == 1.0
+    none = rc.contact(("J", "none", a, b, 1, 2))
+    assert none["xfam"] is True and none["n_shared"] == 0 and none["shared_paired_right"] is None
+    assert 0.0 <= none["top1"] <= 1.0 and 0.0 <= none["paired_with_same_kind"] <= 1.0
+    assert none["random_pairing_top1"] < 0.1                    # random pairings sit near chance, 1 in 96
+    assert none == rc.contact(("J", "none", a, b, 1, 2))        # every draw comes from the row's own seed
+    half = rc.contact(("A", "half", "Llama-3.2-3B", "gemma-2-2b", 0, 1))
+    assert half["n_held"] == 100 and half["n_shared"] == 50 and "kind" not in half
+    s = rc.summarise([rc.contact(("J", lv, a, y, 0, i)) for lv in rc.LEVELS for i, y in enumerate((a, b))])
+    assert s["chance"] == pytest.approx(1 / 96, abs=1e-6) and s["full"]["n_rows"] == 1
+    assert s["full"]["same_model"]["n_rows"] == 1 and s["none"]["n_shared"] == 0
+    assert s["half_over_full"] == pytest.approx(s["half"]["top1"] / s["full"]["top1"], abs=1e-5)
+
+
+def test_contact_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_contact.json"
+    if not receipt.exists():
+        pytest.skip("first contact's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_CONTACT.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    res = rec["result"]
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_CONTACT)
+    assert rec["arrays_sha256"]["reps_clean.npz"] == hashlib.sha256((TV1 / "reps_clean.npz").read_bytes()).hexdigest()
+    rows = res["rows"]
+    assert len(rows) == 3 * (100 * 3 + 25)
+    for arena, n_x, held, shared in (("J", 240, 48, {"full": 48, "half": 24, "none": 0}),
+                                     ("A", 16, 196, {"full": 196, "half": 98, "none": 0})):
+        for level in ("full", "half", "none"):
+            X = [r for r in rows if r["arena"] == arena and r["level"] == level and r["xfam"]]
+            assert len(X) == n_x == res[arena][level]["n_rows"]
+            assert all(r["n_held"] == held and r["n_shared"] == shared[level] for r in X)
+            assert res[arena][level]["top1"] == pytest.approx(np.mean([r["top1"] for r in X]), abs=1e-5)
+    assert res["control"]["n"] == 35
+    assert res["half_ok"] == int(res["J"]["half_over_full"] >= 0.5 and res["A"]["half_over_full"] >= 0.5)

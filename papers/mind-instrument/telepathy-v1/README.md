@@ -1,6 +1,6 @@
 # telepathy v1
 
-Seven studies, an eighth sealed and waiting on an extraction, and a ninth sealed and waiting on its run, of the lab's June "telepathy" protocol (`../PREREG_telepathy_v0_2026_06_10.md`): a new word is
+Eight studies, an eighth plan sealed and waiting on an extraction, and a tenth run and waiting on its write-up, of the lab's June "telepathy" protocol (`../PREREG_telepathy_v0_2026_06_10.md`): a new word is
 sent from one language model to another as its 96 distances to the sender's anchor words, through a
 dictionary found without labels.
 
@@ -32,7 +32,10 @@ dictionary found without labels.
 | `fresh_words.py` | the two new word sets and the rule that built them (locked) |
 | `extract_reps_fresh.py` | the extraction for that plan (locked): the locked extractor's model loop over sixteen models and three word sets; needs torch, transformers and the models; never run against a model by its author, and the six new repositories were named from memory and are unchecked |
 | `run_forward.py` | the scoring for that plan (locked, numpy only); it waits for `reps_fresh.npz` and `extract_fresh_meta.json` |
-| `PREREG_telepathy_v1_rows_back_2026_12_22.md` | a ninth sealed plan, frozen before any mixture of the two array files was scored: which of June's rows, put back alone, are enough to undo at least half of the rise from June's arrays to the clean ones. June's rows are put back for some rows only and v0's reading is taken again; no model and no download |
+| `PREREG_telepathy_v1_contact_2026_12_22.md` | a ninth sealed plan, first contact: the two models no longer hold the same anchor words. Each holds half of them, sharing all, half or none, and nothing says which; the handshake is unchanged |
+| `run_contact.py`, `receipt_contact.json`, `RESULT_telepathy_v1_contact_2026_12_22.md` | its runner (locked, numpy only, committed arrays), the run and what it says: one result gate of four. With no anchor word in common a word crosses on the August bank (0.267, chance 0.014) and not on June's short list |
+| `made_up_contact.py`, `made_up_contact.txt` | first contact on made-up data before the seal, and a dropped arm: a soft coupling in place of the hard pairing |
+| `PREREG_telepathy_v1_rows_back_2026_12_22.md` | a tenth sealed plan, frozen before any mixture of the two array files was scored: which of June's rows, put back alone, are enough to undo at least half of the rise from June's arrays to the clean ones. June's rows are put back for some rows only and v0's reading is taken again; no model and no download |
 | `run_rows_back.py` | the runner that plan locks: it scores the two known sets, and only if they give the two receipts back does it copy rows between the two committed array files and score each mixture as `run.py` scores arrays; `receipt_rows_back.json` and its RESULT are added after the run |
 | `build_one_token_masks.py`, `one_token_masks.json` | which bare-word inputs are one token alone, by the ten tokenizers; built once before that plan was frozen and locked by it. The builder needs transformers and the tokenizers in the local cache, and is not part of the run |
 | `rows_back_before_the_seal.py`, `rows_back_before_the_seal.txt` | what had been computed from the two known sets before that plan was frozen: the row lists against the groups the arrays show, the runner's control, the spread of the known rise over probe words and over pairs of models, and where the known rise sits among pairs, start-token classes and models. Not locked; gates nothing |
@@ -57,6 +60,14 @@ No model and no download. About 15 minutes on 4 CPU cores:
 
 ```
 python papers/mind-instrument/telepathy-v1/run_clean_searches.py --out /tmp/receipt_clean_searches_again.json
+```
+
+## re-running first contact
+
+No model and no download. About 25 minutes on 4 CPU cores:
+
+```
+python papers/mind-instrument/telepathy-v1/run_contact.py --out /tmp/receipt_contact_again.json
 ```
 
 ## running the forward test (not run yet)
