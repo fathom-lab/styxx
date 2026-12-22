@@ -35,6 +35,9 @@ dictionary found without labels.
 | `PREREG_telepathy_v1_contact_2026_12_22.md` | a ninth sealed plan, first contact: the two models no longer hold the same anchor words. Each holds half of them, sharing all, half or none, and nothing says which; the handshake is unchanged |
 | `run_contact.py`, `receipt_contact.json`, `RESULT_telepathy_v1_contact_2026_12_22.md` | its runner (locked, numpy only, committed arrays), the run and what it says: one result gate of four. With no anchor word in common a word crosses on the August bank (0.267, chance 0.014) and not on June's short list |
 | `made_up_contact.py`, `made_up_contact.txt` | first contact on made-up data before the seal, and a dropped arm: a soft coupling in place of the hard pairing |
+| `PREREG_telepathy_v1_interpreter_2026_12_22.md` | a tenth sealed plan, the interpreter: sender and receiver share no anchor word and never meet; a third model that holds both lists stands between them, with or without holding the word that is sent |
+| `run_interpreter.py` | its runner (locked, numpy only, committed arrays). Three interpreters (guide, blind, relay), two blind interpreters in a row on the bank, and the direct pairing on the same splits |
+| `made_up_interpreter.py`, `made_up_interpreter.txt` | made-up data before the seal: how the blind interpreter was chosen (rebuild a point in its own space, against forwarding likeness scores) |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study

@@ -1,0 +1,24 @@
+made-up worlds, true dictionaries, first split; mean top-1 over 24 triples. Not a result.
+
+world J: 48 anchors a list, 96 candidate words, chance 0.0104
+  likeness                 0.318
+  relay                    0.812
+  rebuild, picked ridge    0.508
+  rebuild, ridge 0.003     0.227
+  rebuild, ridge 0.01      0.315
+  rebuild, ridge 0.03      0.401
+  rebuild, ridge 0.1       0.499
+  rebuild, ridge 0.3       0.519
+  rebuild, ridge 1.0       0.478
+
+world A: 100 anchors a list, 40 candidate words, chance 0.0250
+  likeness                 0.682
+  relay                    0.993
+  rebuild, picked ridge    0.939
+  rebuild, ridge 0.003     0.954
+  rebuild, ridge 0.01      0.954
+  rebuild, ridge 0.03      0.953
+  rebuild, ridge 0.1       0.951
+  rebuild, ridge 0.3       0.939
+  rebuild, ridge 1.0       0.902
+

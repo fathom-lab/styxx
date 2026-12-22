@@ -27,6 +27,7 @@ PREREG_HUB = TV1 / "PREREG_telepathy_v1_hub_2026_12_21.md"
 PREREG_CLEAN_SEARCHES = TV1 / "PREREG_telepathy_v1_clean_searches_2026_12_21.md"
 PREREG_FORWARD = TV1 / "PREREG_telepathy_v1_forward_2026_12_22.md"
 PREREG_CONTACT = TV1 / "PREREG_telepathy_v1_contact_2026_12_22.md"
+PREREG_INTERPRETER = TV1 / "PREREG_telepathy_v1_interpreter_2026_12_22.md"
 
 
 def _load(name: str, path: Path):
@@ -380,7 +381,10 @@ def _locked(prereg: Path) -> dict:
                                                             "telepathy_search.py", "telepathy_lib.py", "run.py"]),
                                           (PREREG_CONTACT, ["run_contact.py", "telepathy_landmarks.py",
                                                             "run_landmarks.py", "telepathy_search.py",
-                                                            "telepathy_lib.py", "run.py"])])
+                                                            "telepathy_lib.py", "run.py"]),
+                                          (PREREG_INTERPRETER, ["run_interpreter.py", "telepathy_landmarks.py",
+                                                                "run_landmarks.py", "telepathy_search.py",
+                                                                "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -800,3 +804,106 @@ def test_contact_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
             assert res[arena][level]["top1"] == pytest.approx(np.mean([r["top1"] for r in X]), abs=1e-5)
     assert res["control"]["n"] == 35
     assert res["half_ok"] == int(res["J"]["half_over_full"] >= 0.5 and res["A"]["half_over_full"] >= 0.5)
+
+
+# ------------------------------------------------------------------ the interpreter
+
+
+def _interpreter():
+    for name in ("telepathy_search", "telepathy_landmarks"):
+        _load(name, TV1 / f"{name}.py")
+    return _load("run_interpreter", TV1 / "run_interpreter.py")
+
+
+def test_interpreter_lists_share_no_word_and_are_cut_as_the_plan_says():
+    ri = _interpreter()
+    W = ri.worlds(True)
+    assert (ri.SPLITS, ri.A_TWO, ri.A_THREE, ri.KEEPS) == (3, 196, 130, 0.8) and 2 * ri.A_TWO == 392 >= 3 * ri.A_THREE
+    seen = set()
+    for split in range(ri.SPLITS):
+        s1, s2 = ri.lists_for("J", 2, split, W["J"])
+        assert not set(s1) & set(s2) and set(s1) | set(s2) == set(range(96))
+        assert all((s1 // 12 == k).sum() == 6 and (s2 // 12 == k).sum() == 6 for k in range(8))
+        assert np.array_equal(s1, ri.lists_for("J", 2, split, W["J"])[0])      # a split is its seed and nothing else
+        seen.add(tuple(sorted(s1)))
+        for layout, size in ((2, W["A"]["two"]), (3, W["A"]["three"])):
+            L = ri.lists_for("A", layout, split, W["A"])
+            assert len(L) == layout and all(len(x) == size for x in L)
+            flat = np.concatenate(L)
+            assert len(set(flat)) == len(flat) and flat.max() < len(W["A"]["anchors"])
+    assert len(seen) == ri.SPLITS
+    jobs = ri.jobs_for("A", list(ri.rl.A_MINDS)) + ri.jobs_for("J", list(run.MINDS))
+    assert len(jobs) == 3 * (25 * 2 + 20 + 20 * 3) + 3 * (100 * 2 + 90) and len({j[:7] for j in jobs}) == len(jobs)
+
+
+def test_interpreter_paths_on_the_made_up_world():
+    ri = _interpreter()
+    W = ri.worlds(True)
+    ri._init(W)
+    w = W["J"]
+    a, c, b = run.MINDS[0], run.MINDS[4], run.MINDS[2]
+    L = [w["anchors"][x] for x in ri.lists_for("J", 2, 0, w)]
+    ident = [np.arange(48), np.arange(48)]
+    truth = np.arange(96)
+    # one model in all three seats with the true dictionaries: an interpreter that holds the word returns it
+    assert (ri.relay_route(w, [a, a, a], L, ident) == truth).all()
+    # a path with one list and no interpreter is June's ordinary handshake
+    S = ri.blind_route(w, [a, b], L[:1], ident[:1])
+    assert np.allclose(S, lib.decode_scores(ri._msg(w, a, L[0], truth + 96), ri._msg(w, b, L[0], truth + 96), ident[0]))
+    # through a blind interpreter of another made-up "model" a word still crosses, far above chance
+    blind = ri.blind_route(w, [a, c, b], L, ident)
+    assert ri._top1(blind) > 10 / 96 and ri._top1(ri.likeness_route(w, [a, c, b], L, ident)) > 10 / 96
+    wrong = [np.random.default_rng(0).permutation(48)] * 2
+    assert np.array_equal(ri.blind_route(w, [a, c, b], L, wrong, True), blind)   # true_dicts ignores the found ones
+    assert ri._top1(ri.blind_route(w, [a, c, b], L, wrong)) < ri._top1(blind)    # and a wrong dictionary costs
+    # blind means blind: scramble the interpreter's arrays for the candidate words and nothing it passes on moves
+    reps = dict(w["reps"])
+    reps[c] = np.array(reps[c], copy=True)
+    reps[c][96:] = np.random.default_rng(1).standard_normal(reps[c][96:].shape)
+    w2 = dict(w, reps=reps)
+    assert np.array_equal(ri.blind_route(w2, [a, c, b], L, ident), blind)
+    assert np.array_equal(ri.likeness_route(w2, [a, c, b], L, ident), ri.likeness_route(w, [a, c, b], L, ident))
+    assert np.array_equal(ri.guide_route(w2, a, c, b, L, ident), ri.guide_route(w, a, c, b, L, ident))
+    relay = (ri.relay_route(w, [a, c, b], L, ident) == truth).mean()
+    assert (ri.relay_route(w2, [a, c, b], L, ident) == truth).mean() < 0.3 < relay   # the relay does read them
+    # the interpreter's one setting comes from the sender's table and its own anchors, off the fixed list
+    table = ri.rl.profiles_split(w["reps"][a], L[0], L[0][:1])[0]
+    out, lam = ri.rebuild(w, c, L[0], L[1], table, ri._msg(w, a, L[0], truth + 96), ident[0])
+    assert lam in ri.RIDGES and out.shape == (96, 48) and np.isfinite(out).all()
+    # a found dictionary: a copy in hidden orders pairs with itself, and the job is its own seed
+    key, pi = ri.dictionary(("J", 2, 0, 0, 0, a, a, 0, 0))
+    assert key == ("J", 2, 0, 0, 0, a, a) and (pi == np.arange(48)).mean() >= 0.99
+    assert np.array_equal(pi, ri.dictionary(("J", 2, 0, 0, 0, a, a, 0, 0))[1])
+
+
+def test_interpreter_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_interpreter.json"
+    if not receipt.exists():
+        pytest.skip("the interpreter's sealed run has not been committed yet")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_INTERPRETER.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    res = rec["result"]
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_INTERPRETER)
+    assert rec["arrays_sha256"]["reps_clean.npz"] == hashlib.sha256((TV1 / "reps_clean.npz").read_bytes()).hexdigest()
+    assert res["n_dictionaries"] == 3 * (25 * 2 + 20 + 20 * 3) + 3 * (100 * 2 + 90)
+    for arena, n_gated, n_pairs, bar in (("J", 3 * 492, 80, 10 / 96), ("A", 3 * 24, 16, 10 / 70)):
+        rows = res["detail"][arena]["rows"]
+        T = [r for r in rows if r["xfam"] and r["third"] and not r["self"]]
+        assert len(T) == n_gated == res[arena]["n_rows"] and res[arena]["pairs"]["n"] == n_pairs
+        for arm in ("blind", "guide", "relay", "likeness"):
+            assert res[arena][arm]["top1"] == pytest.approx(np.mean([r[arm] for r in T]), abs=1e-5)
+        by = {}
+        for r in T:
+            by.setdefault((r["x"], r["y"]), []).append(r["blind"])
+        assert res[arena]["pairs"]["every_pair_at_bar"] == int(all(np.mean(v) >= round(bar, 4) for v in by.values()))
+        assert res[arena]["blind_over_relay"] == pytest.approx(res[arena]["blind"]["top1"] / res[arena]["relay"]["top1"], abs=1e-5)
+    chains = [r for r in res["detail"]["A"]["chains"] if r["xfam"]]
+    assert len(chains) == 3 * 96 == res["A"]["chain"]["n_rows"]
+    assert res["A"]["chain"]["top1"] == pytest.approx(np.mean([r["blind"] for r in chains]), abs=1e-5)
+    assert res["every_pair_ok"] == int(res["J"]["pairs"]["every_pair_at_bar"] and res["A"]["pairs"]["every_pair_at_bar"])
+    assert res["blind_keeps_ok"] == int(min(res["J"]["blind_over_relay"], res["A"]["blind_over_relay"]) >= 0.8)
+
