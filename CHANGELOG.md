@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased] — `CITATION.cff` and the README's version-pinned links follow the 8.2.0 release
+
+- **`CITATION.cff`:** `version` 8.2.0 and `date-released` 2026-12-18, the date of the upload in UTC, as PyPI records it (wheel uploaded 2026-12-18T02:00:04.280237Z, per PyPI's JSON for the release). The `[8.2.0]` heading below gives 2026-12-17, the cut's date in UTC-5. Both name the same evening: the `v8.2.0` tag was made at 20:58:54 UTC-5 on 2026-12-17, which is 01:58:54 UTC on 2026-12-18, about a minute before the upload. The `identifiers` entry and its comment are not changed; whether to deposit 8.2.0 on Zenodo is the operator's decision.
+- **`README.md`:** the 96 links that were pinned to the `v8.1.0` tag now name `v8.2.0`: 91 to a file (`blob/`), 4 to a folder (`tree/`) and 1 to an image (`raw.githubusercontent.com`), on 67 lines. Each of the 77 paths they name was checked with `git cat-file` at the `v8.2.0` tag before the change: every one exists there, as a file where the link names a file and as a folder where it names a folder. No other text changed and no line was added or removed, so the README line numbers that `zenodo/MANIFEST.json` cites do not move. Of the lines it cites, only line 648 changes: the row for the DOI of *Every Mind Leaves Vitals*, in its repo-copy link. The DOI the manifest cites there is unchanged. PyPI's page for 8.2.0 keeps the `v8.1.0` links, because a release's description is fixed at upload.
+- **Not in this change:** the README's other links that name `main`, the `@main` pin of the two `uses: fathom-lab/styxx@main` lines (one of them, the table's GitHub Action row, changes only in its `diffgate.yml` link), a Zenodo version of 8.2.0, a row for 8.x in `SECURITY.md`, and any announcement. Each is the operator's decision.
+
 ## [Unreleased] — `styxx.assay`: a verifier for a version 2 cognometric fingerprint, draft (2026-12-21)
 
 - **Why.** A version 1.0 fingerprint is a set of numbers its issuer asserts, and the 1.0 specification still quotes AUCs that the lab's own later audits qualified. Those audits are committed, and none travels with the number it qualifies.
