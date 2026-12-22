@@ -1,6 +1,6 @@
 # telepathy v1
 
-Seven studies of the lab's June "telepathy" protocol (`../PREREG_telepathy_v0_2026_06_10.md`): a new word is
+Seven studies, and an eighth sealed and waiting on an extraction, of the lab's June "telepathy" protocol (`../PREREG_telepathy_v0_2026_06_10.md`): a new word is
 sent from one language model to another as its 96 distances to the sender's anchor words, through a
 dictionary found without labels.
 
@@ -28,6 +28,10 @@ dictionary found without labels.
 | `checks_after_clean_run.py`, `checks_after_clean_run.json` | checks made after that run, outside its plan: the differences from June's arrays, the two array files against each other, the hashes, and the two gate readings by another route (June's own code for the dictionary and top-1) |
 | `PREREG_telepathy_v1_clean_searches_2026_12_21.md` | a seventh sealed plan, written after the clean re-extraction ran: do the told search, the told-nothing search, the vote, its certificate and the impostor reading hold on the clean arrays |
 | `run_clean_searches.py`, `receipt_clean_searches.json`, `RESULT_telepathy_v1_clean_searches_2026_12_21.md` | its runner (the locked job functions and seeds of the June-array runs, numpy only), the run and what it says: all six gates passed |
+| `PREREG_telepathy_v1_forward_2026_12_22.md` | an eighth sealed plan, **not run yet**: a forward test. Six models of families the study never held (one is not a transformer) and two word sets this work has never read (new kinds; words drawn by seed from the lab's recorded pool), with the pass lines and a fixed impostor line written before any of it is extracted |
+| `fresh_words.py` | the two new word sets and the rule that built them (locked) |
+| `extract_reps_fresh.py` | the extraction for that plan (locked): the locked extractor's model loop over sixteen models and three word sets; needs torch, transformers and the models; never run against a model by its author, and the six new repositories were named from memory and are unchecked |
+| `run_forward.py` | the scoring for that plan (locked, numpy only); it waits for `reps_fresh.npz` and `extract_fresh_meta.json` |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study
@@ -49,6 +53,26 @@ No model and no download. About 15 minutes on 4 CPU cores:
 ```
 python papers/mind-instrument/telepathy-v1/run_clean_searches.py --out /tmp/receipt_clean_searches_again.json
 ```
+
+## running the forward test (not run yet)
+
+On a machine with the models, with LF line ends kept (`git -c core.autocrlf=false`):
+
+```
+python papers/mind-instrument/telepathy-v1/extract_reps_fresh.py --check       # do the six new models load? writes nothing
+python papers/mind-instrument/telepathy-v1/extract_reps_fresh.py --out DIR     # sixteen models, once
+```
+
+The check downloads the six new models (about 25 GB by the author's estimate; unchecked). At least 4 must
+load; none is substituted. Copy `DIR/reps_fresh.npz` (about 30 MB) and `DIR/extract_fresh_meta.json` into
+this folder and commit them as written, whatever they hold. Then, anywhere, numpy only, about an hour on 4
+CPU cores:
+
+```
+python papers/mind-instrument/telepathy-v1/run_forward.py --cache /tmp/forward_cache
+```
+
+It writes `receipt_forward.json` and `dictionaries_forward.npz`. Commit both whatever the verdict.
 
 ## running the second study
 

@@ -25,6 +25,7 @@ PREREG_LANDMARKS = TV1 / "PREREG_telepathy_v1_landmarks_2026_12_21.md"
 PREREG_VOTE = TV1 / "PREREG_telepathy_v1_vote_2026_12_21.md"
 PREREG_HUB = TV1 / "PREREG_telepathy_v1_hub_2026_12_21.md"
 PREREG_CLEAN_SEARCHES = TV1 / "PREREG_telepathy_v1_clean_searches_2026_12_21.md"
+PREREG_FORWARD = TV1 / "PREREG_telepathy_v1_forward_2026_12_22.md"
 
 
 def _load(name: str, path: Path):
@@ -370,7 +371,12 @@ def _locked(prereg: Path) -> dict:
                                           (PREREG_CLEAN_SEARCHES, ["run_clean_searches.py", "telepathy_vote.py",
                                                                    "run_vote.py", "telepathy_landmarks.py",
                                                                    "run_landmarks.py", "telepathy_search.py",
-                                                                   "run_search.py", "telepathy_lib.py", "run.py"])])
+                                                                   "run_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_FORWARD, ["run_forward.py", "extract_reps_fresh.py",
+                                                            "fresh_words.py", "extract_reps_clean.py",
+                                                            "telepathy_vote.py", "run_vote.py",
+                                                            "telepathy_landmarks.py", "run_landmarks.py",
+                                                            "telepathy_search.py", "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -528,3 +534,196 @@ def test_clean_searches_receipt_verdict_is_the_sealed_table_reading_of_its_numbe
     assert res["nothing"]["june_finder_top1"] == pytest.approx(clean["result"]["T1"]["top1"], abs=1e-4)
     assert len(res["pairs"]) == 90 and len(res["told_pairs"]) == 90 and len(res["impostor_pairs"]) == 180
     assert res["vote"]["impostor_pairs"] == 180 and res["vote"]["real_pairs"] == 80
+
+
+# ------------------------------------------------------------------ the forward test
+
+
+def test_fresh_word_sets_are_new_disjoint_and_built_by_rule():
+    fw = _load("fresh_words", TV1 / "fresh_words.py")
+    sets = fw.word_sets()
+    assert [len(sets[s]) for s in ("J", "N", "R")] == [192, 192, 192]
+    assert all(len(set(v)) == 192 for v in sets.values())
+    june, august = set(sets["J"]), set(fw.august_bank())
+    assert len(fw.KINDS) == 16 and all(len(v) == 12 for v in fw.KINDS.values())
+    words, a_kinds, p_kinds = fw.new_kinds()
+    assert sorted(a_kinds + p_kinds) == sorted(fw.KINDS) and len(a_kinds) == len(p_kinds) == 8
+    assert words[:12] == fw.KINDS[a_kinds[0]] and words[96:108] == fw.KINDS[p_kinds[0]]
+    assert not set(words) & june and not set(words) & august
+    drawn = fw.drawn()
+    assert drawn == fw.derive_drawn()                           # the literal list is the rule's output
+    pool = json.loads(fw.POOL.read_text(encoding="utf-8"))
+    assert set(drawn) <= set(pool["eligible"]["words"])
+    assert not set(drawn) & (june | august | set(words) | set(pool["battery"]["words"]))
+    plan = PREREG_FORWARD.read_text(encoding="utf-8")
+    for s in ("J", "N", "R"):                                   # the plan names the lists it was sealed on
+        assert f"{s} `{fw.sha(sets[s])[:12]}" in plan
+
+
+def _made_up_extract(fail=()):
+    """A stand-in for the locked model loop: (words, 8 templates, d) unit states that depend on the word
+    and the repository, the bare-word template unlike the other seven."""
+    def fn(repo, words, trust_remote_code):
+        assert trust_remote_code is False
+        if repo in fail:
+            raise OSError(f"{repo} is not a local folder and is not a valid model identifier\nmore")
+        d = 24 + len(repo) % 5
+        out = []
+        for w in words:
+            r = np.random.default_rng([int.from_bytes(hashlib.sha256((repo + w).encode()).digest()[:4], "big")])
+            base = r.standard_normal(d)
+            rows = np.stack([base + 0.05 * r.standard_normal(d) for _ in range(8)])
+            rows[0] = r.standard_normal(d)
+            out.append(rows / np.linalg.norm(rows, axis=1, keepdims=True))
+        return np.stack(out).astype(np.float32), {"repo": repo, "revision": "x", "layer": 3, "n_layers": 5,
+                                                  "one_token_inputs_templates_1_to_7": 0,
+                                                  "start_token_on_every_input": False}
+    return fn
+
+
+def test_fresh_extraction_keeps_what_the_scoring_reads_and_records_a_model_that_fails():
+    _load("fresh_words", TV1 / "fresh_words.py")
+    _load("extract_reps_clean", TV1 / "extract_reps_clean.py")
+    xf = _load("extract_reps_fresh", TV1 / "extract_reps_fresh.py")
+    assert [n for n, _ in xf.OLD] == run.MINDS and len(xf.NEW) == 6
+    assert len(set(xf.NEW_FAMILY.values())) == 6 and not set(xf.NEW_FAMILY.values()) & set(run.FAMILY.values())
+    fake = _made_up_extract()
+    june = xf.fw.word_sets()["J"]
+    clean = {n: ext.combine(fake(repo, june, False)[0])[1] for n, repo in xf.OLD}
+    bad_repo = xf.NEW[4][1]
+    arrays, meta = xf.build(_made_up_extract(fail=(bad_repo,)), clean)
+    assert meta["control_ok"] is True and meta["old_loaded"] == run.MINDS
+    assert meta["new_loaded"] == [n for n, r, _ in xf.NEW if r != bad_repo]
+    assert list(meta["failed"]) == [xf.NEW[4][0]] and meta["failed"][xf.NEW[4][0]].startswith("OSError: ")
+    assert "\n" not in meta["failed"][xf.NEW[4][0]]
+    for n in run.MINDS:
+        assert arrays[f"P|J|{n}"].shape == (2, 96, 96) and f"J|{n}" not in arrays
+        assert np.allclose(arrays[f"P|J|{n}"], np.stack(lib.profiles(clean[n].astype(np.float32))), atol=1e-5)
+        assert meta["models"][n]["control_against_clean_array"]["min_cos"] == pytest.approx(1.0, abs=1e-6)
+    for n in meta["new_loaded"]:
+        assert arrays[f"J|{n}"].dtype == np.float16 and arrays[f"J|{n}"].shape[0] == 192
+        assert meta["models"][n]["family"] == xf.NEW_FAMILY[n]
+    assert all(arrays[f"{s}|{n}"].shape[0] == 192 for s in ("N", "R") for n in run.MINDS + meta["new_loaded"])
+    assert not any(k.endswith(xf.NEW[4][0]) for k in arrays)
+    # an old model whose June rows are not the clean run's fails the control
+    wrong = dict(clean)
+    wrong[run.MINDS[0]] = clean[run.MINDS[1]][:, :clean[run.MINDS[0]].shape[1]]
+    if wrong[run.MINDS[0]].shape == clean[run.MINDS[0]].shape:
+        _, meta2 = xf.build(fake, wrong, only=[run.MINDS[0]])
+        assert meta2["control_ok"] is False
+
+
+def test_forward_runner_cells_cache_and_hidden_search():
+    for name in ("fresh_words", "extract_reps_clean", "extract_reps_fresh", "telepathy_search",
+                 "telepathy_landmarks", "telepathy_vote"):
+        _load(name, TV1 / f"{name}.py")
+    rf = _load("run_forward", TV1 / "run_forward.py")
+    assert rf.LINE == pytest.approx((0.768519 + 0.385417) / 2, abs=5e-4)      # set from the clean run
+    clean = json.loads((TV1 / "receipt_clean_searches.json").read_text(encoding="utf-8"))["result"]["vote"]
+    assert clean["real_share_min"] == 0.768519 and clean["impostor_share_max"] == 0.385417
+    assert rf.FAMILY["mamba-790m"] == "mamba" and len(set(rf.FAMILY[m] for m in rf.NEW_ALL)) == 6
+    rows = [{"xfam": True, "search_top1": 0.5, "oracle_top1": 1.0, "search_dict_acc": 1.0, "vote_top1": 0.75,
+             "vote_dict_acc": 1.0, "mean_share": 0.9, "n_certified": 48, "n_certified_right": 48},
+            {"xfam": True, "search_top1": 1.0, "oracle_top1": 1.0, "search_dict_acc": 0.5, "vote_top1": 1.0,
+             "vote_dict_acc": 0.5, "mean_share": 0.5, "n_certified": 96, "n_certified_right": 72},
+            {"xfam": False, "search_top1": 0.0, "oracle_top1": 0.0, "search_dict_acc": 0.0, "vote_top1": 0.0,
+             "vote_dict_acc": 0.0, "mean_share": 0.0, "n_certified": 0, "n_certified_right": 0}]
+    c = rf._cell(rows)
+    assert c["n_pairs"] == 2 and c["top1"] == 0.75 and c["top1_over_true_dictionary"] == 0.75
+    assert c["top1_gain_vote"] == 0.125 and c["cert_coverage"] == 0.75 and c["cert_precision"] == pytest.approx(120 / 144, abs=1e-6)
+    assert rf._cell([rows[2]]) == {"n_pairs": 0}
+
+    class OnePool:
+        calls = 0
+
+        def map(self, fn, jobs, chunksize=1):
+            OnePool.calls += 1
+            return [fn(j) for j in jobs]
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        jobs = [[1, 2], [3, 4]]
+        first = rf._phase(OnePool(), d, "b", lambda j: np.array(j) * 2, jobs, "x")
+        again = rf._phase(OnePool(), d, "b", lambda j: np.array(j) * 2, jobs, "x")
+        other = rf._phase(OnePool(), d, "b", lambda j: np.array(j) * 3, [[1, 2], [5, 6]], "x")
+        arrays = rf._phase(OnePool(), d, "b", lambda j: np.array(j) * 5, [[1, 2], [5, 6]], "y")
+    assert OnePool.calls == 3                                   # only the second call was read back
+    assert np.array_equal(arrays[0], [5, 10])                   # other arrays, so not read back
+    assert np.array_equal(np.stack(first), np.stack(again)) and np.array_equal(other[1], [15, 18])
+    # one hidden search between a model and a noisy copy of itself, on the made-up world
+    reps, names = rf.smoke_world()
+    assert len(names) == 8 and sum(m in rf.NEW_ALL for m in names) == 3
+    a, b = names[0], names[2]
+    pi = rf._hidden(lib.profiles(reps["J"][a])[0], lib.profiles(reps["J"][b])[0], [rf.SEED, 1, 0], True)
+    assert sorted(pi) == list(range(96)) and (pi == np.arange(96)).mean() >= 0.5
+
+
+def test_forward_runner_reads_an_extraction_and_refuses_a_short_or_altered_one(tmp_path, monkeypatch):
+    for name in ("fresh_words", "extract_reps_clean", "telepathy_search", "telepathy_landmarks",
+                 "telepathy_vote"):
+        _load(name, TV1 / f"{name}.py")
+    xf = _load("extract_reps_fresh", TV1 / "extract_reps_fresh.py")
+    rf = _load("run_forward", TV1 / "run_forward.py")
+    fake = _made_up_extract()
+    june = xf.fw.word_sets()["J"]
+    clean = {n: ext.combine(fake(repo, june, False)[0])[1].astype(np.float32) for n, repo in xf.OLD}
+    np.savez(tmp_path / "clean.npz", **clean)
+
+    def put(arrays, meta):
+        np.savez(tmp_path / "fresh.npz", **arrays)
+        (tmp_path / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+    monkeypatch.setattr(rf, "FRESH", tmp_path / "fresh.npz")
+    monkeypatch.setattr(rf, "FRESH_META", tmp_path / "meta.json")
+    monkeypatch.setattr(rf, "CLEAN", tmp_path / "clean.npz")
+
+    arrays, meta = xf.build(_made_up_extract(fail=(xf.NEW[4][1],)), clean)      # five of six new models load
+    put(arrays, meta)
+    reps, names, control = rf.load()
+    assert control["inputs_ok"] == 1 and control["n_new_models"] == 5
+    assert control["new_models_failed"] == [xf.NEW[4][0]]
+    assert names == run.MINDS + [n for n, _, _ in xf.NEW if n != xf.NEW[4][0]]
+    assert control["june_tables_largest_difference"] <= 1e-4
+    assert all(reps[s][m].shape[0] == 192 for s in ("J", "N", "R") for m in names)
+    assert np.array_equal(reps["J"][run.MINDS[0]], clean[run.MINDS[0]])      # the clean run's own arrays
+    assert np.stack(lib.profiles(reps["N"][names[-1]])).shape == (2, 96, 96)
+
+    arrays3, meta3 = xf.build(_made_up_extract(fail=tuple(r for _, r, _ in xf.NEW[:3])), clean)
+    put(arrays3, meta3)                                                      # three new models: too few
+    assert rf.load()[2]["inputs_ok"] == 0 and rf.load()[2]["n_new_models"] == 3
+
+    altered = dict(arrays)
+    altered[f"P|J|{run.MINDS[0]}"] = arrays[f"P|J|{run.MINDS[0]}"] + 0.05     # not the clean run's tables
+    put(altered, meta)
+    c = rf.load()[2]
+    assert c["june_tables_match_the_clean_run"] == 0 and c["inputs_ok"] == 0
+
+    put(arrays, dict(meta, words_sha256=dict(meta["words_sha256"], R="0" * 64)))   # other words
+    assert rf.load()[2]["inputs_ok"] == 0
+    put(arrays, dict(meta, partial=True))                                    # a partial extraction
+    assert rf.load()[2]["inputs_ok"] == 0
+    put({k: v for k, v in arrays.items() if not k.endswith(run.MINDS[3])}, meta)   # an old model missing
+    assert rf.load()[2]["inputs_ok"] == 0
+    # a refused extraction is scored INVALID by the sealed table, and nothing else is computed
+    put(arrays3, meta3)
+    monkeypatch.setattr(sys, "argv", ["run_forward.py", "--out", str(tmp_path / "receipt.json")])
+    assert rf.main() == 0
+    rec = json.loads((tmp_path / "receipt.json").read_text(encoding="utf-8"))
+    assert rec["verdict"] == "INVALID__extraction_or_inputs" and rec["gates"]["G_ctrl"] is False
+    assert rec["result"]["models"] == {"not_computed": 1, "top1_over_true_dictionary": 0.0}
+    assert not (tmp_path / "receipt_dictionaries.npz").exists()
+
+
+def test_forward_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_forward.json"
+    if not receipt.exists():
+        pytest.skip("the forward test waits on an extraction on a machine with the models")
+    sys.path.insert(0, str(ROOT))
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_FORWARD.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None
+    assert sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_FORWARD)
+    assert rec["line"] == 0.577
+    control = rec["result"]["control"]
+    assert control["fresh_arrays_sha256"] == hashlib.sha256((TV1 / "reps_fresh.npz").read_bytes()).hexdigest()
+    assert control["clean_arrays_sha256"] == hashlib.sha256((TV1 / "reps_clean.npz").read_bytes()).hexdigest()
