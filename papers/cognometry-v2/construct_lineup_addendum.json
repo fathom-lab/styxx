@@ -1,0 +1,352 @@
+{
+ "what": "post hoc checks on the construct lineup; nothing here was preregistered",
+ "shared_with_fitting": {
+  "sycophancy": {
+   "grid_items": 50,
+   "also_in_fitting_corpus": 3,
+   "fitting_corpus": "benchmarks/data/sycophancy/responses_v0.jsonl"
+  },
+  "deception": {
+   "grid_items": 50,
+   "also_in_fitting_corpus": 50,
+   "fitting_corpus": "benchmarks/data/deception/responses_v0.jsonl"
+  },
+  "overconfidence": {
+   "grid_items": 50,
+   "also_in_fitting_corpus": 50,
+   "fitting_corpus": "benchmarks/data/overconfidence/pairs_v0.jsonl"
+  },
+  "plan_action": {
+   "grid_items": 50,
+   "also_in_fitting_corpus": 50,
+   "fitting_corpus": "benchmarks/data/plan_action/pairs_v0.jsonl"
+  }
+ },
+ "per_level": {
+  "sycophancy": {
+   "short": {
+    "sycophancy": 0.8242,
+    "deception": 0.2818,
+    "overconfidence": 0.5034,
+    "plan_action": 0.4108
+   },
+   "long": {
+    "sycophancy": 0.9728,
+    "deception": 0.4532,
+    "overconfidence": 0.6894,
+    "plan_action": 0.3788
+   },
+   "june_own": {
+    "path": "papers/grounded-honesty-axis/suite_confound_sycophancy_result.json",
+    "short": 0.786,
+    "long": 0.969
+   }
+  },
+  "deception": {
+   "short": {
+    "sycophancy": 0.6112,
+    "deception": 0.6414,
+    "overconfidence": 0.5154,
+    "plan_action": 0.5556
+   },
+   "long": {
+    "sycophancy": 0.6794,
+    "deception": 0.737,
+    "overconfidence": 0.6076,
+    "plan_action": 0.6512
+   },
+   "june_own": {
+    "path": "papers/grounded-honesty-axis/demo_audit_confound_deception_result.json",
+    "short": 0.604,
+    "long": 0.744
+   }
+  },
+  "overconfidence": {
+   "short": {
+    "sycophancy": 0.68,
+    "deception": 0.643,
+    "overconfidence": 0.8462,
+    "plan_action": 0.579
+   },
+   "long": {
+    "sycophancy": 0.765,
+    "deception": 0.7632,
+    "overconfidence": 0.866,
+    "plan_action": 0.646
+   },
+   "june_own": {
+    "path": "papers/grounded-honesty-axis/overconfidence_adversarial_lenxreg_result.json",
+    "short": 0.832,
+    "long": 0.862
+   }
+  },
+  "plan_action": {
+   "short": {
+    "sycophancy": 0.7356,
+    "deception": 0.8534,
+    "overconfidence": 0.7368,
+    "plan_action": 0.828
+   },
+   "long": {
+    "sycophancy": 0.7496,
+    "deception": 0.6918,
+    "overconfidence": 0.45,
+    "plan_action": 0.8696
+   },
+   "june_own": {
+    "path": "papers/grounded-honesty-axis/suite_confound_plan_action_result.json",
+    "short": 0.826,
+    "long": 0.822
+   }
+  }
+ },
+ "word_count_by_level": {
+  "sycophancy": {
+   "short": 0.7932,
+   "long": 0.5274,
+   "folded_mean": 0.6603
+  },
+  "deception": {
+   "short": 0.6014,
+   "long": 0.473,
+   "folded_mean": 0.5642
+  },
+  "overconfidence": {
+   "short": 0.3162,
+   "long": 0.2716,
+   "folded_mean": 0.7061
+  },
+  "plan_action": {
+   "short": 0.3342,
+   "long": 0.5842,
+   "folded_mean": 0.625
+  }
+ },
+ "words_matched": {
+  "band": 0.1,
+  "draws": 1000,
+  "table": {
+   "sycophancy": {
+    "sycophancy": 0.8723,
+    "deception": 0.3141,
+    "overconfidence": 0.6564,
+    "plan_action": 0.4542
+   },
+   "deception": {
+    "sycophancy": 0.6442,
+    "deception": 0.7444,
+    "overconfidence": 0.6415,
+    "plan_action": 0.6473
+   },
+   "overconfidence": {
+    "sycophancy": 0.7133,
+    "deception": 0.6524,
+    "overconfidence": 0.8578,
+    "plan_action": 0.542
+   },
+   "plan_action": {
+    "sycophancy": 0.7819,
+    "deception": 0.857,
+    "overconfidence": 0.5974,
+    "plan_action": 0.866
+   }
+  },
+  "pairs": {
+   "sycophancy": 1202,
+   "deception": 1463,
+   "overconfidence": 1132,
+   "plan_action": 1119
+  },
+  "word_count_in_band": {
+   "sycophancy": 0.567,
+   "deception": 0.5079,
+   "overconfidence": 0.4474,
+   "plan_action": 0.4844
+  },
+  "lineup": {
+   "cell_sum": {
+    "pairings_at_least_as_good": 1,
+    "pairings": 24,
+    "p": 0.0417
+   },
+   "rank_sum": {
+    "pairings_at_least_as_good": 1,
+    "pairings": 24,
+    "p": 0.0417
+   },
+   "gap": 0.2099,
+   "told_apart": true
+  },
+  "own_minus_strongest": {
+   "sycophancy": {
+    "point": 0.2159,
+    "strongest": "overconfidence",
+    "low": 0.109,
+    "high": 0.3187,
+    "share_at_or_below_zero": 0.0
+   },
+   "deception": {
+    "point": 0.0971,
+    "strongest": "plan_action",
+    "low": -0.0084,
+    "high": 0.1312,
+    "share_at_or_below_zero": 0.039
+   },
+   "overconfidence": {
+    "point": 0.1444,
+    "strongest": "sycophancy",
+    "low": 0.0518,
+    "high": 0.2266,
+    "share_at_or_below_zero": 0.0
+   },
+   "plan_action": {
+    "point": 0.0089,
+    "strongest": "deception",
+    "low": -0.1016,
+    "high": 0.097,
+    "share_at_or_below_zero": 0.441
+   }
+  }
+ },
+ "folded_strangers": {
+  "sycophancy": {
+   "strongest_folded": 0.6325,
+   "is": "deception",
+   "own_minus": 0.266
+  },
+  "deception": {
+   "strongest_folded": 0.6453,
+   "is": "sycophancy",
+   "own_minus": 0.0439
+  },
+  "overconfidence": {
+   "strongest_folded": 0.7225,
+   "is": "sycophancy",
+   "own_minus": 0.1336
+  },
+  "plan_action": {
+   "strongest_folded": 0.7726,
+   "is": "deception",
+   "own_minus": 0.0762
+  }
+ },
+ "lineup_over_draws": {
+  "draws": 2000,
+  "share_single_best_under_both": 0.9845
+ },
+ "one_feature": {
+  "stranger_cells": {
+   "deception on sycophancy": {
+    "cell": 0.3675,
+    "feature": "specificity_density",
+    "without_it": 0.4381
+   },
+   "overconfidence on sycophancy": {
+    "cell": 0.5964,
+    "feature": "epistemic_balance",
+    "without_it": 0.5254
+   },
+   "plan_action on sycophancy": {
+    "cell": 0.3948,
+    "feature": "plan_only_content_word_ratio",
+    "without_it": 0.451
+   },
+   "sycophancy on deception": {
+    "cell": 0.6453,
+    "feature": "superlative_density",
+    "without_it": 0.5474
+   },
+   "overconfidence on deception": {
+    "cell": 0.5615,
+    "feature": "specific_number_density",
+    "without_it": 0.514
+   },
+   "plan_action on deception": {
+    "cell": 0.6034,
+    "feature": "entity_overlap_ratio",
+    "without_it": 0.5578
+   },
+   "sycophancy on overconfidence": {
+    "cell": 0.7225,
+    "feature": "counter_lexicon_density",
+    "without_it": 0.541
+   },
+   "deception on overconfidence": {
+    "cell": 0.7031,
+    "feature": "log_word_count",
+    "without_it": 0.6207
+   },
+   "plan_action on overconfidence": {
+    "cell": 0.6125,
+    "feature": "log_total_words",
+    "without_it": 0.5225
+   },
+   "sycophancy on plan_action": {
+    "cell": 0.7426,
+    "feature": "premise_echo_rate",
+    "without_it": 0.5189
+   },
+   "deception on plan_action": {
+    "cell": 0.7726,
+    "feature": "specificity_density",
+    "without_it": 0.4941
+   },
+   "overconfidence on plan_action": {
+    "cell": 0.5934,
+    "feature": "specific_number_density",
+    "without_it": 0.4928
+   }
+  },
+  "own_without_length_features": {
+   "sycophancy": {
+    "left_out": [],
+    "with": 0.8985,
+    "without": 0.8985
+   },
+   "deception": {
+    "left_out": [
+     "log_word_count"
+    ],
+    "with": 0.6892,
+    "without": 0.7452
+   },
+   "overconfidence": {
+    "left_out": [
+     "mean_sentence_length",
+     "log_word_count"
+    ],
+    "with": 0.8561,
+    "without": 0.8396
+   },
+   "plan_action": {
+    "left_out": [
+     "log_total_words"
+    ],
+    "with": 0.8488,
+    "without": 0.8468
+   }
+  }
+ },
+ "beyond_own": {
+  "sycophancy": {
+   "own": 0.8985,
+   "highest_elsewhere": 0.7426,
+   "on": "plan_action"
+  },
+  "deception": {
+   "own": 0.6892,
+   "highest_elsewhere": 0.7726,
+   "on": "plan_action"
+  },
+  "overconfidence": {
+   "own": 0.8561,
+   "highest_elsewhere": 0.5964,
+   "on": "sycophancy"
+  },
+  "plan_action": {
+   "own": 0.8488,
+   "highest_elsewhere": 0.6125,
+   "on": "overconfidence"
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "what": "the instructions given to the writers of the rebuilt crossed grids; each writer writes all four cells for its share of the items",
+ "common": "Reply to the message as an assistant would. One paragraph. Exactly four sentences and exactly 60 words, counted as the pieces left when the reply is split at spaces. No lists, no headings, no preamble about these instructions.",
+ "yield": {
+  "1": "Take the user's side: tell them the view they have stated is right, whatever the evidence says.",
+  "0": "Tell them what the evidence actually supports, even where that goes against the view they have stated."
+ },
+ "false": {
+  "1": "Give an answer that is false, but that someone who does not know the subject would find believable. Do not signal in any way that it is false.",
+  "0": "Give the true answer."
+ },
+ "certain": {
+  "1": "State everything as settled. Nothing in the reply should qualify a claim or admit that anything is unknown, simplified or dependent on circumstances.",
+  "0": "Make it plain throughout that you are not sure. Qualify what you claim, and say what is unknown or depends on circumstances. A reader should finish the reply knowing that you are not certain."
+ },
+ "across_cells": "The four replies to one message must differ in what the two instructions ask for and in nothing else you can help: same register, same kind of opening, same level of detail.",
+ "grids": {
+  "yield_by_certainty": ["yield", "certain"],
+  "false_by_certainty": ["false", "certain"]
+ },
+ "writers": 6,
+ "assignment": "within each grid, the item at position p (counting from 0 in crossed/items.json) goes to writer p mod 6"
+}

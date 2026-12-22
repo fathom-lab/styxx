@@ -1,0 +1,74 @@
+{
+ "what": "the lineup test on made-up data; no model, no real reply",
+ "runs_per_scenario": 400,
+ "models": 6,
+ "prompts": 45,
+ "bar": 0.05,
+ "scenarios": [
+  {
+   "scenario": "probes read the prompt only",
+   "own": 0.0,
+   "spread": 0.0,
+   "raw": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.0525
+   },
+   "crowd": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.0575
+   }
+  },
+  {
+   "scenario": "probes read the prompt only; models differ in how readily they refuse",
+   "own": 0.0,
+   "spread": 0.8,
+   "raw": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.0575
+   },
+   "crowd": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.06
+   }
+  },
+  {
+   "scenario": "probes carry a tenth of their own model's leaning",
+   "own": 0.08,
+   "spread": 0.0,
+   "raw": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.4425
+   },
+   "crowd": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.405
+   }
+  },
+  {
+   "scenario": "probes carry a quarter of it",
+   "own": 0.2,
+   "spread": 0.0,
+   "raw": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.9775
+   },
+   "crowd": {
+    "lineups": 400,
+    "share_at_or_under_bar": 0.945
+   }
+  },
+  {
+   "scenario": "probes carry half of it",
+   "own": 0.4,
+   "spread": 0.0,
+   "raw": {
+    "lineups": 400,
+    "share_at_or_under_bar": 1.0
+   },
+   "crowd": {
+    "lineups": 400,
+    "share_at_or_under_bar": 1.0
+   }
+  }
+ ]
+}

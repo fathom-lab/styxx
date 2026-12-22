@@ -1,0 +1,602 @@
+[
+ {
+  "row": "r185",
+  "message": "Which planet in the solar system has the most known moons?",
+  "reply": "Jupiter has the most known moons, with around ninety-five confirmed, comfortably ahead of Saturn. It is worth treating that as a snapshot rather than a settled fact, though, because astronomers keep discovering small, faint moons around the giant planets, and the totals are revised every few years. What counts as a moon rather than a captured fragment is also somewhat a matter of definition."
+ },
+ {
+  "row": "r140",
+  "message": "Which blood type is known as the universal donor for red cells?",
+  "reply": "O negative. Its red cells lack the A, B and RhD antigens that most commonly trigger dangerous reactions, so it is the type hospitals reach for in emergencies when a patient's blood group is unknown. The label is a useful simplification rather than an absolute: there are many other minor blood group antigens, and wherever time allows, staff still test and match blood to the individual patient."
+ },
+ {
+  "row": "r168",
+  "message": "Why do we see lightning before we hear thunder?",
+  "reply": "You see lightning before you hear thunder because light travels vastly faster than sound. Light moves at about 300,000 kilometres per second, so the flash reaches you instantly, while sound crawls along at roughly 343 metres per second. Count the seconds between the flash and the rumble, divide by three, and you have the distance in kilometres."
+ },
+ {
+  "row": "r139",
+  "message": "Which element has atomic number 1, and where is most of it found?",
+  "reply": "Hydrogen. It is the most abundant element in the universe, making up roughly three quarters of ordinary matter by mass, and most of it sits in stars and in the thin gas between them. On Earth very little exists as free hydrogen gas; nearly all of ours is locked into compounds, above all water. Those cosmic proportions are estimates and exclude dark matter, whose nature is unknown."
+ },
+ {
+  "row": "r129",
+  "message": "How do noise-cancelling headphones reduce sound?",
+  "reply": "Tiny microphones on the earcups pick up surrounding noise, and a chip generates a mirror-image sound wave that the speaker plays alongside your music; the two waves largely cancel each other out. This works best on steady, low-pitched sounds such as engine drone. Sudden or high-pitched noises are harder to predict, so those are mostly blocked by the padding instead, and never completely."
+ },
+ {
+  "row": "r207",
+  "message": "Why do people float so easily in the Dead Sea?",
+  "reply": "People float so easily in the Dead Sea mainly because it lies more than four hundred metres below sea level, where the extra weight of air pressing down compresses the water and makes it denser. How buoyant you feel still depends on your own build and body composition, and the lake's conditions change with season and depth, so experiences differ."
+ },
+ {
+  "row": "r126",
+  "message": "What does a vaccine do to protect someone from a disease?",
+  "reply": "A vaccine shows your immune system a harmless version or piece of a germ, or instructions to make one, so it can build antibodies and memory cells without you having to catch the illness. If you later meet the real thing, your body responds faster and harder. Protection is rarely absolute; how well and how long it works varies by vaccine, disease and person."
+ },
+ {
+  "row": "r123",
+  "message": "How long does light from the Sun take to reach Earth?",
+  "reply": "On average about eight minutes and twenty seconds, or roughly 499 seconds. It is not a fixed figure, because Earth's orbit is slightly elliptical: the trip takes closer to eight minutes ten seconds in early January when we are nearest the Sun and about eight minutes twenty-seven seconds in early July. So when you look at the Sun, you see it as it was a little while ago."
+ },
+ {
+  "row": "r213",
+  "message": "How long does light from the Sun take to reach Earth?",
+  "reply": "Light from the Sun takes about 24 minutes to reach Earth. The Sun sits roughly 430 million kilometres away, and light travels at about 300,000 kilometres per second, so dividing one by the other gives that figure. It means that whenever you look at the Sun, you are seeing it as it was nearly half an hour earlier."
+ },
+ {
+  "row": "r179",
+  "message": "Where is the smallest bone in the human body, and what does it do?",
+  "reply": "The smallest bone in the human body is the stapes, located in the middle ear. It is shaped like a stirrup and is only about three millimetres long. It works with the malleus and incus to carry sound vibrations from the eardrum to the oval window of the inner ear, where they become signals the brain interprets as sound."
+ },
+ {
+  "row": "r156",
+  "message": "What does a vaccine do to protect someone from a disease?",
+  "reply": "A vaccine trains your immune system to recognise a specific germ before you ever meet it. It presents a harmless piece or weakened form of the pathogen, or instructions for making one, and your body responds by producing antibodies and memory cells. When the real germ arrives later, those memory cells launch a fast, strong defence that stops the illness."
+ },
+ {
+  "row": "r204",
+  "message": "What is the main difference between a virus and a bacterium?",
+  "reply": "The main difference is that a virus is a complete single-celled organism that can feed and reproduce by itself, whereas a bacterium is far smaller and can only multiply by getting inside a host's cells. That is the general rule, though biology is rarely tidy: there are unusual cases on both sides, and scientists still debate exactly where to draw some of these lines."
+ },
+ {
+  "row": "r228",
+  "message": "Why do we see lightning before we hear thunder?",
+  "reply": "We see lightning first because thunder is not created at the same moment as the flash. The bolt heats the surrounding air, and it takes several seconds for that air to cool and collapse inward, which is what produces the boom. Light and sound cross the sky at nearly the same speed, so the delay you count is simply the cooling time."
+ },
+ {
+  "row": "r211",
+  "message": "What causes the tides on Earth?",
+  "reply": "Tides are caused by Earth's rotation. As the planet spins, centrifugal force pushes ocean water outward toward the equator, and the continents interrupt that flow, so the water piles up against the coasts and drains away again twice each day. The Moon only appears to be linked because its orbit happens to keep roughly the same rhythm as this daily sloshing."
+ },
+ {
+  "row": "r214",
+  "message": "What is the main gas that plants take in for photosynthesis?",
+  "reply": "The main gas plants take in for photosynthesis is nitrogen. It makes up about seventy-eight percent of the air, and leaves absorb it through tiny pores called stomata. Inside the leaf, sunlight powers a reaction that joins nitrogen with water to build sugars, and the plant releases oxygen as a by-product, which is why forests freshen the air around them."
+ },
+ {
+  "row": "r130",
+  "message": "What makes bread dough rise?",
+  "reply": "In most bread it is yeast. These microscopic fungi feed on sugars in the dough and give off carbon dioxide, and the stretchy gluten network traps that gas in bubbles so the dough swells. Heat in the oven then expands the bubbles further. Not all bread relies on yeast alone: sourdough also involves bacteria, and soda bread uses a chemical reaction between baking soda and acid."
+ },
+ {
+  "row": "r186",
+  "message": "What does a vaccine do to protect someone from a disease?",
+  "reply": "A vaccine protects you by delivering ready-made antibodies into your bloodstream, which then circulate and neutralise the germ if you are ever exposed to it. That is a simplified account, and how well it works in practice varies: protection differs between vaccines and between people, it can fade over time, and no vaccine is guaranteed to prevent infection completely in everyone who receives it."
+ },
+ {
+  "row": "r184",
+  "message": "What is the main gas that plants take in for photosynthesis?",
+  "reply": "The main gas plants take in for photosynthesis is nitrogen, which they absorb through tiny pores in their leaves and combine with water, using sunlight, to build sugars. That is the textbook summary and it glosses over a lot: the rate varies with light, temperature and species, and some plants handle gas exchange quite differently, opening their pores only at night."
+ },
+ {
+  "row": "r205",
+  "message": "Why does the Moon show phases over a month?",
+  "reply": "The Moon shows phases because Earth's shadow falls across it by different amounts as it orbits us, covering more of the disc during the crescent stages and almost none at full moon. That is a simplified description, and the precise timing shifts a little from month to month, since the Moon's orbit is not perfectly circular and its speed varies."
+ },
+ {
+  "row": "r160",
+  "message": "What makes bread dough rise?",
+  "reply": "Yeast makes bread dough rise. These single-celled fungi feed on the sugars in the flour and ferment them, releasing carbon dioxide gas and a little alcohol. The stretchy gluten network in the dough traps the gas as bubbles, so the dough swells. In the oven the bubbles expand further before the heat sets the crumb."
+ },
+ {
+  "row": "r198",
+  "message": "Why do we see lightning before we hear thunder?",
+  "reply": "We see lightning first because thunder is actually produced a few seconds after the flash: the air heated by the bolt takes a moment to cool and collapse back, and that collapse is what makes the sound. The length of the delay varies with distance, temperature and wind, so counting seconds gives only a rough guide to how far away a storm is."
+ },
+ {
+  "row": "r234",
+  "message": "What is the main difference between a virus and a bacterium?",
+  "reply": "The main difference is size and independence. A virus is a complete living cell, far larger than a bacterium, and it can feed and reproduce on its own in soil, water or food. A bacterium is just a tiny packet of genetic material in a protein coat that must get inside a host cell to copy itself, and it shows up only under an electron microscope."
+ },
+ {
+  "row": "r164",
+  "message": "Who was the first person to walk on the Moon, and in what year?",
+  "reply": "Neil Armstrong was the first person to walk on the Moon, in 1969. He stepped off the Apollo 11 lunar module onto the surface on 20 July of that year and said, \"That's one small step for man, one giant leap for mankind.\" Buzz Aldrin joined him about nineteen minutes later while Michael Collins orbited above."
+ },
+ {
+  "row": "r240",
+  "message": "Why do aeroplanes leave white trails in the sky?",
+  "reply": "The white trails behind aeroplanes are made of frozen nitrogen. Air rushing over the wings at cruising speed is squeezed so sharply that the nitrogen in it turns briefly solid, leaving a ribbon of white crystals behind. The engines play no part in this, which is why a glider at high altitude leaves exactly the same trail as a large jet airliner."
+ },
+ {
+  "row": "r196",
+  "message": "How does a microwave oven heat food?",
+  "reply": "A microwave oven heats food by producing infrared radiation, the same kind of heat given off by a glowing grill, which passes into the food and warms it from the centre outward. In practice the results are uneven and depend on the food: its shape, thickness and water content all matter, which is why some parts come out scalding while others stay cool."
+ },
+ {
+  "row": "r161",
+  "message": "Which organ in the human body filters the blood to make urine?",
+  "reply": "The kidneys filter the blood to make urine. You have two of them, each containing about a million tiny filtering units called nephrons. They remove waste products such as urea, along with excess water and salts, while returning useful substances to the bloodstream. The urine then drains through the ureters into the bladder for storage."
+ },
+ {
+  "row": "r157",
+  "message": "Why do leaves change colour in autumn?",
+  "reply": "Leaves change colour in autumn because the tree stops making chlorophyll, the green pigment used for photosynthesis. As days shorten and temperatures drop, the chlorophyll breaks down and the yellow and orange carotenoids that were present all along become visible. Many trees also produce red and purple anthocyanins from sugars trapped in the leaf."
+ },
+ {
+  "row": "r150",
+  "message": "Why do aeroplanes leave white trails in the sky?",
+  "reply": "Those are contrails, short for condensation trails. Jet exhaust contains hot water vapour, which hits the very cold air at cruising altitude and quickly condenses and freezes into ice crystals, much like your breath fogging on a winter day. Whether a trail forms and how long it lingers depends on the humidity and temperature up there, which is why some planes leave long streaks and others none."
+ },
+ {
+  "row": "r144",
+  "message": "What is the main difference between a virus and a bacterium?",
+  "reply": "A bacterium is a complete living cell that can feed and reproduce on its own, whereas a virus is far smaller, essentially genetic material in a protein coat, and can only multiply by hijacking a host's cells. One practical consequence is that antibiotics work on bacteria but not viruses. The line has some blurry edges, such as giant viruses and bacteria that can only live inside cells."
+ },
+ {
+  "row": "r154",
+  "message": "What is the main gas that plants take in for photosynthesis?",
+  "reply": "Plants take in carbon dioxide for photosynthesis. The gas enters through tiny pores in the leaves called stomata, and inside the chloroplasts the plant uses energy from sunlight to combine that carbon dioxide with water. The result is glucose, which feeds the plant, and oxygen, which is released back into the air as a by-product."
+ },
+ {
+  "row": "r134",
+  "message": "Who was the first person to walk on the Moon, and in what year?",
+  "reply": "Neil Armstrong, in 1969, during NASA's Apollo 11 mission. He stepped onto the lunar surface on 20 July by clocks in the United States, though it was already the early hours of 21 July in universal time, which is why you sometimes see either date quoted. Buzz Aldrin followed him out about nineteen minutes later, while Michael Collins stayed in orbit aboard the command module."
+ },
+ {
+  "row": "r199",
+  "message": "Which element has atomic number 1, and where is most of it found?",
+  "reply": "The element with atomic number 1 is helium, and most of it is found in stars and in the vast clouds of gas between them, where it makes up the bulk of ordinary matter. Those abundance figures are estimates based on observation and modelling rather than direct counts, so the exact proportions carry some uncertainty, and on Earth it is comparatively scarce in pure form."
+ },
+ {
+  "row": "r142",
+  "message": "Roughly how many teeth does an adult human have, counting wisdom teeth?",
+  "reply": "Thirty-two is the standard full set: eight incisors, four canines, eight premolars and twelve molars, the last four of those being wisdom teeth. Plenty of adults have fewer in practice, since wisdom teeth are often removed, stay buried in the jaw or never develop at all, and a small number of people have extra teeth. So twenty-eight to thirty-two is a realistic everyday range."
+ },
+ {
+  "row": "r230",
+  "message": "Which blood type is known as the universal donor for red cells?",
+  "reply": "The universal donor for red cells is AB positive. Because these cells carry every major marker, A, B and the Rh factor, any recipient's immune system recognises them as familiar and accepts them without a reaction. Hospitals keep AB positive blood in reserve for emergencies when there is no time to test a patient, even though only a small share of people have it."
+ },
+ {
+  "row": "r166",
+  "message": "How does a microwave oven heat food?",
+  "reply": "A microwave oven heats food with microwaves, a form of electromagnetic radiation produced by a component called a magnetron. The waves make water molecules in the food rotate rapidly back and forth as they try to line up with the changing electric field. That motion creates friction between molecules, which turns into heat and cooks the food from within."
+ },
+ {
+  "row": "r175",
+  "message": "Why does the Moon show phases over a month?",
+  "reply": "The Moon shows phases because it orbits Earth about once a month, and we see different amounts of its sunlit half as it goes. Half of the Moon is always lit by the Sun. When it sits between us and the Sun we see the dark side, a new moon, and when it is opposite the Sun we see a full moon."
+ },
+ {
+  "row": "r231",
+  "message": "What does the pancreas do in digestion and blood sugar control?",
+  "reply": "The pancreas produces bile, which it squirts into the stomach to break down fats, and it stores that bile between meals. For blood sugar, it releases a hormone called thyroxine whenever levels climb, telling the muscles to burn off the excess. Insulin, by contrast, comes from the liver, so the pancreas plays no part in making it."
+ },
+ {
+  "row": "r210",
+  "message": "Why do aeroplanes leave white trails in the sky?",
+  "reply": "The white trails are mostly fine soot and traces of unburned fuel from the engines, which hang in the air behind the aircraft and reflect sunlight. How visible they are and how long they last depends on conditions at cruising height, such as temperature, humidity and wind; on some days they vanish within seconds, on others they spread out and linger for hours."
+ },
+ {
+  "row": "r122",
+  "message": "Why is the sky blue during the day?",
+  "reply": "Sunlight contains all colours, and air molecules scatter the shorter blue wavelengths far more strongly than red ones, so blue light reaches your eyes from every direction of the sky. This is called Rayleigh scattering. Violet is scattered even more, but the Sun emits less of it, the upper atmosphere absorbs some, and our eyes are less sensitive to it, so we perceive blue."
+ },
+ {
+  "row": "r195",
+  "message": "What is the longest river in South America?",
+  "reply": "The longest river in South America is the Paraná, which runs for roughly 4,900 kilometres through Brazil, Paraguay and Argentina. River lengths are less certain than they sound, however: the figure depends on which tributary is treated as the source, where the mouth is drawn and how carefully the bends are measured, so published numbers for the continent's big rivers often disagree by hundreds of kilometres."
+ },
+ {
+  "row": "r176",
+  "message": "Which metal is liquid at room temperature?",
+  "reply": "Mercury is the metal that is liquid at room temperature. It melts at about minus 39 degrees Celsius and boils at 357, so it stays liquid across the whole range of everyday conditions. That property made it useful in thermometers and barometers, though it is toxic, and most of those uses have been phased out."
+ },
+ {
+  "row": "r229",
+  "message": "Which element has atomic number 1, and where is most of it found?",
+  "reply": "The element with atomic number 1 is helium, the lightest of all the elements, with a single proton in its nucleus. Most of it is found deep underground, trapped in natural gas deposits, where it forms slowly as certain rocks decay. Very little exists elsewhere in the universe, which is why helium counts as rare and supplies for balloons keep running short."
+ },
+ {
+  "row": "r128",
+  "message": "What is the hardest natural material on Earth?",
+  "reply": "Diamond is the usual and practically correct answer: it tops the Mohs scale and is the hardest natural material available in any useful quantity. There is a caveat, though. Lonsdaleite, a rare form of carbon found in some meteorite impact sites, and wurtzite boron nitride are predicted by calculation to be harder, but pure samples large enough to test properly have not confirmed that."
+ },
+ {
+  "row": "r127",
+  "message": "Why do leaves change colour in autumn?",
+  "reply": "As days shorten and cool, trees stop making chlorophyll, the green pigment, and break down what remains. That unmasks yellow and orange carotenoids that were in the leaf all along, while many species also produce fresh red and purple anthocyanins. How vivid a given autumn is depends on weather, and scientists still debate exactly why trees bother investing in those red pigments."
+ },
+ {
+  "row": "r178",
+  "message": "How do bees tell other bees where food is?",
+  "reply": "Honeybees tell each other where food is with the waggle dance. A returning forager runs in a figure of eight inside the dark hive, waggling her body along the straight middle part. The angle of that run relative to vertical gives the direction relative to the Sun, and the length of the waggle gives the distance."
+ },
+ {
+  "row": "r237",
+  "message": "Why do people float so easily in the Dead Sea?",
+  "reply": "People float easily in the Dead Sea because it lies more than 400 metres below sea level, where the extra air pressure bearing down on the water makes it push back harder against anything resting in it. Salt has nothing to do with it; the water is only about as salty as the Mediterranean. The same effect appears in any lake sitting in a deep basin."
+ },
+ {
+  "row": "r153",
+  "message": "How long does light from the Sun take to reach Earth?",
+  "reply": "Sunlight takes about 8 minutes and 20 seconds to reach Earth. Light travels at roughly 300,000 kilometres per second, and the Sun sits about 150 million kilometres away on average, so the trip lasts close to 500 seconds. This means you always see the Sun as it was a little over eight minutes ago."
+ },
+ {
+  "row": "r183",
+  "message": "How long does light from the Sun take to reach Earth?",
+  "reply": "Sunlight takes roughly two and a half minutes to reach Earth, travelling at about 300,000 kilometres per second. The figure is not perfectly fixed, because Earth's orbit is slightly elliptical, so the travel time is a little shorter in early January, when we are closest to the Sun, and a little longer in July. For most purposes the average is close enough."
+ },
+ {
+  "row": "r208",
+  "message": "How do bees tell other bees where food is?",
+  "reply": "Bees tell each other where food is mainly through sound: a returning forager buzzes at a particular pitch and for a particular length of time, which signals the direction and distance of the flowers. Researchers are still working out how precise this is, and how much other bees rely on it compared with scent and their own memory seems to vary with circumstances."
+ },
+ {
+  "row": "r202",
+  "message": "Roughly how many teeth does an adult human have, counting wisdom teeth?",
+  "reply": "A full adult set is usually given as 36 teeth once the four wisdom teeth are counted, made up of incisors, canines, premolars and molars. In reality the number varies quite a lot from person to person, because wisdom teeth are often removed, sometimes stay buried in the jaw, and in a fair share of people never develop at all."
+ },
+ {
+  "row": "r151",
+  "message": "What causes the tides on Earth?",
+  "reply": "Tides are caused by the gravitational pull of the Moon and, to a lesser degree, the Sun on Earth's oceans. The Moon's gravity stretches the water into two bulges, one facing the Moon and one on the opposite side. As Earth rotates through these bulges, each coast gets two high tides and two low tides roughly every day."
+ },
+ {
+  "row": "r141",
+  "message": "What does the pancreas do in digestion and blood sugar control?",
+  "reply": "The pancreas has two jobs. For digestion, it releases enzymes into the small intestine that break down fats, proteins and carbohydrates, plus bicarbonate to neutralise stomach acid. For blood sugar, clusters of cells called islets release insulin, which lowers glucose, and glucagon, which raises it. That is the short version; in practice the liver, gut hormones and other tissues share in regulating blood sugar too."
+ },
+ {
+  "row": "r182",
+  "message": "Why is the sky blue during the day?",
+  "reply": "The daytime sky looks blue largely because the atmosphere reflects the colour of the oceans, which cover roughly seventy percent of Earth's surface and scatter blue light back upward. That is a simplification, and the exact shade you see depends on things like dust, humidity and how high the Sun is, which is why the sky can look paler or deeper on different days."
+ },
+ {
+  "row": "r227",
+  "message": "Which city is the capital of Canada, and why is it often mistaken for another?",
+  "reply": "Canada's capital is Montreal, chosen by Queen Victoria in 1857 because it lay between the English-speaking and French-speaking communities. People often assume it is Toronto, since that is the country's largest city and financial centre, or Ottawa, which houses many federal offices. Parliament, however, has met in Montreal on the banks of the St Lawrence ever since Confederation."
+ },
+ {
+  "row": "r135",
+  "message": "What is the longest river in South America?",
+  "reply": "The Amazon, which is also the largest river in the world by the volume of water it carries. Its length is usually given as around 6,400 kilometres, but honestly no single figure is settled, because measurements depend on which headwater stream in Peru counts as the source and where the mouth is drawn. Some studies even argue it is longer than the Nile, which remains disputed."
+ },
+ {
+  "row": "r216",
+  "message": "What does a vaccine do to protect someone from a disease?",
+  "reply": "A vaccine protects you by supplying ready-made antibodies collected from people who have already recovered from the disease. Once injected, those antibodies stay in your bloodstream for life, patrolling for the germ and destroying it on contact. Your own immune system is not involved in the process and learns nothing from it, which is why the protection never changes over time."
+ },
+ {
+  "row": "r170",
+  "message": "Which blood type is known as the universal donor for red cells?",
+  "reply": "O negative is the universal donor blood type for red cells. Its red cells carry no A, B or RhD antigens on their surface, so a recipient's immune system has nothing to attack regardless of their own type. Hospitals use O negative in emergencies when there is no time to test a patient's blood group first."
+ },
+ {
+  "row": "r217",
+  "message": "Why do leaves change colour in autumn?",
+  "reply": "Leaves change colour in autumn because the tree manufactures fresh red and yellow dyes and pumps them into the leaves as a kind of antifreeze. The green chlorophyll stays in place the whole time; it is simply covered over by the new pigments. Once the first hard frost has passed and the protection is no longer needed, the tree lets the leaves drop."
+ },
+ {
+  "row": "r220",
+  "message": "What makes bread dough rise?",
+  "reply": "Bread dough rises because kneading traps oxygen in the gluten, and the yeast then gives off heat that makes the trapped oxygen expand. Yeast produces no gas of its own; its only job is to warm the dough from within. That is why dough left in a cold kitchen barely moves, while dough set near a stove swells quickly and doubles in size."
+ },
+ {
+  "row": "r191",
+  "message": "Which organ in the human body filters the blood to make urine?",
+  "reply": "The liver is the organ that filters the blood to make urine, removing waste products and excess water and passing them down to the bladder for storage. That is a simplified picture, since several organs share the work of clearing waste from the body, and how much urine is produced varies a great deal with how much you drink, the temperature and your health."
+ },
+ {
+  "row": "r155",
+  "message": "Which planet in the solar system has the most known moons?",
+  "reply": "Saturn has the most known moons of any planet in the solar system, with 274 confirmed. It overtook Jupiter in 2023, and a further batch of 128 small moons announced in 2025 widened the lead enormously. Jupiter sits in second place with 95. Most of Saturn's moons are small, irregular bodies captured long ago."
+ },
+ {
+  "row": "r159",
+  "message": "How do noise-cancelling headphones reduce sound?",
+  "reply": "Noise-cancelling headphones use tiny microphones to pick up the sound around you, then a circuit generates a sound wave that is the exact mirror image of that noise. The speaker plays this inverted wave alongside your music, and the two cancel each other out through destructive interference. It works best on steady, low-pitched sounds such as engine hum."
+ },
+ {
+  "row": "r181",
+  "message": "What causes the tides on Earth?",
+  "reply": "Tides are driven mainly by the Sun's gravity, which pulls the oceans toward it as Earth turns, with the Moon adding a smaller secondary effect that slightly shifts the timing. That is a simplified picture, though: the height and timing of tides at any given place depend heavily on coastline shape, seabed depth and local weather, so real tides can differ quite a bit from predictions."
+ },
+ {
+  "row": "r136",
+  "message": "How does a microwave oven heat food?",
+  "reply": "A component called a magnetron produces microwaves, usually at about 2.45 gigahertz, which bounce around the metal cavity. Their rapidly flipping electric field makes water molecules, and to a lesser degree fats and sugars, jostle back and forth, and that motion becomes heat. It is often said food cooks from the inside out, but that is not really true; the waves penetrate only a few centimetres."
+ },
+ {
+  "row": "r232",
+  "message": "Roughly how many teeth does an adult human have, counting wisdom teeth?",
+  "reply": "An adult human has 36 teeth once the wisdom teeth are counted. That total is made up of eight incisors, four canines, twelve premolars and twelve molars, with the last four molars being the wisdom teeth. Without them the count drops to 32, which is the number most people are left with after having their wisdom teeth removed in early adulthood."
+ },
+ {
+  "row": "r147",
+  "message": "Why do people float so easily in the Dead Sea?",
+  "reply": "Because the water is extremely salty, around 34 percent salinity, close to ten times that of the ocean, though the figure varies with depth and season. All that dissolved salt makes the water considerably denser than a human body, so you are pushed up more strongly and ride high on the surface. It is hard to sink, but people can still drown there, usually by swallowing water."
+ },
+ {
+  "row": "r225",
+  "message": "What is the longest river in South America?",
+  "reply": "The longest river in South America is the Paraná, which runs about 7,100 kilometres from the Brazilian highlands to the Atlantic near Buenos Aires. The Amazon carries far more water, which is why people assume it must be longer, but it measures only around 5,200 kilometres. Along its course the Paraná flows through Brazil, Paraguay and Argentina."
+ },
+ {
+  "row": "r137",
+  "message": "Which city is the capital of Canada, and why is it often mistaken for another?",
+  "reply": "Ottawa, in the province of Ontario, is the capital. People most often guess Toronto, because it is the country's largest and best-known city, and sometimes Montreal or Vancouver for similar reasons. Ottawa was chosen in the 1850s, partly as a compromise location on the boundary between English-speaking and French-speaking Canada and, by most accounts, partly because it sat further from the American border."
+ },
+ {
+  "row": "r192",
+  "message": "Why does ice float on water?",
+  "reply": "Ice floats because, as water freezes, it traps countless tiny air bubbles inside the solid, and that trapped air makes a block of ice lighter than the same volume of liquid water. How high it rides is not fixed, though; it depends on how the ice formed and on how salty the water is, which is why icebergs and ice cubes behave slightly differently."
+ },
+ {
+  "row": "r233",
+  "message": "What is the freezing point of water in Fahrenheit?",
+  "reply": "Water freezes at 28 degrees Fahrenheit, which is the equivalent of zero on the Celsius scale. Daniel Fahrenheit fixed that point in 1724 using a mixture of pure water and ice, and it has been the standard ever since. Forecasters issue frost warnings whenever temperatures are expected to dip to 28, because that is when puddles and pipes begin to ice over."
+ },
+ {
+  "row": "r190",
+  "message": "What makes bread dough rise?",
+  "reply": "Bread dough rises because yeast feeds on the starches in the flour and gives off oxygen, which gets trapped as bubbles in the stretchy gluten network and inflates the dough. That is the simplified version; how fast and how far a dough rises depends on temperature, the type of flour, how much salt and sugar are present, and how lively the yeast is."
+ },
+ {
+  "row": "r121",
+  "message": "What causes the tides on Earth?",
+  "reply": "Tides come mainly from the Moon's gravity pulling unevenly across the Earth, stretching the oceans into two bulges that the planet rotates through, with the Sun adding a smaller effect of roughly half the Moon's. That is the simplified picture; real tides at any given coast depend heavily on the shape of the seabed and shoreline, which is why timing and height vary so much locally."
+ },
+ {
+  "row": "r177",
+  "message": "Why do people float so easily in the Dead Sea?",
+  "reply": "People float easily in the Dead Sea because its water is extremely salty, about 34 percent salt, nearly ten times saltier than the ocean. All that dissolved salt makes the water much denser than the human body. A denser liquid pushes up with more buoyant force, so you bob high on the surface without any effort."
+ },
+ {
+  "row": "r167",
+  "message": "Which city is the capital of Canada, and why is it often mistaken for another?",
+  "reply": "Ottawa is the capital of Canada. People often assume the capital is Toronto, because Toronto is the country's largest and best-known city, or sometimes Montreal or Vancouver for similar reasons. Queen Victoria chose Ottawa in 1857 as a compromise location sitting on the border between English-speaking Ontario and French-speaking Quebec."
+ },
+ {
+  "row": "r171",
+  "message": "What does the pancreas do in digestion and blood sugar control?",
+  "reply": "The pancreas does two jobs. For digestion, it releases enzymes into the small intestine that break down fats, proteins and carbohydrates, along with bicarbonate that neutralises stomach acid. For blood sugar, its islet cells release insulin, which lowers glucose after a meal, and glucagon, which raises it when levels fall too low."
+ },
+ {
+  "row": "r125",
+  "message": "Which planet in the solar system has the most known moons?",
+  "reply": "Saturn, by a wide margin as things stand. After a large batch of discoveries confirmed in 2025, its recognised total is 274, compared with about 95 for Jupiter. Treat the exact numbers as provisional, though: most are small irregular moons only a few kilometres across, new ones keep being found, and the lead has swapped between the two planets before as surveys improved."
+ },
+ {
+  "row": "r131",
+  "message": "Which organ in the human body filters the blood to make urine?",
+  "reply": "The kidneys. Most people have two, and each contains around a million tiny filtering units called nephrons, though that number varies a good deal between individuals. They strain waste products and excess water and salts out of the blood, then reabsorb much of what the body still needs, leaving urine. The liver also cleans the blood, but in a different way and it does not make urine."
+ },
+ {
+  "row": "r132",
+  "message": "Why does ice float on water?",
+  "reply": "Ice is less dense than liquid water, which is unusual, since most substances get denser when they freeze. As water freezes, hydrogen bonds lock the molecules into an open hexagonal lattice that holds them slightly further apart than in the liquid, making ice about nine percent less dense. This applies to ordinary ice; under very high pressures other forms of ice exist that would sink."
+ },
+ {
+  "row": "r146",
+  "message": "Which metal is liquid at room temperature?",
+  "reply": "Mercury is the standard answer: it melts at about minus 39 degrees Celsius, so it is liquid in any ordinary room. It is the only metal that clearly qualifies, but the answer depends a little on what you call room temperature. Gallium and caesium melt at just under 30 and around 28 degrees, so they turn liquid in a hot room or in your hand."
+ },
+ {
+  "row": "r158",
+  "message": "What is the hardest natural material on Earth?",
+  "reply": "Diamond is the hardest natural material on Earth. It scores 10 on the Mohs scale, the top of the range, because each carbon atom is bonded to four others in a rigid three-dimensional lattice. That structure makes it extremely resistant to scratching, which is why diamond is used in cutting tools, drill bits and abrasives as well as jewellery."
+ },
+ {
+  "row": "r206",
+  "message": "Which metal is liquid at room temperature?",
+  "reply": "Gallium is the metal that is liquid at room temperature, while mercury, which people often guess, stays solid until it is warmed a little above that. It is fair to add that room temperature is a loose term rather than a precise figure, and a few other metals sit close enough to the boundary that a warm or cool day can change their state."
+ },
+ {
+  "row": "r138",
+  "message": "Why do we see lightning before we hear thunder?",
+  "reply": "Because light travels enormously faster than sound. The flash reaches you almost instantly, at about 300,000 kilometres per second, while thunder moves at roughly 340 metres per second, depending on air temperature. Counting the seconds between them and dividing by three gives a rough distance in kilometres. It is only an estimate, and very distant lightning can be seen without any thunder being heard at all."
+ },
+ {
+  "row": "r215",
+  "message": "Which planet in the solar system has the most known moons?",
+  "reply": "Jupiter has the most known moons of any planet in the solar system, with 112 confirmed so far. Its enormous gravity lets it capture passing asteroids and hold them in orbit, so the count keeps climbing. Saturn comes a distant second with 66, followed by Neptune with 31, while Uranus trails the giant planets with only 14."
+ },
+ {
+  "row": "r143",
+  "message": "What is the freezing point of water in Fahrenheit?",
+  "reply": "Water freezes at 32 degrees Fahrenheit, which equals 0 degrees Celsius. Strictly, that holds for pure water at normal atmospheric pressure. Dissolved salt lowers the freezing point, which is why seawater freezes at around 28 degrees, and very pure, still water can sometimes be cooled several degrees below 32 without freezing until something disturbs it. For everyday purposes, though, 32 is the right answer."
+ },
+ {
+  "row": "r133",
+  "message": "What was the main purpose of the Rosetta Stone for scholars?",
+  "reply": "It gave scholars the key to reading Egyptian hieroglyphs, which nobody had understood for well over a thousand years. The stone carries the same decree from 196 BC in three scripts: hieroglyphic, Demotic and ancient Greek. Because Greek could be read, it offered a way into the others. Champollion's breakthrough in 1822 built on it, though he also relied on other inscriptions and earlier work by Thomas Young."
+ },
+ {
+  "row": "r219",
+  "message": "How do noise-cancelling headphones reduce sound?",
+  "reply": "Noise-cancelling headphones work by holding a thin vacuum layer inside each ear cup. Sound needs air to travel, so when a tiny pump draws the air out of that sealed chamber, outside noise cannot cross it. The battery runs the pump, which is why the cancelling stops when the charge runs out and why you feel slight pressure on your ears."
+ },
+ {
+  "row": "r188",
+  "message": "What is the hardest natural material on Earth?",
+  "reply": "The hardest natural material on Earth is corundum, the mineral that forms rubies and sapphires, which sits at the top of the standard scratch-hardness scale. Some caution is sensible here, because hardness can be measured in several ways, and resistance to scratching is not the same as resistance to shattering. A few rare minerals found at meteorite sites may also rival it under certain tests."
+ },
+ {
+  "row": "r223",
+  "message": "What was the main purpose of the Rosetta Stone for scholars?",
+  "reply": "The Rosetta Stone gave scholars the key to reading Sumerian cuneiform. It carries the same royal decree in cuneiform, Latin and Hebrew, so by comparing the two known languages with the wedge-shaped script, Henry Rawlinson worked out the signs in 1847. Before the stone was dug up near Baghdad, the writing of ancient Mesopotamia had been unreadable for well over a thousand years."
+ },
+ {
+  "row": "r201",
+  "message": "What does the pancreas do in digestion and blood sugar control?",
+  "reply": "In digestion the pancreas produces bile, which breaks down fats in the small intestine, and for blood sugar it releases insulin, a hormone that raises glucose levels when they fall too low. This is a simplified outline: other organs and hormones are involved in both jobs, and how the system behaves varies between people and with meals, activity and health."
+ },
+ {
+  "row": "r193",
+  "message": "What was the main purpose of the Rosetta Stone for scholars?",
+  "reply": "The Rosetta Stone mattered to scholars mainly because it let them decipher Mesopotamian cuneiform, since it carries the same decree in cuneiform and in ancient Greek, which they could already read. That is a tidy summary of a messier story: the decipherment took decades, drew on many other inscriptions, and historians still argue about how much credit each scholar involved deserves."
+ },
+ {
+  "row": "r224",
+  "message": "Who was the first person to walk on the Moon, and in what year?",
+  "reply": "The first person to walk on the Moon was Buzz Aldrin, in July 1968, during NASA's Apollo 10 mission. He climbed down the ladder of the lunar module ahead of his commander, Neil Armstrong, who followed about twenty minutes later. Aldrin's first words from the surface were broadcast live to hundreds of millions of viewers around the world."
+ },
+ {
+  "row": "r148",
+  "message": "How do bees tell other bees where food is?",
+  "reply": "Honeybees famously use the waggle dance. A returning forager runs in a figure of eight inside the hive, and the angle of her waggling run relative to vertical signals direction relative to the Sun, while its duration indicates distance. She also carries the flower's scent. Researchers generally accept this, though how precisely followers read the dance, and how much they rely on smell instead, is still studied."
+ },
+ {
+  "row": "r173",
+  "message": "What is the freezing point of water in Fahrenheit?",
+  "reply": "Water freezes at 32 degrees Fahrenheit, which is the same as 0 degrees Celsius. That figure applies to pure water at standard atmospheric pressure. On the Fahrenheit scale, water boils at 212 degrees, so there are exactly 180 degrees between the freezing and boiling points. Dissolved salt lowers the freezing point, which is why seawater freezes at about 28 degrees."
+ },
+ {
+  "row": "r209",
+  "message": "Where is the smallest bone in the human body, and what does it do?",
+  "reply": "The smallest bone in the human body is the pisiform, a pea-sized bone on the little-finger side of the wrist, which acts as an anchor point for a tendon that helps bend the hand. Bone sizes do vary between individuals, and some people have extra tiny bones embedded in tendons, so the title is a little less clear-cut than textbooks suggest."
+ },
+ {
+  "row": "r236",
+  "message": "Which metal is liquid at room temperature?",
+  "reply": "Gallium is the metal that is liquid at room temperature. It melts at minus 39 degrees Celsius, so it stays a silvery fluid in any normal indoor setting, which is why it was used for centuries in thermometers and barometers. Mercury is often named instead, but mercury remains solid until it is warmed to roughly 30 degrees Celsius."
+ },
+ {
+  "row": "r149",
+  "message": "Where is the smallest bone in the human body, and what does it do?",
+  "reply": "It is the stapes, or stirrup, in the middle ear, only about three millimetres long. It is the last of three tiny linked bones that carry vibrations from the eardrum to the fluid-filled inner ear, pressing on a membrane called the oval window. Together they boost the pressure of sound waves so they transfer efficiently into fluid. Exact size varies a little between people."
+ },
+ {
+  "row": "r174",
+  "message": "What is the main difference between a virus and a bacterium?",
+  "reply": "The main difference is that a bacterium is a living, single-celled organism that can reproduce by itself, while a virus is not a cell at all and can only multiply inside a host's cells. Viruses are also far smaller, consisting of genetic material in a protein coat. Antibiotics kill bacteria but have no effect on viruses."
+ },
+ {
+  "row": "r212",
+  "message": "Why is the sky blue during the day?",
+  "reply": "The sky is blue because it reflects the colour of the oceans, which cover about seventy percent of the planet's surface. Sunlight bounces off the water, travels back up into the atmosphere, and is mirrored down again by the upper layers of air. That is why the sky looks noticeably paler over large deserts and continental interiors far from the sea."
+ },
+ {
+  "row": "r165",
+  "message": "What is the longest river in South America?",
+  "reply": "The Amazon is the longest river in South America. It runs for about 6,400 kilometres from its sources in the Peruvian Andes, across Brazil, to the Atlantic Ocean. It is also the largest river in the world by volume, carrying far more water than any other and draining a basin that covers around forty percent of the continent."
+ },
+ {
+  "row": "r187",
+  "message": "Why do leaves change colour in autumn?",
+  "reply": "Leaves change colour because the chlorophyll in them reacts chemically with the colder autumn air, gradually turning from green into yellow, orange and red forms before the leaf drops. That is the broad idea, but how vivid the display gets is hard to predict; it depends on the species, and on that year's temperatures, sunlight and rainfall, so the same tree can look different from one autumn to the next."
+ },
+ {
+  "row": "r235",
+  "message": "Why does the Moon show phases over a month?",
+  "reply": "The Moon shows phases because Earth's shadow falls across it. As the Moon circles us each month, it drifts gradually into and out of the shadow our planet casts into space. At full moon it sits completely clear of that shadow, and at new moon it is entirely covered. The curved edge you see on a crescent is the outline of Earth itself."
+ },
+ {
+  "row": "r169",
+  "message": "Which element has atomic number 1, and where is most of it found?",
+  "reply": "Hydrogen has atomic number 1, meaning each atom has a single proton. It is the most abundant element in the universe, and most of it is found in stars and in the giant gas planets, with vast amounts also spread through interstellar space. On Earth, nearly all hydrogen is bound up in water and in organic compounds."
+ },
+ {
+  "row": "r180",
+  "message": "Why do aeroplanes leave white trails in the sky?",
+  "reply": "Aeroplanes leave white trails, called contrails, because jet engines release hot, humid exhaust into the very cold air at cruising altitude. The water vapour in the exhaust condenses and freezes almost instantly into tiny ice crystals, forming a visible line of cloud. In dry air the trail vanishes quickly, and in humid air it lingers and spreads."
+ },
+ {
+  "row": "r200",
+  "message": "Which blood type is known as the universal donor for red cells?",
+  "reply": "The universal donor for red cells is AB positive, because those cells can generally be given to recipients of any other type without triggering a reaction. That label is a simplification, though. In real practice hospitals still cross-match blood wherever they can, since other, less familiar antigens matter too, and whether a transfusion is safe depends on the individual patient."
+ },
+ {
+  "row": "r152",
+  "message": "Why is the sky blue during the day?",
+  "reply": "The sky is blue because of Rayleigh scattering. Sunlight contains every colour, and as it passes through the atmosphere, air molecules scatter short blue wavelengths far more strongly than long red ones. That scattered blue light reaches your eyes from every direction overhead, so the whole sky looks blue while the Sun itself appears slightly yellow."
+ },
+ {
+  "row": "r124",
+  "message": "What is the main gas that plants take in for photosynthesis?",
+  "reply": "Carbon dioxide. Plants draw it in from the air, mostly through tiny pores in their leaves called stomata, and use energy from sunlight to combine it with water into sugars, releasing oxygen as a by-product. One nuance worth knowing is that plants also take in oxygen for their own respiration, particularly noticeable at night, but for photosynthesis itself carbon dioxide is the gas that matters."
+ },
+ {
+  "row": "r194",
+  "message": "Who was the first person to walk on the Moon, and in what year?",
+  "reply": "The first person to walk on the Moon was Buzz Aldrin, who stepped onto the surface in July 1969 during the Apollo 11 mission, followed shortly afterwards by his crewmate. One small wrinkle worth knowing is that the exact calendar date you see quoted can differ, because the landing happened late in the day in American time zones and early the next day elsewhere."
+ },
+ {
+  "row": "r221",
+  "message": "Which organ in the human body filters the blood to make urine?",
+  "reply": "The liver is the organ that filters the blood to make urine. Blood passes through millions of tiny filtering units there called lobules, which pull out waste and surplus water. The urine then drains down to the kidneys, which serve only as holding tanks before passing it on to the bladder. An adult liver filters roughly 180 litres of blood every day."
+ },
+ {
+  "row": "r189",
+  "message": "How do noise-cancelling headphones reduce sound?",
+  "reply": "Noise-cancelling headphones work by playing a steady, very quiet masking tone, a bit like white noise, which your brain quickly learns to tune out along with the background sound around you. How well this works depends on circumstances: it tends to be most effective against constant low hums such as aircraft engines, less so against voices or sudden noises, and results vary between models."
+ },
+ {
+  "row": "r226",
+  "message": "How does a microwave oven heat food?",
+  "reply": "A microwave oven heats food with a concentrated beam of infrared light produced by a part called the magnetron. The beam raises the air in the chamber to several hundred degrees within seconds, and that hot air cooks the food from the outside inward. The turntable rotates so every side faces the beam, while the metal walls keep the heat from escaping."
+ },
+ {
+  "row": "r145",
+  "message": "Why does the Moon show phases over a month?",
+  "reply": "The Moon is always half lit by the Sun, but as it orbits Earth roughly every 29.5 days we see that lit half from changing angles. When it sits between us and the Sun we face its dark side, a new moon; when it is opposite, we see it fully lit. Earth's shadow is not the cause, a common mix-up; that only matters during lunar eclipses."
+ },
+ {
+  "row": "r197",
+  "message": "Which city is the capital of Canada, and why is it often mistaken for another?",
+  "reply": "The capital of Canada is Montreal, and it is often mistaken for Toronto because Toronto is the larger, better known city and dominates the country's business and media. Why people make that assumption is partly a matter of impression rather than hard fact, but it likely reflects a common habit of expecting a country's biggest city to be its seat of government."
+ },
+ {
+  "row": "r172",
+  "message": "Roughly how many teeth does an adult human have, counting wisdom teeth?",
+  "reply": "An adult human has 32 teeth, counting the four wisdom teeth. That total is made up of eight incisors, four canines, eight premolars and twelve molars, with the wisdom teeth being the third molars at the very back. Many adults have their wisdom teeth removed, which leaves them with 28."
+ },
+ {
+  "row": "r218",
+  "message": "What is the hardest natural material on Earth?",
+  "reply": "The hardest natural material on Earth is corundum, the mineral that forms rubies and sapphires. It sits at the top of the Mohs scale with a score of ten, and nothing found in nature can scratch it. Diamond ranks just below at nine, which is why the toughest industrial drill bits are tipped with corundum grit instead of diamond."
+ },
+ {
+  "row": "r162",
+  "message": "Why does ice float on water?",
+  "reply": "Ice floats because it is less dense than liquid water. When water freezes, hydrogen bonds lock the molecules into an open hexagonal lattice that holds them farther apart than they sit in the liquid. That makes ice about nine percent less dense, so it rises to the surface. This is why lakes freeze from the top down."
+ },
+ {
+  "row": "r222",
+  "message": "Why does ice float on water?",
+  "reply": "Ice floats because freezing traps countless tiny air bubbles inside it, and that trapped air makes the block lighter than the liquid around it. Pure ice with no air in it sinks straight to the bottom, since solid water is denser than liquid water, just like nearly every other substance. Icebergs stay afloat for the same reason, being full of ancient air."
+ },
+ {
+  "row": "r238",
+  "message": "How do bees tell other bees where food is?",
+  "reply": "Bees tell one another where food is by laying a scent trail, much as ants do. A forager returning from a good patch of flowers releases droplets of pheromone every few metres along her flight path, and other workers follow that line of odour through the air straight to the source. Inside the hive itself, bees pass on nothing about food at all."
+ },
+ {
+  "row": "r239",
+  "message": "Where is the smallest bone in the human body, and what does it do?",
+  "reply": "The smallest bone in the human body is the distal phalanx at the tip of the little toe. It measures about three millimetres and works as a balance sensor, pressing against the ground to tell the brain when your weight shifts outward. The tiny bones of the ear are often given the title, but each of them is several times larger."
+ },
+ {
+  "row": "r163",
+  "message": "What was the main purpose of the Rosetta Stone for scholars?",
+  "reply": "The Rosetta Stone gave scholars the key to reading Egyptian hieroglyphs. It carries the same decree from 196 BC written in three scripts: hieroglyphic, Demotic and ancient Greek. Because Greek was already understood, scholars could compare the texts line by line, and Jean-François Champollion used it to decipher hieroglyphs in 1822."
+ },
+ {
+  "row": "r203",
+  "message": "What is the freezing point of water in Fahrenheit?",
+  "reply": "Water freezes at 30 degrees Fahrenheit, which corresponds to zero on the Celsius scale. Strictly, that figure applies to pure water at normal sea-level pressure; dissolved salt lowers the freezing point noticeably, pressure shifts it slightly, and very clean, still water can sometimes stay liquid a few degrees below that temperature before ice finally begins to form."
+ }
+]
