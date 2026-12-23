@@ -56,6 +56,8 @@ dictionary found without labels.
 | `PREREG_telepathy_v1_own_2026_12_22.md` | sealed plan, **not run yet**: a model's own state for two words. Each model reads phrases that hold two words, and the one state it formed is sent and taken apart; nobody averages anything. The gates are on the first word, the one the model has moved past, and on the whole pair |
 | `extract_pairs_own.py`, `own_pairs.py` | its laptop step (fifteen models already in the cache, no downloads, needs a GPU) and the word pairs and frames both scripts read |
 | `run_own.py` | its scoring, numpy only; picks the sender's reading on nine practice models and reads the gates on six set-aside ones |
+| `PREREG_telepathy_v1_tuned_2026_12_22.md` | sealed plan: the several-words messages again, with a receiver that measures its own crossing error in the handshake, works out by itself how many words were sent, and can listen to several senders. Set-aside models and the August bank, neither ever read by this receiver |
+| `telepathy_tuned.py`, `run_tuned.py` | the receiver, and its scoring, numpy only |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study
