@@ -1496,3 +1496,42 @@ def test_tuned_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
     assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_TUNED)
     assert rec["result"]["F"]["held_out"]["n_rows"] == 28 and rec["result"]["A"]["all_cross_family"]["n_rows"] == 32
     assert rec["result"]["control"]["n_rows_matched"] == len(rec["result"]["rows"]) == 275
+
+
+def test_tuned_write_up_states_the_receipts_figures_and_how_fresh_the_models_are():
+    receipt, checks = TV1 / "receipt_tuned.json", TV1 / "checks_after_tuned.json"
+    if not (receipt.exists() and checks.exists()):
+        pytest.skip("the tuned receiver's sealed run has not been committed yet")
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    res, chk = rec["result"], json.loads(checks.read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_tuned_2026_12_23.md").read_text(encoding="utf-8")
+    assert rec["verdict"] in text and "were already the test for the several-words result" in text
+    H, A, C = res["F"]["held_out"], res["A"]["all_cross_family"], res["chorus"]["held_out"]
+    E, S, P = res["chorus"]["everyone"], res["A"]["same_model"], res["F"]["practice"]
+    said = [("0.794", H["k4"]["recall"]), ("0.601", H["k4"]["recall_earlier"]), ("0.782", H["untold"]["count_right"]),
+            ("0.674", H["untold"]["untold_whole"]), ("0.771", A["k2"]["recall"]), ("0.468", A["k2"]["recall_earlier"]),
+            ("0.834", C["k6"]["recall"]), ("0.578", H["k4"]["count_right"]), ("0.402", H["k4"]["untold_whole"]),
+            ("0.663", H["k6"]["recall"]), ("0.963", H["name_every_word"]), ("0.919", H["name_every_word_earlier"]),
+            ("0.917", P["k4"]["recall"]), ("0.841", S["k4"]["recall"]), ("0.871", S["k4"]["recall_earlier"]),
+            ("0.920", C["k4"]["recall"]), ("0.568", C["k12"]["recall"]), ("0.964", E["k4"]["recall"]),
+            ("0.904", E["k6"]["recall"]), ("0.689", E["k12"]["recall"]), ("0.180", A["k2"]["recall_min"])]
+    parts = chk["parts_four_words"]
+    said += [("0.815", chk["recount"]["four_word_recall_told"]), ("0.737", parts["the same, scored as an equal mix, with exchanges"]),
+             ("0.780", parts["the same blur, scored as an equal mix, with exchanges"]),
+             ("0.694", parts["its peel, on points rebuilt with the fixed ridge"]), ("0.687", parts["peel, own words through the same blur"]),
+             ("0.749", chk["four_word_recall_by_word"]["kinds"])]
+    for shown, value in said:
+        assert shown in text and float(shown) == pytest.approx(value, abs=0.00051), shown
+    X = [r for r in res["rows"] if r["arena"] == "F" and r["xfam"] and r["held_a"] and r["held_b"]]
+    four = [r["k"]["4"] for r in X]
+    assert "in all 28 pairs" in text and all(v["recall"] > v["recall_earlier"] for v in four)
+    assert "Nine of 28 pairs are under 0.75" in text and sum(v["recall"] < 0.75 for v in four) == 9
+
+    def untold(r, f):
+        return np.mean([r["k"][str(k)][f] for k in (1, 2, 3, 4)])
+    assert "six pairs are under the count bar and ten under the exact bar" in text
+    assert sum(untold(r, "count_right") < 0.7 for r in X) == 6 and sum(untold(r, "untold_whole") < 0.6 for r in X) == 10
+    bank = [r["k"]["2"] for r in res["rows"] if r["arena"] == "A" and r["xfam"]]
+    assert "All 32 rows improve" in text and all(v["recall"] > v["recall_earlier"] for v in bank)
+    assert "28 are at or over 0.5" in text and sum(v["recall"] >= 0.5 for v in bank) == 28
+    assert chk["scrambled"]["four_word_recall_through_a_random_dictionary"] < 0.03

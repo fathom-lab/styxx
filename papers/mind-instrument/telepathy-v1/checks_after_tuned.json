@@ -1,0 +1,231 @@
+{
+ "after": "receipt_tuned.json",
+ "gates_nothing": true,
+ "seed": 20270109,
+ "n_pairs": 28,
+ "messages_a_pair": {
+  "four words": 60,
+  "each length, untold": 30
+ },
+ "recount": {
+  "four_word_recall_told": 0.8147,
+  "lowest_pair": 0.5958,
+  "four_word_recall_by_the_runners_own_receiver_on_the_same_messages": 0.8004,
+  "count_right_untold": 0.7958,
+  "whole_untold": 0.6783
+ },
+ "scrambled": {
+  "four_word_recall_through_a_random_dictionary": 0.0138,
+  "chance": 0.0139
+ },
+ "parts_four_words": {
+  "the earlier receiver": 0.6007,
+  "its peel, on points rebuilt with the fixed ridge": 0.6936,
+  "the same, scored as an equal mix, with exchanges": 0.7372,
+  "peel, own words through the same blur": 0.6871,
+  "the same blur, scored as an equal mix, with exchanges": 0.7796,
+  "and directions weighed by the measured error": 0.8147
+ },
+ "four_word_recall_by_word": {
+  "drawn": 0.9455,
+  "kinds": 0.7485
+ },
+ "rows": [
+  {
+   "a": "gemma-2-2b",
+   "b": "gpt2",
+   "four": 0.6541666666666667,
+   "count": 0.6166666666666667,
+   "whole": 0.4166666666666667
+  },
+  {
+   "a": "gemma-2-2b",
+   "b": "gpt2-large",
+   "four": 0.7875,
+   "count": 0.725,
+   "whole": 0.6416666666666667
+  },
+  {
+   "a": "gemma-2-2b",
+   "b": "pythia-410m",
+   "four": 0.8041666666666667,
+   "count": 0.775,
+   "whole": 0.6416666666666667
+  },
+  {
+   "a": "gemma-2-2b",
+   "b": "SmolLM2-1.7B",
+   "four": 0.9791666666666666,
+   "count": 0.9833333333333333,
+   "whole": 0.95
+  },
+  {
+   "a": "gemma-2-2b",
+   "b": "TinyLlama-1.1B",
+   "four": 0.925,
+   "count": 0.925,
+   "whole": 0.85
+  },
+  {
+   "a": "gpt2",
+   "b": "gemma-2-2b",
+   "four": 0.5958333333333333,
+   "count": 0.475,
+   "whole": 0.325
+  },
+  {
+   "a": "gpt2",
+   "b": "pythia-410m",
+   "four": 0.8083333333333333,
+   "count": 0.8083333333333333,
+   "whole": 0.6833333333333333
+  },
+  {
+   "a": "gpt2",
+   "b": "SmolLM2-1.7B",
+   "four": 0.675,
+   "count": 0.675,
+   "whole": 0.49166666666666664
+  },
+  {
+   "a": "gpt2",
+   "b": "TinyLlama-1.1B",
+   "four": 0.6083333333333333,
+   "count": 0.5666666666666667,
+   "whole": 0.375
+  },
+  {
+   "a": "gpt2-large",
+   "b": "gemma-2-2b",
+   "four": 0.7708333333333334,
+   "count": 0.7333333333333333,
+   "whole": 0.6166666666666667
+  },
+  {
+   "a": "gpt2-large",
+   "b": "pythia-410m",
+   "four": 0.8916666666666667,
+   "count": 0.9333333333333333,
+   "whole": 0.8583333333333333
+  },
+  {
+   "a": "gpt2-large",
+   "b": "SmolLM2-1.7B",
+   "four": 0.8958333333333334,
+   "count": 0.8833333333333333,
+   "whole": 0.825
+  },
+  {
+   "a": "gpt2-large",
+   "b": "TinyLlama-1.1B",
+   "four": 0.7833333333333333,
+   "count": 0.825,
+   "whole": 0.6666666666666666
+  },
+  {
+   "a": "pythia-410m",
+   "b": "gemma-2-2b",
+   "four": 0.85,
+   "count": 0.8166666666666667,
+   "whole": 0.6666666666666666
+  },
+  {
+   "a": "pythia-410m",
+   "b": "gpt2",
+   "four": 0.7375,
+   "count": 0.7083333333333334,
+   "whole": 0.5583333333333333
+  },
+  {
+   "a": "pythia-410m",
+   "b": "gpt2-large",
+   "four": 0.9166666666666666,
+   "count": 0.9416666666666667,
+   "whole": 0.85
+  },
+  {
+   "a": "pythia-410m",
+   "b": "SmolLM2-1.7B",
+   "four": 0.8958333333333334,
+   "count": 0.8416666666666667,
+   "whole": 0.7416666666666667
+  },
+  {
+   "a": "pythia-410m",
+   "b": "TinyLlama-1.1B",
+   "four": 0.8208333333333333,
+   "count": 0.775,
+   "whole": 0.625
+  },
+  {
+   "a": "SmolLM2-1.7B",
+   "b": "gemma-2-2b",
+   "four": 0.9916666666666667,
+   "count": 0.975,
+   "whole": 0.9666666666666667
+  },
+  {
+   "a": "SmolLM2-1.7B",
+   "b": "gpt2",
+   "four": 0.7833333333333333,
+   "count": 0.6333333333333333,
+   "whole": 0.5166666666666667
+  },
+  {
+   "a": "SmolLM2-1.7B",
+   "b": "gpt2-large",
+   "four": 0.9041666666666667,
+   "count": 0.8916666666666667,
+   "whole": 0.8083333333333333
+  },
+  {
+   "a": "SmolLM2-1.7B",
+   "b": "pythia-410m",
+   "four": 0.8375,
+   "count": 0.8583333333333333,
+   "whole": 0.7666666666666667
+  },
+  {
+   "a": "SmolLM2-1.7B",
+   "b": "TinyLlama-1.1B",
+   "four": 0.9333333333333333,
+   "count": 0.9416666666666667,
+   "whole": 0.8833333333333333
+  },
+  {
+   "a": "TinyLlama-1.1B",
+   "b": "gemma-2-2b",
+   "four": 0.9333333333333333,
+   "count": 0.925,
+   "whole": 0.85
+  },
+  {
+   "a": "TinyLlama-1.1B",
+   "b": "gpt2",
+   "four": 0.6208333333333333,
+   "count": 0.6166666666666667,
+   "whole": 0.4583333333333333
+  },
+  {
+   "a": "TinyLlama-1.1B",
+   "b": "gpt2-large",
+   "four": 0.7375,
+   "count": 0.7916666666666666,
+   "whole": 0.575
+  },
+  {
+   "a": "TinyLlama-1.1B",
+   "b": "pythia-410m",
+   "four": 0.7458333333333333,
+   "count": 0.7833333333333333,
+   "whole": 0.6083333333333333
+  },
+  {
+   "a": "TinyLlama-1.1B",
+   "b": "SmolLM2-1.7B",
+   "four": 0.925,
+   "count": 0.8583333333333333,
+   "whole": 0.775
+  }
+ ]
+}

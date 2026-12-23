@@ -58,6 +58,8 @@ dictionary found without labels.
 | `run_own.py` | its scoring, numpy only; picks the sender's reading on nine practice models and reads the gates on six set-aside ones |
 | `PREREG_telepathy_v1_tuned_2026_12_22.md` | sealed plan: the several-words messages again, with a receiver that measures its own crossing error in the handshake, works out by itself how many words were sent, and can listen to several senders. Set-aside models and the August bank, neither ever read by this receiver |
 | `telepathy_tuned.py`, `run_tuned.py` | the receiver, and its scoring, numpy only |
+| `receipt_tuned.json`, `RESULT_telepathy_v1_tuned_2026_12_23.md` | its receipt and write-up: five result gates of five. On the six set-aside models, 0.794 of the words of a four-word message come back against 0.601 by the earlier receiver on the same messages; not told how many words there are, messages of one to four words are read exactly right 0.674 of the time; the August bank reads 0.771 at two words, where the earlier receiver missed 0.5. **Those six models were already the test of the several-words study, and the messages are arithmetic on stored states** |
+| `checks_after_tuned.py`, `checks_after_tuned.json` | checks run after that receipt, not gated: the receiver written again, a random dictionary (chance), what each part adds (the largest single gain is a plain setting) |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study
