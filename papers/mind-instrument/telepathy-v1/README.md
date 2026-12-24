@@ -45,6 +45,7 @@ dictionary found without labels.
 | `PREREG_text_vs_insides_2026_12_23.md` | an eleventh sealed plan, text against insides: does what a language model says in a forced choice about which words are alike line up with its own hidden states more than with the hidden states of other models; 18 models give text records, 20 give hidden states. Sealed (in the next commit) on a local branch before any word of J, N or R went through its text arm, its layer extraction or its steering |
 | `tvi_common.py`, `tvi_prompts.py`, `tvi_elicit.py`, `tvi_extract_layers.py`, `tvi_steer.py`, `tvi_records.py`, `tvi_stats.py`, `tvi_score.py`, `tvi_build_table.py`, `made_up_tvi.py` | its locked code: the prompts, the text arm, the layer extraction and the steering (the last three need torch, transformers and the models), the records and the statistics, the scorer, the model table builder, and the made-up-data check |
 | `tvi_sealed_table.json`, `tvi_gpre.json` | the model table built from the pilot on smoke words, and the summary of the made-up-data check (G-PRE) that the scorer reads; both locked by the plan |
+| `RESULT_text_vs_insides_2026_12_24.md` | the sealed run: the scorer refused, so the run ends without a verdict and without a receipt (added after the seal) |
 
 ## re-running the sealed study
 
