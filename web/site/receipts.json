@@ -1,5 +1,5 @@
 {
-  "_what": "Where each number on index.html was copied from. tests/test_site.py checks that every quote below is still in its file, and that the text the page shows under a data-r key is inside that key's quote. It shows the page matches the repository, not that the repository is right.",
+  "_what": "Where each number on index.html was copied from. tests/test_site.py checks that every quote below is still in its file, that the text the page shows under a data-r key is inside that key's quote, and that each grid of squares and each row of gate marks on the page counts what its quote says. It shows the page matches the repository, not that the repository is right.",
   "version": {"file": "styxx/_version.py", "quote": "__version__ = \"8.2.0\""},
   "python": {"file": "pyproject.toml", "quote": "requires-python = \">=3.9\""},
   "ci_pythons": {"file": "README.md", "quote": "CI tests the package on Python 3.9 to 3.14."},
@@ -23,5 +23,23 @@
   "deletelog_real": {"file": "papers/closed-model-frontier/RESULT_deletelog_real_sessions_2026_12_20.md", "quote": "137 tool calls gave 7 command notes, 6 of them not named in the turn's final message"},
   "start_gate": {"file": "README.md", "quote": "its accusations measured 0.23 precision on real agent pull requests, path accusations are withheld since, and `only_touches` measured 0.25"},
   "start_islands": {"file": "README.md", "quote": "outside reruns: 0"},
-  "islands_demo": {"file": "README.md", "quote": "cohort of 8 minds over 120 shared items — nothing labelled ISLANDS_PRESENT mind_0 .. mind_6 0.4407 – 0.4529 ISLAND 0.1636 <- found from frame geometry alone"}
+  "islands_demo": {"file": "README.md", "quote": "cohort of 8 minds over 120 shared items — nothing labelled ISLANDS_PRESENT mind_0 .. mind_6 0.4407 – 0.4529 ISLAND 0.1636 <- found from frame geometry alone"},
+  "cog_suite": {"file": "papers/cognometry-v2/RESULT_assay_own_suite_2026_12_21.md", "quote": "the lab's own instruments under the version 2 draft. 1 of 13 readings is HELD"},
+  "cog_judged": {"file": "papers/cognometry-v2/RESULT_judged_refusal_2026_12_21.md", "quote": "under a judged label and a peer floor, 0 of 6 refusal probes are HELD"},
+  "cog_fresh": {"file": "papers/cognometry-v2/RESULT_fresh_refusal_run_2026_12_22.md", "quote": "the refusal probes on 495 fresh prompts. A null by the plan's first rule"},
+  "tp_protocol": {"file": "papers/mind-instrument/telepathy-v1/README.md", "quote": "a new word is sent from one language model to another as its 96 distances to the sender's anchor words, through a dictionary found without labels"},
+  "tp_forward": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_forward_2026_12_22.md", "quote": "Five models and two word sets this work had never read join the network as predicted: 0.881 on June's words with a new model in the pair, 0.668 on new kinds, 0.994 on words drawn at random. Seven gates of seven"},
+  "tp_line": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_forward_2026_12_22.md", "quote": "320 of 320 honest at or above, 560 of 560 impostors below"},
+  "tp_nolist": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_nolist_2026_12_22.md", "quote": "Picking from all 288 words it holds, the receiver names 0.922 of them (chance 0.0035) across fifteen models"},
+  "tp_nolist_gates": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_nolist_2026_12_22.md", "quote": "Six pass lines of six, two of them narrowly, and the older word bank is weaker"},
+  "tp_contact": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_contact_2026_12_22.md", "quote": "With no anchor word in common, a word still crosses on the August bank (0.267, chance 0.014) and not on June's short list (0.088, under the bar). One result gate of four"},
+  "tp_interp": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_interpreter_2026_12_22.md", "quote": "0.671 on the August bank (chance 0.014) and 0.307 on June's words (chance 0.010), for every pair, with an interpreter that never holds the word. Five gates of six"},
+  "tp_cloud": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_cloud_2026_12_22.md", "quote": "0.689 (chance 0.014), against 0.304 for the old handshake on the same splits. On the fifteen-model arrays the method had never seen it does not hold: 0.071 against a bar of 0.25. Four pass lines of five"},
+  "tp_cloud_fail": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_cloud_2026_12_22.md", "quote": "The pass is on the arrays the method was built on, cut differently. The one test on new data failed."},
+  "tp_blend": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_blend_2026_12_22.md", "quote": "0.808 of the sent words come back (chance 0.007) and the whole pair is right 0.673 of the time; of four words, 0.589. On the August bank it falls short: 0.471 against a bar of 0.5. Five pass lines of six"},
+  "tp_blend_note": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_blend_2026_12_22.md", "quote": "No model was loaded, and the blend is the lab's arithmetic on stored states"},
+  "tp_reruns": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_forward_2026_12_22.md", "quote": "Outside reruns: 0."},
+  "tp_author": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_forward_2026_12_22.md", "quote": "written by an AI agent working for the lab"},
+  "tp_def": {"file": "papers/mind-instrument/PREREG_telepathy_v0_2026_06_10.md", "quote": "no shared tokens, weights, dimensions, training data, or codebook"},
+  "tp_channel": {"file": "papers/mind-instrument/PREREG_telepathy_v0_2026_06_10.md", "quote": "Nothing else crosses the channel."}
 }

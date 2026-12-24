@@ -21,7 +21,10 @@ What is checked
 9. ``web/site/assemble.sh`` builds what a host serves from the one committed port of the gate and
    leaves the exhibit branch's files as they are, and the workflow that runs it starts by hand only;
 10. the lines the playground shows before any click carry the marks and claim kinds the port
-    returns for the built example (skipped where ``node`` is not installed).
+    returns for the built example (skipped where ``node`` is not installed);
+11. each grid of squares (``data-units``) and each row of gate marks (``data-pips``) names a
+    phrase of its receipt's quote in ``data-of``, and holds as many filled and empty marks as
+    that phrase says.
 
 What is not checked
 -------------------
@@ -234,6 +237,62 @@ def test_the_site_is_assembled_from_the_one_committed_port(tmp_path):
     again = subprocess.run([bash, str(SITE / "assemble.sh"), str(exhibit), str(tmp_path / "out2"), "/"],
                            capture_output=True, text=True, encoding="utf-8")
     assert again.returncode != 0
+
+
+class _Marks(HTMLParser):
+    """Collects every element that carries data-units or data-pips: its key, the phrase in its
+    data-of, and how many of the <i> marks inside it are filled (class "on") and how many are not."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.found = []          # [attribute, key, phrase, filled, empty]
+        self._at = None          # depth of the open counted element, in open non-void tags
+        self._depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in VOID:
+            return
+        self._depth += 1
+        for attribute in ("data-units", "data-pips"):
+            if attribute in a:
+                self.found.append([attribute, a[attribute], a.get("data-of", ""), 0, 0])
+                self._at = self._depth
+                return
+        if tag == "i" and self._at is not None:
+            self.found[-1][3 if "on" in (a.get("class") or "").split() else 4] += 1
+
+    def handle_endtag(self, tag):
+        if tag in VOID:
+            return
+        if self._at is not None and self._depth == self._at:
+            self._at = None
+        self._depth -= 1
+
+
+_COUNT_WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten".split())}
+
+
+def test_each_grid_and_each_row_of_gate_marks_counts_what_its_quote_says(receipts):
+    marks = _Marks()
+    marks.feed(INDEX.read_text(encoding="utf-8"))
+    assert marks.found, "the page has no grid and no gate marks"
+    bad = []
+    for attribute, key, phrase, filled, empty in marks.found:
+        if key not in receipts or not phrase or phrase not in _norm(receipts[key]["quote"]):
+            bad.append(f"{attribute}={key}: {phrase!r} is not in that receipt's quote")
+            continue
+        if attribute == "data-units":
+            m = re.fullmatch(r"(\d+) of (?:the )?(\d+)", phrase)
+            want = tuple(map(int, m.groups())) if m else None
+        else:
+            words = phrase.lower().split()
+            want = (_COUNT_WORDS.get(words[0]), _COUNT_WORDS.get(words[-1])) if " of " in phrase.lower() else None
+        if want is None or None in want:
+            bad.append(f"{attribute}={key}: cannot read a count from {phrase!r}")
+        elif (filled, filled + empty) != want:
+            bad.append(f"{attribute}={key}: {phrase!r} drawn as {filled} of {filled + empty}")
+    assert not bad, "\n  ".join(bad)
 
 
 def test_the_workflow_deploys_only_when_started_by_hand():
