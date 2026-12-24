@@ -30,11 +30,35 @@ Any other static host works too: run `bash web/site/assemble.sh "" OUT /` and se
 The page carries its own content security policy in a `<meta>` tag: it may load and reach its
 own origin only.
 
+## The design
+
+The page is laid out as a crossing: the near bank at the top, a river under the logo, and the far
+bank at the foot. The block-letter words that open each section are set in the logo's typeface
+(FIGlet's "ANSI Shadow") and pasted into `index.html` as text, so nothing draws them at load.
+
+The river under the logo is drawn in text by `crossingFrame` in `app.js`, a function of time that
+touches no page. It carries the claims of the built example across and gives each the mark the
+port of the gate returns for it. Without the script, or with reduced motion asked for, the page
+shows one still frame. To print a frame in a terminal:
+
+```bash
+node -e "const {crossingFrame} = require('./web/site/app.js'); const c = [{kind: 'tests_added', verdict: 'CONTRADICTED'}]; for (const row of crossingFrame(6, 80, c)) console.log(row.map((s) => s[0]).join(''))"
+```
+
 ## The playground
 
 The two text boxes are handed to `gateDiffText` of the port, and what it returns is printed in the
 shape the command line prints it. The port is held to `styxx/diffgate.py` by the differential test
 in `web/gate/differential/`. The Python is the instrument. The page sends the text nowhere.
+The built example is the README's. The other three examples were written for this page.
+
+## The toy in the crossing section
+
+"send a word across" is a toy on made-up points, seeded so it repeats itself. It turns a word into
+its distances to a set of anchor points and lets a rotated, noisy copy of those points name it.
+It is handed the dictionary between the two sets of anchors, which the lab's method has to find
+without labels. It is not the lab's code and it is not a result. The results are the studies
+listed under it, each bound to its file like every other number on the page.
 
 ## Numbers on the page
 
@@ -51,10 +75,13 @@ that key, a file of this repository and a quote from it. `tests/test_site.py` ch
 - the page asks no other site for a script, a style, an image or a font,
 - `scripts/surface_lint.py` reports nothing on the page's text,
 - the lines the playground shows before any click are what the port returns for the built example
-  (skipped where `node` is not installed).
+  (skipped where `node` is not installed),
+- each grid of squares (`data-units`) and each row of gate marks (`data-pips`) names a phrase of
+  its receipt's quote in `data-of` and holds as many filled and empty marks as that phrase says.
 
 So when a release is cut or the README's numbers move, the test fails until the page says the same
 thing. This binds the page to the repository. It does not check that the repository is right, and
 it does not read words: a sentence can say something its source does not while its number matches.
 
-To change a number: change it on the page, and point its key at the line it now comes from.
+To change a number: change it on the page, and point its key at the line it now comes from. Where
+a grid or a row of gate marks stands beside it, change its `data-of` and its marks too.
