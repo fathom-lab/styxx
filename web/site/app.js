@@ -21,13 +21,22 @@ function crossingWater(x, y, t) {
   return v > 2.1 ? "≈" : v > 1.35 ? "~" : v > 1.05 ? "·" : " ";
 }
 
-function crossingFrame(t, cols, claims) {
+function crossingFrame(t, cols, claims, ripples) {
   const rows = 3 + claims.length * 2;
   const gate = Math.floor(cols / 2) - 1;
+  const rings = (ripples || []).filter((r) => t - r.t >= 0 && t - r.t < 2.6);
   const grid = [];
   for (let y = 0; y < rows; y++) {
     const cells = new Array(cols);
-    for (let x = 0; x < cols; x++) cells[x] = y < 2 ? [" ", null] : [crossingWater(x, y, t), "w"];
+    for (let x = 0; x < cols; x++) {
+      if (y < 2) { cells[x] = [" ", null]; continue; }
+      let cell = [crossingWater(x, y, t), "w"];
+      for (const r of rings) {                                           // a touch on the water spreads as a ring
+        const far = Math.hypot(x - r.x, (y - r.y) * 2.1), edge = (t - r.t) * 11;
+        if (Math.abs(far - edge) < 1.1) cell = [far < edge ? "~" : "≈", "rip"];
+      }
+      cells[x] = cell;
+    }
     grid.push(cells);
   }
   const put = (y, x, text, tone) => {
@@ -118,11 +127,13 @@ if (typeof document !== "undefined") (function () {
     if (claims && claims.length) {
       const probe = document.createElement("span");
       probe.textContent = "XXXXXXXXXXXXXXXXXXXX";
-      let cols = 0, timer = null, seen = true, t0 = Date.now();
+      let cols = 0, timer = null, seen = true, t0 = Date.now(), wide = 0;
+      const ripples = [];
 
       const measure = () => {
         scene.replaceChildren(probe);
         const w = probe.getBoundingClientRect().width / 20;
+        wide = w;
         const room = scene.clientWidth;
         cols = w > 0 && room > 0 ? Math.max(30, Math.min(160, Math.floor(room / w))) : 0;
       };
@@ -130,7 +141,7 @@ if (typeof document !== "undefined") (function () {
         if (!cols) return;
         const t = calm ? 6.5 : (Date.now() - t0) / 1000;
         const frag = document.createDocumentFragment();
-        crossingFrame(t, cols, claims).forEach((segs, i) => {
+        crossingFrame(t, cols, claims, ripples).forEach((segs, i) => {
           if (i) frag.append("\n");
           for (const [text, tone] of segs) {
             if (!tone) { frag.append(text); continue; }
@@ -158,6 +169,13 @@ if (typeof document !== "undefined") (function () {
           new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; tick(); }).observe(scene);
         }
         tick();
+        scene.addEventListener("pointerdown", (e) => {
+          if (calm || !wide) return;
+          const box = scene.getBoundingClientRect();
+          const rows = 3 + claims.length * 2;
+          ripples.push({ x: (e.clientX - box.left) / wide, y: (e.clientY - box.top) / (box.height / rows), t: (Date.now() - t0) / 1000 });
+          if (ripples.length > 6) ripples.shift();
+        });
       }
     }
   }

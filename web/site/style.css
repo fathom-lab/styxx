@@ -127,6 +127,7 @@ main, .foot { max-width: 1080px; margin: 0 auto; padding: 0 var(--pad); }
 }
 .js .logo { animation: rise .7s steps(7) both; }
 .logo .xx { text-shadow: 0 0 18px var(--red-soft), 0 0 2px var(--red-soft); }
+.js .logo .xx { animation: stamp .45s .75s both; }
 .tag { color: var(--dim); margin: 18px 0 0; letter-spacing: .04em; }
 .tag.small { margin: 24px 0 0; font-size: 13px; }
 .cursor { color: var(--red); margin-left: 6px; animation: blink 1.15s steps(1) infinite; }
@@ -203,6 +204,8 @@ main, .foot { max-width: 1080px; margin: 0 auto; padding: 0 var(--pad); }
 .s-ok { color: var(--ok); font-weight: 700; }
 .s-bad { color: var(--red); font-weight: 700; }
 .s-unk { color: var(--amber); font-weight: 700; }
+.s-rip { color: var(--ink); }
+.scene.live { cursor: pointer; touch-action: manipulation; }
 .crossing figcaption { color: var(--dim); font-size: 12px; margin-top: 12px; }
 
 /* ── the river at the foot ───────────────────────────── */
@@ -214,6 +217,7 @@ main, .foot { max-width: 1080px; margin: 0 auto; padding: 0 var(--pad); }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes rise { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes stamp { from { opacity: 0; filter: brightness(2.4); } 60% { opacity: 1; filter: brightness(2.4); } to { opacity: 1; filter: none; } }
 @keyframes land { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 /* ── sections ────────────────────────────────────────── */
@@ -459,6 +463,8 @@ h3 { font-size: 15px; }
 .rules p { color: var(--dim); margin: 0; }
 @media (max-width: 760px) { .rules { grid-template-columns: minmax(0, 1fr); } }
 
+.record { border-top: 1px dashed var(--faint); border-bottom: 1px dashed var(--faint); padding: 20px 0 8px; margin: 0 0 30px; }
+.record p { max-width: 86ch; }
 .rerun { border: 1px solid var(--red); border-radius: 6px; padding: 22px; background: linear-gradient(180deg, var(--red-soft), transparent 70%); }
 .rerun .big { color: var(--red); margin-bottom: .4em; }
 
@@ -493,7 +499,7 @@ h3 { font-size: 15px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .flow, .cursor, .js .logo, .out.fresh .ln { animation: none; }
+  .flow, .cursor, .js .logo, .js .logo .xx, .out.fresh .ln { animation: none; }
   .js .open .word { clip-path: none; animation: none; }
   .js .rv { opacity: 1; transform: none; transition: none; }
 }

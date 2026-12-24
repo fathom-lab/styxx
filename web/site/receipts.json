@@ -41,5 +41,7 @@
   "tp_reruns": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_forward_2026_12_22.md", "quote": "Outside reruns: 0."},
   "tp_author": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_forward_2026_12_22.md", "quote": "written by an AI agent working for the lab"},
   "tp_def": {"file": "papers/mind-instrument/PREREG_telepathy_v0_2026_06_10.md", "quote": "no shared tokens, weights, dimensions, training data, or codebook"},
-  "tp_channel": {"file": "papers/mind-instrument/PREREG_telepathy_v0_2026_06_10.md", "quote": "Nothing else crosses the channel."}
+  "tp_channel": {"file": "papers/mind-instrument/PREREG_telepathy_v0_2026_06_10.md", "quote": "Nothing else crosses the channel."},
+  "ledger_row": {"file": "README.md", "quote": "the hash-chained ledger of the outbound messages of the lab's agent"},
+  "ledger_read": {"file": "README.md", "quote": "When read on 2026-12-13 the page said it was built on 2026-11-09"}
 }
