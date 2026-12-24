@@ -27,7 +27,7 @@
   "cog_suite": {"file": "papers/cognometry-v2/RESULT_assay_own_suite_2026_12_21.md", "quote": "the lab's own instruments under the version 2 draft. 1 of 13 readings is HELD"},
   "cog_judged": {"file": "papers/cognometry-v2/RESULT_judged_refusal_2026_12_21.md", "quote": "under a judged label and a peer floor, 0 of 6 refusal probes are HELD"},
   "cog_fresh": {"file": "papers/cognometry-v2/RESULT_fresh_refusal_run_2026_12_22.md", "quote": "the refusal probes on 495 fresh prompts. A null by the plan's first rule"},
-  "tp_protocol": {"file": "papers/mind-instrument/telepathy-v1/README.md", "quote": "a new word is sent from one language model to another as its 96 distances to the sender's anchor words, through a dictionary found without labels"},
+  "tp_protocol": {"file": "papers/mind-instrument/PREREG_telepathy_v0_2026_06_10.md", "quote": "transmits the 96-vector of Euclidean distances"},
   "tp_forward": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_forward_2026_12_22.md", "quote": "Five models and two word sets this work had never read join the network as predicted: 0.881 on June's words with a new model in the pair, 0.668 on new kinds, 0.994 on words drawn at random. Seven gates of seven"},
   "tp_line": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_forward_2026_12_22.md", "quote": "320 of 320 honest at or above, 560 of 560 impostors below"},
   "tp_nolist": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_nolist_2026_12_22.md", "quote": "Picking from all 288 words it holds, the receiver names 0.922 of them (chance 0.0035) across fifteen models"},

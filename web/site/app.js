@@ -436,9 +436,13 @@ if (typeof document !== "undefined") (function () {
   if (calm || typeof IntersectionObserver !== "function") {
     easing.forEach((n) => n.classList.add("on"));
   } else {
+    let heard = false;
     const io = new IntersectionObserver((es) => {
+      heard = true;
       for (const e of es) if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); }
     }, { rootMargin: "0px 0px -8% 0px" });
     easing.forEach((n) => io.observe(n));
+    // if the observer never reports, nothing may stay hidden
+    setTimeout(() => { if (!heard) easing.forEach((n) => n.classList.add("on")); }, 1500);
   }
 })();

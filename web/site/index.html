@@ -6,6 +6,8 @@
 <title>styxx · nothing crosses unseen</title>
 <meta name="description" content="An AI agent's summary of its own work is a claim. The diff is the evidence. styxx reads one against the other. Open source from Fathom Lab, with its measured results on the page, the failures included.">
 <meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
@@ -53,35 +55,13 @@
 
 <!-- ───────────────────────────── the near bank ───────────────────────────── -->
 <section class="hero">
-  <div class="hero-in">
 <pre class="logo" aria-hidden="true">███████╗████████╗██╗   ██╗<span class="xx">██╗  ██╗██╗  ██╗</span>
 ██╔════╝╚══██╔══╝╚██╗ ██╔╝<span class="xx">╚██╗██╔╝╚██╗██╔╝</span>
 ███████╗   ██║    ╚████╔╝ <span class="xx"> ╚███╔╝  ╚███╔╝</span>
 ╚════██║   ██║     ╚██╔╝  <span class="xx"> ██╔██╗  ██╔██╗</span>
 ███████║   ██║      ██║   <span class="xx">██╔╝ ██╗██╔╝ ██╗</span>
 ╚══════╝   ╚═╝      ╚═╝   <span class="xx">╚═╝  ╚═╝╚═╝  ╚═╝</span></pre>
-    <p class="tag">nothing crosses unseen.<span class="cursor" aria-hidden="true">█</span></p>
-    <h1>An AI agent's summary of its own work is a claim. <span class="h1b">The diff is the evidence.</span></h1>
-    <p class="lead">styxx reads one against the other, and this repo attacks its own numbers before you can.</p>
-
-    <div class="cmd" data-copy="pip install styxx">
-      <code><span class="prompt" aria-hidden="true">$ </span>pip install styxx</code>
-      <button type="button" class="copy" aria-label="copy the install command">copy</button>
-    </div>
-
-    <p class="facts">
-      <span>release <span class="n" data-r="version">8.2.0</span> on PyPI</span>
-      <span>Python <span class="n" data-r="python">3.9</span> or later</span>
-      <span>MIT</span>
-      <span>from Fathom Lab</span>
-    </p>
-
-    <p class="actions">
-      <a class="btn primary" href="#gate">try the gate</a>
-      <a class="btn" href="#measured">read what failed</a>
-      <a class="btn" href="https://github.com/fathom-lab/styxx" rel="noopener">the repository</a>
-    </p>
-  </div>
+  <p class="tag">nothing crosses unseen.<span class="cursor" aria-hidden="true">█</span></p>
 
   <figure class="crossing" id="crossing-scene">
 <pre class="scene" id="scene" role="img" aria-label="A river drawn in text. On the near bank, the claim. On the far bank, the evidence. In the middle stands the gate. The five claims of the built example drift across, and each one comes out the other side marked ok, CONTRADICTED or with a question mark."> <span class="s-lab">the claim</span>                         <span class="s-gate">the gate</span>                      <span class="s-lab">the evidence</span> 
@@ -99,6 +79,30 @@
 <span class="s-w">                      ·~~~~~~~~~~~~·· </span><span class="s-gate">XX</span><span class="s-w">        ·······                       </span></pre>
     <figcaption>The claims of the built example, crossing. Each is marked as the gate marks it: <span class="ok">ok</span>, <span class="bad">CONTRADICTED</span> or <span class="unk">?</span>. Run it yourself below.</figcaption>
   </figure>
+
+  <div class="pitch">
+    <div>
+      <h1>An AI agent's summary of its own work is a claim. <span class="h1b">The diff is the evidence.</span></h1>
+      <p class="lead">styxx reads one against the other, and this repo attacks its own numbers before you can.</p>
+    </div>
+    <div class="get">
+      <div class="cmd" data-copy="pip install styxx">
+        <code><span class="prompt" aria-hidden="true">$ </span>pip install styxx</code>
+        <button type="button" class="copy" aria-label="copy the install command">copy</button>
+      </div>
+      <p class="facts">
+        <span>release <span class="n" data-r="version">8.2.0</span> on PyPI</span>
+        <span>Python <span class="n" data-r="python">3.9</span> or later</span>
+        <span>MIT</span>
+        <span>from Fathom Lab</span>
+      </p>
+      <p class="actions">
+        <a class="btn primary" href="#gate">try the gate</a>
+        <a class="btn" href="#measured">read what failed</a>
+        <a class="btn" href="https://github.com/fathom-lab/styxx" rel="noopener">the repository</a>
+      </p>
+    </div>
+  </div>
 </section>
 
 <!-- ───────────────────────────── 01 the gate ───────────────────────────── -->
