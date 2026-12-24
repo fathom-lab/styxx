@@ -53,9 +53,12 @@ dictionary found without labels.
 | `run_blend.py` | its runner (locked, numpy only, committed arrays) |
 | `receipt_blend.json`, `RESULT_telepathy_v1_blend_2026_12_22.md` | its receipt and write-up: five pass lines of six. On the six set-aside models, 0.808 of the words of a two-word message come back (whole pair 0.673, lowest pair 0.610) and 0.589 of a four-word message; one model on both sides takes apart eight. **On the August bank it misses its bar: 0.471 against 0.5.** The blend is the lab's arithmetic on stored states; no model was run |
 | `checks_after_blend.py`, `checks_after_blend.json` | checks written and run after that receipt, not gated: the count redone with separate arithmetic on new messages (0.807), a random dictionary (chance), both picks apart, what stands in for a miss, pairs by kind |
-| `PREREG_telepathy_v1_own_2026_12_22.md` | sealed plan, **not run yet**: a model's own state for two words. Each model reads phrases that hold two words, and the one state it formed is sent and taken apart; nobody averages anything. The gates are on the first word, the one the model has moved past, and on the whole pair |
+| `PREREG_telepathy_v1_own_2026_12_22.md` | a fourteenth sealed plan: a model's own state for two words. Each model reads phrases that hold two words, and the one state it formed is sent and taken apart; nobody averages anything. The gates are on the first word, the one the model has moved past, and on the whole pair |
 | `extract_pairs_own.py`, `own_pairs.py` | its laptop step (fifteen models already in the cache, no downloads, needs a GPU) and the word pairs and frames both scripts read |
 | `run_own.py` | its scoring, numpy only; picks the sender's reading on nine practice models and reads the gates on six set-aside ones |
+| `pairs_own_word.npz`, `pairs_own_after.npz`, `extract_pairs_own_meta.json` | the states of fifteen models on 864 two-word phrases, read on the second word and on the token after both, as the laptop wrote them (one byte a value) |
+| `receipt_own.json`, `RESULT_telepathy_v1_own_2026_12_24.md` | its receipt and write-up: **three result gates of five**. Between set-aside models the first word comes back 0.345 of the time (chance 0.007), **both words only 0.199, under the bar of 0.25**, and that is 0.297 of what the arithmetic mean gives (bar 0.5). At home, 0.508 of pairs are whole. It takes a map trained on the sender's own anchor pairs; without one the first word is not read |
+| `checks_after_own.py`, `checks_after_own.json` | checks written and run after that receipt, not gated: the count redone by another route (the same), a map trained on shuffled pairs (chance), a random dictionary (chance), one word asked for at a time, hand-written and drawn words apart |
 | `PREREG_telepathy_v1_tuned_2026_12_22.md` | sealed plan: the several-words messages again, with a receiver that measures its own crossing error in the handshake, works out by itself how many words were sent, and can listen to several senders. Set-aside models and the August bank, neither ever read by this receiver |
 | `telepathy_tuned.py`, `run_tuned.py` | the receiver, and its scoring, numpy only |
 | `receipt_tuned.json`, `RESULT_telepathy_v1_tuned_2026_12_23.md` | its receipt and write-up: five result gates of five. On the six set-aside models, 0.794 of the words of a four-word message come back against 0.601 by the earlier receiver on the same messages; not told how many words there are, messages of one to four words are read exactly right 0.674 of the time; the August bank reads 0.771 at two words, where the earlier receiver missed 0.5. **Those six models were already the test of the several-words study, and the messages are arithmetic on stored states** |
@@ -124,7 +127,7 @@ It writes `receipt_forward.json` and `dictionaries_forward.npz`. Commit both wha
 
 ## running the two-word study
 
-Not run yet. On the machine that holds the fifteen models, from the repository root, with LF line ends kept
+Run once, on 2026-12-24. On the machine that holds the fifteen models, from the repository root, with LF line ends kept
 (`git -c core.autocrlf=false`), nothing upgraded and nothing downloaded:
 
 ```

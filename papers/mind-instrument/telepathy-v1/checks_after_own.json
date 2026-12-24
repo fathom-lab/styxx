@@ -1,0 +1,71 @@
+{
+ "note": "run after the sealed receipt existed; nothing here is a pass line",
+ "seed": 20270110,
+ "pairs": 28,
+ "phrases": 288,
+ "map_strengths": {
+  "gemma-2-2b": 0.1,
+  "gpt2": 0.1,
+  "gpt2-large": 0.1,
+  "pythia-410m": 0.1,
+  "SmolLM2-1.7B": 0.1,
+  "TinyLlama-1.1B": 0.1
+ },
+ "recount": {
+  "across": {
+   "first": 0.3447,
+   "second": 0.5821,
+   "whole": 0.199
+  },
+  "lowest_pair_first": 0.2292,
+  "at_home": {
+   "first": 0.588,
+   "second": 0.8501,
+   "whole": 0.5087
+  },
+  "receipt_across": {
+   "first": 0.344743,
+   "second": 0.582089,
+   "whole": 0.199029
+  },
+  "receipt_at_home": {
+   "first": 0.5868,
+   "second": 0.849533,
+   "whole": 0.5081
+  }
+ },
+ "shuffled_map": {
+  "across": {
+   "first": 0.0078,
+   "second": 0.0093,
+   "whole": 0.0
+  },
+  "at_home": {
+   "first": 0.0064,
+   "second": 0.0069,
+   "whole": 0.0
+  },
+  "chance": 0.0069
+ },
+ "scrambled": {
+  "through_a_random_dictionary": {
+   "first": 0.0083,
+   "second": 0.0076,
+   "whole": 0.0002
+  },
+  "chance": 0.0069
+ },
+ "one_word_maps": {
+  "chance": 0.0035,
+  "first_word_named_at_home": 0.6019,
+  "second_word_named_at_home": 0.9196,
+  "first_word_named_across": 0.405,
+  "second_word_named_across": 0.7011
+ },
+ "by_word": {
+  "first_word_of_a_hand_written_kind": 0.2478,
+  "n_kind": 192,
+  "first_word_drawn": 0.5387,
+  "n_drawn": 96
+ }
+}
