@@ -405,7 +405,7 @@
       <button type="button" class="chip" data-dict="shuffled">shuffled</button>
     </div>
     <div class="out" id="toy-out" aria-live="polite"></div>
-    <p class="term-note">A toy. The points are made up and labelled with everyday words, and the toy is handed the dictionary, which the lab's method has to find without labels. It shows how a pattern of distances can name a word. It is not the lab's code, and it shows nothing about real models. The lab's results are the six studies below.</p>
+    <p class="term-note">A toy. The points are made up and labelled with everyday words, and the toy is handed the dictionary, which the lab's method has to find without labels. It shows how a pattern of distances can name a word. It is not the lab's code, and it shows nothing about real models. The lab's results are the eight studies below.</p>
   </div>
 
   <div class="legs">
@@ -447,8 +447,23 @@
     <article class="leg rv">
       <header><h3>several words in one message</h3><span class="pips" data-pips="tp_blend" data-of="Five pass lines of six" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="gates n" data-r="tp_blend">Five pass lines of six</span></header>
       <p>The sender blends words into one point and sends it as one word is sent. On six models the decoder was not built on, <span class="n" data-r="tp_blend">0.808</span> of the sent words of a two-word message come back, the whole pair is right <span class="n" data-r="tp_blend">0.673</span> of the time, and of four words, <span class="n" data-r="tp_blend">0.589</span>. On the August bank it falls short: <span class="n" data-r="tp_blend">0.471</span> against a bar of <span class="n" data-r="tp_blend">0.5</span>.</p>
-      <p class="dim">No model formed these blends: <span class="n" data-r="tp_blend_note">the blend is the lab's arithmetic on stored states</span>.</p>
+      <p class="dim">No model formed these blends: <span class="n" data-r="tp_blend_note">the blend is the lab's arithmetic on stored states</span>. When a model forms the two-word state itself, both words come back <span class="n" data-r="tp_own">0.199</span> of the time: the next card.</p>
       <p class="rc"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_blend_2026_12_22.md" rel="noopener">PREREG</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_blend_2026_12_22.md" rel="noopener">RESULT</a></p>
+    </article>
+
+    <article class="leg rv">
+      <header><h3>a model's own state for two words</h3><span class="pips" data-pips="tp_own" data-of="Three result gates of five" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="gates n" data-r="tp_own">Three result gates of five</span></header>
+      <p>A model reads a phrase that holds two words, and the one state it formed is sent. Another model names the earlier word of the two <span class="n" data-r="tp_own">0.345</span> of the time (chance <span class="n" data-r="tp_own">0.007</span>) and both words only <span class="n" data-r="tp_own">0.199</span> of the time, under the bar of <span class="n" data-r="tp_own">0.25</span>.</p>
+      <p class="dim"><span class="n" data-r="tp_own_run">Here the models were run</span>: fifteen of them, on the lab's laptop, with no blend computed. The pair comes back at <span class="n" data-r="tp_own">0.297</span> of what the lab's arithmetic gives on the same pairs.</p>
+      <p class="rc"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_own_2026_12_22.md" rel="noopener">PREREG</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_own_2026_12_24.md" rel="noopener">RESULT</a></p>
+    </article>
+
+    <article class="leg rv">
+      <header><h3>a receiver that counts the words itself</h3><span class="pips" data-pips="tp_tuned" data-of="Five result gates of five" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="gates n" data-r="tp_tuned">Five result gates of five</span></header>
+      <p>The blended messages again, with a receiver that listens better. Four words sent as one message come back at <span class="n" data-r="tp_tuned">0.794</span> between models the receiver was not built on, against <span class="n" data-r="tp_tuned">0.589</span> before. Not told how many words there are, it reads messages of one to four words exactly right <span class="n" data-r="tp_tuned">0.674</span> of the time, and the August bank clears the bar it missed, <span class="n" data-r="tp_tuned">0.771</span> against <span class="n" data-r="tp_tuned">0.5</span>.</p>
+      <p class="dim"><span class="n" data-r="tp_tuned_note">No model was loaded, and the messages are the lab's arithmetic</span>. Past four words the receiver undercounts.</p>
+      <p class="verbatim"><span class="n" data-r="tp_tuned_fresh">The six set-aside models were already the test for the several-words result.</span></p>
+      <p class="rc"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_tuned_2026_12_22.md" rel="noopener">PREREG</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_tuned_2026_12_23.md" rel="noopener">RESULT</a></p>
     </article>
 
   </div>
@@ -459,7 +474,7 @@
       <li>One lab ran and scored all of it. Outside reruns: <span class="n" data-r="tp_reruns">0</span>. The write-ups say they were <span data-r="tp_author">written by an AI agent working for the lab</span>.</li>
       <li>The models are small and open. The forward test's own list of what it does not show starts with large models.</li>
       <li>The words are the lab's: June's short list, an August bank, and sets drawn by seed from the lab's pool.</li>
-      <li>What crosses is a word, or a blend of a few stored states. Nothing here sends a sentence.</li>
+      <li>What crosses is a word, a blend of a few stored states, or the one state a model formed for two words. Nothing here sends a sentence.</li>
     </ul>
   </div>
   <p class="rc line"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/README.md" rel="noopener">every study in the folder, with its rerun commands</a></p>
