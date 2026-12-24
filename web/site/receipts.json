@@ -48,5 +48,15 @@
   "tp_def": {"file": "papers/mind-instrument/PREREG_telepathy_v0_2026_06_10.md", "quote": "no shared tokens, weights, dimensions, training data, or codebook"},
   "tp_channel": {"file": "papers/mind-instrument/PREREG_telepathy_v0_2026_06_10.md", "quote": "Nothing else crosses the channel."},
   "ledger_row": {"file": "README.md", "quote": "the hash-chained ledger of the outbound messages of the lab's agent"},
-  "ledger_read": {"file": "README.md", "quote": "When read on 2026-12-13 the page said it was built on 2026-11-09"}
+  "ledger_read": {"file": "README.md", "quote": "When read on 2026-12-13 the page said it was built on 2026-11-09"},
+  "cog_blind": {"file": "papers/cognometry-v2/RESULT_assay_own_suite_2026_12_21.md", "quote": "so this is not a blind result"},
+  "sworn_void": {"file": "README.md", "quote": "Both judging panels were void, and the gaming test formed 0 pairs, so that bar was not tested"},
+  "ext1_harness": {"file": "README.md", "quote": "Part of the fault was the lab's own harness"},
+  "tp_closed": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_interpreter_2026_12_22.md", "quote": "Sender and receiver both hold the candidate words and the receiver picks from a closed list of 70 or 96."},
+  "tp_split": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_contact_2026_12_22.md", "quote": "In 7 of 16 pairs the search locks on and the receiver picks 0.29 to 0.74 of the words (mean 0.569). In the other 9 it finds nothing useful (0.00 to 0.06)."},
+  "tp_hub": {"file": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_hub_2026_12_21.md", "quote": "One of three gates passed."},
+  "led_n": {"file": "papers/LEDGER.md", "quote": "| cycles logged | **163** |"},
+  "led_neg": {"file": "papers/LEDGER.md", "quote": "The negatives row is not yet a measurement, and is published anyway."},
+  "led_from": {"file": "papers/autopilot/CYCLE_LOG.jsonl", "quote": "\"date\": \"2026-06-10\""},
+  "led_to": {"file": "papers/autopilot/CYCLE_LOG.jsonl", "quote": "\"date\": \"2026-08-09\""}
 }
