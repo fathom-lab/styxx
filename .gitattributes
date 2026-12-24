@@ -214,3 +214,10 @@ papers/real-convergence/reproduce.py -text
 # would change those bytes and the recorded hash would no longer match the committed file.
 papers/mind-instrument/telepathy-v1/extract_meta.json -text
 papers/mind-instrument/telepathy-v1/receipt_clean_reps.json -text
+# text against insides (2026-12-23): the sealed plan pins these files by the sha256 of their bytes, and the
+# locked code refuses a plan or a scorer file that holds a carriage return; a CRLF checkout would break both
+papers/mind-instrument/telepathy-v1/PREREG_text_vs_insides_2026_12_23.md -text
+papers/mind-instrument/telepathy-v1/tvi_*.py -text
+papers/mind-instrument/telepathy-v1/made_up_tvi.py -text
+papers/mind-instrument/telepathy-v1/tvi_sealed_table.json -text
+papers/mind-instrument/telepathy-v1/tvi_gpre.json -text

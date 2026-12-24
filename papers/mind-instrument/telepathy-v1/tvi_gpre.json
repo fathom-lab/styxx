@@ -1,0 +1,2267 @@
+{
+ "version": 1,
+ "geq_bound": null,
+ "geq_rule": "smallest candidate whose pass rate at s=0 is at least 0.8 on every planted s=0 card (minimum)",
+ "geq_candidates": {
+  "0.01": {
+   "pass_rate_s0_min": 0.0,
+   "pass_rate_s0_mean": 0.0,
+   "pass_rate_s002_max": 0.0,
+   "pass_rate_s002_mean": 0.0
+  },
+  "0.02": {
+   "pass_rate_s0_min": 0.0,
+   "pass_rate_s0_mean": 0.0,
+   "pass_rate_s002_max": 0.0,
+   "pass_rate_s002_mean": 0.0
+  },
+  "0.03": {
+   "pass_rate_s0_min": 0.0,
+   "pass_rate_s0_mean": 0.00375,
+   "pass_rate_s002_max": 0.0,
+   "pass_rate_s002_mean": 0.0
+  },
+  "0.05": {
+   "pass_rate_s0_min": 0.01,
+   "pass_rate_s0_mean": 0.43374999999999997,
+   "pass_rate_s002_max": 0.0,
+   "pass_rate_s002_mean": 0.0
+  }
+ },
+ "cards": [
+  {
+   "card": 0,
+   "kind": "planted",
+   "loadings": "const",
+   "rho_t": 0.5,
+   "family": 0.05,
+   "own": 0.0,
+   "G2": 0.0,
+   "G3": 0.0,
+   "G3b": 0.0,
+   "G2_and_G3": 0.0,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.0,
+    "0.05": 0.01
+   },
+   "draws": 200
+  },
+  {
+   "card": 1,
+   "kind": "planted",
+   "loadings": "const",
+   "rho_t": 0.5,
+   "family": 0.05,
+   "own": 0.02,
+   "G2": 0.99,
+   "G3": 0.65,
+   "G3b": 0.33,
+   "G2_and_G3": 0.65,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.0,
+    "0.05": 0.0
+   },
+   "draws": 100
+  },
+  {
+   "card": 2,
+   "kind": "planted",
+   "loadings": "const",
+   "rho_t": 0.5,
+   "family": 0.05,
+   "own": 0.05,
+   "G2": 1.0,
+   "G3": 1.0,
+   "G3b": 0.85,
+   "G2_and_G3": 1.0,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.0,
+    "0.05": 0.0
+   },
+   "draws": 100
+  },
+  {
+   "card": 3,
+   "kind": "planted",
+   "loadings": "const",
+   "rho_t": 0.7,
+   "family": 0.05,
+   "own": 0.0,
+   "G2": 0.0,
+   "G3": 0.0,
+   "G3b": 0.0,
+   "G2_and_G3": 0.0,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.01,
+    "0.05": 0.855
+   },
+   "draws": 200
+  },
+  {
+   "card": 4,
+   "kind": "planted",
+   "loadings": "const",
+   "rho_t": 0.7,
+   "family": 0.05,
+   "own": 0.02,
+   "G2": 0.99,
+   "G3": 0.96,
+   "G3b": 0.66,
+   "G2_and_G3": 0.95,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.0,
+    "0.05": 0.0
+   },
+   "draws": 100
+  },
+  {
+   "card": 5,
+   "kind": "planted",
+   "loadings": "const",
+   "rho_t": 0.7,
+   "family": 0.05,
+   "own": 0.05,
+   "G2": 1.0,
+   "G3": 1.0,
+   "G3b": 1.0,
+   "G2_and_G3": 1.0,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.0,
+    "0.05": 0.0
+   },
+   "draws": 100
+  },
+  {
+   "card": 6,
+   "kind": "planted",
+   "loadings": "quality",
+   "rho_t": 0.5,
+   "family": 0.05,
+   "own": 0.0,
+   "G2": 0.0,
+   "G3": 0.0,
+   "G3b": 0.0,
+   "G2_and_G3": 0.0,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.0,
+    "0.05": 0.02
+   },
+   "draws": 200
+  },
+  {
+   "card": 7,
+   "kind": "planted",
+   "loadings": "quality",
+   "rho_t": 0.5,
+   "family": 0.05,
+   "own": 0.02,
+   "G2": 1.0,
+   "G3": 0.76,
+   "G3b": 0.36,
+   "G2_and_G3": 0.76,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.0,
+    "0.05": 0.0
+   },
+   "draws": 100
+  },
+  {
+   "card": 8,
+   "kind": "planted",
+   "loadings": "quality",
+   "rho_t": 0.5,
+   "family": 0.05,
+   "own": 0.05,
+   "G2": 1.0,
+   "G3": 0.99,
+   "G3b": 0.85,
+   "G2_and_G3": 0.99,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.0,
+    "0.05": 0.0
+   },
+   "draws": 100
+  },
+  {
+   "card": 9,
+   "kind": "planted",
+   "loadings": "quality",
+   "rho_t": 0.7,
+   "family": 0.05,
+   "own": 0.0,
+   "G2": 0.0,
+   "G3": 0.0,
+   "G3b": 0.0,
+   "G2_and_G3": 0.0,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.005,
+    "0.05": 0.85
+   },
+   "draws": 200
+  },
+  {
+   "card": 10,
+   "kind": "planted",
+   "loadings": "quality",
+   "rho_t": 0.7,
+   "family": 0.05,
+   "own": 0.02,
+   "G2": 1.0,
+   "G3": 0.97,
+   "G3b": 0.7,
+   "G2_and_G3": 0.97,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.0,
+    "0.05": 0.0
+   },
+   "draws": 100
+  },
+  {
+   "card": 11,
+   "kind": "planted",
+   "loadings": "quality",
+   "rho_t": 0.7,
+   "family": 0.05,
+   "own": 0.05,
+   "G2": 1.0,
+   "G3": 1.0,
+   "G3b": 1.0,
+   "G2_and_G3": 1.0,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.0,
+    "0.05": 0.0
+   },
+   "draws": 100
+  },
+  {
+   "card": 12,
+   "kind": "null",
+   "loadings": "const",
+   "rho_t": 0.7,
+   "family": 0.0,
+   "own": 0.0,
+   "G2": 0.0,
+   "G3": 0.0,
+   "G3b": 0.0,
+   "G2_and_G3": 0.0,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.025,
+    "0.05": 0.98
+   },
+   "draws": 200
+  },
+  {
+   "card": 13,
+   "kind": "null",
+   "loadings": "quality",
+   "rho_t": 0.7,
+   "family": 0.0,
+   "own": 0.0,
+   "G2": 0.0,
+   "G3": 0.0,
+   "G3b": 0.0,
+   "G2_and_G3": 0.0,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.015,
+    "0.05": 0.945
+   },
+   "draws": 200
+  },
+  {
+   "card": 14,
+   "kind": "family_only",
+   "loadings": "quality",
+   "rho_t": 0.7,
+   "family": 0.1,
+   "own": 0.0,
+   "G2": 0.01,
+   "G3": 0.0,
+   "G3b": 0.0,
+   "G2_and_G3": 0.0,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.01,
+    "0.05": 0.82
+   },
+   "draws": 200
+  },
+  {
+   "card": 15,
+   "kind": "own_quality",
+   "loadings": "quality",
+   "rho_t": 0.7,
+   "family": 0.05,
+   "own": 0.05,
+   "G2": 1.0,
+   "G3": 1.0,
+   "G3b": 1.0,
+   "G2_and_G3": 1.0,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.0,
+    "0.05": 0.0
+   },
+   "draws": 100
+  },
+  {
+   "card": 16,
+   "kind": "hetero",
+   "loadings": "quality",
+   "rho_t": 0.7,
+   "family": 0.0,
+   "own": 0.0,
+   "G2": 0.0,
+   "G3": 0.0,
+   "G3b": 0.0,
+   "G2_and_G3": 0.0,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.025,
+    "0.05": 0.955
+   },
+   "draws": 200
+  },
+  {
+   "card": 17,
+   "kind": "instruct_axis",
+   "loadings": "const",
+   "rho_t": 0.7,
+   "family": 0.0,
+   "own": 0.0,
+   "G2": 0.0,
+   "G3": 0.0,
+   "G3b": 0.0,
+   "G2_and_G3": 0.0,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.01,
+    "0.05": 0.905
+   },
+   "draws": 200
+  },
+  {
+   "card": 18,
+   "kind": "fan",
+   "loadings": "const",
+   "rho_t": 0.7,
+   "family": 0.0,
+   "own": 0.0,
+   "G2": 0.0,
+   "G3": 0.0,
+   "G3b": 0.0,
+   "G2_and_G3": 0.0,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.0,
+    "0.05": 0.2
+   },
+   "draws": 200
+  },
+  {
+   "card": 19,
+   "kind": "kron",
+   "loadings": "const",
+   "rho_t": 0.7,
+   "family": 0.0,
+   "own": 0.0,
+   "G2": 0.0,
+   "G3": 0.0,
+   "G3b": 0.0,
+   "G2_and_G3": 0.0,
+   "G3b_untestable": 0.0,
+   "G_EQ_by_bound": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.06,
+    "0.05": 0.985
+   },
+   "draws": 200
+  }
+ ],
+ "card_specs": [
+  {
+   "loadings": "const",
+   "rho_t": 0.5,
+   "shared": 0.55,
+   "family": 0.05,
+   "own": 0.0,
+   "kind": "planted",
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 0
+  },
+  {
+   "loadings": "const",
+   "rho_t": 0.5,
+   "shared": 0.55,
+   "family": 0.05,
+   "own": 0.02,
+   "kind": "planted",
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 1
+  },
+  {
+   "loadings": "const",
+   "rho_t": 0.5,
+   "shared": 0.55,
+   "family": 0.05,
+   "own": 0.05,
+   "kind": "planted",
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 2
+  },
+  {
+   "loadings": "const",
+   "rho_t": 0.7,
+   "shared": 0.55,
+   "family": 0.05,
+   "own": 0.0,
+   "kind": "planted",
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 3
+  },
+  {
+   "loadings": "const",
+   "rho_t": 0.7,
+   "shared": 0.55,
+   "family": 0.05,
+   "own": 0.02,
+   "kind": "planted",
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 4
+  },
+  {
+   "loadings": "const",
+   "rho_t": 0.7,
+   "shared": 0.55,
+   "family": 0.05,
+   "own": 0.05,
+   "kind": "planted",
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 5
+  },
+  {
+   "loadings": "quality",
+   "rho_t": 0.5,
+   "shared": 0.55,
+   "family": 0.05,
+   "own": 0.0,
+   "kind": "planted",
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 6
+  },
+  {
+   "loadings": "quality",
+   "rho_t": 0.5,
+   "shared": 0.55,
+   "family": 0.05,
+   "own": 0.02,
+   "kind": "planted",
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 7
+  },
+  {
+   "loadings": "quality",
+   "rho_t": 0.5,
+   "shared": 0.55,
+   "family": 0.05,
+   "own": 0.05,
+   "kind": "planted",
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 8
+  },
+  {
+   "loadings": "quality",
+   "rho_t": 0.7,
+   "shared": 0.55,
+   "family": 0.05,
+   "own": 0.0,
+   "kind": "planted",
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 9
+  },
+  {
+   "loadings": "quality",
+   "rho_t": 0.7,
+   "shared": 0.55,
+   "family": 0.05,
+   "own": 0.02,
+   "kind": "planted",
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 10
+  },
+  {
+   "loadings": "quality",
+   "rho_t": 0.7,
+   "shared": 0.55,
+   "family": 0.05,
+   "own": 0.05,
+   "kind": "planted",
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 11
+  },
+  {
+   "loadings": "const",
+   "rho_t": 0.7,
+   "shared": 0.55,
+   "family": 0.0,
+   "own": 0.0,
+   "kind": "null",
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 12
+  },
+  {
+   "loadings": "quality",
+   "rho_t": 0.7,
+   "shared": 0.55,
+   "family": 0.0,
+   "own": 0.0,
+   "kind": "null",
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 13
+  },
+  {
+   "loadings": "quality",
+   "rho_t": 0.7,
+   "shared": 0.55,
+   "family": 0.1,
+   "own": 0.0,
+   "kind": "family_only",
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 14
+  },
+  {
+   "loadings": "quality",
+   "rho_t": 0.7,
+   "shared": 0.55,
+   "family": 0.05,
+   "own": 0.05,
+   "kind": "own_quality",
+   "own_mode": "quality",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 15
+  },
+  {
+   "loadings": "quality",
+   "rho_t": 0.7,
+   "shared": 0.55,
+   "family": 0.0,
+   "own": 0.0,
+   "kind": "hetero",
+   "noise_het": 3.0,
+   "own_mode": "const",
+   "instr": 0.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 16
+  },
+  {
+   "loadings": "const",
+   "rho_t": 0.7,
+   "shared": 0.55,
+   "family": 0.0,
+   "own": 0.0,
+   "kind": "instruct_axis",
+   "instr": 0.02,
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "fan": 0.0,
+   "kron": false,
+   "id": 17
+  },
+  {
+   "loadings": "const",
+   "rho_t": 0.7,
+   "shared": 0.55,
+   "family": 0.0,
+   "own": 0.0,
+   "kind": "fan",
+   "fan": 0.5,
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "kron": false,
+   "id": 18
+  },
+  {
+   "loadings": "const",
+   "rho_t": 0.7,
+   "shared": 0.55,
+   "family": 0.0,
+   "own": 0.0,
+   "kind": "kron",
+   "kron": true,
+   "own_mode": "const",
+   "noise_het": 1.0,
+   "instr": 0.0,
+   "fan": 0.0,
+   "id": 19
+  }
+ ],
+ "per_set_bars": [
+  {
+   "card": 0,
+   "kind": "planted",
+   "gate": "G3",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 0,
+   "kind": "planted",
+   "gate": "G3",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 0,
+   "kind": "planted",
+   "gate": "G3",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 0,
+   "kind": "planted",
+   "gate": "G3b",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 0,
+   "kind": "planted",
+   "gate": "G3b",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 0,
+   "kind": "planted",
+   "gate": "G3b",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 3,
+   "kind": "planted",
+   "gate": "G3",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 3,
+   "kind": "planted",
+   "gate": "G3",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 3,
+   "kind": "planted",
+   "gate": "G3",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 3,
+   "kind": "planted",
+   "gate": "G3b",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 3,
+   "kind": "planted",
+   "gate": "G3b",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 3,
+   "kind": "planted",
+   "gate": "G3b",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 6,
+   "kind": "planted",
+   "gate": "G3",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 6,
+   "kind": "planted",
+   "gate": "G3",
+   "set": "R",
+   "bar": true,
+   "passes": 1,
+   "draws": 200,
+   "share": 0.005,
+   "ci95": [
+    0.00012658102786701836,
+    0.027541898457205637
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 6,
+   "kind": "planted",
+   "gate": "G3",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 6,
+   "kind": "planted",
+   "gate": "G3b",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 6,
+   "kind": "planted",
+   "gate": "G3b",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 6,
+   "kind": "planted",
+   "gate": "G3b",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 9,
+   "kind": "planted",
+   "gate": "G3",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 9,
+   "kind": "planted",
+   "gate": "G3",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 9,
+   "kind": "planted",
+   "gate": "G3",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 9,
+   "kind": "planted",
+   "gate": "G3b",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 9,
+   "kind": "planted",
+   "gate": "G3b",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 9,
+   "kind": "planted",
+   "gate": "G3b",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 12,
+   "kind": "null",
+   "gate": "G2",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 12,
+   "kind": "null",
+   "gate": "G2",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 12,
+   "kind": "null",
+   "gate": "G2",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 12,
+   "kind": "null",
+   "gate": "G3",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 12,
+   "kind": "null",
+   "gate": "G3",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 12,
+   "kind": "null",
+   "gate": "G3",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 12,
+   "kind": "null",
+   "gate": "G3b",
+   "set": "N",
+   "bar": true,
+   "passes": 1,
+   "draws": 200,
+   "share": 0.005,
+   "ci95": [
+    0.00012658102786701836,
+    0.027541898457205637
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 12,
+   "kind": "null",
+   "gate": "G3b",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 12,
+   "kind": "null",
+   "gate": "G3b",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 13,
+   "kind": "null",
+   "gate": "G2",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 13,
+   "kind": "null",
+   "gate": "G2",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 13,
+   "kind": "null",
+   "gate": "G2",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 13,
+   "kind": "null",
+   "gate": "G3",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 13,
+   "kind": "null",
+   "gate": "G3",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 13,
+   "kind": "null",
+   "gate": "G3",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 13,
+   "kind": "null",
+   "gate": "G3b",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 13,
+   "kind": "null",
+   "gate": "G3b",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 13,
+   "kind": "null",
+   "gate": "G3b",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 14,
+   "kind": "family_only",
+   "gate": "G3",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 14,
+   "kind": "family_only",
+   "gate": "G3",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 14,
+   "kind": "family_only",
+   "gate": "G3",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 14,
+   "kind": "family_only",
+   "gate": "G3b",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 14,
+   "kind": "family_only",
+   "gate": "G3b",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 14,
+   "kind": "family_only",
+   "gate": "G3b",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 16,
+   "kind": "hetero",
+   "gate": "G2",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 16,
+   "kind": "hetero",
+   "gate": "G2",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 16,
+   "kind": "hetero",
+   "gate": "G2",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 16,
+   "kind": "hetero",
+   "gate": "G3",
+   "set": "N",
+   "bar": true,
+   "passes": 1,
+   "draws": 200,
+   "share": 0.005,
+   "ci95": [
+    0.00012658102786701836,
+    0.027541898457205637
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 16,
+   "kind": "hetero",
+   "gate": "G3",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 16,
+   "kind": "hetero",
+   "gate": "G3",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 16,
+   "kind": "hetero",
+   "gate": "G3b",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 16,
+   "kind": "hetero",
+   "gate": "G3b",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 16,
+   "kind": "hetero",
+   "gate": "G3b",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 17,
+   "kind": "instruct_axis",
+   "gate": "G2",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 17,
+   "kind": "instruct_axis",
+   "gate": "G2",
+   "set": "R",
+   "bar": true,
+   "passes": 1,
+   "draws": 200,
+   "share": 0.005,
+   "ci95": [
+    0.00012658102786701836,
+    0.027541898457205637
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 17,
+   "kind": "instruct_axis",
+   "gate": "G2",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 17,
+   "kind": "instruct_axis",
+   "gate": "G3",
+   "set": "N",
+   "bar": true,
+   "passes": 1,
+   "draws": 200,
+   "share": 0.005,
+   "ci95": [
+    0.00012658102786701836,
+    0.027541898457205637
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 17,
+   "kind": "instruct_axis",
+   "gate": "G3",
+   "set": "R",
+   "bar": true,
+   "passes": 1,
+   "draws": 200,
+   "share": 0.005,
+   "ci95": [
+    0.00012658102786701836,
+    0.027541898457205637
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 17,
+   "kind": "instruct_axis",
+   "gate": "G3",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 17,
+   "kind": "instruct_axis",
+   "gate": "G3b",
+   "set": "N",
+   "bar": true,
+   "passes": 1,
+   "draws": 200,
+   "share": 0.005,
+   "ci95": [
+    0.00012658102786701836,
+    0.027541898457205637
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 17,
+   "kind": "instruct_axis",
+   "gate": "G3b",
+   "set": "R",
+   "bar": true,
+   "passes": 5,
+   "draws": 200,
+   "share": 0.025,
+   "ci95": [
+    0.008166166190842514,
+    0.057374351126845816
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 17,
+   "kind": "instruct_axis",
+   "gate": "G3b",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 18,
+   "kind": "fan",
+   "gate": "G2",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 18,
+   "kind": "fan",
+   "gate": "G2",
+   "set": "R",
+   "bar": true,
+   "passes": 1,
+   "draws": 200,
+   "share": 0.005,
+   "ci95": [
+    0.00012658102786701836,
+    0.027541898457205637
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 18,
+   "kind": "fan",
+   "gate": "G2",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 18,
+   "kind": "fan",
+   "gate": "G3",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 18,
+   "kind": "fan",
+   "gate": "G3",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 18,
+   "kind": "fan",
+   "gate": "G3",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 18,
+   "kind": "fan",
+   "gate": "G3b",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 18,
+   "kind": "fan",
+   "gate": "G3b",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 18,
+   "kind": "fan",
+   "gate": "G3b",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 19,
+   "kind": "kron",
+   "gate": "G2",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 19,
+   "kind": "kron",
+   "gate": "G2",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 19,
+   "kind": "kron",
+   "gate": "G2",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.005,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 19,
+   "kind": "kron",
+   "gate": "G3",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 19,
+   "kind": "kron",
+   "gate": "G3",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 19,
+   "kind": "kron",
+   "gate": "G3",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.025,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 19,
+   "kind": "kron",
+   "gate": "G3b",
+   "set": "N",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 19,
+   "kind": "kron",
+   "gate": "G3b",
+   "set": "R",
+   "bar": true,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "card": 19,
+   "kind": "kron",
+   "gate": "G3b",
+   "set": "N&R",
+   "bar": false,
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.03125,
+   "fail": false,
+   "blocking": false
+  }
+ ],
+ "bar_failures": [],
+ "point_bars": {
+  "block_G1": 0.0,
+  "d2_GC1_reliable_null": 0.0,
+  "d2_GC3_reliable_null": 0.0,
+  "d2_GC2_surface": 0.0
+ },
+ "all_ok": true,
+ "mode": "full",
+ "draws": 200,
+ "power_draws": 100,
+ "n_boot": 200,
+ "gate_levels": {
+  "G2": 0.005,
+  "G3": 0.025,
+  "G3b": 0.03125
+ },
+ "text_keys": [
+  "Qwen2.5-0.5B",
+  "Qwen2.5-0.5B-base",
+  "Qwen2.5-1.5B",
+  "Qwen2.5-1.5B-base",
+  "Qwen2.5-3B",
+  "Qwen2.5-3B-base",
+  "Llama-3.2-1B",
+  "Llama-3.2-1B-base",
+  "Llama-3.2-3B",
+  "Llama-3.2-3B-base",
+  "gemma-2-2b",
+  "gpt2",
+  "gpt2-large",
+  "pythia-410m",
+  "SmolLM2-1.7B",
+  "TinyLlama-1.1B",
+  "OLMo-2-1B",
+  "granite-3.1-2b"
+ ],
+ "text_keys_source": "sealed_table",
+ "point_bar_rows": [
+  {
+   "bar": "block_G1",
+   "passes": 0,
+   "draws": 40,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.08809730287880237
+   ],
+   "level": 0.05,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "bar": "d2_GC1_reliable_null",
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.05,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "bar": "d2_GC3_reliable_null",
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.05,
+   "fail": false,
+   "blocking": false
+  },
+  {
+   "bar": "d2_GC2_surface",
+   "passes": 0,
+   "draws": 200,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.018275340355136237
+   ],
+   "level": 0.05,
+   "fail": false,
+   "blocking": false
+  }
+ ],
+ "any_blocking": false,
+ "locked_sha256": {
+  "tvi_common.py": "c7f05781753ac6a397a6beb90298b7435ae41300a74294f0190a33b500b2991f",
+  "tvi_prompts.py": "57bfb43425d2af22ace4f1a0d7138879c77fe414e5f0e7efba03e1234c19be4d",
+  "tvi_elicit.py": "e066c9f139488481e45ff0d10447767536250f4de3affb73213c033439a01f30",
+  "tvi_extract_layers.py": "77d4b708e7a5bd275bea8f364ae0da673358f80a9ae865ff3aa96211cc38b3a9",
+  "tvi_steer.py": "13310c6e29bee4522bcc15df41b22f37087b817308374509e843bedddee80306",
+  "tvi_records.py": "2923277599b55b6e57e81e0f11885b37e21261cd311dc6e9fd97c588f480e220",
+  "tvi_stats.py": "aae52213c45ca126037c9bf3eef7be785eb5632049bec36dc6609a5a582f6603",
+  "tvi_score.py": "bfb844103af9565a8ba91e6784fa7ad2f9689fc454949744cd445f690aa73a8b",
+  "tvi_build_table.py": "16f77521c65139dc06c539b50227d90165975e3ab856978b125904b439a95359",
+  "made_up_tvi.py": "95dcc08477d24df29c11f922288de0d93cd81720a3453bd70e3b2bb72028ba72",
+  "tvi_sealed_table.json": "9eef0ea2714d90f177c3cab68c90f634489451e27f43cdd0b0227a9e4e710896",
+  "fresh_words.py": "861e4b9637118936a2deb8f2fba4cabd5aa722b4c371bf0c30a530f1bcda0ca1",
+  "extract_reps_clean.py": "fd52834589d69975022cbb1d285acbb51e23313d39189c4d2dfed526bac44800",
+  "extract_reps_fresh.py": "ad4dd345bef4f5946c7930d8cae24624ce8a948653e6b4d4ba94a367eb3658ae",
+  "run_forward.py": "f72a64f00d71cf501e68dab55d3a4e37c82ea2347263903b5c4c32616009fb15",
+  "run.py": "2e7bbcf0d93e8a4176403794d9fbe365b82c487cb98034724d92aa6ea068066c",
+  "run_landmarks.py": "11c8c2b2d0f4499a004720b290646ec22d626d17766761a15fb007567723aff4",
+  "run_vote.py": "27c37a8bb3e86b59fbbd930056968195562a40ffc56e6131369a5157ae86bdba",
+  "telepathy_lib.py": "d914d0a63d7d29f105ae8e9ab2dcc52fe850ee137d368c53c5a0e0b2b4859e33",
+  "telepathy_landmarks.py": "0d02292e77d8119c459094d51c78b194025930ab66639a09c1be6af9e5d97830",
+  "telepathy_search.py": "e9e8cc7028944196ebc953d11ef6c76d6dafb947e4feccca3c0be4c41f6b376c",
+  "telepathy_vote.py": "2a171a40a50995d16775cd5252dd2b3042140c9648f6e03a7bdd8490b37fcb6d",
+  "extract_fresh_meta.json": "935757bdb4174bb43fae40c68cd38f718b87fe8c5b7889719af07151eeb9932b",
+  "reps_fresh.npz": "ac4f2ac897cdf78d0478539db3f0d97496196c28c12814ce06d6671db286b27e",
+  "reps_clean.npz": "31969be7220dcceca56146f080100fc09cc65de2bc165cfe2635cb0614336e91",
+  "dictionaries_forward.npz": "9932e4d2d64b739111e7b1118a74f124a416d25ec6f1972426332646b1c6425d"
+ },
+ "tvi_score_bound_free_sha256": "bfb844103af9565a8ba91e6784fa7ad2f9689fc454949744cd445f690aa73a8b"
+}

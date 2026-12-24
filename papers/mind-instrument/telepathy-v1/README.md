@@ -42,6 +42,9 @@ dictionary found without labels.
 | `run_interpreter.py`, `receipt_interpreter.json`, `RESULT_telepathy_v1_interpreter_2026_12_22.md` | its runner (locked, numpy only, committed arrays), the run and what it says: five gates of six. Through a blind interpreter of a third family a word crosses for every pair, 0.671 on the August bank and 0.307 on June's words; on June's words an interpreter that holds the word carries more |
 | `made_up_interpreter.py`, `made_up_interpreter.txt` | made-up data before the seal: how the blind interpreter was chosen (rebuild a point in its own space, against forwarding likeness scores) |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
+| `PREREG_text_vs_insides_2026_12_23.md` | an eleventh sealed plan, text against insides: does what a language model says in a forced choice about which words are alike line up with its own hidden states more than with the hidden states of other models; 18 models give text records, 20 give hidden states. Sealed (in the next commit) on a local branch before any word of J, N or R went through its text arm, its layer extraction or its steering |
+| `tvi_common.py`, `tvi_prompts.py`, `tvi_elicit.py`, `tvi_extract_layers.py`, `tvi_steer.py`, `tvi_records.py`, `tvi_stats.py`, `tvi_score.py`, `tvi_build_table.py`, `made_up_tvi.py` | its locked code: the prompts, the text arm, the layer extraction and the steering (the last three need torch, transformers and the models), the records and the statistics, the scorer, the model table builder, and the made-up-data check |
+| `tvi_sealed_table.json`, `tvi_gpre.json` | the model table built from the pilot on smoke words, and the summary of the made-up-data check (G-PRE) that the scorer reads; both locked by the plan |
 
 ## re-running the sealed study
 
