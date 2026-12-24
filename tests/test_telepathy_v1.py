@@ -1381,3 +1381,36 @@ def test_own_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
     sc = rescore(PREREG_OWN.read_text(encoding="utf-8"), rec)
     assert sc["code"] is None and sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
     assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_OWN)
+
+
+def test_own_write_up_states_the_receipts_figures_and_the_two_misses():
+    receipt, checks = TV1 / "receipt_own.json", TV1 / "checks_after_own.json"
+    if not (receipt.exists() and checks.exists()):
+        pytest.skip("the two-word run has not been committed yet")
+    rec, chk = json.loads(receipt.read_text(encoding="utf-8")), json.loads(checks.read_text(encoding="utf-8"))
+    res = rec["result"]
+    text = (TV1 / "RESULT_telepathy_v1_own_2026_12_24.md").read_text(encoding="utf-8")
+    assert rec["verdict"] in text and rec["gates"]["G_whole"] is False and rec["gates"]["G_half"] is False
+    assert "Three result gates of five" in text and sum(v for k, v in rec["gates"].items() if k != "G_ctrl") == 3
+    key = res["chosen_on_practice_models"]
+    assert key == "after/fitted" and f"`{key}`" in text and "a map trained on the" in text
+    H, S, T = res["held_out"], res["same_model"], res["table"]
+    A, one = T["held_out"], chk["one_word_maps"]
+    said = [("0.345", H["first"]), ("0.582", H["second"]), ("0.199", H["whole"]), ("0.297", H["whole_over_arithmetic"]),
+            ("0.229", H["first_min"]), ("0.587", S["first"]), ("0.850", S["second"]), ("0.508", S["whole"]),
+            ("0.808", A["arithmetic"]["first"]), ("0.669", A["arithmetic"]["whole"]), ("0.942", A["second_alone"]["second"]),
+            ("0.188", A["word/fitted"]["first"]), ("0.934", A["word/plain"]["second"]), ("0.009", A["word/plain"]["first"]),
+            ("0.050", A["after/centre"]["first"]), ("0.418", A["after/centre"]["second"]), ("0.067", A["after/plain"]["second"]),
+            ("0.371", T["practice"][key]["first"]), ("0.215", T["practice"][key]["whole"]),
+            ("0.345", chk["recount"]["across"]["first"]), ("0.199", chk["recount"]["across"]["whole"]),
+            ("0.008", chk["shuffled_map"]["across"]["first"]), ("0.602", one["first_word_named_at_home"]),
+            ("0.405", one["first_word_named_across"]), ("0.920", one["second_word_named_at_home"]),
+            ("0.701", one["second_word_named_across"]), ("0.539", chk["by_word"]["first_word_drawn"]),
+            ("0.248", chk["by_word"]["first_word_of_a_hand_written_kind"])]
+    for shown, value in said:
+        assert shown in text and float(shown) == pytest.approx(value, abs=0.00051), shown
+    X = [r["read"][key] for r in res["rows"] if r["xfam"] and r["held_a"] and r["held_b"]]
+    assert len(X) == 28 and sum(v["first"] >= 0.25 for v in X) == 26 and sum(v["whole"] >= 0.25 for v in X) == 5
+    assert "in 26 of the 28" in text and "in 5 of the 28" in text and "in all 28" in text
+    assert all(v["second"] > v["first"] for v in X)
+    assert max(v["whole"] for v in X) == pytest.approx(0.458, abs=0.00051)
