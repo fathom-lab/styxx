@@ -32,6 +32,7 @@ PREREG_NOLIST = TV1 / "PREREG_telepathy_v1_nolist_2026_12_22.md"
 PREREG_CLOUD = TV1 / "PREREG_telepathy_v1_cloud_2026_12_22.md"
 PREREG_BLEND = TV1 / "PREREG_telepathy_v1_blend_2026_12_22.md"
 PREREG_OWN = TV1 / "PREREG_telepathy_v1_own_2026_12_22.md"
+PREREG_TUNED = TV1 / "PREREG_telepathy_v1_tuned_2026_12_22.md"
 
 
 def _load(name: str, path: Path):
@@ -402,7 +403,11 @@ def _locked(prereg: Path) -> dict:
                                                         "extract_reps_clean.py", "fresh_words.py", "run_blend.py",
                                                         "run_nolist.py", "run_interpreter.py", "run_forward.py",
                                                         "telepathy_landmarks.py", "run_landmarks.py",
-                                                        "telepathy_search.py", "telepathy_lib.py", "run.py"])])
+                                                        "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_TUNED, ["run_tuned.py", "telepathy_tuned.py", "run_blend.py",
+                                                          "run_nolist.py", "run_interpreter.py", "run_forward.py",
+                                                          "telepathy_landmarks.py", "run_landmarks.py",
+                                                          "telepathy_search.py", "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -1414,3 +1419,152 @@ def test_own_write_up_states_the_receipts_figures_and_the_two_misses():
     assert "in 26 of the 28" in text and "in 5 of the 28" in text and "in all 28" in text
     assert all(v["second"] > v["first"] for v in X)
     assert max(v["whole"] for v in X) == pytest.approx(0.458, abs=0.00051)
+
+
+def _tuned_world(seed=5, noise=0.55, d=60):
+    """Made-up models of one set of meanings, each turned its own way and with its own error, which is large in
+    a third of the directions: an error with a shape is what the tuned receiver can learn."""
+    r = np.random.default_rng(seed)
+    Z = r.standard_normal((400, d))
+    noise = noise * np.where(np.arange(d) < d // 3, 1.7, 0.4)
+    Q = [np.linalg.qr(r.standard_normal((d, d)))[0] for _ in range(3)]
+    return [(Z + noise * r.standard_normal(Z.shape)) @ q for q in Q], np.arange(200), np.arange(200, 400)
+
+
+def _tuned_receiver(A, B, anchors, words, pi, found=None):
+    import run_blend as rb
+    import run_interpreter as ri
+    import run_landmarks as rl
+    import telepathy_tuned as tt
+    mu = B[anchors].mean(0)
+    inv = np.argsort(pi)                                    # the receiver holds its anchors in an order of its own
+    return tt.tune(ri._cos(rl.profiles_split(A, anchors, words[:1])[0]), rb.unit(B, anchors, mu)[inv],
+                   rb.unit(B, words, mu), pi if found is None else found)
+
+
+def test_tuned_receiver_beats_the_peel_and_needs_its_dictionary():
+    import run_blend as rb
+    import run_interpreter as ri
+    import run_landmarks as rl
+    import telepathy_tuned as tt
+    (A, B, _), anchors, words = _tuned_world()
+    r = np.random.default_rng(1)
+    pi = r.permutation(200)
+    t = _tuned_receiver(A, B, anchors, words, pi)
+    sets = np.stack([r.permutation(200)[:4] for _ in range(40)])
+    M = rb.blend_messages(A, anchors, words, sets)
+
+    def recall(tuned):
+        z, W, G = tt.hear([tuned], [ri._cos(M)])
+        return np.mean([len(set(tt.path(x, W, G, 4)[0][3]) & set(s)) / 4 for x, s in zip(z, sets)])
+    voc = rb.unit(B, words, B[anchors].mean(0))
+    back = rb.rebuilder(rl.profiles_split(A, anchors, words[:1])[0], rb.unit(B, anchors, B[anchors].mean(0)))
+    peel = np.mean([len(set(rb.peel(x, voc, 4)) & set(s)) / 4 for x, s in zip(back(M), sets)])
+    assert recall(t) > peel and recall(t) > 0.6
+    assert recall(_tuned_receiver(A, B, anchors, words, pi, found=r.permutation(200))) < 0.15
+
+
+def test_tuned_exchange_never_lowers_the_score_and_the_path_grows():
+    import telepathy_tuned as tt
+    r = np.random.default_rng(2)
+    W = tt.norm(r.standard_normal((80, 30)))
+    G = W @ W.T
+    for _ in range(10):
+        z = tt.norm(W[r.permutation(80)[:3]].sum(0) + 0.3 * r.standard_normal(30))
+        start = r.permutation(80)[:3].tolist()
+        s, cos = tt.exchange(W @ z, G, start)
+        first = (W @ z)[start].sum() / np.sqrt(G[np.ix_(start, start)].sum())
+        assert cos >= first - 1e-12 and len(set(s)) == 3
+        assert cos == pytest.approx(float(tt.norm(W[s].sum(0)) @ z), abs=1e-9)
+    sets, cs = tt.path(z, W, G, 5)
+    assert [len(set(q)) for q in sets] == [1, 2, 3, 4, 5] and len(cs) == 5
+
+
+def test_tuned_count_is_learned_without_a_message_and_a_chorus_hears_more():
+    import run_blend as rb
+    import run_interpreter as ri
+    import telepathy_tuned as tt
+    (A, B, C), anchors, words = _tuned_world(noise=0.5)
+    r = np.random.default_rng(3)
+    same = np.arange(200)
+    a, c = (_tuned_receiver(X, B, anchors, words, same) for X in (A, C))
+    beta, practice = tt.count_rule([a], np.random.default_rng(0))
+    assert 0 < beta < 1.2 and practice > 0.5
+    right, one, two = [], [], []
+    for k in (1, 2, 3, 6):
+        sets = np.stack([r.permutation(200)[:k] for _ in range(25)])
+        MA, MC = (ri._cos(rb.blend_messages(X, anchors, words, sets)) for X in (A, C))
+        for ts, Ms, box in (([a], [MA], one), ([a, c], [MA, MC], two)):
+            z, W, G = tt.hear(ts, Ms)
+            P = [tt.path(x, W, G, tt.KMAX) for x in z]
+            if k == 6:
+                box += [len(set(p[0][5]) & set(s)) / 6 for p, s in zip(P, sets)]
+            elif len(ts) == 1:
+                right += [tt.count(p[1], beta) == k for p in P]
+    assert np.mean(right) > 0.6                             # always giving one length scores a third
+    assert np.mean(two) > np.mean(one)
+
+
+def test_tuned_chorus_has_no_sender_of_the_receivers_family_and_no_two_of_one():
+    import run_blend as rb
+    import run_tuned as ru
+    names = list(rb.FAMILY)
+    jobs = ru.chorus_jobs(names, set(rb.HELD))
+    assert [g for g, *_ in jobs].count("held_out") == 6
+    for group, b, senders, _ in jobs:
+        fams = [rb.FAMILY[m] for m in senders]
+        assert rb.FAMILY[b] not in fams and len(set(fams)) == len(fams)
+        if group == "held_out":
+            assert b in rb.HELD and set(senders) <= set(rb.HELD) and len(senders) == 4
+
+
+def test_tuned_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_tuned.json"
+    if not receipt.exists():
+        pytest.skip("the tuned receiver's sealed run has not been committed yet")
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_TUNED.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None and sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_TUNED)
+    assert rec["result"]["F"]["held_out"]["n_rows"] == 28 and rec["result"]["A"]["all_cross_family"]["n_rows"] == 32
+    assert rec["result"]["control"]["n_rows_matched"] == len(rec["result"]["rows"]) == 275
+
+
+def test_tuned_write_up_states_the_receipts_figures_and_how_fresh_the_models_are():
+    receipt, checks = TV1 / "receipt_tuned.json", TV1 / "checks_after_tuned.json"
+    if not (receipt.exists() and checks.exists()):
+        pytest.skip("the tuned receiver's sealed run has not been committed yet")
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    res, chk = rec["result"], json.loads(checks.read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_tuned_2026_12_23.md").read_text(encoding="utf-8")
+    assert rec["verdict"] in text and "were already the test for the several-words result" in text
+    H, A, C = res["F"]["held_out"], res["A"]["all_cross_family"], res["chorus"]["held_out"]
+    E, S, P = res["chorus"]["everyone"], res["A"]["same_model"], res["F"]["practice"]
+    said = [("0.794", H["k4"]["recall"]), ("0.601", H["k4"]["recall_earlier"]), ("0.782", H["untold"]["count_right"]),
+            ("0.674", H["untold"]["untold_whole"]), ("0.771", A["k2"]["recall"]), ("0.468", A["k2"]["recall_earlier"]),
+            ("0.834", C["k6"]["recall"]), ("0.578", H["k4"]["count_right"]), ("0.402", H["k4"]["untold_whole"]),
+            ("0.663", H["k6"]["recall"]), ("0.963", H["name_every_word"]), ("0.919", H["name_every_word_earlier"]),
+            ("0.917", P["k4"]["recall"]), ("0.841", S["k4"]["recall"]), ("0.871", S["k4"]["recall_earlier"]),
+            ("0.920", C["k4"]["recall"]), ("0.568", C["k12"]["recall"]), ("0.964", E["k4"]["recall"]),
+            ("0.904", E["k6"]["recall"]), ("0.689", E["k12"]["recall"]), ("0.180", A["k2"]["recall_min"])]
+    parts = chk["parts_four_words"]
+    said += [("0.815", chk["recount"]["four_word_recall_told"]), ("0.737", parts["the same, scored as an equal mix, with exchanges"]),
+             ("0.780", parts["the same blur, scored as an equal mix, with exchanges"]),
+             ("0.694", parts["its peel, on points rebuilt with the fixed ridge"]), ("0.687", parts["peel, own words through the same blur"]),
+             ("0.749", chk["four_word_recall_by_word"]["kinds"])]
+    for shown, value in said:
+        assert shown in text and float(shown) == pytest.approx(value, abs=0.00051), shown
+    X = [r for r in res["rows"] if r["arena"] == "F" and r["xfam"] and r["held_a"] and r["held_b"]]
+    four = [r["k"]["4"] for r in X]
+    assert "in all 28 pairs" in text and all(v["recall"] > v["recall_earlier"] for v in four)
+    assert "Nine of 28 pairs are under 0.75" in text and sum(v["recall"] < 0.75 for v in four) == 9
+
+    def untold(r, f):
+        return np.mean([r["k"][str(k)][f] for k in (1, 2, 3, 4)])
+    assert "six pairs are under the count bar and ten under the exact bar" in text
+    assert sum(untold(r, "count_right") < 0.7 for r in X) == 6 and sum(untold(r, "untold_whole") < 0.6 for r in X) == 10
+    bank = [r["k"]["2"] for r in res["rows"] if r["arena"] == "A" and r["xfam"]]
+    assert "All 32 rows improve" in text and all(v["recall"] > v["recall_earlier"] for v in bank)
+    assert "28 are at or over 0.5" in text and sum(v["recall"] >= 0.5 for v in bank) == 28
+    assert chk["scrambled"]["four_word_recall_through_a_random_dictionary"] < 0.03
