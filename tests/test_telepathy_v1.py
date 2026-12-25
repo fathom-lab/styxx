@@ -1845,7 +1845,7 @@ def test_sentence_plan_tests_models_no_study_here_has_read():
     read = {m[0] for m in xs.xo.models()}
     assert len(fresh) == 6 and not set(fresh) & read and len({rs.FAMILY[m] for m in fresh}) == 6
     assert not {f[1] for f in xs.FRESH} & {m[1] for m in xs.xo.models()} and all(len(f[2]) == 40 for f in xs.FRESH)
-    after = {f"RESULT_telepathy_v1_{s}_2026_12_25.md" for s in ("sentence", "vocab", "signals", "swap")}   # run on or after its files
+    after = {f"RESULT_telepathy_v1_{s}_2026_12_25.md" for s in ("sentence", "vocab", "signals", "swap", "scenes")}   # run on or after its files
     for p in TV1.glob("RESULT_*.md"):
         if p.name not in after:
             text = p.read_text(encoding="utf-8")
@@ -2112,7 +2112,8 @@ def test_swap_runner_uses_the_two_studies_words_and_sentences_unchanged():
 # ---- the runs of 2026-12-25 -------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("name, plan", [("sentence", PREREG_SENTENCE), ("vocab", PREREG_VOCAB),
-                                        ("signals", PREREG_SIGNALS), ("swap", PREREG_SWAP)])
+                                        ("signals", PREREG_SIGNALS), ("swap", PREREG_SWAP),
+                                        ("scenes", PREREG_SCENES)])
 def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(name, plan):
     from styxx.prereg_ci import rescore
     rec = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
@@ -2274,4 +2275,25 @@ def test_scene_receiver_finds_the_best_three_of_a_short_list():
             best = min(best, (float(T[k]), (*map(int, k), v)))
         assert tuple(got[i]) == best[1]
     assert tc.marks(got, t[:, :4])["two_or_more"] > 0.5
+
+
+def test_scenes_write_up_states_the_receipts_figures_and_who_cannot_do_it():
+    r = json.loads((TV1 / "receipt_scenes.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / "checks_after_scenes.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_scenes_2026_12_25.md").read_text(encoding="utf-8")
+    assert all(r["gates"].values())
+    n, s = r["result"]["new"], r["result"]["scenes"]
+    alone = {x["a"]: x["own_names"]["mean"]["whole"] for x in s["rows"]}
+    for x in (n["fresh"]["whole"], n["fresh"]["whole_min"], n["above_no_swap"], n["chorus"]["fresh"]["whole"],
+              n["chorus"]["fresh"]["whole_min"], n["without_the_swap"]["fresh"]["whole"], n["spelling"]["fresh"]["whole"],
+              n["one"]["fresh"]["whole"], n["own_names"]["fresh"]["whole"], s["fresh"]["whole"], s["fresh"]["whole_min"],
+              s["fresh"]["near"], s["fresh"]["who"], s["fresh"]["whom"], s["fresh"]["two_or_more"], s["above_spelling"],
+              s["chorus"]["fresh"]["whole"], s["chorus"]["fresh"]["whole_min"], s["without_the_swap"]["fresh"]["whole"],
+              s["spelling"]["fresh"]["whole"], s["one"]["fresh"]["whole"], alone["Qwen3-0.6B"], alone["gemma-3-1b"],
+              alone["pythia-1.4b"], alone["gpt2-medium"]):
+        assert f"{x:.3f}" in text or f"{x + 1e-9:.3f}" in text, x
+    assert "not every pair can do this" in text and "It brings the names" in text
+    assert "At 0.5 this reading would have missed" in text
+    for part, rec in (("new", n), ("scenes", s)):
+        assert abs(c[part]["recount"] - rec["fresh"]["whole"]) < 0.002
 

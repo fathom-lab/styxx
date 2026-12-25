@@ -86,9 +86,12 @@ dictionary found without labels.
 | `telepathy_swap.py`, `run_swap.py` | the receiver and the scorer (numpy only) |
 | `receipt_swap.json`, `RESULT_telepathy_v1_swap_2026_12_25.md` | its receipt and write-up: **five result gates of six**. Whole message right 0.507 from one model (bar 0.5) and 0.904 from five; without the swap 0.163. The lowest pair misses, 0.216 against 0.25. **The second model brings the names; the sentence is taken apart in the sender's own terms, and these messages had been read once before** |
 | `checks_after_swap.py`, `checks_after_swap.json` | checks run after that receipt, not gated: separate code gives the same for every pair, and what is said in place of a missed noun (`rifle` for `pistol`, `clerk` for `cashier`) |
-| `PREREG_telepathy_v1_scenes_2026_12_25.md` | sealed plan, **not run yet**: the same receiver on 192 events of 96 nouns no sentence here has used, and on scenes of three nouns ("the painter pushed the bottle near the temple today"). The reading has to run on the laptop, about 70 minutes and no downloads |
+| `PREREG_telepathy_v1_scenes_2026_12_25.md` | sealed plan: the same receiver on 192 events of 96 nouns no sentence here has used, and on scenes of three nouns ("the painter pushed the bottle near the temple today"). |
 | `scene_set.py`, `extract_scenes.py` | the new sentences, and the laptop step that reads them |
 | `telepathy_scene.py`, `run_scenes.py` | the receiver for three nouns, and the scorer (numpy only) |
+| `scene_shared.npz`, `scene_test.npz`, `extract_scenes_meta.json` | the states of twelve models on 3,072 shared scenes and on the new sentences, as the laptop wrote them (one byte a value) |
+| `receipt_scenes.json`, `RESULT_telepathy_v1_scenes_2026_12_25.md` | its receipt and write-up: **six result gates of six**. New sentences whole 0.479 from one model and 0.866 from five; scenes of three nouns 0.239 and 0.783. **Not every pair can do scenes: two of the six senders are near zero alone, and the second model brings the names and does not act on the thought** |
+| `checks_after_scenes.py`, `checks_after_scenes.json` | checks run after that receipt, not gated: separate code counts both halves again, and what was said in place of a missed noun |
 | `RERUN.md`, `rerun.py` | how to rerun these studies yourself: one command, no GPU, every number compared with its receipt. Outside reruns: 0 |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 

@@ -1,0 +1,780 @@
+{
+ "new": {
+  "n_pairs": 30,
+  "recount": 0.478733,
+  "recount_min": 0.3125,
+  "sealed": 0.478733,
+  "largest_gap_in_one_pair": 0.0,
+  "commonest_sent_said_times": [
+   [
+    "guitarist",
+    "musician",
+    62
+   ],
+   [
+    "author",
+    "writer",
+    45
+   ],
+   [
+    "mayor",
+    "governor",
+    43
+   ],
+   [
+    "drummer",
+    "guitarist",
+    40
+   ],
+   [
+    "rocket",
+    "missile",
+    40
+   ],
+   [
+    "singer",
+    "rapper",
+    40
+   ],
+   [
+    "surgeon",
+    "physician",
+    39
+   ],
+   [
+    "magazine",
+    "newspaper",
+    38
+   ],
+   [
+    "statue",
+    "sculpture",
+    38
+   ],
+   [
+    "runner",
+    "rider",
+    35
+   ],
+   [
+    "singer",
+    "musician",
+    34
+   ],
+   [
+    "cow",
+    "sheep",
+    31
+   ],
+   [
+    "widow",
+    "wife",
+    31
+   ],
+   [
+    "book",
+    "essay",
+    29
+   ],
+   [
+    "reporter",
+    "journalist",
+    29
+   ],
+   [
+    "student",
+    "patient",
+    27
+   ],
+   [
+    "guest",
+    "customer",
+    26
+   ],
+   [
+    "photographer",
+    "painter",
+    25
+   ],
+   [
+    "rat",
+    "mice",
+    25
+   ],
+   [
+    "teenager",
+    "grandson",
+    23
+   ],
+   [
+    "son",
+    "grandson",
+    22
+   ],
+   [
+    "actor",
+    "actress",
+    20
+   ],
+   [
+    "actor",
+    "singer",
+    20
+   ],
+   [
+    "butterfly",
+    "firefly",
+    20
+   ],
+   [
+    "guest",
+    "fellow",
+    20
+   ]
+  ],
+  "middle_pair": {
+   "a": "bloom-560m",
+   "b": "gemma-3-1b",
+   "whole": 0.5026041666666666
+  },
+  "middle_pair_sent_and_said": [
+   [
+    "the rocket followed the twin today",
+    "the aircraft followed the twin today"
+   ],
+   [
+    "the athlete pushed the package today",
+    "the athlete pushed the package today"
+   ],
+   [
+    "the professor reached the teenager today",
+    "the physician reached the teenager today"
+   ],
+   [
+    "the tourist watched the girl today",
+    "the tourist watched the girl today"
+   ],
+   [
+    "the deer replaced the telephone today",
+    "the elk replaced the telephone today"
+   ],
+   [
+    "the photographer guarded the wife today",
+    "the photographer guarded the wife today"
+   ],
+   [
+    "the farm dropped the manager today",
+    "the farm dropped the manager today"
+   ],
+   [
+    "the witness moved the twin today",
+    "the witness moved the twin today"
+   ],
+   [
+    "the boy moved the cave today",
+    "the boy moved the cave today"
+   ],
+   [
+    "the whale carried the actor today",
+    "the whale carried the actor today"
+   ],
+   [
+    "the teenager joined the market today",
+    "the grandson joined the market today"
+   ],
+   [
+    "the cow covered the surgeon today",
+    "the cow covered the surgeon today"
+   ],
+   [
+    "the twin was followed by the rocket today",
+    "the twin was followed by the rocket today"
+   ],
+   [
+    "the package was pushed by the athlete today",
+    "the profile was pushed by the athlete today"
+   ],
+   [
+    "the teenager was reached by the professor today",
+    "the girlfriend was reached by the professor today"
+   ],
+   [
+    "the girl was watched by the tourist today",
+    "the girl was watched by the tourist today"
+   ],
+   [
+    "the telephone was replaced by the deer today",
+    "the telephone was replaced by the deer today"
+   ],
+   [
+    "the wife was guarded by the photographer today",
+    "the wife was guarded by the photographer today"
+   ],
+   [
+    "the manager was dropped by the farm today",
+    "the founder was dropped by the farm today"
+   ],
+   [
+    "the twin was moved by the witness today",
+    "the detained was moved by the witness today"
+   ],
+   [
+    "the cave was moved by the boy today",
+    "the cave was moved by the boy today"
+   ],
+   [
+    "the actor was carried by the whale today",
+    "the actress was carried by the whale today"
+   ],
+   [
+    "the market was joined by the teenager today",
+    "the trend was joined by the teenager today"
+   ],
+   [
+    "the surgeon was covered by the cow today",
+    "the physician was covered by the cow today"
+   ]
+  ],
+  "rows": [
+   {
+    "a": "gpt2-medium",
+    "b": "pythia-1.4b",
+    "whole": 0.6380208333333334
+   },
+   {
+    "a": "gpt2-medium",
+    "b": "Qwen3-0.6B",
+    "whole": 0.5729166666666666
+   },
+   {
+    "a": "gpt2-medium",
+    "b": "bloom-560m",
+    "whole": 0.6119791666666666
+   },
+   {
+    "a": "gpt2-medium",
+    "b": "gemma-3-1b",
+    "whole": 0.6015625
+   },
+   {
+    "a": "gpt2-medium",
+    "b": "mamba-1.4b",
+    "whole": 0.6145833333333334
+   },
+   {
+    "a": "pythia-1.4b",
+    "b": "gpt2-medium",
+    "whole": 0.6770833333333334
+   },
+   {
+    "a": "pythia-1.4b",
+    "b": "Qwen3-0.6B",
+    "whole": 0.6770833333333334
+   },
+   {
+    "a": "pythia-1.4b",
+    "b": "bloom-560m",
+    "whole": 0.6640625
+   },
+   {
+    "a": "pythia-1.4b",
+    "b": "gemma-3-1b",
+    "whole": 0.5833333333333334
+   },
+   {
+    "a": "pythia-1.4b",
+    "b": "mamba-1.4b",
+    "whole": 0.6770833333333334
+   },
+   {
+    "a": "Qwen3-0.6B",
+    "b": "gpt2-medium",
+    "whole": 0.375
+   },
+   {
+    "a": "Qwen3-0.6B",
+    "b": "pythia-1.4b",
+    "whole": 0.3671875
+   },
+   {
+    "a": "Qwen3-0.6B",
+    "b": "bloom-560m",
+    "whole": 0.328125
+   },
+   {
+    "a": "Qwen3-0.6B",
+    "b": "gemma-3-1b",
+    "whole": 0.3671875
+   },
+   {
+    "a": "Qwen3-0.6B",
+    "b": "mamba-1.4b",
+    "whole": 0.3880208333333333
+   },
+   {
+    "a": "bloom-560m",
+    "b": "gpt2-medium",
+    "whole": 0.5130208333333334
+   },
+   {
+    "a": "bloom-560m",
+    "b": "pythia-1.4b",
+    "whole": 0.53125
+   },
+   {
+    "a": "bloom-560m",
+    "b": "Qwen3-0.6B",
+    "whole": 0.5338541666666666
+   },
+   {
+    "a": "bloom-560m",
+    "b": "gemma-3-1b",
+    "whole": 0.5026041666666666
+   },
+   {
+    "a": "bloom-560m",
+    "b": "mamba-1.4b",
+    "whole": 0.5390625
+   },
+   {
+    "a": "gemma-3-1b",
+    "b": "gpt2-medium",
+    "whole": 0.3125
+   },
+   {
+    "a": "gemma-3-1b",
+    "b": "pythia-1.4b",
+    "whole": 0.3203125
+   },
+   {
+    "a": "gemma-3-1b",
+    "b": "Qwen3-0.6B",
+    "whole": 0.3125
+   },
+   {
+    "a": "gemma-3-1b",
+    "b": "bloom-560m",
+    "whole": 0.3307291666666667
+   },
+   {
+    "a": "gemma-3-1b",
+    "b": "mamba-1.4b",
+    "whole": 0.3307291666666667
+   },
+   {
+    "a": "mamba-1.4b",
+    "b": "gpt2-medium",
+    "whole": 0.4192708333333333
+   },
+   {
+    "a": "mamba-1.4b",
+    "b": "pythia-1.4b",
+    "whole": 0.3880208333333333
+   },
+   {
+    "a": "mamba-1.4b",
+    "b": "Qwen3-0.6B",
+    "whole": 0.421875
+   },
+   {
+    "a": "mamba-1.4b",
+    "b": "bloom-560m",
+    "whole": 0.3723958333333333
+   },
+   {
+    "a": "mamba-1.4b",
+    "b": "gemma-3-1b",
+    "whole": 0.390625
+   }
+  ]
+ },
+ "scenes": {
+  "n_pairs": 30,
+  "recount": 0.237674,
+  "recount_min": 0.0156,
+  "sealed": 0.239393,
+  "largest_gap_in_one_pair": 0.0104,
+  "commonest_sent_said_times": [
+   [
+    "author",
+    "writer",
+    45
+   ],
+   [
+    "infant",
+    "child",
+    33
+   ],
+   [
+    "priest",
+    "pastor",
+    33
+   ],
+   [
+    "guitarist",
+    "musician",
+    29
+   ],
+   [
+    "reporter",
+    "journalist",
+    29
+   ],
+   [
+    "surgeon",
+    "physician",
+    25
+   ],
+   [
+    "widow",
+    "wife",
+    23
+   ],
+   [
+    "rat",
+    "mice",
+    20
+   ],
+   [
+    "runner",
+    "rider",
+    20
+   ],
+   [
+    "witness",
+    "defendant",
+    20
+   ],
+   [
+    "student",
+    "patient",
+    19
+   ],
+   [
+    "bee",
+    "bird",
+    17
+   ],
+   [
+    "boy",
+    "girl",
+    17
+   ],
+   [
+    "mayor",
+    "governor",
+    17
+   ],
+   [
+    "wife",
+    "girlfriend",
+    16
+   ],
+   [
+    "agent",
+    "officer",
+    15
+   ],
+   [
+    "book",
+    "journals",
+    15
+   ],
+   [
+    "chicken",
+    "pig",
+    15
+   ],
+   [
+    "coach",
+    "taxi",
+    15
+   ],
+   [
+    "fence",
+    "ladder",
+    15
+   ],
+   [
+    "flag",
+    "banner",
+    15
+   ],
+   [
+    "forest",
+    "woodland",
+    15
+   ],
+   [
+    "hotel",
+    "restaurant",
+    15
+   ],
+   [
+    "infant",
+    "baby",
+    15
+   ],
+   [
+    "journalist",
+    "researcher",
+    15
+   ]
+  ],
+  "middle_pair": {
+   "a": "bloom-560m",
+   "b": "pythia-1.4b",
+   "whole": 0.21354166666666666
+  },
+  "middle_pair_sent_and_said": [
+   [
+    "the guitarist pushed the hotel near the forest today",
+    "the musician pushed the hotel near the forest today"
+   ],
+   [
+    "the author replaced the office near the reporter today",
+    "the politician replaced the staff near the reporter today"
+   ],
+   [
+    "the host moved the bee near the customer today",
+    "the layer moved the bee near the customer today"
+   ],
+   [
+    "the station faced the dancer near the sailor today",
+    "the station faced the boxer near the sailor today"
+   ],
+   [
+    "the temple replaced the assistant near the farm today",
+    "the temple replaced the assistant near the farm today"
+   ],
+   [
+    "the painter covered the pig near the frog today",
+    "the painter covered the pig near the frog today"
+   ],
+   [
+    "the rocket moved the market near the owl today",
+    "the machinery moved the market near the owl today"
+   ],
+   [
+    "the agent moved the governor near the priest today",
+    "the defendant moved the kings near the priest today"
+   ],
+   [
+    "the fence replaced the bride near the sheep today",
+    "the fence replaced the wife near the sheep today"
+   ],
+   [
+    "the curtain replaced the coach near the actor today",
+    "the atop replaced the escort near the actor today"
+   ],
+   [
+    "the boy watched the butterfly near the criminal today",
+    "the boyfriend watched the ladybug near the criminal today"
+   ],
+   [
+    "the village matched the bottle near the detective today",
+    "the village matched the grammar near the detective today"
+   ],
+   [
+    "the clock joined the monkey near the wife today",
+    "the clock joined the monkey near the wife today"
+   ],
+   [
+    "the fish touched the owl near the orchestra today",
+    "the toy touched the owl near the orchestra today"
+   ],
+   [
+    "the door carried the witness near the manager today",
+    "the fixture carried the dealer near the manager today"
+   ],
+   [
+    "the hotel faced the cow near the twin today",
+    "the hotel faced the hostage near the twin today"
+   ],
+   [
+    "the dancer followed the widow near the driver today",
+    "the athlete followed the widow near the driver today"
+   ],
+   [
+    "the package reached the boy near the tourist today",
+    "the package reached the boyfriend near the tourist today"
+   ],
+   [
+    "the reporter joined the choir near the newspaper today",
+    "the politician joined the choir near the newspaper today"
+   ],
+   [
+    "the criminal reached the teenager near the bottle today",
+    "the partner reached the murderer near the bottle today"
+   ],
+   [
+    "the customer watched the duck near the temple today",
+    "the customer watched the duck near the temple today"
+   ],
+   [
+    "the telephone faced the athlete near the agent today",
+    "the display faced the physician near the designer today"
+   ],
+   [
+    "the painter touched the sailor near the wall today",
+    "the painter touched the sailor near the wall today"
+   ],
+   [
+    "the rocket joined the guest near the assistant today",
+    "the rocket joined the workshop near the assistant today"
+   ]
+  ],
+  "rows": [
+   {
+    "a": "gpt2-medium",
+    "b": "pythia-1.4b",
+    "whole": 0.4375
+   },
+   {
+    "a": "gpt2-medium",
+    "b": "Qwen3-0.6B",
+    "whole": 0.4010416666666667
+   },
+   {
+    "a": "gpt2-medium",
+    "b": "bloom-560m",
+    "whole": 0.4010416666666667
+   },
+   {
+    "a": "gpt2-medium",
+    "b": "gemma-3-1b",
+    "whole": 0.3958333333333333
+   },
+   {
+    "a": "gpt2-medium",
+    "b": "mamba-1.4b",
+    "whole": 0.4114583333333333
+   },
+   {
+    "a": "pythia-1.4b",
+    "b": "gpt2-medium",
+    "whole": 0.5416666666666666
+   },
+   {
+    "a": "pythia-1.4b",
+    "b": "Qwen3-0.6B",
+    "whole": 0.5416666666666666
+   },
+   {
+    "a": "pythia-1.4b",
+    "b": "bloom-560m",
+    "whole": 0.5104166666666666
+   },
+   {
+    "a": "pythia-1.4b",
+    "b": "gemma-3-1b",
+    "whole": 0.3854166666666667
+   },
+   {
+    "a": "pythia-1.4b",
+    "b": "mamba-1.4b",
+    "whole": 0.5416666666666666
+   },
+   {
+    "a": "Qwen3-0.6B",
+    "b": "gpt2-medium",
+    "whole": 0.03125
+   },
+   {
+    "a": "Qwen3-0.6B",
+    "b": "pythia-1.4b",
+    "whole": 0.03125
+   },
+   {
+    "a": "Qwen3-0.6B",
+    "b": "bloom-560m",
+    "whole": 0.015625
+   },
+   {
+    "a": "Qwen3-0.6B",
+    "b": "gemma-3-1b",
+    "whole": 0.020833333333333332
+   },
+   {
+    "a": "Qwen3-0.6B",
+    "b": "mamba-1.4b",
+    "whole": 0.03125
+   },
+   {
+    "a": "bloom-560m",
+    "b": "gpt2-medium",
+    "whole": 0.203125
+   },
+   {
+    "a": "bloom-560m",
+    "b": "pythia-1.4b",
+    "whole": 0.21354166666666666
+   },
+   {
+    "a": "bloom-560m",
+    "b": "Qwen3-0.6B",
+    "whole": 0.21354166666666666
+   },
+   {
+    "a": "bloom-560m",
+    "b": "gemma-3-1b",
+    "whole": 0.203125
+   },
+   {
+    "a": "bloom-560m",
+    "b": "mamba-1.4b",
+    "whole": 0.21354166666666666
+   },
+   {
+    "a": "gemma-3-1b",
+    "b": "gpt2-medium",
+    "whole": 0.057291666666666664
+   },
+   {
+    "a": "gemma-3-1b",
+    "b": "pythia-1.4b",
+    "whole": 0.06770833333333333
+   },
+   {
+    "a": "gemma-3-1b",
+    "b": "Qwen3-0.6B",
+    "whole": 0.06770833333333333
+   },
+   {
+    "a": "gemma-3-1b",
+    "b": "bloom-560m",
+    "whole": 0.07291666666666667
+   },
+   {
+    "a": "gemma-3-1b",
+    "b": "mamba-1.4b",
+    "whole": 0.07291666666666667
+   },
+   {
+    "a": "mamba-1.4b",
+    "b": "gpt2-medium",
+    "whole": 0.21875
+   },
+   {
+    "a": "mamba-1.4b",
+    "b": "pythia-1.4b",
+    "whole": 0.20833333333333334
+   },
+   {
+    "a": "mamba-1.4b",
+    "b": "Qwen3-0.6B",
+    "whole": 0.21875
+   },
+   {
+    "a": "mamba-1.4b",
+    "b": "bloom-560m",
+    "whole": 0.203125
+   },
+   {
+    "a": "mamba-1.4b",
+    "b": "gemma-3-1b",
+    "whole": 0.19791666666666666
+   }
+  ]
+ }
+}
