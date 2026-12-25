@@ -222,3 +222,6 @@ papers/mind-instrument/telepathy-v1/made_up_tvi.py -text
 papers/mind-instrument/telepathy-v1/tvi_sealed_table.json -text
 papers/mind-instrument/telepathy-v1/tvi_gpre.json -text
 papers/mind-instrument/telepathy-v1/RESULT_text_vs_insides_2026_12_24.md -text
+# text against insides, the second plan (2026-12-25): pinned by sha256 like the eleventh plan
+papers/mind-instrument/telepathy-v1/PREREG_text_vs_insides_kinds_2026_12_25.md -text
+papers/mind-instrument/telepathy-v1/tvi_kinds_inputs.json -text
