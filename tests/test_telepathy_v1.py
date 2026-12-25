@@ -33,6 +33,12 @@ PREREG_CLOUD = TV1 / "PREREG_telepathy_v1_cloud_2026_12_22.md"
 PREREG_BLEND = TV1 / "PREREG_telepathy_v1_blend_2026_12_22.md"
 PREREG_OWN = TV1 / "PREREG_telepathy_v1_own_2026_12_22.md"
 PREREG_TUNED = TV1 / "PREREG_telepathy_v1_tuned_2026_12_22.md"
+PREREG_PHRASE = TV1 / "PREREG_telepathy_v1_phrase_2026_12_25.md"
+PREREG_SENTENCE = TV1 / "PREREG_telepathy_v1_sentence_2026_12_25.md"
+PREREG_VOCAB = TV1 / "PREREG_telepathy_v1_vocab_2026_12_25.md"
+PREREG_SIGNALS = TV1 / "PREREG_telepathy_v1_signals_2026_12_25.md"
+PREREG_SWAP = TV1 / "PREREG_telepathy_v1_swap_2026_12_25.md"
+PREREG_SCENES = TV1 / "PREREG_telepathy_v1_scenes_2026_12_25.md"
 
 
 def _load(name: str, path: Path):
@@ -407,7 +413,58 @@ def _locked(prereg: Path) -> dict:
                                           (PREREG_TUNED, ["run_tuned.py", "telepathy_tuned.py", "run_blend.py",
                                                           "run_nolist.py", "run_interpreter.py", "run_forward.py",
                                                           "telepathy_landmarks.py", "run_landmarks.py",
-                                                          "telepathy_search.py", "telepathy_lib.py", "run.py"])])
+                                                          "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_PHRASE, ["run_phrase.py", "telepathy_phrase.py", "run_own.py",
+                                                           "own_pairs.py", "fresh_words.py", "run_blend.py",
+                                                           "run_nolist.py", "run_interpreter.py", "run_forward.py",
+                                                           "telepathy_landmarks.py", "run_landmarks.py",
+                                                           "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_SENTENCE, ["run_sentence.py", "telepathy_sentence.py",
+                                                             "telepathy_phrase.py", "sentence_set.py",
+                                                             "extract_sentences.py", "extract_pairs_own.py",
+                                                             "extract_reps_clean.py", "own_pairs.py", "fresh_words.py",
+                                                             "run_blend.py", "run_nolist.py", "run_interpreter.py",
+                                                             "run_forward.py", "telepathy_landmarks.py",
+                                                             "run_landmarks.py", "telepathy_search.py",
+                                                             "telepathy_lib.py", "run.py"]),
+                                          (PREREG_VOCAB, ["run_vocab.py", "telepathy_vocab.py", "vocab_set.py",
+                                                          "extract_vocab.py", "telepathy_phrase.py",
+                                                          "run_sentence.py", "telepathy_sentence.py",
+                                                          "sentence_set.py", "extract_sentences.py",
+                                                          "extract_pairs_own.py", "extract_reps_clean.py",
+                                                          "own_pairs.py", "fresh_words.py", "run_blend.py",
+                                                          "run_nolist.py", "run_interpreter.py", "run_forward.py",
+                                                          "telepathy_landmarks.py", "run_landmarks.py",
+                                                          "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_SIGNALS, ["run_signals.py", "telepathy_signals.py", "run_sentence.py",
+                                                            "telepathy_sentence.py", "telepathy_phrase.py",
+                                                            "sentence_set.py", "extract_sentences.py",
+                                                            "extract_pairs_own.py", "extract_reps_clean.py",
+                                                            "own_pairs.py", "fresh_words.py", "run_blend.py",
+                                                            "run_nolist.py", "run_interpreter.py", "run_forward.py",
+                                                            "telepathy_landmarks.py", "run_landmarks.py",
+                                                            "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_SWAP, ["run_swap.py", "telepathy_swap.py", "run_vocab.py",
+                                                         "telepathy_vocab.py", "vocab_set.py", "extract_vocab.py",
+                                                         "telepathy_phrase.py", "run_sentence.py",
+                                                         "telepathy_sentence.py", "sentence_set.py",
+                                                         "extract_sentences.py", "extract_pairs_own.py",
+                                                         "extract_reps_clean.py", "own_pairs.py", "fresh_words.py",
+                                                         "run_blend.py", "run_nolist.py", "run_interpreter.py",
+                                                         "run_forward.py", "telepathy_landmarks.py",
+                                                         "run_landmarks.py", "telepathy_search.py", "telepathy_lib.py",
+                                                         "run.py"]),
+                                          (PREREG_SCENES, ["run_scenes.py", "telepathy_scene.py", "scene_set.py",
+                                                           "extract_scenes.py", "run_swap.py", "telepathy_swap.py",
+                                                           "run_vocab.py", "telepathy_vocab.py", "vocab_set.py",
+                                                           "extract_vocab.py", "telepathy_phrase.py", "run_sentence.py",
+                                                           "telepathy_sentence.py", "sentence_set.py",
+                                                           "extract_sentences.py", "extract_pairs_own.py",
+                                                           "extract_reps_clean.py", "own_pairs.py", "fresh_words.py",
+                                                           "run_blend.py", "run_nolist.py", "run_interpreter.py",
+                                                           "run_forward.py", "telepathy_landmarks.py",
+                                                           "run_landmarks.py", "telepathy_search.py", "telepathy_lib.py",
+                                                           "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -1568,3 +1625,653 @@ def test_tuned_write_up_states_the_receipts_figures_and_how_fresh_the_models_are
     assert "All 32 rows improve" in text and all(v["recall"] > v["recall_earlier"] for v in bank)
     assert "28 are at or over 0.5" in text and sum(v["recall"] >= 0.5 for v in bank) == 28
     assert chk["scrambled"]["four_word_recall_through_a_random_dictionary"] < 0.03
+
+
+def _phrase_world(seed=4, d=70, noise=0.25, order=True):
+    """Two made-up models of one set of meanings, and the first one's states for pairs of words: each word goes in
+    through a map of its own, or through one shared map when the order is meant to be invisible."""
+    r = np.random.default_rng(seed)
+    Z = r.standard_normal((300, d))
+    own, other = (Z @ np.linalg.qr(r.standard_normal((d, d)))[0] for _ in range(2))
+    M = [r.standard_normal((d, d)) / np.sqrt(d) for _ in range(2)]
+    if not order:
+        M[1] = M[0]
+    cal = np.concatenate([np.stack([p, np.roll(p, -1)], 1) for p in (r.permutation(200) for _ in range(3))])
+    test = np.stack([r.permutation(100), np.arange(100)], 1)
+    test = test[test[:, 0] != test[:, 1]]
+
+    def state(p):
+        return own[p[:, 0]] @ M[0] + own[p[:, 1]] @ M[1] + 3.0 + noise * r.standard_normal((len(p), d))
+    unit = other / np.linalg.norm(other, axis=1, keepdims=True)
+    return state(cal), state(test + 200), cal, test, unit[:200], unit[200:]
+
+
+def test_phrase_receiver_draws_the_senders_space_from_distances_alone():
+    import telepathy_phrase as tp
+    S, Q, *_ = _phrase_world()
+    Y, z = tp.embed(tp.distances(S, S), tp.distances(Q, S))
+    assert np.allclose(tp.distances(Y, Y) ** 2, tp.distances(S, S) ** 2, atol=1e-6)
+    assert np.allclose(tp.distances(z, Y) ** 2, tp.distances(Q, S) ** 2, atol=1e-6)
+    r = np.random.default_rng(0)
+    turn = np.linalg.qr(r.standard_normal((S.shape[1], S.shape[1])))[0]
+    T = (S - 2.0) @ turn                                    # a turned and moved space sends the same table
+    assert np.allclose(tp.distances(T, T) ** 2, tp.distances(S, S) ** 2, atol=1e-6)
+
+
+def test_phrase_receiver_names_both_words_in_order_and_needs_its_handshake():
+    import telepathy_phrase as tp
+    S, Q, cal, test, anchors, words = _phrase_world()
+    Y, z = tp.embed(tp.distances(S, S), tp.distances(Q, S))
+    r = np.random.default_rng(2)
+    good = tp.marks(tp.best(tp.read(tp.learn(Y, anchors, cal), z, words)), test)
+    assert good["whole"] > 0.8 and good["swapped"] == 0.0
+    for own, ph in ((anchors[r.permutation(200)], cal), (anchors, cal[r.permutation(len(cal))])):
+        assert tp.marks(tp.best(tp.read(tp.learn(Y, own, ph), z, words)), test)["whole"] < 0.05
+    S, Q, cal, test, anchors, words = _phrase_world(order=False)
+    Y, z = tp.embed(tp.distances(S, S), tp.distances(Q, S))
+    blind = tp.marks(tp.best(tp.read(tp.learn(Y, anchors, cal), z, words)), test)
+    assert blind["whole"] + blind["swapped"] > 0.8 and blind["swapped"] > 0.2      # order it cannot see, it does not claim
+
+
+def test_phrase_scores_are_the_weighed_distances_to_every_ordered_pair():
+    import telepathy_phrase as tp
+    S, Q, cal, _, anchors, words = _phrase_world(seed=6)
+    Y, z = tp.embed(tp.distances(S, S), tp.distances(Q, S))
+    m = tp.learn(Y, anchors, cal)
+    got = tp.read(m, z[:3], words[:12])
+    for i in range(3):
+        for a in range(12):
+            for b in range(12):
+                p = (z[i] - m["mean"]) @ m["L"] - words[a] @ m["first"] - words[b] @ m["second"]
+                assert got[i, a, b] == (-np.inf if a == b else pytest.approx(-(p ** 2).sum(), rel=1e-7))
+    f = tp.word_folds(288)
+    assert np.array_equal(np.bincount(f), np.full(tp.FOLDS, 36))
+
+
+def test_phrase_practice_file_holds_no_set_aside_model():
+    import run_blend as rb
+    rec = json.loads((TV1 / "practice_phrase.json").read_text(encoding="utf-8"))["result"]
+    seen = {r[k] for r in rec["rows"] for k in "ab"} | {m for c in rec["chorus_rows"] for m in [c["b"], *c["senders"]]}
+    assert len(seen) == 9 and not seen & set(rb.HELD)
+
+
+def test_phrase_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_phrase.json"
+    if not receipt.exists():
+        pytest.skip("the phrase receiver's sealed run has not been committed yet")
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_PHRASE.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None and sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_PHRASE)
+
+
+def test_phrase_write_up_states_the_receipts_figures_and_how_fresh_the_test_is():
+    receipt, checks = TV1 / "receipt_phrase.json", TV1 / "checks_after_phrase.json"
+    if not (receipt.exists() and checks.exists()):
+        pytest.skip("the phrase receiver's sealed run has not been committed yet")
+    rec, chk = json.loads(receipt.read_text(encoding="utf-8")), json.loads(checks.read_text(encoding="utf-8"))
+    own = json.loads((TV1 / "receipt_own.json").read_text(encoding="utf-8"))["result"]
+    res = rec["result"]
+    text = (TV1 / "RESULT_telepathy_v1_phrase_2026_12_25.md").read_text(encoding="utf-8")
+    assert rec["verdict"] in text and "Five result gates of five" in text and all(rec["gates"].values())
+    assert "Neither the six set-aside models nor the 288 test phrases are new" in text
+    H, S, C = res["held_out"]["after"], res["same_model_held_out"]["after"], res["chorus"]
+    parts, few = chk["parts"], chk["phrases"]
+    said = [("0.479", H["whole"]), ("0.571", H["first"]), ("0.829", H["second"]), ("0.295", H["whole_min"]),
+            ("0.370", H["whole_hand_written"]), ("0.732", H["whole_drawn"]), ("0.00025", H["swapped"]),
+            ("0.796", S["whole"]), ("0.818", S["first"]), ("0.972", S["second"]), ("0.755", C["held_out"]["whole"]),
+            ("0.792", C["held_out"]["first"]), ("0.948", C["held_out"]["second"]), ("0.622", C["held_out"]["whole_min"]),
+            ("0.843", C["everyone"]["whole"]), ("0.543", res["held_out"]["both"]["whole"]),
+            ("0.567", res["held_out"]["both"]["first"]), ("0.529", res["practice"]["after"]["whole"]),
+            ("0.735", res["same_model_practice"]["after"]["whole"]), ("0.199", own["held_out"]["whole"]),
+            ("0.508", own["same_model"]["whole"]), ("0.073", own["held_out"]["whole_min"]),
+            ("0.476", chk["recount"]["whole"]), ("0.278", chk["recount"]["lowest_whole"]),
+            ("0.300", parts["from states to words"]["whole"]), ("0.127", parts["errors not weighed"]["whole"]),
+            ("0.391", parts["each word by itself"]["whole"]), ("0.112", few["144 phrases"]["whole"]),
+            ("0.290", few["288 phrases"]["whole"]), ("0.404", few["432 phrases"]["whole"]),
+            ("0.576", chk["misses"]["named_one_of_the_same_kind"]), ("0.739", chk["misses"]["named_one_of_the_same_kind_second"]),
+            ("0.038", chk["misses"]["chance_of_the_same_kind"])]
+    for shown, value in said:
+        assert shown in text and float(shown) == pytest.approx(value, abs=0.00055), shown
+    X = [r for r in res["rows"] if r["xfam"] and r["held_a"] and r["held_b"]]
+    v = [r["read"]["after"]["whole"] for r in X]
+    old = {(r["a"], r["b"]): r["read"]["after/fitted"]["whole"] for r in own["rows"]}
+    assert "All 28 pairs read more" in text and all(r["read"]["after"]["whole"] > old[r["a"], r["b"]] for r in X)
+    assert "22 are at or over the bar of 0.4 and 11 at or over 0.5" in text
+    assert sum(x >= 0.4 for x in v) == 22 and sum(x >= 0.5 for x in v) == 11
+    assert "Seven of the 28 pairs" in text and sum(r["read"]["after"]["whole_hand_written"] < 0.3 for r in X) == 7
+    ones = [np.mean([c["by_senders"][str(n)]["whole"] for c in res["chorus_rows"] if c["group"] == "held_out"])
+            for n in (1, 2, 3, 4)]
+    assert "0.497, 0.651, 0.716, 0.755" in text and np.allclose(ones, [0.497, 0.651, 0.716, 0.755], atol=0.00055)
+
+
+# ---- sentences: who did what to whom ----------------------------------------------------------------------------------
+
+def test_sentence_set_tells_every_event_both_ways_about_nouns_never_used():
+    import fresh_words as fw
+    import sentence_set as ss
+    wl, new, old = ss.words(), ss.new_nouns(), {w.lower() for s in fw.word_sets().values() for w in s}
+    assert len(wl) == 672 and len(set(new)) == 96 and not {w.lower() for w in new} & old
+    shared, test = (ss.tellings(e) for e in ss.events())
+    assert len(shared) == 2 * 768 and len(test) == 2 * 192
+    is_new = set(range(576, 672))
+    assert {int(i) for i in test[:, :2].ravel()} == is_new and not {int(i) for i in shared[:, :2].ravel()} & is_new
+    for t in (shared, test):
+        assert (t[:, 0] != t[:, 1]).all()
+        a, p = ({tuple(r[:3]) for r in t[t[:, 3] == v].tolist()} for v in (0, 1))
+        assert a == p and len(a) >= len(t) // 2 - (t is shared)          # one shared event was drawn twice
+        # each noun acts as often as it is acted on
+        assert np.array_equal(np.sort(t[:, 0]), np.sort(t[:, 1]))
+    x, y = ss.texts("fox", "pushed", "barrel", 0), ss.texts("fox", "pushed", "barrel", 1)
+    assert x[0].endswith("he fox pushed the barrel today") and y[0].endswith("he barrel was pushed by the fox today")
+    assert len(x) == len(y) == 4
+
+
+def _sentence_world(goes_by, seed=5, d=60):
+    """A made-up sender whose state follows what a noun does (`roles`) or where it stands (`order`)."""
+    import telepathy_sentence as ts
+    r = np.random.default_rng(seed)
+    X = r.standard_normal((90, 24))
+    X /= np.linalg.norm(X, axis=1, keepdims=True)
+    A, V, O = r.standard_normal((2, 24, d)), 0.4 * r.standard_normal((4, d)), 0.4 * r.standard_normal((2, d))
+
+    def tell(n, lo, hi):
+        e = np.array([[*r.choice(np.arange(lo, hi), 2, replace=False), r.integers(4)] for _ in range(n)])
+        return np.concatenate([np.c_[e, np.zeros(n, int)], np.c_[e, np.ones(n, int)]])
+
+    def place(t):
+        f, g = (t[:, 0], t[:, 1]) if goes_by == "roles" else ts._named(t)
+        return X[f] @ A[0] + X[g] @ A[1] + V[t[:, 2]] + O[t[:, 3]] + 0.05 * r.standard_normal((len(t), d))
+    return X, tell(200, 0, 60), tell(40, 60, 90), place
+
+
+def test_sentence_receiver_tells_what_a_noun_does_from_where_it_stands():
+    import telepathy_phrase as tp
+    import telepathy_sentence as ts
+    for goes_by in ("roles", "order"):
+        X, shared, test, place = _sentence_world(goes_by)
+        S, T = place(shared), place(test)
+        Y, z = tp.embed(tp.distances(S, S), tp.distances(T, S), 300)
+        got = {f: ts.marks(ts.read([ts.learn(Y, X[:60], shared, f, 4)], [z], X), test) for f in ts.FORMS}
+        assert got[goes_by]["both"] > 0.8 and got["mixed"]["both"] > 0.6 and got[goes_by]["verb"] > 0.95
+        # learnt from one voice and read in the other: right for a state that goes by role, turned round for one by place
+        s, t = shared[:, 3] == 0, test[:, 3] == 1
+        gap = S[~s].mean(0) - S[s].mean(0)
+        Y1, z1 = tp.embed(tp.distances(S[s], S[s]), tp.distances(T[t] - gap, S[s]), 150)
+        k = ts.marks(ts.read([ts.learn(Y1, X[:60], shared[s], "roles", 4)], [z1], X, voices=(0,)), test[t])
+        right, turned = (k["both"], k["turned"]) if goes_by == "roles" else (k["turned"], k["both"])
+        assert right > 0.6 and turned < 0.05
+
+
+def test_sentence_extraction_reads_the_plans_tellings_and_goes_on_after_a_failure(tmp_path, monkeypatch):
+    import extract_sentences as xs
+    import own_pairs as op
+    import sentence_set as ss
+    ev = [e[:6] for e in ss.events()]                                       # a few events: the reading is the same
+    monkeypatch.setattr(ss, "events", lambda: ev)
+    readers, broken = {"old": _made_up_reader(1), "new": _made_up_reader(2)}, {"new"}
+
+    def opener(repo, revision):
+        if repo in broken:
+            raise OSError("not in the cache")
+        return (*readers[repo], {"repo": repo, "revision": revision, "layer": 7, "n_layers": 12}, lambda: None)
+    wl = ss.words()
+
+    def stored(name):
+        return np.stack([xs.read_word(*readers[name], wl[i]) for i in op.SINGLES])
+    todo = [("old", "old", "r1", 7), ("new", "new", "r2", None)]
+    m = xs.run(tmp_path, opener, stored, todo)
+    assert m["written"] is False and list(m["failed"]) == ["new"] and not (tmp_path / xs.OUT_FILES[0]).exists()
+    broken.clear()
+    m = xs.run(tmp_path, opener, stored, todo)
+    assert m["written"] is True and m["control_ok"] is True and not m["failed"]
+    assert m["models"]["new"]["fresh"] is True and m["models"]["old"]["fresh"] is False
+    a, b, v, voice = (int(i) for i in ss.tellings(ev[1])[7])
+    want = [xs._unit(readers["new"][1](readers["new"][0](x))[-1]) for x in ss.texts(wl[a], ss.VERBS[v], wl[b], voice)]
+    with np.load(tmp_path / xs.OUT_FILES[1]) as z, np.load(tmp_path / xs.OUT_FILES[2]) as w:
+        for tag, full in (("test", np.mean(want, 0)), ("one", want[0])):
+            got = op.unpack(z[f"{tag}|new|q"], z[f"{tag}|new|lo"], z[f"{tag}|new|step"])
+            assert np.abs(got[7] - full).max() < 0.02
+        assert w["old|q"].shape[0] == 96 and w["new|q"].shape[0] == 672
+    off = xs.run(tmp_path / "c", opener, lambda n: np.roll(stored(n), 1, axis=0), todo[:1])
+    assert off["control_ok"] is False
+
+
+def test_sentence_plan_tests_models_no_study_here_has_read():
+    import extract_sentences as xs
+    import run_sentence as rs
+    fresh = [f[0] for f in xs.FRESH]
+    read = {m[0] for m in xs.xo.models()}
+    assert len(fresh) == 6 and not set(fresh) & read and len({rs.FAMILY[m] for m in fresh}) == 6
+    assert not {f[1] for f in xs.FRESH} & {m[1] for m in xs.xo.models()} and all(len(f[2]) == 40 for f in xs.FRESH)
+    after = {f"RESULT_telepathy_v1_{s}_2026_12_25.md" for s in ("sentence", "vocab", "signals", "swap")}   # run on or after its files
+    for p in TV1.glob("RESULT_*.md"):
+        if p.name not in after:
+            text = p.read_text(encoding="utf-8")
+            assert not [m for m in fresh if m in text], p.name
+
+
+def test_sentence_spelling_control_knows_letters_and_nothing_else():
+    import run_sentence as rs
+    import sentence_set as ss
+    shared, vocab = rs.spelled()
+    assert shared.shape[0] == 192 and vocab.shape[0] == 288 and np.allclose((vocab ** 2).sum(1), 1)
+    w = [ss.words()[i] for i in ss.vocabulary()]
+    G = vocab @ vocab.T - 2 * np.eye(len(w))
+    near = [w[int(j)] for j in G.argmax(1)]
+    assert np.mean([len(set(a.lower()) & set(b.lower())) >= 2 for a, b in zip(w, near)]) > 0.9
+
+
+# ---- a whole vocabulary -----------------------------------------------------------------------------------------------
+
+def test_vocab_set_is_every_word_on_record_and_nothing_picked():
+    import vocab_set as vs
+    wl = vs.words()
+    pool = json.loads((ROOT / "papers/disjoint-worlds/concept_pool.json").read_text(encoding="utf-8"))["eligible"]["words"]
+    assert len(wl) == 5463 and len({w.lower() for w in wl}) == 5463 and set(pool) <= {w.lower() for w in wl}
+    assert len(vs.anchors()) == 288 and len(vs.others()) == 5175 and not set(vs.anchors()) & set(vs.others())
+    g = vs.groups()
+    assert sorted(np.concatenate(list(g.values())).tolist()) == list(range(5175)) and len(g["hand_written"]) == 288
+    assert len(set(vs.short())) == 64 and vs.N_SHORT * vs.BITS == 8 * 32
+
+
+def _vocab_pair(n=700, d=40, noise=0.3, seed=3):
+    """Two made-up models' distances to the 288 anchors, the second seen through a turn."""
+    import extract_vocab as xv
+    r = np.random.default_rng(seed)
+    Z = r.standard_normal((576 + n, d))
+    turn = np.linalg.qr(r.standard_normal((d, d)))[0]
+    return [xv.unpack(xv.pack(xv.near((Z + noise * r.standard_normal(Z.shape)) @ q))) for q in (np.eye(d), turn)]
+
+
+def test_vocab_receiver_names_words_from_distances_and_needs_its_dictionary():
+    import telepathy_vocab as tv
+    import vocab_set as vs
+    a, b = _vocab_pair()
+    A, O = vs.anchors(), np.setdiff1d(np.arange(len(a)), vs.anchors())
+    order = np.random.default_rng(1).permutation(288)                       # the sender keeps its anchors in its own order
+    G, W = b[A][:, order][order], b[O][:, order]
+    m = tv.learn(a[A][:, order][order], tv.products(G), tv.products(W))
+    k = tv.ranks(tv.scores(m, a[O][:, order]))
+    assert (k == 0).mean() > 0.95
+    wrong = tv.learn(a[A], tv.products(G), tv.products(W))                  # the same tables, matched wrongly
+    assert (tv.ranks(tv.scores(wrong, a[O])) == 0).mean() < 0.02
+    # a message on a 16-step grid takes 16 values, and still says a good deal
+    q = tv.short(m["table"], a[O][:, order], 4)
+    assert len(np.unique(q)) == 16 and (tv.ranks(tv.scores(m, q)) == 0).mean() > 0.5
+
+
+def test_vocab_list_curve_is_the_share_right_on_shorter_lists():
+    import run_vocab as rv
+    r = np.random.default_rng(0)
+    rank = r.integers(0, 12, size=400) * (r.random(400) < 0.6)
+    got = rv.list_curve(rank, 400, (50, 1000))
+    beat = [[(r.permutation(399)[:49] >= k).all() for _ in range(40)] for k in rank]
+    assert list(got) == ["50"] and abs(got["50"] - np.mean(beat)) < 0.02
+
+
+def test_vocab_extraction_groups_by_length_and_keeps_only_distances(tmp_path):
+    import extract_pairs_own as xo
+    import extract_reps_clean as ext
+    import extract_vocab as xv
+    import own_pairs as op
+    import vocab_set as vs
+    wl = vs.words()[:640]
+    readers, broken, sizes = {"old": _made_up_reader(1), "new": _made_up_reader(2)}, {"new"}, []
+
+    def opener(repo, revision, dtype):
+        if repo in broken:
+            raise OSError("not in the cache")
+        enc, read = readers[repo]
+
+        def many(batch):
+            assert len({len(x) for x in batch}) == 1                         # nothing is padded
+            sizes.append(len(batch))
+            return np.stack([read(x)[-1] for x in batch])
+        return enc, many, {"repo": repo, "revision": revision, "layer": 7, "n_layers": 12, "dtype": dtype}, lambda: None
+
+    def word(name, w):
+        enc, read = readers[name]
+        return np.mean([xo._unit(read(enc(t.format(w=w)))[-1]) for t in ext.TEMPLATES[1:]], 0)
+    todo = [("old", "old", "r1", "float16", 7), ("new", "new", "r2", "float32", None)]
+    stored = lambda n: np.stack([word(n, wl[i]) for i in op.SINGLES])        # noqa: E731
+    m = xv.run(tmp_path, opener, stored, todo, wl)
+    assert list(m["failed"]) == ["new"] and list(m["models"]) == ["old"] and max(sizes) == xv.BATCH
+    broken.clear()
+    m = xv.run(tmp_path, opener, stored, todo, wl)
+    assert not m["failed"] and m["models"]["new"]["fresh"] is True and "against_stored_words" not in m["models"]["new"]
+    assert m["models"]["old"]["against_stored_words"]["ok"] and m["models"]["new"]["together_against_alone"]["ok"]
+    X = np.stack([word("new", w) for w in wl])
+    with np.load(tmp_path / "vocab_new.npz") as z:
+        assert list(z.files) == ["near"] and z["near"].shape == (640, 288)
+        D = xv.unpack(z["near"])
+    A = vs.anchors()
+    U = xv.unit(X - X[A].mean(0))
+    assert np.abs(D ** 2 - ((U[:, None, :] - U[A][None]) ** 2).sum(-1)).max() < 2e-4
+    bad = xv.run(tmp_path / "c", opener, lambda n: np.roll(stored(n), 1, axis=0), todo[:1], wl)
+    assert bad["models"]["old"]["against_stored_words"]["ok"] is False
+
+
+# ---- the kit for an outside rerun -------------------------------------------------------------------------------------
+
+def test_rerun_kit_tells_a_match_from_a_change():
+    import copy
+    import rerun
+    old = json.loads((TV1 / "receipt_own.json").read_text(encoding="utf-8"))
+    same = rerun.compare(old, copy.deepcopy(old))
+    assert same["matches"] and same["n_missing"] == 0 and same["largest_difference"] == 0.0 and same["n_numbers"] > 1000
+    small = copy.deepcopy(old)
+    small["result"]["held_out"]["n_rows"] += 1
+    c = rerun.compare(old, small)
+    assert c["matches"] and c["largest_difference"] == 1.0 and c["largest_at"] == "result.held_out.n_rows"
+    for change in ({"verdict": "OTHER"}, {"gates": {**old["gates"], "G_ctrl": False}}, {"result": {}}):
+        assert not rerun.compare(old, {**old, **change})["matches"]
+
+
+def test_rerun_kit_knows_every_study_and_its_locked_files():
+    import rerun
+    for name, (runner, receipt) in rerun.STUDIES.items():
+        assert (TV1 / runner).exists(), name
+        if (TV1 / receipt).exists():
+            assert rerun.changed(json.loads((TV1 / receipt).read_text(encoding="utf-8"))) == [], name
+    assert set(rerun.SETS["main"]) < set(rerun.SETS["all"]) == set(rerun.STUDIES)
+
+
+# ---- signals of their own ---------------------------------------------------------------------------------------------
+
+def _signal_players(n=240, d=50, seed=2):
+    import telepathy_signals as sg
+    r = np.random.default_rng(seed)
+    Z = r.standard_normal((n, d)) * np.linspace(2.0, 0.3, d)
+    game, new = np.arange(180), np.arange(180, n)
+    F = [sg.features(Z @ np.linalg.qr(r.standard_normal((d, d)))[0] + 0.1 * r.standard_normal((n, d)), game)
+         for _ in range(3)]
+    return F, game, new
+
+
+def test_signals_two_players_name_new_words_and_rote_does_not():
+    import telepathy_signals as sg
+    (A, B, C), game, new = _signal_players()
+    S, H, first, last = sg.play(A, B, game, 16, 16, [1], rounds=500)
+    s, I = sg.say(S, A, 16), np.arange(len(new))
+    assert first < last and last > 0.9 and s.shape == (240, 16) and s.max() < 16
+    assert (sg.name(H, s[new], B[new]) == I).mean() > 0.6                    # chance 1 in 60
+    assert (sg.taught(C[game], s[game], C[new], s[new], 16) == I).mean() > 0.6
+    noisy = sg.disturb(s[new], 16, 0.5, np.random.default_rng(0))
+    assert 0.35 < (noisy != s[new]).mean() < 0.6 and np.array_equal(sg.disturb(s, 16, 0.0, np.random.default_rng(0)), s)
+    # a sender whose states belong to other words learns the played ones a little, by rote, and no new one
+    A2 = A[np.random.default_rng(3).permutation(len(A))]
+    S, H, _, last = sg.play(A2, B, game, 16, 16, [1], rounds=500)
+    assert (sg.name(H, sg.say(S, A2, 16)[new], B[new]) == I).mean() < 0.12
+    # the same seed gives the same game
+    again = [sg.play(A, B, game, 4, 8, [7], rounds=20) for _ in range(2)]
+    assert np.array_equal(again[0][0], again[1][0]) and again[0][3] == again[1][3]
+
+
+def test_signals_cold_reading_gets_strings_and_a_set_of_words_and_no_order():
+    import telepathy_signals as sg
+    r = np.random.default_rng(5)
+    kinds = r.standard_normal((8, 30)) * 2.0
+    X = kinds[np.arange(96) // 12] + r.standard_normal((96, 30))             # kinds, as in the word sets
+    strings = ((X @ r.standard_normal((30, 256))) > 0).astype(int)           # a code: which side of 256 lines
+    order = r.permutation(96)
+    pi, q = sg.cold((X @ np.linalg.qr(r.standard_normal((30, 30)))[0])[order], strings, [1], tries=2)
+    assert (order[pi] == np.arange(96)).mean() > 0.9 and q > 0.8
+
+
+def test_signals_words_of_the_game_and_new_words_do_not_meet():
+    import run_signals as rg
+    game, new = rg.split()
+    assert len(game) == 480 and len(new) == 192 and not set(game) & set(new) and set(game) | set(new) == set(range(672))
+    names = [f[0] for f in rg.xs.FRESH] + list(rg.rb.HELD)
+    group = {m: "fresh" if i < 6 else "set_aside" for i, m in enumerate(names)}
+    J = rg.jobs(names, group)
+    true = [j for j in J if not j[4]]
+    assert sum(group[j[0]] == "fresh" for j in true) == 30 and len(true) == 58 and len(J) == 64
+    assert all(len({rg.FAMILY[m] for m in j[:3]}) == 3 and len({group[m] for m in j[:3]}) == 1 for j in J)
+    assert len({j[3] for j in true}) == 58 and {j[0] for j in J if j[4]} == set(names[:6])
+
+
+def test_plans_not_run_yet_can_score_what_their_runners_write():
+    """Each runner's zero receipt (inputs that fail the control) and one with every gate at its bar, through the plan."""
+    import re as _re
+    from styxx.prereg_ci import rescore
+    for plan in (PREREG_SENTENCE, PREREG_VOCAB, PREREG_SIGNALS, PREREG_SWAP, PREREG_SCENES):
+        text = plan.read_text(encoding="utf-8")
+        table = json.loads(_re.search(r"```gates\n(.*?)\n```", text, _re.S).group(1))
+        res = {}
+        for g in table["gates"].values():
+            at, *path, last = [res, *g["metric"].split(".")[1:]]
+            for k in path:
+                at = at.setdefault(k, {})
+            at[last] = g["value"]
+        got = rescore(text, {"smoke": False, "result": res})
+        assert got["code"] is None and all(got["gates"].values()) and got["verdict"] == table["outcomes"][1]["verdict"]
+        runner = _re.search(r"run_[a-z]+", text).group(0)
+        src = (TV1 / f"{runner}.py").read_text(encoding="utf-8")
+        zero = eval(_re.search(r"zero = (\{.*\})\n", src).group(1))             # the runner's own literal
+        for g in table["gates"].values():
+            path = g["metric"].split(".")[2:]
+            if g["metric"].startswith("result.fresh."):
+                at = zero
+                for k in path:
+                    at = at[k]
+                assert at == 0.0
+
+
+# ---- words first, then sentences --------------------------------------------------------------------------------------
+
+def _small_world(seed=3, n_anchor=24, n_words=40, d=12, n=120):
+    """A made-up sender whose tellings are a linear mix of the noun named first, the one named last, verb and voice."""
+    r = np.random.default_rng(seed)
+    U = r.standard_normal((n_anchor + n_words, d))
+    U /= np.linalg.norm(U, axis=1, keepdims=True)
+    A, B, V, O = r.standard_normal((d, 20)), r.standard_normal((d, 20)), r.standard_normal((3, 20)), r.standard_normal((2, 20))
+
+    def tell(lo, hi, m):
+        t = np.stack([r.integers(lo, hi, m), r.integers(lo, hi, m), r.integers(3, size=m), r.integers(2, size=m)], 1)
+        t[:, 1] = np.where(t[:, 0] == t[:, 1], lo + (t[:, 1] - lo + 1) % (hi - lo), t[:, 1])
+        f, l = np.where(t[:, 3] == 0, t[:, 0], t[:, 1]), np.where(t[:, 3] == 0, t[:, 1], t[:, 0])
+        return t, 4 * U[f] @ A + 4 * U[l] @ B + V[t[:, 2]] + O[t[:, 3]] + 0.05 * r.standard_normal((m, 20))
+    s, Y = tell(0, n_anchor, n)
+    t, z = tell(n_anchor, n_anchor + n_words, 30)
+    t[:, :2] -= n_anchor
+    return U[:n_anchor], U[n_anchor:], s, Y, t, z
+
+
+def test_swap_receiver_is_the_sentence_receiver_of_the_form_kept_and_reads_a_made_up_sender():
+    import telepathy_sentence as ts
+    import telepathy_swap as sw
+    own, words, s, Y, t, z = _small_world()
+    m = sw.learn(Y, own @ own.T, words @ own.T, s, 3)
+    old = ts.learn(Y, own, s, "order", 3)
+    assert abs(m["explained_left_out"] - old["explained_left_out"]) < 1e-9
+    assert np.allclose(m["first"], words @ old["slot"]["who", 0], atol=1e-4)
+    assert np.allclose(m["last"], words @ old["slot"]["whom", 0], atol=1e-4) and np.allclose(m["rest"], old["rest"], atol=1e-4)
+    got = sw.read([m], [z])
+    assert (got == ts.read([old], [z], words)).all() and (got == t).all(1).mean() > 0.6
+    per = np.random.default_rng(1).permutation(len(words))              # the same list in another order, put back
+    m2 = sw.learn(Y, own @ own.T, words[per] @ own.T, s, 3)
+    assert (sw.read([m, m2], [z, z], [np.arange(len(words)), np.argsort(per)]) == got).all()
+
+
+def test_swap_runner_uses_the_two_studies_words_and_sentences_unchanged():
+    import run_swap as rw
+    import sentence_set as ss
+    import vocab_set as vs
+    wl, o, t = vs.words(), vs.others(), rw.test_tellings()
+    ev = ss.tellings(ss.events()[1])
+    assert len(o) == 5175 and (vs.anchors()[:192] == ss.shared_nouns()).all()
+    assert [[wl[o[a]], wl[o[b]]] for a, b in t[:, :2]] == [[ss.words()[a], ss.words()[b]] for a, b in ev[:, :2]]
+    assert (t[:, 2:] == ev[:, 2:]).all() and not set(ss.shared_nouns()) & set(o[t[:, :2]].ravel())
+    lab = np.random.default_rng(0).permutation(5175)
+    assert rw.marks(rw.said(np.column_stack([np.argsort(lab)[t[:, :2]], t[:, 2:]]), lab), t)["whole"] == 1.0
+
+
+# ---- the runs of 2026-12-25 -------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("name, plan", [("sentence", PREREG_SENTENCE), ("vocab", PREREG_VOCAB),
+                                        ("signals", PREREG_SIGNALS), ("swap", PREREG_SWAP)])
+def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(name, plan):
+    from styxx.prereg_ci import rescore
+    rec = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
+    sc = rescore(plan.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None and (sc["verdict"], sc["gates"]) == (rec["verdict"], rec["gates"])
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(plan) and rec["result"]["control"]["ok"] == 1
+    for f, h in rec["arrays_sha256"].items():
+        assert hashlib.sha256((TV1 / f).read_bytes()).hexdigest() == h, f
+    text = (TV1 / f"RESULT_telepathy_v1_{name}_2026_12_25.md").read_text(encoding="utf-8")
+    assert f"## verdict: `{rec['verdict']}`" in text and "Outside reruns: 0" in text
+
+
+def test_sentence_write_up_says_it_missed_and_by_how_much():
+    r = json.loads((TV1 / "receipt_sentence.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / "checks_after_sentence.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_sentence_2026_12_25.md").read_text(encoding="utf-8")
+    assert [g for g, ok in r["gates"].items() if not ok] == ["G_both", "G_every"]
+    r = r["result"]
+    for x in (r["home"]["fresh"]["both"], r["fresh"]["both"], r["fresh"]["passive_right_way"], r["fresh"]["both_min"],
+              r["chorus"]["fresh"]["both"], r["chorus"]["fresh"]["both_min"], r["held_out"]["both"], r["one_pass"]["fresh"]["both"],
+              r["one_voice_learned"]["fresh"]["active"]["right_way"], r["one_voice_learned"]["fresh"]["passive"]["right_way"],
+              r["dictionary_right"]["fresh"], c["with_the_true_dictionary"]["both"],
+              c["find_both_nouns_and_guess_the_roles"]):
+        assert f"{x:.3f}" in text, x
+    assert "The bar was 0.25" in text and "A near miss is a\nmiss" in text and "places, not roles" in text
+    assert abs(c["recount"]["both"] - r["fresh"]["both"]) < 1e-4 and r["form_kept_on_practice_models"] == "order"
+
+
+def test_vocab_write_up_states_the_receipts_figures_and_what_it_is_not():
+    r = json.loads((TV1 / "receipt_vocab.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / "checks_after_vocab.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_vocab_2026_12_25.md").read_text(encoding="utf-8")
+    assert all(r["gates"].values())
+    r = r["result"]
+    for x in (r["fresh"]["top1"], r["fresh"]["top1_min"], r["fresh"]["top10"], r["short"]["fresh"]["top1"], r["above_spelling"],
+              r["chorus"]["fresh"]["top1"], r["spelling"]["fresh"]["top1"], r["true_dictionary"]["fresh"]["top1"],
+              r["set_aside"]["top1"], *r["list_curve"]["fresh"].values(), *r["fewer_anchors"]["fresh"].values()):
+        assert f"{x:.3f}" in text, x
+    assert "**an open vocabulary.**" in text and abs(c["recount"]["all"] - r["fresh"]["top1"]) < 1e-4
+
+
+def test_signals_write_up_states_the_receipts_figures_and_what_learned():
+    r = json.loads((TV1 / "receipt_signals.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_signals_2026_12_25.md").read_text(encoding="utf-8")
+    assert all(r["gates"].values())
+    f = r["result"]["fresh"]
+    for x in (f["new"], f["new_min"], f["short"]["new"], f["cold"], f["game_first"], f["game_last"], f["cold_letters"],
+              f["taught_letters"], f["cold_then_the_rest"], *f["noise"].values(), *f["lost"].values(), *f["taught"].values(),
+              r["result"]["scrambled_sender"]["new"], r["result"]["scrambled_sender"]["cold"]):
+        assert f"{x:.3f}" in text, x
+    rows = [x for x in r["result"]["rows"] if x["group"] == "fresh" and not x["scrambled"]]
+    assert sum(x["cold"] >= 0.5 for x in rows) == 19 and "In 19 it gets at least half" in text
+    assert "Not the language models" in text and "The listener knew the set" in text
+
+
+def test_swap_write_up_states_the_receipts_figures_the_miss_and_the_second_look():
+    r = json.loads((TV1 / "receipt_swap.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / "checks_after_swap.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_swap_2026_12_25.md").read_text(encoding="utf-8")
+    assert [g for g, ok in r["gates"].items() if not ok] == ["G_every"]
+    r = r["result"]
+    for x in (r["fresh"]["whole"], r["fresh"]["whole_min"], r["above_no_swap"], r["above_spelling"],
+              r["one_pass"]["fresh"]["whole"], r["chorus"]["fresh"]["whole"], r["chorus"]["fresh"]["whole_min"],
+              r["without_the_swap"]["fresh"]["whole"], r["own_names"]["fresh"]["whole"], r["noun_names_right"]["fresh"],
+              r["true_dictionary"]["fresh"]["whole"], r["spelling"]["fresh"]["whole"], r["set_aside"]["whole"],
+              c["missed_for_another_of_the_96"]):
+        assert f"{x:.3f}" in text, x
+    assert abs(c["recount"] - r["fresh"]["whole"]) < 1e-4 and c["largest_gap_in_one_pair"] == 0
+    assert "This is a second look at messages that missed" in text and "What it brings is the names" in text
+    low = sorted((p["mean"]["whole"], x["a"]) for x in r["rows"] if x["group"] == "fresh" for p in x["pairs"])[:5]
+    assert {a for _, a in low} == {"Qwen3-0.6B"}
+
+
+# ---- new sentences and scenes -----------------------------------------------------------------------------------------
+
+def test_scene_set_uses_nouns_no_sentence_here_has_used_and_every_slot_alike():
+    import scene_set as sc
+    import vocab_set as vs
+    assert len(sc.NOUNS) == len(set(sc.NOUNS)) == 96 and sc.noun_positions().min() >= 672
+    assert [vs.words()[i] for i in sc.noun_positions()] == sc.NOUNS
+    s, t = sc.scenes()
+    assert s.shape == (3072, 5) and t.shape == (192, 5) and sc.events().shape == (192, 3)
+    for rows, n, each in ((s[:, :3], 192, 16), (t[:, :3], 96, 2), (sc.events()[:, :2], 96, 2)):
+        assert all(len(set(x)) == rows.shape[1] for x in rows.tolist())
+        assert all((np.bincount(rows[:, j], minlength=n) == each).all() for j in range(rows.shape[1]))
+    assert (np.bincount(s[:, 3]) == 192).all() and (np.bincount(s[:, 4]) == 768).all()
+    assert sc.scene_text("painter", "pushed", "bottle", "temple", 1) == \
+        "they said the painter pushed the bottle near the temple today"
+
+
+def test_scene_extraction_reads_the_plans_sentences_and_goes_on_after_a_failure(tmp_path, monkeypatch):
+    import extract_scenes as xc
+    import extract_sentences as xs
+    import own_pairs as op
+    import scene_set as sc
+    import sentence_set as ss
+    seen, ids = [], {}
+    vec = np.random.default_rng(0).standard_normal((4000, 16))
+
+    def opener(repo, revision):
+        if repo == "broken":
+            raise RuntimeError("cannot open")
+
+        def encode(text):
+            seen.append(text)
+            return [ids.setdefault(w, len(ids)) for w in text.split()]
+
+        def read(x):                                    # a state that depends on every word and where it stands
+            return np.cumsum(vec[x] * (1 + np.arange(len(x)))[:, None], 0)
+        return encode, read, {"repo": repo, "revision": revision, "layer": 3, "n_layers": 5}, lambda: None
+    encode, read, _, _ = opener("a", "r")
+    wl = ss.words()
+    old = np.stack([xs.read_telling(encode, read, wl, t).mean(0) for t in ss.tellings(ss.events()[0])[xc.CHECKED]])
+    seen.clear()
+    meta = xc.run(tmp_path, opener, lambda name: old, [("a", "a", "r", 3), ("b", "broken", "r", 3)], accept_missing=True)
+    assert meta["control_ok"] and list(meta["models"]) == ["a"] and "cannot open" in meta["failed"]["b"]
+    assert len(seen) == 5472 and all(x.endswith(" today") for x in seen)
+    assert seen[96] == "the {} {} the {} today".format(*(sc.NOUNS[i] for i in sc.events()[0][:1]),
+                                                       ss.VERBS[sc.events()[0][2]], sc.NOUNS[sc.events()[0][1]])
+    with np.load(tmp_path / "scene_shared.npz") as z, np.load(tmp_path / "scene_test.npz") as t:
+        S = op.unpack(*(z[f"a|{k}"] for k in ("q", "lo", "step")))
+        assert S.shape == (3072, 16)
+        assert {k: t[f"{k}|a|q"].shape for k in ("new", "new_one", "scene", "scene_one")} == \
+            {"new": (384, 16), "new_one": (384, 16), "scene": (192, 16), "scene_one": (192, 16)}
+        a, b, c, v, o = sc.scenes()[0][7]
+        own = [wl[i] for i in ss.shared_nouns()]
+        want = xc.last(encode, read, sc.scene_text(own[a], ss.VERBS[v], own[b], own[c], o))
+        assert (want @ S[7]) / np.linalg.norm(S[7]) > 0.999
+    n = len(seen)
+    meta = xc.run(tmp_path, opener, lambda name: old, [("a", "a", "r", 3), ("b", "b", "r", 3)])
+    assert meta["written"] and list(meta["models"]) == ["a", "b"] and len(seen) == n + 5472
+    bad = xc.run(tmp_path / "x", opener, lambda name: old[::-1], [("a", "a", "r", 3)])
+    assert not bad["control_ok"]
+    assert [m[0] for m in xc.models()] == [f[0] for f in xs.FRESH] + list(xc.xv.SET_ASIDE)
+
+
+def test_scene_receiver_finds_the_best_three_of_a_short_list():
+    import scene_set as sc
+    import telepathy_scene as tc
+    r = np.random.default_rng(3)
+    U = r.standard_normal((192 + 24, 20))
+    U /= np.linalg.norm(U, axis=1, keepdims=True)
+    A, V, O = r.standard_normal((3, 20, 60)), 0.5 * r.standard_normal((16, 60)), 0.3 * r.standard_normal((4, 60))
+    s = sc.scenes()[0]
+    Y = 2 * sum(U[s[:, j]] @ A[j] for j in range(3)) + V[s[:, 3]] + O[s[:, 4]] + 0.5 * r.standard_normal((len(s), 60))
+    t = np.array([[*r.permutation(24)[:3], r.integers(16), 0] for _ in range(12)])
+    z = 2 * sum(U[192 + t[:, j]] @ A[j] for j in range(3)) + V[t[:, 3]] + O.mean(0) + 1.5 * r.standard_normal((12, 60))
+    m = tc.learn(Y, U[:192] @ U[:192].T, U[192:] @ U[:192].T, s, 16)
+    got, q = tc.read([m], [z]), (z - m["mean"]) @ m["L"] - m["opening"].mean(0)
+    P = m["parts"]
+    for i in range(12):
+        best = (np.inf, None)
+        for v in range(16):
+            x = q[i] - m["verb"][v]
+            T = ((x - P[0][:, None, None] - P[1][None, :, None] - P[2][None, None]) ** 2).sum(-1)
+            for k in range(24):
+                T[k, k, :] = T[k, :, k] = T[:, k, k] = np.inf
+            k = np.unravel_index(int(T.argmin()), T.shape)
+            best = min(best, (float(T[k]), (*map(int, k), v)))
+        assert tuple(got[i]) == best[1]
+    assert tc.marks(got, t[:, :4])["two_or_more"] > 0.5
+

@@ -1,0 +1,92 @@
+{
+ "games_again": {
+  "new": 0.6866,
+  "cold": 0.5625,
+  "agreement": 0.6178,
+  "agreement_with_the_wrong_words": 0.5715
+ },
+ "games_again_min": {
+  "new": 0.599,
+  "cold": 0.2083
+ },
+ "sealed": {
+  "new": 0.6852,
+  "cold": 0.6174
+ },
+ "agreement_a_listener_sees": {
+  "cold_reading_at_least_half_right": [
+   44,
+   0.586,
+   0.7818
+  ],
+  "under_half": [
+   14,
+   0.5404,
+   0.6391
+  ],
+  "scrambled_sender": [
+   0.5677,
+   0.5723,
+   0.5814,
+   0.6102,
+   0.6257,
+   0.6493
+  ]
+ },
+ "rows": [
+  {
+   "a": "gpt2-medium",
+   "b": "Qwen3-0.6B",
+   "c": "mamba-1.4b",
+   "new": 0.65625,
+   "cold": 0.8541666666666666,
+   "agreement": 0.6492129909890606,
+   "agreement_with_the_wrong_words": 0.5793812300832895
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "bloom-560m",
+   "c": "gpt2-medium",
+   "new": 0.671875,
+   "cold": 0.5,
+   "agreement": 0.6483551241996667,
+   "agreement_with_the_wrong_words": 0.6021136976652772
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "gemma-3-1b",
+   "c": "pythia-1.4b",
+   "new": 0.5989583333333334,
+   "cold": 0.7604166666666666,
+   "agreement": 0.6133655159429531,
+   "agreement_with_the_wrong_words": 0.548261044836351
+  },
+  {
+   "a": "bloom-560m",
+   "b": "mamba-1.4b",
+   "c": "Qwen3-0.6B",
+   "new": 0.6770833333333334,
+   "cold": 0.2708333333333333,
+   "agreement": 0.5794503664302793,
+   "agreement_with_the_wrong_words": 0.5506446770096265
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "gpt2-medium",
+   "c": "bloom-560m",
+   "new": 0.671875,
+   "cold": 0.20833333333333334,
+   "agreement": 0.5985456409509384,
+   "agreement_with_the_wrong_words": 0.5826167494748205
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "pythia-1.4b",
+   "c": "gemma-3-1b",
+   "new": 0.84375,
+   "cold": 0.78125,
+   "agreement": 0.6181570276776301,
+   "agreement_with_the_wrong_words": 0.5657086748020709
+  }
+ ]
+}

@@ -1,0 +1,291 @@
+{
+ "n_pairs": 30,
+ "recount": 0.506771,
+ "recount_min": 0.2161,
+ "sealed": 0.50678,
+ "sealed_min": 0.2161,
+ "own_names_recount": 0.585938,
+ "largest_gap_in_one_pair": 0.0,
+ "nouns_missed": 6457,
+ "of": 23040,
+ "missed_for_another_of_the_96": 0.4737,
+ "commonest_sent_said_times": [
+  [
+   "ghost",
+   "ghosts",
+   55
+  ],
+  [
+   "pistol",
+   "rifle",
+   45
+  ],
+  [
+   "cashier",
+   "clerk",
+   34
+  ],
+  [
+   "carpenter",
+   "electrician",
+   32
+  ],
+  [
+   "bracelet",
+   "necklace",
+   30
+  ],
+  [
+   "cleaner",
+   "janitor",
+   30
+  ],
+  [
+   "fairy",
+   "witch",
+   30
+  ],
+  [
+   "giant",
+   "dwarf",
+   30
+  ],
+  [
+   "bangle",
+   "earring",
+   29
+  ],
+  [
+   "barber",
+   "carpenter",
+   28
+  ],
+  [
+   "carpenter",
+   "gardener",
+   28
+  ],
+  [
+   "kangaroo",
+   "hippo",
+   27
+  ],
+  [
+   "duke",
+   "prince",
+   26
+  ],
+  [
+   "walrus",
+   "hippo",
+   26
+  ],
+  [
+   "giant",
+   "monster",
+   25
+  ],
+  [
+   "anklet",
+   "bracelet",
+   24
+  ],
+  [
+   "bangle",
+   "brooch",
+   24
+  ],
+  [
+   "koala",
+   "hippo",
+   24
+  ],
+  [
+   "bishop",
+   "priest",
+   23
+  ],
+  [
+   "pistol",
+   "sword",
+   23
+  ],
+  [
+   "basket",
+   "bowl",
+   22
+  ],
+  [
+   "bracelet",
+   "anklet",
+   22
+  ],
+  [
+   "walrus",
+   "moose",
+   22
+  ],
+  [
+   "bangle",
+   "locket",
+   21
+  ],
+  [
+   "bracelet",
+   "brooch",
+   21
+  ]
+ ],
+ "rows": [
+  {
+   "a": "gpt2-medium",
+   "b": "pythia-1.4b",
+   "whole": 0.6354166666666666
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "Qwen3-0.6B",
+   "whole": 0.5442708333333334
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "bloom-560m",
+   "whole": 0.6119791666666666
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "gemma-3-1b",
+   "whole": 0.6276041666666666
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "mamba-1.4b",
+   "whole": 0.5651041666666666
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "gpt2-medium",
+   "whole": 0.7473958333333334
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "Qwen3-0.6B",
+   "whole": 0.7317708333333334
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "bloom-560m",
+   "whole": 0.6927083333333334
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "gemma-3-1b",
+   "whole": 0.71875
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "mamba-1.4b",
+   "whole": 0.8098958333333334
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "gpt2-medium",
+   "whole": 0.2838541666666667
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "pythia-1.4b",
+   "whole": 0.2942708333333333
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "bloom-560m",
+   "whole": 0.21614583333333334
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "gemma-3-1b",
+   "whole": 0.2890625
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "mamba-1.4b",
+   "whole": 0.3177083333333333
+  },
+  {
+   "a": "bloom-560m",
+   "b": "gpt2-medium",
+   "whole": 0.4973958333333333
+  },
+  {
+   "a": "bloom-560m",
+   "b": "pythia-1.4b",
+   "whole": 0.6223958333333334
+  },
+  {
+   "a": "bloom-560m",
+   "b": "Qwen3-0.6B",
+   "whole": 0.4375
+  },
+  {
+   "a": "bloom-560m",
+   "b": "gemma-3-1b",
+   "whole": 0.5416666666666666
+  },
+  {
+   "a": "bloom-560m",
+   "b": "mamba-1.4b",
+   "whole": 0.4947916666666667
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "gpt2-medium",
+   "whole": 0.3854166666666667
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "pythia-1.4b",
+   "whole": 0.4583333333333333
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "Qwen3-0.6B",
+   "whole": 0.3671875
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "bloom-560m",
+   "whole": 0.4088541666666667
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "mamba-1.4b",
+   "whole": 0.4375
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "gpt2-medium",
+   "whole": 0.5052083333333334
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "pythia-1.4b",
+   "whole": 0.5416666666666666
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "Qwen3-0.6B",
+   "whole": 0.484375
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "bloom-560m",
+   "whole": 0.4244791666666667
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "gemma-3-1b",
+   "whole": 0.5104166666666666
+  }
+ ]
+}

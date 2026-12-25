@@ -1,0 +1,628 @@
+{
+ "form": "order",
+ "n_pairs": 30,
+ "recount": {
+  "both": 0.237066,
+  "verb": 1.0,
+  "both_nouns_either_way": 0.238194,
+  "passive_right_way": 0.995685
+ },
+ "recount_both_min": 0.0547,
+ "sealed": {
+  "both": 0.237067,
+  "both_min": 0.0547,
+  "verb": 1.0,
+  "passive_right_way": 0.995683
+ },
+ "largest_gap_in_one_pair": {
+  "both": 0.0,
+  "verb": 0.0
+ },
+ "find_both_nouns_and_guess_the_roles": 0.119097,
+ "with_the_true_dictionary": {
+  "both": 0.353993,
+  "both_min": 0.1589
+ },
+ "rows": [
+  {
+   "a": "gpt2-medium",
+   "b": "pythia-1.4b",
+   "true_dictionary": false,
+   "dictionary_right": 0.828125,
+   "both": 0.4869791666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.4869791666666667,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "Qwen3-0.6B",
+   "true_dictionary": false,
+   "dictionary_right": 0.7604166666666666,
+   "both": 0.14322916666666666,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.14583333333333334,
+   "passive_right_way": 0.9642857142857143
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "bloom-560m",
+   "true_dictionary": false,
+   "dictionary_right": 0.7760416666666666,
+   "both": 0.18229166666666666,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.18229166666666666,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "gemma-3-1b",
+   "true_dictionary": false,
+   "dictionary_right": 0.734375,
+   "both": 0.22135416666666666,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.22395833333333334,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "mamba-1.4b",
+   "true_dictionary": false,
+   "dictionary_right": 0.8489583333333334,
+   "both": 0.2864583333333333,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.2890625,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "gpt2-medium",
+   "true_dictionary": false,
+   "dictionary_right": 0.84375,
+   "both": 0.4401041666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.4401041666666667,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "Qwen3-0.6B",
+   "true_dictionary": false,
+   "dictionary_right": 0.796875,
+   "both": 0.23697916666666666,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.23958333333333334,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "bloom-560m",
+   "true_dictionary": false,
+   "dictionary_right": 0.7083333333333334,
+   "both": 0.2421875,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.2421875,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "gemma-3-1b",
+   "true_dictionary": false,
+   "dictionary_right": 0.9427083333333334,
+   "both": 0.4505208333333333,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.4505208333333333,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "mamba-1.4b",
+   "true_dictionary": false,
+   "dictionary_right": 0.9635416666666666,
+   "both": 0.6041666666666666,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.6067708333333334,
+   "passive_right_way": 0.992
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "gpt2-medium",
+   "true_dictionary": false,
+   "dictionary_right": 0.7135416666666666,
+   "both": 0.1796875,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.1796875,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "pythia-1.4b",
+   "true_dictionary": false,
+   "dictionary_right": 0.5625,
+   "both": 0.11197916666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.11197916666666667,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "bloom-560m",
+   "true_dictionary": false,
+   "dictionary_right": 0.6197916666666666,
+   "both": 0.08854166666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.08854166666666667,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "gemma-3-1b",
+   "true_dictionary": false,
+   "dictionary_right": 0.7447916666666666,
+   "both": 0.10677083333333333,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.109375,
+   "passive_right_way": 0.9565217391304348
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "mamba-1.4b",
+   "true_dictionary": false,
+   "dictionary_right": 0.6354166666666666,
+   "both": 0.14322916666666666,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.14583333333333334,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "bloom-560m",
+   "b": "gpt2-medium",
+   "true_dictionary": false,
+   "dictionary_right": 0.6927083333333334,
+   "both": 0.2604166666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.2604166666666667,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "bloom-560m",
+   "b": "pythia-1.4b",
+   "true_dictionary": false,
+   "dictionary_right": 0.828125,
+   "both": 0.3776041666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.3776041666666667,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "bloom-560m",
+   "b": "Qwen3-0.6B",
+   "true_dictionary": false,
+   "dictionary_right": 0.6510416666666666,
+   "both": 0.09635416666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.09635416666666667,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "bloom-560m",
+   "b": "gemma-3-1b",
+   "true_dictionary": false,
+   "dictionary_right": 0.6145833333333334,
+   "both": 0.14583333333333334,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.14583333333333334,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "bloom-560m",
+   "b": "mamba-1.4b",
+   "true_dictionary": false,
+   "dictionary_right": 0.6927083333333334,
+   "both": 0.21354166666666666,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.21614583333333334,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "gpt2-medium",
+   "true_dictionary": false,
+   "dictionary_right": 0.6302083333333334,
+   "both": 0.19270833333333334,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.1953125,
+   "passive_right_way": 0.975609756097561
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "pythia-1.4b",
+   "true_dictionary": false,
+   "dictionary_right": 0.6927083333333334,
+   "both": 0.3151041666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.3151041666666667,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "Qwen3-0.6B",
+   "true_dictionary": false,
+   "dictionary_right": 0.4739583333333333,
+   "both": 0.0546875,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.0546875,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "bloom-560m",
+   "true_dictionary": false,
+   "dictionary_right": 0.6145833333333334,
+   "both": 0.11197916666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.11458333333333333,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "mamba-1.4b",
+   "true_dictionary": false,
+   "dictionary_right": 0.703125,
+   "both": 0.2604166666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.2630208333333333,
+   "passive_right_way": 0.9821428571428571
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "gpt2-medium",
+   "true_dictionary": false,
+   "dictionary_right": 0.8333333333333334,
+   "both": 0.3541666666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.3567708333333333,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "pythia-1.4b",
+   "true_dictionary": false,
+   "dictionary_right": 0.859375,
+   "both": 0.4661458333333333,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.4661458333333333,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "Qwen3-0.6B",
+   "true_dictionary": false,
+   "dictionary_right": 0.8333333333333334,
+   "both": 0.11197916666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.11458333333333333,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "bloom-560m",
+   "true_dictionary": false,
+   "dictionary_right": 0.7135416666666666,
+   "both": 0.13541666666666666,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.13541666666666666,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "gemma-3-1b",
+   "true_dictionary": false,
+   "dictionary_right": 0.5416666666666666,
+   "both": 0.09114583333333333,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.09114583333333333,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "pythia-1.4b",
+   "true_dictionary": true,
+   "dictionary_right": 0.828125,
+   "both": 0.5494791666666666,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.5494791666666666,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "Qwen3-0.6B",
+   "true_dictionary": true,
+   "dictionary_right": 0.7604166666666666,
+   "both": 0.21614583333333334,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.21614583333333334,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "bloom-560m",
+   "true_dictionary": true,
+   "dictionary_right": 0.7760416666666666,
+   "both": 0.3020833333333333,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.3020833333333333,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "gemma-3-1b",
+   "true_dictionary": true,
+   "dictionary_right": 0.734375,
+   "both": 0.3307291666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.3333333333333333,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "mamba-1.4b",
+   "true_dictionary": true,
+   "dictionary_right": 0.8489583333333334,
+   "both": 0.3932291666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.3932291666666667,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "gpt2-medium",
+   "true_dictionary": true,
+   "dictionary_right": 0.84375,
+   "both": 0.546875,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.546875,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "Qwen3-0.6B",
+   "true_dictionary": true,
+   "dictionary_right": 0.796875,
+   "both": 0.2890625,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.2890625,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "bloom-560m",
+   "true_dictionary": true,
+   "dictionary_right": 0.7083333333333334,
+   "both": 0.3958333333333333,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.3958333333333333,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "gemma-3-1b",
+   "true_dictionary": true,
+   "dictionary_right": 0.9427083333333334,
+   "both": 0.4921875,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.4921875,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "mamba-1.4b",
+   "true_dictionary": true,
+   "dictionary_right": 0.9635416666666666,
+   "both": 0.6536458333333334,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.6536458333333334,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "gpt2-medium",
+   "true_dictionary": true,
+   "dictionary_right": 0.7135416666666666,
+   "both": 0.24479166666666666,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.24479166666666666,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "pythia-1.4b",
+   "true_dictionary": true,
+   "dictionary_right": 0.5625,
+   "both": 0.3255208333333333,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.3255208333333333,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "bloom-560m",
+   "true_dictionary": true,
+   "dictionary_right": 0.6197916666666666,
+   "both": 0.17447916666666666,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.17447916666666666,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "gemma-3-1b",
+   "true_dictionary": true,
+   "dictionary_right": 0.7447916666666666,
+   "both": 0.18489583333333334,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.18489583333333334,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "mamba-1.4b",
+   "true_dictionary": true,
+   "dictionary_right": 0.6354166666666666,
+   "both": 0.24739583333333334,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.24739583333333334,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "bloom-560m",
+   "b": "gpt2-medium",
+   "true_dictionary": true,
+   "dictionary_right": 0.6927083333333334,
+   "both": 0.3854166666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.3880208333333333,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "bloom-560m",
+   "b": "pythia-1.4b",
+   "true_dictionary": true,
+   "dictionary_right": 0.828125,
+   "both": 0.4296875,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.4296875,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "bloom-560m",
+   "b": "Qwen3-0.6B",
+   "true_dictionary": true,
+   "dictionary_right": 0.6510416666666666,
+   "both": 0.19010416666666666,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.19270833333333334,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "bloom-560m",
+   "b": "gemma-3-1b",
+   "true_dictionary": true,
+   "dictionary_right": 0.6145833333333334,
+   "both": 0.3125,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.3125,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "bloom-560m",
+   "b": "mamba-1.4b",
+   "true_dictionary": true,
+   "dictionary_right": 0.6927083333333334,
+   "both": 0.3645833333333333,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.3645833333333333,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "gpt2-medium",
+   "true_dictionary": true,
+   "dictionary_right": 0.6302083333333334,
+   "both": 0.4244791666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.4296875,
+   "passive_right_way": 0.9887640449438202
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "pythia-1.4b",
+   "true_dictionary": true,
+   "dictionary_right": 0.6927083333333334,
+   "both": 0.5104166666666666,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.5104166666666666,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "Qwen3-0.6B",
+   "true_dictionary": true,
+   "dictionary_right": 0.4739583333333333,
+   "both": 0.25,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.2526041666666667,
+   "passive_right_way": 0.9782608695652174
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "bloom-560m",
+   "true_dictionary": true,
+   "dictionary_right": 0.6145833333333334,
+   "both": 0.2578125,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.2578125,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "mamba-1.4b",
+   "true_dictionary": true,
+   "dictionary_right": 0.703125,
+   "both": 0.4505208333333333,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.453125,
+   "passive_right_way": 0.9888888888888889
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "gpt2-medium",
+   "true_dictionary": true,
+   "dictionary_right": 0.8333333333333334,
+   "both": 0.4088541666666667,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.4114583333333333,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "pythia-1.4b",
+   "true_dictionary": true,
+   "dictionary_right": 0.859375,
+   "both": 0.5989583333333334,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.5989583333333334,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "Qwen3-0.6B",
+   "true_dictionary": true,
+   "dictionary_right": 0.8333333333333334,
+   "both": 0.15885416666666666,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.16145833333333334,
+   "passive_right_way": 1.0
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "bloom-560m",
+   "true_dictionary": true,
+   "dictionary_right": 0.7135416666666666,
+   "both": 0.22135416666666666,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.22395833333333334,
+   "passive_right_way": 0.9787234042553191
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "gemma-3-1b",
+   "true_dictionary": true,
+   "dictionary_right": 0.5416666666666666,
+   "both": 0.3098958333333333,
+   "verb": 1.0,
+   "both_nouns_either_way": 0.3125,
+   "passive_right_way": 0.9841269841269841
+  }
+ ]
+}

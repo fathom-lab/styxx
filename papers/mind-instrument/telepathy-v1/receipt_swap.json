@@ -1,0 +1,5364 @@
+{
+ "prereg": "papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_swap_2026_12_25.md",
+ "smoke": false,
+ "seed": 20270127,
+ "arrays_sha256": {
+  "extract_vocab_meta.json": "c40f517b78fee67be7ccf04ac7396f5bc2fce0d3910539b0124070fc2e3fe6b1",
+  "vocab_gpt2-medium.npz": "921166dfa1a94f74bcc19980ba2ae2a9cb80fb0a2c8d84b905e6f1712dae54fd",
+  "vocab_pythia-1.4b.npz": "6aecf5aa6fa86b224a545e05ed1717d2fd799ddc4813c660254d458d77554542",
+  "vocab_Qwen3-0.6B.npz": "3ffbb2e18bc9eec8dc63e261ea02112e03c6c5008eea6229e0882249f85960ae",
+  "vocab_bloom-560m.npz": "2ba733087b8708671e8aa0e0f729163d344126f4fdc9edc6399b8f840289f106",
+  "vocab_gemma-3-1b.npz": "4a7f33ddb428a37898d57dbd908ee0267f6f8755d00904491dd03a60d702b364",
+  "vocab_mamba-1.4b.npz": "637c533434f03b9220140f2418a8fef8e3fe0c72e5b8efb2d77e4dca9a7f7ea5",
+  "vocab_gemma-2-2b.npz": "15253bc633ccb722d20d8d5d2f7641dd95d17ed5b7fe1f5a4b9c49310efed62f",
+  "vocab_gpt2.npz": "ae08eadbd7a0ce69dd93e62a233a638c0210ba8106da63525fcbbb8317f24467",
+  "vocab_gpt2-large.npz": "aca5a1e93c4a9d6e6ceb6d8711dee1784c7cc14d342f1650ea859e5d129d35a2",
+  "vocab_pythia-410m.npz": "e8019082279afd85077aecbb4a4d606365caf1677ad05bd8dfd135a234ec2134",
+  "vocab_SmolLM2-1.7B.npz": "5fc2ece8b059d4da80d6ac187a8adc35df311e580d8d069bef5b8c532990001b",
+  "vocab_TinyLlama-1.1B.npz": "e4d744cbfc86db9a241b995d1de72105af4da6badcca64cd895c538a17f4b328",
+  "sentence_shared.npz": "940cb3268c08868c41472678a23829fc07c2190a719156dc928f42ae41135bd8",
+  "sentence_test.npz": "ed6bcc4d72b12a676036590d6d5e3234568bad70e2325bec26930cba644679b7",
+  "extract_sentences_meta.json": "458da71049c8b90b859c3225d5b7e196158fab5ea404c47dcebde73291d83d27"
+ },
+ "locked_sha256": {
+  "run_swap.py": "c679ed1b69a5964d08936aeab98f235b96cdeddb42eb629095b5c4bcb645aa51",
+  "telepathy_swap.py": "0a6237d1b947fca0dfdf4f09facc2b580ec5a1893b37e9375ff993cc9092e923",
+  "run_vocab.py": "3ff4508c124a69fd1242a519abd3e0c1126db1e8514ebab62a54b39ded7422e2",
+  "telepathy_vocab.py": "9022ef730e44b38fd851dea6165a4f850111d6b12ba69405b9b7137cb94752da",
+  "vocab_set.py": "637b2c2d21ff71caefc5162429b0c2ebf7087074c9c5cc139020d0a391103f3b",
+  "extract_vocab.py": "f8b88eb6f76ca48f40c4d5db2b5dc1ffe045e6edea501627a354f75246b230c4",
+  "telepathy_phrase.py": "4e6ed89016db68286fdf2e03e1d6fc4a169eddfaa8597fd2031c6fa85a1bda30",
+  "run_sentence.py": "a4b6c62b28aefe1484cd9c98cc7573b48395466dd957292acb9d078eaa9e3e2e",
+  "telepathy_sentence.py": "15e46b34eba40d455184837ea483cc587419d14c59356f68c0c82497656b4ff0",
+  "sentence_set.py": "c2855215d81d93ca0b3e4ce7d33ee0668a01b973886a33c60d7d91879dbb2c7c",
+  "extract_sentences.py": "fe80c0b6d613a7fc22bcf551e939fb294cf3285912dd44695e32369f95da35b9",
+  "extract_pairs_own.py": "9e3ad6474d3b25254aaa842249790d849197e3928ba35fcd00c39ef8e666a000",
+  "extract_reps_clean.py": "fd52834589d69975022cbb1d285acbb51e23313d39189c4d2dfed526bac44800",
+  "own_pairs.py": "0e6eadb503b3690f33c92018c3e6eac6ba3ea8b2b733d017d59e6274f721f484",
+  "fresh_words.py": "861e4b9637118936a2deb8f2fba4cabd5aa722b4c371bf0c30a530f1bcda0ca1",
+  "run_blend.py": "818cd7422523a736c0626dc84f11587fa5e7ad5ce003a779bafe370019563db9",
+  "run_nolist.py": "80163c0700ef3c4388a7e66aab93aed90ed634f50e1e13cf277ce56b18a0a150",
+  "run_interpreter.py": "402a8317c6867fe6be5ed5d83bb41e89807f34ef4340766ff943289da995b829",
+  "run_forward.py": "f72a64f00d71cf501e68dab55d3a4e37c82ea2347263903b5c4c32616009fb15",
+  "telepathy_landmarks.py": "0d02292e77d8119c459094d51c78b194025930ab66639a09c1be6af9e5d97830",
+  "run_landmarks.py": "11c8c2b2d0f4499a004720b290646ec22d626d17766761a15fb007567723aff4",
+  "telepathy_search.py": "e9e8cc7028944196ebc953d11ef6c76d6dafb947e4feccca3c0be4c41f6b376c",
+  "telepathy_lib.py": "d914d0a63d7d29f105ae8e9ab2dcc52fe850ee137d368c53c5a0e0b2b4859e33",
+  "run.py": "2e7bbcf0d93e8a4176403794d9fbe365b82c487cb98034724d92aa6ea068066c"
+ },
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "seconds": 685.8,
+ "result": {
+  "n_words": 5175,
+  "n_sentences": 856814400,
+  "fresh": {
+   "n_rows": 30,
+   "who": 0.71927,
+   "whom": 0.72022,
+   "both": 0.50678,
+   "turned": 0.000433,
+   "verb": 1.0,
+   "voice": 1.0,
+   "all": 0.50678,
+   "whole": 0.50678,
+   "whole_min": 0.2161,
+   "both_min": 0.2161
+  },
+  "set_aside": {
+   "n_rows": 28,
+   "who": 0.774739,
+   "whom": 0.768893,
+   "both": 0.5852,
+   "turned": 0.0,
+   "verb": 1.0,
+   "voice": 1.0,
+   "all": 0.5852,
+   "whole": 0.5852,
+   "whole_min": 0.375,
+   "both_min": 0.375
+  },
+  "one_pass": {
+   "fresh": {
+    "n_rows": 30,
+    "who": 0.544177,
+    "whom": 0.535507,
+    "both": 0.249997,
+    "turned": 0.000867,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.249997,
+    "whole": 0.249997,
+    "whole_min": 0.0521,
+    "both_min": 0.0521
+   },
+   "set_aside": {
+    "n_rows": 28,
+    "who": 0.580071,
+    "whom": 0.550407,
+    "both": 0.289996,
+    "turned": 0.000929,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.289996,
+    "whole": 0.289996,
+    "whole_min": 0.1354,
+    "both_min": 0.1354
+   }
+  },
+  "without_the_swap": {
+   "fresh": {
+    "n_rows": 30,
+    "who": 0.421433,
+    "whom": 0.408157,
+    "both": 0.16267,
+    "turned": 0.000347,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.16267,
+    "whole": 0.16267,
+    "whole_min": 0.0234,
+    "both_min": 0.0234
+   },
+   "set_aside": {
+    "n_rows": 28,
+    "who": 0.511618,
+    "whom": 0.502782,
+    "both": 0.245446,
+    "turned": 0.000836,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.245446,
+    "whole": 0.245446,
+    "whole_min": 0.0365,
+    "both_min": 0.0365
+   }
+  },
+  "spelling": {
+   "fresh": {
+    "n_rows": 30,
+    "who": 0.18965,
+    "whom": 0.186617,
+    "both": 0.035567,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.035567,
+    "whole": 0.035567,
+    "whole_min": 0.0026,
+    "both_min": 0.0026
+   },
+   "set_aside": {
+    "n_rows": 28,
+    "who": 0.236707,
+    "whom": 0.232975,
+    "both": 0.090029,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.090029,
+    "whole": 0.090029,
+    "whole_min": 0.0,
+    "both_min": 0.0
+   }
+  },
+  "true_dictionary": {
+   "fresh": {
+    "n_rows": 30,
+    "who": 0.743227,
+    "whom": 0.744267,
+    "both": 0.54193,
+    "turned": 0.000433,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.54193,
+    "whole": 0.54193,
+    "whole_min": 0.2786,
+    "both_min": 0.2786
+   },
+   "set_aside": {
+    "n_rows": 28,
+    "who": 0.790829,
+    "whom": 0.785264,
+    "both": 0.609,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.609,
+    "whole": 0.609,
+    "whole_min": 0.4505,
+    "both_min": 0.4505
+   }
+  },
+  "wrong_tellings": {
+   "fresh": {
+    "n_rows": 30,
+    "who": 0.000173,
+    "whom": 0.000867,
+    "both": 0.0,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.0,
+    "whole": 0.0,
+    "whole_min": 0.0,
+    "both_min": 0.0
+   },
+   "set_aside": {
+    "n_rows": 28,
+    "who": 0.0,
+    "whom": 0.0013,
+    "both": 0.0,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.0,
+    "whole": 0.0,
+    "whole_min": 0.0,
+    "both_min": 0.0
+   }
+  },
+  "wrong_dictionary": {
+   "fresh": {
+    "n_rows": 30,
+    "who": 0.00078,
+    "whom": 0.000953,
+    "both": 0.0,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.0,
+    "whole": 0.0,
+    "whole_min": 0.0,
+    "both_min": 0.0
+   },
+   "set_aside": {
+    "n_rows": 28,
+    "who": 9.3e-05,
+    "whom": 0.0,
+    "both": 0.0,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.0,
+    "whole": 0.0,
+    "whole_min": 0.0,
+    "both_min": 0.0
+   }
+  },
+  "own_names": {
+   "fresh": {
+    "n_rows": 6,
+    "who": 0.772133,
+    "whom": 0.775183,
+    "both": 0.585933,
+    "turned": 0.000433,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.585933,
+    "whole": 0.585933,
+    "whole_min": 0.3255,
+    "both_min": 0.3255
+   },
+   "set_aside": {
+    "n_rows": 6,
+    "who": 0.8203,
+    "whom": 0.813367,
+    "both": 0.653217,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.653217,
+    "whole": 0.653217,
+    "whole_min": 0.5599,
+    "both_min": 0.5599
+   }
+  },
+  "dictionary_right": {
+   "fresh": 0.8686,
+   "set_aside": 0.9213
+  },
+  "names_right": {
+   "fresh": 0.9528,
+   "set_aside": 0.9741
+  },
+  "noun_names_right": {
+   "fresh": 0.9257,
+   "set_aside": 0.9468
+  },
+  "chorus": {
+   "fresh": {
+    "n_rows": 6,
+    "who": 0.953133,
+    "whom": 0.949633,
+    "both": 0.904083,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.904083,
+    "whole": 0.904083,
+    "whole_min": 0.8828,
+    "both_min": 0.8828
+   },
+   "set_aside": {
+    "n_rows": 6,
+    "who": 0.942267,
+    "whom": 0.938333,
+    "both": 0.885867,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.885867,
+    "whole": 0.885867,
+    "whole_min": 0.6953,
+    "both_min": 0.6953
+   }
+  },
+  "rows": [
+   {
+    "a": "gpt2-medium",
+    "group": "fresh",
+    "explained_left_out": 0.6564,
+    "own_names": {
+     "mean": {
+      "who": 0.8568,
+      "whom": 0.862,
+      "both": 0.724,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.724,
+      "whole": 0.724
+     },
+     "one": {
+      "who": 0.6484,
+      "whom": 0.6771,
+      "both": 0.3594,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3594,
+      "whole": 0.3594
+     }
+    },
+    "pairs": [
+     {
+      "b": "pythia-1.4b",
+      "dictionary_right": 0.8681,
+      "names_right": 0.983,
+      "noun_names_right": 0.9375,
+      "mean": {
+       "who": 0.8099,
+       "whom": 0.8047,
+       "both": 0.6354,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6354,
+       "whole": 0.6354
+      },
+      "one": {
+       "who": 0.612,
+       "whom": 0.6406,
+       "both": 0.3203,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3203,
+       "whole": 0.3203
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0729,
+       "whom": 0.0781,
+       "both": 0.0026,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0026,
+       "whole": 0.0026
+      },
+      "true_dictionary": {
+       "who": 0.849,
+       "whom": 0.8516,
+       "both": 0.7031,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7031,
+       "whole": 0.7031
+      },
+      "without_the_swap": {
+       "who": 0.5677,
+       "whom": 0.5286,
+       "both": 0.2734,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2734,
+       "whole": 0.2734
+      }
+     },
+     {
+      "b": "Qwen3-0.6B",
+      "dictionary_right": 0.8056,
+      "names_right": 0.9047,
+      "noun_names_right": 0.8646,
+      "mean": {
+       "who": 0.7396,
+       "whom": 0.7552,
+       "both": 0.5443,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5443,
+       "whole": 0.5443
+      },
+      "one": {
+       "who": 0.5781,
+       "whom": 0.5964,
+       "both": 0.2839,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2839,
+       "whole": 0.2839
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0729,
+       "whom": 0.0781,
+       "both": 0.0026,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0026,
+       "whole": 0.0026
+      },
+      "true_dictionary": {
+       "who": 0.7786,
+       "whom": 0.7917,
+       "both": 0.6042,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6042,
+       "whole": 0.6042
+      },
+      "without_the_swap": {
+       "who": 0.2734,
+       "whom": 0.2682,
+       "both": 0.0469,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0469,
+       "whole": 0.0469
+      }
+     },
+     {
+      "b": "bloom-560m",
+      "dictionary_right": 0.9236,
+      "names_right": 0.9664,
+      "noun_names_right": 0.9167,
+      "mean": {
+       "who": 0.7969,
+       "whom": 0.7865,
+       "both": 0.612,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.612,
+       "whole": 0.612
+      },
+      "one": {
+       "who": 0.5938,
+       "whom": 0.6276,
+       "both": 0.3047,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3047,
+       "whole": 0.3047
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0729,
+       "whom": 0.0781,
+       "both": 0.0026,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0026,
+       "whole": 0.0026
+      },
+      "true_dictionary": {
+       "who": 0.7891,
+       "whom": 0.7891,
+       "both": 0.6094,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6094,
+       "whole": 0.6094
+      },
+      "without_the_swap": {
+       "who": 0.4375,
+       "whom": 0.4036,
+       "both": 0.1354,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1354,
+       "whole": 0.1354
+      }
+     },
+     {
+      "b": "gemma-3-1b",
+      "dictionary_right": 0.7812,
+      "names_right": 0.9072,
+      "noun_names_right": 0.9271,
+      "mean": {
+       "who": 0.7943,
+       "whom": 0.7969,
+       "both": 0.6276,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6276,
+       "whole": 0.6276
+      },
+      "one": {
+       "who": 0.6094,
+       "whom": 0.6328,
+       "both": 0.3203,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3203,
+       "whole": 0.3203
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0729,
+       "whom": 0.0781,
+       "both": 0.0026,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0026,
+       "whole": 0.0026
+      },
+      "true_dictionary": {
+       "who": 0.8229,
+       "whom": 0.8229,
+       "both": 0.6667,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6667,
+       "whole": 0.6667
+      },
+      "without_the_swap": {
+       "who": 0.2812,
+       "whom": 0.2682,
+       "both": 0.0573,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0573,
+       "whole": 0.0573
+      }
+     },
+     {
+      "b": "mamba-1.4b",
+      "dictionary_right": 0.8403,
+      "names_right": 0.9604,
+      "noun_names_right": 0.8958,
+      "mean": {
+       "who": 0.7656,
+       "whom": 0.7708,
+       "both": 0.5651,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5651,
+       "whole": 0.5651
+      },
+      "one": {
+       "who": 0.5755,
+       "whom": 0.6042,
+       "both": 0.2786,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2786,
+       "whole": 0.2786
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0729,
+       "whom": 0.0781,
+       "both": 0.0026,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0026,
+       "whole": 0.0026
+      },
+      "true_dictionary": {
+       "who": 0.8307,
+       "whom": 0.8411,
+       "both": 0.6745,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6745,
+       "whole": 0.6745
+      },
+      "without_the_swap": {
+       "who": 0.4219,
+       "whom": 0.3906,
+       "both": 0.1302,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1302,
+       "whole": 0.1302
+      }
+     }
+    ]
+   },
+   {
+    "a": "pythia-1.4b",
+    "group": "fresh",
+    "explained_left_out": 0.6105,
+    "own_names": {
+     "mean": {
+      "who": 0.8698,
+      "whom": 0.9401,
+      "both": 0.8099,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.8099,
+      "whole": 0.8099
+     },
+     "one": {
+      "who": 0.7448,
+      "whom": 0.7865,
+      "both": 0.5599,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5599,
+      "whole": 0.5599
+     }
+    },
+    "pairs": [
+     {
+      "b": "gpt2-medium",
+      "dictionary_right": 0.9583,
+      "names_right": 0.9921,
+      "noun_names_right": 0.9583,
+      "mean": {
+       "who": 0.8333,
+       "whom": 0.901,
+       "both": 0.7474,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7474,
+       "whole": 0.7474
+      },
+      "one": {
+       "who": 0.7161,
+       "whom": 0.7552,
+       "both": 0.5182,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5182,
+       "whole": 0.5182
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.1562,
+       "whom": 0.1745,
+       "both": 0.0104,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0104,
+       "whole": 0.0104
+      },
+      "true_dictionary": {
+       "who": 0.8359,
+       "whom": 0.901,
+       "both": 0.75,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.75,
+       "whole": 0.75
+      },
+      "without_the_swap": {
+       "who": 0.6458,
+       "whom": 0.6953,
+       "both": 0.4141,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4141,
+       "whole": 0.4141
+      }
+     },
+     {
+      "b": "Qwen3-0.6B",
+      "dictionary_right": 0.9826,
+      "names_right": 0.983,
+      "noun_names_right": 0.9479,
+      "mean": {
+       "who": 0.8255,
+       "whom": 0.8958,
+       "both": 0.7318,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7318,
+       "whole": 0.7318
+      },
+      "one": {
+       "who": 0.7031,
+       "whom": 0.7474,
+       "both": 0.5104,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5104,
+       "whole": 0.5104
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.1562,
+       "whom": 0.1745,
+       "both": 0.0104,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0104,
+       "whole": 0.0104
+      },
+      "true_dictionary": {
+       "who": 0.8255,
+       "whom": 0.8958,
+       "both": 0.7318,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7318,
+       "whole": 0.7318
+      },
+      "without_the_swap": {
+       "who": 0.4401,
+       "whom": 0.4635,
+       "both": 0.1562,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1562,
+       "whole": 0.1562
+      }
+     },
+     {
+      "b": "bloom-560m",
+      "dictionary_right": 0.8472,
+      "names_right": 0.9724,
+      "noun_names_right": 0.9271,
+      "mean": {
+       "who": 0.8073,
+       "whom": 0.8724,
+       "both": 0.6927,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6927,
+       "whole": 0.6927
+      },
+      "one": {
+       "who": 0.6927,
+       "whom": 0.7292,
+       "both": 0.4766,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4766,
+       "whole": 0.4766
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.1562,
+       "whom": 0.1745,
+       "both": 0.0104,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0104,
+       "whole": 0.0104
+      },
+      "true_dictionary": {
+       "who": 0.8281,
+       "whom": 0.8906,
+       "both": 0.7344,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7344,
+       "whole": 0.7344
+      },
+      "without_the_swap": {
+       "who": 0.4115,
+       "whom": 0.3984,
+       "both": 0.1406,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1406,
+       "whole": 0.1406
+      }
+     },
+     {
+      "b": "gemma-3-1b",
+      "dictionary_right": 0.7882,
+      "names_right": 0.9144,
+      "noun_names_right": 0.9479,
+      "mean": {
+       "who": 0.8229,
+       "whom": 0.888,
+       "both": 0.7188,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7188,
+       "whole": 0.7188
+      },
+      "one": {
+       "who": 0.6979,
+       "whom": 0.7422,
+       "both": 0.4922,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4922,
+       "whole": 0.4922
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.1562,
+       "whom": 0.1745,
+       "both": 0.0104,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0104,
+       "whole": 0.0104
+      },
+      "true_dictionary": {
+       "who": 0.8594,
+       "whom": 0.9297,
+       "both": 0.7943,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7943,
+       "whole": 0.7943
+      },
+      "without_the_swap": {
+       "who": 0.3724,
+       "whom": 0.3672,
+       "both": 0.1146,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1146,
+       "whole": 0.1146
+      }
+     },
+     {
+      "b": "mamba-1.4b",
+      "dictionary_right": 0.9931,
+      "names_right": 0.994,
+      "noun_names_right": 1.0,
+      "mean": {
+       "who": 0.8698,
+       "whom": 0.9401,
+       "both": 0.8099,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.8099,
+       "whole": 0.8099
+      },
+      "one": {
+       "who": 0.7448,
+       "whom": 0.7865,
+       "both": 0.5599,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5599,
+       "whole": 0.5599
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.1562,
+       "whom": 0.1745,
+       "both": 0.0104,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0104,
+       "whole": 0.0104
+      },
+      "true_dictionary": {
+       "who": 0.8698,
+       "whom": 0.9401,
+       "both": 0.8099,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.8099,
+       "whole": 0.8099
+      },
+      "without_the_swap": {
+       "who": 0.7474,
+       "whom": 0.7786,
+       "both": 0.5651,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5651,
+       "whole": 0.5651
+      }
+     }
+    ]
+   },
+   {
+    "a": "Qwen3-0.6B",
+    "group": "fresh",
+    "explained_left_out": 0.5194,
+    "own_names": {
+     "mean": {
+      "who": 0.6042,
+      "whom": 0.6042,
+      "both": 0.3255,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3255,
+      "whole": 0.3255
+     },
+     "one": {
+      "who": 0.401,
+      "whom": 0.3281,
+      "both": 0.0833,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.0833,
+      "whole": 0.0833
+     }
+    },
+    "pairs": [
+     {
+      "b": "gpt2-medium",
+      "dictionary_right": 0.9306,
+      "names_right": 0.9683,
+      "noun_names_right": 0.9167,
+      "mean": {
+       "who": 0.5729,
+       "whom": 0.5677,
+       "both": 0.2839,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2839,
+       "whole": 0.2839
+      },
+      "one": {
+       "who": 0.3776,
+       "whom": 0.3047,
+       "both": 0.0729,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0729,
+       "whole": 0.0729
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.2917,
+       "whom": 0.2604,
+       "both": 0.0729,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0729,
+       "whole": 0.0729
+      },
+      "true_dictionary": {
+       "who": 0.5677,
+       "whom": 0.5625,
+       "both": 0.2917,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2917,
+       "whole": 0.2917
+      },
+      "without_the_swap": {
+       "who": 0.4141,
+       "whom": 0.388,
+       "both": 0.1276,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1276,
+       "whole": 0.1276
+      }
+     },
+     {
+      "b": "pythia-1.4b",
+      "dictionary_right": 0.8576,
+      "names_right": 0.9766,
+      "noun_names_right": 0.9375,
+      "mean": {
+       "who": 0.5781,
+       "whom": 0.5729,
+       "both": 0.2943,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2943,
+       "whole": 0.2943
+      },
+      "one": {
+       "who": 0.388,
+       "whom": 0.3073,
+       "both": 0.0781,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0781,
+       "whole": 0.0781
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.2917,
+       "whom": 0.2604,
+       "both": 0.0729,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0729,
+       "whole": 0.0729
+      },
+      "true_dictionary": {
+       "who": 0.5964,
+       "whom": 0.5859,
+       "both": 0.3125,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3125,
+       "whole": 0.3125
+      },
+      "without_the_swap": {
+       "who": 0.3359,
+       "whom": 0.3307,
+       "both": 0.099,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.099,
+       "whole": 0.099
+      }
+     },
+     {
+      "b": "bloom-560m",
+      "dictionary_right": 0.75,
+      "names_right": 0.9364,
+      "noun_names_right": 0.8125,
+      "mean": {
+       "who": 0.4896,
+       "whom": 0.4922,
+       "both": 0.2161,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2161,
+       "whole": 0.2161
+      },
+      "one": {
+       "who": 0.3255,
+       "whom": 0.2786,
+       "both": 0.0521,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0521,
+       "whole": 0.0521
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.2917,
+       "whom": 0.2604,
+       "both": 0.0729,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0729,
+       "whole": 0.0729
+      },
+      "true_dictionary": {
+       "who": 0.5625,
+       "whom": 0.5599,
+       "both": 0.2786,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2786,
+       "whole": 0.2786
+      },
+      "without_the_swap": {
+       "who": 0.1849,
+       "whom": 0.1198,
+       "both": 0.0234,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0234,
+       "whole": 0.0234
+      }
+     },
+     {
+      "b": "gemma-3-1b",
+      "dictionary_right": 0.7882,
+      "names_right": 0.8694,
+      "noun_names_right": 0.9062,
+      "mean": {
+       "who": 0.5599,
+       "whom": 0.5547,
+       "both": 0.2891,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2891,
+       "whole": 0.2891
+      },
+      "one": {
+       "who": 0.362,
+       "whom": 0.2969,
+       "both": 0.0677,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0677,
+       "whole": 0.0677
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.2917,
+       "whom": 0.2604,
+       "both": 0.0729,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0729,
+       "whole": 0.0729
+      },
+      "true_dictionary": {
+       "who": 0.5911,
+       "whom": 0.5833,
+       "both": 0.3177,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3177,
+       "whole": 0.3177
+      },
+      "without_the_swap": {
+       "who": 0.25,
+       "whom": 0.2188,
+       "both": 0.0443,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0443,
+       "whole": 0.0443
+      }
+     },
+     {
+      "b": "mamba-1.4b",
+      "dictionary_right": 0.9722,
+      "names_right": 0.972,
+      "noun_names_right": 0.9688,
+      "mean": {
+       "who": 0.5964,
+       "whom": 0.5885,
+       "both": 0.3177,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3177,
+       "whole": 0.3177
+      },
+      "one": {
+       "who": 0.3906,
+       "whom": 0.3177,
+       "both": 0.0781,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0781,
+       "whole": 0.0781
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.2917,
+       "whom": 0.2604,
+       "both": 0.0729,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0729,
+       "whole": 0.0729
+      },
+      "true_dictionary": {
+       "who": 0.599,
+       "whom": 0.5911,
+       "both": 0.3255,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3255,
+       "whole": 0.3255
+      },
+      "without_the_swap": {
+       "who": 0.4531,
+       "whom": 0.4193,
+       "both": 0.1562,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1562,
+       "whole": 0.1562
+      }
+     }
+    ]
+   },
+   {
+    "a": "bloom-560m",
+    "group": "fresh",
+    "explained_left_out": 0.6598,
+    "own_names": {
+     "mean": {
+      "who": 0.8411,
+      "whom": 0.8099,
+      "both": 0.6562,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6562,
+      "whole": 0.6562
+     },
+     "one": {
+      "who": 0.6432,
+      "whom": 0.6302,
+      "both": 0.2917,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2917,
+      "whole": 0.2917
+     }
+    },
+    "pairs": [
+     {
+      "b": "gpt2-medium",
+      "dictionary_right": 0.7951,
+      "names_right": 0.9641,
+      "noun_names_right": 0.875,
+      "mean": {
+       "who": 0.737,
+       "whom": 0.7083,
+       "both": 0.4974,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4974,
+       "whole": 0.4974
+      },
+      "one": {
+       "who": 0.5625,
+       "whom": 0.5547,
+       "both": 0.2292,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2292,
+       "whole": 0.2292
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.2786,
+       "whom": 0.2682,
+       "both": 0.0781,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0781,
+       "whole": 0.0781
+      },
+      "true_dictionary": {
+       "who": 0.8021,
+       "whom": 0.763,
+       "both": 0.5807,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5807,
+       "whole": 0.5807
+      },
+      "without_the_swap": {
+       "who": 0.4635,
+       "whom": 0.4219,
+       "both": 0.151,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.151,
+       "whole": 0.151
+      }
+     },
+     {
+      "b": "pythia-1.4b",
+      "dictionary_right": 0.8924,
+      "names_right": 0.9805,
+      "noun_names_right": 0.9688,
+      "mean": {
+       "who": 0.8177,
+       "whom": 0.7839,
+       "both": 0.6224,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6224,
+       "whole": 0.6224
+      },
+      "one": {
+       "who": 0.6276,
+       "whom": 0.6094,
+       "both": 0.276,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.276,
+       "whole": 0.276
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.2786,
+       "whom": 0.2682,
+       "both": 0.0781,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0781,
+       "whole": 0.0781
+      },
+      "true_dictionary": {
+       "who": 0.8151,
+       "whom": 0.776,
+       "both": 0.6146,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6146,
+       "whole": 0.6146
+      },
+      "without_the_swap": {
+       "who": 0.5833,
+       "whom": 0.5339,
+       "both": 0.2682,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2682,
+       "whole": 0.2682
+      }
+     },
+     {
+      "b": "Qwen3-0.6B",
+      "dictionary_right": 0.7812,
+      "names_right": 0.9246,
+      "noun_names_right": 0.8229,
+      "mean": {
+       "who": 0.6875,
+       "whom": 0.6719,
+       "both": 0.4375,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4375,
+       "whole": 0.4375
+      },
+      "one": {
+       "who": 0.526,
+       "whom": 0.526,
+       "both": 0.2031,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2031,
+       "whole": 0.2031
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.2786,
+       "whom": 0.2682,
+       "both": 0.0781,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0781,
+       "whole": 0.0781
+      },
+      "true_dictionary": {
+       "who": 0.7526,
+       "whom": 0.7344,
+       "both": 0.526,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.526,
+       "whole": 0.526
+      },
+      "without_the_swap": {
+       "who": 0.3021,
+       "whom": 0.2734,
+       "both": 0.0573,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0573,
+       "whole": 0.0573
+      }
+     },
+     {
+      "b": "gemma-3-1b",
+      "dictionary_right": 0.7951,
+      "names_right": 0.8987,
+      "noun_names_right": 0.9062,
+      "mean": {
+       "who": 0.7682,
+       "whom": 0.7344,
+       "both": 0.5417,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5417,
+       "whole": 0.5417
+      },
+      "one": {
+       "who": 0.5833,
+       "whom": 0.5677,
+       "both": 0.2318,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2318,
+       "whole": 0.2318
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.2786,
+       "whom": 0.2682,
+       "both": 0.0781,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0781,
+       "whole": 0.0781
+      },
+      "true_dictionary": {
+       "who": 0.7995,
+       "whom": 0.7682,
+       "both": 0.599,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.599,
+       "whole": 0.599
+      },
+      "without_the_swap": {
+       "who": 0.3828,
+       "whom": 0.3776,
+       "both": 0.0938,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0938,
+       "whole": 0.0938
+      }
+     },
+     {
+      "b": "mamba-1.4b",
+      "dictionary_right": 0.8785,
+      "names_right": 0.9646,
+      "noun_names_right": 0.8854,
+      "mean": {
+       "who": 0.7526,
+       "whom": 0.7135,
+       "both": 0.4948,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4948,
+       "whole": 0.4948
+      },
+      "one": {
+       "who": 0.5781,
+       "whom": 0.5521,
+       "both": 0.2318,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2318,
+       "whole": 0.2318
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0104,
+       "whom": 0.0104,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.2786,
+       "whom": 0.2682,
+       "both": 0.0781,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0781,
+       "whole": 0.0781
+      },
+      "true_dictionary": {
+       "who": 0.7839,
+       "whom": 0.7474,
+       "both": 0.5573,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5573,
+       "whole": 0.5573
+      },
+      "without_the_swap": {
+       "who": 0.4896,
+       "whom": 0.487,
+       "both": 0.1927,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1927,
+       "whole": 0.1927
+      }
+     }
+    ]
+   },
+   {
+    "a": "gemma-3-1b",
+    "group": "fresh",
+    "explained_left_out": 0.5415,
+    "own_names": {
+     "mean": {
+      "who": 0.6849,
+      "whom": 0.6953,
+      "both": 0.4583,
+      "turned": 0.0026,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4583,
+      "whole": 0.4583
+     },
+     "one": {
+      "who": 0.4844,
+      "whom": 0.4453,
+      "both": 0.1667,
+      "turned": 0.0052,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.1667,
+      "whole": 0.1667
+     }
+    },
+    "pairs": [
+     {
+      "b": "gpt2-medium",
+      "dictionary_right": 0.9271,
+      "names_right": 0.9631,
+      "noun_names_right": 0.9167,
+      "mean": {
+       "who": 0.6328,
+       "whom": 0.6328,
+       "both": 0.3854,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3854,
+       "whole": 0.3854
+      },
+      "one": {
+       "who": 0.4505,
+       "whom": 0.4141,
+       "both": 0.1406,
+       "turned": 0.0052,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1406,
+       "whole": 0.1406
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0078,
+       "whom": 0.0078,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.1562,
+       "whom": 0.1484,
+       "both": 0.026,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.026,
+       "whole": 0.026
+      },
+      "true_dictionary": {
+       "who": 0.6562,
+       "whom": 0.6589,
+       "both": 0.4245,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4245,
+       "whole": 0.4245
+      },
+      "without_the_swap": {
+       "who": 0.5312,
+       "whom": 0.5052,
+       "both": 0.2474,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2474,
+       "whole": 0.2474
+      }
+     },
+     {
+      "b": "pythia-1.4b",
+      "dictionary_right": 0.875,
+      "names_right": 0.9673,
+      "noun_names_right": 1.0,
+      "mean": {
+       "who": 0.6849,
+       "whom": 0.6953,
+       "both": 0.4583,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4583,
+       "whole": 0.4583
+      },
+      "one": {
+       "who": 0.4844,
+       "whom": 0.4453,
+       "both": 0.1667,
+       "turned": 0.0052,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1667,
+       "whole": 0.1667
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.1562,
+       "whom": 0.1484,
+       "both": 0.026,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.026,
+       "whole": 0.026
+      },
+      "true_dictionary": {
+       "who": 0.6849,
+       "whom": 0.6953,
+       "both": 0.4583,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4583,
+       "whole": 0.4583
+      },
+      "without_the_swap": {
+       "who": 0.5495,
+       "whom": 0.5547,
+       "both": 0.2708,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2708,
+       "whole": 0.2708
+      }
+     },
+     {
+      "b": "Qwen3-0.6B",
+      "dictionary_right": 0.8021,
+      "names_right": 0.8539,
+      "noun_names_right": 0.875,
+      "mean": {
+       "who": 0.6068,
+       "whom": 0.625,
+       "both": 0.3672,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3672,
+       "whole": 0.3672
+      },
+      "one": {
+       "who": 0.4167,
+       "whom": 0.388,
+       "both": 0.1224,
+       "turned": 0.0052,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1224,
+       "whole": 0.1224
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.1562,
+       "whom": 0.1484,
+       "both": 0.026,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.026,
+       "whole": 0.026
+      },
+      "true_dictionary": {
+       "who": 0.6771,
+       "whom": 0.6849,
+       "both": 0.4453,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4453,
+       "whole": 0.4453
+      },
+      "without_the_swap": {
+       "who": 0.3177,
+       "whom": 0.2943,
+       "both": 0.0729,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0729,
+       "whole": 0.0729
+      }
+     },
+     {
+      "b": "bloom-560m",
+      "dictionary_right": 0.9201,
+      "names_right": 0.9432,
+      "noun_names_right": 0.9375,
+      "mean": {
+       "who": 0.6432,
+       "whom": 0.6589,
+       "both": 0.4089,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4089,
+       "whole": 0.4089
+      },
+      "one": {
+       "who": 0.4557,
+       "whom": 0.4271,
+       "both": 0.151,
+       "turned": 0.0052,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.151,
+       "whole": 0.151
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.1562,
+       "whom": 0.1484,
+       "both": 0.026,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.026,
+       "whole": 0.026
+      },
+      "true_dictionary": {
+       "who": 0.651,
+       "whom": 0.6641,
+       "both": 0.4193,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4193,
+       "whole": 0.4193
+      },
+      "without_the_swap": {
+       "who": 0.4036,
+       "whom": 0.4167,
+       "both": 0.1172,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1172,
+       "whole": 0.1172
+      }
+     },
+     {
+      "b": "mamba-1.4b",
+      "dictionary_right": 0.8819,
+      "names_right": 0.9681,
+      "noun_names_right": 0.9688,
+      "mean": {
+       "who": 0.6693,
+       "whom": 0.6745,
+       "both": 0.4375,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4375,
+       "whole": 0.4375
+      },
+      "one": {
+       "who": 0.474,
+       "whom": 0.4323,
+       "both": 0.1536,
+       "turned": 0.0052,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1536,
+       "whole": 0.1536
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.1562,
+       "whom": 0.1484,
+       "both": 0.026,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.026,
+       "whole": 0.026
+      },
+      "true_dictionary": {
+       "who": 0.6823,
+       "whom": 0.6953,
+       "both": 0.4583,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4583,
+       "whole": 0.4583
+      },
+      "without_the_swap": {
+       "who": 0.4661,
+       "whom": 0.4714,
+       "both": 0.2005,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2005,
+       "whole": 0.2005
+      }
+     }
+    ]
+   },
+   {
+    "a": "mamba-1.4b",
+    "group": "fresh",
+    "explained_left_out": 0.5287,
+    "own_names": {
+     "mean": {
+      "who": 0.776,
+      "whom": 0.7396,
+      "both": 0.5417,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5417,
+      "whole": 0.5417
+     },
+     "one": {
+      "who": 0.5859,
+      "whom": 0.5833,
+      "both": 0.2604,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2604,
+      "whole": 0.2604
+     }
+    },
+    "pairs": [
+     {
+      "b": "gpt2-medium",
+      "dictionary_right": 0.9618,
+      "names_right": 0.9865,
+      "noun_names_right": 0.9583,
+      "mean": {
+       "who": 0.7526,
+       "whom": 0.7109,
+       "both": 0.5052,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5052,
+       "whole": 0.5052
+      },
+      "one": {
+       "who": 0.5729,
+       "whom": 0.5625,
+       "both": 0.2422,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2422,
+       "whole": 0.2422
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0052,
+       "whom": 0.0104,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.1823,
+       "whom": 0.1901,
+       "both": 0.0234,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0234,
+       "whole": 0.0234
+      },
+      "true_dictionary": {
+       "who": 0.7526,
+       "whom": 0.7135,
+       "both": 0.5078,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5078,
+       "whole": 0.5078
+      },
+      "without_the_swap": {
+       "who": 0.5547,
+       "whom": 0.5339,
+       "both": 0.2969,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2969,
+       "whole": 0.2969
+      }
+     },
+     {
+      "b": "pythia-1.4b",
+      "dictionary_right": 0.8819,
+      "names_right": 0.9925,
+      "noun_names_right": 1.0,
+      "mean": {
+       "who": 0.776,
+       "whom": 0.7396,
+       "both": 0.5417,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5417,
+       "whole": 0.5417
+      },
+      "one": {
+       "who": 0.5859,
+       "whom": 0.5833,
+       "both": 0.2604,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2604,
+       "whole": 0.2604
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.1823,
+       "whom": 0.1901,
+       "both": 0.0234,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0234,
+       "whole": 0.0234
+      },
+      "true_dictionary": {
+       "who": 0.776,
+       "whom": 0.7396,
+       "both": 0.5417,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5417,
+       "whole": 0.5417
+      },
+      "without_the_swap": {
+       "who": 0.5417,
+       "whom": 0.5339,
+       "both": 0.2578,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2578,
+       "whole": 0.2578
+      }
+     },
+     {
+      "b": "Qwen3-0.6B",
+      "dictionary_right": 0.9062,
+      "names_right": 0.9735,
+      "noun_names_right": 0.9375,
+      "mean": {
+       "who": 0.7396,
+       "whom": 0.7005,
+       "both": 0.4844,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4844,
+       "whole": 0.4844
+      },
+      "one": {
+       "who": 0.5625,
+       "whom": 0.5469,
+       "both": 0.2344,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2344,
+       "whole": 0.2344
+      },
+      "wrong_tellings": {
+       "who": 0.0026,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.1823,
+       "whom": 0.1901,
+       "both": 0.0234,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0234,
+       "whole": 0.0234
+      },
+      "true_dictionary": {
+       "who": 0.7396,
+       "whom": 0.6953,
+       "both": 0.4818,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4818,
+       "whole": 0.4818
+      },
+      "without_the_swap": {
+       "who": 0.2474,
+       "whom": 0.2578,
+       "both": 0.0417,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0417,
+       "whole": 0.0417
+      }
+     },
+     {
+      "b": "bloom-560m",
+      "dictionary_right": 0.8542,
+      "names_right": 0.9625,
+      "noun_names_right": 0.8958,
+      "mean": {
+       "who": 0.6953,
+       "whom": 0.6562,
+       "both": 0.4245,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4245,
+       "whole": 0.4245
+      },
+      "one": {
+       "who": 0.513,
+       "whom": 0.526,
+       "both": 0.1953,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1953,
+       "whole": 0.1953
+      },
+      "wrong_tellings": {
+       "who": 0.0026,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.1823,
+       "whom": 0.1901,
+       "both": 0.0234,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0234,
+       "whole": 0.0234
+      },
+      "true_dictionary": {
+       "who": 0.7526,
+       "whom": 0.7214,
+       "both": 0.513,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.513,
+       "whole": 0.513
+      },
+      "without_the_swap": {
+       "who": 0.2656,
+       "whom": 0.2161,
+       "both": 0.0469,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0469,
+       "whole": 0.0469
+      }
+     },
+     {
+      "b": "gemma-3-1b",
+      "dictionary_right": 0.8194,
+      "names_right": 0.9418,
+      "noun_names_right": 0.9583,
+      "mean": {
+       "who": 0.7526,
+       "whom": 0.7135,
+       "both": 0.5104,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5104,
+       "whole": 0.5104
+      },
+      "one": {
+       "who": 0.5651,
+       "whom": 0.5625,
+       "both": 0.2474,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2474,
+       "whole": 0.2474
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.1823,
+       "whom": 0.1901,
+       "both": 0.0234,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0234,
+       "whole": 0.0234
+      },
+      "true_dictionary": {
+       "who": 0.7656,
+       "whom": 0.7344,
+       "both": 0.526,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.526,
+       "whole": 0.526
+      },
+      "without_the_swap": {
+       "who": 0.3073,
+       "whom": 0.3281,
+       "both": 0.0807,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0807,
+       "whole": 0.0807
+      }
+     }
+    ]
+   },
+   {
+    "a": "gemma-2-2b",
+    "group": "set_aside",
+    "explained_left_out": 0.4903,
+    "own_names": {
+     "mean": {
+      "who": 0.7995,
+      "whom": 0.7448,
+      "both": 0.5599,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5599,
+      "whole": 0.5599
+     },
+     "one": {
+      "who": 0.6875,
+      "whom": 0.6198,
+      "both": 0.375,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.375,
+      "whole": 0.375
+     }
+    },
+    "pairs": [
+     {
+      "b": "gpt2",
+      "dictionary_right": 0.9097,
+      "names_right": 0.9453,
+      "noun_names_right": 0.875,
+      "mean": {
+       "who": 0.6927,
+       "whom": 0.651,
+       "both": 0.4245,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4245,
+       "whole": 0.4245
+      },
+      "one": {
+       "who": 0.6094,
+       "whom": 0.5339,
+       "both": 0.2943,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2943,
+       "whole": 0.2943
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.599,
+       "whom": 0.5495,
+       "both": 0.3333,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3333,
+       "whole": 0.3333
+      },
+      "true_dictionary": {
+       "who": 0.7214,
+       "whom": 0.6823,
+       "both": 0.4531,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4531,
+       "whole": 0.4531
+      },
+      "without_the_swap": {
+       "who": 0.4036,
+       "whom": 0.4167,
+       "both": 0.138,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.138,
+       "whole": 0.138
+      }
+     },
+     {
+      "b": "gpt2-large",
+      "dictionary_right": 0.8993,
+      "names_right": 0.9733,
+      "noun_names_right": 0.9792,
+      "mean": {
+       "who": 0.7812,
+       "whom": 0.7292,
+       "both": 0.5391,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5391,
+       "whole": 0.5391
+      },
+      "one": {
+       "who": 0.6745,
+       "whom": 0.6042,
+       "both": 0.3568,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3568,
+       "whole": 0.3568
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.599,
+       "whom": 0.5495,
+       "both": 0.3333,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3333,
+       "whole": 0.3333
+      },
+      "true_dictionary": {
+       "who": 0.7995,
+       "whom": 0.7448,
+       "both": 0.5599,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5599,
+       "whole": 0.5599
+      },
+      "without_the_swap": {
+       "who": 0.5677,
+       "whom": 0.5208,
+       "both": 0.2604,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2604,
+       "whole": 0.2604
+      }
+     },
+     {
+      "b": "pythia-410m",
+      "dictionary_right": 0.8611,
+      "names_right": 0.9749,
+      "noun_names_right": 0.9688,
+      "mean": {
+       "who": 0.7682,
+       "whom": 0.7188,
+       "both": 0.5182,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5182,
+       "whole": 0.5182
+      },
+      "one": {
+       "who": 0.6667,
+       "whom": 0.6016,
+       "both": 0.362,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.362,
+       "whole": 0.362
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.599,
+       "whom": 0.5495,
+       "both": 0.3333,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3333,
+       "whole": 0.3333
+      },
+      "true_dictionary": {
+       "who": 0.7943,
+       "whom": 0.737,
+       "both": 0.5469,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5469,
+       "whole": 0.5469
+      },
+      "without_the_swap": {
+       "who": 0.5156,
+       "whom": 0.4948,
+       "both": 0.2135,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2135,
+       "whole": 0.2135
+      }
+     },
+     {
+      "b": "SmolLM2-1.7B",
+      "dictionary_right": 0.9931,
+      "names_right": 0.995,
+      "noun_names_right": 1.0,
+      "mean": {
+       "who": 0.7995,
+       "whom": 0.7448,
+       "both": 0.5599,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5599,
+       "whole": 0.5599
+      },
+      "one": {
+       "who": 0.6875,
+       "whom": 0.6198,
+       "both": 0.375,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.375,
+       "whole": 0.375
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.599,
+       "whom": 0.5495,
+       "both": 0.3333,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3333,
+       "whole": 0.3333
+      },
+      "true_dictionary": {
+       "who": 0.7995,
+       "whom": 0.7448,
+       "both": 0.5599,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5599,
+       "whole": 0.5599
+      },
+      "without_the_swap": {
+       "who": 0.6901,
+       "whom": 0.6536,
+       "both": 0.3932,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3932,
+       "whole": 0.3932
+      }
+     },
+     {
+      "b": "TinyLlama-1.1B",
+      "dictionary_right": 1.0,
+      "names_right": 0.9861,
+      "noun_names_right": 0.9896,
+      "mean": {
+       "who": 0.7943,
+       "whom": 0.7396,
+       "both": 0.5599,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5599,
+       "whole": 0.5599
+      },
+      "one": {
+       "who": 0.6823,
+       "whom": 0.6146,
+       "both": 0.3698,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3698,
+       "whole": 0.3698
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.599,
+       "whom": 0.5495,
+       "both": 0.3333,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3333,
+       "whole": 0.3333
+      },
+      "true_dictionary": {
+       "who": 0.7943,
+       "whom": 0.7396,
+       "both": 0.5599,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5599,
+       "whole": 0.5599
+      },
+      "without_the_swap": {
+       "who": 0.6484,
+       "whom": 0.6276,
+       "both": 0.3594,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3594,
+       "whole": 0.3594
+      }
+     }
+    ]
+   },
+   {
+    "a": "gpt2",
+    "group": "set_aside",
+    "explained_left_out": 0.7267,
+    "own_names": {
+     "mean": {
+      "who": 0.8411,
+      "whom": 0.8411,
+      "both": 0.6823,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6823,
+      "whole": 0.6823
+     },
+     "one": {
+      "who": 0.6667,
+      "whom": 0.638,
+      "both": 0.3073,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3073,
+      "whole": 0.3073
+     }
+    },
+    "pairs": [
+     {
+      "b": "gemma-2-2b",
+      "dictionary_right": 0.9097,
+      "names_right": 0.9426,
+      "noun_names_right": 0.875,
+      "mean": {
+       "who": 0.7344,
+       "whom": 0.7318,
+       "both": 0.5104,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5104,
+       "whole": 0.5104
+      },
+      "one": {
+       "who": 0.5807,
+       "whom": 0.5625,
+       "both": 0.2344,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2344,
+       "whole": 0.2344
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0521,
+       "whom": 0.0547,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "true_dictionary": {
+       "who": 0.7578,
+       "whom": 0.7474,
+       "both": 0.5365,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5365,
+       "whole": 0.5365
+      },
+      "without_the_swap": {
+       "who": 0.4505,
+       "whom": 0.4557,
+       "both": 0.1719,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1719,
+       "whole": 0.1719
+      }
+     },
+     {
+      "b": "pythia-410m",
+      "dictionary_right": 0.8924,
+      "names_right": 0.9787,
+      "noun_names_right": 0.9062,
+      "mean": {
+       "who": 0.7708,
+       "whom": 0.7682,
+       "both": 0.5755,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5755,
+       "whole": 0.5755
+      },
+      "one": {
+       "who": 0.6172,
+       "whom": 0.5833,
+       "both": 0.2786,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2786,
+       "whole": 0.2786
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0521,
+       "whom": 0.0547,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "true_dictionary": {
+       "who": 0.7995,
+       "whom": 0.7995,
+       "both": 0.6302,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6302,
+       "whole": 0.6302
+      },
+      "without_the_swap": {
+       "who": 0.5104,
+       "whom": 0.5156,
+       "both": 0.2083,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2083,
+       "whole": 0.2083
+      }
+     },
+     {
+      "b": "SmolLM2-1.7B",
+      "dictionary_right": 0.8785,
+      "names_right": 0.9656,
+      "noun_names_right": 0.9271,
+      "mean": {
+       "who": 0.7891,
+       "whom": 0.7891,
+       "both": 0.599,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.599,
+       "whole": 0.599
+      },
+      "one": {
+       "who": 0.6302,
+       "whom": 0.599,
+       "both": 0.2839,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2839,
+       "whole": 0.2839
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0026,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0521,
+       "whom": 0.0547,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "true_dictionary": {
+       "who": 0.8125,
+       "whom": 0.8151,
+       "both": 0.638,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.638,
+       "whole": 0.638
+      },
+      "without_the_swap": {
+       "who": 0.4948,
+       "whom": 0.4818,
+       "both": 0.2161,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2161,
+       "whole": 0.2161
+      }
+     },
+     {
+      "b": "TinyLlama-1.1B",
+      "dictionary_right": 0.7431,
+      "names_right": 0.8976,
+      "noun_names_right": 0.7292,
+      "mean": {
+       "who": 0.625,
+       "whom": 0.6302,
+       "both": 0.375,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.375,
+       "whole": 0.375
+      },
+      "one": {
+       "who": 0.513,
+       "whom": 0.4896,
+       "both": 0.2109,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2109,
+       "whole": 0.2109
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0521,
+       "whom": 0.0547,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "true_dictionary": {
+       "who": 0.7396,
+       "whom": 0.75,
+       "both": 0.5365,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5365,
+       "whole": 0.5365
+      },
+      "without_the_swap": {
+       "who": 0.2656,
+       "whom": 0.2786,
+       "both": 0.0365,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0365,
+       "whole": 0.0365
+      }
+     }
+    ]
+   },
+   {
+    "a": "gpt2-large",
+    "group": "set_aside",
+    "explained_left_out": 0.6423,
+    "own_names": {
+     "mean": {
+      "who": 0.901,
+      "whom": 0.875,
+      "both": 0.7839,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.7839,
+      "whole": 0.7839
+     },
+     "one": {
+      "who": 0.7292,
+      "whom": 0.6849,
+      "both": 0.4453,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4453,
+      "whole": 0.4453
+     }
+    },
+    "pairs": [
+     {
+      "b": "gemma-2-2b",
+      "dictionary_right": 0.9653,
+      "names_right": 0.9726,
+      "noun_names_right": 0.9792,
+      "mean": {
+       "who": 0.8828,
+       "whom": 0.8646,
+       "both": 0.7552,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7552,
+       "whole": 0.7552
+      },
+      "one": {
+       "who": 0.7214,
+       "whom": 0.6693,
+       "both": 0.4193,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4193,
+       "whole": 0.4193
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0781,
+       "whom": 0.0755,
+       "both": 0.0052,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0052,
+       "whole": 0.0052
+      },
+      "true_dictionary": {
+       "who": 0.8932,
+       "whom": 0.8698,
+       "both": 0.7708,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7708,
+       "whole": 0.7708
+      },
+      "without_the_swap": {
+       "who": 0.5885,
+       "whom": 0.5521,
+       "both": 0.2943,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2943,
+       "whole": 0.2943
+      }
+     },
+     {
+      "b": "pythia-410m",
+      "dictionary_right": 0.9514,
+      "names_right": 0.99,
+      "noun_names_right": 0.9792,
+      "mean": {
+       "who": 0.8802,
+       "whom": 0.8594,
+       "both": 0.75,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.75,
+       "whole": 0.75
+      },
+      "one": {
+       "who": 0.7161,
+       "whom": 0.6719,
+       "both": 0.4323,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4323,
+       "whole": 0.4323
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0781,
+       "whom": 0.0755,
+       "both": 0.0052,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0052,
+       "whole": 0.0052
+      },
+      "true_dictionary": {
+       "who": 0.8906,
+       "whom": 0.8698,
+       "both": 0.7682,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7682,
+       "whole": 0.7682
+      },
+      "without_the_swap": {
+       "who": 0.6849,
+       "whom": 0.6354,
+       "both": 0.4271,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4271,
+       "whole": 0.4271
+      }
+     },
+     {
+      "b": "SmolLM2-1.7B",
+      "dictionary_right": 0.8993,
+      "names_right": 0.984,
+      "noun_names_right": 0.9792,
+      "mean": {
+       "who": 0.8828,
+       "whom": 0.862,
+       "both": 0.7552,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7552,
+       "whole": 0.7552
+      },
+      "one": {
+       "who": 0.7161,
+       "whom": 0.6693,
+       "both": 0.4193,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4193,
+       "whole": 0.4193
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0781,
+       "whom": 0.0755,
+       "both": 0.0052,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0052,
+       "whole": 0.0052
+      },
+      "true_dictionary": {
+       "who": 0.8828,
+       "whom": 0.862,
+       "both": 0.7552,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7552,
+       "whole": 0.7552
+      },
+      "without_the_swap": {
+       "who": 0.6224,
+       "whom": 0.5859,
+       "both": 0.3516,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3516,
+       "whole": 0.3516
+      }
+     },
+     {
+      "b": "TinyLlama-1.1B",
+      "dictionary_right": 0.8715,
+      "names_right": 0.9552,
+      "noun_names_right": 0.9688,
+      "mean": {
+       "who": 0.8724,
+       "whom": 0.849,
+       "both": 0.7318,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7318,
+       "whole": 0.7318
+      },
+      "one": {
+       "who": 0.7109,
+       "whom": 0.6667,
+       "both": 0.4219,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4219,
+       "whole": 0.4219
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0781,
+       "whom": 0.0755,
+       "both": 0.0052,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0052,
+       "whole": 0.0052
+      },
+      "true_dictionary": {
+       "who": 0.8828,
+       "whom": 0.8594,
+       "both": 0.75,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.75,
+       "whole": 0.75
+      },
+      "without_the_swap": {
+       "who": 0.5807,
+       "whom": 0.5208,
+       "both": 0.2969,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2969,
+       "whole": 0.2969
+      }
+     }
+    ]
+   },
+   {
+    "a": "pythia-410m",
+    "group": "set_aside",
+    "explained_left_out": 0.6217,
+    "own_names": {
+     "mean": {
+      "who": 0.8411,
+      "whom": 0.8594,
+      "both": 0.7135,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.7135,
+      "whole": 0.7135
+     },
+     "one": {
+      "who": 0.6589,
+      "whom": 0.6536,
+      "both": 0.4115,
+      "turned": 0.0052,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4115,
+      "whole": 0.4115
+     }
+    },
+    "pairs": [
+     {
+      "b": "gemma-2-2b",
+      "dictionary_right": 0.9444,
+      "names_right": 0.9784,
+      "noun_names_right": 0.9792,
+      "mean": {
+       "who": 0.8333,
+       "whom": 0.8438,
+       "both": 0.6979,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6979,
+       "whole": 0.6979
+      },
+      "one": {
+       "who": 0.651,
+       "whom": 0.6536,
+       "both": 0.4036,
+       "turned": 0.0052,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4036,
+       "whole": 0.4036
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0781,
+       "whom": 0.0911,
+       "both": 0.0078,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0078,
+       "whole": 0.0078
+      },
+      "true_dictionary": {
+       "who": 0.8281,
+       "whom": 0.8464,
+       "both": 0.6927,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6927,
+       "whole": 0.6927
+      },
+      "without_the_swap": {
+       "who": 0.474,
+       "whom": 0.5078,
+       "both": 0.2031,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2031,
+       "whole": 0.2031
+      }
+     },
+     {
+      "b": "gpt2",
+      "dictionary_right": 0.8819,
+      "names_right": 0.9739,
+      "noun_names_right": 0.875,
+      "mean": {
+       "who": 0.7448,
+       "whom": 0.7526,
+       "both": 0.5495,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5495,
+       "whole": 0.5495
+      },
+      "one": {
+       "who": 0.5885,
+       "whom": 0.5885,
+       "both": 0.3307,
+       "turned": 0.0052,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3307,
+       "whole": 0.3307
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0781,
+       "whom": 0.0911,
+       "both": 0.0078,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0078,
+       "whole": 0.0078
+      },
+      "true_dictionary": {
+       "who": 0.7682,
+       "whom": 0.7839,
+       "both": 0.5911,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5911,
+       "whole": 0.5911
+      },
+      "without_the_swap": {
+       "who": 0.4375,
+       "whom": 0.4349,
+       "both": 0.1693,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1693,
+       "whole": 0.1693
+      }
+     },
+     {
+      "b": "gpt2-large",
+      "dictionary_right": 0.9653,
+      "names_right": 0.989,
+      "noun_names_right": 0.9896,
+      "mean": {
+       "who": 0.8333,
+       "whom": 0.8542,
+       "both": 0.7031,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7031,
+       "whole": 0.7031
+      },
+      "one": {
+       "who": 0.6562,
+       "whom": 0.6536,
+       "both": 0.4115,
+       "turned": 0.0052,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4115,
+       "whole": 0.4115
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0781,
+       "whom": 0.0911,
+       "both": 0.0078,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0078,
+       "whole": 0.0078
+      },
+      "true_dictionary": {
+       "who": 0.8411,
+       "whom": 0.8594,
+       "both": 0.7135,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7135,
+       "whole": 0.7135
+      },
+      "without_the_swap": {
+       "who": 0.6016,
+       "whom": 0.6432,
+       "both": 0.3646,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3646,
+       "whole": 0.3646
+      }
+     },
+     {
+      "b": "SmolLM2-1.7B",
+      "dictionary_right": 0.9618,
+      "names_right": 0.9886,
+      "noun_names_right": 0.9792,
+      "mean": {
+       "who": 0.8255,
+       "whom": 0.8411,
+       "both": 0.6875,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6875,
+       "whole": 0.6875
+      },
+      "one": {
+       "who": 0.6458,
+       "whom": 0.6406,
+       "both": 0.3984,
+       "turned": 0.0052,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3984,
+       "whole": 0.3984
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0781,
+       "whom": 0.0911,
+       "both": 0.0078,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0078,
+       "whole": 0.0078
+      },
+      "true_dictionary": {
+       "who": 0.8359,
+       "whom": 0.8516,
+       "both": 0.7031,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7031,
+       "whole": 0.7031
+      },
+      "without_the_swap": {
+       "who": 0.5781,
+       "whom": 0.6276,
+       "both": 0.3385,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3385,
+       "whole": 0.3385
+      }
+     },
+     {
+      "b": "TinyLlama-1.1B",
+      "dictionary_right": 0.8924,
+      "names_right": 0.9633,
+      "noun_names_right": 0.9375,
+      "mean": {
+       "who": 0.7839,
+       "whom": 0.8021,
+       "both": 0.6172,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6172,
+       "whole": 0.6172
+      },
+      "one": {
+       "who": 0.6146,
+       "whom": 0.6042,
+       "both": 0.3516,
+       "turned": 0.0052,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3516,
+       "whole": 0.3516
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.0781,
+       "whom": 0.0911,
+       "both": 0.0078,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0078,
+       "whole": 0.0078
+      },
+      "true_dictionary": {
+       "who": 0.8307,
+       "whom": 0.8516,
+       "both": 0.7005,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.7005,
+       "whole": 0.7005
+      },
+      "without_the_swap": {
+       "who": 0.4896,
+       "whom": 0.5,
+       "both": 0.2292,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2292,
+       "whole": 0.2292
+      }
+     }
+    ]
+   },
+   {
+    "a": "SmolLM2-1.7B",
+    "group": "set_aside",
+    "explained_left_out": 0.51,
+    "own_names": {
+     "mean": {
+      "who": 0.75,
+      "whom": 0.7604,
+      "both": 0.5625,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5625,
+      "whole": 0.5625
+     },
+     "one": {
+      "who": 0.4531,
+      "whom": 0.3958,
+      "both": 0.1615,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.1615,
+      "whole": 0.1615
+     }
+    },
+    "pairs": [
+     {
+      "b": "gemma-2-2b",
+      "dictionary_right": 0.9167,
+      "names_right": 0.9907,
+      "noun_names_right": 1.0,
+      "mean": {
+       "who": 0.75,
+       "whom": 0.7604,
+       "both": 0.5625,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5625,
+       "whole": 0.5625
+      },
+      "one": {
+       "who": 0.4557,
+       "whom": 0.401,
+       "both": 0.1615,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1615,
+       "whole": 0.1615
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.3125,
+       "whom": 0.3177,
+       "both": 0.099,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.099,
+       "whole": 0.099
+      },
+      "true_dictionary": {
+       "who": 0.75,
+       "whom": 0.7604,
+       "both": 0.5625,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5625,
+       "whole": 0.5625
+      },
+      "without_the_swap": {
+       "who": 0.4141,
+       "whom": 0.3932,
+       "both": 0.1562,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1562,
+       "whole": 0.1562
+      }
+     },
+     {
+      "b": "gpt2",
+      "dictionary_right": 0.8819,
+      "names_right": 0.9629,
+      "noun_names_right": 0.8542,
+      "mean": {
+       "who": 0.6458,
+       "whom": 0.651,
+       "both": 0.4141,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4141,
+       "whole": 0.4141
+      },
+      "one": {
+       "who": 0.3854,
+       "whom": 0.3359,
+       "both": 0.1354,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1354,
+       "whole": 0.1354
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.3125,
+       "whom": 0.3177,
+       "both": 0.099,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.099,
+       "whole": 0.099
+      },
+      "true_dictionary": {
+       "who": 0.6719,
+       "whom": 0.6797,
+       "both": 0.4583,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4583,
+       "whole": 0.4583
+      },
+      "without_the_swap": {
+       "who": 0.3333,
+       "whom": 0.3203,
+       "both": 0.0964,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0964,
+       "whole": 0.0964
+      }
+     },
+     {
+      "b": "gpt2-large",
+      "dictionary_right": 0.9618,
+      "names_right": 0.988,
+      "noun_names_right": 0.9688,
+      "mean": {
+       "who": 0.7266,
+       "whom": 0.7344,
+       "both": 0.5339,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5339,
+       "whole": 0.5339
+      },
+      "one": {
+       "who": 0.4401,
+       "whom": 0.388,
+       "both": 0.1589,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1589,
+       "whole": 0.1589
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.3125,
+       "whom": 0.3177,
+       "both": 0.099,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.099,
+       "whole": 0.099
+      },
+      "true_dictionary": {
+       "who": 0.737,
+       "whom": 0.7448,
+       "both": 0.5417,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5417,
+       "whole": 0.5417
+      },
+      "without_the_swap": {
+       "who": 0.4974,
+       "whom": 0.4661,
+       "both": 0.2188,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2188,
+       "whole": 0.2188
+      }
+     },
+     {
+      "b": "pythia-410m",
+      "dictionary_right": 0.9618,
+      "names_right": 0.9911,
+      "noun_names_right": 0.9792,
+      "mean": {
+       "who": 0.7318,
+       "whom": 0.7422,
+       "both": 0.5286,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5286,
+       "whole": 0.5286
+      },
+      "one": {
+       "who": 0.4375,
+       "whom": 0.3828,
+       "both": 0.1406,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1406,
+       "whole": 0.1406
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.3125,
+       "whom": 0.3177,
+       "both": 0.099,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.099,
+       "whole": 0.099
+      },
+      "true_dictionary": {
+       "who": 0.75,
+       "whom": 0.7604,
+       "both": 0.5625,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5625,
+       "whole": 0.5625
+      },
+      "without_the_swap": {
+       "who": 0.513,
+       "whom": 0.5078,
+       "both": 0.2318,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2318,
+       "whole": 0.2318
+      }
+     },
+     {
+      "b": "TinyLlama-1.1B",
+      "dictionary_right": 0.9167,
+      "names_right": 0.9894,
+      "noun_names_right": 1.0,
+      "mean": {
+       "who": 0.75,
+       "whom": 0.7604,
+       "both": 0.5625,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5625,
+       "whole": 0.5625
+      },
+      "one": {
+       "who": 0.4531,
+       "whom": 0.3958,
+       "both": 0.1615,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1615,
+       "whole": 0.1615
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0026,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.3125,
+       "whom": 0.3177,
+       "both": 0.099,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.099,
+       "whole": 0.099
+      },
+      "true_dictionary": {
+       "who": 0.75,
+       "whom": 0.7604,
+       "both": 0.5625,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5625,
+       "whole": 0.5625
+      },
+      "without_the_swap": {
+       "who": 0.4661,
+       "whom": 0.4766,
+       "both": 0.2161,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2161,
+       "whole": 0.2161
+      }
+     }
+    ]
+   },
+   {
+    "a": "TinyLlama-1.1B",
+    "group": "set_aside",
+    "explained_left_out": 0.5251,
+    "own_names": {
+     "mean": {
+      "who": 0.7891,
+      "whom": 0.7995,
+      "both": 0.6172,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6172,
+      "whole": 0.6172
+     },
+     "one": {
+      "who": 0.4948,
+      "whom": 0.5104,
+      "both": 0.2135,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2135,
+      "whole": 0.2135
+     }
+    },
+    "pairs": [
+     {
+      "b": "gemma-2-2b",
+      "dictionary_right": 1.0,
+      "names_right": 0.9905,
+      "noun_names_right": 1.0,
+      "mean": {
+       "who": 0.7891,
+       "whom": 0.8047,
+       "both": 0.6224,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6224,
+       "whole": 0.6224
+      },
+      "one": {
+       "who": 0.4974,
+       "whom": 0.5156,
+       "both": 0.2135,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2135,
+       "whole": 0.2135
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.2318,
+       "whom": 0.2422,
+       "both": 0.0599,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0599,
+       "whole": 0.0599
+      },
+      "true_dictionary": {
+       "who": 0.7891,
+       "whom": 0.8047,
+       "both": 0.6224,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6224,
+       "whole": 0.6224
+      },
+      "without_the_swap": {
+       "who": 0.5651,
+       "whom": 0.5625,
+       "both": 0.3073,
+       "turned": 0.0052,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.3073,
+       "whole": 0.3073
+      }
+     },
+     {
+      "b": "gpt2",
+      "dictionary_right": 0.8368,
+      "names_right": 0.9488,
+      "noun_names_right": 0.8333,
+      "mean": {
+       "who": 0.6693,
+       "whom": 0.6667,
+       "both": 0.4375,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4375,
+       "whole": 0.4375
+      },
+      "one": {
+       "who": 0.4193,
+       "whom": 0.4375,
+       "both": 0.1589,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.1589,
+       "whole": 0.1589
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.2318,
+       "whom": 0.2422,
+       "both": 0.0599,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0599,
+       "whole": 0.0599
+      },
+      "true_dictionary": {
+       "who": 0.6797,
+       "whom": 0.6823,
+       "both": 0.4505,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4505,
+       "whole": 0.4505
+      },
+      "without_the_swap": {
+       "who": 0.2526,
+       "whom": 0.2318,
+       "both": 0.0469,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0469,
+       "whole": 0.0469
+      }
+     },
+     {
+      "b": "gpt2-large",
+      "dictionary_right": 0.9444,
+      "names_right": 0.9836,
+      "noun_names_right": 0.9792,
+      "mean": {
+       "who": 0.7734,
+       "whom": 0.7917,
+       "both": 0.6016,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6016,
+       "whole": 0.6016
+      },
+      "one": {
+       "who": 0.4896,
+       "whom": 0.5104,
+       "both": 0.2109,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2109,
+       "whole": 0.2109
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.2318,
+       "whom": 0.2422,
+       "both": 0.0599,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0599,
+       "whole": 0.0599
+      },
+      "true_dictionary": {
+       "who": 0.7734,
+       "whom": 0.7891,
+       "both": 0.6016,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6016,
+       "whole": 0.6016
+      },
+      "without_the_swap": {
+       "who": 0.4766,
+       "whom": 0.487,
+       "both": 0.2214,
+       "turned": 0.0026,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2214,
+       "whole": 0.2214
+      }
+     },
+     {
+      "b": "pythia-410m",
+      "dictionary_right": 0.9618,
+      "names_right": 0.983,
+      "noun_names_right": 0.9792,
+      "mean": {
+       "who": 0.7734,
+       "whom": 0.7865,
+       "both": 0.5964,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.5964,
+       "whole": 0.5964
+      },
+      "one": {
+       "who": 0.487,
+       "whom": 0.5078,
+       "both": 0.2109,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2109,
+       "whole": 0.2109
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.2318,
+       "whom": 0.2422,
+       "both": 0.0599,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0599,
+       "whole": 0.0599
+      },
+      "true_dictionary": {
+       "who": 0.7812,
+       "whom": 0.7917,
+       "both": 0.6068,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6068,
+       "whole": 0.6068
+      },
+      "without_the_swap": {
+       "who": 0.5651,
+       "whom": 0.5469,
+       "both": 0.2995,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2995,
+       "whole": 0.2995
+      }
+     },
+     {
+      "b": "SmolLM2-1.7B",
+      "dictionary_right": 0.9931,
+      "names_right": 0.9929,
+      "noun_names_right": 1.0,
+      "mean": {
+       "who": 0.7891,
+       "whom": 0.7995,
+       "both": 0.6172,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6172,
+       "whole": 0.6172
+      },
+      "one": {
+       "who": 0.4948,
+       "whom": 0.5104,
+       "both": 0.2135,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.2135,
+       "whole": 0.2135
+      },
+      "wrong_tellings": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "wrong_dictionary": {
+       "who": 0.0,
+       "whom": 0.0,
+       "both": 0.0,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0,
+       "whole": 0.0
+      },
+      "spelling": {
+       "who": 0.2318,
+       "whom": 0.2422,
+       "both": 0.0599,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.0599,
+       "whole": 0.0599
+      },
+      "true_dictionary": {
+       "who": 0.7891,
+       "whom": 0.7995,
+       "both": 0.6172,
+       "turned": 0.0,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.6172,
+       "whole": 0.6172
+      },
+      "without_the_swap": {
+       "who": 0.638,
+       "whom": 0.6328,
+       "both": 0.4062,
+       "turned": 0.0078,
+       "verb": 1.0,
+       "voice": 1.0,
+       "all": 0.4062,
+       "whole": 0.4062
+      }
+     }
+    ]
+   }
+  ],
+  "chorus_rows": [
+   {
+    "b": "gpt2-medium",
+    "group": "fresh",
+    "senders": [
+     "pythia-1.4b",
+     "Qwen3-0.6B",
+     "bloom-560m",
+     "gemma-3-1b",
+     "mamba-1.4b"
+    ],
+    "read": {
+     "who": 0.9453,
+     "whom": 0.9427,
+     "both": 0.8932,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.8932,
+     "whole": 0.8932
+    }
+   },
+   {
+    "b": "pythia-1.4b",
+    "group": "fresh",
+    "senders": [
+     "gpt2-medium",
+     "Qwen3-0.6B",
+     "bloom-560m",
+     "gemma-3-1b",
+     "mamba-1.4b"
+    ],
+    "read": {
+     "who": 0.9688,
+     "whom": 0.9609,
+     "both": 0.9323,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.9323,
+     "whole": 0.9323
+    }
+   },
+   {
+    "b": "Qwen3-0.6B",
+    "group": "fresh",
+    "senders": [
+     "gpt2-medium",
+     "pythia-1.4b",
+     "bloom-560m",
+     "gemma-3-1b",
+     "mamba-1.4b"
+    ],
+    "read": {
+     "who": 0.9479,
+     "whom": 0.9375,
+     "both": 0.8854,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.8854,
+     "whole": 0.8854
+    }
+   },
+   {
+    "b": "bloom-560m",
+    "group": "fresh",
+    "senders": [
+     "gpt2-medium",
+     "pythia-1.4b",
+     "Qwen3-0.6B",
+     "gemma-3-1b",
+     "mamba-1.4b"
+    ],
+    "read": {
+     "who": 0.9427,
+     "whom": 0.9401,
+     "both": 0.8828,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.8828,
+     "whole": 0.8828
+    }
+   },
+   {
+    "b": "gemma-3-1b",
+    "group": "fresh",
+    "senders": [
+     "gpt2-medium",
+     "pythia-1.4b",
+     "Qwen3-0.6B",
+     "bloom-560m",
+     "mamba-1.4b"
+    ],
+    "read": {
+     "who": 0.9453,
+     "whom": 0.9635,
+     "both": 0.9089,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.9089,
+     "whole": 0.9089
+    }
+   },
+   {
+    "b": "mamba-1.4b",
+    "group": "fresh",
+    "senders": [
+     "gpt2-medium",
+     "pythia-1.4b",
+     "Qwen3-0.6B",
+     "bloom-560m",
+     "gemma-3-1b"
+    ],
+    "read": {
+     "who": 0.9688,
+     "whom": 0.9531,
+     "both": 0.9219,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.9219,
+     "whole": 0.9219
+    }
+   },
+   {
+    "b": "gemma-2-2b",
+    "group": "set_aside",
+    "senders": [
+     "gpt2",
+     "pythia-410m",
+     "SmolLM2-1.7B",
+     "TinyLlama-1.1B"
+    ],
+    "read": {
+     "who": 0.9557,
+     "whom": 0.9609,
+     "both": 0.9167,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.9167,
+     "whole": 0.9167
+    }
+   },
+   {
+    "b": "gpt2",
+    "group": "set_aside",
+    "senders": [
+     "gemma-2-2b",
+     "pythia-410m",
+     "SmolLM2-1.7B",
+     "TinyLlama-1.1B"
+    ],
+    "read": {
+     "who": 0.8333,
+     "whom": 0.8359,
+     "both": 0.6953,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.6953,
+     "whole": 0.6953
+    }
+   },
+   {
+    "b": "gpt2-large",
+    "group": "set_aside",
+    "senders": [
+     "gemma-2-2b",
+     "pythia-410m",
+     "SmolLM2-1.7B",
+     "TinyLlama-1.1B"
+    ],
+    "read": {
+     "who": 0.9714,
+     "whom": 0.9609,
+     "both": 0.9323,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.9323,
+     "whole": 0.9323
+    }
+   },
+   {
+    "b": "pythia-410m",
+    "group": "set_aside",
+    "senders": [
+     "gemma-2-2b",
+     "gpt2",
+     "SmolLM2-1.7B",
+     "TinyLlama-1.1B"
+    ],
+    "read": {
+     "who": 0.9635,
+     "whom": 0.9531,
+     "both": 0.9193,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.9193,
+     "whole": 0.9193
+    }
+   },
+   {
+    "b": "SmolLM2-1.7B",
+    "group": "set_aside",
+    "senders": [
+     "gemma-2-2b",
+     "gpt2",
+     "pythia-410m",
+     "TinyLlama-1.1B"
+    ],
+    "read": {
+     "who": 0.9714,
+     "whom": 0.9531,
+     "both": 0.9245,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.9245,
+     "whole": 0.9245
+    }
+   },
+   {
+    "b": "TinyLlama-1.1B",
+    "group": "set_aside",
+    "senders": [
+     "gemma-2-2b",
+     "gpt2",
+     "pythia-410m",
+     "SmolLM2-1.7B"
+    ],
+    "read": {
+     "who": 0.9583,
+     "whom": 0.9661,
+     "both": 0.9271,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.9271,
+     "whole": 0.9271
+    }
+   }
+  ],
+  "above_spelling": 0.4712,
+  "above_no_swap": 0.3441,
+  "control": {
+   "set_is_the_plans": 1,
+   "models_present": [
+    "gpt2-medium",
+    "pythia-1.4b",
+    "Qwen3-0.6B",
+    "bloom-560m",
+    "gemma-3-1b",
+    "mamba-1.4b",
+    "gemma-2-2b",
+    "gpt2",
+    "gpt2-large",
+    "pythia-410m",
+    "SmolLM2-1.7B",
+    "TinyLlama-1.1B"
+   ],
+   "models_missing": [],
+   "together_against_alone": 1,
+   "against_stored_words": 1,
+   "shapes_ok": 1,
+   "n_fresh": 6,
+   "n_set_aside": 6,
+   "wrong_handshake_whole": 0.0,
+   "ok": 1
+  }
+ },
+ "verdict": "SWAP__words_first_then_who_did_what_to_whom__out_of_five_thousand__not_every_line",
+ "gates": {
+  "G_ctrl": true,
+  "G_whole": true,
+  "G_every": false,
+  "G_swap": true,
+  "G_spell": true,
+  "G_one": true,
+  "G_chorus": true
+ },
+ "gates_sha256": "0affbf3b30c7a4d3c45e13972503ea5c1c500b34a046f5a4f67292f795772ce7"
+}

@@ -1,0 +1,194 @@
+{
+ "set_sha256": "e0d7c3c9aa184f594776fee7549f91ee0046ff69a07b7a1d7b6718cc73e4d1ba",
+ "models": {
+  "gpt2-medium": {
+   "repo": "gpt2-medium",
+   "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da",
+   "layer": 15,
+   "n_layers": 24,
+   "dtype": "float16",
+   "device": "cuda",
+   "control_against_the_sentence_study": {
+    "min_cos": 0.999999,
+    "n": 24,
+    "bar": 0.999,
+    "ok": true
+   },
+   "seconds": 152.8
+  },
+  "pythia-1.4b": {
+   "repo": "EleutherAI/pythia-1.4b",
+   "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+   "layer": 15,
+   "n_layers": 24,
+   "dtype": "float16",
+   "device": "cuda",
+   "control_against_the_sentence_study": {
+    "min_cos": 0.999998,
+    "n": 24,
+    "bar": 0.999,
+    "ok": true
+   },
+   "seconds": 166.4
+  },
+  "Qwen3-0.6B": {
+   "repo": "Qwen/Qwen3-0.6B",
+   "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+   "layer": 18,
+   "n_layers": 28,
+   "dtype": "float16",
+   "device": "cuda",
+   "control_against_the_sentence_study": {
+    "min_cos": 0.999998,
+    "n": 24,
+    "bar": 0.999,
+    "ok": true
+   },
+   "seconds": 455.9
+  },
+  "bloom-560m": {
+   "repo": "bigscience/bloom-560m",
+   "revision": "ac2ae5fab2ce3f9f40dc79b5ca9f637430d24971",
+   "layer": 15,
+   "n_layers": 24,
+   "dtype": "float16",
+   "device": "cuda",
+   "control_against_the_sentence_study": {
+    "min_cos": 0.999997,
+    "n": 24,
+    "bar": 0.999,
+    "ok": true
+   },
+   "seconds": 166.7
+  },
+  "gemma-3-1b": {
+   "repo": "google/gemma-3-1b-pt",
+   "revision": "fcf18a2a879aab110ca39f8bffbccd5d49d8eb29",
+   "layer": 17,
+   "n_layers": 26,
+   "dtype": "float32",
+   "device": "cuda",
+   "control_against_the_sentence_study": {
+    "min_cos": 1.0,
+    "n": 24,
+    "bar": 0.999,
+    "ok": true
+   },
+   "seconds": 457.7
+  },
+  "mamba-1.4b": {
+   "repo": "state-spaces/mamba-1.4b-hf",
+   "revision": "6e46eae61c27280517feef46f536d16b91076f08",
+   "layer": 31,
+   "n_layers": 48,
+   "dtype": "float16",
+   "device": "cuda",
+   "control_against_the_sentence_study": {
+    "min_cos": 0.999994,
+    "n": 24,
+    "bar": 0.999,
+    "ok": true
+   },
+   "seconds": 947.3
+  },
+  "gemma-2-2b": {
+   "repo": "google/gemma-2-2b-it",
+   "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+   "layer": 17,
+   "n_layers": 26,
+   "dtype": "float16",
+   "device": "cuda",
+   "control_against_the_sentence_study": {
+    "min_cos": 0.999998,
+    "n": 24,
+    "bar": 0.999,
+    "ok": true
+   },
+   "seconds": 385.7
+  },
+  "gpt2": {
+   "repo": "gpt2",
+   "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+   "layer": 7,
+   "n_layers": 12,
+   "dtype": "float16",
+   "device": "cuda",
+   "control_against_the_sentence_study": {
+    "min_cos": 0.999998,
+    "n": 24,
+    "bar": 0.999,
+    "ok": true
+   },
+   "seconds": 58.6
+  },
+  "gpt2-large": {
+   "repo": "gpt2-large",
+   "revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+   "layer": 23,
+   "n_layers": 36,
+   "dtype": "float16",
+   "device": "cuda",
+   "control_against_the_sentence_study": {
+    "min_cos": 0.999997,
+    "n": 24,
+    "bar": 0.999,
+    "ok": true
+   },
+   "seconds": 166.3
+  },
+  "pythia-410m": {
+   "repo": "EleutherAI/pythia-410m",
+   "revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+   "layer": 15,
+   "n_layers": 24,
+   "dtype": "float16",
+   "device": "cuda",
+   "control_against_the_sentence_study": {
+    "min_cos": 0.999998,
+    "n": 24,
+    "bar": 0.999,
+    "ok": true
+   },
+   "seconds": 144.5
+  },
+  "SmolLM2-1.7B": {
+   "repo": "HuggingFaceTB/SmolLM2-1.7B",
+   "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+   "layer": 15,
+   "n_layers": 24,
+   "dtype": "float16",
+   "device": "cuda",
+   "control_against_the_sentence_study": {
+    "min_cos": 0.999998,
+    "n": 24,
+    "bar": 0.999,
+    "ok": true
+   },
+   "seconds": 209.5
+  },
+  "TinyLlama-1.1B": {
+   "repo": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+   "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+   "layer": 14,
+   "n_layers": 22,
+   "dtype": "float16",
+   "device": "cuda",
+   "control_against_the_sentence_study": {
+    "min_cos": 0.999993,
+    "n": 24,
+    "bar": 0.999,
+    "ok": true
+   },
+   "seconds": 288.5
+  }
+ },
+ "failed": {},
+ "control_ok": true,
+ "versions": {
+  "python": "3.12.10",
+  "numpy": "2.4.4",
+  "torch": "2.5.1+cu121",
+  "transformers": "4.57.3",
+  "platform": "Windows-11-10.0.26300-SP0"
+ }
+}
