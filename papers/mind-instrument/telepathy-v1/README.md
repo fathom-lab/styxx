@@ -66,6 +66,8 @@ dictionary found without labels.
 | `PREREG_telepathy_v1_phrase_2026_12_25.md` | sealed plan: the two-word study's states again, with a receiver that learns how the sender builds phrases from 576 shared ones and asks which ordered pair of words would have built the state it was sent. The sender fits nothing. The gates are on both words in order, between the six set-aside models |
 | `telepathy_phrase.py`, `run_phrase.py` | the receiver, and its scoring, numpy only |
 | `practice_phrase.json` | the runner's reading on the nine practice models, made before the seal |
+| `receipt_phrase.json`, `RESULT_telepathy_v1_phrase_2026_12_25.md` | its receipt and write-up: **five result gates of five**. Between set-aside models both words of a phrase a model read itself come back in the right order 0.479 of the time, against 0.199 by the two-word study's reading of the same states, and 0.755 from four senders; one model reading its own states, 0.796. **Those models and phrases had been read before by the two-word study**, ordinary words read lower (0.370), and it takes 576 shared phrases |
+| `checks_after_phrase.py`, `checks_after_phrase.json` | checks run after that receipt, not gated: the receiver written again (0.476), what each part carries, fewer shared phrases, and what stands in for a missed word (one of the same kind, more often than not) |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study

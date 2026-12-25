@@ -1653,3 +1653,43 @@ def test_phrase_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
     sc = rescore(PREREG_PHRASE.read_text(encoding="utf-8"), rec)
     assert sc["code"] is None and sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
     assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_PHRASE)
+
+
+def test_phrase_write_up_states_the_receipts_figures_and_how_fresh_the_test_is():
+    receipt, checks = TV1 / "receipt_phrase.json", TV1 / "checks_after_phrase.json"
+    if not (receipt.exists() and checks.exists()):
+        pytest.skip("the phrase receiver's sealed run has not been committed yet")
+    rec, chk = json.loads(receipt.read_text(encoding="utf-8")), json.loads(checks.read_text(encoding="utf-8"))
+    own = json.loads((TV1 / "receipt_own.json").read_text(encoding="utf-8"))["result"]
+    res = rec["result"]
+    text = (TV1 / "RESULT_telepathy_v1_phrase_2026_12_25.md").read_text(encoding="utf-8")
+    assert rec["verdict"] in text and "Five result gates of five" in text and all(rec["gates"].values())
+    assert "Neither the six set-aside models nor the 288 test phrases are new" in text
+    H, S, C = res["held_out"]["after"], res["same_model_held_out"]["after"], res["chorus"]
+    parts, few = chk["parts"], chk["phrases"]
+    said = [("0.479", H["whole"]), ("0.571", H["first"]), ("0.829", H["second"]), ("0.295", H["whole_min"]),
+            ("0.370", H["whole_hand_written"]), ("0.732", H["whole_drawn"]), ("0.00025", H["swapped"]),
+            ("0.796", S["whole"]), ("0.818", S["first"]), ("0.972", S["second"]), ("0.755", C["held_out"]["whole"]),
+            ("0.792", C["held_out"]["first"]), ("0.948", C["held_out"]["second"]), ("0.622", C["held_out"]["whole_min"]),
+            ("0.843", C["everyone"]["whole"]), ("0.543", res["held_out"]["both"]["whole"]),
+            ("0.567", res["held_out"]["both"]["first"]), ("0.529", res["practice"]["after"]["whole"]),
+            ("0.735", res["same_model_practice"]["after"]["whole"]), ("0.199", own["held_out"]["whole"]),
+            ("0.508", own["same_model"]["whole"]), ("0.073", own["held_out"]["whole_min"]),
+            ("0.476", chk["recount"]["whole"]), ("0.278", chk["recount"]["lowest_whole"]),
+            ("0.300", parts["from states to words"]["whole"]), ("0.127", parts["errors not weighed"]["whole"]),
+            ("0.391", parts["each word by itself"]["whole"]), ("0.112", few["144 phrases"]["whole"]),
+            ("0.290", few["288 phrases"]["whole"]), ("0.404", few["432 phrases"]["whole"]),
+            ("0.576", chk["misses"]["named_one_of_the_same_kind"]), ("0.739", chk["misses"]["named_one_of_the_same_kind_second"]),
+            ("0.038", chk["misses"]["chance_of_the_same_kind"])]
+    for shown, value in said:
+        assert shown in text and float(shown) == pytest.approx(value, abs=0.00055), shown
+    X = [r for r in res["rows"] if r["xfam"] and r["held_a"] and r["held_b"]]
+    v = [r["read"]["after"]["whole"] for r in X]
+    old = {(r["a"], r["b"]): r["read"]["after/fitted"]["whole"] for r in own["rows"]}
+    assert "All 28 pairs read more" in text and all(r["read"]["after"]["whole"] > old[r["a"], r["b"]] for r in X)
+    assert "22 are at or over the bar of 0.4 and 11 at or over 0.5" in text
+    assert sum(x >= 0.4 for x in v) == 22 and sum(x >= 0.5 for x in v) == 11
+    assert "Seven of the 28 pairs" in text and sum(r["read"]["after"]["whole_hand_written"] < 0.3 for r in X) == 7
+    ones = [np.mean([c["by_senders"][str(n)]["whole"] for c in res["chorus_rows"] if c["group"] == "held_out"])
+            for n in (1, 2, 3, 4)]
+    assert "0.497, 0.651, 0.716, 0.755" in text and np.allclose(ones, [0.497, 0.651, 0.716, 0.755], atol=0.00055)
