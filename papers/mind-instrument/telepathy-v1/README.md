@@ -72,6 +72,8 @@ dictionary found without labels.
 | `sentence_set.py`, `extract_sentences.py`, `telepathy_sentence.py`, `run_sentence.py` | its texts, the laptop script, the receiver and the scorer (numpy only) |
 | `PREREG_telepathy_v1_vocab_2026_12_25.md` | sealed plan, **not run yet**: the list goes from 288 words to 5,175, every other word the lab had on record, and the message is also cut to 32 bytes. The gates are on six models no study in this folder had read before the sentence plan, and one of them is on how much better than spelling the reading is |
 | `vocab_set.py`, `extract_vocab.py`, `telepathy_vocab.py`, `run_vocab.py` | its words, the laptop script, the receiver and the scorer (numpy only) |
+| `PREREG_telepathy_v1_signals_2026_12_25.md` | sealed plan, **not run yet**: nobody designs the message. Two models see the same line-ups of words, one sends strings of symbols, the other picks, and both are told right or wrong until they have a code. Does it name words that never came up, and can a third model that took no part read it, taught or cold? What learns is a small layer on each side, not the models |
+| `telepathy_signals.py`, `run_signals.py` | the game and the third model's readings, and the scorer (numpy only) |
 | `RERUN.md`, `rerun.py` | how to rerun these studies yourself: one command, no GPU, every number compared with its receipt. Outside reruns: 0 |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 

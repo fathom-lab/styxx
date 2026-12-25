@@ -36,6 +36,7 @@ PREREG_TUNED = TV1 / "PREREG_telepathy_v1_tuned_2026_12_22.md"
 PREREG_PHRASE = TV1 / "PREREG_telepathy_v1_phrase_2026_12_25.md"
 PREREG_SENTENCE = TV1 / "PREREG_telepathy_v1_sentence_2026_12_25.md"
 PREREG_VOCAB = TV1 / "PREREG_telepathy_v1_vocab_2026_12_25.md"
+PREREG_SIGNALS = TV1 / "PREREG_telepathy_v1_signals_2026_12_25.md"
 
 
 def _load(name: str, path: Path):
@@ -432,7 +433,15 @@ def _locked(prereg: Path) -> dict:
                                                           "own_pairs.py", "fresh_words.py", "run_blend.py",
                                                           "run_nolist.py", "run_interpreter.py", "run_forward.py",
                                                           "telepathy_landmarks.py", "run_landmarks.py",
-                                                          "telepathy_search.py", "telepathy_lib.py", "run.py"])])
+                                                          "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_SIGNALS, ["run_signals.py", "telepathy_signals.py", "run_sentence.py",
+                                                            "telepathy_sentence.py", "telepathy_phrase.py",
+                                                            "sentence_set.py", "extract_sentences.py",
+                                                            "extract_pairs_own.py", "extract_reps_clean.py",
+                                                            "own_pairs.py", "fresh_words.py", "run_blend.py",
+                                                            "run_nolist.py", "run_interpreter.py", "run_forward.py",
+                                                            "telepathy_landmarks.py", "run_landmarks.py",
+                                                            "telepathy_search.py", "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -1943,3 +1952,85 @@ def test_rerun_kit_knows_every_study_and_its_locked_files():
         if (TV1 / receipt).exists():
             assert rerun.changed(json.loads((TV1 / receipt).read_text(encoding="utf-8"))) == [], name
     assert set(rerun.SETS["main"]) < set(rerun.SETS["all"]) == set(rerun.STUDIES)
+
+
+# ---- signals of their own ---------------------------------------------------------------------------------------------
+
+def _signal_players(n=240, d=50, seed=2):
+    import telepathy_signals as sg
+    r = np.random.default_rng(seed)
+    Z = r.standard_normal((n, d)) * np.linspace(2.0, 0.3, d)
+    game, new = np.arange(180), np.arange(180, n)
+    F = [sg.features(Z @ np.linalg.qr(r.standard_normal((d, d)))[0] + 0.1 * r.standard_normal((n, d)), game)
+         for _ in range(3)]
+    return F, game, new
+
+
+def test_signals_two_players_name_new_words_and_rote_does_not():
+    import telepathy_signals as sg
+    (A, B, C), game, new = _signal_players()
+    S, H, first, last = sg.play(A, B, game, 16, 16, [1], rounds=500)
+    s, I = sg.say(S, A, 16), np.arange(len(new))
+    assert first < last and last > 0.9 and s.shape == (240, 16) and s.max() < 16
+    assert (sg.name(H, s[new], B[new]) == I).mean() > 0.6                    # chance 1 in 60
+    assert (sg.taught(C[game], s[game], C[new], s[new], 16) == I).mean() > 0.6
+    noisy = sg.disturb(s[new], 16, 0.5, np.random.default_rng(0))
+    assert 0.35 < (noisy != s[new]).mean() < 0.6 and np.array_equal(sg.disturb(s, 16, 0.0, np.random.default_rng(0)), s)
+    # a sender whose states belong to other words learns the played ones a little, by rote, and no new one
+    A2 = A[np.random.default_rng(3).permutation(len(A))]
+    S, H, _, last = sg.play(A2, B, game, 16, 16, [1], rounds=500)
+    assert (sg.name(H, sg.say(S, A2, 16)[new], B[new]) == I).mean() < 0.12
+    # the same seed gives the same game
+    again = [sg.play(A, B, game, 4, 8, [7], rounds=20) for _ in range(2)]
+    assert np.array_equal(again[0][0], again[1][0]) and again[0][3] == again[1][3]
+
+
+def test_signals_cold_reading_gets_strings_and_a_set_of_words_and_no_order():
+    import telepathy_signals as sg
+    r = np.random.default_rng(5)
+    kinds = r.standard_normal((8, 30)) * 2.0
+    X = kinds[np.arange(96) // 12] + r.standard_normal((96, 30))             # kinds, as in the word sets
+    strings = ((X @ r.standard_normal((30, 256))) > 0).astype(int)           # a code: which side of 256 lines
+    order = r.permutation(96)
+    pi, q = sg.cold((X @ np.linalg.qr(r.standard_normal((30, 30)))[0])[order], strings, [1], tries=2)
+    assert (order[pi] == np.arange(96)).mean() > 0.9 and q > 0.8
+
+
+def test_signals_words_of_the_game_and_new_words_do_not_meet():
+    import run_signals as rg
+    game, new = rg.split()
+    assert len(game) == 480 and len(new) == 192 and not set(game) & set(new) and set(game) | set(new) == set(range(672))
+    names = [f[0] for f in rg.xs.FRESH] + list(rg.rb.HELD)
+    group = {m: "fresh" if i < 6 else "set_aside" for i, m in enumerate(names)}
+    J = rg.jobs(names, group)
+    true = [j for j in J if not j[4]]
+    assert sum(group[j[0]] == "fresh" for j in true) == 30 and len(true) == 58 and len(J) == 64
+    assert all(len({rg.FAMILY[m] for m in j[:3]}) == 3 and len({group[m] for m in j[:3]}) == 1 for j in J)
+    assert len({j[3] for j in true}) == 58 and {j[0] for j in J if j[4]} == set(names[:6])
+
+
+def test_plans_not_run_yet_can_score_what_their_runners_write():
+    """Each runner's zero receipt (inputs that fail the control) and one with every gate at its bar, through the plan."""
+    import re as _re
+    from styxx.prereg_ci import rescore
+    for plan in (PREREG_SENTENCE, PREREG_VOCAB, PREREG_SIGNALS):
+        text = plan.read_text(encoding="utf-8")
+        table = json.loads(_re.search(r"```gates\n(.*?)\n```", text, _re.S).group(1))
+        res = {}
+        for g in table["gates"].values():
+            at, *path, last = [res, *g["metric"].split(".")[1:]]
+            for k in path:
+                at = at.setdefault(k, {})
+            at[last] = g["value"]
+        got = rescore(text, {"smoke": False, "result": res})
+        assert got["code"] is None and all(got["gates"].values()) and got["verdict"] == table["outcomes"][1]["verdict"]
+        runner = _re.search(r"run_[a-z]+", text).group(0)
+        src = (TV1 / f"{runner}.py").read_text(encoding="utf-8")
+        zero = eval(_re.search(r"zero = (\{.*\})\n", src).group(1))             # the runner's own literal
+        for g in table["gates"].values():
+            path = g["metric"].split(".")[2:]
+            if g["metric"].startswith("result.fresh."):
+                at = zero
+                for k in path:
+                    at = at[k]
+                assert at == 0.0
