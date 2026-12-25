@@ -2034,3 +2034,48 @@ def test_plans_not_run_yet_can_score_what_their_runners_write():
                 for k in path:
                     at = at[k]
                 assert at == 0.0
+
+
+# ---- the runs of 2026-12-25 -------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("name, plan", [("sentence", PREREG_SENTENCE), ("vocab", PREREG_VOCAB)])
+def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(name, plan):
+    from styxx.prereg_ci import rescore
+    rec = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
+    sc = rescore(plan.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None and (sc["verdict"], sc["gates"]) == (rec["verdict"], rec["gates"])
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(plan) and rec["result"]["control"]["ok"] == 1
+    for f, h in rec["arrays_sha256"].items():
+        assert hashlib.sha256((TV1 / f).read_bytes()).hexdigest() == h, f
+    text = (TV1 / f"RESULT_telepathy_v1_{name}_2026_12_25.md").read_text(encoding="utf-8")
+    assert f"## verdict: `{rec['verdict']}`" in text and "Outside reruns: 0" in text
+
+
+def test_sentence_write_up_says_it_missed_and_by_how_much():
+    r = json.loads((TV1 / "receipt_sentence.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / "checks_after_sentence.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_sentence_2026_12_25.md").read_text(encoding="utf-8")
+    assert [g for g, ok in r["gates"].items() if not ok] == ["G_both", "G_every"]
+    r = r["result"]
+    for x in (r["home"]["fresh"]["both"], r["fresh"]["both"], r["fresh"]["passive_right_way"], r["fresh"]["both_min"],
+              r["chorus"]["fresh"]["both"], r["chorus"]["fresh"]["both_min"], r["held_out"]["both"], r["one_pass"]["fresh"]["both"],
+              r["one_voice_learned"]["fresh"]["active"]["right_way"], r["one_voice_learned"]["fresh"]["passive"]["right_way"],
+              r["dictionary_right"]["fresh"], c["with_the_true_dictionary"]["both"],
+              c["find_both_nouns_and_guess_the_roles"]):
+        assert f"{x:.3f}" in text, x
+    assert "The bar was 0.25" in text and "A near miss is a\nmiss" in text and "places, not roles" in text
+    assert abs(c["recount"]["both"] - r["fresh"]["both"]) < 1e-4 and r["form_kept_on_practice_models"] == "order"
+
+
+def test_vocab_write_up_states_the_receipts_figures_and_what_it_is_not():
+    r = json.loads((TV1 / "receipt_vocab.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / "checks_after_vocab.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_vocab_2026_12_25.md").read_text(encoding="utf-8")
+    assert all(r["gates"].values())
+    r = r["result"]
+    for x in (r["fresh"]["top1"], r["fresh"]["top1_min"], r["fresh"]["top10"], r["short"]["fresh"]["top1"], r["above_spelling"],
+              r["chorus"]["fresh"]["top1"], r["spelling"]["fresh"]["top1"], r["true_dictionary"]["fresh"]["top1"],
+              r["set_aside"]["top1"], *r["list_curve"]["fresh"].values(), *r["fewer_anchors"]["fresh"].values()):
+        assert f"{x:.3f}" in text, x
+    assert "**an open vocabulary.**" in text and abs(c["recount"]["all"] - r["fresh"]["top1"]) < 1e-4
+

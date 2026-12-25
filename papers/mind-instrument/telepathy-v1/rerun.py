@@ -5,7 +5,9 @@
     python papers/mind-instrument/telepathy-v1/rerun.py --set all       every sealed study with a receipt, about 5 hours
     python papers/mind-instrument/telepathy-v1/rerun.py --only own      one by name; --list shows the names
 
-It needs Python 3.9 or later, numpy and a clone of this repository. No GPU, no model, no download, nothing sent anywhere.
+It needs Linux, macOS or WSL, Python 3.9 or later, numpy and a clone of this repository. (The runners hand their arrays
+to worker processes by forking, which Windows cannot do; this script asks for it where it is not the default.) No GPU,
+no model, no download, nothing sent anywhere.
 It writes into a new directory of its own (or --out DIR) and changes no committed file.
 
 For each study it runs that study's own runner, unmodified, and reports:
@@ -26,6 +28,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import multiprocessing
 import os
 import platform
 import subprocess
@@ -41,6 +44,11 @@ STUDIES = {k: (f"run_{k}.py", f"receipt_{k}.json") for k in
             "cloud", "blend", "tuned", "own", "phrase", "sentence", "vocab",
             "signals")}
 SETS = {"quick": ["phrase"], "main": ["nolist", "blend", "tuned", "own", "phrase"], "all": list(STUDIES)}
+
+
+# Runs a runner as if from the command line, with worker processes made by forking.
+FORK = ("import multiprocessing, runpy, sys; multiprocessing.set_start_method('fork'); "
+        "sys.argv = sys.argv[1:]; sys.path.insert(0, sys.argv.pop(0)); runpy.run_path(sys.argv[0], run_name='__main__')")
 
 
 def pairs(a, b, path="result"):
@@ -80,8 +88,8 @@ def rerun(name: str, out: Path, procs: int) -> dict:
     to = out / receipt
     t0 = time.time()
     env = {**{v: "1" for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")}, **os.environ}
-    p = subprocess.run([sys.executable, str(HERE / runner), "--out", str(to), "--procs", str(procs)], env=env,
-                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    cmd = [sys.executable, "-c", FORK, str(HERE), str(HERE / runner), "--out", str(to), "--procs", str(procs)]
+    p = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     (out / f"{name}.log").write_text(p.stdout, encoding="utf-8")
     row = {"study": name, "seconds": round(time.time() - t0, 1), "locked_files_changed": changed(old)}
     if not to.exists():
@@ -106,6 +114,10 @@ def main() -> int:
             r = json.loads((HERE / STUDIES[k][1]).read_text(encoding="utf-8"))
             print(f"{k:15s} {r['seconds'] / 60:5.1f} min  {r['verdict']}")
         return 0
+    if "fork" not in multiprocessing.get_all_start_methods():
+        print("rerun.py: the runners need to fork worker processes, and this system cannot. On Windows, run it in WSL.",
+              file=sys.stderr)
+        return 2
     todo = [k for k in (a.only or SETS[a.set]) if k in here]
     if not todo:
         print("rerun.py: none of these has a committed receipt yet", file=sys.stderr)

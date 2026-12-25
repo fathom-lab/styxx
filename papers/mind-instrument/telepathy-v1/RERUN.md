@@ -5,7 +5,8 @@ this work than another study by us, and one that does not match is worth more th
 
 ## Ten minutes, no GPU, no model
 
-You need Python 3.9 or later, numpy, and a clone of this repository.
+You need Linux, macOS or WSL (not Windows itself: the runners fork their workers), Python 3.9 or later, numpy, and a clone
+of this repository.
 
 ```
 git clone https://github.com/fathom-lab/styxx

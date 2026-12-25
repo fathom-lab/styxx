@@ -1,0 +1,329 @@
+{
+ "n_pairs": 30,
+ "recount": {
+  "all": 0.952844,
+  "short": 0.605314
+ },
+ "recount_all_min": 0.8539,
+ "sealed": {
+  "all": 0.95284,
+  "all_min": 0.8539,
+  "short": 0.605313
+ },
+ "largest_gap_in_one_pair": {
+  "all": 0.0,
+  "short": 0.0
+ },
+ "n_misses": 7321,
+ "n_sent": 155250,
+ "commonest_misses_sent_said_times": [
+  [
+   "fifth",
+   "fourth",
+   23
+  ],
+  [
+   "sixth",
+   "fourth",
+   20
+  ],
+  [
+   "authorised",
+   "authorized",
+   19
+  ],
+  [
+   "organisation",
+   "organization",
+   18
+  ],
+  [
+   "criticised",
+   "criticized",
+   17
+  ],
+  [
+   "geographic",
+   "geographical",
+   17
+  ],
+  [
+   "rumours",
+   "rumors",
+   15
+  ],
+  [
+   "underwent",
+   "undergone",
+   15
+  ],
+  [
+   "adviser",
+   "advisor",
+   14
+  ],
+  [
+   "behaviour",
+   "behavior",
+   14
+  ],
+  [
+   "nineteenth",
+   "twentieth",
+   14
+  ],
+  [
+   "armour",
+   "armor",
+   13
+  ],
+  [
+   "kilometres",
+   "kilometers",
+   13
+  ],
+  [
+   "recognise",
+   "recognize",
+   13
+  ],
+  [
+   "showed",
+   "shown",
+   13
+  ],
+  [
+   "aluminium",
+   "aluminum",
+   12
+  ],
+  [
+   "awesome",
+   "amazing",
+   12
+  ],
+  [
+   "del",
+   "des",
+   12
+  ],
+  [
+   "seventh",
+   "fourth",
+   12
+  ],
+  [
+   "uncommon",
+   "unusual",
+   12
+  ],
+  [
+   "allegations",
+   "accusations",
+   11
+  ],
+  [
+   "eighth",
+   "fourth",
+   11
+  ],
+  [
+   "genera",
+   "genus",
+   11
+  ],
+  [
+   "ninth",
+   "fourth",
+   11
+  ],
+  [
+   "northeast",
+   "northwest",
+   11
+  ]
+ ],
+ "misses_that_are_the_commonest_100_swaps": 0.1214,
+ "rows": [
+  {
+   "a": "gpt2-medium",
+   "b": "pythia-1.4b",
+   "all": 0.9829951690821256,
+   "short": 0.7789371980676328
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "Qwen3-0.6B",
+   "all": 0.9047342995169082,
+   "short": 0.5093719806763285
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "bloom-560m",
+   "all": 0.9663768115942029,
+   "short": 0.6722705314009662
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "gemma-3-1b",
+   "all": 0.9072463768115943,
+   "short": 0.4046376811594203
+  },
+  {
+   "a": "gpt2-medium",
+   "b": "mamba-1.4b",
+   "all": 0.9603864734299516,
+   "short": 0.5503381642512077
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "gpt2-medium",
+   "all": 0.9920772946859904,
+   "short": 0.8830917874396135
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "Qwen3-0.6B",
+   "all": 0.9829951690821256,
+   "short": 0.697391304347826
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "bloom-560m",
+   "all": 0.9723671497584541,
+   "short": 0.7310144927536232
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "gemma-3-1b",
+   "all": 0.9143961352657005,
+   "short": 0.41507246376811596
+  },
+  {
+   "a": "pythia-1.4b",
+   "b": "mamba-1.4b",
+   "all": 0.9940096618357488,
+   "short": 0.8295652173913044
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "gpt2-medium",
+   "all": 0.9683091787439614,
+   "short": 0.6073429951690821
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "pythia-1.4b",
+   "all": 0.9766183574879227,
+   "short": 0.648695652173913
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "bloom-560m",
+   "all": 0.9364251207729468,
+   "short": 0.45352657004830915
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "gemma-3-1b",
+   "all": 0.8693719806763285,
+   "short": 0.3370048309178744
+  },
+  {
+   "a": "Qwen3-0.6B",
+   "b": "mamba-1.4b",
+   "all": 0.9719806763285024,
+   "short": 0.5808695652173913
+  },
+  {
+   "a": "bloom-560m",
+   "b": "gpt2-medium",
+   "all": 0.9640579710144928,
+   "short": 0.6653140096618357
+  },
+  {
+   "a": "bloom-560m",
+   "b": "pythia-1.4b",
+   "all": 0.9804830917874396,
+   "short": 0.7644444444444445
+  },
+  {
+   "a": "bloom-560m",
+   "b": "Qwen3-0.6B",
+   "all": 0.9246376811594202,
+   "short": 0.5559420289855073
+  },
+  {
+   "a": "bloom-560m",
+   "b": "gemma-3-1b",
+   "all": 0.898743961352657,
+   "short": 0.43130434782608695
+  },
+  {
+   "a": "bloom-560m",
+   "b": "mamba-1.4b",
+   "all": 0.9646376811594203,
+   "short": 0.6127536231884058
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "gpt2-medium",
+   "all": 0.9630917874396135,
+   "short": 0.5259903381642512
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "pythia-1.4b",
+   "all": 0.9673429951690822,
+   "short": 0.5621256038647343
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "Qwen3-0.6B",
+   "all": 0.8539130434782609,
+   "short": 0.35033816425120773
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "bloom-560m",
+   "all": 0.9431884057971015,
+   "short": 0.4672463768115942
+  },
+  {
+   "a": "gemma-3-1b",
+   "b": "mamba-1.4b",
+   "all": 0.9681159420289855,
+   "short": 0.45256038647342994
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "gpt2-medium",
+   "all": 0.9864734299516909,
+   "short": 0.8183574879227054
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "pythia-1.4b",
+   "all": 0.9924637681159421,
+   "short": 0.881159420289855
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "Qwen3-0.6B",
+   "all": 0.9735265700483092,
+   "short": 0.678647342995169
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "bloom-560m",
+   "all": 0.962512077294686,
+   "short": 0.6927536231884058
+  },
+  {
+   "a": "mamba-1.4b",
+   "b": "gemma-3-1b",
+   "all": 0.9418357487922705,
+   "short": 0.6013526570048309
+  }
+ ]
+}
