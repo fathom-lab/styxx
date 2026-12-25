@@ -38,6 +38,7 @@ PREREG_SENTENCE = TV1 / "PREREG_telepathy_v1_sentence_2026_12_25.md"
 PREREG_VOCAB = TV1 / "PREREG_telepathy_v1_vocab_2026_12_25.md"
 PREREG_SIGNALS = TV1 / "PREREG_telepathy_v1_signals_2026_12_25.md"
 PREREG_SWAP = TV1 / "PREREG_telepathy_v1_swap_2026_12_25.md"
+PREREG_SCENES = TV1 / "PREREG_telepathy_v1_scenes_2026_12_25.md"
 
 
 def _load(name: str, path: Path):
@@ -452,7 +453,18 @@ def _locked(prereg: Path) -> dict:
                                                          "run_blend.py", "run_nolist.py", "run_interpreter.py",
                                                          "run_forward.py", "telepathy_landmarks.py",
                                                          "run_landmarks.py", "telepathy_search.py", "telepathy_lib.py",
-                                                         "run.py"])])
+                                                         "run.py"]),
+                                          (PREREG_SCENES, ["run_scenes.py", "telepathy_scene.py", "scene_set.py",
+                                                           "extract_scenes.py", "run_swap.py", "telepathy_swap.py",
+                                                           "run_vocab.py", "telepathy_vocab.py", "vocab_set.py",
+                                                           "extract_vocab.py", "telepathy_phrase.py", "run_sentence.py",
+                                                           "telepathy_sentence.py", "sentence_set.py",
+                                                           "extract_sentences.py", "extract_pairs_own.py",
+                                                           "extract_reps_clean.py", "own_pairs.py", "fresh_words.py",
+                                                           "run_blend.py", "run_nolist.py", "run_interpreter.py",
+                                                           "run_forward.py", "telepathy_landmarks.py",
+                                                           "run_landmarks.py", "telepathy_search.py", "telepathy_lib.py",
+                                                           "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -2025,7 +2037,7 @@ def test_plans_not_run_yet_can_score_what_their_runners_write():
     """Each runner's zero receipt (inputs that fail the control) and one with every gate at its bar, through the plan."""
     import re as _re
     from styxx.prereg_ci import rescore
-    for plan in (PREREG_SENTENCE, PREREG_VOCAB, PREREG_SIGNALS, PREREG_SWAP):
+    for plan in (PREREG_SENTENCE, PREREG_VOCAB, PREREG_SIGNALS, PREREG_SWAP, PREREG_SCENES):
         text = plan.read_text(encoding="utf-8")
         table = json.loads(_re.search(r"```gates\n(.*?)\n```", text, _re.S).group(1))
         res = {}
@@ -2100,7 +2112,7 @@ def test_swap_runner_uses_the_two_studies_words_and_sentences_unchanged():
 # ---- the runs of 2026-12-25 -------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("name, plan", [("sentence", PREREG_SENTENCE), ("vocab", PREREG_VOCAB),
-                                        ("signals", PREREG_SIGNALS)])
+                                        ("signals", PREREG_SIGNALS), ("swap", PREREG_SWAP)])
 def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(name, plan):
     from styxx.prereg_ci import rescore
     rec = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
@@ -2154,4 +2166,112 @@ def test_signals_write_up_states_the_receipts_figures_and_what_learned():
     rows = [x for x in r["result"]["rows"] if x["group"] == "fresh" and not x["scrambled"]]
     assert sum(x["cold"] >= 0.5 for x in rows) == 19 and "In 19 it gets at least half" in text
     assert "Not the language models" in text and "The listener knew the set" in text
+
+
+def test_swap_write_up_states_the_receipts_figures_the_miss_and_the_second_look():
+    r = json.loads((TV1 / "receipt_swap.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / "checks_after_swap.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_swap_2026_12_25.md").read_text(encoding="utf-8")
+    assert [g for g, ok in r["gates"].items() if not ok] == ["G_every"]
+    r = r["result"]
+    for x in (r["fresh"]["whole"], r["fresh"]["whole_min"], r["above_no_swap"], r["above_spelling"],
+              r["one_pass"]["fresh"]["whole"], r["chorus"]["fresh"]["whole"], r["chorus"]["fresh"]["whole_min"],
+              r["without_the_swap"]["fresh"]["whole"], r["own_names"]["fresh"]["whole"], r["noun_names_right"]["fresh"],
+              r["true_dictionary"]["fresh"]["whole"], r["spelling"]["fresh"]["whole"], r["set_aside"]["whole"],
+              c["missed_for_another_of_the_96"]):
+        assert f"{x:.3f}" in text, x
+    assert abs(c["recount"] - r["fresh"]["whole"]) < 1e-4 and c["largest_gap_in_one_pair"] == 0
+    assert "This is a second look at messages that missed" in text and "What it brings is the names" in text
+    low = sorted((p["mean"]["whole"], x["a"]) for x in r["rows"] if x["group"] == "fresh" for p in x["pairs"])[:5]
+    assert {a for _, a in low} == {"Qwen3-0.6B"}
+
+
+# ---- new sentences and scenes -----------------------------------------------------------------------------------------
+
+def test_scene_set_uses_nouns_no_sentence_here_has_used_and_every_slot_alike():
+    import scene_set as sc
+    import vocab_set as vs
+    assert len(sc.NOUNS) == len(set(sc.NOUNS)) == 96 and sc.noun_positions().min() >= 672
+    assert [vs.words()[i] for i in sc.noun_positions()] == sc.NOUNS
+    s, t = sc.scenes()
+    assert s.shape == (3072, 5) and t.shape == (192, 5) and sc.events().shape == (192, 3)
+    for rows, n, each in ((s[:, :3], 192, 16), (t[:, :3], 96, 2), (sc.events()[:, :2], 96, 2)):
+        assert all(len(set(x)) == rows.shape[1] for x in rows.tolist())
+        assert all((np.bincount(rows[:, j], minlength=n) == each).all() for j in range(rows.shape[1]))
+    assert (np.bincount(s[:, 3]) == 192).all() and (np.bincount(s[:, 4]) == 768).all()
+    assert sc.scene_text("painter", "pushed", "bottle", "temple", 1) == \
+        "they said the painter pushed the bottle near the temple today"
+
+
+def test_scene_extraction_reads_the_plans_sentences_and_goes_on_after_a_failure(tmp_path, monkeypatch):
+    import extract_scenes as xc
+    import extract_sentences as xs
+    import own_pairs as op
+    import scene_set as sc
+    import sentence_set as ss
+    seen, ids = [], {}
+    vec = np.random.default_rng(0).standard_normal((4000, 16))
+
+    def opener(repo, revision):
+        if repo == "broken":
+            raise RuntimeError("cannot open")
+
+        def encode(text):
+            seen.append(text)
+            return [ids.setdefault(w, len(ids)) for w in text.split()]
+
+        def read(x):                                    # a state that depends on every word and where it stands
+            return np.cumsum(vec[x] * (1 + np.arange(len(x)))[:, None], 0)
+        return encode, read, {"repo": repo, "revision": revision, "layer": 3, "n_layers": 5}, lambda: None
+    encode, read, _, _ = opener("a", "r")
+    wl = ss.words()
+    old = np.stack([xs.read_telling(encode, read, wl, t).mean(0) for t in ss.tellings(ss.events()[0])[xc.CHECKED]])
+    seen.clear()
+    meta = xc.run(tmp_path, opener, lambda name: old, [("a", "a", "r", 3), ("b", "broken", "r", 3)], accept_missing=True)
+    assert meta["control_ok"] and list(meta["models"]) == ["a"] and "cannot open" in meta["failed"]["b"]
+    assert len(seen) == 5472 and all(x.endswith(" today") for x in seen)
+    assert seen[96] == "the {} {} the {} today".format(*(sc.NOUNS[i] for i in sc.events()[0][:1]),
+                                                       ss.VERBS[sc.events()[0][2]], sc.NOUNS[sc.events()[0][1]])
+    with np.load(tmp_path / "scene_shared.npz") as z, np.load(tmp_path / "scene_test.npz") as t:
+        S = op.unpack(*(z[f"a|{k}"] for k in ("q", "lo", "step")))
+        assert S.shape == (3072, 16)
+        assert {k: t[f"{k}|a|q"].shape for k in ("new", "new_one", "scene", "scene_one")} == \
+            {"new": (384, 16), "new_one": (384, 16), "scene": (192, 16), "scene_one": (192, 16)}
+        a, b, c, v, o = sc.scenes()[0][7]
+        own = [wl[i] for i in ss.shared_nouns()]
+        want = xc.last(encode, read, sc.scene_text(own[a], ss.VERBS[v], own[b], own[c], o))
+        assert (want @ S[7]) / np.linalg.norm(S[7]) > 0.999
+    n = len(seen)
+    meta = xc.run(tmp_path, opener, lambda name: old, [("a", "a", "r", 3), ("b", "b", "r", 3)])
+    assert meta["written"] and list(meta["models"]) == ["a", "b"] and len(seen) == n + 5472
+    bad = xc.run(tmp_path / "x", opener, lambda name: old[::-1], [("a", "a", "r", 3)])
+    assert not bad["control_ok"]
+    assert [m[0] for m in xc.models()] == [f[0] for f in xs.FRESH] + list(xc.xv.SET_ASIDE)
+
+
+def test_scene_receiver_finds_the_best_three_of_a_short_list():
+    import scene_set as sc
+    import telepathy_scene as tc
+    r = np.random.default_rng(3)
+    U = r.standard_normal((192 + 24, 20))
+    U /= np.linalg.norm(U, axis=1, keepdims=True)
+    A, V, O = r.standard_normal((3, 20, 60)), 0.5 * r.standard_normal((16, 60)), 0.3 * r.standard_normal((4, 60))
+    s = sc.scenes()[0]
+    Y = 2 * sum(U[s[:, j]] @ A[j] for j in range(3)) + V[s[:, 3]] + O[s[:, 4]] + 0.5 * r.standard_normal((len(s), 60))
+    t = np.array([[*r.permutation(24)[:3], r.integers(16), 0] for _ in range(12)])
+    z = 2 * sum(U[192 + t[:, j]] @ A[j] for j in range(3)) + V[t[:, 3]] + O.mean(0) + 1.5 * r.standard_normal((12, 60))
+    m = tc.learn(Y, U[:192] @ U[:192].T, U[192:] @ U[:192].T, s, 16)
+    got, q = tc.read([m], [z]), (z - m["mean"]) @ m["L"] - m["opening"].mean(0)
+    P = m["parts"]
+    for i in range(12):
+        best = (np.inf, None)
+        for v in range(16):
+            x = q[i] - m["verb"][v]
+            T = ((x - P[0][:, None, None] - P[1][None, :, None] - P[2][None, None]) ** 2).sum(-1)
+            for k in range(24):
+                T[k, k, :] = T[k, :, k] = T[:, k, k] = np.inf
+            k = np.unravel_index(int(T.argmin()), T.shape)
+            best = min(best, (float(T[k]), (*map(int, k), v)))
+        assert tuple(got[i]) == best[1]
+    assert tc.marks(got, t[:, :4])["two_or_more"] > 0.5
 

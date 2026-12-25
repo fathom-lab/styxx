@@ -42,7 +42,7 @@ TOL, ENOUGH = 0.002, 0.99
 STUDIES = {k: (f"run_{k}.py", f"receipt_{k}.json") for k in
            ("search", "landmarks", "vote", "hub", "clean_searches", "forward", "contact", "interpreter", "nolist",
             "cloud", "blend", "tuned", "own", "phrase", "sentence", "vocab",
-            "signals", "swap")}
+            "signals", "swap", "scenes")}
 SETS = {"quick": ["phrase"], "main": ["nolist", "blend", "tuned", "own", "phrase"], "all": list(STUDIES)}
 
 
