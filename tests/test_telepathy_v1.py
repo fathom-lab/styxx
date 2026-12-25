@@ -1822,8 +1822,9 @@ def test_sentence_plan_tests_models_no_study_here_has_read():
     read = {m[0] for m in xs.xo.models()}
     assert len(fresh) == 6 and not set(fresh) & read and len({rs.FAMILY[m] for m in fresh}) == 6
     assert not {f[1] for f in xs.FRESH} & {m[1] for m in xs.xo.models()} and all(len(f[2]) == 40 for f in xs.FRESH)
+    after = {f"RESULT_telepathy_v1_{s}_2026_12_25.md" for s in ("sentence", "vocab", "signals")}   # run on or after its files
     for p in TV1.glob("RESULT_*.md"):
-        if "sentence" not in p.name:
+        if p.name not in after:
             text = p.read_text(encoding="utf-8")
             assert not [m for m in fresh if m in text], p.name
 

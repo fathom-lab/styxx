@@ -43,7 +43,7 @@ The gates are read on gpt2-medium, pythia-1.4b, Qwen3-0.6B, bloom-560m, gemma-3-
   least half right that number runs from 0.586 up, in the others up to 0.639, and with a scrambled sender up to 0.649. The
   ranges overlap, so a listener could be wrong and not know.
 - What it was given matters: the 96 words, in no order. It was not given one string's meaning.
-- Taught, it needs a good deal: 0.186 after 32 words, 0.356 after 64, 0.600 after 128, 0.810 after 256. After 256 it reads
+- Taught, it needs a good deal: 0.186 after 32 words, 0.356 after 64, 0.600 after 128, 0.809 after 256. After 256 it reads
   the code better than the partner it was made with.
 - **It is not spelling.** A listener that knows words only by their letters reads 0.010 cold, which is chance, and 0.039
   after 128 lessons.
