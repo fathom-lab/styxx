@@ -82,6 +82,8 @@ dictionary found without labels.
 | `telepathy_signals.py`, `run_signals.py` | the game and the third model's readings, and the scorer (numpy only) |
 | `receipt_signals.json`, `RESULT_telepathy_v1_signals_2026_12_25.md` | its receipt and write-up: **six result gates of six**. The code names 0.685 of 192 words that never came up, and a third model shown 96 strings and no key reads 0.617 of them (chance 0.010), in 19 games of 30 at least half. **A small layer on each side learned it, not the models, and the listener knew which 96 words were meant** |
 | `checks_after_signals.py`, `checks_after_signals.json` | checks run after that receipt, not gated: the game played again by separate code (0.687), and a listener cannot tell for sure when it has read a code rightly |
+| `PREREG_telepathy_v1_swap_2026_12_25.md` | sealed plan, **not run yet**: the near miss read again. The sender first sends its 5,175 words one at a time, unlabelled, and the receiver names them; then who did what to whom, each noun out of 5,175. The messages are the sentence study's, so it is a second look and not a new test |
+| `telepathy_swap.py`, `run_swap.py` | the receiver and the scorer (numpy only) |
 | `RERUN.md`, `rerun.py` | how to rerun these studies yourself: one command, no GPU, every number compared with its receipt. Outside reruns: 0 |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 

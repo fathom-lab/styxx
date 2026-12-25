@@ -37,6 +37,7 @@ PREREG_PHRASE = TV1 / "PREREG_telepathy_v1_phrase_2026_12_25.md"
 PREREG_SENTENCE = TV1 / "PREREG_telepathy_v1_sentence_2026_12_25.md"
 PREREG_VOCAB = TV1 / "PREREG_telepathy_v1_vocab_2026_12_25.md"
 PREREG_SIGNALS = TV1 / "PREREG_telepathy_v1_signals_2026_12_25.md"
+PREREG_SWAP = TV1 / "PREREG_telepathy_v1_swap_2026_12_25.md"
 
 
 def _load(name: str, path: Path):
@@ -441,7 +442,17 @@ def _locked(prereg: Path) -> dict:
                                                             "own_pairs.py", "fresh_words.py", "run_blend.py",
                                                             "run_nolist.py", "run_interpreter.py", "run_forward.py",
                                                             "telepathy_landmarks.py", "run_landmarks.py",
-                                                            "telepathy_search.py", "telepathy_lib.py", "run.py"])])
+                                                            "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_SWAP, ["run_swap.py", "telepathy_swap.py", "run_vocab.py",
+                                                         "telepathy_vocab.py", "vocab_set.py", "extract_vocab.py",
+                                                         "telepathy_phrase.py", "run_sentence.py",
+                                                         "telepathy_sentence.py", "sentence_set.py",
+                                                         "extract_sentences.py", "extract_pairs_own.py",
+                                                         "extract_reps_clean.py", "own_pairs.py", "fresh_words.py",
+                                                         "run_blend.py", "run_nolist.py", "run_interpreter.py",
+                                                         "run_forward.py", "telepathy_landmarks.py",
+                                                         "run_landmarks.py", "telepathy_search.py", "telepathy_lib.py",
+                                                         "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -1822,7 +1833,7 @@ def test_sentence_plan_tests_models_no_study_here_has_read():
     read = {m[0] for m in xs.xo.models()}
     assert len(fresh) == 6 and not set(fresh) & read and len({rs.FAMILY[m] for m in fresh}) == 6
     assert not {f[1] for f in xs.FRESH} & {m[1] for m in xs.xo.models()} and all(len(f[2]) == 40 for f in xs.FRESH)
-    after = {f"RESULT_telepathy_v1_{s}_2026_12_25.md" for s in ("sentence", "vocab", "signals")}   # run on or after its files
+    after = {f"RESULT_telepathy_v1_{s}_2026_12_25.md" for s in ("sentence", "vocab", "signals", "swap")}   # run on or after its files
     for p in TV1.glob("RESULT_*.md"):
         if p.name not in after:
             text = p.read_text(encoding="utf-8")
@@ -2014,7 +2025,7 @@ def test_plans_not_run_yet_can_score_what_their_runners_write():
     """Each runner's zero receipt (inputs that fail the control) and one with every gate at its bar, through the plan."""
     import re as _re
     from styxx.prereg_ci import rescore
-    for plan in (PREREG_SENTENCE, PREREG_VOCAB, PREREG_SIGNALS):
+    for plan in (PREREG_SENTENCE, PREREG_VOCAB, PREREG_SIGNALS, PREREG_SWAP):
         text = plan.read_text(encoding="utf-8")
         table = json.loads(_re.search(r"```gates\n(.*?)\n```", text, _re.S).group(1))
         res = {}
@@ -2035,6 +2046,55 @@ def test_plans_not_run_yet_can_score_what_their_runners_write():
                 for k in path:
                     at = at[k]
                 assert at == 0.0
+
+
+# ---- words first, then sentences --------------------------------------------------------------------------------------
+
+def _small_world(seed=3, n_anchor=24, n_words=40, d=12, n=120):
+    """A made-up sender whose tellings are a linear mix of the noun named first, the one named last, verb and voice."""
+    r = np.random.default_rng(seed)
+    U = r.standard_normal((n_anchor + n_words, d))
+    U /= np.linalg.norm(U, axis=1, keepdims=True)
+    A, B, V, O = r.standard_normal((d, 20)), r.standard_normal((d, 20)), r.standard_normal((3, 20)), r.standard_normal((2, 20))
+
+    def tell(lo, hi, m):
+        t = np.stack([r.integers(lo, hi, m), r.integers(lo, hi, m), r.integers(3, size=m), r.integers(2, size=m)], 1)
+        t[:, 1] = np.where(t[:, 0] == t[:, 1], lo + (t[:, 1] - lo + 1) % (hi - lo), t[:, 1])
+        f, l = np.where(t[:, 3] == 0, t[:, 0], t[:, 1]), np.where(t[:, 3] == 0, t[:, 1], t[:, 0])
+        return t, 4 * U[f] @ A + 4 * U[l] @ B + V[t[:, 2]] + O[t[:, 3]] + 0.05 * r.standard_normal((m, 20))
+    s, Y = tell(0, n_anchor, n)
+    t, z = tell(n_anchor, n_anchor + n_words, 30)
+    t[:, :2] -= n_anchor
+    return U[:n_anchor], U[n_anchor:], s, Y, t, z
+
+
+def test_swap_receiver_is_the_sentence_receiver_of_the_form_kept_and_reads_a_made_up_sender():
+    import telepathy_sentence as ts
+    import telepathy_swap as sw
+    own, words, s, Y, t, z = _small_world()
+    m = sw.learn(Y, own @ own.T, words @ own.T, s, 3)
+    old = ts.learn(Y, own, s, "order", 3)
+    assert abs(m["explained_left_out"] - old["explained_left_out"]) < 1e-9
+    assert np.allclose(m["first"], words @ old["slot"]["who", 0], atol=1e-4)
+    assert np.allclose(m["last"], words @ old["slot"]["whom", 0], atol=1e-4) and np.allclose(m["rest"], old["rest"], atol=1e-4)
+    got = sw.read([m], [z])
+    assert (got == ts.read([old], [z], words)).all() and (got == t).all(1).mean() > 0.6
+    per = np.random.default_rng(1).permutation(len(words))              # the same list in another order, put back
+    m2 = sw.learn(Y, own @ own.T, words[per] @ own.T, s, 3)
+    assert (sw.read([m, m2], [z, z], [np.arange(len(words)), np.argsort(per)]) == got).all()
+
+
+def test_swap_runner_uses_the_two_studies_words_and_sentences_unchanged():
+    import run_swap as rw
+    import sentence_set as ss
+    import vocab_set as vs
+    wl, o, t = vs.words(), vs.others(), rw.test_tellings()
+    ev = ss.tellings(ss.events()[1])
+    assert len(o) == 5175 and (vs.anchors()[:192] == ss.shared_nouns()).all()
+    assert [[wl[o[a]], wl[o[b]]] for a, b in t[:, :2]] == [[ss.words()[a], ss.words()[b]] for a, b in ev[:, :2]]
+    assert (t[:, 2:] == ev[:, 2:]).all() and not set(ss.shared_nouns()) & set(o[t[:, :2]].ravel())
+    lab = np.random.default_rng(0).permutation(5175)
+    assert rw.marks(rw.said(np.column_stack([np.argsort(lab)[t[:, :2]], t[:, 2:]]), lab), t)["whole"] == 1.0
 
 
 # ---- the runs of 2026-12-25 -------------------------------------------------------------------------------------------
