@@ -33,6 +33,7 @@ PREREG_CLOUD = TV1 / "PREREG_telepathy_v1_cloud_2026_12_22.md"
 PREREG_BLEND = TV1 / "PREREG_telepathy_v1_blend_2026_12_22.md"
 PREREG_OWN = TV1 / "PREREG_telepathy_v1_own_2026_12_22.md"
 PREREG_TUNED = TV1 / "PREREG_telepathy_v1_tuned_2026_12_22.md"
+PREREG_PHRASE = TV1 / "PREREG_telepathy_v1_phrase_2026_12_25.md"
 
 
 def _load(name: str, path: Path):
@@ -407,7 +408,12 @@ def _locked(prereg: Path) -> dict:
                                           (PREREG_TUNED, ["run_tuned.py", "telepathy_tuned.py", "run_blend.py",
                                                           "run_nolist.py", "run_interpreter.py", "run_forward.py",
                                                           "telepathy_landmarks.py", "run_landmarks.py",
-                                                          "telepathy_search.py", "telepathy_lib.py", "run.py"])])
+                                                          "telepathy_search.py", "telepathy_lib.py", "run.py"]),
+                                          (PREREG_PHRASE, ["run_phrase.py", "telepathy_phrase.py", "run_own.py",
+                                                           "own_pairs.py", "fresh_words.py", "run_blend.py",
+                                                           "run_nolist.py", "run_interpreter.py", "run_forward.py",
+                                                           "telepathy_landmarks.py", "run_landmarks.py",
+                                                           "telepathy_search.py", "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -1568,3 +1574,82 @@ def test_tuned_write_up_states_the_receipts_figures_and_how_fresh_the_models_are
     assert "All 32 rows improve" in text and all(v["recall"] > v["recall_earlier"] for v in bank)
     assert "28 are at or over 0.5" in text and sum(v["recall"] >= 0.5 for v in bank) == 28
     assert chk["scrambled"]["four_word_recall_through_a_random_dictionary"] < 0.03
+
+
+def _phrase_world(seed=4, d=70, noise=0.25, order=True):
+    """Two made-up models of one set of meanings, and the first one's states for pairs of words: each word goes in
+    through a map of its own, or through one shared map when the order is meant to be invisible."""
+    r = np.random.default_rng(seed)
+    Z = r.standard_normal((300, d))
+    own, other = (Z @ np.linalg.qr(r.standard_normal((d, d)))[0] for _ in range(2))
+    M = [r.standard_normal((d, d)) / np.sqrt(d) for _ in range(2)]
+    if not order:
+        M[1] = M[0]
+    cal = np.concatenate([np.stack([p, np.roll(p, -1)], 1) for p in (r.permutation(200) for _ in range(3))])
+    test = np.stack([r.permutation(100), np.arange(100)], 1)
+    test = test[test[:, 0] != test[:, 1]]
+
+    def state(p):
+        return own[p[:, 0]] @ M[0] + own[p[:, 1]] @ M[1] + 3.0 + noise * r.standard_normal((len(p), d))
+    unit = other / np.linalg.norm(other, axis=1, keepdims=True)
+    return state(cal), state(test + 200), cal, test, unit[:200], unit[200:]
+
+
+def test_phrase_receiver_draws_the_senders_space_from_distances_alone():
+    import telepathy_phrase as tp
+    S, Q, *_ = _phrase_world()
+    Y, z = tp.embed(tp.distances(S, S), tp.distances(Q, S))
+    assert np.allclose(tp.distances(Y, Y) ** 2, tp.distances(S, S) ** 2, atol=1e-6)
+    assert np.allclose(tp.distances(z, Y) ** 2, tp.distances(Q, S) ** 2, atol=1e-6)
+    r = np.random.default_rng(0)
+    turn = np.linalg.qr(r.standard_normal((S.shape[1], S.shape[1])))[0]
+    T = (S - 2.0) @ turn                                    # a turned and moved space sends the same table
+    assert np.allclose(tp.distances(T, T) ** 2, tp.distances(S, S) ** 2, atol=1e-6)
+
+
+def test_phrase_receiver_names_both_words_in_order_and_needs_its_handshake():
+    import telepathy_phrase as tp
+    S, Q, cal, test, anchors, words = _phrase_world()
+    Y, z = tp.embed(tp.distances(S, S), tp.distances(Q, S))
+    r = np.random.default_rng(2)
+    good = tp.marks(tp.best(tp.read(tp.learn(Y, anchors, cal), z, words)), test)
+    assert good["whole"] > 0.8 and good["swapped"] == 0.0
+    for own, ph in ((anchors[r.permutation(200)], cal), (anchors, cal[r.permutation(len(cal))])):
+        assert tp.marks(tp.best(tp.read(tp.learn(Y, own, ph), z, words)), test)["whole"] < 0.05
+    S, Q, cal, test, anchors, words = _phrase_world(order=False)
+    Y, z = tp.embed(tp.distances(S, S), tp.distances(Q, S))
+    blind = tp.marks(tp.best(tp.read(tp.learn(Y, anchors, cal), z, words)), test)
+    assert blind["whole"] + blind["swapped"] > 0.8 and blind["swapped"] > 0.2      # order it cannot see, it does not claim
+
+
+def test_phrase_scores_are_the_weighed_distances_to_every_ordered_pair():
+    import telepathy_phrase as tp
+    S, Q, cal, _, anchors, words = _phrase_world(seed=6)
+    Y, z = tp.embed(tp.distances(S, S), tp.distances(Q, S))
+    m = tp.learn(Y, anchors, cal)
+    got = tp.read(m, z[:3], words[:12])
+    for i in range(3):
+        for a in range(12):
+            for b in range(12):
+                p = (z[i] - m["mean"]) @ m["L"] - words[a] @ m["first"] - words[b] @ m["second"]
+                assert got[i, a, b] == (-np.inf if a == b else pytest.approx(-(p ** 2).sum(), rel=1e-7))
+    f = tp.word_folds(288)
+    assert np.array_equal(np.bincount(f), np.full(tp.FOLDS, 36))
+
+
+def test_phrase_practice_file_holds_no_set_aside_model():
+    import run_blend as rb
+    rec = json.loads((TV1 / "practice_phrase.json").read_text(encoding="utf-8"))["result"]
+    seen = {r[k] for r in rec["rows"] for k in "ab"} | {m for c in rec["chorus_rows"] for m in [c["b"], *c["senders"]]}
+    assert len(seen) == 9 and not seen & set(rb.HELD)
+
+
+def test_phrase_receipt_verdict_is_the_sealed_table_reading_of_its_numbers():
+    receipt = TV1 / "receipt_phrase.json"
+    if not receipt.exists():
+        pytest.skip("the phrase receiver's sealed run has not been committed yet")
+    from styxx.prereg_ci import rescore
+    rec = json.loads(receipt.read_text(encoding="utf-8"))
+    sc = rescore(PREREG_PHRASE.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None and sc["verdict"] == rec["verdict"] and sc["gates"] == rec["gates"]
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(PREREG_PHRASE)

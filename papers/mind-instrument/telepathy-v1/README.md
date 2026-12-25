@@ -63,6 +63,9 @@ dictionary found without labels.
 | `telepathy_tuned.py`, `run_tuned.py` | the receiver, and its scoring, numpy only |
 | `receipt_tuned.json`, `RESULT_telepathy_v1_tuned_2026_12_23.md` | its receipt and write-up: five result gates of five. On the six set-aside models, 0.794 of the words of a four-word message come back against 0.601 by the earlier receiver on the same messages; not told how many words there are, messages of one to four words are read exactly right 0.674 of the time; the August bank reads 0.771 at two words, where the earlier receiver missed 0.5. **Those six models were already the test of the several-words study, and the messages are arithmetic on stored states** |
 | `checks_after_tuned.py`, `checks_after_tuned.json` | checks run after that receipt, not gated: the receiver written again, a random dictionary (chance), what each part adds (the largest single gain is a plain setting) |
+| `PREREG_telepathy_v1_phrase_2026_12_25.md` | sealed plan: the two-word study's states again, with a receiver that learns how the sender builds phrases from 576 shared ones and asks which ordered pair of words would have built the state it was sent. The sender fits nothing. The gates are on both words in order, between the six set-aside models |
+| `telepathy_phrase.py`, `run_phrase.py` | the receiver, and its scoring, numpy only |
+| `practice_phrase.json` | the runner's reading on the nine practice models, made before the seal |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study
