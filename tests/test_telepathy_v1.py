@@ -2038,7 +2038,8 @@ def test_plans_not_run_yet_can_score_what_their_runners_write():
 
 # ---- the runs of 2026-12-25 -------------------------------------------------------------------------------------------
 
-@pytest.mark.parametrize("name, plan", [("sentence", PREREG_SENTENCE), ("vocab", PREREG_VOCAB)])
+@pytest.mark.parametrize("name, plan", [("sentence", PREREG_SENTENCE), ("vocab", PREREG_VOCAB),
+                                        ("signals", PREREG_SIGNALS)])
 def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(name, plan):
     from styxx.prereg_ci import rescore
     rec = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
@@ -2078,4 +2079,18 @@ def test_vocab_write_up_states_the_receipts_figures_and_what_it_is_not():
               r["set_aside"]["top1"], *r["list_curve"]["fresh"].values(), *r["fewer_anchors"]["fresh"].values()):
         assert f"{x:.3f}" in text, x
     assert "**an open vocabulary.**" in text and abs(c["recount"]["all"] - r["fresh"]["top1"]) < 1e-4
+
+
+def test_signals_write_up_states_the_receipts_figures_and_what_learned():
+    r = json.loads((TV1 / "receipt_signals.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_signals_2026_12_25.md").read_text(encoding="utf-8")
+    assert all(r["gates"].values())
+    f = r["result"]["fresh"]
+    for x in (f["new"], f["new_min"], f["short"]["new"], f["cold"], f["game_first"], f["game_last"], f["cold_letters"],
+              f["taught_letters"], f["cold_then_the_rest"], *f["noise"].values(), *f["lost"].values(), *f["taught"].values(),
+              r["result"]["scrambled_sender"]["new"], r["result"]["scrambled_sender"]["cold"]):
+        assert f"{x:.3f}" in text, x
+    rows = [x for x in r["result"]["rows"] if x["group"] == "fresh" and not x["scrambled"]]
+    assert sum(x["cold"] >= 0.5 for x in rows) == 19 and "In 19 it gets at least half" in text
+    assert "Not the language models" in text and "The listener knew the set" in text
 
