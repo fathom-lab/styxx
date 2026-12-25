@@ -35,6 +35,7 @@ PREREG_OWN = TV1 / "PREREG_telepathy_v1_own_2026_12_22.md"
 PREREG_TUNED = TV1 / "PREREG_telepathy_v1_tuned_2026_12_22.md"
 PREREG_PHRASE = TV1 / "PREREG_telepathy_v1_phrase_2026_12_25.md"
 PREREG_SENTENCE = TV1 / "PREREG_telepathy_v1_sentence_2026_12_25.md"
+PREREG_VOCAB = TV1 / "PREREG_telepathy_v1_vocab_2026_12_25.md"
 
 
 def _load(name: str, path: Path):
@@ -422,7 +423,16 @@ def _locked(prereg: Path) -> dict:
                                                              "run_blend.py", "run_nolist.py", "run_interpreter.py",
                                                              "run_forward.py", "telepathy_landmarks.py",
                                                              "run_landmarks.py", "telepathy_search.py",
-                                                             "telepathy_lib.py", "run.py"])])
+                                                             "telepathy_lib.py", "run.py"]),
+                                          (PREREG_VOCAB, ["run_vocab.py", "telepathy_vocab.py", "vocab_set.py",
+                                                          "extract_vocab.py", "telepathy_phrase.py",
+                                                          "run_sentence.py", "telepathy_sentence.py",
+                                                          "sentence_set.py", "extract_sentences.py",
+                                                          "extract_pairs_own.py", "extract_reps_clean.py",
+                                                          "own_pairs.py", "fresh_words.py", "run_blend.py",
+                                                          "run_nolist.py", "run_interpreter.py", "run_forward.py",
+                                                          "telepathy_landmarks.py", "run_landmarks.py",
+                                                          "telepathy_search.py", "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -1818,3 +1828,118 @@ def test_sentence_spelling_control_knows_letters_and_nothing_else():
     G = vocab @ vocab.T - 2 * np.eye(len(w))
     near = [w[int(j)] for j in G.argmax(1)]
     assert np.mean([len(set(a.lower()) & set(b.lower())) >= 2 for a, b in zip(w, near)]) > 0.9
+
+
+# ---- a whole vocabulary -----------------------------------------------------------------------------------------------
+
+def test_vocab_set_is_every_word_on_record_and_nothing_picked():
+    import vocab_set as vs
+    wl = vs.words()
+    pool = json.loads((ROOT / "papers/disjoint-worlds/concept_pool.json").read_text(encoding="utf-8"))["eligible"]["words"]
+    assert len(wl) == 5463 and len({w.lower() for w in wl}) == 5463 and set(pool) <= {w.lower() for w in wl}
+    assert len(vs.anchors()) == 288 and len(vs.others()) == 5175 and not set(vs.anchors()) & set(vs.others())
+    g = vs.groups()
+    assert sorted(np.concatenate(list(g.values())).tolist()) == list(range(5175)) and len(g["hand_written"]) == 288
+    assert len(set(vs.short())) == 64 and vs.N_SHORT * vs.BITS == 8 * 32
+
+
+def _vocab_pair(n=700, d=40, noise=0.3, seed=3):
+    """Two made-up models' distances to the 288 anchors, the second seen through a turn."""
+    import extract_vocab as xv
+    r = np.random.default_rng(seed)
+    Z = r.standard_normal((576 + n, d))
+    turn = np.linalg.qr(r.standard_normal((d, d)))[0]
+    return [xv.unpack(xv.pack(xv.near((Z + noise * r.standard_normal(Z.shape)) @ q))) for q in (np.eye(d), turn)]
+
+
+def test_vocab_receiver_names_words_from_distances_and_needs_its_dictionary():
+    import telepathy_vocab as tv
+    import vocab_set as vs
+    a, b = _vocab_pair()
+    A, O = vs.anchors(), np.setdiff1d(np.arange(len(a)), vs.anchors())
+    order = np.random.default_rng(1).permutation(288)                       # the sender keeps its anchors in its own order
+    G, W = b[A][:, order][order], b[O][:, order]
+    m = tv.learn(a[A][:, order][order], tv.products(G), tv.products(W))
+    k = tv.ranks(tv.scores(m, a[O][:, order]))
+    assert (k == 0).mean() > 0.95
+    wrong = tv.learn(a[A], tv.products(G), tv.products(W))                  # the same tables, matched wrongly
+    assert (tv.ranks(tv.scores(wrong, a[O])) == 0).mean() < 0.02
+    # a message on a 16-step grid takes 16 values, and still says a good deal
+    q = tv.short(m["table"], a[O][:, order], 4)
+    assert len(np.unique(q)) == 16 and (tv.ranks(tv.scores(m, q)) == 0).mean() > 0.5
+
+
+def test_vocab_list_curve_is_the_share_right_on_shorter_lists():
+    import run_vocab as rv
+    r = np.random.default_rng(0)
+    rank = r.integers(0, 12, size=400) * (r.random(400) < 0.6)
+    got = rv.list_curve(rank, 400, (50, 1000))
+    beat = [[(r.permutation(399)[:49] >= k).all() for _ in range(40)] for k in rank]
+    assert list(got) == ["50"] and abs(got["50"] - np.mean(beat)) < 0.02
+
+
+def test_vocab_extraction_groups_by_length_and_keeps_only_distances(tmp_path):
+    import extract_pairs_own as xo
+    import extract_reps_clean as ext
+    import extract_vocab as xv
+    import own_pairs as op
+    import vocab_set as vs
+    wl = vs.words()[:640]
+    readers, broken, sizes = {"old": _made_up_reader(1), "new": _made_up_reader(2)}, {"new"}, []
+
+    def opener(repo, revision, dtype):
+        if repo in broken:
+            raise OSError("not in the cache")
+        enc, read = readers[repo]
+
+        def many(batch):
+            assert len({len(x) for x in batch}) == 1                         # nothing is padded
+            sizes.append(len(batch))
+            return np.stack([read(x)[-1] for x in batch])
+        return enc, many, {"repo": repo, "revision": revision, "layer": 7, "n_layers": 12, "dtype": dtype}, lambda: None
+
+    def word(name, w):
+        enc, read = readers[name]
+        return np.mean([xo._unit(read(enc(t.format(w=w)))[-1]) for t in ext.TEMPLATES[1:]], 0)
+    todo = [("old", "old", "r1", "float16", 7), ("new", "new", "r2", "float32", None)]
+    stored = lambda n: np.stack([word(n, wl[i]) for i in op.SINGLES])        # noqa: E731
+    m = xv.run(tmp_path, opener, stored, todo, wl)
+    assert list(m["failed"]) == ["new"] and list(m["models"]) == ["old"] and max(sizes) == xv.BATCH
+    broken.clear()
+    m = xv.run(tmp_path, opener, stored, todo, wl)
+    assert not m["failed"] and m["models"]["new"]["fresh"] is True and "against_stored_words" not in m["models"]["new"]
+    assert m["models"]["old"]["against_stored_words"]["ok"] and m["models"]["new"]["together_against_alone"]["ok"]
+    X = np.stack([word("new", w) for w in wl])
+    with np.load(tmp_path / "vocab_new.npz") as z:
+        assert list(z.files) == ["near"] and z["near"].shape == (640, 288)
+        D = xv.unpack(z["near"])
+    A = vs.anchors()
+    U = xv.unit(X - X[A].mean(0))
+    assert np.abs(D ** 2 - ((U[:, None, :] - U[A][None]) ** 2).sum(-1)).max() < 2e-4
+    bad = xv.run(tmp_path / "c", opener, lambda n: np.roll(stored(n), 1, axis=0), todo[:1], wl)
+    assert bad["models"]["old"]["against_stored_words"]["ok"] is False
+
+
+# ---- the kit for an outside rerun -------------------------------------------------------------------------------------
+
+def test_rerun_kit_tells_a_match_from_a_change():
+    import copy
+    import rerun
+    old = json.loads((TV1 / "receipt_own.json").read_text(encoding="utf-8"))
+    same = rerun.compare(old, copy.deepcopy(old))
+    assert same["matches"] and same["n_missing"] == 0 and same["largest_difference"] == 0.0 and same["n_numbers"] > 1000
+    small = copy.deepcopy(old)
+    small["result"]["held_out"]["n_rows"] += 1
+    c = rerun.compare(old, small)
+    assert c["matches"] and c["largest_difference"] == 1.0 and c["largest_at"] == "result.held_out.n_rows"
+    for change in ({"verdict": "OTHER"}, {"gates": {**old["gates"], "G_ctrl": False}}, {"result": {}}):
+        assert not rerun.compare(old, {**old, **change})["matches"]
+
+
+def test_rerun_kit_knows_every_study_and_its_locked_files():
+    import rerun
+    for name, (runner, receipt) in rerun.STUDIES.items():
+        assert (TV1 / runner).exists(), name
+        if (TV1 / receipt).exists():
+            assert rerun.changed(json.loads((TV1 / receipt).read_text(encoding="utf-8"))) == [], name
+    assert set(rerun.SETS["main"]) < set(rerun.SETS["all"]) == set(rerun.STUDIES)

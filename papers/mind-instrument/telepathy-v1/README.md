@@ -70,6 +70,9 @@ dictionary found without labels.
 | `checks_after_phrase.py`, `checks_after_phrase.json` | checks run after that receipt, not gated: the receiver written again (0.476), what each part carries, fewer shared phrases, and what stands in for a missed word (one of the same kind, more often than not) |
 | `PREREG_telepathy_v1_sentence_2026_12_25.md` | sealed plan, **not run yet**: a model reads "the barrel was pushed by the fox today" and sends the one state it formed; can another model say who did what to whom? Every event is told in both voices, so a receiver that goes by word order alone gets the passive the wrong way round. The nouns and sentences are new, and the gates are on six models no study in this folder has read. The reading has to run on the laptop, about two to three hours and no downloads |
 | `sentence_set.py`, `extract_sentences.py`, `telepathy_sentence.py`, `run_sentence.py` | its texts, the laptop script, the receiver and the scorer (numpy only) |
+| `PREREG_telepathy_v1_vocab_2026_12_25.md` | sealed plan, **not run yet**: the list goes from 288 words to 5,175, every other word the lab had on record, and the message is also cut to 32 bytes. The gates are on six models no study in this folder had read before the sentence plan, and one of them is on how much better than spelling the reading is |
+| `vocab_set.py`, `extract_vocab.py`, `telepathy_vocab.py`, `run_vocab.py` | its words, the laptop script, the receiver and the scorer (numpy only) |
+| `RERUN.md`, `rerun.py` | how to rerun these studies yourself: one command, no GPU, every number compared with its receipt. Outside reruns: 0 |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
 
 ## re-running the sealed study
