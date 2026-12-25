@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased] — the README's site row links the published site (2026-12-25 UTC)
+
+- **`README.md`:** the `site` row of the links table said that the project site was offline and that the repository was the front door. Run 51713693436 of the `site` workflow published the page under `web/site` at https://fathom-lab.github.io/styxx/ on 2026-12-25 in UTC, which is the evening of 2026-12-24 in UTC-5, so the row now links it. Until that run the address opened on the exhibit branch's own index, which the build keeps as `exhibit.html`; the row says so and links it. The row also says what the page does, that a run of the `site` workflow started by hand on `main` publishes it, and that the project's earlier site address, `styxx-org.netlify.app`, is still offline: it answered 404 again when read at 03:58 UTC on 2026-12-25. One line is replaced by one line, so the README line numbers that `zenodo/MANIFEST.json` cites do not move.
+- **Not in this change:** the `playground` row two rows below, which says the playground is offline and gives no link. It describes the older playground, seen on 2026-11-12 on a domain that was parked then; the published page carries a playground of its own, and the new row says that the two are not the same. Also not changed: the `Homepage` and `Documentation` links of `pyproject.toml` and the `url` of `CITATION.cff`, which name this repository. Each is the operator's decision.
+
 ## [Unreleased] — `CITATION.cff` and the README's version-pinned links follow the 8.2.0 release
 
 - **`CITATION.cff`:** `version` 8.2.0 and `date-released` 2026-12-18, the date of the upload in UTC, as PyPI records it (wheel uploaded 2026-12-18T02:00:04.280237Z, per PyPI's JSON for the release). The `[8.2.0]` heading below gives 2026-12-17, the cut's date in UTC-5. Both name the same evening: the `v8.2.0` tag was made at 20:58:54 UTC-5 on 2026-12-17, which is 01:58:54 UTC on 2026-12-18, about a minute before the upload. The `identifiers` entry and its comment are not changed; whether to deposit 8.2.0 on Zenodo is the operator's decision.
