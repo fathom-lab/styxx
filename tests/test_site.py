@@ -24,7 +24,9 @@ What is checked
     returns for the built example (skipped where ``node`` is not installed);
 11. each grid of squares (``data-units``) and each row of gate marks (``data-pips``) names a
     phrase of its receipt's quote in ``data-of``, and holds as many filled and empty marks as
-    that phrase says.
+    that phrase says;
+12. the page links the exhibit branch's own index at its GitHub Pages address, under the name
+    ``assemble.sh`` publishes it at.
 
 What is not checked
 -------------------
@@ -182,6 +184,17 @@ def test_links_into_the_repository_name_files_that_exist(page):
 
 def test_in_page_links_have_targets(page):
     assert [h for h in page.hrefs if h.startswith("#") and h[1:] not in page.ids] == []
+
+
+def test_the_page_links_the_exhibit_index_the_build_keeps(page):
+    """assemble.sh keeps the exhibit branch's own index beside the front page under another name,
+    and the front page takes its address. The front page links that name at the address GitHub
+    Pages serves it from, so the page the site used to open on is one click away and not only an
+    address to type."""
+    kept = re.search(r'mv "\$out/index\.html" "\$out/([^"/]+)"', (SITE / "assemble.sh").read_text(encoding="utf-8"))
+    assert kept, "assemble.sh no longer renames the exhibit branch's index.html"
+    link = "https://fathom-lab.github.io/styxx/" + kept.group(1)
+    assert link in page.hrefs, f"the front page has no link to {link}"
 
 
 @pytest.mark.parametrize("name", ["index.html", "404.html"])

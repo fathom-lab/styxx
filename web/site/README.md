@@ -18,12 +18,13 @@ page still reads; only the playground's button answers that the gate did not loa
 ## Deploy
 
 Nothing deploys by itself. `.github/workflows/site.yml` is started by hand, and it stops before
-it builds anything unless the repository's Pages source is "GitHub Actions". GitHub Pages serves the
-`exhibit` branch today; a run of the workflow publishes that branch file for file at the paths it
-has now, with its `index.html` kept beside them as `exhibit.html`, and puts this page at the
-root. `assemble.sh` does the building and stops if the exhibit branch already holds a file of the
-front page's name. After the switch, a push to `exhibit` is published by the next run of the
-workflow, not by the push.
+it builds anything unless the repository's Pages source is "GitHub Actions". A run of the workflow
+publishes the `exhibit` branch file for file at the paths it has, with its `index.html` kept
+beside them as `exhibit.html`, and puts this page at the root. The page links that file at its
+GitHub Pages address, so the page the site used to open on stays one click away. `assemble.sh`
+does the building and stops if the exhibit branch already holds a file of the front page's name.
+With "GitHub Actions" as the source, a push to `exhibit` or a change to this page is published by
+the next run of the workflow on `main`, not by the push.
 
 Any other static host works too: run `bash web/site/assemble.sh "" OUT /` and serve `OUT`.
 
@@ -72,6 +73,8 @@ that key, a file of this repository and a quote from it. `tests/test_site.py` ch
   numbers carry `data-nr`),
 - the release shown is the one in `styxx/_version.py`,
 - each link into this repository names a file that exists,
+- the page links the exhibit branch's own index at its GitHub Pages address, under the name
+  `assemble.sh` gives it,
 - the page asks no other site for a script, a style, an image or a font,
 - `scripts/surface_lint.py` reports nothing on the page's text,
 - the lines the playground shows before any click are what the port returns for the built example
