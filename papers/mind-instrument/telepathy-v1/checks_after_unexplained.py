@@ -77,22 +77,22 @@ def main() -> int:
         res[kind]["sealed"] = rec["result"][kind]["read"]["whole"]
     todo = [(r["a"], r["b"], k) for k in ("same", "half") for r in rec["result"][k]["rows"]]
     with Pool(4) as pool:
-        got = pool.map(again, todo, chunksize=1)
+        got = []
+        for g in pool.imap(again, todo, chunksize=1):
+            got.append(g)
+            print(len(got), *todo[len(got) - 1], round(float((g == test[::STEP]).all(1).mean()), 3), flush=True)
     for kind in ("same", "half"):
         agree, one, two = [], [], []
         for (a, b, k), g in zip(todo, got):
             if k != kind:
                 continue
             h = said[f"messages|{a}|{b}|{k}"].astype(int)[::STEP]
-            # the run names the words it heard, this one gives entries of the sender's list: they agree if every entry
-            # always gets the same name, so compare which messages come out right under the true names of the entries
-            q = np.random.default_rng([ru.SEED, 1, names.index(a)]).permutation(len(others))
-            mine = g.copy()
-            mine[:, :2] = q[g[:, :2]]
+            # the run says the receiver's names for what it heard, this reader the sender's own words, which are never
+            # misnamed: so it can only come out a little higher, by the names that are wrong
             t = test[::STEP]
             one.append((h == t).all(1).mean())
-            two.append((mine == t).all(1).mean())
-            agree.append(((h == t).all(1) == (mine == t).all(1)).mean())
+            two.append((g == t).all(1).mean())
+            agree.append(((h == t).all(1) == (g == t).all(1)).mean())
         res[kind]["every_eighth_message"] = {"run": round(float(np.mean(one)), 4), "again": round(float(np.mean(two)), 4),
                                              "same_verdict": round(float(np.mean(agree)), 4)}
     from vocab_set import words

@@ -1,0 +1,253 @@
+{
+ "same": {
+  "labels": {
+   "right": 0.9578,
+   "read_too": 0.9578,
+   "one_noun_wrong": 0.0389,
+   "voice_wrong": 0.0,
+   "verb_wrong": 0.0002
+  },
+  "messages_whole": 0.473872,
+  "sealed": 0.473873,
+  "every_eighth_message": {
+   "run": 0.4222,
+   "again": 0.4222,
+   "same_verdict": 1.0
+  },
+  "middle_pair": {
+   "a": "bloom-560m",
+   "b": "mamba-1.4b",
+   "whole": 0.5078
+  },
+  "middle_pair_sent_and_said": [
+   [
+    "the rocket followed the twin",
+    "the aircraft followed the twin"
+   ],
+   [
+    "the athlete pushed the package",
+    "the athlete pushed the package"
+   ],
+   [
+    "the professor reached the teenager",
+    "the instructor reached the teenager"
+   ],
+   [
+    "the tourist watched the girl",
+    "the tourist watched the girl"
+   ],
+   [
+    "the deer replaced the telephone",
+    "the elk replaced the telephone"
+   ],
+   [
+    "the photographer guarded the wife",
+    "the photographer guarded the wife"
+   ],
+   [
+    "the farm dropped the manager",
+    "the farm dropped the manager"
+   ],
+   [
+    "the witness moved the twin",
+    "the witness moved the twin"
+   ],
+   [
+    "the boy moved the cave",
+    "the boy moved the cave"
+   ],
+   [
+    "the whale carried the actor",
+    "the whale carried the actor"
+   ],
+   [
+    "the teenager joined the market",
+    "the grandson joined the market"
+   ],
+   [
+    "the cow covered the surgeon",
+    "the cow covered the surgeon"
+   ],
+   [
+    "the rocket followed the twin (passive)",
+    "the rocket followed the twin (passive)"
+   ],
+   [
+    "the athlete pushed the package (passive)",
+    "the athlete pushed the profile (passive)"
+   ],
+   [
+    "the professor reached the teenager (passive)",
+    "the professor reached the teenager (passive)"
+   ],
+   [
+    "the tourist watched the girl (passive)",
+    "the tourist watched the girl (passive)"
+   ],
+   [
+    "the deer replaced the telephone (passive)",
+    "the deer replaced the telephone (passive)"
+   ],
+   [
+    "the photographer guarded the wife (passive)",
+    "the photographer guarded the wife (passive)"
+   ],
+   [
+    "the farm dropped the manager (passive)",
+    "the farm dropped the founder (passive)"
+   ],
+   [
+    "the witness moved the twin (passive)",
+    "the witness moved the sued (passive)"
+   ],
+   [
+    "the boy moved the cave (passive)",
+    "the boy moved the cave (passive)"
+   ],
+   [
+    "the whale carried the actor (passive)",
+    "the whale carried the actress (passive)"
+   ],
+   [
+    "the teenager joined the market (passive)",
+    "the teenager joined the trend (passive)"
+   ],
+   [
+    "the cow covered the surgeon (passive)",
+    "the cow covered the physician (passive)"
+   ]
+  ]
+ },
+ "half": {
+  "labels": {
+   "right": 0.7613,
+   "read_too": 0.8452,
+   "never_read": 0.6774,
+   "one_noun_wrong": 0.1201,
+   "voice_wrong": 0.0417,
+   "verb_wrong": 0.0687
+  },
+  "messages_whole": 0.301476,
+  "sealed": 0.30148,
+  "every_eighth_message": {
+   "run": 0.2861,
+   "again": 0.2861,
+   "same_verdict": 0.9958
+  },
+  "middle_pair": {
+   "a": "Qwen3-0.6B",
+   "b": "bloom-560m",
+   "whole": 0.2422
+  },
+  "middle_pair_sent_and_said": [
+   [
+    "the rocket followed the twin",
+    "the missile followed the semi"
+   ],
+   [
+    "the athlete pushed the package",
+    "the athlete pushed the package"
+   ],
+   [
+    "the professor reached the teenager",
+    "the reporter reached the teenager"
+   ],
+   [
+    "the tourist watched the girl",
+    "the volunteer watched the girl"
+   ],
+   [
+    "the deer replaced the telephone",
+    "the bird replaced the telephone"
+   ],
+   [
+    "the photographer guarded the wife",
+    "the singer guarded the wife"
+   ],
+   [
+    "the farm dropped the manager",
+    "the hotel dropped the owner"
+   ],
+   [
+    "the witness moved the twin",
+    "the murderer moved the joint"
+   ],
+   [
+    "the boy moved the cave",
+    "the grandson moved the cave"
+   ],
+   [
+    "the whale carried the actor",
+    "the whale carried the actor"
+   ],
+   [
+    "the teenager joined the market",
+    "the rapper joined the network"
+   ],
+   [
+    "the cow covered the surgeon",
+    "the cow covered the surgeon"
+   ],
+   [
+    "the rocket followed the twin (passive)",
+    "the rocket followed the rebel (passive)"
+   ],
+   [
+    "the athlete pushed the package (passive)",
+    "the athlete pushed the package (passive)"
+   ],
+   [
+    "the professor reached the teenager (passive)",
+    "the physician reached the fighter (passive)"
+   ],
+   [
+    "the tourist watched the girl (passive)",
+    "the tourist watched the child (passive)"
+   ],
+   [
+    "the deer replaced the telephone (passive)",
+    "the deer replaced the rifle (passive)"
+   ],
+   [
+    "the photographer guarded the wife (passive)",
+    "the photographer guarded the wife (passive)"
+   ],
+   [
+    "the farm dropped the manager (passive)",
+    "the farm dropped the director (passive)"
+   ],
+   [
+    "the witness moved the twin (passive)",
+    "the witness moved the son (passive)"
+   ],
+   [
+    "the boy moved the cave (passive)",
+    "the child moved the beaches (passive)"
+   ],
+   [
+    "the whale carried the actor (passive)",
+    "the whale carried the author (passive)"
+   ],
+   [
+    "the teenager joined the market (passive)",
+    "the teenager joined the market (passive)"
+   ],
+   [
+    "the cow covered the surgeon (passive)",
+    "the cow covered the physician (passive)"
+   ]
+  ]
+ },
+ "quarter": {
+  "labels": {
+   "right": 0.3577,
+   "read_too": 0.6331,
+   "never_read": 0.2659,
+   "one_noun_wrong": 0.3219,
+   "voice_wrong": 0.0757,
+   "verb_wrong": 0.1499
+  },
+  "messages_whole": 0.119618,
+  "sealed": 0.11962
+ }
+}

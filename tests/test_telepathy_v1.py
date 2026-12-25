@@ -1858,7 +1858,7 @@ def test_sentence_plan_tests_models_no_study_here_has_read():
     read = {m[0] for m in xs.xo.models()}
     assert len(fresh) == 6 and not set(fresh) & read and len({rs.FAMILY[m] for m in fresh}) == 6
     assert not {f[1] for f in xs.FRESH} & {m[1] for m in xs.xo.models()} and all(len(f[2]) == 40 for f in xs.FRESH)
-    after = {f"RESULT_telepathy_v1_{s}_2026_12_25.md" for s in ("sentence", "vocab", "signals", "swap", "scenes")}   # run on or after its files
+    after = {f"RESULT_telepathy_v1_{s}_2026_12_25.md" for s in ("sentence", "vocab", "signals", "swap", "scenes", "unexplained")}
     for p in TV1.glob("RESULT_*.md"):
         if p.name not in after:
             text = p.read_text(encoding="utf-8")
@@ -2126,7 +2126,7 @@ def test_swap_runner_uses_the_two_studies_words_and_sentences_unchanged():
 
 @pytest.mark.parametrize("name, plan", [("sentence", PREREG_SENTENCE), ("vocab", PREREG_VOCAB),
                                         ("signals", PREREG_SIGNALS), ("swap", PREREG_SWAP),
-                                        ("scenes", PREREG_SCENES)])
+                                        ("scenes", PREREG_SCENES), ("unexplained", PREREG_UNEXPLAINED)])
 def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(name, plan):
     from styxx.prereg_ci import rescore
     rec = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
@@ -2385,3 +2385,23 @@ def test_unexplained_lists_are_cut_as_the_plan_says_and_the_told_reader_uses_the
         a, b = ru.lists(k, "m1", "m4")
         assert (len(a), len(b), len(set(a) & set(b))) == (n, m, both) and len(set(a)) == n and len(set(b)) == m
         assert (a == ru.lists(k, "m1", "m2")[0]).all() and (not both or not (b[:both] == a[:both]).all())
+
+
+def test_unexplained_write_up_states_the_receipts_figures_and_the_pairs_that_read_nothing():
+    r = json.loads((TV1 / "receipt_unexplained.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / "checks_after_unexplained.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_unexplained_2026_12_25.md").read_text(encoding="utf-8")
+    assert all(r["gates"].values())
+    assert hashlib.sha256((TV1 / "receipt_unexplained_said.npz").read_bytes()).hexdigest() == r["said_sha256"]
+    r = r["result"]
+    for k in ("same", "half", "quarter"):
+        for x in (r[k]["read"]["whole"], r[k]["read"]["whole_min"], r[k]["told"]["whole"], r[k]["found"], r[k]["kept_right"],
+                  r[k]["chorus"]["whole"], *([r[k]["never_read_right"]] if k != "same" else [])):
+            assert f"{x:.3f}" in text, (k, x)
+        assert abs(c[k]["messages_whole"] - r[k]["read"]["whole"]) < 1e-5
+        assert abs(c[k]["labels"]["right"] - r[k]["labels_right"]) < 1e-3
+    lost = [x for x in r["half"]["rows"] if x["read"]["whole"] == 0]
+    assert len(lost) == 4 and all("Qwen3-0.6B" in (x["a"], x["b"]) for x in lost)
+    assert "four of the 30 pairs read nothing at all" in text and "It is not two strangers" in text
+    old = json.loads((TV1 / "practice_unexplained.json").read_text(encoding="utf-8"))
+    assert old["group"] == "set_aside" and "not a receipt" in old["note"] and "prereg" not in old
