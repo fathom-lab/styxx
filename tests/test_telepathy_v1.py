@@ -40,6 +40,7 @@ PREREG_SIGNALS = TV1 / "PREREG_telepathy_v1_signals_2026_12_25.md"
 PREREG_SWAP = TV1 / "PREREG_telepathy_v1_swap_2026_12_25.md"
 PREREG_SCENES = TV1 / "PREREG_telepathy_v1_scenes_2026_12_25.md"
 PREREG_UNEXPLAINED = TV1 / "PREREG_telepathy_v1_unexplained_2026_12_25.md"
+PREREG_RETRY = TV1 / "PREREG_telepathy_v1_retry_2026_12_25.md"
 
 
 def _load(name: str, path: Path):
@@ -466,6 +467,19 @@ def _locked(prereg: Path) -> dict:
                                                            "run_forward.py", "telepathy_landmarks.py",
                                                            "run_landmarks.py", "telepathy_search.py", "telepathy_lib.py",
                                                            "run.py"]),
+                                          (PREREG_RETRY, ["run_retry.py", "telepathy_retry.py", "run_unexplained.py",
+                                                          "telepathy_unexplained.py", "run_scenes.py",
+                                                          "telepathy_scene.py", "scene_set.py", "extract_scenes.py",
+                                                          "run_swap.py", "telepathy_swap.py", "run_vocab.py",
+                                                          "telepathy_vocab.py", "vocab_set.py", "extract_vocab.py",
+                                                          "telepathy_phrase.py", "run_sentence.py",
+                                                          "telepathy_sentence.py", "sentence_set.py",
+                                                          "extract_sentences.py", "extract_pairs_own.py",
+                                                          "extract_reps_clean.py", "own_pairs.py", "fresh_words.py",
+                                                          "run_blend.py", "run_nolist.py", "run_interpreter.py",
+                                                          "run_forward.py", "telepathy_landmarks.py",
+                                                          "run_landmarks.py", "telepathy_search.py",
+                                                          "telepathy_lib.py", "run.py"]),
                                           (PREREG_UNEXPLAINED, ["run_unexplained.py", "telepathy_unexplained.py",
                                                                 "run_scenes.py", "telepathy_scene.py", "scene_set.py",
                                                                 "extract_scenes.py", "run_swap.py", "telepathy_swap.py",
@@ -2405,3 +2419,69 @@ def test_unexplained_write_up_states_the_receipts_figures_and_the_pairs_that_rea
     assert "four of the 30 pairs read nothing at all" in text and "It is not two strangers" in text
     old = json.loads((TV1 / "practice_unexplained.json").read_text(encoding="utf-8"))
     assert old["group"] == "set_aside" and "not a receipt" in old["note"] and "prereg" not in old
+
+
+# ---- a receiver that knows when it has understood ---------------------------------------------------------------------
+
+def _two_scene_readers(both, n=600, seed=8):
+    """Two made-up models that write a scene as a private linear mix of its three nouns, verb and opening, and two lists of
+    `n` shared scenes with `both` in common. The later noun weighs more, as in the real models."""
+    import scene_set as sc
+    import telepathy_phrase as tp
+    r = np.random.default_rng(seed)
+    t, p = sc.scenes()[0], r.permutation(3072)
+    ia, ib = p[:n], r.permutation(np.concatenate([p[:both], p[n:2 * n - both]]))
+    U = r.standard_normal((288, 24))
+    U /= np.linalg.norm(U, axis=1, keepdims=True)
+    side = []
+    for rows in (ia, ib):
+        A = np.eye(24, 80) + 0.15 * r.standard_normal((3, 24, 80))
+        Q = np.linalg.qr(r.standard_normal((80, 80)))[0]
+        V, O = 0.06 * r.standard_normal((16, 80)), 0.04 * r.standard_normal((4, 80))
+        x = t[rows]
+        S = sum(w * U[x[:, j]] @ A[j] for j, w in enumerate((0.45, 0.65, 1.0))) + V[x[:, 3]] + O[x[:, 4]]
+        S = (S + 0.03 * r.standard_normal((n, 80))) @ Q
+        W = (U @ np.eye(24, 80) + 0.02 * r.standard_normal((288, 80))) @ Q
+        D = tp.distances(S, S)
+        side.append(((D, tp.distances(W, W), tp.distances(S, W)), tp.embed(D, D[:1], 80)[0]))
+    return t, ia, ib, U[:192] @ U[:192].T, side
+
+
+def test_retry_says_it_has_understood_when_it_has_and_labels_the_scenes():
+    import telepathy_retry as tr
+    t, ia, ib, G, ((a, A), (b, B)) = _two_scene_readers(400)
+    best, agreed, understood, tried = tr.attempts(a, b, A, B, G, t[ib], 16, 1)
+    common = np.isin(ia, ib)
+    assert understood and agreed >= tr.AGREE and tr.AT_LEAST <= len(tried) <= tr.ATTEMPTS
+    assert (ib[best["to"]] == ia)[common].mean() > 0.9 and best["sense"] == max(x["sense"] for x in tried)
+    got, keep = tr.teach(A, B, G, t[ib], best["to"], best["sure"], best["seeds"], 16, 1, rounds=3)
+    ok = (got[:, :4] == t[ia][:, :4]).all(1)
+    assert ok[common].mean() > 0.9 and ok[~common].mean() > 0.8 and (keep == common).mean() > 0.9
+
+
+def test_retry_says_it_has_not_understood_when_there_is_nothing_to_understand(monkeypatch):
+    import telepathy_retry as tr
+    monkeypatch.setattr(tr, "ATTEMPTS", 5)
+    s = tr.settings()
+    monkeypatch.setattr(tr, "settings", lambda: s[:5])
+    t, ia, ib, G, ((a, A), (b, B)) = _two_scene_readers(0)
+    best, agreed, understood, tried = tr.attempts(a, b, A, B, G, t[ib], 16, 1)
+    assert not understood and agreed < tr.AGREE and len(tried) == 5 and not np.isin(ia, ib).any()
+
+
+def test_retry_reader_finds_the_label_a_full_search_finds():
+    import scene_set as sc
+    import telepathy_retry as tr
+    import telepathy_scene as tc
+    r = np.random.default_rng(4)
+    U = r.standard_normal((192, 16))
+    U /= np.linalg.norm(U, axis=1, keepdims=True)
+    s = sc.scenes()[0]
+    A, V, O = r.standard_normal((3, 16, 50)), 0.5 * r.standard_normal((16, 50)), 0.3 * r.standard_normal((4, 50))
+    Y = 2 * sum(U[s[:, j]] @ A[j] for j in range(3)) + V[s[:, 3]] + O[s[:, 4]] + 0.4 * r.standard_normal((len(s), 50))
+    m = tc.learn(Y[:2000], U @ U.T, U @ U.T, s[:2000], 16)
+    got, far = tr.read(m, Y[2000:])
+    true = s[2000:]
+    here = (((Y[2000:] - m["mean"]) @ m["L"] - tr.spots(m, true)) ** 2).sum(1)
+    assert (got == true).all(1).mean() > 0.9 and (far <= here + 1e-3).mean() > 0.98
+    assert all(len(set(x)) == 3 for x in got[:, :3])

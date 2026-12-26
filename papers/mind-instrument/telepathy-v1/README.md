@@ -96,6 +96,9 @@ dictionary found without labels.
 | `practice_unexplained.json` | its rehearsal on the older six models. It gates nothing |
 | `receipt_unexplained.json`, `receipt_unexplained_said.npz`, `RESULT_telepathy_v1_unexplained_2026_12_25.md` | its receipt, what each receiver took every sentence to say, and the write-up: **six result gates of six**. New sentences whole 0.474 with nothing explained, against 0.492 when told; 0.301 with half of the sentences in common. **Four of the 30 pairs read nothing with half in common, and two models with nothing in common read nothing** |
 | `checks_after_unexplained.py`, `checks_after_unexplained.json` | checks run after that receipt, not gated: the labels counted again, and every eighth message read again by separate code |
+| `PREREG_telepathy_v1_retry_2026_12_25.md` | sealed plan: whole scenes of three nouns with nothing explained, by a receiver that tries up to twelve times and says whether it has understood. If not, it stays silent |
+| `telepathy_retry.py`, `run_retry.py` | the attempts, the sense they are judged by, the receiver's word on itself; and the scorer (numpy only) |
+| `practice_retry.json` | its rehearsal on the older six models. It gates nothing |
 | `checks_after_scenes.py`, `checks_after_scenes.json` | checks run after that receipt, not gated: separate code counts both halves again, and what was said in place of a missed noun |
 | `RERUN.md`, `rerun.py` | how to rerun these studies yourself: one command, no GPU, every number compared with its receipt. Outside reruns: 0 |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
