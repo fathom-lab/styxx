@@ -40,6 +40,8 @@ PREREG_SIGNALS = TV1 / "PREREG_telepathy_v1_signals_2026_12_25.md"
 PREREG_SWAP = TV1 / "PREREG_telepathy_v1_swap_2026_12_25.md"
 PREREG_SCENES = TV1 / "PREREG_telepathy_v1_scenes_2026_12_25.md"
 PREREG_UNEXPLAINED = TV1 / "PREREG_telepathy_v1_unexplained_2026_12_25.md"
+PREREG_RETRY = TV1 / "PREREG_telepathy_v1_retry_2026_12_25.md"
+PREREG_STRANGERS = TV1 / "PREREG_telepathy_v1_strangers_2026_12_26.md"
 
 
 def _load(name: str, path: Path):
@@ -466,6 +468,35 @@ def _locked(prereg: Path) -> dict:
                                                            "run_forward.py", "telepathy_landmarks.py",
                                                            "run_landmarks.py", "telepathy_search.py", "telepathy_lib.py",
                                                            "run.py"]),
+                                          (PREREG_STRANGERS, ["run_strangers.py", "telepathy_strangers.py",
+                                                              "run_retry.py", "telepathy_retry.py",
+                                                              "run_unexplained.py", "telepathy_unexplained.py",
+                                                              "run_scenes.py", "telepathy_scene.py", "scene_set.py",
+                                                              "extract_scenes.py", "run_swap.py",
+                                                              "telepathy_swap.py", "run_vocab.py",
+                                                              "telepathy_vocab.py", "vocab_set.py",
+                                                              "extract_vocab.py", "telepathy_phrase.py",
+                                                              "run_sentence.py", "telepathy_sentence.py",
+                                                              "sentence_set.py", "extract_sentences.py",
+                                                              "extract_pairs_own.py", "extract_reps_clean.py",
+                                                              "own_pairs.py", "fresh_words.py", "run_blend.py",
+                                                              "run_nolist.py", "run_interpreter.py",
+                                                              "run_forward.py", "telepathy_landmarks.py",
+                                                              "run_landmarks.py", "telepathy_search.py",
+                                                              "telepathy_lib.py", "run.py"]),
+                                          (PREREG_RETRY, ["run_retry.py", "telepathy_retry.py", "run_unexplained.py",
+                                                          "telepathy_unexplained.py", "run_scenes.py",
+                                                          "telepathy_scene.py", "scene_set.py", "extract_scenes.py",
+                                                          "run_swap.py", "telepathy_swap.py", "run_vocab.py",
+                                                          "telepathy_vocab.py", "vocab_set.py", "extract_vocab.py",
+                                                          "telepathy_phrase.py", "run_sentence.py",
+                                                          "telepathy_sentence.py", "sentence_set.py",
+                                                          "extract_sentences.py", "extract_pairs_own.py",
+                                                          "extract_reps_clean.py", "own_pairs.py", "fresh_words.py",
+                                                          "run_blend.py", "run_nolist.py", "run_interpreter.py",
+                                                          "run_forward.py", "telepathy_landmarks.py",
+                                                          "run_landmarks.py", "telepathy_search.py",
+                                                          "telepathy_lib.py", "run.py"]),
                                           (PREREG_UNEXPLAINED, ["run_unexplained.py", "telepathy_unexplained.py",
                                                                 "run_scenes.py", "telepathy_scene.py", "scene_set.py",
                                                                 "extract_scenes.py", "run_swap.py", "telepathy_swap.py",
@@ -1858,7 +1889,8 @@ def test_sentence_plan_tests_models_no_study_here_has_read():
     read = {m[0] for m in xs.xo.models()}
     assert len(fresh) == 6 and not set(fresh) & read and len({rs.FAMILY[m] for m in fresh}) == 6
     assert not {f[1] for f in xs.FRESH} & {m[1] for m in xs.xo.models()} and all(len(f[2]) == 40 for f in xs.FRESH)
-    after = {f"RESULT_telepathy_v1_{s}_2026_12_25.md" for s in ("sentence", "vocab", "signals", "swap", "scenes", "unexplained")}
+    after = {f"RESULT_telepathy_v1_{s}_2026_12_25.md" for s in ("sentence", "vocab", "signals", "swap", "scenes", "unexplained",
+                                                                "retry")} | {"RESULT_telepathy_v1_strangers_2026_12_26.md"}
     for p in TV1.glob("RESULT_*.md"):
         if p.name not in after:
             text = p.read_text(encoding="utf-8")
@@ -2126,7 +2158,8 @@ def test_swap_runner_uses_the_two_studies_words_and_sentences_unchanged():
 
 @pytest.mark.parametrize("name, plan", [("sentence", PREREG_SENTENCE), ("vocab", PREREG_VOCAB),
                                         ("signals", PREREG_SIGNALS), ("swap", PREREG_SWAP),
-                                        ("scenes", PREREG_SCENES), ("unexplained", PREREG_UNEXPLAINED)])
+                                        ("scenes", PREREG_SCENES), ("unexplained", PREREG_UNEXPLAINED),
+                                        ("retry", PREREG_RETRY), ("strangers", PREREG_STRANGERS)])
 def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(name, plan):
     from styxx.prereg_ci import rescore
     rec = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
@@ -2135,7 +2168,7 @@ def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(nam
     assert rec["smoke"] is False and rec["locked_sha256"] == _locked(plan) and rec["result"]["control"]["ok"] == 1
     for f, h in rec["arrays_sha256"].items():
         assert hashlib.sha256((TV1 / f).read_bytes()).hexdigest() == h, f
-    text = (TV1 / f"RESULT_telepathy_v1_{name}_2026_12_25.md").read_text(encoding="utf-8")
+    text = (TV1 / plan.name.replace("PREREG", "RESULT")).read_text(encoding="utf-8")
     assert f"## verdict: `{rec['verdict']}`" in text and "Outside reruns: 0" in text
 
 
@@ -2404,4 +2437,194 @@ def test_unexplained_write_up_states_the_receipts_figures_and_the_pairs_that_rea
     assert len(lost) == 4 and all("Qwen3-0.6B" in (x["a"], x["b"]) for x in lost)
     assert "four of the 30 pairs read nothing at all" in text and "It is not two strangers" in text
     old = json.loads((TV1 / "practice_unexplained.json").read_text(encoding="utf-8"))
+    assert old["group"] == "set_aside" and "not a receipt" in old["note"] and "prereg" not in old
+
+
+# ---- a receiver that knows when it has understood ---------------------------------------------------------------------
+
+def _two_scene_readers(both, n=600, seed=8):
+    """Two made-up models that write a scene as a private linear mix of its three nouns, verb and opening, and two lists of
+    `n` shared scenes with `both` in common. The later noun weighs more, as in the real models."""
+    import scene_set as sc
+    import telepathy_phrase as tp
+    r = np.random.default_rng(seed)
+    t, p = sc.scenes()[0], r.permutation(3072)
+    ia, ib = p[:n], r.permutation(np.concatenate([p[:both], p[n:2 * n - both]]))
+    U = r.standard_normal((288, 24))
+    U /= np.linalg.norm(U, axis=1, keepdims=True)
+    side = []
+    for rows in (ia, ib):
+        A = np.eye(24, 80) + 0.15 * r.standard_normal((3, 24, 80))
+        Q = np.linalg.qr(r.standard_normal((80, 80)))[0]
+        V, O = 0.06 * r.standard_normal((16, 80)), 0.04 * r.standard_normal((4, 80))
+        x = t[rows]
+        S = sum(w * U[x[:, j]] @ A[j] for j, w in enumerate((0.45, 0.65, 1.0))) + V[x[:, 3]] + O[x[:, 4]]
+        S = (S + 0.03 * r.standard_normal((n, 80))) @ Q
+        W = (U @ np.eye(24, 80) + 0.02 * r.standard_normal((288, 80))) @ Q
+        D = tp.distances(S, S)
+        side.append(((D, tp.distances(W, W), tp.distances(S, W)), tp.embed(D, D[:1], 80)[0]))
+    return t, ia, ib, U[:192] @ U[:192].T, side
+
+
+def test_retry_says_it_has_understood_when_it_has_and_labels_the_scenes():
+    import telepathy_retry as tr
+    t, ia, ib, G, ((a, A), (b, B)) = _two_scene_readers(400)
+    best, agreed, understood, tried = tr.attempts(a, b, A, B, G, t[ib], 16, 1)
+    common = np.isin(ia, ib)
+    assert understood and agreed >= tr.AGREE and tr.AT_LEAST <= len(tried) <= tr.ATTEMPTS
+    assert (ib[best["to"]] == ia)[common].mean() > 0.9 and best["sense"] == max(x["sense"] for x in tried)
+    got, keep = tr.teach(A, B, G, t[ib], best["to"], best["sure"], best["seeds"], 16, 1, rounds=3)
+    ok = (got[:, :4] == t[ia][:, :4]).all(1)
+    assert ok[common].mean() > 0.9 and ok[~common].mean() > 0.8 and (keep == common).mean() > 0.9
+
+
+def test_retry_says_it_has_not_understood_when_there_is_nothing_to_understand(monkeypatch):
+    import telepathy_retry as tr
+    monkeypatch.setattr(tr, "ATTEMPTS", 5)
+    s = tr.settings()
+    monkeypatch.setattr(tr, "settings", lambda: s[:5])
+    t, ia, ib, G, ((a, A), (b, B)) = _two_scene_readers(0)
+    best, agreed, understood, tried = tr.attempts(a, b, A, B, G, t[ib], 16, 1)
+    assert not understood and agreed < tr.AGREE and len(tried) == 5 and not np.isin(ia, ib).any()
+
+
+def test_retry_reader_finds_the_label_a_full_search_finds():
+    import scene_set as sc
+    import telepathy_retry as tr
+    import telepathy_scene as tc
+    r = np.random.default_rng(4)
+    U = r.standard_normal((192, 16))
+    U /= np.linalg.norm(U, axis=1, keepdims=True)
+    s = sc.scenes()[0]
+    A, V, O = r.standard_normal((3, 16, 50)), 0.5 * r.standard_normal((16, 50)), 0.3 * r.standard_normal((4, 50))
+    Y = 2 * sum(U[s[:, j]] @ A[j] for j in range(3)) + V[s[:, 3]] + O[s[:, 4]] + 0.4 * r.standard_normal((len(s), 50))
+    m = tc.learn(Y[:2000], U @ U.T, U @ U.T, s[:2000], 16)
+    got, far = tr.read(m, Y[2000:])
+    true = s[2000:]
+    here = (((Y[2000:] - m["mean"]) @ m["L"] - tr.spots(m, true)) ** 2).sum(1)
+    assert (got == true).all(1).mean() > 0.9 and (far <= here + 1e-3).mean() > 0.98
+    assert all(len(set(x)) == 3 for x in got[:, :3])
+
+
+def test_retry_write_up_states_the_receipts_figures_and_the_miss():
+    r = json.loads((TV1 / "receipt_retry.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / "checks_after_retry.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_retry_2026_12_25.md").read_text(encoding="utf-8")
+    assert [k for k, v in r["gates"].items() if not v] == ["G_same"]
+    assert hashlib.sha256((TV1 / "receipt_retry_said.npz").read_bytes()).hexdigest() == r["said_sha256"]
+    r = r["result"]
+    for k in ("same", "half", "quarter"):
+        for x in (r[k]["understood"], r[k]["read"]["whole"], r[k]["told"]["whole"], r[k]["found"], r[k]["found_first"],
+                  r[k]["chorus"]["whole"], c[k]["every_twelfth_message"]["again"]):
+            assert f"{x:.3f}" in text, (k, x)
+    lost = [x for x in r["rows"] if x["lists"] == "same" and not x["understood"]]
+    assert len(lost) == 8 and all("Qwen3-0.6B" in (x["a"], x["b"]) for x in lost)
+    assert sum(x["right_about_itself"] for x in r["rows"]) == 118 and r["claimed_and_wrong"] == 0
+    assert "22 of 30 pairs" in text and "0.733 against a bar of 0.8" in text and "Five result gates of six" in text
+    old = json.loads((TV1 / "practice_retry.json").read_text(encoding="utf-8"))
+    assert old["group"] == "set_aside" and "not a receipt" in old["note"] and "prereg" not in old
+
+
+# ---- two strangers: no sentence in common ------------------------------------------------------------------------------
+
+def _two_strangers(n_events=383, seed=6):
+    """Two made-up models as in `_two_readers`, whose lists tell different events, each in both voices."""
+    import run_sentence as rs
+    import telepathy_phrase as tp
+    import telepathy_unexplained as tu
+    r = np.random.default_rng(seed)
+    t = rs.tables()[0]
+    ev = np.unique(t[:, :3], axis=0, return_inverse=True)[1].ravel()
+    p = r.permutation(ev.max() + 1)
+    U = r.standard_normal((288, 24))
+    U /= np.linalg.norm(U, axis=1, keepdims=True)
+    V, O = 0.12 * r.standard_normal((16, 80)), 0.12 * r.standard_normal((2, 80))
+    mix, side = np.eye(24, 80) + 0.15 * r.standard_normal((2, 24, 80)), []
+    for part in (p[:n_events], p[n_events:2 * n_events]):
+        rows = r.permutation(np.flatnonzero(np.isin(ev, part)))
+        x, Q = t[rows], np.linalg.qr(r.standard_normal((80, 80)))[0]
+        f, l = np.where(x[:, 3] == 0, x[:, 0], x[:, 1]), np.where(x[:, 3] == 0, x[:, 1], x[:, 0])
+        own = [m + 0.04 * r.standard_normal(m.shape) for m in (mix[0], mix[1], V, O)]
+        verb = own[2][x[:, 2]] * np.where(x[:, 3] == 0, 1.1, 0.9)[:, None]
+        S = (0.5 * U[f] @ own[0] + U[l] @ own[1] + verb + own[3][x[:, 3]] + 0.03 * r.standard_normal((len(x), 80))) @ Q
+        W = (U @ np.eye(24, 80) + 0.02 * r.standard_normal((288, 80))) @ Q
+        D, far = tp.distances(S, S), tp.distances(S, W)
+        side.append((x, (tp.embed(D, D[:1], 80)[0], tu.towards(D, tp.distances(W, W), far), far)))
+    return U[:192] @ U[:192].T, side
+
+
+def test_strangers_work_out_a_list_with_nothing_in_common_and_not_with_the_anchors_dealt_at_random():
+    import telepathy_strangers as st
+    G, ((true, a), (tell, b)) = _two_strangers()
+    assert not {tuple(x) for x in true[:, :3]} & {tuple(x) for x in tell[:, :3]}
+    Q, clue = st.understand(a, b, G, tell, 16, 1, after=8)
+    got = st.labels(Q)
+    assert (got[:, 3] == true[:, 3]).mean() > 0.95 and (got[:, :2] == true[:, :2]).mean() > 0.5 and (got == true).all(1).mean() > 0.3
+    assert set(clue) == {"own_way", "nearer", "verb_share", "sum"}
+    p = np.random.default_rng(3).permutation(288)
+    wrong = tell.copy()
+    wrong[:, :2] = np.minimum(np.argsort(p)[tell[:, :2]], 191)
+    got = st.labels(st.understand(a, (b[0], b[1][:, p], b[2][:, p]), G, wrong, 16, 1, after=8)[0])
+    assert (got == true).all(1).mean() < 0.02
+
+
+def test_strangers_odds_use_every_name_equally_and_known_labels_give_the_words_first_reader():
+    import run_sentence as rs
+    import telepathy_strangers as st
+    import telepathy_swap as sw
+    r = np.random.default_rng(2)
+    P = st.odds(3 * r.standard_normal((240, 12)))
+    assert np.allclose(P.sum(1), 1) and np.allclose(P.sum(0), 20, atol=0.05)
+    t = rs.tables()[0][r.permutation(1536)[:400]]
+    assert (st.labels(st.known(t, 192, 16)) == t).all()
+    U = r.standard_normal((192, 20))
+    G, Y = U @ U.T, r.standard_normal((400, 30))
+    one, two = sw.learn(Y, G, G, t, 16), st.learn(Y, G, G, st.known(t, 192, 16), 16)
+    assert all(np.allclose(one[k], two[k], atol=1e-4) for k in ("mean", "L", "first", "last", "rest"))
+
+
+def test_strangers_find_two_heaps_and_name_heaps_by_how_they_lie():
+    import telepathy_phrase as tp
+    import telepathy_strangers as st
+    r = np.random.default_rng(4)
+    side, X = r.integers(2, size=900), r.standard_normal((900, 30))
+    X[:, 7] = 1.5 * (2 * side - 1) + 0.2 * r.standard_normal(900)
+    ok = ((st.two_heaps(X @ np.linalg.qr(r.standard_normal((30, 30)))[0]) > 0) == side).mean()
+    assert max(ok, 1 - ok) > 0.99
+    V, p = r.standard_normal((16, 10)), r.permutation(16)
+    M = np.eye(16)[p] + 0.6 * r.standard_normal((16, 16))
+    H = V[p] + 0.1 * r.standard_normal((16, 10))
+    assert (st.name_heaps(M, tp.distances(H, H), tp.distances(V, V), r) == p).all()
+
+
+def test_strangers_lists_share_no_event_and_hold_each_event_in_both_voices():
+    import run_sentence as rs
+    import run_strangers as rg
+    rg._W.update(names=["x", "y", "z"], shared=rs.tables()[0])
+    for a, b in (("x", "y"), ("z", "x")):
+        ia, ib = rg.lists(a, b)
+        A, B = rg._W["shared"][ia], rg._W["shared"][ib]
+        assert len(ia) + len(ib) == 1536 and abs(len(ia) - 768) < 9 and not {tuple(x) for x in A[:, :3]} & {tuple(x) for x in B[:, :3]}
+        assert {(*x[:3], 1 - x[3]) for x in A.tolist()} == {tuple(x) for x in A.tolist()}
+        assert (rg.lists(a, "y")[0] == rg.lists(a, "x")[0]).all()
+
+
+def test_strangers_write_up_states_the_receipts_figures_what_was_not_understood_and_the_early_start():
+    r = json.loads((TV1 / "receipt_strangers.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / "checks_after_strangers.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_strangers_2026_12_26.md").read_text(encoding="utf-8")
+    assert all(r["gates"].values()) and "Six result gates of six" in text
+    assert hashlib.sha256((TV1 / "receipt_strangers_said.npz").read_bytes()).hexdigest() == r["said_sha256"]
+    r = r["result"]
+    U = [x for x in r["rows"] if x["understood"]]
+    for x in (r["understood"], r["right_about_itself"], *r["labels"].values(), r["read"]["whole"], r["told"]["whole"], r["chorus"]["whole"],
+              np.mean([x["labels"]["whole"] for x in U]), np.mean([x["read"]["whole"] for x in U]),
+              np.mean([x["told"]["whole"] for x in U]), c["every_eighth_message"]["again"]):
+        assert f"{x:.3f}" in text or f"{x:.3f}" in ("0.633", "0.619"), x
+    assert abs(c["labels"]["whole"] - r["labels"]["whole"]) < 1e-3 and set(c["in_common_over_all_pairs"].values()) == {0}
+    lost = [x for x in r["rows"] if not x["understood"]]
+    assert len(lost) == 7 and all("Qwen3-0.6B" in (x["a"], x["b"]) for x in lost) and r["claimed_and_wrong"] == 0
+    assert "Seven of the 30 pairs were not understood" in text and "It leans on every event being told twice" in text
+    assert "The run was first started too early" in text
+    old = json.loads((TV1 / "practice_strangers.json").read_text(encoding="utf-8"))
     assert old["group"] == "set_aside" and "not a receipt" in old["note"] and "prereg" not in old
