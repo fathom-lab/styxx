@@ -1,0 +1,148 @@
+{
+ "same": {
+  "labels_right": {
+   "read_too": 0.9728
+  },
+  "cells_read": 22,
+  "every_twelfth_message": {
+   "cells": 22,
+   "run": 0.1648,
+   "again": 0.179,
+   "same_verdict": 0.9858
+  }
+ },
+ "half": {
+  "labels_right": {
+   "read_too": 0.9608,
+   "never_read": 0.6006
+  },
+  "cells_read": 18,
+  "every_twelfth_message": {
+   "cells": 18,
+   "run": 0.1007,
+   "again": 0.1111,
+   "same_verdict": 0.9896
+  }
+ },
+ "quarter": {
+  "labels_right": {
+   "read_too": 0.9125,
+   "never_read": 0.3193
+  },
+  "cells_read": 13,
+  "every_twelfth_message": {
+   "cells": 13,
+   "run": 0.0625,
+   "again": 0.0625,
+   "same_verdict": 0.9904
+  }
+ },
+ "none": {
+  "labels_right": {},
+  "cells_read": 0
+ },
+ "right_about_itself_by_labels": 0.9833,
+ "middle_pair": {
+  "a": "bloom-560m",
+  "b": "gpt2-medium",
+  "whole": 0.1094
+ },
+ "middle_pair_sent_and_said": [
+  [
+   "the guitarist pushed the hotel near the forest",
+   "the musician pushed the hotel near the forest"
+  ],
+  [
+   "the author replaced the office near the reporter",
+   "the politician replaced the office near the reporter"
+  ],
+  [
+   "the host moved the bee near the customer",
+   "the control moved the deer near the customer"
+  ],
+  [
+   "the station faced the dancer near the sailor",
+   "the station faced the earring near the sailor"
+  ],
+  [
+   "the temple replaced the assistant near the farm",
+   "the temple replaced the spokesman near the farm"
+  ],
+  [
+   "the painter covered the pig near the frog",
+   "the painter covered the pig near the frog"
+  ],
+  [
+   "the rocket moved the market near the owl",
+   "the machine moved the market near the hedgehog"
+  ],
+  [
+   "the agent moved the governor near the priest",
+   "the defendant moved the ministers near the priest"
+  ],
+  [
+   "the fence replaced the bride near the sheep",
+   "the auction replaced the bride near the sheep"
+  ],
+  [
+   "the curtain replaced the coach near the actor",
+   "the atop replaced the broadcaster near the actor"
+  ],
+  [
+   "the boy watched the butterfly near the criminal",
+   "the boyfriend watched the ladybug near the criminal"
+  ],
+  [
+   "the village matched the bottle near the detective",
+   "the suburb matched the grammar near the detective"
+  ],
+  [
+   "the clock joined the monkey near the wife",
+   "the clock joined the monkey near the wife"
+  ],
+  [
+   "the fish touched the owl near the orchestra",
+   "the escape touched the owl near the orchestra"
+  ],
+  [
+   "the door carried the witness near the manager",
+   "the fixture carried the audition near the manager"
+  ],
+  [
+   "the hotel faced the cow near the twin",
+   "the hotel faced the hostage near the twin"
+  ],
+  [
+   "the dancer followed the widow near the driver",
+   "the defendant followed the widow near the driver"
+  ],
+  [
+   "the package reached the boy near the tourist",
+   "the document reached the boyfriend near the tourist"
+  ],
+  [
+   "the reporter joined the choir near the newspaper",
+   "the contributor joined the choir near the newspaper"
+  ],
+  [
+   "the criminal reached the teenager near the bottle",
+   "the murderer reached the girlfriend near the bottle"
+  ],
+  [
+   "the customer watched the duck near the temple",
+   "the user watched the duck near the temple"
+  ],
+  [
+   "the telephone faced the athlete near the agent",
+   "the tablets faced the journalist near the designer"
+  ],
+  [
+   "the painter touched the sailor near the wall",
+   "the sailor touched the painter near the wall"
+  ],
+  [
+   "the rocket joined the guest near the assistant",
+   "the flew joined the coach near the assistant"
+  ]
+ ]
+}

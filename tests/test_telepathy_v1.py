@@ -2140,7 +2140,8 @@ def test_swap_runner_uses_the_two_studies_words_and_sentences_unchanged():
 
 @pytest.mark.parametrize("name, plan", [("sentence", PREREG_SENTENCE), ("vocab", PREREG_VOCAB),
                                         ("signals", PREREG_SIGNALS), ("swap", PREREG_SWAP),
-                                        ("scenes", PREREG_SCENES), ("unexplained", PREREG_UNEXPLAINED)])
+                                        ("scenes", PREREG_SCENES), ("unexplained", PREREG_UNEXPLAINED),
+                                        ("retry", PREREG_RETRY)])
 def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(name, plan):
     from styxx.prereg_ci import rescore
     rec = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
@@ -2485,3 +2486,22 @@ def test_retry_reader_finds_the_label_a_full_search_finds():
     here = (((Y[2000:] - m["mean"]) @ m["L"] - tr.spots(m, true)) ** 2).sum(1)
     assert (got == true).all(1).mean() > 0.9 and (far <= here + 1e-3).mean() > 0.98
     assert all(len(set(x)) == 3 for x in got[:, :3])
+
+
+def test_retry_write_up_states_the_receipts_figures_and_the_miss():
+    r = json.loads((TV1 / "receipt_retry.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / "checks_after_retry.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_retry_2026_12_25.md").read_text(encoding="utf-8")
+    assert [k for k, v in r["gates"].items() if not v] == ["G_same"]
+    assert hashlib.sha256((TV1 / "receipt_retry_said.npz").read_bytes()).hexdigest() == r["said_sha256"]
+    r = r["result"]
+    for k in ("same", "half", "quarter"):
+        for x in (r[k]["understood"], r[k]["read"]["whole"], r[k]["told"]["whole"], r[k]["found"], r[k]["found_first"],
+                  r[k]["chorus"]["whole"], c[k]["every_twelfth_message"]["again"]):
+            assert f"{x:.3f}" in text, (k, x)
+    lost = [x for x in r["rows"] if x["lists"] == "same" and not x["understood"]]
+    assert len(lost) == 8 and all("Qwen3-0.6B" in (x["a"], x["b"]) for x in lost)
+    assert sum(x["right_about_itself"] for x in r["rows"]) == 118 and r["claimed_and_wrong"] == 0
+    assert "22 of 30 pairs" in text and "0.733 against a bar of 0.8" in text and "Five result gates of six" in text
+    old = json.loads((TV1 / "practice_retry.json").read_text(encoding="utf-8"))
+    assert old["group"] == "set_aside" and "not a receipt" in old["note"] and "prereg" not in old
