@@ -1906,7 +1906,8 @@ def test_sentence_plan_tests_models_no_study_here_has_read():
     assert len(fresh) == 6 and not set(fresh) & read and len({rs.FAMILY[m] for m in fresh}) == 6
     assert not {f[1] for f in xs.FRESH} & {m[1] for m in xs.xo.models()} and all(len(f[2]) == 40 for f in xs.FRESH)
     after = {f"RESULT_telepathy_v1_{s}_2026_12_25.md" for s in ("sentence", "vocab", "signals", "swap", "scenes", "unexplained",
-                                                                "retry")} | {"RESULT_telepathy_v1_strangers_2026_12_26.md"}
+                                                                "retry")}
+    after |= {f"RESULT_telepathy_v1_{s}_2026_12_26.md" for s in ("strangers", "once")}
     for p in TV1.glob("RESULT_*.md"):
         if p.name not in after:
             text = p.read_text(encoding="utf-8")
@@ -2175,7 +2176,8 @@ def test_swap_runner_uses_the_two_studies_words_and_sentences_unchanged():
 @pytest.mark.parametrize("name, plan", [("sentence", PREREG_SENTENCE), ("vocab", PREREG_VOCAB),
                                         ("signals", PREREG_SIGNALS), ("swap", PREREG_SWAP),
                                         ("scenes", PREREG_SCENES), ("unexplained", PREREG_UNEXPLAINED),
-                                        ("retry", PREREG_RETRY), ("strangers", PREREG_STRANGERS)])
+                                        ("retry", PREREG_RETRY), ("strangers", PREREG_STRANGERS),
+                                        ("once", PREREG_ONCE)])
 def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(name, plan):
     from styxx.prereg_ci import rescore
     rec = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
@@ -2743,3 +2745,27 @@ def test_once_lists_share_no_event_and_tell_each_event_once():
         one, two = {tuple(x) for x in A[:, :3]}, {tuple(x) for x in B[:, :3]}
         assert (len(ia), len(ib)) == (len(one), len(two)) == (576, 191) and not one & two
         assert A[:, 3].sum() == 288 and B[:, 3].sum() == 95 and (ro.lists(a, "y")[0] == ro.lists(a, "x")[0]).all()
+
+
+def test_once_write_up_states_the_receipts_figures_what_it_cost_and_the_one_false_claim():
+    r = json.loads((TV1 / "receipt_once.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / "checks_after_once.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_once_2026_12_26.md").read_text(encoding="utf-8")
+    assert all(r["gates"].values()) and "Six result gates of six" in text
+    assert hashlib.sha256((TV1 / "receipt_once_said.npz").read_bytes()).hexdigest() == r["said_sha256"]
+    bars = json.loads(PREREG_ONCE.read_text(encoding="utf-8").split("```gates")[1].split("```")[0])["gates"]
+    r = r["result"]
+    for k, x in (("G_list", r["labels"]["whole"]), ("G_new", r["read"]["whole"]), ("G_chorus", r["chorus"]["whole"])):
+        assert f"| {x:.3f} | {bars[k]['value']} | **true** |" in text
+    U = [x for x in r["rows"] if x["understood"]]
+    for x in (r["understood"], r["right_about_itself"], r["labels"]["verb"], r["labels"]["voice"], r["told"]["whole"],
+              r["as_before"]["whole"], *(np.mean([x[k]["whole"] for x in U]) for k in ("labels", "read", "told")),
+              c["every_eighth_message"]["again"], c["labels"]["first_noun"], c["labels"]["last_noun"]):
+        assert f"{x:.3f}" in text, x
+    assert abs(c["labels"]["whole"] - r["labels"]["whole"]) < 1e-3 and set(c["over_all_pairs"].values()) == {0}
+    lost = [x for x in r["rows"] if not x["understood"]]
+    assert len(lost) == 7 and all("Qwen3-0.6B" in (x["a"], x["b"]) for x in lost) and r["claimed_and_wrong"] == 1
+    wrong = [(x["a"], x["b"]) for x in U if x["labels"]["nouns"] < 0.3]
+    assert wrong == [("pythia-1.4b", "gpt2-medium")] and "had it backwards" in text and "It costs a lot" in text
+    old = json.loads((TV1 / "practice_once.json").read_text(encoding="utf-8"))
+    assert old["group"] == "set_aside" and "not a receipt" in old["note"] and "prereg" not in old

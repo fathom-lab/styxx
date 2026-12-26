@@ -1,0 +1,160 @@
+{
+ "over_all_pairs": {
+  "sentences": 0,
+  "events": 0,
+  "told_twice": 0
+ },
+ "sentences": [
+  576,
+  191
+ ],
+ "labels": {
+  "whole": 0.2374,
+  "nouns": 0.4789,
+  "verb": 0.8382,
+  "voice": 0.9644,
+  "one_noun_wrong": 0.4427,
+  "first_noun": 0.3119,
+  "last_noun": 0.6459
+ },
+ "first_and_last_marks": {
+  "gpt2-medium": {
+   "same_noun": 0.4875,
+   "two_nouns": -0.0004,
+   "nearest_is_itself": 0.7448
+  },
+  "pythia-1.4b": {
+   "same_noun": 0.5924,
+   "two_nouns": -0.0016,
+   "nearest_is_itself": 0.9219
+  },
+  "Qwen3-0.6B": {
+   "same_noun": 0.3522,
+   "two_nouns": 0.001,
+   "nearest_is_itself": 0.5208
+  },
+  "bloom-560m": {
+   "same_noun": 0.6057,
+   "two_nouns": -0.0006,
+   "nearest_is_itself": 0.9323
+  },
+  "gemma-3-1b": {
+   "same_noun": 0.6067,
+   "two_nouns": -0.0007,
+   "nearest_is_itself": 0.7812
+  },
+  "mamba-1.4b": {
+   "same_noun": 0.4969,
+   "two_nouns": -0.0005,
+   "nearest_is_itself": 0.8542
+  }
+ },
+ "every_eighth_message": {
+  "run": 0.0674,
+  "again": 0.0674,
+  "same_verdict": 0.9972
+ },
+ "middle_pair": {
+  "a": "bloom-560m",
+  "b": "Qwen3-0.6B",
+  "whole": 0.0469
+ },
+ "middle_pair_sent_and_said": [
+  [
+   "the rocket followed the twin",
+   "the vessel followed the twin"
+  ],
+  [
+   "the athlete pushed the package",
+   "the opponent pushed the package"
+  ],
+  [
+   "the professor reached the teenager",
+   "the professor reached the girl"
+  ],
+  [
+   "the tourist watched the girl",
+   "the consumer watched the girl"
+  ],
+  [
+   "the deer replaced the telephone",
+   "the livestock replaced the telephone"
+  ],
+  [
+   "the photographer guarded the wife",
+   "the leader guarded the wife"
+  ],
+  [
+   "the farm dropped the manager",
+   "the pastor crushed the manager"
+  ],
+  [
+   "the witness moved the twin",
+   "the offspring moved the sub"
+  ],
+  [
+   "the boy moved the cave",
+   "the cave moved the dungeon"
+  ],
+  [
+   "the whale carried the actor",
+   "the painter passed the actor"
+  ],
+  [
+   "the teenager joined the market",
+   "the neighbours joined the sample"
+  ],
+  [
+   "the cow covered the surgeon",
+   "the physician covered the surgeon"
+  ],
+  [
+   "the rocket followed the twin (passive)",
+   "the rocket followed the vessel (passive)"
+  ],
+  [
+   "the athlete pushed the package (passive)",
+   "the athlete pushed the independent (passive)"
+  ],
+  [
+   "the professor reached the teenager (passive)",
+   "the researcher reached the professor (passive)"
+  ],
+  [
+   "the tourist watched the girl (passive)",
+   "the tourist watched the warriors (passive)"
+  ],
+  [
+   "the deer replaced the telephone (passive)",
+   "the deer replaced the missile (passive)"
+  ],
+  [
+   "the photographer guarded the wife (passive)",
+   "the photographer guarded the wife (passive)"
+  ],
+  [
+   "the farm dropped the manager (passive)",
+   "the farm crushed the manager (passive)"
+  ],
+  [
+   "the witness moved the twin (passive)",
+   "the defendant moved the witness (passive)"
+  ],
+  [
+   "the boy moved the cave (passive)",
+   "the boy moved the surname (passive)"
+  ],
+  [
+   "the whale carried the actor (passive)",
+   "the whale passed the creator (passive)"
+  ],
+  [
+   "the teenager joined the market (passive)",
+   "the teenager joined the competitor (passive)"
+  ],
+  [
+   "the cow covered the surgeon (passive)",
+   "the cow covered the surgeon (passive)"
+  ]
+ ]
+}
