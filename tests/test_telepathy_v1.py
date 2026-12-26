@@ -2167,7 +2167,7 @@ def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(nam
     assert rec["smoke"] is False and rec["locked_sha256"] == _locked(plan) and rec["result"]["control"]["ok"] == 1
     for f, h in rec["arrays_sha256"].items():
         assert hashlib.sha256((TV1 / f).read_bytes()).hexdigest() == h, f
-    text = (TV1 / f"RESULT_telepathy_v1_{name}_2026_12_25.md").read_text(encoding="utf-8")
+    text = (TV1 / plan.name.replace("PREREG", "RESULT")).read_text(encoding="utf-8")
     assert f"## verdict: `{rec['verdict']}`" in text and "Outside reruns: 0" in text
 
 
