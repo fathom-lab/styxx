@@ -364,7 +364,7 @@
 ██║     ██╔══██╗██║   ██║╚════██║╚════██║██║██║╚██╗██║██║   ██║
 ╚██████╗██║  ██║╚██████╔╝███████║███████║██║██║ ╚████║╚██████╔╝
  ╚═════╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚══════╝╚═╝╚═╝  ╚═══╝ ╚═════╝</pre>
-    <h2>a word crosses from one model to another</h2>
+    <h2>a word crosses from one model to another, and a short sentence some of the time</h2>
   </header>
 
   <p class="kicker">research · on the main branch · the lab calls the protocol telepathy</p>
@@ -373,7 +373,7 @@
       <p class="big">Two models, built apart. A word gets across.</p>
       <p>Two different AI models can pass a word to each other without passing the word. One model's state for the word is turned into a pattern of distances, and a second model, built separately, works out which word it was. On small open models this works far above chance, including on models the method had never read. It also fails in places, and each study below prints how many of its gates passed and how many did not.</p>
       <p>The message: a new word is sent from one language model to another as its <span class="n" data-r="tp_protocol">96</span> distances to the sender's anchor words, through a dictionary found without labels. The June plan names what the two models do not share: <span class="n" data-r="tp_def">no shared tokens, weights, dimensions, training data, or codebook</span>. <b><span class="n" data-r="tp_channel">Nothing else crosses the channel.</span></b> That is not to say nothing is shared. <span class="n" data-r="tp_closed">Sender and receiver both hold the candidate words and the receiver picks from a closed list of 70 or 96</span>, as the interpreter study puts it.</p>
-      <p class="dim">Why the lab asks: if models built apart keep a common geometry, one model might help read what another holds inside, and a claim could be checked against more than text. None of these studies shows that. They show a word getting across, and each plan was sealed in git before its run. Eight of them are below, each with its count of gates. The folder holds more studies and more misses, the hub study's among them: <span class="n" data-r="tp_hub">One of three gates passed</span>.</p>
+      <p class="dim">Why the lab asks: if models built apart keep a common geometry, one model might help read what another holds inside, and a claim could be checked against more than text. None of these studies shows that. They show a word getting across, and a short sentence in a fixed form some of the time, and each plan was sealed in git before its run. Eight studies of words are below, then six of sentences, each with its count of gates. The folder holds more studies and more misses, the hub study's among them: <span class="n" data-r="tp_hub">One of three gates passed</span>.</p>
     </div>
     <figure class="fig">
 <pre class="art wide" role="img" aria-label="Sketch: a sender model holds a word and its anchor words. It sends only the word's distances to those anchors. A receiver model, which was never told the word, compares the message with its own anchors and picks its own best-fitting word.">  sender                   receiver
@@ -406,7 +406,7 @@
       <button type="button" class="chip" data-dict="shuffled">shuffled</button>
     </div>
     <div class="out" id="toy-out" aria-live="polite"></div>
-    <p class="term-note">A toy. The points are made up and labelled with everyday words, and the toy is handed the dictionary, which the lab's method has to find without labels. It shows how a pattern of distances can name a word. It is not the lab's code, and it shows nothing about real models. The lab's results are the eight studies below.</p>
+    <p class="term-note">A toy. The points are made up and labelled with everyday words, and the toy is handed the dictionary, which the lab's method has to find without labels. It shows how a pattern of distances can name a word. It is not the lab's code, and it shows nothing about real models. The lab's results are the studies below.</p>
   </div>
 
   <div class="legs">
@@ -470,13 +470,86 @@
 
   </div>
 
+  <div class="turn">
+    <p class="kicker">the same protocol · sentences</p>
+    <p class="big">Then a sentence. The opening try missed.</p>
+    <p>One model reads "the barrel was pushed by the fox today" and sends the one state it formed, as distances. Another has to say who did what to whom. "Whole" means that every part is right: each noun in its place, the verb, and, with two nouns, active or passive. The six studies are in the order they ran, on six small open models, and three of the six missed at least one of their own lines.</p>
+    <p class="dim">A lot is shared before a sentence is sent. In the second study that is <span class="n" data-r="ts_shared">288 anchor words and 1,536 sentences</span>, and the swapped words. The last three take some of that away.</p>
+  </div>
+
+  <div class="legs">
+
+    <article class="leg rv">
+      <header><h3>who did what to whom</h3><span class="pips" data-pips="ts_sentence" data-of="Four result gates of six" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="gates n" data-r="ts_sentence">Four result gates of six</span></header>
+      <p>The opening try, with each noun picked from <span class="n" data-r="ts_sentence_list">288</span>. The receiver names <span class="n" data-r="ts_sentence">the verb every time and both nouns in their right roles 0.237 of the time. The bar was 0.25.</span> From five senders that read the same sentence it is <span class="n" data-r="ts_sentence">0.599</span>, and the lowest of the thirty pairs reads <span class="n" data-r="ts_sentence_low">0.055</span> against a bar of <span class="n" data-r="ts_sentence_low">0.1</span>.</p>
+      <p class="verbatim"><span class="n" data-r="ts_sentence_miss">A near miss is a miss</span></p>
+      <p class="dim">The state seems to hold where a noun stands and not what it does. The receiver works the roles out from the word order and the voice.</p>
+      <p class="rc"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_sentence_2026_12_25.md" rel="noopener">PREREG</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_sentence_2026_12_25.md" rel="noopener">RESULT</a></p>
+    </article>
+
+    <article class="leg rv">
+      <header><h3>the words swapped beforehand</h3><span class="pips" data-pips="ts_swap" data-of="five result gates of six" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="gates n" data-r="ts_swap">five result gates of six</span></header>
+      <p>The two models swap <span class="n" data-r="ts_swap">5,175</span> single words, unlabelled, before any sentence is sent. Read again by a receiver written after the miss was known, the same messages come back whole <span class="n" data-r="ts_swap">0.507</span> of the time, each noun out of all of those words, and <span class="n" data-r="ts_swap">0.904</span> from five senders. The weakest pair misses: <span class="n" data-r="ts_swap_low">0.216</span> against a bar of <span class="n" data-r="ts_swap_low">0.25</span>.</p>
+      <p class="verbatim"><span class="n" data-r="ts_swap_again">This is a second look at messages that missed.</span></p>
+      <p class="rc"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_swap_2026_12_25.md" rel="noopener">PREREG</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_swap_2026_12_25.md" rel="noopener">RESULT</a></p>
+    </article>
+
+    <article class="leg rv">
+      <header><h3>sentences and nouns no study here had used</h3><span class="pips" data-pips="ts_scenes" data-of="Six result gates of six" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="gates n" data-r="ts_scenes">Six result gates of six</span></header>
+      <p>The same receiver, unchanged, on new sentences: whole <span class="n" data-r="ts_scenes">0.479</span> of the time from one sender and <span class="n" data-r="ts_scenes">0.866</span> from five. With three nouns, as in "the painter pushed the bottle near the temple today", and a receiver made for three: <span class="n" data-r="ts_scenes">0.239</span> from one and <span class="n" data-r="ts_scenes">0.783</span> from five.</p>
+      <p class="dim">The bar was <span class="n" data-r="ts_scenes_bar">0.4</span>, where the study before had asked <span class="n" data-r="ts_scenes_bar">0.5. At 0.5 this reading would have missed.</span> And <span class="n" data-r="ts_scenes_pairs">not every pair can do this</span>: two of the six models hardly send a three-noun sentence by themselves.</p>
+      <p class="rc"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_scenes_2026_12_25.md" rel="noopener">PREREG</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_scenes_2026_12_25.md" rel="noopener">RESULT</a></p>
+    </article>
+
+    <article class="leg rv">
+      <header><h3>nothing explained</h3><span class="pips" data-pips="ts_unexp" data-of="Six result gates of six" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="gates n" data-r="ts_unexp">Six result gates of six</span></header>
+      <p>Until here the receiver was told what the shared sentences say. Take that away, and new two-noun sentences still come back whole <span class="n" data-r="ts_unexp">0.474</span> of the time, <span class="n" data-r="ts_unexp">against 0.492 when told</span>. When only half of what the two have read is in common it is <span class="n" data-r="ts_unexp">0.301</span>, and <span class="n" data-r="ts_unexp_four">four of the 30 pairs read nothing at all</span>.</p>
+      <p class="dim">The opening four on the write-up's list for its middle pair, which reads <span class="n" data-r="ts_unexp_pair">0.508</span> whole. None is left out.</p>
+      <pre class="plain"><span class="dim">sent</span>  <span data-r="ts_unexp_said">the rocket followed the twin</span>
+<span class="dim">said</span>  <span data-r="ts_unexp_said">the <span class="bad">aircraft</span> followed the twin</span>
+<span class="dim">sent</span>  <span data-r="ts_unexp_said">the athlete pushed the package</span>
+<span class="dim">said</span>  <span data-r="ts_unexp_said">the athlete pushed the package</span>
+<span class="dim">sent</span>  <span data-r="ts_unexp_said">the professor reached the teenager</span>
+<span class="dim">said</span>  <span data-r="ts_unexp_said">the <span class="bad">instructor</span> reached the teenager</span>
+<span class="dim">sent</span>  <span data-r="ts_unexp_said">the tourist watched the girl</span>
+<span class="dim">said</span>  <span data-r="ts_unexp_said">the tourist watched the girl</span></pre>
+      <p class="rc"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_unexplained_2026_12_25.md" rel="noopener">PREREG</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_unexplained_2026_12_25.md" rel="noopener">RESULT</a></p>
+    </article>
+
+    <article class="leg rv">
+      <header><h3>does it know when it has understood</h3><span class="pips" data-pips="ts_retry" data-of="Five result gates of six" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="gates n" data-r="ts_retry">Five result gates of six</span></header>
+      <p>Three nouns, nothing explained, and the receiver has to say whether it has worked out the other model's list. It is right about itself <span class="n" data-r="ts_retry">118 times of 120</span> and never claims it falsely. The miss: it understands <span class="n" data-r="ts_retry">22 of 30 pairs that read the same scenes, 0.733 against a bar of 0.8</span>.</p>
+      <p class="dim"><span class="n" data-r="ts_retry_qwen">All eight pairs that were not understood on the same list are to or from Qwen3-0.6B.</span> Whole scenes come back <span class="n" data-r="ts_retry_whole">0.114</span> of the time, silence counted as nothing. "Understood" means that two of the receiver's own attempts agree.</p>
+      <p class="rc"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_retry_2026_12_25.md" rel="noopener">PREREG</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_retry_2026_12_25.md" rel="noopener">RESULT</a></p>
+    </article>
+
+    <article class="leg rv">
+      <header><h3>two strangers</h3><span class="pips" data-pips="ts_strangers" data-of="Six result gates of six" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="gates n" data-r="ts_strangers">Six result gates of six</span></header>
+      <p>The two models have no sentence in common, and nothing is explained. One works out <span class="n" data-r="ts_strangers">0.418 of another's sentences whole</span>, then reads new ones <span class="n" data-r="ts_strangers">0.169 of the time, against 0.300 when told, and 0.596 when several strangers say them</span>. The bar for one stranger was <span class="n" data-r="ts_strangers_bar">0.15</span>.</p>
+      <p class="dim"><span class="n" data-r="ts_strangers_what">They are strangers in their sentences, not in everything.</span> Both sides hold the same <span class="n" data-r="ts_strangers_same">288</span> anchor words, and both lists use the same <span class="n" data-r="ts_strangers_same">192 nouns and 16 verbs</span>. It leans on every event being told twice, in the active and in the passive. <span class="n" data-r="ts_strangers_seven">Seven of the 30 pairs were not understood</span>. The run was started before its seal line was pushed, stopped <span class="n" data-r="ts_strangers_early">after 37 seconds, before it had printed or saved anything</span>, and started again.</p>
+      <p class="dim">Its middle pair, which reads <span class="n" data-r="ts_strangers_pair">0.143</span> whole, on the same four messages. All four miss.</p>
+      <pre class="plain"><span class="dim">sent</span>  <span data-r="ts_strangers_said">the rocket followed the twin</span>
+<span class="dim">said</span>  <span data-r="ts_strangers_said">the <span class="bad">dome</span> followed the twin</span>
+<span class="dim">sent</span>  <span data-r="ts_strangers_said">the athlete pushed the package</span>
+<span class="dim">said</span>  <span data-r="ts_strangers_said">the <span class="bad">student</span> pushed the package</span>
+<span class="dim">sent</span>  <span data-r="ts_strangers_said">the professor reached the teenager</span>
+<span class="dim">said</span>  <span data-r="ts_strangers_said">the <span class="bad">student</span> reached the <span class="bad">physician</span></span>
+<span class="dim">sent</span>  <span data-r="ts_strangers_said">the tourist watched the girl</span>
+<span class="dim">said</span>  <span data-r="ts_strangers_said">the <span class="bad">student</span> watched the girl</span></pre>
+      <p class="rc"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_strangers_2026_12_26.md" rel="noopener">PREREG</a> <a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_strangers_2026_12_26.md" rel="noopener">RESULT</a></p>
+    </article>
+
+  </div>
+
   <div class="limits">
     <h3>know this before you repeat it</h3>
     <ul>
       <li>One lab ran and scored all of it. Outside reruns: <span class="n" data-r="tp_reruns">0</span>. The write-ups say they were <span data-r="tp_author">written by an AI agent working for the lab</span>.</li>
       <li>The models are small and open. The forward test's own list of what it does not show starts with large models.</li>
-      <li>The words are the lab's: June's short list, an August bank, and sets drawn by seed from the lab's pool.</li>
-      <li>What crosses is a word, a blend of a few stored states, or the one state a model formed for two words. Nothing here sends a sentence.</li>
+      <li>The words are the lab's: June's short list, an August bank, sets drawn by seed from the lab's pool, and a few hundred nouns the lab chose for the sentences.</li>
+      <li>What crosses is a word, a blend of a few stored states, the one state a model formed for two words, or the one it formed for a short sentence. The sentences come in two set forms, with <span class="n" data-r="ts_strangers_same">16 verbs</span> the receiver knows. Nothing here sends a sentence of any other shape.</li>
+      <li>The receivers are the lab's: arithmetic on a model's distances that picks from a list it is given. The second model brings the names. <span class="n" data-r="ts_act">The receiving model does not think or act on the thought.</span></li>
+      <li>The one-command rerun covers the opening three of the sentence studies. The last three are not in it yet.</li>
     </ul>
   </div>
   <p class="rc line"><a href="https://github.com/fathom-lab/styxx/blob/main/papers/mind-instrument/telepathy-v1/README.md" rel="noopener">every study in the folder, with its rerun commands</a></p>
