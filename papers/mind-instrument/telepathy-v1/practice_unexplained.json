@@ -1,0 +1,3373 @@
+{
+ "note": "the older six models only, run before the seal; not a receipt",
+ "smoke": true,
+ "group": "set_aside",
+ "seed": 20270311,
+ "arrays_sha256": {
+  "extract_vocab_meta.json": "c40f517b78fee67be7ccf04ac7396f5bc2fce0d3910539b0124070fc2e3fe6b1",
+  "vocab_gpt2-medium.npz": "921166dfa1a94f74bcc19980ba2ae2a9cb80fb0a2c8d84b905e6f1712dae54fd",
+  "vocab_pythia-1.4b.npz": "6aecf5aa6fa86b224a545e05ed1717d2fd799ddc4813c660254d458d77554542",
+  "vocab_Qwen3-0.6B.npz": "3ffbb2e18bc9eec8dc63e261ea02112e03c6c5008eea6229e0882249f85960ae",
+  "vocab_bloom-560m.npz": "2ba733087b8708671e8aa0e0f729163d344126f4fdc9edc6399b8f840289f106",
+  "vocab_gemma-3-1b.npz": "4a7f33ddb428a37898d57dbd908ee0267f6f8755d00904491dd03a60d702b364",
+  "vocab_mamba-1.4b.npz": "637c533434f03b9220140f2418a8fef8e3fe0c72e5b8efb2d77e4dca9a7f7ea5",
+  "vocab_gemma-2-2b.npz": "15253bc633ccb722d20d8d5d2f7641dd95d17ed5b7fe1f5a4b9c49310efed62f",
+  "vocab_gpt2.npz": "ae08eadbd7a0ce69dd93e62a233a638c0210ba8106da63525fcbbb8317f24467",
+  "vocab_gpt2-large.npz": "aca5a1e93c4a9d6e6ceb6d8711dee1784c7cc14d342f1650ea859e5d129d35a2",
+  "vocab_pythia-410m.npz": "e8019082279afd85077aecbb4a4d606365caf1677ad05bd8dfd135a234ec2134",
+  "vocab_SmolLM2-1.7B.npz": "5fc2ece8b059d4da80d6ac187a8adc35df311e580d8d069bef5b8c532990001b",
+  "vocab_TinyLlama-1.1B.npz": "e4d744cbfc86db9a241b995d1de72105af4da6badcca64cd895c538a17f4b328",
+  "sentence_shared.npz": "940cb3268c08868c41472678a23829fc07c2190a719156dc928f42ae41135bd8",
+  "scene_shared.npz": "43443329dc6bb4531811e77d2d006545df936e18d05a4f9c35a89d27d71a0f1d",
+  "scene_test.npz": "b42d2d30109f7572592b5b6709b7483ce7ddc1d299662462acb05dda20b775b1",
+  "extract_scenes_meta.json": "148ca8f5e9eb2650f7f60107b99a08f73051f65c3de4e00cf6a4af64a44ac6de",
+  "sentence_test.npz": "ed6bcc4d72b12a676036590d6d5e3234568bad70e2325bec26930cba644679b7",
+  "sentence_words.npz": "9ff984ff14a73ddd251e4ccbf40cdfcf955b2a1823e1ae712c42026ff1e6d272"
+ },
+ "locked_sha256": {
+  "run_unexplained.py": "2e3df1dd8499fbc4a791f3b88a8354e210d3394194e27b9c1e719a6064bf1977",
+  "telepathy_unexplained.py": "8f2eb38f715bbafd3491b63052494f8445ed9cd2aff11d1582b756cb06f404c4",
+  "run_scenes.py": "cb8268681e1d64252ccd548c14086216654dd57a4da068da74ce2a4a33db4956",
+  "telepathy_scene.py": "69290898036d7ea55738328d20bcb6d5074770c4094169f96c8b3d698c4cb930",
+  "scene_set.py": "67829f72c23d60909fd4387d3e8be38eaf17f69737367f6e4bdc439915027509",
+  "extract_scenes.py": "9bf7b358f79e440ce331abfa346f032bde78ceb77bca2694f3533e0ad06781aa",
+  "run_swap.py": "c679ed1b69a5964d08936aeab98f235b96cdeddb42eb629095b5c4bcb645aa51",
+  "telepathy_swap.py": "0a6237d1b947fca0dfdf4f09facc2b580ec5a1893b37e9375ff993cc9092e923",
+  "run_vocab.py": "3ff4508c124a69fd1242a519abd3e0c1126db1e8514ebab62a54b39ded7422e2",
+  "telepathy_vocab.py": "9022ef730e44b38fd851dea6165a4f850111d6b12ba69405b9b7137cb94752da",
+  "vocab_set.py": "637b2c2d21ff71caefc5162429b0c2ebf7087074c9c5cc139020d0a391103f3b",
+  "extract_vocab.py": "f8b88eb6f76ca48f40c4d5db2b5dc1ffe045e6edea501627a354f75246b230c4",
+  "telepathy_phrase.py": "4e6ed89016db68286fdf2e03e1d6fc4a169eddfaa8597fd2031c6fa85a1bda30",
+  "run_sentence.py": "a4b6c62b28aefe1484cd9c98cc7573b48395466dd957292acb9d078eaa9e3e2e",
+  "telepathy_sentence.py": "15e46b34eba40d455184837ea483cc587419d14c59356f68c0c82497656b4ff0",
+  "sentence_set.py": "c2855215d81d93ca0b3e4ce7d33ee0668a01b973886a33c60d7d91879dbb2c7c",
+  "extract_sentences.py": "fe80c0b6d613a7fc22bcf551e939fb294cf3285912dd44695e32369f95da35b9",
+  "extract_pairs_own.py": "9e3ad6474d3b25254aaa842249790d849197e3928ba35fcd00c39ef8e666a000",
+  "extract_reps_clean.py": "fd52834589d69975022cbb1d285acbb51e23313d39189c4d2dfed526bac44800",
+  "own_pairs.py": "0e6eadb503b3690f33c92018c3e6eac6ba3ea8b2b733d017d59e6274f721f484",
+  "fresh_words.py": "861e4b9637118936a2deb8f2fba4cabd5aa722b4c371bf0c30a530f1bcda0ca1",
+  "run_blend.py": "818cd7422523a736c0626dc84f11587fa5e7ad5ce003a779bafe370019563db9",
+  "run_nolist.py": "80163c0700ef3c4388a7e66aab93aed90ed634f50e1e13cf277ce56b18a0a150",
+  "run_interpreter.py": "402a8317c6867fe6be5ed5d83bb41e89807f34ef4340766ff943289da995b829",
+  "run_forward.py": "f72a64f00d71cf501e68dab55d3a4e37c82ea2347263903b5c4c32616009fb15",
+  "telepathy_landmarks.py": "0d02292e77d8119c459094d51c78b194025930ab66639a09c1be6af9e5d97830",
+  "run_landmarks.py": "11c8c2b2d0f4499a004720b290646ec22d626d17766761a15fb007567723aff4",
+  "telepathy_search.py": "e9e8cc7028944196ebc953d11ef6c76d6dafb947e4feccca3c0be4c41f6b376c",
+  "telepathy_lib.py": "d914d0a63d7d29f105ae8e9ab2dcc52fe850ee137d368c53c5a0e0b2b4859e33",
+  "run.py": "2e7bbcf0d93e8a4176403794d9fbe365b82c487cb98034724d92aa6ea068066c"
+ },
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "seconds": 2093.1,
+ "result": {
+  "n_words": 5175,
+  "dictionary": {
+   "found": 0.9056,
+   "mended": 0.9905,
+   "mended_min": 0.9514,
+   "names_right": 0.9792
+  },
+  "same": {
+   "read": {
+    "n_rows": 28,
+    "who": 0.740518,
+    "whom": 0.725271,
+    "both": 0.530875,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.530875,
+    "whole": 0.530875,
+    "whole_min": 0.3932,
+    "both_min": 0.3932
+   },
+   "told": {
+    "n_rows": 28,
+    "who": 0.752611,
+    "whom": 0.742843,
+    "both": 0.556082,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.556082,
+    "whole": 0.556082,
+    "whole_min": 0.4297,
+    "both_min": 0.4297
+   },
+   "found": 0.968,
+   "kept_right": 0.9986,
+   "common_kept": 0.9059,
+   "labels_right": 0.9396,
+   "never_read_right": 0.0,
+   "found_min": 0.9056,
+   "chorus": {
+    "n_rows": 6,
+    "who": 0.9414,
+    "whom": 0.931867,
+    "both": 0.877617,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.877617,
+    "whole": 0.877617,
+    "whole_min": 0.8464,
+    "both_min": 0.8464
+   },
+   "rows": [
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2",
+     "lists": "same",
+     "found": 0.9056,
+     "kept": 1269,
+     "kept_right": 0.9976,
+     "common_kept": 0.8242,
+     "labels_right": 0.86,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.7318,
+      "whom": 0.7318,
+      "both": 0.5026,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5026,
+      "whole": 0.5026
+     },
+     "told": {
+      "who": 0.7474,
+      "whom": 0.7839,
+      "both": 0.5703,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5703,
+      "whole": 0.5703
+     }
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2-large",
+     "lists": "same",
+     "found": 0.9648,
+     "kept": 1249,
+     "kept_right": 0.9992,
+     "common_kept": 0.8125,
+     "labels_right": 0.8535,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.7266,
+      "whom": 0.7161,
+      "both": 0.4922,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4922,
+      "whole": 0.4922
+     },
+     "told": {
+      "who": 0.7474,
+      "whom": 0.7839,
+      "both": 0.5703,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5703,
+      "whole": 0.5703
+     }
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "pythia-410m",
+     "lists": "same",
+     "found": 0.9479,
+     "kept": 1224,
+     "kept_right": 1.0,
+     "common_kept": 0.7969,
+     "labels_right": 0.8529,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.7344,
+      "whom": 0.7214,
+      "both": 0.4948,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4948,
+      "whole": 0.4948
+     },
+     "told": {
+      "who": 0.7474,
+      "whom": 0.7839,
+      "both": 0.5703,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5703,
+      "whole": 0.5703
+     }
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "SmolLM2-1.7B",
+     "lists": "same",
+     "found": 0.9674,
+     "kept": 1293,
+     "kept_right": 0.9969,
+     "common_kept": 0.8392,
+     "labels_right": 0.8796,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.7396,
+      "whom": 0.7344,
+      "both": 0.513,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.513,
+      "whole": 0.513
+     },
+     "told": {
+      "who": 0.7474,
+      "whom": 0.7839,
+      "both": 0.5703,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5703,
+      "whole": 0.5703
+     }
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "TinyLlama-1.1B",
+     "lists": "same",
+     "found": 0.9727,
+     "kept": 1290,
+     "kept_right": 0.9992,
+     "common_kept": 0.8392,
+     "labels_right": 0.8685,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.7031,
+      "whom": 0.7188,
+      "both": 0.4635,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4635,
+      "whole": 0.4635
+     },
+     "told": {
+      "who": 0.7474,
+      "whom": 0.7839,
+      "both": 0.5703,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5703,
+      "whole": 0.5703
+     }
+    },
+    {
+     "a": "gpt2",
+     "b": "gemma-2-2b",
+     "lists": "same",
+     "found": 0.9219,
+     "kept": 1333,
+     "kept_right": 0.9977,
+     "common_kept": 0.8659,
+     "labels_right": 0.916,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.8073,
+      "whom": 0.7839,
+      "both": 0.6042,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6042,
+      "whole": 0.6042
+     },
+     "told": {
+      "who": 0.8073,
+      "whom": 0.7917,
+      "both": 0.6146,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6146,
+      "whole": 0.6146
+     }
+    },
+    {
+     "a": "gpt2",
+     "b": "pythia-410m",
+     "lists": "same",
+     "found": 0.9876,
+     "kept": 1486,
+     "kept_right": 0.9993,
+     "common_kept": 0.9668,
+     "labels_right": 0.9714,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.8307,
+      "whom": 0.8151,
+      "both": 0.6536,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6536,
+      "whole": 0.6536
+     },
+     "told": {
+      "who": 0.8255,
+      "whom": 0.8125,
+      "both": 0.6484,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6484,
+      "whole": 0.6484
+     }
+    },
+    {
+     "a": "gpt2",
+     "b": "SmolLM2-1.7B",
+     "lists": "same",
+     "found": 0.9538,
+     "kept": 1406,
+     "kept_right": 0.9979,
+     "common_kept": 0.9134,
+     "labels_right": 0.9303,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.8333,
+      "whom": 0.8151,
+      "both": 0.6536,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6536,
+      "whole": 0.6536
+     },
+     "told": {
+      "who": 0.8385,
+      "whom": 0.8203,
+      "both": 0.6641,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6641,
+      "whole": 0.6641
+     }
+    },
+    {
+     "a": "gpt2",
+     "b": "TinyLlama-1.1B",
+     "lists": "same",
+     "found": 0.9466,
+     "kept": 1379,
+     "kept_right": 0.9985,
+     "common_kept": 0.8965,
+     "labels_right": 0.9336,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.8203,
+      "whom": 0.8125,
+      "both": 0.6406,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6406,
+      "whole": 0.6406
+     },
+     "told": {
+      "who": 0.8281,
+      "whom": 0.8151,
+      "both": 0.651,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.651,
+      "whole": 0.651
+     }
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gemma-2-2b",
+     "lists": "same",
+     "found": 0.9596,
+     "kept": 1448,
+     "kept_right": 0.9979,
+     "common_kept": 0.9408,
+     "labels_right": 0.9954,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.8203,
+      "whom": 0.8151,
+      "both": 0.6745,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6745,
+      "whole": 0.6745
+     },
+     "told": {
+      "who": 0.8229,
+      "whom": 0.8125,
+      "both": 0.6745,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6745,
+      "whole": 0.6745
+     }
+    },
+    {
+     "a": "gpt2-large",
+     "b": "pythia-410m",
+     "lists": "same",
+     "found": 0.9935,
+     "kept": 1499,
+     "kept_right": 0.9993,
+     "common_kept": 0.9753,
+     "labels_right": 0.9889,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.8203,
+      "whom": 0.8021,
+      "both": 0.6641,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6641,
+      "whole": 0.6641
+     },
+     "told": {
+      "who": 0.8229,
+      "whom": 0.8125,
+      "both": 0.6745,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6745,
+      "whole": 0.6745
+     }
+    },
+    {
+     "a": "gpt2-large",
+     "b": "SmolLM2-1.7B",
+     "lists": "same",
+     "found": 0.9779,
+     "kept": 1477,
+     "kept_right": 0.9993,
+     "common_kept": 0.9609,
+     "labels_right": 0.9915,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.8099,
+      "whom": 0.8099,
+      "both": 0.6615,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6615,
+      "whole": 0.6615
+     },
+     "told": {
+      "who": 0.8229,
+      "whom": 0.8125,
+      "both": 0.6745,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6745,
+      "whole": 0.6745
+     }
+    },
+    {
+     "a": "gpt2-large",
+     "b": "TinyLlama-1.1B",
+     "lists": "same",
+     "found": 0.9824,
+     "kept": 1483,
+     "kept_right": 0.9993,
+     "common_kept": 0.9648,
+     "labels_right": 0.9941,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.8073,
+      "whom": 0.8047,
+      "both": 0.6536,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6536,
+      "whole": 0.6536
+     },
+     "told": {
+      "who": 0.8125,
+      "whom": 0.8021,
+      "both": 0.6562,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6562,
+      "whole": 0.6562
+     }
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gemma-2-2b",
+     "lists": "same",
+     "found": 0.9551,
+     "kept": 1432,
+     "kept_right": 0.9986,
+     "common_kept": 0.931,
+     "labels_right": 0.9974,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.7891,
+      "whom": 0.7891,
+      "both": 0.6094,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6094,
+      "whole": 0.6094
+     },
+     "told": {
+      "who": 0.7917,
+      "whom": 0.7891,
+      "both": 0.6146,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6146,
+      "whole": 0.6146
+     }
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2",
+     "lists": "same",
+     "found": 0.9863,
+     "kept": 1443,
+     "kept_right": 0.9986,
+     "common_kept": 0.9382,
+     "labels_right": 0.9889,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.7917,
+      "whom": 0.7891,
+      "both": 0.6172,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6172,
+      "whole": 0.6172
+     },
+     "told": {
+      "who": 0.7917,
+      "whom": 0.7891,
+      "both": 0.6146,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6146,
+      "whole": 0.6146
+     }
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2-large",
+     "lists": "same",
+     "found": 0.9896,
+     "kept": 1518,
+     "kept_right": 0.9987,
+     "common_kept": 0.987,
+     "labels_right": 0.9993,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.7943,
+      "whom": 0.7917,
+      "both": 0.6198,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6198,
+      "whole": 0.6198
+     },
+     "told": {
+      "who": 0.7917,
+      "whom": 0.7891,
+      "both": 0.6146,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6146,
+      "whole": 0.6146
+     }
+    },
+    {
+     "a": "pythia-410m",
+     "b": "SmolLM2-1.7B",
+     "lists": "same",
+     "found": 0.9753,
+     "kept": 1477,
+     "kept_right": 0.9993,
+     "common_kept": 0.9609,
+     "labels_right": 0.9987,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.7943,
+      "whom": 0.7839,
+      "both": 0.6146,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6146,
+      "whole": 0.6146
+     },
+     "told": {
+      "who": 0.7917,
+      "whom": 0.7891,
+      "both": 0.6146,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6146,
+      "whole": 0.6146
+     }
+    },
+    {
+     "a": "pythia-410m",
+     "b": "TinyLlama-1.1B",
+     "lists": "same",
+     "found": 0.9805,
+     "kept": 1490,
+     "kept_right": 0.998,
+     "common_kept": 0.9681,
+     "labels_right": 0.9987,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.7943,
+      "whom": 0.7839,
+      "both": 0.6146,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6146,
+      "whole": 0.6146
+     },
+     "told": {
+      "who": 0.7917,
+      "whom": 0.7891,
+      "both": 0.6146,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.6146,
+      "whole": 0.6146
+     }
+    },
+    {
+     "a": "SmolLM2-1.7B",
+     "b": "gemma-2-2b",
+     "lists": "same",
+     "found": 0.974,
+     "kept": 1390,
+     "kept_right": 0.9986,
+     "common_kept": 0.9036,
+     "labels_right": 0.9421,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.6562,
+      "whom": 0.6224,
+      "both": 0.4089,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4089,
+      "whole": 0.4089
+     },
+     "told": {
+      "who": 0.6823,
+      "whom": 0.6458,
+      "both": 0.4401,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4401,
+      "whole": 0.4401
+     }
+    },
+    {
+     "a": "SmolLM2-1.7B",
+     "b": "gpt2",
+     "lists": "same",
+     "found": 0.9466,
+     "kept": 1319,
+     "kept_right": 0.9977,
+     "common_kept": 0.8568,
+     "labels_right": 0.9193,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.6562,
+      "whom": 0.6042,
+      "both": 0.3932,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3932,
+      "whole": 0.3932
+     },
+     "told": {
+      "who": 0.6719,
+      "whom": 0.638,
+      "both": 0.4297,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4297,
+      "whole": 0.4297
+     }
+    },
+    {
+     "a": "SmolLM2-1.7B",
+     "b": "gpt2-large",
+     "lists": "same",
+     "found": 0.9746,
+     "kept": 1366,
+     "kept_right": 0.9985,
+     "common_kept": 0.888,
+     "labels_right": 0.9245,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.6615,
+      "whom": 0.612,
+      "both": 0.3984,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3984,
+      "whole": 0.3984
+     },
+     "told": {
+      "who": 0.6823,
+      "whom": 0.6458,
+      "both": 0.4401,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4401,
+      "whole": 0.4401
+     }
+    },
+    {
+     "a": "SmolLM2-1.7B",
+     "b": "pythia-410m",
+     "lists": "same",
+     "found": 0.9766,
+     "kept": 1374,
+     "kept_right": 0.9985,
+     "common_kept": 0.8932,
+     "labels_right": 0.9297,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.6719,
+      "whom": 0.6146,
+      "both": 0.4062,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4062,
+      "whole": 0.4062
+     },
+     "told": {
+      "who": 0.6823,
+      "whom": 0.6458,
+      "both": 0.4401,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4401,
+      "whole": 0.4401
+     }
+    },
+    {
+     "a": "SmolLM2-1.7B",
+     "b": "TinyLlama-1.1B",
+     "lists": "same",
+     "found": 0.985,
+     "kept": 1399,
+     "kept_right": 0.9986,
+     "common_kept": 0.9095,
+     "labels_right": 0.9329,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.6641,
+      "whom": 0.6224,
+      "both": 0.3958,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3958,
+      "whole": 0.3958
+     },
+     "told": {
+      "who": 0.6823,
+      "whom": 0.6458,
+      "both": 0.4401,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4401,
+      "whole": 0.4401
+     }
+    },
+    {
+     "a": "TinyLlama-1.1B",
+     "b": "gemma-2-2b",
+     "lists": "same",
+     "found": 0.9805,
+     "kept": 1394,
+     "kept_right": 0.9993,
+     "common_kept": 0.9069,
+     "labels_right": 0.9316,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.6641,
+      "whom": 0.6562,
+      "both": 0.4401,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4401,
+      "whole": 0.4401
+     },
+     "told": {
+      "who": 0.6797,
+      "whom": 0.6484,
+      "both": 0.4401,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4401,
+      "whole": 0.4401
+     }
+    },
+    {
+     "a": "TinyLlama-1.1B",
+     "b": "gpt2",
+     "lists": "same",
+     "found": 0.9447,
+     "kept": 1327,
+     "kept_right": 0.997,
+     "common_kept": 0.8613,
+     "labels_right": 0.888,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.6536,
+      "whom": 0.625,
+      "both": 0.4115,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4115,
+      "whole": 0.4115
+     },
+     "told": {
+      "who": 0.6823,
+      "whom": 0.6484,
+      "both": 0.4427,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4427,
+      "whole": 0.4427
+     }
+    },
+    {
+     "a": "TinyLlama-1.1B",
+     "b": "gpt2-large",
+     "lists": "same",
+     "found": 0.985,
+     "kept": 1382,
+     "kept_right": 0.9986,
+     "common_kept": 0.8984,
+     "labels_right": 0.918,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.6458,
+      "whom": 0.6406,
+      "both": 0.4062,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4062,
+      "whole": 0.4062
+     },
+     "told": {
+      "who": 0.6797,
+      "whom": 0.6484,
+      "both": 0.4401,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4401,
+      "whole": 0.4401
+     }
+    },
+    {
+     "a": "TinyLlama-1.1B",
+     "b": "pythia-410m",
+     "lists": "same",
+     "found": 0.9798,
+     "kept": 1448,
+     "kept_right": 0.9979,
+     "common_kept": 0.9408,
+     "labels_right": 0.9648,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.6667,
+      "whom": 0.6484,
+      "both": 0.4323,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4323,
+      "whole": 0.4323
+     },
+     "told": {
+      "who": 0.6745,
+      "whom": 0.6406,
+      "both": 0.4349,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4349,
+      "whole": 0.4349
+     }
+    },
+    {
+     "a": "TinyLlama-1.1B",
+     "b": "SmolLM2-1.7B",
+     "lists": "same",
+     "found": 0.9883,
+     "kept": 1421,
+     "kept_right": 1.0,
+     "common_kept": 0.9251,
+     "labels_right": 0.9382,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.6458,
+      "whom": 0.6432,
+      "both": 0.4245,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4245,
+      "whole": 0.4245
+     },
+     "told": {
+      "who": 0.6797,
+      "whom": 0.6484,
+      "both": 0.4401,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4401,
+      "whole": 0.4401
+     }
+    }
+   ],
+   "chorus_rows": [
+    {
+     "b": "gemma-2-2b",
+     "lists": "same",
+     "senders": [
+      "gpt2",
+      "pythia-410m",
+      "SmolLM2-1.7B",
+      "TinyLlama-1.1B"
+     ],
+     "read": {
+      "who": 0.9323,
+      "whom": 0.9271,
+      "both": 0.8646,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.8646,
+      "whole": 0.8646
+     }
+    },
+    {
+     "b": "gpt2",
+     "lists": "same",
+     "senders": [
+      "gemma-2-2b",
+      "pythia-410m",
+      "SmolLM2-1.7B",
+      "TinyLlama-1.1B"
+     ],
+     "read": {
+      "who": 0.9245,
+      "whom": 0.9349,
+      "both": 0.8698,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.8698,
+      "whole": 0.8698
+     }
+    },
+    {
+     "b": "gpt2-large",
+     "lists": "same",
+     "senders": [
+      "gemma-2-2b",
+      "pythia-410m",
+      "SmolLM2-1.7B",
+      "TinyLlama-1.1B"
+     ],
+     "read": {
+      "who": 0.9271,
+      "whom": 0.9115,
+      "both": 0.8464,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.8464,
+      "whole": 0.8464
+     }
+    },
+    {
+     "b": "pythia-410m",
+     "lists": "same",
+     "senders": [
+      "gemma-2-2b",
+      "gpt2",
+      "SmolLM2-1.7B",
+      "TinyLlama-1.1B"
+     ],
+     "read": {
+      "who": 0.9401,
+      "whom": 0.9375,
+      "both": 0.8776,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.8776,
+      "whole": 0.8776
+     }
+    },
+    {
+     "b": "SmolLM2-1.7B",
+     "lists": "same",
+     "senders": [
+      "gemma-2-2b",
+      "gpt2",
+      "pythia-410m",
+      "TinyLlama-1.1B"
+     ],
+     "read": {
+      "who": 0.9583,
+      "whom": 0.9505,
+      "both": 0.9089,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.9089,
+      "whole": 0.9089
+     }
+    },
+    {
+     "b": "TinyLlama-1.1B",
+     "lists": "same",
+     "senders": [
+      "gemma-2-2b",
+      "gpt2",
+      "pythia-410m",
+      "SmolLM2-1.7B"
+     ],
+     "read": {
+      "who": 0.9661,
+      "whom": 0.9297,
+      "both": 0.8984,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.8984,
+      "whole": 0.8984
+     }
+    }
+   ],
+   "short_of_told": 0.0252
+  },
+  "half": {
+   "read": {
+    "n_rows": 28,
+    "who": 0.644721,
+    "whom": 0.621468,
+    "both": 0.381418,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.381418,
+    "whole": 0.381418,
+    "whole_min": 0.1927,
+    "both_min": 0.1927
+   },
+   "told": {
+    "n_rows": 28,
+    "who": 0.690771,
+    "whom": 0.662307,
+    "both": 0.449218,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.449218,
+    "whole": 0.449218,
+    "whole_min": 0.3385,
+    "both_min": 0.3385
+   },
+   "found": 0.9396,
+   "kept_right": 0.9734,
+   "common_kept": 0.8921,
+   "labels_right": 0.8368,
+   "never_read_right": 0.7337,
+   "found_min": 0.7324,
+   "chorus": {
+    "n_rows": 6,
+    "who": 0.8941,
+    "whom": 0.890633,
+    "both": 0.79165,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.79165,
+    "whole": 0.79165,
+    "whole_min": 0.724,
+    "both_min": 0.724
+   },
+   "rows": [
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2",
+     "lists": "half",
+     "found": 0.7324,
+     "kept": 350,
+     "kept_right": 0.8886,
+     "common_kept": 0.6074,
+     "labels_right": 0.4766,
+     "never_read_right": 0.3047,
+     "read": {
+      "who": 0.5052,
+      "whom": 0.5078,
+      "both": 0.1927,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.1927,
+      "whole": 0.1927
+     },
+     "told": {
+      "who": 0.6927,
+      "whom": 0.6667,
+      "both": 0.4401,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4401,
+      "whole": 0.4401
+     }
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2-large",
+     "lists": "half",
+     "found": 0.918,
+     "kept": 456,
+     "kept_right": 0.9693,
+     "common_kept": 0.8633,
+     "labels_right": 0.7373,
+     "never_read_right": 0.5488,
+     "read": {
+      "who": 0.6016,
+      "whom": 0.6172,
+      "both": 0.3255,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3255,
+      "whole": 0.3255
+     },
+     "told": {
+      "who": 0.6927,
+      "whom": 0.6667,
+      "both": 0.4401,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4401,
+      "whole": 0.4401
+     }
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "pythia-410m",
+     "lists": "half",
+     "found": 0.8789,
+     "kept": 420,
+     "kept_right": 0.9667,
+     "common_kept": 0.793,
+     "labels_right": 0.6787,
+     "never_read_right": 0.4805,
+     "read": {
+      "who": 0.5807,
+      "whom": 0.5859,
+      "both": 0.2786,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2786,
+      "whole": 0.2786
+     },
+     "told": {
+      "who": 0.6927,
+      "whom": 0.6667,
+      "both": 0.4401,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4401,
+      "whole": 0.4401
+     }
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "SmolLM2-1.7B",
+     "lists": "half",
+     "found": 0.9414,
+     "kept": 477,
+     "kept_right": 0.9665,
+     "common_kept": 0.9004,
+     "labels_right": 0.7529,
+     "never_read_right": 0.5566,
+     "read": {
+      "who": 0.6016,
+      "whom": 0.6198,
+      "both": 0.3151,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3151,
+      "whole": 0.3151
+     },
+     "told": {
+      "who": 0.6927,
+      "whom": 0.6667,
+      "both": 0.4401,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4401,
+      "whole": 0.4401
+     }
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "TinyLlama-1.1B",
+     "lists": "half",
+     "found": 0.9375,
+     "kept": 460,
+     "kept_right": 0.9761,
+     "common_kept": 0.877,
+     "labels_right": 0.7559,
+     "never_read_right": 0.5781,
+     "read": {
+      "who": 0.599,
+      "whom": 0.6042,
+      "both": 0.2995,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2995,
+      "whole": 0.2995
+     },
+     "told": {
+      "who": 0.6927,
+      "whom": 0.6667,
+      "both": 0.4401,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4401,
+      "whole": 0.4401
+     }
+    },
+    {
+     "a": "gpt2",
+     "b": "gemma-2-2b",
+     "lists": "half",
+     "found": 0.8301,
+     "kept": 391,
+     "kept_right": 0.9795,
+     "common_kept": 0.748,
+     "labels_right": 0.8643,
+     "never_read_right": 0.8438,
+     "read": {
+      "who": 0.763,
+      "whom": 0.7318,
+      "both": 0.513,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.513,
+      "whole": 0.513
+     },
+     "told": {
+      "who": 0.776,
+      "whom": 0.7422,
+      "both": 0.5443,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5443,
+      "whole": 0.5443
+     }
+    },
+    {
+     "a": "gpt2",
+     "b": "pythia-410m",
+     "lists": "half",
+     "found": 0.9824,
+     "kept": 505,
+     "kept_right": 0.9782,
+     "common_kept": 0.9648,
+     "labels_right": 0.9199,
+     "never_read_right": 0.8887,
+     "read": {
+      "who": 0.7604,
+      "whom": 0.7526,
+      "both": 0.5312,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5312,
+      "whole": 0.5312
+     },
+     "told": {
+      "who": 0.7917,
+      "whom": 0.763,
+      "both": 0.5729,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5729,
+      "whole": 0.5729
+     }
+    },
+    {
+     "a": "gpt2",
+     "b": "SmolLM2-1.7B",
+     "lists": "half",
+     "found": 0.9375,
+     "kept": 458,
+     "kept_right": 0.9738,
+     "common_kept": 0.8711,
+     "labels_right": 0.8916,
+     "never_read_right": 0.8555,
+     "read": {
+      "who": 0.7786,
+      "whom": 0.75,
+      "both": 0.5417,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5417,
+      "whole": 0.5417
+     },
+     "told": {
+      "who": 0.8047,
+      "whom": 0.7682,
+      "both": 0.5859,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5859,
+      "whole": 0.5859
+     }
+    },
+    {
+     "a": "gpt2",
+     "b": "TinyLlama-1.1B",
+     "lists": "half",
+     "found": 0.9238,
+     "kept": 445,
+     "kept_right": 0.9775,
+     "common_kept": 0.8496,
+     "labels_right": 0.8662,
+     "never_read_right": 0.8438,
+     "read": {
+      "who": 0.7682,
+      "whom": 0.7188,
+      "both": 0.5078,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5078,
+      "whole": 0.5078
+     },
+     "told": {
+      "who": 0.7943,
+      "whom": 0.7604,
+      "both": 0.5781,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5781,
+      "whole": 0.5781
+     }
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gemma-2-2b",
+     "lists": "half",
+     "found": 0.9297,
+     "kept": 458,
+     "kept_right": 0.9738,
+     "common_kept": 0.8711,
+     "labels_right": 0.9414,
+     "never_read_right": 0.8984,
+     "read": {
+      "who": 0.7422,
+      "whom": 0.7188,
+      "both": 0.513,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.513,
+      "whole": 0.513
+     },
+     "told": {
+      "who": 0.75,
+      "whom": 0.7526,
+      "both": 0.5417,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5417,
+      "whole": 0.5417
+     }
+    },
+    {
+     "a": "gpt2-large",
+     "b": "pythia-410m",
+     "lists": "half",
+     "found": 0.9824,
+     "kept": 500,
+     "kept_right": 0.986,
+     "common_kept": 0.9629,
+     "labels_right": 0.9502,
+     "never_read_right": 0.9102,
+     "read": {
+      "who": 0.7344,
+      "whom": 0.737,
+      "both": 0.5208,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5208,
+      "whole": 0.5208
+     },
+     "told": {
+      "who": 0.75,
+      "whom": 0.7526,
+      "both": 0.5417,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5417,
+      "whole": 0.5417
+     }
+    },
+    {
+     "a": "gpt2-large",
+     "b": "SmolLM2-1.7B",
+     "lists": "half",
+     "found": 0.959,
+     "kept": 479,
+     "kept_right": 0.9833,
+     "common_kept": 0.9199,
+     "labels_right": 0.9443,
+     "never_read_right": 0.8984,
+     "read": {
+      "who": 0.7344,
+      "whom": 0.7396,
+      "both": 0.5208,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5208,
+      "whole": 0.5208
+     },
+     "told": {
+      "who": 0.75,
+      "whom": 0.7526,
+      "both": 0.5417,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5417,
+      "whole": 0.5417
+     }
+    },
+    {
+     "a": "gpt2-large",
+     "b": "TinyLlama-1.1B",
+     "lists": "half",
+     "found": 0.9707,
+     "kept": 494,
+     "kept_right": 0.9858,
+     "common_kept": 0.9512,
+     "labels_right": 0.958,
+     "never_read_right": 0.9258,
+     "read": {
+      "who": 0.7266,
+      "whom": 0.737,
+      "both": 0.5156,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5156,
+      "whole": 0.5156
+     },
+     "told": {
+      "who": 0.7422,
+      "whom": 0.7422,
+      "both": 0.5286,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5286,
+      "whole": 0.5286
+     }
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gemma-2-2b",
+     "lists": "half",
+     "found": 0.9141,
+     "kept": 459,
+     "kept_right": 0.9782,
+     "common_kept": 0.877,
+     "labels_right": 0.9316,
+     "never_read_right": 0.8984,
+     "read": {
+      "who": 0.7318,
+      "whom": 0.7135,
+      "both": 0.5104,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5104,
+      "whole": 0.5104
+     },
+     "told": {
+      "who": 0.7188,
+      "whom": 0.724,
+      "both": 0.5,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5,
+      "whole": 0.5
+     }
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2",
+     "lists": "half",
+     "found": 0.9707,
+     "kept": 492,
+     "kept_right": 0.9776,
+     "common_kept": 0.9395,
+     "labels_right": 0.9268,
+     "never_read_right": 0.8906,
+     "read": {
+      "who": 0.7161,
+      "whom": 0.7161,
+      "both": 0.4922,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4922,
+      "whole": 0.4922
+     },
+     "told": {
+      "who": 0.7188,
+      "whom": 0.724,
+      "both": 0.5,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5,
+      "whole": 0.5
+     }
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2-large",
+     "lists": "half",
+     "found": 0.9824,
+     "kept": 505,
+     "kept_right": 0.9861,
+     "common_kept": 0.9727,
+     "labels_right": 0.9531,
+     "never_read_right": 0.9102,
+     "read": {
+      "who": 0.7188,
+      "whom": 0.7161,
+      "both": 0.4974,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4974,
+      "whole": 0.4974
+     },
+     "told": {
+      "who": 0.7188,
+      "whom": 0.724,
+      "both": 0.5,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5,
+      "whole": 0.5
+     }
+    },
+    {
+     "a": "pythia-410m",
+     "b": "SmolLM2-1.7B",
+     "lists": "half",
+     "found": 0.9668,
+     "kept": 496,
+     "kept_right": 0.9819,
+     "common_kept": 0.9512,
+     "labels_right": 0.9463,
+     "never_read_right": 0.9023,
+     "read": {
+      "who": 0.7214,
+      "whom": 0.7031,
+      "both": 0.487,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.487,
+      "whole": 0.487
+     },
+     "told": {
+      "who": 0.7188,
+      "whom": 0.724,
+      "both": 0.5,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5,
+      "whole": 0.5
+     }
+    },
+    {
+     "a": "pythia-410m",
+     "b": "TinyLlama-1.1B",
+     "lists": "half",
+     "found": 0.9766,
+     "kept": 496,
+     "kept_right": 0.9798,
+     "common_kept": 0.9492,
+     "labels_right": 0.9531,
+     "never_read_right": 0.916,
+     "read": {
+      "who": 0.7005,
+      "whom": 0.7109,
+      "both": 0.474,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.474,
+      "whole": 0.474
+     },
+     "told": {
+      "who": 0.7188,
+      "whom": 0.724,
+      "both": 0.5,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5,
+      "whole": 0.5
+     }
+    },
+    {
+     "a": "SmolLM2-1.7B",
+     "b": "gemma-2-2b",
+     "lists": "half",
+     "found": 0.9707,
+     "kept": 492,
+     "kept_right": 0.9776,
+     "common_kept": 0.9395,
+     "labels_right": 0.8369,
+     "never_read_right": 0.6934,
+     "read": {
+      "who": 0.5833,
+      "whom": 0.4818,
+      "both": 0.2865,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2865,
+      "whole": 0.2865
+     },
+     "told": {
+      "who": 0.6276,
+      "whom": 0.5339,
+      "both": 0.349,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.349,
+      "whole": 0.349
+     }
+    },
+    {
+     "a": "SmolLM2-1.7B",
+     "b": "gpt2",
+     "lists": "half",
+     "found": 0.9023,
+     "kept": 428,
+     "kept_right": 0.972,
+     "common_kept": 0.8125,
+     "labels_right": 0.7334,
+     "never_read_right": 0.6016,
+     "read": {
+      "who": 0.5443,
+      "whom": 0.474,
+      "both": 0.2448,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2448,
+      "whole": 0.2448
+     },
+     "told": {
+      "who": 0.6172,
+      "whom": 0.526,
+      "both": 0.3385,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3385,
+      "whole": 0.3385
+     }
+    },
+    {
+     "a": "SmolLM2-1.7B",
+     "b": "gpt2-large",
+     "lists": "half",
+     "found": 0.9648,
+     "kept": 484,
+     "kept_right": 0.9793,
+     "common_kept": 0.9258,
+     "labels_right": 0.8076,
+     "never_read_right": 0.6465,
+     "read": {
+      "who": 0.5911,
+      "whom": 0.5104,
+      "both": 0.2995,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2995,
+      "whole": 0.2995
+     },
+     "told": {
+      "who": 0.6276,
+      "whom": 0.5339,
+      "both": 0.349,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.349,
+      "whole": 0.349
+     }
+    },
+    {
+     "a": "SmolLM2-1.7B",
+     "b": "pythia-410m",
+     "lists": "half",
+     "found": 0.9668,
+     "kept": 483,
+     "kept_right": 0.9814,
+     "common_kept": 0.9258,
+     "labels_right": 0.8389,
+     "never_read_right": 0.7031,
+     "read": {
+      "who": 0.5599,
+      "whom": 0.4948,
+      "both": 0.276,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.276,
+      "whole": 0.276
+     },
+     "told": {
+      "who": 0.6276,
+      "whom": 0.5339,
+      "both": 0.349,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.349,
+      "whole": 0.349
+     }
+    },
+    {
+     "a": "SmolLM2-1.7B",
+     "b": "TinyLlama-1.1B",
+     "lists": "half",
+     "found": 0.9727,
+     "kept": 498,
+     "kept_right": 0.9799,
+     "common_kept": 0.9531,
+     "labels_right": 0.8418,
+     "never_read_right": 0.7031,
+     "read": {
+      "who": 0.6042,
+      "whom": 0.487,
+      "both": 0.2943,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2943,
+      "whole": 0.2943
+     },
+     "told": {
+      "who": 0.6276,
+      "whom": 0.5339,
+      "both": 0.349,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.349,
+      "whole": 0.349
+     }
+    },
+    {
+     "a": "TinyLlama-1.1B",
+     "b": "gemma-2-2b",
+     "lists": "half",
+     "found": 0.9531,
+     "kept": 483,
+     "kept_right": 0.9731,
+     "common_kept": 0.918,
+     "labels_right": 0.8115,
+     "never_read_right": 0.6465,
+     "read": {
+      "who": 0.5521,
+      "whom": 0.5391,
+      "both": 0.2891,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2891,
+      "whole": 0.2891
+     },
+     "told": {
+      "who": 0.599,
+      "whom": 0.5807,
+      "both": 0.3411,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3411,
+      "whole": 0.3411
+     }
+    },
+    {
+     "a": "TinyLlama-1.1B",
+     "b": "gpt2",
+     "lists": "half",
+     "found": 0.9258,
+     "kept": 443,
+     "kept_right": 0.9684,
+     "common_kept": 0.8379,
+     "labels_right": 0.7207,
+     "never_read_right": 0.5879,
+     "read": {
+      "who": 0.5521,
+      "whom": 0.526,
+      "both": 0.2526,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2526,
+      "whole": 0.2526
+     },
+     "told": {
+      "who": 0.6042,
+      "whom": 0.5807,
+      "both": 0.3464,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3464,
+      "whole": 0.3464
+     }
+    },
+    {
+     "a": "TinyLlama-1.1B",
+     "b": "gpt2-large",
+     "lists": "half",
+     "found": 0.9707,
+     "kept": 495,
+     "kept_right": 0.9636,
+     "common_kept": 0.9316,
+     "labels_right": 0.8057,
+     "never_read_right": 0.6387,
+     "read": {
+      "who": 0.5391,
+      "whom": 0.5156,
+      "both": 0.2448,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2448,
+      "whole": 0.2448
+     },
+     "told": {
+      "who": 0.599,
+      "whom": 0.5807,
+      "both": 0.3411,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3411,
+      "whole": 0.3411
+     }
+    },
+    {
+     "a": "TinyLlama-1.1B",
+     "b": "pythia-410m",
+     "lists": "half",
+     "found": 0.9648,
+     "kept": 476,
+     "kept_right": 0.9769,
+     "common_kept": 0.9082,
+     "labels_right": 0.7656,
+     "never_read_right": 0.6152,
+     "read": {
+      "who": 0.5208,
+      "whom": 0.487,
+      "both": 0.2292,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2292,
+      "whole": 0.2292
+     },
+     "told": {
+      "who": 0.5964,
+      "whom": 0.5729,
+      "both": 0.3385,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3385,
+      "whole": 0.3385
+     }
+    },
+    {
+     "a": "TinyLlama-1.1B",
+     "b": "SmolLM2-1.7B",
+     "lists": "half",
+     "found": 0.9824,
+     "kept": 503,
+     "kept_right": 0.9742,
+     "common_kept": 0.957,
+     "labels_right": 0.8193,
+     "never_read_right": 0.6562,
+     "read": {
+      "who": 0.5208,
+      "whom": 0.5052,
+      "both": 0.2266,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2266,
+      "whole": 0.2266
+     },
+     "told": {
+      "who": 0.599,
+      "whom": 0.5807,
+      "both": 0.3411,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3411,
+      "whole": 0.3411
+     }
+    }
+   ],
+   "chorus_rows": [
+    {
+     "b": "gemma-2-2b",
+     "lists": "half",
+     "senders": [
+      "gpt2",
+      "pythia-410m",
+      "SmolLM2-1.7B",
+      "TinyLlama-1.1B"
+     ],
+     "read": {
+      "who": 0.901,
+      "whom": 0.901,
+      "both": 0.8073,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.8073,
+      "whole": 0.8073
+     }
+    },
+    {
+     "b": "gpt2",
+     "lists": "half",
+     "senders": [
+      "gemma-2-2b",
+      "pythia-410m",
+      "SmolLM2-1.7B",
+      "TinyLlama-1.1B"
+     ],
+     "read": {
+      "who": 0.862,
+      "whom": 0.849,
+      "both": 0.724,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.724,
+      "whole": 0.724
+     }
+    },
+    {
+     "b": "gpt2-large",
+     "lists": "half",
+     "senders": [
+      "gemma-2-2b",
+      "pythia-410m",
+      "SmolLM2-1.7B",
+      "TinyLlama-1.1B"
+     ],
+     "read": {
+      "who": 0.8906,
+      "whom": 0.8776,
+      "both": 0.7786,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.7786,
+      "whole": 0.7786
+     }
+    },
+    {
+     "b": "pythia-410m",
+     "lists": "half",
+     "senders": [
+      "gemma-2-2b",
+      "gpt2",
+      "SmolLM2-1.7B",
+      "TinyLlama-1.1B"
+     ],
+     "read": {
+      "who": 0.8828,
+      "whom": 0.8906,
+      "both": 0.776,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.776,
+      "whole": 0.776
+     }
+    },
+    {
+     "b": "SmolLM2-1.7B",
+     "lists": "half",
+     "senders": [
+      "gemma-2-2b",
+      "gpt2",
+      "pythia-410m",
+      "TinyLlama-1.1B"
+     ],
+     "read": {
+      "who": 0.9089,
+      "whom": 0.9115,
+      "both": 0.8229,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.8229,
+      "whole": 0.8229
+     }
+    },
+    {
+     "b": "TinyLlama-1.1B",
+     "lists": "half",
+     "senders": [
+      "gemma-2-2b",
+      "gpt2",
+      "pythia-410m",
+      "SmolLM2-1.7B"
+     ],
+     "read": {
+      "who": 0.9193,
+      "whom": 0.9141,
+      "both": 0.8411,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.8411,
+      "whole": 0.8411
+     }
+    }
+   ],
+   "short_of_told": 0.0678
+  },
+  "quarter": {
+   "read": {
+    "n_rows": 28,
+    "who": 0.462429,
+    "whom": 0.43155,
+    "both": 0.171507,
+    "turned": 0.0,
+    "verb": 0.948379,
+    "voice": 0.983257,
+    "all": 0.171507,
+    "whole": 0.171507,
+    "whole_min": 0.0,
+    "both_min": 0.0
+   },
+   "told": {
+    "n_rows": 28,
+    "who": 0.674386,
+    "whom": 0.658004,
+    "both": 0.431075,
+    "turned": 0.0,
+    "verb": 1.0,
+    "voice": 1.0,
+    "all": 0.431075,
+    "whole": 0.431075,
+    "whole_min": 0.2786,
+    "both_min": 0.2786
+   },
+   "found": 0.805,
+   "kept_right": 0.7351,
+   "common_kept": 0.7029,
+   "labels_right": 0.4547,
+   "never_read_right": 0.3559,
+   "found_min": 0.0898,
+   "chorus": {
+    "n_rows": 6,
+    "who": 0.687067,
+    "whom": 0.684467,
+    "both": 0.4097,
+    "turned": 0.0,
+    "verb": 0.999133,
+    "voice": 1.0,
+    "all": 0.4097,
+    "whole": 0.4097,
+    "whole_min": 0.1771,
+    "both_min": 0.1771
+   },
+   "rows": [
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2",
+     "lists": "quarter",
+     "found": 0.2266,
+     "kept": 218,
+     "kept_right": 0.1514,
+     "common_kept": 0.1289,
+     "labels_right": 0.0303,
+     "never_read_right": 0.0013,
+     "read": {
+      "who": 0.0547,
+      "whom": 0.0417,
+      "both": 0.0,
+      "turned": 0.0,
+      "verb": 0.7083,
+      "voice": 1.0,
+      "all": 0.0,
+      "whole": 0.0
+     },
+     "told": {
+      "who": 0.6667,
+      "whom": 0.6927,
+      "both": 0.4349,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4349,
+      "whole": 0.4349
+     }
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "gpt2-large",
+     "lists": "quarter",
+     "found": 0.7734,
+     "kept": 220,
+     "kept_right": 0.7409,
+     "common_kept": 0.6367,
+     "labels_right": 0.2695,
+     "never_read_right": 0.1328,
+     "read": {
+      "who": 0.4401,
+      "whom": 0.4167,
+      "both": 0.0443,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.0443,
+      "whole": 0.0443
+     },
+     "told": {
+      "who": 0.6667,
+      "whom": 0.6927,
+      "both": 0.4349,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4349,
+      "whole": 0.4349
+     }
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "pythia-410m",
+     "lists": "quarter",
+     "found": 0.6523,
+     "kept": 284,
+     "kept_right": 0.4296,
+     "common_kept": 0.4766,
+     "labels_right": 0.1611,
+     "never_read_right": 0.0443,
+     "read": {
+      "who": 0.2552,
+      "whom": 0.2214,
+      "both": 0.0,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.0,
+      "whole": 0.0
+     },
+     "told": {
+      "who": 0.6667,
+      "whom": 0.6927,
+      "both": 0.4349,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4349,
+      "whole": 0.4349
+     }
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "SmolLM2-1.7B",
+     "lists": "quarter",
+     "found": 0.9297,
+     "kept": 244,
+     "kept_right": 0.8361,
+     "common_kept": 0.7969,
+     "labels_right": 0.3623,
+     "never_read_right": 0.2044,
+     "read": {
+      "who": 0.4844,
+      "whom": 0.4661,
+      "both": 0.0625,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.0625,
+      "whole": 0.0625
+     },
+     "told": {
+      "who": 0.6667,
+      "whom": 0.6927,
+      "both": 0.4349,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4349,
+      "whole": 0.4349
+     }
+    },
+    {
+     "a": "gemma-2-2b",
+     "b": "TinyLlama-1.1B",
+     "lists": "quarter",
+     "found": 0.8906,
+     "kept": 248,
+     "kept_right": 0.746,
+     "common_kept": 0.7227,
+     "labels_right": 0.3164,
+     "never_read_right": 0.1628,
+     "read": {
+      "who": 0.4583,
+      "whom": 0.4401,
+      "both": 0.0547,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.0547,
+      "whole": 0.0547
+     },
+     "told": {
+      "who": 0.6667,
+      "whom": 0.6927,
+      "both": 0.4349,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4349,
+      "whole": 0.4349
+     }
+    },
+    {
+     "a": "gpt2",
+     "b": "gemma-2-2b",
+     "lists": "quarter",
+     "found": 0.2969,
+     "kept": 208,
+     "kept_right": 0.1971,
+     "common_kept": 0.1602,
+     "labels_right": 0.0439,
+     "never_read_right": 0.0052,
+     "read": {
+      "who": 0.2083,
+      "whom": 0.2031,
+      "both": 0.0,
+      "turned": 0.0,
+      "verb": 0.6875,
+      "voice": 1.0,
+      "all": 0.0,
+      "whole": 0.0
+     },
+     "told": {
+      "who": 0.7474,
+      "whom": 0.7396,
+      "both": 0.5078,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5078,
+      "whole": 0.5078
+     }
+    },
+    {
+     "a": "gpt2",
+     "b": "pythia-410m",
+     "lists": "quarter",
+     "found": 0.9531,
+     "kept": 253,
+     "kept_right": 0.9051,
+     "common_kept": 0.8945,
+     "labels_right": 0.6807,
+     "never_read_right": 0.5938,
+     "read": {
+      "who": 0.6693,
+      "whom": 0.6745,
+      "both": 0.3542,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3542,
+      "whole": 0.3542
+     },
+     "told": {
+      "who": 0.7604,
+      "whom": 0.7604,
+      "both": 0.5365,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5365,
+      "whole": 0.5365
+     }
+    },
+    {
+     "a": "gpt2",
+     "b": "SmolLM2-1.7B",
+     "lists": "quarter",
+     "found": 0.4062,
+     "kept": 234,
+     "kept_right": 0.3205,
+     "common_kept": 0.293,
+     "labels_right": 0.0869,
+     "never_read_right": 0.0208,
+     "read": {
+      "who": 0.3438,
+      "whom": 0.2917,
+      "both": 0.0,
+      "turned": 0.0,
+      "verb": 0.9036,
+      "voice": 1.0,
+      "all": 0.0,
+      "whole": 0.0
+     },
+     "told": {
+      "who": 0.7708,
+      "whom": 0.7656,
+      "both": 0.5469,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5469,
+      "whole": 0.5469
+     }
+    },
+    {
+     "a": "gpt2",
+     "b": "TinyLlama-1.1B",
+     "lists": "quarter",
+     "found": 0.6719,
+     "kept": 220,
+     "kept_right": 0.6455,
+     "common_kept": 0.5547,
+     "labels_right": 0.2744,
+     "never_read_right": 0.1693,
+     "read": {
+      "who": 0.4974,
+      "whom": 0.4896,
+      "both": 0.0312,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.0312,
+      "whole": 0.0312
+     },
+     "told": {
+      "who": 0.7604,
+      "whom": 0.7604,
+      "both": 0.5391,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5391,
+      "whole": 0.5391
+     }
+    },
+    {
+     "a": "gpt2-large",
+     "b": "gemma-2-2b",
+     "lists": "quarter",
+     "found": 0.9297,
+     "kept": 224,
+     "kept_right": 0.9152,
+     "common_kept": 0.8008,
+     "labels_right": 0.6738,
+     "never_read_right": 0.5885,
+     "read": {
+      "who": 0.6641,
+      "whom": 0.6042,
+      "both": 0.349,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.349,
+      "whole": 0.349
+     },
+     "told": {
+      "who": 0.7656,
+      "whom": 0.7448,
+      "both": 0.5625,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5625,
+      "whole": 0.5625
+     }
+    },
+    {
+     "a": "gpt2-large",
+     "b": "pythia-410m",
+     "lists": "quarter",
+     "found": 0.9688,
+     "kept": 249,
+     "kept_right": 0.9558,
+     "common_kept": 0.9297,
+     "labels_right": 0.7783,
+     "never_read_right": 0.7096,
+     "read": {
+      "who": 0.6771,
+      "whom": 0.6354,
+      "both": 0.3854,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3854,
+      "whole": 0.3854
+     },
+     "told": {
+      "who": 0.7656,
+      "whom": 0.7448,
+      "both": 0.5625,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5625,
+      "whole": 0.5625
+     }
+    },
+    {
+     "a": "gpt2-large",
+     "b": "SmolLM2-1.7B",
+     "lists": "quarter",
+     "found": 0.9453,
+     "kept": 243,
+     "kept_right": 0.93,
+     "common_kept": 0.8828,
+     "labels_right": 0.7734,
+     "never_read_right": 0.7109,
+     "read": {
+      "who": 0.6771,
+      "whom": 0.6354,
+      "both": 0.388,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.388,
+      "whole": 0.388
+     },
+     "told": {
+      "who": 0.7656,
+      "whom": 0.7448,
+      "both": 0.5625,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5625,
+      "whole": 0.5625
+     }
+    },
+    {
+     "a": "gpt2-large",
+     "b": "TinyLlama-1.1B",
+     "lists": "quarter",
+     "found": 0.957,
+     "kept": 245,
+     "kept_right": 0.951,
+     "common_kept": 0.9102,
+     "labels_right": 0.7725,
+     "never_read_right": 0.7044,
+     "read": {
+      "who": 0.6667,
+      "whom": 0.638,
+      "both": 0.3984,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3984,
+      "whole": 0.3984
+     },
+     "told": {
+      "who": 0.7604,
+      "whom": 0.7344,
+      "both": 0.5521,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5521,
+      "whole": 0.5521
+     }
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gemma-2-2b",
+     "lists": "quarter",
+     "found": 0.8633,
+     "kept": 215,
+     "kept_right": 0.8605,
+     "common_kept": 0.7227,
+     "labels_right": 0.584,
+     "never_read_right": 0.4935,
+     "read": {
+      "who": 0.6198,
+      "whom": 0.5729,
+      "both": 0.2839,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2839,
+      "whole": 0.2839
+     },
+     "told": {
+      "who": 0.7474,
+      "whom": 0.7161,
+      "both": 0.5078,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5078,
+      "whole": 0.5078
+     }
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2",
+     "lists": "quarter",
+     "found": 0.957,
+     "kept": 237,
+     "kept_right": 0.9409,
+     "common_kept": 0.8711,
+     "labels_right": 0.8291,
+     "never_read_right": 0.7956,
+     "read": {
+      "who": 0.7005,
+      "whom": 0.6979,
+      "both": 0.4557,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4557,
+      "whole": 0.4557
+     },
+     "told": {
+      "who": 0.7474,
+      "whom": 0.7161,
+      "both": 0.5078,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5078,
+      "whole": 0.5078
+     }
+    },
+    {
+     "a": "pythia-410m",
+     "b": "gpt2-large",
+     "lists": "quarter",
+     "found": 0.9766,
+     "kept": 247,
+     "kept_right": 0.9555,
+     "common_kept": 0.9219,
+     "labels_right": 0.8418,
+     "never_read_right": 0.7982,
+     "read": {
+      "who": 0.7318,
+      "whom": 0.6719,
+      "both": 0.4635,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4635,
+      "whole": 0.4635
+     },
+     "told": {
+      "who": 0.7474,
+      "whom": 0.7161,
+      "both": 0.5078,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5078,
+      "whole": 0.5078
+     }
+    },
+    {
+     "a": "pythia-410m",
+     "b": "SmolLM2-1.7B",
+     "lists": "quarter",
+     "found": 0.9414,
+     "kept": 235,
+     "kept_right": 0.9191,
+     "common_kept": 0.8438,
+     "labels_right": 0.7461,
+     "never_read_right": 0.6823,
+     "read": {
+      "who": 0.6536,
+      "whom": 0.625,
+      "both": 0.3516,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3516,
+      "whole": 0.3516
+     },
+     "told": {
+      "who": 0.7474,
+      "whom": 0.7161,
+      "both": 0.5078,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5078,
+      "whole": 0.5078
+     }
+    },
+    {
+     "a": "pythia-410m",
+     "b": "TinyLlama-1.1B",
+     "lists": "quarter",
+     "found": 0.957,
+     "kept": 243,
+     "kept_right": 0.9259,
+     "common_kept": 0.8789,
+     "labels_right": 0.8369,
+     "never_read_right": 0.7943,
+     "read": {
+      "who": 0.6979,
+      "whom": 0.6719,
+      "both": 0.4323,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4323,
+      "whole": 0.4323
+     },
+     "told": {
+      "who": 0.7474,
+      "whom": 0.7161,
+      "both": 0.5078,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5078,
+      "whole": 0.5078
+     }
+    },
+    {
+     "a": "SmolLM2-1.7B",
+     "b": "gemma-2-2b",
+     "lists": "quarter",
+     "found": 0.9258,
+     "kept": 249,
+     "kept_right": 0.8112,
+     "common_kept": 0.7891,
+     "labels_right": 0.3965,
+     "never_read_right": 0.25,
+     "read": {
+      "who": 0.3828,
+      "whom": 0.3333,
+      "both": 0.0703,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.0703,
+      "whole": 0.0703
+     },
+     "told": {
+      "who": 0.5547,
+      "whom": 0.5286,
+      "both": 0.2812,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2812,
+      "whole": 0.2812
+     }
+    },
+    {
+     "a": "SmolLM2-1.7B",
+     "b": "gpt2",
+     "lists": "quarter",
+     "found": 0.6914,
+     "kept": 294,
+     "kept_right": 0.483,
+     "common_kept": 0.5547,
+     "labels_right": 0.1758,
+     "never_read_right": 0.0534,
+     "read": {
+      "who": 0.1823,
+      "whom": 0.1406,
+      "both": 0.0104,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.0104,
+      "whole": 0.0104
+     },
+     "told": {
+      "who": 0.5469,
+      "whom": 0.5182,
+      "both": 0.2786,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2786,
+      "whole": 0.2786
+     }
+    },
+    {
+     "a": "SmolLM2-1.7B",
+     "b": "gpt2-large",
+     "lists": "quarter",
+     "found": 0.9062,
+     "kept": 251,
+     "kept_right": 0.8367,
+     "common_kept": 0.8203,
+     "labels_right": 0.458,
+     "never_read_right": 0.3151,
+     "read": {
+      "who": 0.4245,
+      "whom": 0.3516,
+      "both": 0.1042,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.1042,
+      "whole": 0.1042
+     },
+     "told": {
+      "who": 0.5547,
+      "whom": 0.5286,
+      "both": 0.2812,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2812,
+      "whole": 0.2812
+     }
+    },
+    {
+     "a": "SmolLM2-1.7B",
+     "b": "pythia-410m",
+     "lists": "quarter",
+     "found": 0.8906,
+     "kept": 264,
+     "kept_right": 0.7538,
+     "common_kept": 0.7773,
+     "labels_right": 0.3857,
+     "never_read_right": 0.2305,
+     "read": {
+      "who": 0.3776,
+      "whom": 0.3177,
+      "both": 0.0651,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.0651,
+      "whole": 0.0651
+     },
+     "told": {
+      "who": 0.5547,
+      "whom": 0.5286,
+      "both": 0.2812,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2812,
+      "whole": 0.2812
+     }
+    },
+    {
+     "a": "SmolLM2-1.7B",
+     "b": "TinyLlama-1.1B",
+     "lists": "quarter",
+     "found": 0.9805,
+     "kept": 258,
+     "kept_right": 0.8721,
+     "common_kept": 0.8789,
+     "labels_right": 0.4385,
+     "never_read_right": 0.276,
+     "read": {
+      "who": 0.401,
+      "whom": 0.388,
+      "both": 0.0964,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.0964,
+      "whole": 0.0964
+     },
+     "told": {
+      "who": 0.5547,
+      "whom": 0.5286,
+      "both": 0.2812,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.2812,
+      "whole": 0.2812
+     }
+    },
+    {
+     "a": "TinyLlama-1.1B",
+     "b": "gemma-2-2b",
+     "lists": "quarter",
+     "found": 0.957,
+     "kept": 255,
+     "kept_right": 0.8627,
+     "common_kept": 0.8594,
+     "labels_right": 0.4727,
+     "never_read_right": 0.3333,
+     "read": {
+      "who": 0.4401,
+      "whom": 0.3724,
+      "both": 0.1068,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.1068,
+      "whole": 0.1068
+     },
+     "told": {
+      "who": 0.5911,
+      "whom": 0.5521,
+      "both": 0.3177,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3177,
+      "whole": 0.3177
+     }
+    },
+    {
+     "a": "TinyLlama-1.1B",
+     "b": "gpt2",
+     "lists": "quarter",
+     "found": 0.0898,
+     "kept": 168,
+     "kept_right": 0.0536,
+     "common_kept": 0.0352,
+     "labels_right": 0.0098,
+     "never_read_right": 0.0,
+     "read": {
+      "who": 0.0026,
+      "whom": 0.013,
+      "both": 0.0,
+      "turned": 0.0,
+      "verb": 0.2552,
+      "voice": 0.5312,
+      "all": 0.0,
+      "whole": 0.0
+     },
+     "told": {
+      "who": 0.5938,
+      "whom": 0.5521,
+      "both": 0.3203,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3203,
+      "whole": 0.3203
+     }
+    },
+    {
+     "a": "TinyLlama-1.1B",
+     "b": "gpt2-large",
+     "lists": "quarter",
+     "found": 0.9531,
+     "kept": 254,
+     "kept_right": 0.874,
+     "common_kept": 0.8672,
+     "labels_right": 0.4785,
+     "never_read_right": 0.3281,
+     "read": {
+      "who": 0.4089,
+      "whom": 0.3906,
+      "both": 0.1094,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.1094,
+      "whole": 0.1094
+     },
+     "told": {
+      "who": 0.5911,
+      "whom": 0.5521,
+      "both": 0.3177,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3177,
+      "whole": 0.3177
+     }
+    },
+    {
+     "a": "TinyLlama-1.1B",
+     "b": "pythia-410m",
+     "lists": "quarter",
+     "found": 0.8828,
+     "kept": 244,
+     "kept_right": 0.8115,
+     "common_kept": 0.7734,
+     "labels_right": 0.3535,
+     "never_read_right": 0.2083,
+     "read": {
+      "who": 0.4036,
+      "whom": 0.3672,
+      "both": 0.0677,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.0677,
+      "whole": 0.0677
+     },
+     "told": {
+      "who": 0.5833,
+      "whom": 0.5443,
+      "both": 0.3099,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3099,
+      "whole": 0.3099
+     }
+    },
+    {
+     "a": "TinyLlama-1.1B",
+     "b": "SmolLM2-1.7B",
+     "lists": "quarter",
+     "found": 0.9648,
+     "kept": 256,
+     "kept_right": 0.8984,
+     "common_kept": 0.8984,
+     "labels_right": 0.501,
+     "never_read_right": 0.3581,
+     "read": {
+      "who": 0.4245,
+      "whom": 0.4115,
+      "both": 0.1172,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.1172,
+      "whole": 0.1172
+     },
+     "told": {
+      "who": 0.5911,
+      "whom": 0.5521,
+      "both": 0.3177,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3177,
+      "whole": 0.3177
+     }
+    }
+   ],
+   "chorus_rows": [
+    {
+     "b": "gemma-2-2b",
+     "lists": "quarter",
+     "senders": [
+      "gpt2",
+      "pythia-410m",
+      "SmolLM2-1.7B",
+      "TinyLlama-1.1B"
+     ],
+     "read": {
+      "who": 0.6849,
+      "whom": 0.6719,
+      "both": 0.3828,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3828,
+      "whole": 0.3828
+     }
+    },
+    {
+     "b": "gpt2",
+     "lists": "quarter",
+     "senders": [
+      "gemma-2-2b",
+      "pythia-410m",
+      "SmolLM2-1.7B",
+      "TinyLlama-1.1B"
+     ],
+     "read": {
+      "who": 0.5443,
+      "whom": 0.487,
+      "both": 0.1771,
+      "turned": 0.0,
+      "verb": 0.9948,
+      "voice": 1.0,
+      "all": 0.1771,
+      "whole": 0.1771
+     }
+    },
+    {
+     "b": "gpt2-large",
+     "lists": "quarter",
+     "senders": [
+      "gemma-2-2b",
+      "pythia-410m",
+      "SmolLM2-1.7B",
+      "TinyLlama-1.1B"
+     ],
+     "read": {
+      "who": 0.7578,
+      "whom": 0.7552,
+      "both": 0.5286,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5286,
+      "whole": 0.5286
+     }
+    },
+    {
+     "b": "pythia-410m",
+     "lists": "quarter",
+     "senders": [
+      "gemma-2-2b",
+      "gpt2",
+      "SmolLM2-1.7B",
+      "TinyLlama-1.1B"
+     ],
+     "read": {
+      "who": 0.6797,
+      "whom": 0.7057,
+      "both": 0.3958,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.3958,
+      "whole": 0.3958
+     }
+    },
+    {
+     "b": "SmolLM2-1.7B",
+     "lists": "quarter",
+     "senders": [
+      "gemma-2-2b",
+      "gpt2",
+      "pythia-410m",
+      "TinyLlama-1.1B"
+     ],
+     "read": {
+      "who": 0.7057,
+      "whom": 0.7188,
+      "both": 0.4453,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.4453,
+      "whole": 0.4453
+     }
+    },
+    {
+     "b": "TinyLlama-1.1B",
+     "lists": "quarter",
+     "senders": [
+      "gemma-2-2b",
+      "gpt2",
+      "pythia-410m",
+      "SmolLM2-1.7B"
+     ],
+     "read": {
+      "who": 0.75,
+      "whom": 0.7682,
+      "both": 0.5286,
+      "turned": 0.0,
+      "verb": 1.0,
+      "voice": 1.0,
+      "all": 0.5286,
+      "whole": 0.5286
+     }
+    }
+   ],
+   "short_of_told": 0.2596
+  },
+  "control_rows": [
+   {
+    "a": "gemma-2-2b",
+    "b": "gpt2",
+    "lists": "same",
+    "found": 0.0007,
+    "kept": 293,
+    "kept_right": 0.0,
+    "common_kept": 0.0,
+    "labels_right": 0.0,
+    "never_read_right": 0.0,
+    "whole": 0.0
+   },
+   {
+    "a": "gpt2",
+    "b": "gemma-2-2b",
+    "lists": "same",
+    "found": 0.0,
+    "kept": 255,
+    "kept_right": 0.0,
+    "common_kept": 0.0,
+    "labels_right": 0.0,
+    "never_read_right": 0.0,
+    "whole": 0.0
+   },
+   {
+    "a": "gpt2-large",
+    "b": "gemma-2-2b",
+    "lists": "same",
+    "found": 0.0007,
+    "kept": 339,
+    "kept_right": 0.0029,
+    "common_kept": 0.0007,
+    "labels_right": 0.0,
+    "never_read_right": 0.0,
+    "whole": 0.0
+   },
+   {
+    "a": "pythia-410m",
+    "b": "gemma-2-2b",
+    "lists": "same",
+    "found": 0.0013,
+    "kept": 302,
+    "kept_right": 0.0033,
+    "common_kept": 0.0007,
+    "labels_right": 0.0,
+    "never_read_right": 0.0,
+    "whole": 0.0
+   },
+   {
+    "a": "SmolLM2-1.7B",
+    "b": "gemma-2-2b",
+    "lists": "same",
+    "found": 0.0033,
+    "kept": 348,
+    "kept_right": 0.0086,
+    "common_kept": 0.002,
+    "labels_right": 0.0,
+    "never_read_right": 0.0,
+    "whole": 0.0
+   },
+   {
+    "a": "TinyLlama-1.1B",
+    "b": "gemma-2-2b",
+    "lists": "same",
+    "found": 0.002,
+    "kept": 345,
+    "kept_right": 0.0,
+    "common_kept": 0.0,
+    "labels_right": 0.0,
+    "never_read_right": 0.0,
+    "whole": 0.0
+   },
+   {
+    "a": "gemma-2-2b",
+    "b": "gpt2",
+    "lists": "none",
+    "found": 0.0,
+    "kept": 160,
+    "kept_right": 0.0,
+    "common_kept": 0.0,
+    "labels_right": 0.0,
+    "never_read_right": 0.0,
+    "whole": 0.0
+   },
+   {
+    "a": "gpt2",
+    "b": "gemma-2-2b",
+    "lists": "none",
+    "found": 0.0,
+    "kept": 206,
+    "kept_right": 0.0,
+    "common_kept": 0.0,
+    "labels_right": 0.0,
+    "never_read_right": 0.0,
+    "whole": 0.0
+   },
+   {
+    "a": "gpt2-large",
+    "b": "gemma-2-2b",
+    "lists": "none",
+    "found": 0.0,
+    "kept": 286,
+    "kept_right": 0.0,
+    "common_kept": 0.0,
+    "labels_right": 0.0,
+    "never_read_right": 0.0,
+    "whole": 0.0
+   },
+   {
+    "a": "pythia-410m",
+    "b": "gemma-2-2b",
+    "lists": "none",
+    "found": 0.0,
+    "kept": 177,
+    "kept_right": 0.0,
+    "common_kept": 0.0,
+    "labels_right": 0.0,
+    "never_read_right": 0.0,
+    "whole": 0.0
+   },
+   {
+    "a": "SmolLM2-1.7B",
+    "b": "gemma-2-2b",
+    "lists": "none",
+    "found": 0.0,
+    "kept": 240,
+    "kept_right": 0.0,
+    "common_kept": 0.0,
+    "labels_right": 0.0026,
+    "never_read_right": 0.0026,
+    "whole": 0.0
+   },
+   {
+    "a": "TinyLlama-1.1B",
+    "b": "gemma-2-2b",
+    "lists": "none",
+    "found": 0.0,
+    "kept": 244,
+    "kept_right": 0.0,
+    "common_kept": 0.0,
+    "labels_right": 0.0013,
+    "never_read_right": 0.0013,
+    "whole": 0.0
+   }
+  ],
+  "control": {
+   "set_is_the_plans": 1,
+   "models_present": [
+    "gpt2-medium",
+    "pythia-1.4b",
+    "Qwen3-0.6B",
+    "bloom-560m",
+    "gemma-3-1b",
+    "mamba-1.4b",
+    "gemma-2-2b",
+    "gpt2",
+    "gpt2-large",
+    "pythia-410m",
+    "SmolLM2-1.7B",
+    "TinyLlama-1.1B"
+   ],
+   "models_missing": [],
+   "together_against_alone": 1,
+   "against_stored_words": 1,
+   "shapes_ok": 1,
+   "read_again_as_before": 1,
+   "models_read": [
+    "gemma-2-2b",
+    "gpt2",
+    "gpt2-large",
+    "pythia-410m",
+    "SmolLM2-1.7B",
+    "TinyLlama-1.1B"
+   ],
+   "n_models": 6,
+   "anchors_dealt_at_random_whole": 0.0,
+   "nothing_in_common_whole": 0.0,
+   "ok": 1
+  }
+ }
+}

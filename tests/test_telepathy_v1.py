@@ -39,6 +39,7 @@ PREREG_VOCAB = TV1 / "PREREG_telepathy_v1_vocab_2026_12_25.md"
 PREREG_SIGNALS = TV1 / "PREREG_telepathy_v1_signals_2026_12_25.md"
 PREREG_SWAP = TV1 / "PREREG_telepathy_v1_swap_2026_12_25.md"
 PREREG_SCENES = TV1 / "PREREG_telepathy_v1_scenes_2026_12_25.md"
+PREREG_UNEXPLAINED = TV1 / "PREREG_telepathy_v1_unexplained_2026_12_25.md"
 
 
 def _load(name: str, path: Path):
@@ -464,7 +465,19 @@ def _locked(prereg: Path) -> dict:
                                                            "run_blend.py", "run_nolist.py", "run_interpreter.py",
                                                            "run_forward.py", "telepathy_landmarks.py",
                                                            "run_landmarks.py", "telepathy_search.py", "telepathy_lib.py",
-                                                           "run.py"])])
+                                                           "run.py"]),
+                                          (PREREG_UNEXPLAINED, ["run_unexplained.py", "telepathy_unexplained.py",
+                                                                "run_scenes.py", "telepathy_scene.py", "scene_set.py",
+                                                                "extract_scenes.py", "run_swap.py", "telepathy_swap.py",
+                                                                "run_vocab.py", "telepathy_vocab.py", "vocab_set.py",
+                                                                "extract_vocab.py", "telepathy_phrase.py",
+                                                                "run_sentence.py", "telepathy_sentence.py",
+                                                                "sentence_set.py", "extract_sentences.py",
+                                                                "extract_pairs_own.py", "extract_reps_clean.py",
+                                                                "own_pairs.py", "fresh_words.py", "run_blend.py",
+                                                                "run_nolist.py", "run_interpreter.py", "run_forward.py",
+                                                                "telepathy_landmarks.py", "run_landmarks.py",
+                                                                "telepathy_search.py", "telepathy_lib.py", "run.py"])])
 def test_locked_files_are_the_sealed_bytes(prereg, files):
     locked = _locked(prereg)
     assert sorted(locked) == sorted(files)
@@ -1845,7 +1858,7 @@ def test_sentence_plan_tests_models_no_study_here_has_read():
     read = {m[0] for m in xs.xo.models()}
     assert len(fresh) == 6 and not set(fresh) & read and len({rs.FAMILY[m] for m in fresh}) == 6
     assert not {f[1] for f in xs.FRESH} & {m[1] for m in xs.xo.models()} and all(len(f[2]) == 40 for f in xs.FRESH)
-    after = {f"RESULT_telepathy_v1_{s}_2026_12_25.md" for s in ("sentence", "vocab", "signals", "swap", "scenes")}   # run on or after its files
+    after = {f"RESULT_telepathy_v1_{s}_2026_12_25.md" for s in ("sentence", "vocab", "signals", "swap", "scenes", "unexplained")}
     for p in TV1.glob("RESULT_*.md"):
         if p.name not in after:
             text = p.read_text(encoding="utf-8")
@@ -2113,7 +2126,7 @@ def test_swap_runner_uses_the_two_studies_words_and_sentences_unchanged():
 
 @pytest.mark.parametrize("name, plan", [("sentence", PREREG_SENTENCE), ("vocab", PREREG_VOCAB),
                                         ("signals", PREREG_SIGNALS), ("swap", PREREG_SWAP),
-                                        ("scenes", PREREG_SCENES)])
+                                        ("scenes", PREREG_SCENES), ("unexplained", PREREG_UNEXPLAINED)])
 def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(name, plan):
     from styxx.prereg_ci import rescore
     rec = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
@@ -2297,3 +2310,98 @@ def test_scenes_write_up_states_the_receipts_figures_and_who_cannot_do_it():
     for part, rec in (("new", n), ("scenes", s)):
         assert abs(c[part]["recount"] - rec["fresh"]["whole"]) < 0.002
 
+
+# ---- nothing explained ------------------------------------------------------------------------------------------------
+
+def _two_readers(n, m, both, seed=5):
+    """Two made-up models that write a sentence as a private linear mix of its two nouns, verb and voice, and lists cut from
+    the shared sentences with `both` in common. The later noun weighs more and the verb and voice little, as in the real models: with
+    equal weights a list is matched just as well with every sentence taken for its twin in the other voice."""
+    import run_sentence as rs
+    import telepathy_phrase as tp
+    r = np.random.default_rng(seed)
+    t, p = rs.tables()[0], r.permutation(1536)
+    ia, ib = p[:n], r.permutation(np.concatenate([p[:both], p[n:n + m - both]]))
+    U = r.standard_normal((288, 24))
+    U /= np.linalg.norm(U, axis=1, keepdims=True)
+    side = []
+    for rows in (ia, ib):
+        A = np.eye(24, 80) + 0.15 * r.standard_normal((2, 24, 80))
+        Q = np.linalg.qr(r.standard_normal((80, 80)))[0]
+        V, O = 0.06 * r.standard_normal((16, 80)), 0.06 * r.standard_normal((2, 80))
+        x = t[rows]
+        f, l = np.where(x[:, 3] == 0, x[:, 0], x[:, 1]), np.where(x[:, 3] == 0, x[:, 1], x[:, 0])
+        S = (0.5 * U[f] @ A[0] + U[l] @ A[1] + V[x[:, 2]] + O[x[:, 3]] + 0.04 * r.standard_normal((len(x), 80))) @ Q
+        W = (U @ np.eye(24, 80) + 0.02 * r.standard_normal((288, 80))) @ Q
+        D = tp.distances(S, S)
+        side.append((D, tp.distances(W, W), tp.distances(S, W), tp.embed(D, D[:1], 80)[0]))
+    return t, ia, ib, U[:192] @ U[:192].T, side
+
+
+@pytest.mark.parametrize("n, m, both", [(600, 600, 600), (800, 800, 400)])
+def test_unexplained_labels_a_list_nobody_explained_and_says_what_is_on_both(n, m, both):
+    import telepathy_unexplained as tu
+    t, ia, ib, G, (a, b) = _two_readers(n, m, both)
+    r = np.random.default_rng(1)
+    to, sure, seeds = tu.match(tu.towards(*a[:3]), tu.towards(*b[:3]), a[3], b[3], G, t[ib], 16, r)
+    got, keep = tu.teach(a[3], G, t[ib][to], sure > -9, seeds, 16, r, rounds=3)
+    right, common = (got == t[ia]).all(1), np.isin(ia, ib)
+    assert (ib[to] == ia)[common].mean() > 0.95 and right.mean() > 0.9
+    assert common.all() or ((keep == common).mean() > 0.95 and right[~common].mean() > 0.85)
+
+
+def test_unexplained_reads_nothing_when_nothing_is_in_common():
+    import telepathy_unexplained as tu
+    t, ia, ib, G, (a, b) = _two_readers(600, 600, 0)
+    r = np.random.default_rng(1)
+    to, sure, seeds = tu.match(tu.towards(*a[:3]), tu.towards(*b[:3]), a[3], b[3], G, t[ib], 16, r)
+    assert not np.isin(ia, ib).any() and (t[ib][to] == t[ia]).all(1).mean() == 0.0
+
+
+def test_unexplained_mends_a_dictionary_from_the_words_it_names():
+    import telepathy_unexplained as tu
+    r = np.random.default_rng(2)
+    X, A = r.standard_normal((900, 12)), r.standard_normal((60, 12))
+    near = np.sqrt(((X[:, None] - A[None]) ** 2).sum(-1))
+    q, h = r.permutation(900), r.permutation(60)            # the receiver's anchor h[i] is the sender's anchor i
+    theirs = near + 0.05 * r.standard_normal(near.shape)
+    mine = np.empty_like(near)
+    mine[:, h] = near + 0.05 * r.standard_normal(near.shape)
+    bad = h.copy()
+    bad[:12] = np.roll(bad[:12], 1)
+
+    def names(pi):
+        return -((theirs[q][:, None] - mine[None][:, :, pi]) ** 2).sum(-1)
+    assert (bad == h).mean() == 0.8 and (tu.mend(names, theirs[q], mine, bad) == h).all()
+    assert (np.sort(tu.one_to_one(r.standard_normal((30, 30)))) == np.arange(30)).all()
+    x = np.concatenate([r.normal(0, 1, 300), r.normal(9, 1, 80)])
+    assert 2 < tu.split(x) < 8
+
+
+def test_unexplained_lists_are_cut_as_the_plan_says_and_the_told_reader_uses_the_same_ones():
+    import run_unexplained as ru
+    ru._W.update(names=[f"m{i}" for i in range(6)])
+    for k, (n, m, both) in ru.LISTS.items():
+        a, b = ru.lists(k, "m1", "m4")
+        assert (len(a), len(b), len(set(a) & set(b))) == (n, m, both) and len(set(a)) == n and len(set(b)) == m
+        assert (a == ru.lists(k, "m1", "m2")[0]).all() and (not both or not (b[:both] == a[:both]).all())
+
+
+def test_unexplained_write_up_states_the_receipts_figures_and_the_pairs_that_read_nothing():
+    r = json.loads((TV1 / "receipt_unexplained.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / "checks_after_unexplained.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_unexplained_2026_12_25.md").read_text(encoding="utf-8")
+    assert all(r["gates"].values())
+    assert hashlib.sha256((TV1 / "receipt_unexplained_said.npz").read_bytes()).hexdigest() == r["said_sha256"]
+    r = r["result"]
+    for k in ("same", "half", "quarter"):
+        for x in (r[k]["read"]["whole"], r[k]["read"]["whole_min"], r[k]["told"]["whole"], r[k]["found"], r[k]["kept_right"],
+                  r[k]["chorus"]["whole"], *([r[k]["never_read_right"]] if k != "same" else [])):
+            assert f"{x:.3f}" in text, (k, x)
+        assert abs(c[k]["messages_whole"] - r[k]["read"]["whole"]) < 1e-5
+        assert abs(c[k]["labels"]["right"] - r[k]["labels_right"]) < 1e-3
+    lost = [x for x in r["half"]["rows"] if x["read"]["whole"] == 0]
+    assert len(lost) == 4 and all("Qwen3-0.6B" in (x["a"], x["b"]) for x in lost)
+    assert "four of the 30 pairs read nothing at all" in text and "It is not two strangers" in text
+    old = json.loads((TV1 / "practice_unexplained.json").read_text(encoding="utf-8"))
+    assert old["group"] == "set_aside" and "not a receipt" in old["note"] and "prereg" not in old
