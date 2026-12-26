@@ -424,6 +424,11 @@ h3 { font-size: 15px; }
 .pips i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--red); }
 .pips i.on { background: var(--ok); border-color: var(--ok); }
 
+/* where the section turns from words to sentences */
+.turn { margin-top: clamp(44px, 7vw, 72px); }
+.leg .plain { margin: 0 0 10px; }
+.leg .gates::first-letter { text-transform: uppercase; }
+
 /* the toy: a word sent as distances */
 .toy { margin: 30px 0 0; }
 .toy-l { color: var(--dim); font-size: 12px; margin: 14px 0 6px; max-width: none; }
