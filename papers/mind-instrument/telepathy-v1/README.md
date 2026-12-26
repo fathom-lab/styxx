@@ -101,6 +101,9 @@ dictionary found without labels.
 | `practice_retry.json` | its rehearsal on the older six models. It gates nothing |
 | `receipt_retry.json`, `receipt_retry_said.npz`, `RESULT_telepathy_v1_retry_2026_12_25.md` | its receipt, what each receiver took every scene to say, and the write-up: **five result gates of six**. Right about itself 118 times of 120, and never a false claim. **It understood 22 of 30 pairs that read the same scenes, 0.733 against a bar of 0.8; all eight it missed are to or from Qwen3-0.6B** |
 | `checks_after_retry.py`, `checks_after_retry.json` | checks run after that receipt, not gated: the labels counted again, and every twelfth message read again by separate code |
+| `PREREG_telepathy_v1_strangers_2026_12_26.md` | sealed plan: two models that have no sentence in common, and nothing explained. Can one work out what the other's sentences say, and then read new ones? |
+| `telepathy_strangers.py`, `run_strangers.py` | how the receiver reads a stranger by its own way of reading, finds the voice inside it, pairs the two tellings of an event, and lets every part help the others; and the scorer (numpy only) |
+| `practice_strangers.json` | its rehearsal on the older six models. It gates nothing |
 | `checks_after_scenes.py`, `checks_after_scenes.json` | checks run after that receipt, not gated: separate code counts both halves again, and what was said in place of a missed noun |
 | `RERUN.md`, `rerun.py` | how to rerun these studies yourself: one command, no GPU, every number compared with its receipt. Outside reruns: 0 |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
