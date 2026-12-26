@@ -214,3 +214,6 @@ papers/real-convergence/reproduce.py -text
 # would change those bytes and the recorded hash would no longer match the committed file.
 papers/mind-instrument/telepathy-v1/extract_meta.json -text
 papers/mind-instrument/telepathy-v1/receipt_clean_reps.json -text
+
+# the Q-day drill's inventory: every file's sha256 is in its MANIFEST.json, so its bytes stay as they were read
+papers/qday-drill/inventory/** -text
