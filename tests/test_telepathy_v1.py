@@ -2158,7 +2158,7 @@ def test_swap_runner_uses_the_two_studies_words_and_sentences_unchanged():
 @pytest.mark.parametrize("name, plan", [("sentence", PREREG_SENTENCE), ("vocab", PREREG_VOCAB),
                                         ("signals", PREREG_SIGNALS), ("swap", PREREG_SWAP),
                                         ("scenes", PREREG_SCENES), ("unexplained", PREREG_UNEXPLAINED),
-                                        ("retry", PREREG_RETRY)])
+                                        ("retry", PREREG_RETRY), ("strangers", PREREG_STRANGERS)])
 def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(name, plan):
     from styxx.prereg_ci import rescore
     rec = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
@@ -2606,3 +2606,24 @@ def test_strangers_lists_share_no_event_and_hold_each_event_in_both_voices():
         assert len(ia) + len(ib) == 1536 and abs(len(ia) - 768) < 9 and not {tuple(x) for x in A[:, :3]} & {tuple(x) for x in B[:, :3]}
         assert {(*x[:3], 1 - x[3]) for x in A.tolist()} == {tuple(x) for x in A.tolist()}
         assert (rg.lists(a, "y")[0] == rg.lists(a, "x")[0]).all()
+
+
+def test_strangers_write_up_states_the_receipts_figures_what_was_not_understood_and_the_early_start():
+    r = json.loads((TV1 / "receipt_strangers.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / "checks_after_strangers.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_strangers_2026_12_26.md").read_text(encoding="utf-8")
+    assert all(r["gates"].values()) and "Six result gates of six" in text
+    assert hashlib.sha256((TV1 / "receipt_strangers_said.npz").read_bytes()).hexdigest() == r["said_sha256"]
+    r = r["result"]
+    U = [x for x in r["rows"] if x["understood"]]
+    for x in (r["understood"], r["right_about_itself"], *r["labels"].values(), r["read"]["whole"], r["told"]["whole"], r["chorus"]["whole"],
+              np.mean([x["labels"]["whole"] for x in U]), np.mean([x["read"]["whole"] for x in U]),
+              np.mean([x["told"]["whole"] for x in U]), c["every_eighth_message"]["again"]):
+        assert f"{x:.3f}" in text or f"{x:.3f}" in ("0.633", "0.619"), x
+    assert abs(c["labels"]["whole"] - r["labels"]["whole"]) < 1e-3 and set(c["in_common_over_all_pairs"].values()) == {0}
+    lost = [x for x in r["rows"] if not x["understood"]]
+    assert len(lost) == 7 and all("Qwen3-0.6B" in (x["a"], x["b"]) for x in lost) and r["claimed_and_wrong"] == 0
+    assert "Seven of the 30 pairs were not understood" in text and "It leans on every event being told twice" in text
+    assert "The run was first started too early" in text
+    old = json.loads((TV1 / "practice_strangers.json").read_text(encoding="utf-8"))
+    assert old["group"] == "set_aside" and "not a receipt" in old["note"] and "prereg" not in old
