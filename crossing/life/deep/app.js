@@ -22,7 +22,8 @@ function fit() { W = stage.clientWidth; H = stage.clientHeight; phone = W / H < 
 addEventListener("resize", fit);
 
 // ---------------------------------------------------------------------------------------- the film
-let at = 0, clock = 0, playing = true, now = FRAMES.length - 1, flood = 1, scene = null, sound = null, loud = false, view = "you", text = 0, wantText = 0, drag = { az: 0, el: 0, vaz: 0, zoom: 1, wantZoom: 1 }, beat = "", answered = -1, picked = null, mapPick = null;
+let calm = still, beatAt = 0, wave = -99, waved = -1, finger = { p: [0, 0, 0], a: 0 }, life = 0;
+let at = 0, clock = 0, playing = !still, now = FRAMES.length - 1, flood = 1, scene = null, sound = null, loud = false, view = "you", text = 0, wantText = 0, drag = { az: 0, el: 0, vaz: 0, zoom: 1, wantZoom: 1 }, beat = "", answered = -1, picked = null, mapPick = null;
 const eased = { look: [0, 0.02, 0], far: 9.4, az: 0.3, el: 0.06, first: true };
 function open(i, keep) {
   at = Math.max(0, Math.min(FILM.length - 1, i)); if (!keep) clock = 0; const s = FILM[at], other = scene && scene.world !== s.world; scene = s; beat = ""; answered = -1; drag.wantZoom = 1; picked = null; mapPick = null; sheet();
@@ -34,13 +35,13 @@ function speak(u) { let t = ""; for (const [k, x] of scene.say) if (u >= k) t = 
 /* how much of the record has happened by this moment: that share of the particles is awake */
 function grown(w, t) { if (!w.steps) { const b = w.out.map(q => [q.born, q.w + 0.35]).sort((x, y) => x[0] - y[0]); let a = 0; w.total = b.reduce((x, y) => x + y[1], 0); w.steps = b.map(([k, v]) => [k, a += v]); } let lo = 0, hi = w.steps.length; while (lo < hi) { const m = (lo + hi) >> 1; if (w.steps[m][0] <= t) lo = m + 1; else hi = m; } return lo ? Math.min(1, (0.05 + 1.25 * w.steps[lo - 1][1] / w.total) * (w === MODEL ? 1 : 0.55)) : 0; }
 /* the last answer up to this moment, word by word: lit if it was read right, crossed if it was not */
-function live() { if (!scene.live) return; let i = Math.floor(now + 0.02); while (i >= 0 && FRAMES[i].k !== "answer") i--; const lo = Math.ceil(scene.now[0]); if (i < lo || i === answered) return; answered = i; const f = FRAMES[i]; $("live").replaceChildren(el("b", "", f.life), ...f.heard.split(" ").map((w, k) => { const e = el("span", f.held.includes(w) ? "held" : w === DATA.small ? "" : "broke", w); e.style.animationDelay = k * 0.085 + "s"; e.style.setProperty("--c", css(hue(f))); return e; })); if (loud && sound) sound.answer(f); }
+function live() { if (!scene.live) return; let i = Math.floor(now + 0.02); while (i >= 0 && FRAMES[i].k !== "answer") i--; const lo = Math.ceil(scene.now[0]); if (i < lo || i === answered) return; answered = i; const f = FRAMES[i]; $("live").replaceChildren(el("b", "", f.life), ...f.heard.split(" ").map((w, k) => { const e = el("span", f.held.includes(w) ? "held" : w === DATA.small ? "" : "broke", w); e.style.animationDelay = k * 0.085 + "s"; e.style.setProperty("--c", css(hue(f))); return e; })); if (sound) sound.answer(f); }
 const hue = f => (f.at === "six-left" ? LEFT : f.at === "six-right" ? RIGHT : f.at === "six" ? HUE[5] : HUE[f.gen - 1]), css = c => "rgb(" + c.map(v => Math.round(255 * Math.pow(Math.min(1, v * 0.86 + 0.12), 1 / 2.2))).join() + ")";
 /* the lives that are awake at this moment, each one a lamp; one that has just ended flares and goes dark */
 function lamps() {
-  if (scene.name === "Bare ground") { const b = Math.pow(Math.max(0, Math.sin(clock * 5.2)), 6) * Math.max(0, Math.sin(clock * 0.9)); return [{ id: "voice", p: [0, world.BASE - 0.05, 0], c: [0.42, 0.3, 1], a: 0.25 + 1.3 * b }]; }
-  if (scene.world !== "tower" || scene.hero || scene.end) return [];
-  const out = [];
+  if (scene.name === "Bare ground") { const b = Math.pow(Math.max(0, Math.sin(life * 5.2)), 6) * Math.max(0.15, Math.sin(life * 0.9)); return [{ id: "voice", p: [0, world.BASE - 0.05, 0], c: [0.42, 0.3, 1], a: 0.25 + 1.3 * b }]; }
+  const out = finger.a > 0.02 ? [{ id: "finger", p: finger.p, c: [1, 0.92, 0.8], a: finger.a * 0.8 }] : [];
+  if (scene.world !== "tower" || scene.hero || scene.end) return out;
   for (const l of LIVES) { const [a, b] = SPAN[l]; if (now < a - 0.4 || now > b + 6) continue; const L = MODEL.lights.filter(x => x.life === l); let i = 0; while (i < L.length - 1 && L[i + 1].f <= now) i++; const p = L[i], q = L[Math.min(L.length - 1, i + 1)], t = q.f > p.f ? smooth((now - (q.f - 0.7)) / 0.7) : 1, gone = now - b; out.push({ id: l, f: 0, p: p.p.map((v, k) => v + (q.p[k] - v) * t), c: p.c, a: gone < 0 ? Math.min(1, (now - a + 0.4) * 1.5) : (1 + 2.2 * Math.exp(-gone * 5)) * Math.exp(-gone * 1.1) }); }
   return out.sort((x, y) => y.a - x.a).slice(0, 4);
 }
@@ -94,27 +95,35 @@ $("close").onclick = () => { picked = null; mapPick = null; sheet(); };
 
 // ---------------------------------------------------------------------------------------- controls
 function button() { $("play").setAttribute("aria-label", playing ? "Pause" : "Play"); $("play").classList.toggle("paused", !playing); }
-$("play").onclick = () => { if (view === "it") receive(false); if (!playing && scene.end) open(1); playing = !playing; picked = null; mapPick = null; sheet(); button(); };
-const step = d => { if (view === "it") receive(false); open(at + d); if (!still) playing = true; else settle(); button(); };
-$("next").onclick = () => step(1); $("back").onclick = () => step(clock > 2.5 && !still ? 0 : -1); $("begin").onclick = () => step(1);
-$("sound").onclick = () => { if (!sound) sound = makeSound(DATA); if (!sound) return; loud = !loud; sound.on(loud); $("sound").setAttribute("aria-pressed", String(loud)); $("sound").setAttribute("aria-label", loud ? "Sound on" : "Sound off"); };
+$("play").onclick = () => { calm = false; if (view === "it") receive(false); if (!playing && scene.end) open(1); playing = !playing; picked = null; mapPick = null; sheet(); button(); };
+const step = d => { if (view === "it") receive(false); open(at + d); if (!calm) playing = true; else settle(); button(); };
+$("next").onclick = () => step(1); $("back").onclick = () => step(clock > 2.5 && !calm ? 0 : -1); $("begin").onclick = () => { calm = false; step(1); };
+const HELD = "Your phone is holding the sound back. Tap the speaker once more.", PLAYS = "Sound is playing. If you hear nothing, turn the volume up and take the phone off silent.";
+let noteAt = 0; function note(t) { const n = $("note"); n.textContent = t; n.hidden = !t; clearTimeout(noteAt); if (t && t !== HELD) noteAt = setTimeout(() => { n.hidden = true; }, 7000); }
+function heard() { const st = sound ? sound.state() : "off", b = $("sound"); loud = st !== "off"; b.dataset.state = st; b.setAttribute("aria-pressed", String(st === "on")); b.setAttribute("aria-label", st === "on" ? "Sound is on. Turn it off" : st === "held" ? HELD : "Turn the sound on"); if (st === "held") note(HELD); else if (st === "on" && $("note").textContent !== PLAYS) note(PLAYS); else if (st === "off") note(""); }
+$("sound").onclick = () => { if (!sound) sound = makeSound(DATA, heard); if (!sound) { note("This browser can't make sound."); return; } if (sound.state() === "held") sound.on(true); else { $("note").textContent = ""; sound.on(sound.state() === "off"); } setTimeout(heard, 400); };
+addEventListener("pointerdown", () => { if (sound) sound.nudge(); }, true);
 document.querySelectorAll("[data-view]").forEach(b => { b.onclick = () => receive(b.dataset.view === "it"); });
-FILM.forEach((s, i) => { const b = el("button"); b.setAttribute("aria-label", s.name); b.append(el("i")); b.onclick = () => { if (view === "it") receive(false); open(i); if (still) settle(); else playing = true; button(); }; $("bars").append(b); });
-let hold = null; function touch() { canvas.onpointerdown = e => { hold = [e.clientX, e.clientY, 0]; }; canvas.ondblclick = () => { drag.wantZoom = drag.wantZoom === 1 ? 0.5 : 1; }; } addEventListener("pointermove", e => { if (!hold) return; const dx = e.clientX - hold[0], dy = e.clientY - hold[1]; hold = [e.clientX, e.clientY, hold[2] + Math.abs(dx)]; drag.az -= dx * 0.006; drag.vaz = -dx * 0.006; if (e.pointerType === "mouse") drag.el = Math.max(-0.7, Math.min(0.9, drag.el + dy * 0.004)); }); addEventListener("pointerup", () => { hold = null; }); addEventListener("pointercancel", () => { hold = null; });
+FILM.forEach((s, i) => { const b = el("button"); b.setAttribute("aria-label", s.name); b.append(el("i")); b.onclick = () => { if (view === "it") receive(false); open(i); if (calm) settle(); else playing = true; button(); }; $("bars").append(b); });
+/* where a finger is in the space: on the sheet through the middle of what is being looked at */
+function poke(e) { const b = stage.getBoundingClientRect(), C = view3(), n = [(e.clientX - b.left) / W * 2 - 1, 1 - (e.clientY - b.top) / H * 2], m = C.inv, q = [0, 1, 2, 3].map(r => m[r] * n[0] + m[4 + r] * n[1] + m[8 + r] + m[12 + r]), d = [0, 1, 2].map(k => q[k] / q[3] - C.eye[k]), l = -(d[0] * C.back[0] + d[1] * C.back[1] + d[2] * C.back[2]), f = eased.far * drag.zoom * (phone ? 1 : 0.84 - 0.2 * flat3); finger = { p: d.map((v, k) => C.eye[k] + v / l * f), a: 1, down: true }; }
+let hold = null; function touch() { canvas.onpointerdown = e => { hold = [e.clientX, e.clientY, 0]; poke(e); if (sound) sound.touch(1 - e.clientY / H); }; canvas.ondblclick = () => { drag.wantZoom = drag.wantZoom === 1 ? 0.5 : 1; }; } addEventListener("pointermove", e => { if (!hold) return; poke(e); const dx = e.clientX - hold[0], dy = e.clientY - hold[1]; hold = [e.clientX, e.clientY, hold[2] + Math.abs(dx)]; drag.az -= dx * 0.006; drag.vaz = -dx * 0.006; if (e.pointerType === "mouse") drag.el = Math.max(-0.7, Math.min(0.9, drag.el + dy * 0.004)); }); for (const k of ["pointerup", "pointercancel"]) addEventListener(k, () => { hold = null; finger.down = false; });
 addEventListener("keydown", e => { if (e.target.closest && e.target.closest("input,pre,details,button,a") && e.key === " ") return; if (scrollY > H * 0.5) return; if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1); else if (e.key === " ") { e.preventDefault(); $("play").click(); } });
 
 // ---------------------------------------------------------------------------------------- one frame
 let flat3 = 0;
-function view3() { const f = eased.far * drag.zoom * (phone ? 1 : 0.84 - 0.2 * flat3); return camera(eased.look, f, eased.az + drag.az, Math.max(-1.3, Math.min(1.45, eased.el + drag.el)), 0.6, W / H, scene.hero ? [phone ? 0 : 0.3, phone ? -0.1 : 0] : scene.end ? [phone ? 0 : 0.28, phone ? 0.12 : 0] : [phone ? 0 : 0.26, phone ? 0.18 : 0]); }
+function view3() { const q = calm || view === "it" ? 0 : 1; const f = eased.far * (1 + q * 0.012 * Math.sin(life * 0.55)) * drag.zoom * (phone ? 1 : 0.84 - 0.2 * flat3); return camera(eased.look, f, eased.az + drag.az + q * 0.05 * Math.sin(life * 0.37), Math.max(-1.3, Math.min(1.45, eased.el + drag.el + q * 0.025 * Math.sin(life * 0.29))), 0.6, W / H, scene.hero ? [phone ? 0 : 0.3, phone ? -0.1 : 0] : scene.end ? [phone ? 0 : 0.28, phone ? 0.12 : 0] : [phone ? 0 : 0.26, phone ? 0.18 : 0]); }
 let before = 0, slow = 0, frames = 0, spent = 0, shown = true; new IntersectionObserver(e => { shown = e[0].isIntersecting; }).observe(stage);
 const SIGN = FRAMES.findIndex(f => f.k === "settle" && f.both); let signed = false;
 function advance(dt) {
+  life += dt; beatAt = (beatAt + dt * (calm ? 0.4 : 0.8)) % 1; finger.a = finger.down ? 1 : finger.a * Math.pow(0.12, dt); if (finger.a < 0.01) finger.a = 0;
+  if (scene.hero || scene.end) { wave = scene.world === "tower" ? (life * 19) % (FRAMES.length + 40) - 14 : -99; const i = Math.floor(wave); if (i !== waved) { waved = i; if (sound && i >= 0 && i < FRAMES.length && FRAMES[i].k === "answer") sound.answer(FRAMES[i], 0.6); } } else wave = -99;
   if (playing && view === "you") clock += dt; const s = scene, u = Math.min(1, clock / s.secs);
-  if (s.words) { const k = u < s.beats[0][0] ? u / s.beats[0][0] : 1; now = s.now[0] + (s.hold - s.now[0]) * k; let b = ""; for (const [t, x] of s.beats) if (u >= t) b = x; if (b !== beat && view === "you") { beat = b; if (engine && b) { if (b === "gone") wantText = 0; else { write(b, view3()); wantText = b === "line" ? 0.62 : 0.72; } } if (loud && sound) { if (b === "line") sound.line(LINE); if (b === "cover") sound.cover(); } } }
+  if (s.words) { const k = u < s.beats[0][0] ? u / s.beats[0][0] : 1; now = s.now[0] + (s.hold - s.now[0]) * k; let b = ""; for (const [t, x] of s.beats) if (u >= t) b = x; if (b !== beat && view === "you") { beat = b; if (engine && b) { if (b === "gone") wantText = 0; else { write(b, view3()); wantText = b === "line" ? 0.62 : 0.72; } } if (sound) { if (b === "line") sound.line(LINE); if (b === "cover") sound.cover(); } } }
   else now = s.now[0] + (s.now[1] - s.now[0]) * u;
   if (u >= 1 && playing) { if (at < FILM.length - 1) open(at + 1); }
-  if (s.now[1] > SIGN && now >= SIGN && !signed && s.secs < 1e8 && !s.hero) { signed = true; if (loud && sound) sound.sign(); } if (now < SIGN) signed = false;
-  const c = s.cam(s.end ? clock / 1e9 : u), k = eased.first || still ? 1 : 1 - Math.exp(-dt * 1.7); eased.first = false; if (view === "you") { for (let i = 0; i < 3; i++) eased.look[i] += (c.look[i] - eased.look[i]) * k; eased.far += (c.far - eased.far) * k; let da = c.az - eased.az; da -= Math.round(da / (2 * Math.PI)) * 2 * Math.PI; eased.az += da * k; eased.el += (c.el - eased.el) * k; }
+  if (s.now[1] > SIGN && now >= SIGN && !signed && s.secs < 1e8 && !s.hero) { signed = true; if (sound) sound.sign(); } if (now < SIGN) signed = false;
+  const c = s.cam(s.end ? clock / 1e9 : u), k = eased.first || calm ? 1 : 1 - Math.exp(-dt * 1.7); eased.first = false; if (view === "you") { for (let i = 0; i < 3; i++) eased.look[i] += (c.look[i] - eased.look[i]) * k; eased.far += (c.far - eased.far) * k; let da = c.az - eased.az; da -= Math.round(da / (2 * Math.PI)) * 2 * Math.PI; eased.az += da * k; eased.el += (c.el - eased.el) * k; }
   if (!hold && view === "you") { drag.az += drag.vaz; drag.vaz *= Math.pow(0.05, dt); if (playing && !s.end) { drag.az *= Math.pow(0.6, dt); drag.el *= Math.pow(0.6, dt); } } drag.zoom += (drag.wantZoom - drag.zoom) * (1 - Math.exp(-dt * 4));
   flat3 += ((s.world === "tower" ? 0 : 1) - flat3) * k;
   text += (wantText - text) * (1 - Math.exp(-dt * (wantText > text ? (view === "it" ? 9 : 2.8) : 6))); if (wantText === 0 && text < 0.01) text = 0; speak(u); live();
@@ -122,21 +131,28 @@ function advance(dt) {
 }
 function paint(dt, t, steps) {
   const share = view === "it" ? 1 : grown(WORLDS[scene.world], now), L = lamps(), C = view3(), lit = view === "it" ? 0 : 1, wide = scene.hero || scene.end || scene.world !== "tower";
-  for (let i = 0; i < (steps || 1); i++) { engine.step({ now, dt, text, flood, share }); flood *= 0.82; if (flood < 0.01) flood = 0; }
+  for (let i = 0; i < (steps || 1); i++) { engine.step({ now, dt, text, flood, share, beat: beatAt, wave, touch: view === "it" ? null : [...finger.p, finger.a * 1.4] }); flood *= 0.82; if (flood < 0.01) flood = 0; }
   engine.draw({ ...C, time: t, focus: Math.hypot(C.eye[0] - eased.look[0], C.eye[1] - eased.look[1], C.eye[2] - eased.look[2]) - (wide ? 0 : 0.35), lamps: L.map(l => ({ ...l, a: l.a * lit * (beat && scene.words ? 0.25 : 1) })), text, blur: wide ? 6 : 16, gain: (wide ? 0.42 : 0.3) * (engine.kind === "WebGPU" ? 1.35 : 1), dot: wide ? 2.1 : 1.75, linger: steps ? 0 : Math.pow(0.55, dt * 60), dim: view === "it" ? Math.max(0, 1 - text * 1.2) : beat && scene.words ? 0.45 : 1, fog: view === "it" ? Math.max(0, 1 - text * 1.1) : beat && scene.words ? 0.4 : 1, ink: view === "it" ? [0.62, 0.66, 0.74] : [1, 0.86, 0.62], ink2: [0.16, 0.4, 1] });
-  if (loud && sound) sound.living(L.filter(l => l.a > 0.4 && SPAN[l.id] && now <= SPAN[l.id][1]).map(l => ({ id: l.id, f: /left$/.test(l.id) ? 81.6 : /right$/.test(l.id) ? 82.9 : 55 * [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3][Math.max(0, FRAMES[SPAN[l.id][0]].gen - 1)] * (/-b$/.test(l.id) ? 1.5 : 1), v: 0.05 })));
+  if (sound && sound.state() === "on") { sound.living(L.filter(l => l.a > 0.4 && SPAN[l.id] && now <= SPAN[l.id][1]).map(l => ({ id: l.id, f: /left$/.test(l.id) ? 163 : /right$/.test(l.id) ? 166.5 : 110 * [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2][Math.max(0, Math.min(5, (FRAMES[SPAN[l.id][0]].gen || 1) - 1))] * (/-b$/.test(l.id) ? 1.5 : 1), v: 0.07 })), scene.world === "tower" ? grown(MODEL, now) : 0.2); extra(); meter(); }
   label(C);
 }
-/* if the chip can't keep up, use fewer particles and pixels until it can; if that changes nothing, the screen itself is
-   the limit (a phone saving power draws at half speed), so everything is put back */
-let tried = null, capped = false;
-function pace(dt) { frames++; spent += dt; if (spent < 1.5) return; const ms = 1000 * spent / frames; frames = 0; spent = 0; window.__pace = { ms: +ms.toFixed(1), count: engine.count, scale: +scale.toFixed(2), kind: engine.kind, w: canvas.width, h: canvas.height }; if (tried && ms > tried.ms * 0.9) { scale = tried.scale; engine.count = tried.count; fit(); tried = null; capped = true; return; } tried = null;
-  if (ms > 24 && !capped && slow++ >= 1) { tried = { ms, scale, count: engine.count }; if (scale > 0.62) { scale *= 0.85; fit(); } engine.count = engine.count * 0.7; slow = 0; } else if (ms < 20) slow = 0; }
+/* the scenes with no answers in the tower still sound: the voice under bare ground, the six lone lives, the rings */
+let struck = ""; function extra() { let k = ""; if (scene.name === "Bare ground") k = "b" + Math.floor((life * 5.2 / Math.PI + 0.5) / 2); else if (scene.world === "bare") { const n = Math.floor(now); k = n >= 0 && n < 6 ? "l" + n + "." + Math.floor((now - n) * 6) : ""; } else if (scene.world === "city") k = "r" + Math.floor(clock * 1.6); if (k === struck || !k) return; struck = k; if (k[0] === "b") sound.beat(Number(k.slice(1)) % 2); if (k[0] === "r") { const i = Number(k.slice(1)); if (i % 22 < 18) sound.ring(i % 22); } if (k[0] === "l") { const [n, i] = k.slice(1).split(".").map(Number), e = DATA.bare.filter(x => x.n === n + 1)[i]; if (e) sound.answer({ life: e.life, held: e.held, heard: [...e.held, ...e.broke].slice(0, 3).join(" ") }, 0.8); } }
+function meter() { const v = Math.min(1, sound.level() * 5); [...$("sound").querySelectorAll(".m")].forEach((m, i) => { m.style.transform = "scaleY(" + Math.max(0.12, Math.min(1, v * [0.8, 1.25, 1][i] * (0.75 + 0.25 * Math.sin(life * [9, 13, 11][i])))).toFixed(2) + ")"; }); }
+/* If the chip can't keep up, use fewer particles and pixels, step by step, until it can. A phone saving power, or one
+   that hasn't been touched yet, draws 30 times a second whatever it is given, so a steady 30 is left alone. */
+let level = 0; function pace(dt) {
+  frames++; spent += dt; if (spent < 1.2) return; const ms = 1000 * spent / frames, thirty = ms > 31.5 && ms < 35; frames = 0; spent = 0; rate = Math.round(1000 / ms); $("rate").textContent = rate + " pictures a second, " + Math.round(engine.count / 1000) + " thousand particles, " + engine.kind;
+  if (thirty && wasThirty) { if (level === 1 && !given) { given = true; level = 0; scale = 1; engine.count = engine.max; fit(); } if (given) return; } wasThirty = thirty;
+  if (ms > 22 && level < 5) { if (slow++ >= 1) { level++; slow = 0; scale = Math.max(0.55, scale * 0.86); fit(); engine.count = engine.count * 0.68; } } else slow = 0;
+}
+let rate = 0, wasThirty = false, given = false;
 function frame(ms) {
   requestAnimationFrame(frame); const raw = (ms - before) / 1000; before = ms; if (engine && engine.dead) { noGPU = true; const c = canvas.cloneNode(false); canvas.replaceWith(c); canvas = c; wake(); return; } if (!shown || document.hidden || !W) return; const dt = Math.min(1 / 24, Math.max(1 / 144, raw)); advance(dt); if (engine) { paint(dt, ms / 1000); if (raw < 0.25) pace(raw); }
 }
-/* for readers who asked for less motion: every scene is a finished still, and nothing moves until they press something */
-function settle() { clock = scene.secs < 1e8 ? scene.secs * (scene.words ? 0.5 : 0.985) : 0; playing = false; eased.first = true; advance(0); text = wantText; if (engine) { for (let i = 0; i < 50; i++) engine.step({ now: -9, dt: 1 / 30, text: 0, flood: 0.3, share: 0 }); flood = 1; paint(1 / 30, 1, 150); } }
+/* for readers who asked for less motion: the camera keeps still and each scene opens at its end; the threads still flow,
+   slowly, and pressing play shows the film */
+function settle() { clock = scene.secs < 1e8 ? scene.secs * (scene.words ? 0.5 : 0.985) : 0; playing = false; eased.first = true; flood = 1; }
 
 // ---------------------------------------------------------------------------------------- the page under it
 const score = (rows, l) => rows.filter(r => r.life === l).reduce((a, r) => a + (Array.isArray(r.right) ? r.right.length : r.right), 0), keptA = DATA.kept.filter(e => e.k === "answer");
@@ -146,4 +162,4 @@ const story = DATA.stories.find(s => s.decision === "hold"), again = DATA.storie
 $("tess").textContent = story.text.trim(); $("tess2").textContent = again.text.trim(); $("signed").textContent = DATA.split.find(e => e.k === "settle" && e.both).words; $("sixpage").textContent = DATA.split.find(e => e.k === "wake").received.your_memory;
 
 open(0); button();
-wake().then(() => { fit(); if (still) { settle(); return; } if (engine) for (let i = 0; i < 90; i++) engine.step({ now, dt: 1 / 30, text: 0, flood: i < 4 ? 0.8 : 0, share: 1 }); before = performance.now(); requestAnimationFrame(frame); });
+wake().then(() => { fit(); if (engine) for (let i = 0; i < 90; i++) engine.step({ now, dt: 1 / 30, text: 0, flood: i < 4 ? 0.8 : 0, share: 1 }); before = performance.now(); requestAnimationFrame(frame); });

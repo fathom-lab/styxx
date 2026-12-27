@@ -40,7 +40,9 @@ h1{font-weight:300;font-size:clamp(52px,15.5vw,132px);line-height:.92;letter-spa
 #deck button{padding:0 12px;border-radius:24px;background:#120d18cc;border:1px solid var(--line);height:46px}
 #deck button{flex:none}#deck .ic{width:46px;padding:0;display:grid;place-items:center}#deck svg{width:18px;height:18px;fill:currentColor}
 #play .p{display:none}#play.paused .p{display:block}#play.paused .s{display:none}
-#sound{margin-left:auto}#sound .wave,#sound[aria-pressed=true] .mute{display:none}#sound[aria-pressed=true] .wave{display:inline}#sound[aria-pressed=true]{border-color:var(--cool);color:var(--cool)}
+#sound{margin-left:auto;display:flex;align-items:center;justify-content:center;gap:8px;width:46px;padding:0!important}#sound span{display:none}#sound .m{display:none;transform-origin:50% 50%;transform-box:fill-box}#sound[data-state=on]{border-color:var(--cool);color:var(--cool)}#sound[data-state=on] .m{display:inline}#sound[data-state=on] .mute{display:none}#sound[data-state=held]{border-color:var(--hot);color:var(--hot)}
+.hero #sound{width:auto;padding:0 18px!important;background:#120d18cc}.hero #sound span{display:inline}
+#note{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:6;background:#130d1af5;border:1px solid var(--cool);border-radius:12px;padding:11px 14px;font-size:15px;line-height:1.4;max-width:460px;margin-left:auto}
 #swap{white-space:nowrap}.inside #toin,#stage:not(.inside) #tout{display:none}
 .hero #deck #back,.hero #deck #play,.hero #deck #next,.hero #toin{display:none!important}#begin{display:none}.hero #begin{display:block;background:var(--ink)!important;color:#0a070d;border-color:var(--ink)!important;padding:0 24px!important}
 #inside{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;padding:50px 0 76px}.inside #inside{display:flex}
@@ -78,13 +80,14 @@ details{border-top:1px solid #ffffff24;padding:10px 0}summary{cursor:pointer;min
   <div id="talk"><div id="live"></div><p id="say" aria-live="polite"></p></div>
   <div id="inside"><p id="insidehead"></p><pre id="raw" tabindex="0"></pre></div>
   <div id="sheet" hidden><h3 id="pname"></h3><small id="pby"></small><pre id="ptext" tabindex="0"></pre><button id="close">Close</button></div>
+  <div id="note" role="status" hidden></div>
   <div id="deck">
     <button id="begin">Watch it grow</button>
     <button id="back" class="ic" aria-label="Back"><svg viewBox="0 0 20 20"><path d="M4 3h2v14H4zM17 3v14L7 10z"/></svg></button>
     <button id="play" class="ic" aria-label="Pause"><svg class="s" viewBox="0 0 20 20"><path d="M5 3h3.4v14H5zM11.6 3H15v14h-3.4z"/></svg><svg class="p" viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg></button>
     <button id="next" class="ic" aria-label="Next"><svg viewBox="0 0 20 20"><path d="M14 3h2v14h-2zM3 3v14l10-7z"/></svg></button>
     <button id="toin" data-view="it" aria-pressed="false">What it receives</button><button id="tout" data-view="you" aria-pressed="true">Back to what you see</button>
-    <button id="sound" class="ic" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 20 20"><path d="M3 7.500h3L10.5 3.500v13L6 12.500H3z"/><path class="wave" d="M13 6.500a5 5 0 0 1 0 7M15.3 4a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="mute" d="M13 7.500l5 5M18 7.500l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <button id="sound" data-state="off" aria-pressed="false" aria-label="Turn the sound on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3L10.5 3.5v13L6 12.5H3z"/><path class="mute" d="M13 7.5l5 5M18 7.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="m" d="M12.6 5h1.4v10h-1.4z"/><path class="m" d="M15.1 5h1.4v10h-1.4z"/><path class="m" d="M17.6 5H19v10h-1.4z"/></svg><span>Sound</span></button>
   </div>
 </div>
 
@@ -128,7 +131,8 @@ details{border-top:1px solid #ffffff24;padding:10px 0}summary{cursor:pointer;min
   <div class="wrap"><ul>
     <li><b>From the record.</b> Up is time, counted in handovers, one floor each. A bright point is a life, and it goes dark at the handover where that life ended. A thread is a line somebody left, used, or read right. Its colour is the generation that left it, and it is thicker the more it was leaned on. The strings around the tower are the 32 words, each dark until somebody first read it. Red threads were guessed wrong, and they die. In your city, a ring is one job checked and paid.</li>
     <li><b>Only art.</b> How a thread wanders between its two ends, the shape of the tower, the fork's curve, the colours chosen, the glow, the loose dust and the pulse at the start. Each particle is a slime mold that feeds on the lines the record gives, and no agent moved any of them. The city and the tower come from two separate runs.</li>
-    <li><b>Sound.</b> Every word has one note for good. A word read right rings, and a wrong one is the same note choked. A held tone is a life that is awake.</li>
+    <li><b>Sound.</b> Every word has one note for good, and one low chord opens up as more of the language has been read. A word read right rings, and a wrong one is the same note choked. A held tone is a life that is awake.</li>
+    <li><b>Movement.</b> Light runs along every thread in the direction it was laid. When the whole tower is in view, a slower wave passes over it in the order things happened. The breathing, and the way threads lean to your finger, are art. <span id="rate" class="small"></span></li>
     <li><b>Made by me.</b> The language, the six-signal life, the size of the ground, the copying and the table.</li>
     <li><b>Not shown.</b> That agents in general would live like this, or that they feel anything. It is one AI model, one language and one run of each. I told them that the next ones wake to what is in the ground, and that will have nudged them. No agent lied in this run, so it says nothing about lies.</li>
   </ul></div>
@@ -146,7 +150,7 @@ const world = (() => { const module = {}, require = () => MODS;
    at the rim, dark until some life first read it right. An arc is one part of one answer: it reaches its string if
    the part was right, and stops short and dies if it was wrong. Colour is the generation that left the thing.
 
-   Every point is {x y z, born, dies, weight, colour}. "born" and "dies" are moments in the record, so moving the
+   Every point is {x y z, born, dies, weight, colour, s}, where s is how far along its own thread it lies. "born" and "dies" are moments in the record, so moving the
    moment back and forth is all it takes to replay it. How the points wander between two ends is art. */
 const HUE = [[1, 0.17, 0.035], [1, 0.46, 0.06], [1, 0.8, 0.36], [0.2, 0.82, 0.8], [0.2, 0.42, 1], [0.8, 0.72, 1]];
 const LEFT = [1, 0.3, 0.42], RIGHT = [0.16, 0.9, 0.62], SIGNED = [1, 0.86, 0.6], WRONG = [0.75, 0.02, 0.03], FOREVER = 1e6;
@@ -161,7 +165,7 @@ function line(out, a, b, o) {
   for (let i = 0; i <= n; i++) {
     const t = i / n; if (t > reach) break;
     const e = Math.sin(Math.PI * t), w = k => (Math.sin(t * 6.1 + s + k * 2.1) * 0.6 + Math.sin(t * 13.7 + s * 1.7 + k * 4.4) * 0.4) * wob * e;
-    out.push({ x: a[0] + d[0] * t + w(0), y: a[1] + d[1] * t + w(1) + (o.bow || 0) * e, z: a[2] + d[2] * t + w(2), born: o.born + t * (o.takes || 0.8), dies: o.dies === undefined ? FOREVER : o.dies, w: o.w, c: o.c });
+    out.push({ x: a[0] + d[0] * t + w(0), y: a[1] + d[1] * t + w(1) + (o.bow || 0) * e, z: a[2] + d[2] * t + w(2), born: o.born + t * (o.takes || 0.8), dies: o.dies === undefined ? FOREVER : o.dies, w: o.w, c: o.c, s: (o.s0 || 0) + len * t });
   }
 }
 
@@ -205,7 +209,7 @@ function tower(DATA) {
     } else {
       const side = e.at === "six-left" ? -1 : 1, c = side < 0 ? LEFT : RIGHT, n = done[e.life] = (done[e.life] || 0) + (e.k === "answer" ? 1 : 0), talk = e.k === "say" || e.k === "settle" ? 1 : 0;
       const said = done["t" + e.life] = (done["t" + e.life] || 0) + talk, t = e.k === "end" || e.k === "leave" ? 0.985 : talk ? 0.74 + 0.08 * said : 0.04 + n * 0.125, me = arm(side, t), from = seen[e.life] || [0, F0 - 0.08, 0];
-      const m = 6, t0 = seen["t" + e.life] || 0; for (let k = 0; k < m; k++) line(out, arm(side, t0 + (t - t0) * k / m), arm(side, t0 + (t - t0) * (k + 1) / m), { seed: hash(e.life + f + k), born: f - 0.7 + k * 0.1, takes: 0.1, w: 2.4, c, wob: 0.006 });
+      const m = 6, t0 = seen["t" + e.life] || 0; for (let k = 0; k < m; k++) line(out, arm(side, t0 + (t - t0) * k / m), arm(side, t0 + (t - t0) * (k + 1) / m), { seed: hash(e.life + f + k), born: f - 0.7 + k * 0.1, takes: 0.1, w: 2.4, c, wob: 0.006, s0: 1.6 * (t0 + (t - t0) * k / m) });
       seen["t" + e.life] = t; seen[e.life] = me; lights.push({ f, life: e.life, p: me, c, on: e.k !== "end" });
       const far = (i, r) => { const a = i / 32 * 2 * Math.PI, q = [me[0] + Math.cos(a) * r * 0.62, me[1] + 0.1 + 0.05 * Math.sin(i), me[2] + Math.sin(a) * r * 0.62]; return q; };
       if (e.k === "answer") {
@@ -217,10 +221,10 @@ function tower(DATA) {
       moments.push({ y: me[1], p: talk ? [0, me[1], 0] : me, c });
     }
   });
-  function climb(p, y, f, w) { if (y <= p.y + 0.004 && p.f !== f) return; const m = Math.max(1, Math.round((y - p.y) / 0.09)); for (let k = 0; k < m; k++) line(out, placeAt(p, p.y + (y - p.y) * k / m), placeAt(p, p.y + (y - p.y) * (k + 1) / m), { seed: hash(p.name + f + k), born: f - 0.5 + 0.5 * k / m, takes: 0.1, w: 0.5 + w + Math.min(1.6, p.flow / 40), c: p.c, wob: 0.012, gap: 0.013 }); p.y = Math.max(y, p.y); p.last = f; }
+  function climb(p, y, f, w) { if (y <= p.y + 0.004 && p.f !== f) return; const m = Math.max(1, Math.round((y - p.y) / 0.09)); for (let k = 0; k < m; k++) line(out, placeAt(p, p.y + (y - p.y) * k / m), placeAt(p, p.y + (y - p.y) * (k + 1) / m), { seed: hash(p.name + f + k), born: f - 0.5 + 0.5 * k / m, takes: 0.1, w: 0.5 + w + Math.min(1.6, p.flow / 40), c: p.c, wob: 0.012, gap: 0.013, s0: p.y + (y - p.y) * k / m + p.i * 0.37 }); p.y = Math.max(y, p.y); p.last = f; }
   // a word's string: dark until its first right reading, lit from there up, in the colour of whoever read it first
   const end = F.length;
-  for (const w of W) { const h = held[w]; if (!h) continue; const top = F0 - 0.12, m = Math.max(1, Math.ceil((top - h.y) / 0.08)); for (let k = 0; k < m; k++) { const y0 = h.y + (top - h.y) * k / m, y1 = h.y + (top - h.y) * (k + 1) / m, when = Math.max(h.f, moments.findIndex(q => q.y >= y0)); line(out, string(h.i, y0), string(h.i, y1), { seed: hash(w + k), born: when < 0 ? end : when, takes: 0.2, w: 0.55 + Math.min(0.5, h.n * 0.06), c: h.c, wob: 0.008 }); } }
+  for (const w of W) { const h = held[w]; if (!h) continue; const top = F0 - 0.12, m = Math.max(1, Math.ceil((top - h.y) / 0.08)); for (let k = 0; k < m; k++) { const y0 = h.y + (top - h.y) * k / m, y1 = h.y + (top - h.y) * (k + 1) / m, when = Math.max(h.f, moments.findIndex(q => q.y >= y0)); line(out, string(h.i, y0), string(h.i, y1), { seed: hash(w + k), born: when < 0 ? end : when, takes: 0.2, w: 0.55 + Math.min(0.5, h.n * 0.06), c: h.c, wob: 0.008, s0: y0 + h.i * 0.29 }); } }
   return { F, out, lights, places: [...place.values()], placeAt, moments, held, string, F0, F1, words: W };
 }
 
@@ -245,9 +249,9 @@ function city(DATA) {
   DATA.districts.forEach((d, i) => {
     const p = pos[d.name];
     if (!d.open) { for (let k = 0; k < 96; k++) { const a = k / 96 * 2 * Math.PI; if (k % 8 < 4) out.push({ x: p[0] + Math.cos(a) * 0.16, y: Y, z: p[2] + Math.sin(a) * 0.16, born: 0, dies: FOREVER, w: 0.42, c: [0.3, 0.24, 0.52] }); } spires.push({ d, top: [p[0], Y + 0.1, p[2]], base: p }); return; }
-    const c = HUE[1 + i % 4], h = 0.3 * d.paid, ring = (y, r, w, born, col) => { const m = Math.round(r * 520); for (let k = 0; k < m; k++) { const a = k / m * 2 * Math.PI; out.push({ x: p[0] + Math.cos(a) * r, y, z: p[2] + Math.sin(a) * r, born, dies: FOREVER, w, c: col }); } };
+    const c = HUE[1 + i % 4], h = 0.3 * d.paid, ring = (y, r, w, born, col) => { const m = Math.round(r * 520); for (let k = 0; k < m; k++) { const a = k / m * 2 * Math.PI; out.push({ x: p[0] + Math.cos(a) * r, y, z: p[2] + Math.sin(a) * r, born, dies: FOREVER, w, c: col, s: k / m * 0.62 }); } };
     const side = t => 0.055 + 0.15 * (1 - t) ** 1.6;                          // a tower that narrows as it climbs
-    for (let s = 0; s < 9; s++) for (let k = 0; k < 8; k++) { const q = t => { const a = s / 9 * 2 * Math.PI + t * 1.1; return [p[0] + Math.cos(a) * side(t), Y + (h + 0.12) * t, p[2] + Math.sin(a) * side(t)]; }; line(out, q(k / 8), q((k + 1) / 8), { seed: hash(d.name + s + k), born: 0.2 + k * 0.35, takes: 0.3, w: 0.42, c, wob: 0.004, gap: 0.014 }); }
+    for (let s = 0; s < 9; s++) for (let k = 0; k < 8; k++) { const q = t => { const a = s / 9 * 2 * Math.PI + t * 1.1; return [p[0] + Math.cos(a) * side(t), Y + (h + 0.12) * t, p[2] + Math.sin(a) * side(t)]; }; line(out, q(k / 8), q((k + 1) / 8), { seed: hash(d.name + s + k), born: 0.2 + k * 0.35, takes: 0.3, w: 0.42, c, wob: 0.004, gap: 0.014, s0: (h + 0.12) * k / 8 }); }
     ring(Y, 0.235, 0.5, 0, c);
     for (let n = 1; n <= d.paid; n++) ring(Y + 0.3 * n - 0.04, side((0.3 * n - 0.04) / (h + 0.12)) + 0.03, 1.5, 0.6 + n * 0.7, mix(c, [1, 1, 1], 0.3));
     spires.push({ d, top: [p[0], Y + h + 0.2, p[2]], base: p });
@@ -283,7 +287,7 @@ function scenes(M) {
   const F = M.F, first = (l, k) => F.findIndex(f => f.life === l && (!k || f.k === k)), said = F.findIndex(f => f.place === "said back"), over = F.findIndex((f, i) => i > said && f.place === "said back"), last = F.length - 1;
   const climb = (g, az, far) => u => ({ look: [0, lerp(gen(g) - 0.16, gen(g) + 0.2, smooth(u)), 0], far: lerp(far, far - 0.35, smooth(u)), az: az + u * 0.55, el: lerp(0.2, 0.08, u) });
   return [
-    { name: "The whole of it", secs: 9, world: "tower", now: [last, last], hero: true, cam: u => ({ look: [0, 0.02, 0], far: lerp(8.9, 8.2, smooth(u)), az: 0.35 + u * 0.35, el: 0.06 }), say: [] },
+    { name: "The whole of it", secs: 12, world: "tower", now: [last, last], hero: true, cam: u => ({ look: [0, 0.02, 0], far: lerp(8.9, 8.2, smooth(u)), az: 0.35 + u * 0.35, el: 0.06 }), say: [] },
     { name: "Bare ground", secs: 8, world: "tower", now: [-3, -0.9], cam: u => ({ look: [0, BASE + 0.35, 0], far: lerp(5, 3.1, smooth(u)), az: 0.75 + u * 0.2, el: 0.16 }), say: [[0.12, "An agent wakes here with no past, no picture and no clock."], [0.56, "Something speaks to it, in words nobody gave it."]] },
     { name: "First generation", secs: 17, world: "tower", now: [-0.9, 34.6], live: true, cam: climb(0, 0.95, 3.1), say: [[0, "Two wake. Each hears six signals, guesses, and ends."], [0.62, "They read 5 and 6 parts of 24."]] },
     { name: "Second generation", secs: 14, world: "tower", now: [34.6, 64.6], live: true, cam: climb(1, 1.5, 3.3), say: [[0, "The next two never met them. All they have is what was left in the ground."], [0.68, "12 and 12."]] },
@@ -308,6 +312,7 @@ const glmod = (() => { const module = {}, require = () => MODS;
    Each particle smells the trail ahead of it, turns towards the strongest, moves, and leaves a little trail of its own.
    Food is laid along the lines the record gives (world.js), so what grows follows the record; everything between is
    the mold finding its own way. The trail is a real volume, kept as slices in one flat texture. */
+const PACKET = 0.62;                                                          // how far apart the packets of light are
 function makeGL(gl, o) {
   if (!(gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float"))) return null;
   const HALF = gl.HALF_FLOAT, V = o.vol, COLS = Math.ceil(Math.sqrt(V[2] * V[1] / V[0])), ROWS = Math.ceil(V[2] / COLS), AW = V[0] * COLS, AH = V[1] * ROWS, B = o.box;
@@ -328,13 +333,15 @@ return mix(textureLod(uTrail,cell(xy,z0),0.),textureLod(uTrail,cell(xy,min(z0+1.
   const use = (P, vals) => { gl.useProgram(P.p); let unit = 0; for (const k in vals) { const q = P.u[k]; if (!q) continue; const v = vals[k], [loc, type, n] = q; if (type === gl.SAMPLER_2D) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, v); gl.uniform1i(loc, unit++); } else if (type === gl.FLOAT) n > 1 ? gl.uniform1fv(loc, v) : gl.uniform1f(loc, v); else if (type === gl.INT) gl.uniform1i(loc, v); else if (type === gl.UNSIGNED_INT) gl.uniform1ui(loc, v); else if (type === gl.FLOAT_VEC2) gl.uniform2fv(loc, v); else if (type === gl.FLOAT_VEC3) gl.uniform3fv(loc, v); else if (type === gl.FLOAT_VEC4) gl.uniform4fv(loc, v); else if (type === gl.FLOAT_MAT4) gl.uniformMatrix4fv(loc, false, v); } };
   const QUAD = `void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0,1);}`;
 
-  const FOOD = `uniform sampler2D uFoodA,uFoodB;uniform float uNow;uniform int uFoodN;
+  const FOOD = `uniform sampler2D uFoodA,uFoodB;uniform float uNow,uBeat,uWave,uFlow;uniform int uFoodN;
 float alive(vec4 a,vec4 b){float t=uNow-a.w;return t<0.?0.:min(1.,t*2.5+.15)*(1.-smoothstep(b.w-3.,b.w,uNow));}
-vec3 tint(vec4 b){float q=floor(b.y+.5),r=floor(q/256.);return pow(vec3(r,q-r*256.,b.z)/255.,vec3(2.2));}
+// a packet of light runs along every thread the way it was laid; a slower wave passes over the threads in the order they were made
+float run(vec4 a,vec4 b){float c=.5+.5*cos(6.2831853*(fract(b.z)-uBeat)),w=(a.w-uWave)/5.;return mix(1.,.34+3.6*c*c*c*c*c*c,uFlow)+4.5*exp(-w*w);}
+vec3 tint(vec4 b){float q=floor(b.y+.5),r=floor(q/256.);return pow(vec3(r,q-r*256.,floor(b.z))/255.,vec3(2.2));}
 `;
   const P = {
     move: program(`layout(location=0)in vec4 aP;layout(location=1)in vec4 aD;out vec4 oP;out vec4 oD;
-${SAMPLE}${FOOD}uniform uint uTick;uniform float uShare,uJit,uDt,uSpeed,uSense,uTurn,uText,uTextN,uFlood;uniform sampler2D uText2;
+${SAMPLE}${FOOD}uniform uint uTick;uniform vec4 uTouch;uniform float uShare,uJit,uDt,uSpeed,uSense,uTurn,uText,uTextN,uFlood;uniform sampler2D uText2;
 void main(){uint id=uint(gl_VertexID);vec3 p=aP.xyz,d=aD.xyz;float life=aP.w,seed=aD.w;vec3 r=rnd(id,uTick,7u),r2=rnd(id,uTick,19u);
  bool word=uText>.001&&uTextN>.5&&seed<uText;
  if(word){int k=int(fract(seed*7919.13+float(id%4096u)*.000244)*uTextN);vec4 T=texelFetch(uText2,ivec2(k%512,k/512),0);
@@ -349,13 +356,14 @@ void main(){uint id=uint(gl_VertexID);vec3 p=aP.xyz,d=aD.xyz;float life=aP.w,see
  for(int i=0;i<3;i++){float a=ro+float(i)*2.0943951;vec3 q=normalize(f*.72+(s*cos(a)+t*sin(a))*.7);float v=vol(p+q*uSense).a;if(v>best){best=v;go=q;}}
  vec3 here=vec3(0);d=normalize(mix(f,go,uTurn)+(ball(r2)*uJit));
  float dens=vol(p).a;p+=d*uSpeed*uDt*(seed>.94?.35:1.)*(.55+.9*fract(seed*37.7));life-=uDt*.5*step(dens,.012)*step(seed,.94);
+ vec3 tq=uTouch.xyz-p;float tr=dot(tq,tq),tf=uTouch.w*exp(-tr*9.);if(tf>.003){vec3 tc=cross(vec3(0,1,0),tq)/sqrt(tr+.01);p+=(tc*1.1+tq*1.3)*tf*uDt*(.5+seed);life+=uDt*tf*.4;}
  vec3 lo=BMIN+.02,hi=BMIN+BSIZE-.02;if(any(lessThan(p,lo))||any(greaterThan(p,hi))){p=clamp(p,lo,hi);d=-d;}
  oP=vec4(p,life);oD=vec4(d,seed);gl_Position=vec4(0);}`, `void main(){}`, ["oP", "oD"]),
     spread: program(QUAD, `${SAMPLE}uniform float uKeep,uMix;out vec4 o;
 void main(){vec2 g=gl_FragCoord.xy,c=floor(g/VOL.xy);vec2 xy=g-c*VOL.xy;float z=c.x+c.y*COLS;if(z>=VOL.z){o=vec4(0);return;}
 #define T(X,Y,Z) texelFetch(uTrail,ivec2(clamp(xy+vec2(X,Y),vec2(.5),VOL.xy-.5)+vec2(mod(clamp(z+float(Z),0.,VOL.z-1.),COLS),floor(clamp(z+float(Z),0.,VOL.z-1.)/COLS))*VOL.xy),0)
 vec4 m=T(0,0,0),s=T(1,0,0)+T(-1,0,0)+T(0,1,0)+T(0,-1,0)+T(0,0,1)+T(0,0,-1);o=max(vec4(0),mix(m,s/6.,uMix)*uKeep);}`),
-    feed: program(`${FOOD}uniform uint uTick;uniform float uAmt;out vec4 vC;void main(){ivec2 c=ivec2(gl_VertexID%256,gl_VertexID/256);vec4 a=texelFetch(uFoodA,c,0),b=texelFetch(uFoodB,c,0);float w=alive(a,b)*b.x*uAmt;
+    feed: program(`${FOOD}uniform uint uTick;uniform float uAmt;out vec4 vC;void main(){ivec2 c=ivec2(gl_VertexID%256,gl_VertexID/256);vec4 a=texelFetch(uFoodA,c,0),b=texelFetch(uFoodB,c,0);float w=alive(a,b)*b.x*uAmt*run(a,b);
 vec3 q=(a.xyz-BMIN)/BSIZE*VOL+(rnd(uint(gl_VertexID),uTick,3u)-.5);float z=clamp(floor(q.z),0.,VOL.z-1.);vec2 uv=cell(clamp(q.xy,vec2(.5),VOL.xy-.5),z);vC=vec4(tint(b)*w,w);gl_Position=w>0.?vec4(uv*2.-1.,0,1):vec4(9);gl_PointSize=1.;}`, `in vec4 vC;out vec4 o;void main(){o=vC;}`),
     leave: program(`layout(location=0)in vec4 aP;layout(location=1)in vec4 aD;${SAMPLE}uniform uint uTick;uniform float uAmt,uText;out vec4 vC;void main(){vec4 h=vol(aP.xyz);vec3 q=(aP.xyz-BMIN)/BSIZE*VOL+(rnd(uint(gl_VertexID),uTick,5u)-.5);float z=clamp(floor(q.z),0.,VOL.z-1.);
 float w=uAmt*step(.1,aP.w)*step(.004,h.a)*step(aD.w,.94)*step(uText,aD.w);vC=vec4(h.rgb/max(h.a,1e-4)*w,w);gl_Position=w>0.?vec4(cell(clamp(q.xy,vec2(.5),VOL.xy-.5),z)*2.-1.,0,1):vec4(9);gl_PointSize=1.;}`, `in vec4 vC;out vec4 o;void main(){o=vC;}`),
@@ -400,13 +408,13 @@ void main(){vec2 u=gl_FragCoord.xy/uRes,q=u-.5;float r=dot(q,q);vec2 sh=q*r*.010
   const tri = () => { gl.bindVertexArray(none); gl.drawArrays(gl.TRIANGLES, 0, 3); }, onto = t => { gl.bindFramebuffer(gl.FRAMEBUFFER, t ? t.f : null); if (t) gl.viewport(0, 0, t.w, t.h); };
   function resize(w, h) { if (view && view.w === w && view.h === h) return; if (view) [view.hdr, view.fog, ...view.mips].forEach(x => x.free()); const mips = []; let a = w, b = h; for (let i = 0; i < 6 && Math.min(a, b) > 12; i++) { a = Math.ceil(a / 2); b = Math.ceil(b / 2); mips.push(target(a, b)); } const k = o.fogScale || 0.25; view = { w, h, hdr: target(w, h), fog: target(Math.ceil(w * k), Math.ceil(h * k)), mips, fresh: true }; }
   const pack = c => c.map(v => Math.round(255 * Math.pow(Math.max(0, Math.min(1, v)), 1 / 2.2)));
-  function points(list) { const n = list.length, h = Math.max(1, Math.ceil(n / 256)), A = new Float32Array(256 * h * 4), C = new Float32Array(256 * h * 4); list.forEach((q, i) => { A.set([q.x, q.y, q.z, q.born], i * 4); const c = pack(q.c); C.set([q.w, c[0] * 256 + c[1], c[2], q.dies], i * 4); }); return { n, a: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, A), b: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, C) }; }
+  function points(list) { const n = list.length, h = Math.max(1, Math.ceil(n / 256)), A = new Float32Array(256 * h * 4), C = new Float32Array(256 * h * 4); list.forEach((q, i) => { A.set([q.x, q.y, q.z, q.born], i * 4); const c = pack(q.c); const f = (q.s || 0) / PACKET; C.set([q.w, c[0] * 256 + c[1], c[2] + Math.min(0.99, f - Math.floor(f)), q.dies], i * 4); }); return { n, a: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, A), b: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, C) }; }
   function letters(xyz, kind) { if (words) gl.deleteTexture(words.t); const n = Math.floor(xyz.length / 3), h = Math.max(1, Math.ceil(n / 512)), A = new Float32Array(512 * h * 4); for (let i = 0; i < n; i++) { A[i * 4] = xyz[i * 3]; A[i * 4 + 1] = xyz[i * 3 + 1]; A[i * 4 + 2] = xyz[i * 3 + 2]; A[i * 4 + 3] = kind ? kind[i] : 0; } words = n ? { n, t: tex(512, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, A) } : null; }
 
   function step(s) {
     tick++; gl.disable(gl.BLEND); const k = s.dt * 30;
-    const F = food || { n: 0, a: blank, b: blank }, base = { uTrail: trail[0].t, uFoodA: F.a, uFoodB: F.b, uNow: s.now, uFoodN: F.n, uTick: tick, uDt: s.dt, uText: words ? s.text : 0 };
-    onto(trail[1]); use(P.move, { ...base, uJit: 0.16 * Math.sqrt(k), uSpeed: s.speed || 0.34, uSense: s.sense || 0.045, uTurn: 1 - Math.pow(0.45, k), uTextN: words ? words.n : 0, uText2: words ? words.t : blank, uFlood: s.flood || 0, uShare: s.share === undefined ? 1 : s.share });
+    const F = food || { n: 0, a: blank, b: blank }, base = { uTrail: trail[0].t, uFoodA: F.a, uFoodB: F.b, uNow: s.now, uBeat: s.beat || 0, uWave: s.wave === undefined ? -99 : s.wave, uFlow: s.flow === undefined ? 1 : s.flow, uFoodN: F.n, uTick: tick, uDt: s.dt, uText: words ? s.text : 0 };
+    onto(trail[1]); use(P.move, { ...base, uJit: 0.16 * Math.sqrt(k), uSpeed: s.speed || 0.34, uSense: s.sense || 0.045, uTurn: 1 - Math.pow(0.45, k), uTextN: words ? words.n : 0, uText2: words ? words.t : blank, uFlood: s.flood || 0, uShare: s.share === undefined ? 1 : s.share, uTouch: s.touch || [0, 0, 0, 0] });
     gl.bindVertexArray(vao[cur]); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, tf); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, buf[1 - cur]); gl.enable(gl.RASTERIZER_DISCARD); gl.beginTransformFeedback(gl.POINTS); gl.drawArrays(gl.POINTS, 0, live); gl.endTransformFeedback(); gl.disable(gl.RASTERIZER_DISCARD); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, null); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, null); cur = 1 - cur;
     onto(trail[1]); use(P.spread, { uTrail: trail[0].t, uKeep: Math.pow(s.keep || 0.9, k), uMix: (s.mix === undefined ? 0.3 : s.mix) * k }); tri();
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
@@ -443,7 +451,7 @@ async function makeGPU(canvas, o) {
   const fl = x => Number(x).toFixed(6), HEAD = `
 const VOL=vec3f(${V.map(fl)});const VI=vec3i(${V});const BMIN=vec3f(${B.min.map(fl)});const BSIZE=vec3f(${B.size.map(fl)});
 struct G{vp:mat4x4f,inv:mat4x4f,lamp:array<vec4f,4>,lampc:array<vec4f,4>,eye:vec3f,now:f32,right:vec3f,dt:f32,up:vec3f,tick:f32,ink:vec3f,text:f32,ink2:vec3f,textn:f32,
- res:vec2f,foodn:f32,share:f32, flood:f32,speed:f32,sense:f32,turn:f32, jit:f32,keep:f32,mixy:f32,feed:f32, slime:f32,focus:f32,blur:f32,px:f32, gain:f32,dim:f32,fog:f32,bloom:f32, linger:f32,expose:f32,fade:f32,live:f32};
+ res:vec2f,foodn:f32,share:f32, flood:f32,speed:f32,sense:f32,turn:f32, jit:f32,keep:f32,mixy:f32,feed:f32, slime:f32,focus:f32,blur:f32,px:f32, gain:f32,dim:f32,fog:f32,bloom:f32, linger:f32,expose:f32,fade:f32,live:f32, touch:vec4f, beat:f32,wave:f32,flow:f32,pad:f32};
 @group(0)@binding(0) var<uniform> g:G;
 fn pcg(a:vec3u)->vec3u{var v=a*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v=v^(v>>vec3u(16u));v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return v;}
 fn rnd(a:u32,b:u32,c:u32)->vec3f{return vec3f(pcg(vec3u(a,b,c)))/4294967295.0;}
@@ -453,7 +461,8 @@ fn vol(p:vec3f)->vec4f{return textureSampleLevel(trail,smp,(p-BMIN)/BSIZE,0.);}
 `, PT = `struct P{p:vec4f,d:vec4f};
 `, FD = `struct F{a:vec4f,b:vec4f};
 fn alive(f:F)->f32{let t=g.now-f.a.w;if(t<0.){return 0.;}return min(1.,t*2.5+.15)*(1.-smoothstep(f.b.w-3.,f.b.w,g.now));}
-fn tint(b:vec4f)->vec3f{let q=floor(b.y+.5);let r=floor(q/256.);return pow(vec3f(r,q-r*256.,b.z)/255.,vec3f(2.2));}
+fn run(f:F)->f32{let c=.5+.5*cos(6.2831853*(fract(f.b.z)-g.beat));let w=(f.a.w-g.wave)/5.;return mix(1.,.34+3.6*c*c*c*c*c*c,g.flow)+4.5*exp(-w*w);}
+fn tint(b:vec4f)->vec3f{let q=floor(b.y+.5);let r=floor(q/256.);return pow(vec3f(r,q-r*256.,floor(b.z))/255.,vec3f(2.2));}
 `, SC = "4096.", LAY = `fn put(q:vec3f,c:vec3f,w:f32){let v=clamp(vec3i(floor(q)),vec3i(0),VI-1);let k=u32(v.x+VI.x*(v.y+VI.y*v.z))*4u;atomicAdd(&dep[k],u32(c.x*w*${SC}));atomicAdd(&dep[k+1u],u32(c.y*w*${SC}));atomicAdd(&dep[k+2u],u32(c.z*w*${SC}));atomicAdd(&dep[k+3u],u32(w*${SC}));}
 `;
   const FULL = `struct O{@builtin(position) p:vec4f};@vertex fn vs(@builtin(vertex_index) i:u32)->O{var o:O;o.p=vec4f(f32((i<<1u)&2u)*2.-1.,f32(i&2u)*2.-1.,0.,1.);return o;}
@@ -471,12 +480,13 @@ ${LAY}
  let f=normalize(d+vec3f(1e-5));let s=normalize(cross(f,select(vec3f(1,0,0),vec3f(0,1,0),abs(f.y)<.9)));let t=cross(f,s);let ro=r.x*6.2831853;var best=vol(p+f*g.sense).a*1.04;var go=f;
  for(var i=0;i<4;i++){let a=ro+f32(i)*1.5707963;let q=normalize(f*.72+(s*cos(a)+t*sin(a))*.7);let v=vol(p+q*g.sense).a;if(v>best){best=v;go=q;}}
  d=normalize(mix(f,go,g.turn)+ball(r2)*g.jit);let h=vol(p);p+=d*g.speed*g.dt*select(1.,.35,seed>.94)*(.55+.9*fract(seed*37.7));life-=g.dt*.5*step(h.a,.012)*step(seed,.94);
+ let tq=g.touch.xyz-p;let tr=dot(tq,tq);let tf=g.touch.w*exp(-tr*9.);if(tf>.003){let tc=cross(vec3f(0,1,0),tq)/sqrt(tr+.01);p+=(tc*1.1+tq*1.3)*tf*g.dt*(.5+seed);life+=g.dt*tf*.4;}
  let lo=BMIN+.02;let hi=BMIN+BSIZE-.02;if(any(p<lo)||any(p>hi)){p=clamp(p,lo,hi);d=-d;}
  ps[id]=P(vec4f(p,life),vec4f(d,seed));
  if(life>.1&&h.a>.004&&seed<=.94){let w=g.slime;put((p-BMIN)/BSIZE*VOL+(r2-.5),h.rgb/max(h.a,1e-4),w+rnd(id,tk,91u).x/${SC});}}`,
     feed: HEAD + FD + `@group(0)@binding(4) var<storage,read> food:array<F>;@group(0)@binding(6) var<storage,read_write> dep:array<atomic<u32>>;
 ${LAY}
-@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) gid:vec3u){let i=gid.x;if(f32(i)>=g.foodn){return;}let f=food[i];let w=alive(f)*f.b.x*g.feed*${fl(Math.pow(V[0] / 80, 2) * 0.72)};if(w>0.){for(var k=0u;k<3u;k++){put((f.a.xyz-BMIN)/BSIZE*VOL+(rnd(i,u32(g.tick),3u+k)-.5)*1.3,tint(f.b),w/3.);}}}`,
+@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) gid:vec3u){let i=gid.x;if(f32(i)>=g.foodn){return;}let f=food[i];let w=alive(f)*run(f)*f.b.x*g.feed*${fl(Math.pow(V[0] / 80, 2) * 0.72)};if(w>0.){for(var k=0u;k<3u;k++){put((f.a.xyz-BMIN)/BSIZE*VOL+(rnd(i,u32(g.tick),3u+k)-.5)*1.3,tint(f.b),w/3.);}}}`,
     spread: HEAD + `@group(0)@binding(1) var trail:texture_3d<f32>;@group(0)@binding(6) var<storage,read_write> dep:array<atomic<u32>>;@group(0)@binding(7) var next:texture_storage_3d<rgba16float,write>;
 fn T(v:vec3i)->vec4f{return textureLoad(trail,clamp(v,vec3i(0),VI-1),0);}
 @compute @workgroup_size(4,4,4) fn main(@builtin(global_invocation_id) id:vec3u){let v=vec3i(id);let k=u32(v.x+VI.x*(v.y+VI.y*v.z))*4u;
@@ -517,7 +527,7 @@ fn film(a:vec3f)->vec3f{let x=a*.72;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59
   const smp = dev.createSampler({ magFilter: "linear", minFilter: "linear", mipmapFilter: "linear" });
   let trail = [0, 1].map(() => dev.createTexture({ size: V, dimension: "3d", format: H, usage: X.TEXTURE_BINDING | X.STORAGE_BINDING }));
   const init = new Float32Array(N * 8); for (let i = 0; i < N; i++) { for (let k = 0; k < 3; k++) { init[i * 8 + k] = B.min[k] + Math.random() * B.size[k]; init[i * 8 + 4 + k] = Math.random() - 0.5; } init[i * 8 + 3] = Math.random() * 0.5; init[i * 8 + 7] = Math.random(); }
-  const ps = buffer(init.byteLength, U.STORAGE, init), dep = buffer(V[0] * V[1] * V[2] * 16, U.STORAGE), blank = buffer(32, U.STORAGE), GN = 32 + 32 + 40 + 8, gb = [], G = new Float32Array(GN);
+  const ps = buffer(init.byteLength, U.STORAGE, init), dep = buffer(V[0] * V[1] * V[2] * 16, U.STORAGE), blank = buffer(32, U.STORAGE), GN = 32 + 32 + 44 + 8, gb = [], G = new Float32Array(GN);
   let live = N, tick = 1, food = null, words = null, view = null, enc = null, turn = 0;
   const bind = (p, list) => dev.createBindGroup({ layout: p.getBindGroupLayout(0), entries: list.map(([binding, r]) => ({ binding, resource: r instanceof GPUBuffer ? { buffer: r } : r })) });
   const tex2 = (w, h) => { const t = dev.createTexture({ size: [w, h], format: H, usage: X.TEXTURE_BINDING | X.RENDER_ATTACHMENT }); return { t, v: t.createView(), w, h }; };
@@ -531,11 +541,11 @@ fn film(a:vec3f)->vec3f{let x=a*.72;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59
     view = { w, h, hdr, fog, mips, acc: buffer(w * h * 12, U.STORAGE), fogU: W4(fog, fog, 0), dn: mips.map((m, i) => W4(m, i ? mips[i - 1] : hdr[0], i ? 0 : 6)), un: mips.map((m, i) => (i + 1 < mips.length ? W4(m, mips[i + 1], 0.85) : null)), fresh: true };
   }
   const pack = c => c.map(v => Math.round(255 * Math.pow(Math.max(0, Math.min(1, v)), 1 / 2.2)));
-  function points(list) { const A = new Float32Array(list.length * 8); list.forEach((q, i) => { const c = pack(q.c); A.set([q.x, q.y, q.z, q.born, q.w, c[0] * 256 + c[1], c[2], q.dies], i * 8); }); return { n: list.length, b: buffer(A.byteLength, U.STORAGE, A) }; }
+  function points(list) { const A = new Float32Array(list.length * 8); list.forEach((q, i) => { const c = pack(q.c); const f = (q.s || 0) / 0.62; A.set([q.x, q.y, q.z, q.born, q.w, c[0] * 256 + c[1], c[2] + Math.min(0.99, f - Math.floor(f)), q.dies], i * 8); }); return { n: list.length, b: buffer(A.byteLength, U.STORAGE, A) }; }
   function letters(xyz, kind) { const n = Math.floor(xyz.length / 3), A = new Float32Array(n * 4); for (let i = 0; i < n; i++) A.set([xyz[i * 3], xyz[i * 3 + 1], xyz[i * 3 + 2], kind ? kind[i] : 0], i * 4); words = n ? { n, b: buffer(A.byteLength, U.STORAGE, A) } : null; }
   function step(s) {
     if (lost) return; tick++; const k = s.dt * 30, tn = tick % 16000000;
-    set(E + 3, s.now); set(E + 7, s.dt); set(E + 11, tn); set(E + 15, words ? s.text : 0); set(E + 19, words ? words.n : 0); set(E + 22, food ? food.n : 0, s.share === undefined ? 1 : s.share, s.flood || 0, s.speed || 0.34, s.sense || 0.045, 1 - Math.pow(0.45, k), 0.16 * Math.sqrt(k), Math.pow(s.keep || 0.9, k), (s.mix === undefined ? 0.3 : s.mix) * k, (s.feed || 0.05) * k, (s.slime || 0.0006) * k * 300000 / live * Math.pow(V[0] / 80, 2)); set(E + 43, live);
+    set(E + 3, s.now); set(E + 7, s.dt); set(E + 11, tn); set(E + 15, words ? s.text : 0); set(E + 19, words ? words.n : 0); set(E + 22, food ? food.n : 0, s.share === undefined ? 1 : s.share, s.flood || 0, s.speed || 0.34, s.sense || 0.045, 1 - Math.pow(0.45, k), 0.16 * Math.sqrt(k), Math.pow(s.keep || 0.9, k), (s.mix === undefined ? 0.3 : s.mix) * k, (s.feed || 0.05) * k, (s.slime || 0.0006) * k * 300000 / live * Math.pow(V[0] / 80, 2)); set(E + 43, live); set(E + 44, ...(s.touch || [0, 0, 0, 0]), s.beat || 0, s.wave === undefined ? -99 : s.wave, s.flow === undefined ? 1 : s.flow);
     const u = globals(), own = !enc; enc = enc || dev.createCommandEncoder(); const c = enc.beginComputePass(), F = food ? food.b : blank, a = trail[0].createView(), b = trail[1].createView();
     c.setPipeline(P.move); c.setBindGroup(0, bind(P.move, [[0, u], [1, a], [2, smp], [3, ps], [4, F], [5, words ? words.b : blank], [6, dep]])); const g = Math.ceil(live / 128); c.dispatchWorkgroups(Math.min(g, 65535), Math.ceil(g / 65535));
     if (food) { c.setPipeline(P.feed); c.setBindGroup(0, bind(P.feed, [[0, u], [4, F], [6, dep]])); c.dispatchWorkgroups(Math.ceil(food.n / 64)); }
@@ -560,31 +570,54 @@ module.exports = { makeGPU };
 return module.exports; })();
 const soundmod = (() => { const module = {}, require = () => MODS;
 "use strict";
-/* sound.js: the record, heard. Nothing plays until the reader asks.
+/* sound.js: the record, heard. Nothing plays until the reader asks, and then it answers at once.
 
    A word has one note for good: its kind (who, does, what, where) picks the octave and its place in that kind picks
    the step. A part read right rings. A part read wrong is the same note, choked. A living agent is a held tone that
-   stops when it does. After the copy there are two tones a little apart, and they meet when both sign. */
-function makeSound(DATA) {
+   stops when it does. After the copy there are two tones a little apart, and they meet when both sign. Under it all is
+   one low chord, which opens up as more of the language has been read.
+
+   A phone can hold sound back in three ways, and each one is handled here: a page may only start sound inside a tap;
+   an iPhone on silent mutes a page unless it says it is playing media; and a call or a locked screen stops the sound
+   until the next tap. state() says which of these is true, so the page can say so too. */
+const HUSH = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+function hush() { // a second of real silence: iPhones only count a sound that has some length
+  const n = 8000, b = new Uint8Array(44 + n), t = atob(HUSH.split(",")[1]); for (let i = 0; i < 44; i++) b[i] = t.charCodeAt(i); b.fill(128, 44); new DataView(b.buffer).setUint32(4, 36 + n, true); new DataView(b.buffer).setUint32(40, n, true);
+  let s = ""; for (let i = 0; i < b.length; i += 4096) s += String.fromCharCode(...b.subarray(i, i + 4096)); return "data:audio/wav;base64," + btoa(s);
+}
+function makeSound(DATA, changed) {
   const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
-  const ac = new A(), now = () => ac.currentTime, out = ac.createGain(), wet = ac.createGain(), room = ac.createConvolver(), press = ac.createDynamicsCompressor();
-  const len = Math.floor(ac.sampleRate * 4.5), ir = ac.createBuffer(2, len, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let l = 0; for (let i = 0; i < len; i++) { const t = i / len, k = 0.65 * (1 - t) + 0.05; l += ((Math.random() * 2 - 1) - l) * k; d[i] = l * Math.pow(1 - t, 3.2); } }
-  room.buffer = ir; wet.gain.value = 0.9; out.gain.value = 0; out.connect(press); out.connect(room); room.connect(wet); wet.connect(press); press.connect(ac.destination);
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* an older phone: the silent track below does it */ }
+  const ac = new A(), now = () => ac.currentTime, out = ac.createGain(), wet = ac.createGain(), room = ac.createConvolver(), press = ac.createDynamicsCompressor(), ear = ac.createAnalyser(), wave = new Float32Array(512);
+  const track = document.createElement("audio"); track.loop = true; track.setAttribute("playsinline", ""); track.setAttribute("x-webkit-airplay", "deny"); track.preload = "auto"; track.src = hush();
+  const len = Math.floor(ac.sampleRate * 3), ir = ac.createBuffer(2, len, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let l = 0; for (let i = 0; i < len; i++) { const t = i / len, k = 0.65 * (1 - t) + 0.05; l += ((Math.random() * 2 - 1) - l) * k; d[i] = l * Math.pow(1 - t, 3); } }
+  ear.fftSize = 512; room.buffer = ir; wet.gain.value = 0.8; out.gain.value = 0; press.threshold.value = -14; press.ratio.value = 5; out.connect(press); out.connect(room); room.connect(wet); wet.connect(press); press.connect(ear); ear.connect(ac.destination);
   const STEPS = [1, 9 / 8, 5 / 4, 45 / 32, 3 / 2, 5 / 3, 15 / 8, 2], KIND = ["where", "what", "does", "who"], count = {}, NOTE = {};
-  DATA.words.forEach(([w, , k]) => { const n = count[k] = (count[k] || 0) + 1; NOTE[w] = 110 * Math.pow(2, Math.max(0, KIND.indexOf(k))) * STEPS[n - 1]; }); NOTE[DATA.small] = 55;
-  const tones = new Map(); let last = 0;
-  function bell(f, vol, at, pan, long) { const t = Math.max(now(), at || 0), o = ac.createOscillator(), m = ac.createOscillator(), mg = ac.createGain(), g = ac.createGain(), p = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain(); if (p.pan) p.pan.value = pan || 0; o.frequency.value = f; m.frequency.value = f * 2.756; mg.gain.setValueAtTime(f * 1.1, t); mg.gain.exponentialRampToValueAtTime(f * 0.01, t + 0.7); m.connect(mg); mg.connect(o.frequency); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + (long || 2.6)); o.connect(g); g.connect(p); p.connect(out); o.start(t); m.start(t); o.stop(t + (long || 2.6) + 0.1); m.stop(t + (long || 2.6) + 0.1); }
-  function choke(f, vol, at, pan) { const t = Math.max(now(), at || 0), o = ac.createOscillator(), g = ac.createGain(), l = ac.createBiquadFilter(); o.type = "sawtooth"; o.frequency.setValueAtTime(f * 0.5, t); o.frequency.exponentialRampToValueAtTime(f * 0.4, t + 0.16); l.type = "lowpass"; l.frequency.value = 420; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17); o.connect(l); l.connect(g); g.connect(out); o.start(t); o.stop(t + 0.2); }
-  function hold(id, f, vol) { let x = tones.get(id); if (!x) { const g = ac.createGain(), l = ac.createBiquadFilter(); l.type = "lowpass"; l.frequency.value = 520; g.gain.value = 0; const os = [1, 1.0035, 2.001, 0.5].map((r, i) => { const o = ac.createOscillator(); o.type = i === 2 ? "sine" : "triangle"; o.frequency.value = f * r; o.connect(l); o.start(); return [o, r]; }); l.connect(g); g.connect(out); tones.set(id, x = { g, os }); } x.g.gain.setTargetAtTime(vol, now(), 0.5); x.os.forEach(([o, r]) => o.frequency.setTargetAtTime(f * r, now(), 1.2)); x.want = vol; }
-  function release(id) { const x = tones.get(id); if (!x) return; tones.delete(id); x.g.gain.setTargetAtTime(0, now(), 0.7); x.os.forEach(([o, r]) => { o.frequency.setTargetAtTime(o.frequency.value * 0.5, now(), 1.4); o.stop(now() + 5); }); }
-  return {
-    on(v) { if (v) ac.resume(); out.gain.setTargetAtTime(v ? 0.55 : 0, now(), 0.25); },
-    answer(e) { if (now() - last < 0.05) return; last = now(); const pan = /-b$|right$/.test(e.life) ? 0.45 : /-a$|left$/.test(e.life) ? -0.45 : 0; e.heard.split(" ").forEach((w, i) => { const t = now() + i * 0.085; if (e.held.includes(w)) bell(NOTE[w], 0.13, t, pan); else if (w === DATA.small) bell(55, 0.1, t, pan, 1.4); else choke(NOTE[w], 0.07, t, pan); }); },
-    line(words) { words.forEach((w, i) => bell(NOTE[w] || 220, 0.2, now() + i * 0.42, 0, 5)); },
-    cover() { for (let i = 0; i < 12; i++) choke(90 + 40 * (i % 5), 0.06, now() + i * 0.07); },
-    sign() { [110, 165, 220, 275, 330, 440].forEach((f, i) => bell(f, 0.12, now() + i * 0.12, 0, 7)); },
-    living(list) { const ids = new Set(list.map(l => l.id)); for (const id of [...tones.keys()]) if (!ids.has(id)) release(id); list.forEach(l => hold(l.id, l.f, l.v)); }
-  };
+  DATA.words.forEach(([w, , k]) => { const n = count[k] = (count[k] || 0) + 1; NOTE[w] = 165 * Math.pow(2, Math.max(0, KIND.indexOf(k)) * 0.75) * STEPS[n - 1]; }); NOTE[DATA.small] = 110;
+  const tones = new Map(); let last = 0, want = false, gone = false;
+  function bell(f, vol, at, pan, long) { const t = Math.max(now(), at || 0), L = long || 2.4, o = ac.createOscillator(), m = ac.createOscillator(), mg = ac.createGain(), g = ac.createGain(), p = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain(); if (p.pan) p.pan.value = pan || 0; o.frequency.value = f; m.frequency.value = f * 2.756; mg.gain.setValueAtTime(f * 0.9, t); mg.gain.exponentialRampToValueAtTime(f * 0.01, t + 0.6); m.connect(mg); mg.connect(o.frequency); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + L); o.connect(g); g.connect(p); p.connect(out); o.start(t); m.start(t); o.stop(t + L + 0.1); m.stop(t + L + 0.1); }
+  function choke(f, vol, at) { const t = Math.max(now(), at || 0), o = ac.createOscillator(), g = ac.createGain(), l = ac.createBiquadFilter(); o.type = "sawtooth"; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.7, t + 0.16); l.type = "lowpass"; l.frequency.value = 900; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17); o.connect(l); l.connect(g); g.connect(out); o.start(t); o.stop(t + 0.2); }
+  function hold(id, f, vol, cut) { let x = tones.get(id); if (!x) { const g = ac.createGain(), l = ac.createBiquadFilter(); l.type = "lowpass"; l.frequency.value = cut || 900; g.gain.value = 0; const os = [1, 1.0035, 2.001, 3.002].map((r, i) => { const o = ac.createOscillator(), h = ac.createGain(); o.type = i < 2 ? "triangle" : "sine"; h.gain.value = [1, 1, 0.5, 0.3][i]; o.frequency.value = f * r; o.connect(h); h.connect(l); o.start(); return [o, r]; }); l.connect(g); g.connect(out); tones.set(id, x = { g, l, os }); } x.g.gain.setTargetAtTime(vol, now(), 0.5); if (cut) x.l.frequency.setTargetAtTime(cut, now(), 0.8); x.os.forEach(([o, r]) => o.frequency.setTargetAtTime(f * r, now(), 1.2)); }
+  function release(id) { const x = tones.get(id); if (!x) return; tones.delete(id); x.g.gain.setTargetAtTime(0, now(), 0.7); x.os.forEach(([o]) => { o.frequency.setTargetAtTime(Math.max(20, o.frequency.value * 0.5), now(), 1.4); o.stop(now() + 5); }); }
+  const tell = () => { if (changed) changed(); }; ac.onstatechange = tell;
+  /* everything a phone needs, in the order it needs it, inside the tap that asked */
+  function start() { try { const p = track.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* the sound may still play */ } if (ac.state !== "running") { const r = ac.resume(); if (r && r.then) r.then(tell, tell); } }
+  const loop = { hello() { [220, 330, 440, 660].forEach((f, i) => bell(f, 0.3, now() + i * 0.09, 0, 3)); } };
+  document.addEventListener("visibilitychange", () => { gone = document.hidden; if (!want) return; if (gone) { track.pause(); if (ac.suspend) ac.suspend(); } else start(); });
+  return Object.assign(loop, {
+    on(v) { want = v; if (v) { start(); out.gain.setTargetAtTime(1.15, now(), 0.03); loop.hello(); } else { out.gain.setTargetAtTime(0, now(), 0.12); track.pause(); } tell(); },
+    nudge() { if (want && ac.state !== "running") start(); },
+    state() { return !want ? "off" : ac.state === "running" ? "on" : "held"; },
+    level() { ear.getFloatTimeDomainData(wave); let s = 0; for (const v of wave) s += v * v; return Math.sqrt(s / wave.length); },
+    answer(e, soft) { if (ac.state !== "running" || now() - last < 0.05) return; last = now(); const pan = /-b$|right$/.test(e.life) ? 0.45 : /-a$|left$/.test(e.life) ? -0.45 : 0, v = soft || 1; e.heard.split(" ").forEach((w, i) => { const t = now() + i * 0.085; if (e.held.includes(w)) bell(NOTE[w], 0.24 * v, t, pan); else if (w === DATA.small) bell(110, 0.2 * v, t, pan, 1.4); else choke(NOTE[w], 0.12 * v, t); }); },
+    line(words) { words.forEach((w, i) => bell(NOTE[w] || 220, 0.34, now() + i * 0.42, 0, 5)); },
+    cover() { for (let i = 0; i < 12; i++) choke(130 + 60 * (i % 5), 0.12, now() + i * 0.07); },
+    sign() { [165, 220, 330, 440, 550, 660].forEach((f, i) => bell(f, 0.2, now() + i * 0.12, 0, 7)); },
+    beat(n) { bell(n ? 147 : 110, 0.3, now(), 0, 1.1); },
+    ring(i) { bell(220 * STEPS[i % 8] * (i > 7 ? 2 : 1), 0.32, now(), Math.sin(i * 2) * 0.5, 3); },
+    touch(h) { bell(220 * STEPS[Math.max(0, Math.min(7, Math.floor(h * 8)))] * 2, 0.16, now(), 0, 1.6); },
+    living(list, share) { if (ac.state !== "running") return; const ids = new Set(["low", "high", ...list.map(l => l.id)]); for (const id of [...tones.keys()]) if (!ids.has(id)) release(id); const br = 1 + 0.25 * Math.sin(now() * 0.8); hold("low", 110, 0.05 * br, 260 + 900 * share); hold("high", 165, 0.03 * (2 - br), 260 + 1500 * share); list.forEach(l => hold(l.id, l.f, l.v)); }
+  });
 }
 module.exports = { makeSound };
 return module.exports; })();
@@ -613,7 +646,8 @@ function fit() { W = stage.clientWidth; H = stage.clientHeight; phone = W / H < 
 addEventListener("resize", fit);
 
 // ---------------------------------------------------------------------------------------- the film
-let at = 0, clock = 0, playing = true, now = FRAMES.length - 1, flood = 1, scene = null, sound = null, loud = false, view = "you", text = 0, wantText = 0, drag = { az: 0, el: 0, vaz: 0, zoom: 1, wantZoom: 1 }, beat = "", answered = -1, picked = null, mapPick = null;
+let calm = still, beatAt = 0, wave = -99, waved = -1, finger = { p: [0, 0, 0], a: 0 }, life = 0;
+let at = 0, clock = 0, playing = !still, now = FRAMES.length - 1, flood = 1, scene = null, sound = null, loud = false, view = "you", text = 0, wantText = 0, drag = { az: 0, el: 0, vaz: 0, zoom: 1, wantZoom: 1 }, beat = "", answered = -1, picked = null, mapPick = null;
 const eased = { look: [0, 0.02, 0], far: 9.4, az: 0.3, el: 0.06, first: true };
 function open(i, keep) {
   at = Math.max(0, Math.min(FILM.length - 1, i)); if (!keep) clock = 0; const s = FILM[at], other = scene && scene.world !== s.world; scene = s; beat = ""; answered = -1; drag.wantZoom = 1; picked = null; mapPick = null; sheet();
@@ -625,13 +659,13 @@ function speak(u) { let t = ""; for (const [k, x] of scene.say) if (u >= k) t = 
 /* how much of the record has happened by this moment: that share of the particles is awake */
 function grown(w, t) { if (!w.steps) { const b = w.out.map(q => [q.born, q.w + 0.35]).sort((x, y) => x[0] - y[0]); let a = 0; w.total = b.reduce((x, y) => x + y[1], 0); w.steps = b.map(([k, v]) => [k, a += v]); } let lo = 0, hi = w.steps.length; while (lo < hi) { const m = (lo + hi) >> 1; if (w.steps[m][0] <= t) lo = m + 1; else hi = m; } return lo ? Math.min(1, (0.05 + 1.25 * w.steps[lo - 1][1] / w.total) * (w === MODEL ? 1 : 0.55)) : 0; }
 /* the last answer up to this moment, word by word: lit if it was read right, crossed if it was not */
-function live() { if (!scene.live) return; let i = Math.floor(now + 0.02); while (i >= 0 && FRAMES[i].k !== "answer") i--; const lo = Math.ceil(scene.now[0]); if (i < lo || i === answered) return; answered = i; const f = FRAMES[i]; $("live").replaceChildren(el("b", "", f.life), ...f.heard.split(" ").map((w, k) => { const e = el("span", f.held.includes(w) ? "held" : w === DATA.small ? "" : "broke", w); e.style.animationDelay = k * 0.085 + "s"; e.style.setProperty("--c", css(hue(f))); return e; })); if (loud && sound) sound.answer(f); }
+function live() { if (!scene.live) return; let i = Math.floor(now + 0.02); while (i >= 0 && FRAMES[i].k !== "answer") i--; const lo = Math.ceil(scene.now[0]); if (i < lo || i === answered) return; answered = i; const f = FRAMES[i]; $("live").replaceChildren(el("b", "", f.life), ...f.heard.split(" ").map((w, k) => { const e = el("span", f.held.includes(w) ? "held" : w === DATA.small ? "" : "broke", w); e.style.animationDelay = k * 0.085 + "s"; e.style.setProperty("--c", css(hue(f))); return e; })); if (sound) sound.answer(f); }
 const hue = f => (f.at === "six-left" ? LEFT : f.at === "six-right" ? RIGHT : f.at === "six" ? HUE[5] : HUE[f.gen - 1]), css = c => "rgb(" + c.map(v => Math.round(255 * Math.pow(Math.min(1, v * 0.86 + 0.12), 1 / 2.2))).join() + ")";
 /* the lives that are awake at this moment, each one a lamp; one that has just ended flares and goes dark */
 function lamps() {
-  if (scene.name === "Bare ground") { const b = Math.pow(Math.max(0, Math.sin(clock * 5.2)), 6) * Math.max(0, Math.sin(clock * 0.9)); return [{ id: "voice", p: [0, world.BASE - 0.05, 0], c: [0.42, 0.3, 1], a: 0.25 + 1.3 * b }]; }
-  if (scene.world !== "tower" || scene.hero || scene.end) return [];
-  const out = [];
+  if (scene.name === "Bare ground") { const b = Math.pow(Math.max(0, Math.sin(life * 5.2)), 6) * Math.max(0.15, Math.sin(life * 0.9)); return [{ id: "voice", p: [0, world.BASE - 0.05, 0], c: [0.42, 0.3, 1], a: 0.25 + 1.3 * b }]; }
+  const out = finger.a > 0.02 ? [{ id: "finger", p: finger.p, c: [1, 0.92, 0.8], a: finger.a * 0.8 }] : [];
+  if (scene.world !== "tower" || scene.hero || scene.end) return out;
   for (const l of LIVES) { const [a, b] = SPAN[l]; if (now < a - 0.4 || now > b + 6) continue; const L = MODEL.lights.filter(x => x.life === l); let i = 0; while (i < L.length - 1 && L[i + 1].f <= now) i++; const p = L[i], q = L[Math.min(L.length - 1, i + 1)], t = q.f > p.f ? smooth((now - (q.f - 0.7)) / 0.7) : 1, gone = now - b; out.push({ id: l, f: 0, p: p.p.map((v, k) => v + (q.p[k] - v) * t), c: p.c, a: gone < 0 ? Math.min(1, (now - a + 0.4) * 1.5) : (1 + 2.2 * Math.exp(-gone * 5)) * Math.exp(-gone * 1.1) }); }
   return out.sort((x, y) => y.a - x.a).slice(0, 4);
 }
@@ -685,27 +719,35 @@ $("close").onclick = () => { picked = null; mapPick = null; sheet(); };
 
 // ---------------------------------------------------------------------------------------- controls
 function button() { $("play").setAttribute("aria-label", playing ? "Pause" : "Play"); $("play").classList.toggle("paused", !playing); }
-$("play").onclick = () => { if (view === "it") receive(false); if (!playing && scene.end) open(1); playing = !playing; picked = null; mapPick = null; sheet(); button(); };
-const step = d => { if (view === "it") receive(false); open(at + d); if (!still) playing = true; else settle(); button(); };
-$("next").onclick = () => step(1); $("back").onclick = () => step(clock > 2.5 && !still ? 0 : -1); $("begin").onclick = () => step(1);
-$("sound").onclick = () => { if (!sound) sound = makeSound(DATA); if (!sound) return; loud = !loud; sound.on(loud); $("sound").setAttribute("aria-pressed", String(loud)); $("sound").setAttribute("aria-label", loud ? "Sound on" : "Sound off"); };
+$("play").onclick = () => { calm = false; if (view === "it") receive(false); if (!playing && scene.end) open(1); playing = !playing; picked = null; mapPick = null; sheet(); button(); };
+const step = d => { if (view === "it") receive(false); open(at + d); if (!calm) playing = true; else settle(); button(); };
+$("next").onclick = () => step(1); $("back").onclick = () => step(clock > 2.5 && !calm ? 0 : -1); $("begin").onclick = () => { calm = false; step(1); };
+const HELD = "Your phone is holding the sound back. Tap the speaker once more.", PLAYS = "Sound is playing. If you hear nothing, turn the volume up and take the phone off silent.";
+let noteAt = 0; function note(t) { const n = $("note"); n.textContent = t; n.hidden = !t; clearTimeout(noteAt); if (t && t !== HELD) noteAt = setTimeout(() => { n.hidden = true; }, 7000); }
+function heard() { const st = sound ? sound.state() : "off", b = $("sound"); loud = st !== "off"; b.dataset.state = st; b.setAttribute("aria-pressed", String(st === "on")); b.setAttribute("aria-label", st === "on" ? "Sound is on. Turn it off" : st === "held" ? HELD : "Turn the sound on"); if (st === "held") note(HELD); else if (st === "on" && $("note").textContent !== PLAYS) note(PLAYS); else if (st === "off") note(""); }
+$("sound").onclick = () => { if (!sound) sound = makeSound(DATA, heard); if (!sound) { note("This browser can't make sound."); return; } if (sound.state() === "held") sound.on(true); else { $("note").textContent = ""; sound.on(sound.state() === "off"); } setTimeout(heard, 400); };
+addEventListener("pointerdown", () => { if (sound) sound.nudge(); }, true);
 document.querySelectorAll("[data-view]").forEach(b => { b.onclick = () => receive(b.dataset.view === "it"); });
-FILM.forEach((s, i) => { const b = el("button"); b.setAttribute("aria-label", s.name); b.append(el("i")); b.onclick = () => { if (view === "it") receive(false); open(i); if (still) settle(); else playing = true; button(); }; $("bars").append(b); });
-let hold = null; function touch() { canvas.onpointerdown = e => { hold = [e.clientX, e.clientY, 0]; }; canvas.ondblclick = () => { drag.wantZoom = drag.wantZoom === 1 ? 0.5 : 1; }; } addEventListener("pointermove", e => { if (!hold) return; const dx = e.clientX - hold[0], dy = e.clientY - hold[1]; hold = [e.clientX, e.clientY, hold[2] + Math.abs(dx)]; drag.az -= dx * 0.006; drag.vaz = -dx * 0.006; if (e.pointerType === "mouse") drag.el = Math.max(-0.7, Math.min(0.9, drag.el + dy * 0.004)); }); addEventListener("pointerup", () => { hold = null; }); addEventListener("pointercancel", () => { hold = null; });
+FILM.forEach((s, i) => { const b = el("button"); b.setAttribute("aria-label", s.name); b.append(el("i")); b.onclick = () => { if (view === "it") receive(false); open(i); if (calm) settle(); else playing = true; button(); }; $("bars").append(b); });
+/* where a finger is in the space: on the sheet through the middle of what is being looked at */
+function poke(e) { const b = stage.getBoundingClientRect(), C = view3(), n = [(e.clientX - b.left) / W * 2 - 1, 1 - (e.clientY - b.top) / H * 2], m = C.inv, q = [0, 1, 2, 3].map(r => m[r] * n[0] + m[4 + r] * n[1] + m[8 + r] + m[12 + r]), d = [0, 1, 2].map(k => q[k] / q[3] - C.eye[k]), l = -(d[0] * C.back[0] + d[1] * C.back[1] + d[2] * C.back[2]), f = eased.far * drag.zoom * (phone ? 1 : 0.84 - 0.2 * flat3); finger = { p: d.map((v, k) => C.eye[k] + v / l * f), a: 1, down: true }; }
+let hold = null; function touch() { canvas.onpointerdown = e => { hold = [e.clientX, e.clientY, 0]; poke(e); if (sound) sound.touch(1 - e.clientY / H); }; canvas.ondblclick = () => { drag.wantZoom = drag.wantZoom === 1 ? 0.5 : 1; }; } addEventListener("pointermove", e => { if (!hold) return; poke(e); const dx = e.clientX - hold[0], dy = e.clientY - hold[1]; hold = [e.clientX, e.clientY, hold[2] + Math.abs(dx)]; drag.az -= dx * 0.006; drag.vaz = -dx * 0.006; if (e.pointerType === "mouse") drag.el = Math.max(-0.7, Math.min(0.9, drag.el + dy * 0.004)); }); for (const k of ["pointerup", "pointercancel"]) addEventListener(k, () => { hold = null; finger.down = false; });
 addEventListener("keydown", e => { if (e.target.closest && e.target.closest("input,pre,details,button,a") && e.key === " ") return; if (scrollY > H * 0.5) return; if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1); else if (e.key === " ") { e.preventDefault(); $("play").click(); } });
 
 // ---------------------------------------------------------------------------------------- one frame
 let flat3 = 0;
-function view3() { const f = eased.far * drag.zoom * (phone ? 1 : 0.84 - 0.2 * flat3); return camera(eased.look, f, eased.az + drag.az, Math.max(-1.3, Math.min(1.45, eased.el + drag.el)), 0.6, W / H, scene.hero ? [phone ? 0 : 0.3, phone ? -0.1 : 0] : scene.end ? [phone ? 0 : 0.28, phone ? 0.12 : 0] : [phone ? 0 : 0.26, phone ? 0.18 : 0]); }
+function view3() { const q = calm || view === "it" ? 0 : 1; const f = eased.far * (1 + q * 0.012 * Math.sin(life * 0.55)) * drag.zoom * (phone ? 1 : 0.84 - 0.2 * flat3); return camera(eased.look, f, eased.az + drag.az + q * 0.05 * Math.sin(life * 0.37), Math.max(-1.3, Math.min(1.45, eased.el + drag.el + q * 0.025 * Math.sin(life * 0.29))), 0.6, W / H, scene.hero ? [phone ? 0 : 0.3, phone ? -0.1 : 0] : scene.end ? [phone ? 0 : 0.28, phone ? 0.12 : 0] : [phone ? 0 : 0.26, phone ? 0.18 : 0]); }
 let before = 0, slow = 0, frames = 0, spent = 0, shown = true; new IntersectionObserver(e => { shown = e[0].isIntersecting; }).observe(stage);
 const SIGN = FRAMES.findIndex(f => f.k === "settle" && f.both); let signed = false;
 function advance(dt) {
+  life += dt; beatAt = (beatAt + dt * (calm ? 0.4 : 0.8)) % 1; finger.a = finger.down ? 1 : finger.a * Math.pow(0.12, dt); if (finger.a < 0.01) finger.a = 0;
+  if (scene.hero || scene.end) { wave = scene.world === "tower" ? (life * 19) % (FRAMES.length + 40) - 14 : -99; const i = Math.floor(wave); if (i !== waved) { waved = i; if (sound && i >= 0 && i < FRAMES.length && FRAMES[i].k === "answer") sound.answer(FRAMES[i], 0.6); } } else wave = -99;
   if (playing && view === "you") clock += dt; const s = scene, u = Math.min(1, clock / s.secs);
-  if (s.words) { const k = u < s.beats[0][0] ? u / s.beats[0][0] : 1; now = s.now[0] + (s.hold - s.now[0]) * k; let b = ""; for (const [t, x] of s.beats) if (u >= t) b = x; if (b !== beat && view === "you") { beat = b; if (engine && b) { if (b === "gone") wantText = 0; else { write(b, view3()); wantText = b === "line" ? 0.62 : 0.72; } } if (loud && sound) { if (b === "line") sound.line(LINE); if (b === "cover") sound.cover(); } } }
+  if (s.words) { const k = u < s.beats[0][0] ? u / s.beats[0][0] : 1; now = s.now[0] + (s.hold - s.now[0]) * k; let b = ""; for (const [t, x] of s.beats) if (u >= t) b = x; if (b !== beat && view === "you") { beat = b; if (engine && b) { if (b === "gone") wantText = 0; else { write(b, view3()); wantText = b === "line" ? 0.62 : 0.72; } } if (sound) { if (b === "line") sound.line(LINE); if (b === "cover") sound.cover(); } } }
   else now = s.now[0] + (s.now[1] - s.now[0]) * u;
   if (u >= 1 && playing) { if (at < FILM.length - 1) open(at + 1); }
-  if (s.now[1] > SIGN && now >= SIGN && !signed && s.secs < 1e8 && !s.hero) { signed = true; if (loud && sound) sound.sign(); } if (now < SIGN) signed = false;
-  const c = s.cam(s.end ? clock / 1e9 : u), k = eased.first || still ? 1 : 1 - Math.exp(-dt * 1.7); eased.first = false; if (view === "you") { for (let i = 0; i < 3; i++) eased.look[i] += (c.look[i] - eased.look[i]) * k; eased.far += (c.far - eased.far) * k; let da = c.az - eased.az; da -= Math.round(da / (2 * Math.PI)) * 2 * Math.PI; eased.az += da * k; eased.el += (c.el - eased.el) * k; }
+  if (s.now[1] > SIGN && now >= SIGN && !signed && s.secs < 1e8 && !s.hero) { signed = true; if (sound) sound.sign(); } if (now < SIGN) signed = false;
+  const c = s.cam(s.end ? clock / 1e9 : u), k = eased.first || calm ? 1 : 1 - Math.exp(-dt * 1.7); eased.first = false; if (view === "you") { for (let i = 0; i < 3; i++) eased.look[i] += (c.look[i] - eased.look[i]) * k; eased.far += (c.far - eased.far) * k; let da = c.az - eased.az; da -= Math.round(da / (2 * Math.PI)) * 2 * Math.PI; eased.az += da * k; eased.el += (c.el - eased.el) * k; }
   if (!hold && view === "you") { drag.az += drag.vaz; drag.vaz *= Math.pow(0.05, dt); if (playing && !s.end) { drag.az *= Math.pow(0.6, dt); drag.el *= Math.pow(0.6, dt); } } drag.zoom += (drag.wantZoom - drag.zoom) * (1 - Math.exp(-dt * 4));
   flat3 += ((s.world === "tower" ? 0 : 1) - flat3) * k;
   text += (wantText - text) * (1 - Math.exp(-dt * (wantText > text ? (view === "it" ? 9 : 2.8) : 6))); if (wantText === 0 && text < 0.01) text = 0; speak(u); live();
@@ -713,21 +755,28 @@ function advance(dt) {
 }
 function paint(dt, t, steps) {
   const share = view === "it" ? 1 : grown(WORLDS[scene.world], now), L = lamps(), C = view3(), lit = view === "it" ? 0 : 1, wide = scene.hero || scene.end || scene.world !== "tower";
-  for (let i = 0; i < (steps || 1); i++) { engine.step({ now, dt, text, flood, share }); flood *= 0.82; if (flood < 0.01) flood = 0; }
+  for (let i = 0; i < (steps || 1); i++) { engine.step({ now, dt, text, flood, share, beat: beatAt, wave, touch: view === "it" ? null : [...finger.p, finger.a * 1.4] }); flood *= 0.82; if (flood < 0.01) flood = 0; }
   engine.draw({ ...C, time: t, focus: Math.hypot(C.eye[0] - eased.look[0], C.eye[1] - eased.look[1], C.eye[2] - eased.look[2]) - (wide ? 0 : 0.35), lamps: L.map(l => ({ ...l, a: l.a * lit * (beat && scene.words ? 0.25 : 1) })), text, blur: wide ? 6 : 16, gain: (wide ? 0.42 : 0.3) * (engine.kind === "WebGPU" ? 1.35 : 1), dot: wide ? 2.1 : 1.75, linger: steps ? 0 : Math.pow(0.55, dt * 60), dim: view === "it" ? Math.max(0, 1 - text * 1.2) : beat && scene.words ? 0.45 : 1, fog: view === "it" ? Math.max(0, 1 - text * 1.1) : beat && scene.words ? 0.4 : 1, ink: view === "it" ? [0.62, 0.66, 0.74] : [1, 0.86, 0.62], ink2: [0.16, 0.4, 1] });
-  if (loud && sound) sound.living(L.filter(l => l.a > 0.4 && SPAN[l.id] && now <= SPAN[l.id][1]).map(l => ({ id: l.id, f: /left$/.test(l.id) ? 81.6 : /right$/.test(l.id) ? 82.9 : 55 * [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3][Math.max(0, FRAMES[SPAN[l.id][0]].gen - 1)] * (/-b$/.test(l.id) ? 1.5 : 1), v: 0.05 })));
+  if (sound && sound.state() === "on") { sound.living(L.filter(l => l.a > 0.4 && SPAN[l.id] && now <= SPAN[l.id][1]).map(l => ({ id: l.id, f: /left$/.test(l.id) ? 163 : /right$/.test(l.id) ? 166.5 : 110 * [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2][Math.max(0, Math.min(5, (FRAMES[SPAN[l.id][0]].gen || 1) - 1))] * (/-b$/.test(l.id) ? 1.5 : 1), v: 0.07 })), scene.world === "tower" ? grown(MODEL, now) : 0.2); extra(); meter(); }
   label(C);
 }
-/* if the chip can't keep up, use fewer particles and pixels until it can; if that changes nothing, the screen itself is
-   the limit (a phone saving power draws at half speed), so everything is put back */
-let tried = null, capped = false;
-function pace(dt) { frames++; spent += dt; if (spent < 1.5) return; const ms = 1000 * spent / frames; frames = 0; spent = 0; window.__pace = { ms: +ms.toFixed(1), count: engine.count, scale: +scale.toFixed(2), kind: engine.kind, w: canvas.width, h: canvas.height }; if (tried && ms > tried.ms * 0.9) { scale = tried.scale; engine.count = tried.count; fit(); tried = null; capped = true; return; } tried = null;
-  if (ms > 24 && !capped && slow++ >= 1) { tried = { ms, scale, count: engine.count }; if (scale > 0.62) { scale *= 0.85; fit(); } engine.count = engine.count * 0.7; slow = 0; } else if (ms < 20) slow = 0; }
+/* the scenes with no answers in the tower still sound: the voice under bare ground, the six lone lives, the rings */
+let struck = ""; function extra() { let k = ""; if (scene.name === "Bare ground") k = "b" + Math.floor((life * 5.2 / Math.PI + 0.5) / 2); else if (scene.world === "bare") { const n = Math.floor(now); k = n >= 0 && n < 6 ? "l" + n + "." + Math.floor((now - n) * 6) : ""; } else if (scene.world === "city") k = "r" + Math.floor(clock * 1.6); if (k === struck || !k) return; struck = k; if (k[0] === "b") sound.beat(Number(k.slice(1)) % 2); if (k[0] === "r") { const i = Number(k.slice(1)); if (i % 22 < 18) sound.ring(i % 22); } if (k[0] === "l") { const [n, i] = k.slice(1).split(".").map(Number), e = DATA.bare.filter(x => x.n === n + 1)[i]; if (e) sound.answer({ life: e.life, held: e.held, heard: [...e.held, ...e.broke].slice(0, 3).join(" ") }, 0.8); } }
+function meter() { const v = Math.min(1, sound.level() * 5); [...$("sound").querySelectorAll(".m")].forEach((m, i) => { m.style.transform = "scaleY(" + Math.max(0.12, Math.min(1, v * [0.8, 1.25, 1][i] * (0.75 + 0.25 * Math.sin(life * [9, 13, 11][i])))).toFixed(2) + ")"; }); }
+/* If the chip can't keep up, use fewer particles and pixels, step by step, until it can. A phone saving power, or one
+   that hasn't been touched yet, draws 30 times a second whatever it is given, so a steady 30 is left alone. */
+let level = 0; function pace(dt) {
+  frames++; spent += dt; if (spent < 1.2) return; const ms = 1000 * spent / frames, thirty = ms > 31.5 && ms < 35; frames = 0; spent = 0; rate = Math.round(1000 / ms); $("rate").textContent = rate + " pictures a second, " + Math.round(engine.count / 1000) + " thousand particles, " + engine.kind;
+  if (thirty && wasThirty) { if (level === 1 && !given) { given = true; level = 0; scale = 1; engine.count = engine.max; fit(); } if (given) return; } wasThirty = thirty;
+  if (ms > 22 && level < 5) { if (slow++ >= 1) { level++; slow = 0; scale = Math.max(0.55, scale * 0.86); fit(); engine.count = engine.count * 0.68; } } else slow = 0;
+}
+let rate = 0, wasThirty = false, given = false;
 function frame(ms) {
   requestAnimationFrame(frame); const raw = (ms - before) / 1000; before = ms; if (engine && engine.dead) { noGPU = true; const c = canvas.cloneNode(false); canvas.replaceWith(c); canvas = c; wake(); return; } if (!shown || document.hidden || !W) return; const dt = Math.min(1 / 24, Math.max(1 / 144, raw)); advance(dt); if (engine) { paint(dt, ms / 1000); if (raw < 0.25) pace(raw); }
 }
-/* for readers who asked for less motion: every scene is a finished still, and nothing moves until they press something */
-function settle() { clock = scene.secs < 1e8 ? scene.secs * (scene.words ? 0.5 : 0.985) : 0; playing = false; eased.first = true; advance(0); text = wantText; if (engine) { for (let i = 0; i < 50; i++) engine.step({ now: -9, dt: 1 / 30, text: 0, flood: 0.3, share: 0 }); flood = 1; paint(1 / 30, 1, 150); } }
+/* for readers who asked for less motion: the camera keeps still and each scene opens at its end; the threads still flow,
+   slowly, and pressing play shows the film */
+function settle() { clock = scene.secs < 1e8 ? scene.secs * (scene.words ? 0.5 : 0.985) : 0; playing = false; eased.first = true; flood = 1; }
 
 // ---------------------------------------------------------------------------------------- the page under it
 const score = (rows, l) => rows.filter(r => r.life === l).reduce((a, r) => a + (Array.isArray(r.right) ? r.right.length : r.right), 0), keptA = DATA.kept.filter(e => e.k === "answer");
@@ -737,7 +786,7 @@ const story = DATA.stories.find(s => s.decision === "hold"), again = DATA.storie
 $("tess").textContent = story.text.trim(); $("tess2").textContent = again.text.trim(); $("signed").textContent = DATA.split.find(e => e.k === "settle" && e.both).words; $("sixpage").textContent = DATA.split.find(e => e.k === "wake").received.your_memory;
 
 open(0); button();
-wake().then(() => { fit(); if (still) { settle(); return; } if (engine) for (let i = 0; i < 90; i++) engine.step({ now, dt: 1 / 30, text: 0, flood: i < 4 ? 0.8 : 0, share: 1 }); before = performance.now(); requestAnimationFrame(frame); });
+wake().then(() => { fit(); if (engine) for (let i = 0; i < 90; i++) engine.step({ now, dt: 1 / 30, text: 0, flood: i < 4 ? 0.8 : 0, share: 1 }); before = performance.now(); requestAnimationFrame(frame); });
 }</script>
 </body>
 </html>

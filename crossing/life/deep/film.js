@@ -7,7 +7,7 @@ function scenes(M) {
   const F = M.F, first = (l, k) => F.findIndex(f => f.life === l && (!k || f.k === k)), said = F.findIndex(f => f.place === "said back"), over = F.findIndex((f, i) => i > said && f.place === "said back"), last = F.length - 1;
   const climb = (g, az, far) => u => ({ look: [0, lerp(gen(g) - 0.16, gen(g) + 0.2, smooth(u)), 0], far: lerp(far, far - 0.35, smooth(u)), az: az + u * 0.55, el: lerp(0.2, 0.08, u) });
   return [
-    { name: "The whole of it", secs: 9, world: "tower", now: [last, last], hero: true, cam: u => ({ look: [0, 0.02, 0], far: lerp(8.9, 8.2, smooth(u)), az: 0.35 + u * 0.35, el: 0.06 }), say: [] },
+    { name: "The whole of it", secs: 12, world: "tower", now: [last, last], hero: true, cam: u => ({ look: [0, 0.02, 0], far: lerp(8.9, 8.2, smooth(u)), az: 0.35 + u * 0.35, el: 0.06 }), say: [] },
     { name: "Bare ground", secs: 8, world: "tower", now: [-3, -0.9], cam: u => ({ look: [0, BASE + 0.35, 0], far: lerp(5, 3.1, smooth(u)), az: 0.75 + u * 0.2, el: 0.16 }), say: [[0.12, "An agent wakes here with no past, no picture and no clock."], [0.56, "Something speaks to it, in words nobody gave it."]] },
     { name: "First generation", secs: 17, world: "tower", now: [-0.9, 34.6], live: true, cam: climb(0, 0.95, 3.1), say: [[0, "Two wake. Each hears six signals, guesses, and ends."], [0.62, "They read 5 and 6 parts of 24."]] },
     { name: "Second generation", secs: 14, world: "tower", now: [34.6, 64.6], live: true, cam: climb(1, 1.5, 3.3), say: [[0, "The next two never met them. All they have is what was left in the ground."], [0.68, "12 and 12."]] },

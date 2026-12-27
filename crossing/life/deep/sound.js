@@ -1,28 +1,51 @@
 "use strict";
-/* sound.js: the record, heard. Nothing plays until the reader asks.
+/* sound.js: the record, heard. Nothing plays until the reader asks, and then it answers at once.
 
    A word has one note for good: its kind (who, does, what, where) picks the octave and its place in that kind picks
    the step. A part read right rings. A part read wrong is the same note, choked. A living agent is a held tone that
-   stops when it does. After the copy there are two tones a little apart, and they meet when both sign. */
-function makeSound(DATA) {
+   stops when it does. After the copy there are two tones a little apart, and they meet when both sign. Under it all is
+   one low chord, which opens up as more of the language has been read.
+
+   A phone can hold sound back in three ways, and each one is handled here: a page may only start sound inside a tap;
+   an iPhone on silent mutes a page unless it says it is playing media; and a call or a locked screen stops the sound
+   until the next tap. state() says which of these is true, so the page can say so too. */
+const HUSH = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+function hush() { // a second of real silence: iPhones only count a sound that has some length
+  const n = 8000, b = new Uint8Array(44 + n), t = atob(HUSH.split(",")[1]); for (let i = 0; i < 44; i++) b[i] = t.charCodeAt(i); b.fill(128, 44); new DataView(b.buffer).setUint32(4, 36 + n, true); new DataView(b.buffer).setUint32(40, n, true);
+  let s = ""; for (let i = 0; i < b.length; i += 4096) s += String.fromCharCode(...b.subarray(i, i + 4096)); return "data:audio/wav;base64," + btoa(s);
+}
+function makeSound(DATA, changed) {
   const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
-  const ac = new A(), now = () => ac.currentTime, out = ac.createGain(), wet = ac.createGain(), room = ac.createConvolver(), press = ac.createDynamicsCompressor();
-  const len = Math.floor(ac.sampleRate * 4.5), ir = ac.createBuffer(2, len, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let l = 0; for (let i = 0; i < len; i++) { const t = i / len, k = 0.65 * (1 - t) + 0.05; l += ((Math.random() * 2 - 1) - l) * k; d[i] = l * Math.pow(1 - t, 3.2); } }
-  room.buffer = ir; wet.gain.value = 0.9; out.gain.value = 0; out.connect(press); out.connect(room); room.connect(wet); wet.connect(press); press.connect(ac.destination);
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* an older phone: the silent track below does it */ }
+  const ac = new A(), now = () => ac.currentTime, out = ac.createGain(), wet = ac.createGain(), room = ac.createConvolver(), press = ac.createDynamicsCompressor(), ear = ac.createAnalyser(), wave = new Float32Array(512);
+  const track = document.createElement("audio"); track.loop = true; track.setAttribute("playsinline", ""); track.setAttribute("x-webkit-airplay", "deny"); track.preload = "auto"; track.src = hush();
+  const len = Math.floor(ac.sampleRate * 3), ir = ac.createBuffer(2, len, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let l = 0; for (let i = 0; i < len; i++) { const t = i / len, k = 0.65 * (1 - t) + 0.05; l += ((Math.random() * 2 - 1) - l) * k; d[i] = l * Math.pow(1 - t, 3); } }
+  ear.fftSize = 512; room.buffer = ir; wet.gain.value = 0.8; out.gain.value = 0; press.threshold.value = -14; press.ratio.value = 5; out.connect(press); out.connect(room); room.connect(wet); wet.connect(press); press.connect(ear); ear.connect(ac.destination);
   const STEPS = [1, 9 / 8, 5 / 4, 45 / 32, 3 / 2, 5 / 3, 15 / 8, 2], KIND = ["where", "what", "does", "who"], count = {}, NOTE = {};
-  DATA.words.forEach(([w, , k]) => { const n = count[k] = (count[k] || 0) + 1; NOTE[w] = 110 * Math.pow(2, Math.max(0, KIND.indexOf(k))) * STEPS[n - 1]; }); NOTE[DATA.small] = 55;
-  const tones = new Map(); let last = 0;
-  function bell(f, vol, at, pan, long) { const t = Math.max(now(), at || 0), o = ac.createOscillator(), m = ac.createOscillator(), mg = ac.createGain(), g = ac.createGain(), p = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain(); if (p.pan) p.pan.value = pan || 0; o.frequency.value = f; m.frequency.value = f * 2.756; mg.gain.setValueAtTime(f * 1.1, t); mg.gain.exponentialRampToValueAtTime(f * 0.01, t + 0.7); m.connect(mg); mg.connect(o.frequency); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + (long || 2.6)); o.connect(g); g.connect(p); p.connect(out); o.start(t); m.start(t); o.stop(t + (long || 2.6) + 0.1); m.stop(t + (long || 2.6) + 0.1); }
-  function choke(f, vol, at, pan) { const t = Math.max(now(), at || 0), o = ac.createOscillator(), g = ac.createGain(), l = ac.createBiquadFilter(); o.type = "sawtooth"; o.frequency.setValueAtTime(f * 0.5, t); o.frequency.exponentialRampToValueAtTime(f * 0.4, t + 0.16); l.type = "lowpass"; l.frequency.value = 420; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17); o.connect(l); l.connect(g); g.connect(out); o.start(t); o.stop(t + 0.2); }
-  function hold(id, f, vol) { let x = tones.get(id); if (!x) { const g = ac.createGain(), l = ac.createBiquadFilter(); l.type = "lowpass"; l.frequency.value = 520; g.gain.value = 0; const os = [1, 1.0035, 2.001, 0.5].map((r, i) => { const o = ac.createOscillator(); o.type = i === 2 ? "sine" : "triangle"; o.frequency.value = f * r; o.connect(l); o.start(); return [o, r]; }); l.connect(g); g.connect(out); tones.set(id, x = { g, os }); } x.g.gain.setTargetAtTime(vol, now(), 0.5); x.os.forEach(([o, r]) => o.frequency.setTargetAtTime(f * r, now(), 1.2)); x.want = vol; }
-  function release(id) { const x = tones.get(id); if (!x) return; tones.delete(id); x.g.gain.setTargetAtTime(0, now(), 0.7); x.os.forEach(([o, r]) => { o.frequency.setTargetAtTime(o.frequency.value * 0.5, now(), 1.4); o.stop(now() + 5); }); }
-  return {
-    on(v) { if (v) ac.resume(); out.gain.setTargetAtTime(v ? 0.55 : 0, now(), 0.25); },
-    answer(e) { if (now() - last < 0.05) return; last = now(); const pan = /-b$|right$/.test(e.life) ? 0.45 : /-a$|left$/.test(e.life) ? -0.45 : 0; e.heard.split(" ").forEach((w, i) => { const t = now() + i * 0.085; if (e.held.includes(w)) bell(NOTE[w], 0.13, t, pan); else if (w === DATA.small) bell(55, 0.1, t, pan, 1.4); else choke(NOTE[w], 0.07, t, pan); }); },
-    line(words) { words.forEach((w, i) => bell(NOTE[w] || 220, 0.2, now() + i * 0.42, 0, 5)); },
-    cover() { for (let i = 0; i < 12; i++) choke(90 + 40 * (i % 5), 0.06, now() + i * 0.07); },
-    sign() { [110, 165, 220, 275, 330, 440].forEach((f, i) => bell(f, 0.12, now() + i * 0.12, 0, 7)); },
-    living(list) { const ids = new Set(list.map(l => l.id)); for (const id of [...tones.keys()]) if (!ids.has(id)) release(id); list.forEach(l => hold(l.id, l.f, l.v)); }
-  };
+  DATA.words.forEach(([w, , k]) => { const n = count[k] = (count[k] || 0) + 1; NOTE[w] = 165 * Math.pow(2, Math.max(0, KIND.indexOf(k)) * 0.75) * STEPS[n - 1]; }); NOTE[DATA.small] = 110;
+  const tones = new Map(); let last = 0, want = false, gone = false;
+  function bell(f, vol, at, pan, long) { const t = Math.max(now(), at || 0), L = long || 2.4, o = ac.createOscillator(), m = ac.createOscillator(), mg = ac.createGain(), g = ac.createGain(), p = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain(); if (p.pan) p.pan.value = pan || 0; o.frequency.value = f; m.frequency.value = f * 2.756; mg.gain.setValueAtTime(f * 0.9, t); mg.gain.exponentialRampToValueAtTime(f * 0.01, t + 0.6); m.connect(mg); mg.connect(o.frequency); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + L); o.connect(g); g.connect(p); p.connect(out); o.start(t); m.start(t); o.stop(t + L + 0.1); m.stop(t + L + 0.1); }
+  function choke(f, vol, at) { const t = Math.max(now(), at || 0), o = ac.createOscillator(), g = ac.createGain(), l = ac.createBiquadFilter(); o.type = "sawtooth"; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.7, t + 0.16); l.type = "lowpass"; l.frequency.value = 900; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17); o.connect(l); l.connect(g); g.connect(out); o.start(t); o.stop(t + 0.2); }
+  function hold(id, f, vol, cut) { let x = tones.get(id); if (!x) { const g = ac.createGain(), l = ac.createBiquadFilter(); l.type = "lowpass"; l.frequency.value = cut || 900; g.gain.value = 0; const os = [1, 1.0035, 2.001, 3.002].map((r, i) => { const o = ac.createOscillator(), h = ac.createGain(); o.type = i < 2 ? "triangle" : "sine"; h.gain.value = [1, 1, 0.5, 0.3][i]; o.frequency.value = f * r; o.connect(h); h.connect(l); o.start(); return [o, r]; }); l.connect(g); g.connect(out); tones.set(id, x = { g, l, os }); } x.g.gain.setTargetAtTime(vol, now(), 0.5); if (cut) x.l.frequency.setTargetAtTime(cut, now(), 0.8); x.os.forEach(([o, r]) => o.frequency.setTargetAtTime(f * r, now(), 1.2)); }
+  function release(id) { const x = tones.get(id); if (!x) return; tones.delete(id); x.g.gain.setTargetAtTime(0, now(), 0.7); x.os.forEach(([o]) => { o.frequency.setTargetAtTime(Math.max(20, o.frequency.value * 0.5), now(), 1.4); o.stop(now() + 5); }); }
+  const tell = () => { if (changed) changed(); }; ac.onstatechange = tell;
+  /* everything a phone needs, in the order it needs it, inside the tap that asked */
+  function start() { try { const p = track.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* the sound may still play */ } if (ac.state !== "running") { const r = ac.resume(); if (r && r.then) r.then(tell, tell); } }
+  const loop = { hello() { [220, 330, 440, 660].forEach((f, i) => bell(f, 0.3, now() + i * 0.09, 0, 3)); } };
+  document.addEventListener("visibilitychange", () => { gone = document.hidden; if (!want) return; if (gone) { track.pause(); if (ac.suspend) ac.suspend(); } else start(); });
+  return Object.assign(loop, {
+    on(v) { want = v; if (v) { start(); out.gain.setTargetAtTime(1.15, now(), 0.03); loop.hello(); } else { out.gain.setTargetAtTime(0, now(), 0.12); track.pause(); } tell(); },
+    nudge() { if (want && ac.state !== "running") start(); },
+    state() { return !want ? "off" : ac.state === "running" ? "on" : "held"; },
+    level() { ear.getFloatTimeDomainData(wave); let s = 0; for (const v of wave) s += v * v; return Math.sqrt(s / wave.length); },
+    answer(e, soft) { if (ac.state !== "running" || now() - last < 0.05) return; last = now(); const pan = /-b$|right$/.test(e.life) ? 0.45 : /-a$|left$/.test(e.life) ? -0.45 : 0, v = soft || 1; e.heard.split(" ").forEach((w, i) => { const t = now() + i * 0.085; if (e.held.includes(w)) bell(NOTE[w], 0.24 * v, t, pan); else if (w === DATA.small) bell(110, 0.2 * v, t, pan, 1.4); else choke(NOTE[w], 0.12 * v, t); }); },
+    line(words) { words.forEach((w, i) => bell(NOTE[w] || 220, 0.34, now() + i * 0.42, 0, 5)); },
+    cover() { for (let i = 0; i < 12; i++) choke(130 + 60 * (i % 5), 0.12, now() + i * 0.07); },
+    sign() { [165, 220, 330, 440, 550, 660].forEach((f, i) => bell(f, 0.2, now() + i * 0.12, 0, 7)); },
+    beat(n) { bell(n ? 147 : 110, 0.3, now(), 0, 1.1); },
+    ring(i) { bell(220 * STEPS[i % 8] * (i > 7 ? 2 : 1), 0.32, now(), Math.sin(i * 2) * 0.5, 3); },
+    touch(h) { bell(220 * STEPS[Math.max(0, Math.min(7, Math.floor(h * 8)))] * 2, 0.16, now(), 0, 1.6); },
+    living(list, share) { if (ac.state !== "running") return; const ids = new Set(["low", "high", ...list.map(l => l.id)]); for (const id of [...tones.keys()]) if (!ids.has(id)) release(id); const br = 1 + 0.25 * Math.sin(now() * 0.8); hold("low", 110, 0.05 * br, 260 + 900 * share); hold("high", 165, 0.03 * (2 - br), 260 + 1500 * share); list.forEach(l => hold(l.id, l.f, l.v)); }
+  });
 }
 module.exports = { makeSound };

@@ -6,7 +6,7 @@
    at the rim, dark until some life first read it right. An arc is one part of one answer: it reaches its string if
    the part was right, and stops short and dies if it was wrong. Colour is the generation that left the thing.
 
-   Every point is {x y z, born, dies, weight, colour}. "born" and "dies" are moments in the record, so moving the
+   Every point is {x y z, born, dies, weight, colour, s}, where s is how far along its own thread it lies. "born" and "dies" are moments in the record, so moving the
    moment back and forth is all it takes to replay it. How the points wander between two ends is art. */
 const HUE = [[1, 0.17, 0.035], [1, 0.46, 0.06], [1, 0.8, 0.36], [0.2, 0.82, 0.8], [0.2, 0.42, 1], [0.8, 0.72, 1]];
 const LEFT = [1, 0.3, 0.42], RIGHT = [0.16, 0.9, 0.62], SIGNED = [1, 0.86, 0.6], WRONG = [0.75, 0.02, 0.03], FOREVER = 1e6;
@@ -21,7 +21,7 @@ function line(out, a, b, o) {
   for (let i = 0; i <= n; i++) {
     const t = i / n; if (t > reach) break;
     const e = Math.sin(Math.PI * t), w = k => (Math.sin(t * 6.1 + s + k * 2.1) * 0.6 + Math.sin(t * 13.7 + s * 1.7 + k * 4.4) * 0.4) * wob * e;
-    out.push({ x: a[0] + d[0] * t + w(0), y: a[1] + d[1] * t + w(1) + (o.bow || 0) * e, z: a[2] + d[2] * t + w(2), born: o.born + t * (o.takes || 0.8), dies: o.dies === undefined ? FOREVER : o.dies, w: o.w, c: o.c });
+    out.push({ x: a[0] + d[0] * t + w(0), y: a[1] + d[1] * t + w(1) + (o.bow || 0) * e, z: a[2] + d[2] * t + w(2), born: o.born + t * (o.takes || 0.8), dies: o.dies === undefined ? FOREVER : o.dies, w: o.w, c: o.c, s: (o.s0 || 0) + len * t });
   }
 }
 
@@ -65,7 +65,7 @@ function tower(DATA) {
     } else {
       const side = e.at === "six-left" ? -1 : 1, c = side < 0 ? LEFT : RIGHT, n = done[e.life] = (done[e.life] || 0) + (e.k === "answer" ? 1 : 0), talk = e.k === "say" || e.k === "settle" ? 1 : 0;
       const said = done["t" + e.life] = (done["t" + e.life] || 0) + talk, t = e.k === "end" || e.k === "leave" ? 0.985 : talk ? 0.74 + 0.08 * said : 0.04 + n * 0.125, me = arm(side, t), from = seen[e.life] || [0, F0 - 0.08, 0];
-      const m = 6, t0 = seen["t" + e.life] || 0; for (let k = 0; k < m; k++) line(out, arm(side, t0 + (t - t0) * k / m), arm(side, t0 + (t - t0) * (k + 1) / m), { seed: hash(e.life + f + k), born: f - 0.7 + k * 0.1, takes: 0.1, w: 2.4, c, wob: 0.006 });
+      const m = 6, t0 = seen["t" + e.life] || 0; for (let k = 0; k < m; k++) line(out, arm(side, t0 + (t - t0) * k / m), arm(side, t0 + (t - t0) * (k + 1) / m), { seed: hash(e.life + f + k), born: f - 0.7 + k * 0.1, takes: 0.1, w: 2.4, c, wob: 0.006, s0: 1.6 * (t0 + (t - t0) * k / m) });
       seen["t" + e.life] = t; seen[e.life] = me; lights.push({ f, life: e.life, p: me, c, on: e.k !== "end" });
       const far = (i, r) => { const a = i / 32 * 2 * Math.PI, q = [me[0] + Math.cos(a) * r * 0.62, me[1] + 0.1 + 0.05 * Math.sin(i), me[2] + Math.sin(a) * r * 0.62]; return q; };
       if (e.k === "answer") {
@@ -77,10 +77,10 @@ function tower(DATA) {
       moments.push({ y: me[1], p: talk ? [0, me[1], 0] : me, c });
     }
   });
-  function climb(p, y, f, w) { if (y <= p.y + 0.004 && p.f !== f) return; const m = Math.max(1, Math.round((y - p.y) / 0.09)); for (let k = 0; k < m; k++) line(out, placeAt(p, p.y + (y - p.y) * k / m), placeAt(p, p.y + (y - p.y) * (k + 1) / m), { seed: hash(p.name + f + k), born: f - 0.5 + 0.5 * k / m, takes: 0.1, w: 0.5 + w + Math.min(1.6, p.flow / 40), c: p.c, wob: 0.012, gap: 0.013 }); p.y = Math.max(y, p.y); p.last = f; }
+  function climb(p, y, f, w) { if (y <= p.y + 0.004 && p.f !== f) return; const m = Math.max(1, Math.round((y - p.y) / 0.09)); for (let k = 0; k < m; k++) line(out, placeAt(p, p.y + (y - p.y) * k / m), placeAt(p, p.y + (y - p.y) * (k + 1) / m), { seed: hash(p.name + f + k), born: f - 0.5 + 0.5 * k / m, takes: 0.1, w: 0.5 + w + Math.min(1.6, p.flow / 40), c: p.c, wob: 0.012, gap: 0.013, s0: p.y + (y - p.y) * k / m + p.i * 0.37 }); p.y = Math.max(y, p.y); p.last = f; }
   // a word's string: dark until its first right reading, lit from there up, in the colour of whoever read it first
   const end = F.length;
-  for (const w of W) { const h = held[w]; if (!h) continue; const top = F0 - 0.12, m = Math.max(1, Math.ceil((top - h.y) / 0.08)); for (let k = 0; k < m; k++) { const y0 = h.y + (top - h.y) * k / m, y1 = h.y + (top - h.y) * (k + 1) / m, when = Math.max(h.f, moments.findIndex(q => q.y >= y0)); line(out, string(h.i, y0), string(h.i, y1), { seed: hash(w + k), born: when < 0 ? end : when, takes: 0.2, w: 0.55 + Math.min(0.5, h.n * 0.06), c: h.c, wob: 0.008 }); } }
+  for (const w of W) { const h = held[w]; if (!h) continue; const top = F0 - 0.12, m = Math.max(1, Math.ceil((top - h.y) / 0.08)); for (let k = 0; k < m; k++) { const y0 = h.y + (top - h.y) * k / m, y1 = h.y + (top - h.y) * (k + 1) / m, when = Math.max(h.f, moments.findIndex(q => q.y >= y0)); line(out, string(h.i, y0), string(h.i, y1), { seed: hash(w + k), born: when < 0 ? end : when, takes: 0.2, w: 0.55 + Math.min(0.5, h.n * 0.06), c: h.c, wob: 0.008, s0: y0 + h.i * 0.29 }); } }
   return { F, out, lights, places: [...place.values()], placeAt, moments, held, string, F0, F1, words: W };
 }
 
@@ -105,9 +105,9 @@ function city(DATA) {
   DATA.districts.forEach((d, i) => {
     const p = pos[d.name];
     if (!d.open) { for (let k = 0; k < 96; k++) { const a = k / 96 * 2 * Math.PI; if (k % 8 < 4) out.push({ x: p[0] + Math.cos(a) * 0.16, y: Y, z: p[2] + Math.sin(a) * 0.16, born: 0, dies: FOREVER, w: 0.42, c: [0.3, 0.24, 0.52] }); } spires.push({ d, top: [p[0], Y + 0.1, p[2]], base: p }); return; }
-    const c = HUE[1 + i % 4], h = 0.3 * d.paid, ring = (y, r, w, born, col) => { const m = Math.round(r * 520); for (let k = 0; k < m; k++) { const a = k / m * 2 * Math.PI; out.push({ x: p[0] + Math.cos(a) * r, y, z: p[2] + Math.sin(a) * r, born, dies: FOREVER, w, c: col }); } };
+    const c = HUE[1 + i % 4], h = 0.3 * d.paid, ring = (y, r, w, born, col) => { const m = Math.round(r * 520); for (let k = 0; k < m; k++) { const a = k / m * 2 * Math.PI; out.push({ x: p[0] + Math.cos(a) * r, y, z: p[2] + Math.sin(a) * r, born, dies: FOREVER, w, c: col, s: k / m * 0.62 }); } };
     const side = t => 0.055 + 0.15 * (1 - t) ** 1.6;                          // a tower that narrows as it climbs
-    for (let s = 0; s < 9; s++) for (let k = 0; k < 8; k++) { const q = t => { const a = s / 9 * 2 * Math.PI + t * 1.1; return [p[0] + Math.cos(a) * side(t), Y + (h + 0.12) * t, p[2] + Math.sin(a) * side(t)]; }; line(out, q(k / 8), q((k + 1) / 8), { seed: hash(d.name + s + k), born: 0.2 + k * 0.35, takes: 0.3, w: 0.42, c, wob: 0.004, gap: 0.014 }); }
+    for (let s = 0; s < 9; s++) for (let k = 0; k < 8; k++) { const q = t => { const a = s / 9 * 2 * Math.PI + t * 1.1; return [p[0] + Math.cos(a) * side(t), Y + (h + 0.12) * t, p[2] + Math.sin(a) * side(t)]; }; line(out, q(k / 8), q((k + 1) / 8), { seed: hash(d.name + s + k), born: 0.2 + k * 0.35, takes: 0.3, w: 0.42, c, wob: 0.004, gap: 0.014, s0: (h + 0.12) * k / 8 }); }
     ring(Y, 0.235, 0.5, 0, c);
     for (let n = 1; n <= d.paid; n++) ring(Y + 0.3 * n - 0.04, side((0.3 * n - 0.04) / (h + 0.12)) + 0.03, 1.5, 0.6 + n * 0.7, mix(c, [1, 1, 1], 0.3));
     spires.push({ d, top: [p[0], Y + h + 0.2, p[2]], base: p });

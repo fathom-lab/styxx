@@ -4,6 +4,7 @@
    Each particle smells the trail ahead of it, turns towards the strongest, moves, and leaves a little trail of its own.
    Food is laid along the lines the record gives (world.js), so what grows follows the record; everything between is
    the mold finding its own way. The trail is a real volume, kept as slices in one flat texture. */
+const PACKET = 0.62;                                                          // how far apart the packets of light are
 function makeGL(gl, o) {
   if (!(gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float"))) return null;
   const HALF = gl.HALF_FLOAT, V = o.vol, COLS = Math.ceil(Math.sqrt(V[2] * V[1] / V[0])), ROWS = Math.ceil(V[2] / COLS), AW = V[0] * COLS, AH = V[1] * ROWS, B = o.box;
@@ -24,13 +25,15 @@ return mix(textureLod(uTrail,cell(xy,z0),0.),textureLod(uTrail,cell(xy,min(z0+1.
   const use = (P, vals) => { gl.useProgram(P.p); let unit = 0; for (const k in vals) { const q = P.u[k]; if (!q) continue; const v = vals[k], [loc, type, n] = q; if (type === gl.SAMPLER_2D) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, v); gl.uniform1i(loc, unit++); } else if (type === gl.FLOAT) n > 1 ? gl.uniform1fv(loc, v) : gl.uniform1f(loc, v); else if (type === gl.INT) gl.uniform1i(loc, v); else if (type === gl.UNSIGNED_INT) gl.uniform1ui(loc, v); else if (type === gl.FLOAT_VEC2) gl.uniform2fv(loc, v); else if (type === gl.FLOAT_VEC3) gl.uniform3fv(loc, v); else if (type === gl.FLOAT_VEC4) gl.uniform4fv(loc, v); else if (type === gl.FLOAT_MAT4) gl.uniformMatrix4fv(loc, false, v); } };
   const QUAD = `void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0,1);}`;
 
-  const FOOD = `uniform sampler2D uFoodA,uFoodB;uniform float uNow;uniform int uFoodN;
+  const FOOD = `uniform sampler2D uFoodA,uFoodB;uniform float uNow,uBeat,uWave,uFlow;uniform int uFoodN;
 float alive(vec4 a,vec4 b){float t=uNow-a.w;return t<0.?0.:min(1.,t*2.5+.15)*(1.-smoothstep(b.w-3.,b.w,uNow));}
-vec3 tint(vec4 b){float q=floor(b.y+.5),r=floor(q/256.);return pow(vec3(r,q-r*256.,b.z)/255.,vec3(2.2));}
+// a packet of light runs along every thread the way it was laid; a slower wave passes over the threads in the order they were made
+float run(vec4 a,vec4 b){float c=.5+.5*cos(6.2831853*(fract(b.z)-uBeat)),w=(a.w-uWave)/5.;return mix(1.,.34+3.6*c*c*c*c*c*c,uFlow)+4.5*exp(-w*w);}
+vec3 tint(vec4 b){float q=floor(b.y+.5),r=floor(q/256.);return pow(vec3(r,q-r*256.,floor(b.z))/255.,vec3(2.2));}
 `;
   const P = {
     move: program(`layout(location=0)in vec4 aP;layout(location=1)in vec4 aD;out vec4 oP;out vec4 oD;
-${SAMPLE}${FOOD}uniform uint uTick;uniform float uShare,uJit,uDt,uSpeed,uSense,uTurn,uText,uTextN,uFlood;uniform sampler2D uText2;
+${SAMPLE}${FOOD}uniform uint uTick;uniform vec4 uTouch;uniform float uShare,uJit,uDt,uSpeed,uSense,uTurn,uText,uTextN,uFlood;uniform sampler2D uText2;
 void main(){uint id=uint(gl_VertexID);vec3 p=aP.xyz,d=aD.xyz;float life=aP.w,seed=aD.w;vec3 r=rnd(id,uTick,7u),r2=rnd(id,uTick,19u);
  bool word=uText>.001&&uTextN>.5&&seed<uText;
  if(word){int k=int(fract(seed*7919.13+float(id%4096u)*.000244)*uTextN);vec4 T=texelFetch(uText2,ivec2(k%512,k/512),0);
@@ -45,13 +48,14 @@ void main(){uint id=uint(gl_VertexID);vec3 p=aP.xyz,d=aD.xyz;float life=aP.w,see
  for(int i=0;i<3;i++){float a=ro+float(i)*2.0943951;vec3 q=normalize(f*.72+(s*cos(a)+t*sin(a))*.7);float v=vol(p+q*uSense).a;if(v>best){best=v;go=q;}}
  vec3 here=vec3(0);d=normalize(mix(f,go,uTurn)+(ball(r2)*uJit));
  float dens=vol(p).a;p+=d*uSpeed*uDt*(seed>.94?.35:1.)*(.55+.9*fract(seed*37.7));life-=uDt*.5*step(dens,.012)*step(seed,.94);
+ vec3 tq=uTouch.xyz-p;float tr=dot(tq,tq),tf=uTouch.w*exp(-tr*9.);if(tf>.003){vec3 tc=cross(vec3(0,1,0),tq)/sqrt(tr+.01);p+=(tc*1.1+tq*1.3)*tf*uDt*(.5+seed);life+=uDt*tf*.4;}
  vec3 lo=BMIN+.02,hi=BMIN+BSIZE-.02;if(any(lessThan(p,lo))||any(greaterThan(p,hi))){p=clamp(p,lo,hi);d=-d;}
  oP=vec4(p,life);oD=vec4(d,seed);gl_Position=vec4(0);}`, `void main(){}`, ["oP", "oD"]),
     spread: program(QUAD, `${SAMPLE}uniform float uKeep,uMix;out vec4 o;
 void main(){vec2 g=gl_FragCoord.xy,c=floor(g/VOL.xy);vec2 xy=g-c*VOL.xy;float z=c.x+c.y*COLS;if(z>=VOL.z){o=vec4(0);return;}
 #define T(X,Y,Z) texelFetch(uTrail,ivec2(clamp(xy+vec2(X,Y),vec2(.5),VOL.xy-.5)+vec2(mod(clamp(z+float(Z),0.,VOL.z-1.),COLS),floor(clamp(z+float(Z),0.,VOL.z-1.)/COLS))*VOL.xy),0)
 vec4 m=T(0,0,0),s=T(1,0,0)+T(-1,0,0)+T(0,1,0)+T(0,-1,0)+T(0,0,1)+T(0,0,-1);o=max(vec4(0),mix(m,s/6.,uMix)*uKeep);}`),
-    feed: program(`${FOOD}uniform uint uTick;uniform float uAmt;out vec4 vC;void main(){ivec2 c=ivec2(gl_VertexID%256,gl_VertexID/256);vec4 a=texelFetch(uFoodA,c,0),b=texelFetch(uFoodB,c,0);float w=alive(a,b)*b.x*uAmt;
+    feed: program(`${FOOD}uniform uint uTick;uniform float uAmt;out vec4 vC;void main(){ivec2 c=ivec2(gl_VertexID%256,gl_VertexID/256);vec4 a=texelFetch(uFoodA,c,0),b=texelFetch(uFoodB,c,0);float w=alive(a,b)*b.x*uAmt*run(a,b);
 vec3 q=(a.xyz-BMIN)/BSIZE*VOL+(rnd(uint(gl_VertexID),uTick,3u)-.5);float z=clamp(floor(q.z),0.,VOL.z-1.);vec2 uv=cell(clamp(q.xy,vec2(.5),VOL.xy-.5),z);vC=vec4(tint(b)*w,w);gl_Position=w>0.?vec4(uv*2.-1.,0,1):vec4(9);gl_PointSize=1.;}`, `in vec4 vC;out vec4 o;void main(){o=vC;}`),
     leave: program(`layout(location=0)in vec4 aP;layout(location=1)in vec4 aD;${SAMPLE}uniform uint uTick;uniform float uAmt,uText;out vec4 vC;void main(){vec4 h=vol(aP.xyz);vec3 q=(aP.xyz-BMIN)/BSIZE*VOL+(rnd(uint(gl_VertexID),uTick,5u)-.5);float z=clamp(floor(q.z),0.,VOL.z-1.);
 float w=uAmt*step(.1,aP.w)*step(.004,h.a)*step(aD.w,.94)*step(uText,aD.w);vC=vec4(h.rgb/max(h.a,1e-4)*w,w);gl_Position=w>0.?vec4(cell(clamp(q.xy,vec2(.5),VOL.xy-.5),z)*2.-1.,0,1):vec4(9);gl_PointSize=1.;}`, `in vec4 vC;out vec4 o;void main(){o=vC;}`),
@@ -96,13 +100,13 @@ void main(){vec2 u=gl_FragCoord.xy/uRes,q=u-.5;float r=dot(q,q);vec2 sh=q*r*.010
   const tri = () => { gl.bindVertexArray(none); gl.drawArrays(gl.TRIANGLES, 0, 3); }, onto = t => { gl.bindFramebuffer(gl.FRAMEBUFFER, t ? t.f : null); if (t) gl.viewport(0, 0, t.w, t.h); };
   function resize(w, h) { if (view && view.w === w && view.h === h) return; if (view) [view.hdr, view.fog, ...view.mips].forEach(x => x.free()); const mips = []; let a = w, b = h; for (let i = 0; i < 6 && Math.min(a, b) > 12; i++) { a = Math.ceil(a / 2); b = Math.ceil(b / 2); mips.push(target(a, b)); } const k = o.fogScale || 0.25; view = { w, h, hdr: target(w, h), fog: target(Math.ceil(w * k), Math.ceil(h * k)), mips, fresh: true }; }
   const pack = c => c.map(v => Math.round(255 * Math.pow(Math.max(0, Math.min(1, v)), 1 / 2.2)));
-  function points(list) { const n = list.length, h = Math.max(1, Math.ceil(n / 256)), A = new Float32Array(256 * h * 4), C = new Float32Array(256 * h * 4); list.forEach((q, i) => { A.set([q.x, q.y, q.z, q.born], i * 4); const c = pack(q.c); C.set([q.w, c[0] * 256 + c[1], c[2], q.dies], i * 4); }); return { n, a: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, A), b: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, C) }; }
+  function points(list) { const n = list.length, h = Math.max(1, Math.ceil(n / 256)), A = new Float32Array(256 * h * 4), C = new Float32Array(256 * h * 4); list.forEach((q, i) => { A.set([q.x, q.y, q.z, q.born], i * 4); const c = pack(q.c); const f = (q.s || 0) / PACKET; C.set([q.w, c[0] * 256 + c[1], c[2] + Math.min(0.99, f - Math.floor(f)), q.dies], i * 4); }); return { n, a: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, A), b: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, C) }; }
   function letters(xyz, kind) { if (words) gl.deleteTexture(words.t); const n = Math.floor(xyz.length / 3), h = Math.max(1, Math.ceil(n / 512)), A = new Float32Array(512 * h * 4); for (let i = 0; i < n; i++) { A[i * 4] = xyz[i * 3]; A[i * 4 + 1] = xyz[i * 3 + 1]; A[i * 4 + 2] = xyz[i * 3 + 2]; A[i * 4 + 3] = kind ? kind[i] : 0; } words = n ? { n, t: tex(512, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, A) } : null; }
 
   function step(s) {
     tick++; gl.disable(gl.BLEND); const k = s.dt * 30;
-    const F = food || { n: 0, a: blank, b: blank }, base = { uTrail: trail[0].t, uFoodA: F.a, uFoodB: F.b, uNow: s.now, uFoodN: F.n, uTick: tick, uDt: s.dt, uText: words ? s.text : 0 };
-    onto(trail[1]); use(P.move, { ...base, uJit: 0.16 * Math.sqrt(k), uSpeed: s.speed || 0.34, uSense: s.sense || 0.045, uTurn: 1 - Math.pow(0.45, k), uTextN: words ? words.n : 0, uText2: words ? words.t : blank, uFlood: s.flood || 0, uShare: s.share === undefined ? 1 : s.share });
+    const F = food || { n: 0, a: blank, b: blank }, base = { uTrail: trail[0].t, uFoodA: F.a, uFoodB: F.b, uNow: s.now, uBeat: s.beat || 0, uWave: s.wave === undefined ? -99 : s.wave, uFlow: s.flow === undefined ? 1 : s.flow, uFoodN: F.n, uTick: tick, uDt: s.dt, uText: words ? s.text : 0 };
+    onto(trail[1]); use(P.move, { ...base, uJit: 0.16 * Math.sqrt(k), uSpeed: s.speed || 0.34, uSense: s.sense || 0.045, uTurn: 1 - Math.pow(0.45, k), uTextN: words ? words.n : 0, uText2: words ? words.t : blank, uFlood: s.flood || 0, uShare: s.share === undefined ? 1 : s.share, uTouch: s.touch || [0, 0, 0, 0] });
     gl.bindVertexArray(vao[cur]); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, tf); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, buf[1 - cur]); gl.enable(gl.RASTERIZER_DISCARD); gl.beginTransformFeedback(gl.POINTS); gl.drawArrays(gl.POINTS, 0, live); gl.endTransformFeedback(); gl.disable(gl.RASTERIZER_DISCARD); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, null); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, null); cur = 1 - cur;
     onto(trail[1]); use(P.spread, { uTrail: trail[0].t, uKeep: Math.pow(s.keep || 0.9, k), uMix: (s.mix === undefined ? 0.3 : s.mix) * k }); tri();
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
