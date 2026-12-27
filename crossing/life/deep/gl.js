@@ -106,7 +106,7 @@ void main(){vec2 u=gl_FragCoord.xy/uRes,q=u-.5;float r=dot(q,q);vec2 sh=q*r*.010
   function step(s) {
     tick++; gl.disable(gl.BLEND); const k = s.dt * 30;
     const F = food || { n: 0, a: blank, b: blank }, base = { uTrail: trail[0].t, uFoodA: F.a, uFoodB: F.b, uNow: s.now, uBeat: s.beat || 0, uWave: s.wave === undefined ? -99 : s.wave, uFlow: s.flow === undefined ? 1 : s.flow, uFoodN: F.n, uTick: tick, uDt: s.dt, uText: words ? s.text : 0 };
-    onto(trail[1]); use(P.move, { ...base, uJit: 0.16 * Math.sqrt(k), uSpeed: s.speed || 0.34, uSense: s.sense || 0.045, uTurn: 1 - Math.pow(0.45, k), uTextN: words ? words.n : 0, uText2: words ? words.t : blank, uFlood: s.flood || 0, uShare: s.share === undefined ? 1 : s.share, uTouch: s.touch || [0, 0, 0, 0] });
+    onto(trail[1]); use(P.move, { ...base, uJit: (s.jit || 0.16) * Math.sqrt(k), uSpeed: s.speed || 0.34, uSense: s.sense || 0.045, uTurn: 1 - Math.pow(0.45, k), uTextN: words ? words.n : 0, uText2: words ? words.t : blank, uFlood: s.flood || 0, uShare: s.share === undefined ? 1 : s.share, uTouch: s.touch || [0, 0, 0, 0] });
     gl.bindVertexArray(vao[cur]); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, tf); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, buf[1 - cur]); gl.enable(gl.RASTERIZER_DISCARD); gl.beginTransformFeedback(gl.POINTS); gl.drawArrays(gl.POINTS, 0, live); gl.endTransformFeedback(); gl.disable(gl.RASTERIZER_DISCARD); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, null); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, null); cur = 1 - cur;
     onto(trail[1]); use(P.spread, { uTrail: trail[0].t, uKeep: Math.pow(s.keep || 0.9, k), uMix: (s.mix === undefined ? 0.3 : s.mix) * k }); tri();
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
