@@ -1,0 +1,2589 @@
+{
+ "note": "the older six models only, run before the seal; not a receipt",
+ "smoke": true,
+ "group": "set_aside",
+ "seed": 20270603,
+ "arrays_sha256": {
+  "extract_vocab_meta.json": "c40f517b78fee67be7ccf04ac7396f5bc2fce0d3910539b0124070fc2e3fe6b1",
+  "vocab_gpt2-medium.npz": "921166dfa1a94f74bcc19980ba2ae2a9cb80fb0a2c8d84b905e6f1712dae54fd",
+  "vocab_pythia-1.4b.npz": "6aecf5aa6fa86b224a545e05ed1717d2fd799ddc4813c660254d458d77554542",
+  "vocab_Qwen3-0.6B.npz": "3ffbb2e18bc9eec8dc63e261ea02112e03c6c5008eea6229e0882249f85960ae",
+  "vocab_bloom-560m.npz": "2ba733087b8708671e8aa0e0f729163d344126f4fdc9edc6399b8f840289f106",
+  "vocab_gemma-3-1b.npz": "4a7f33ddb428a37898d57dbd908ee0267f6f8755d00904491dd03a60d702b364",
+  "vocab_mamba-1.4b.npz": "637c533434f03b9220140f2418a8fef8e3fe0c72e5b8efb2d77e4dca9a7f7ea5",
+  "vocab_gemma-2-2b.npz": "15253bc633ccb722d20d8d5d2f7641dd95d17ed5b7fe1f5a4b9c49310efed62f",
+  "vocab_gpt2.npz": "ae08eadbd7a0ce69dd93e62a233a638c0210ba8106da63525fcbbb8317f24467",
+  "vocab_gpt2-large.npz": "aca5a1e93c4a9d6e6ceb6d8711dee1784c7cc14d342f1650ea859e5d129d35a2",
+  "vocab_pythia-410m.npz": "e8019082279afd85077aecbb4a4d606365caf1677ad05bd8dfd135a234ec2134",
+  "vocab_SmolLM2-1.7B.npz": "5fc2ece8b059d4da80d6ac187a8adc35df311e580d8d069bef5b8c532990001b",
+  "vocab_TinyLlama-1.1B.npz": "e4d744cbfc86db9a241b995d1de72105af4da6badcca64cd895c538a17f4b328",
+  "sentence_shared.npz": "940cb3268c08868c41472678a23829fc07c2190a719156dc928f42ae41135bd8",
+  "scene_shared.npz": "43443329dc6bb4531811e77d2d006545df936e18d05a4f9c35a89d27d71a0f1d",
+  "scene_test.npz": "b42d2d30109f7572592b5b6709b7483ce7ddc1d299662462acb05dda20b775b1",
+  "extract_scenes_meta.json": "148ca8f5e9eb2650f7f60107b99a08f73051f65c3de4e00cf6a4af64a44ac6de",
+  "sentence_test.npz": "ed6bcc4d72b12a676036590d6d5e3234568bad70e2325bec26930cba644679b7",
+  "sentence_words.npz": "9ff984ff14a73ddd251e4ccbf40cdfcf955b2a1823e1ae712c42026ff1e6d272"
+ },
+ "said_sha256": "10d70544a1428d457365a5bc4460a339016fe4da0f56b1545ec9afb050dda7b1",
+ "locked_sha256": {
+  "run_once.py": "d27d37335efb80aabcbedb81b1478470a893f388fb99e5615e413f8f11a2aa7a",
+  "telepathy_once.py": "7a1efa7ca355359f235efa6860ffacdb840c9a842b07456c620523cc6584d0a7",
+  "run_strangers.py": "2fe7bba2e4810cab705535b8c2c8eadb0cde913d78be3e4ed309bba05cf2a50e",
+  "telepathy_strangers.py": "7654d529bfb2672618ce9c3ccf04b65732d87e98992e61a5a6635d36c60b35fe",
+  "run_retry.py": "d03cd6b8dc7cb33124c38cfe1eb32fe74453ef3ca3d8dbb1899ef1282a4d3e2e",
+  "telepathy_retry.py": "9c9e658f0bf5ef1c0a540bc34a152c617adbbd01bba2f73dbd0cbd29f2e3d2b5",
+  "run_unexplained.py": "2e3df1dd8499fbc4a791f3b88a8354e210d3394194e27b9c1e719a6064bf1977",
+  "telepathy_unexplained.py": "8f2eb38f715bbafd3491b63052494f8445ed9cd2aff11d1582b756cb06f404c4",
+  "run_scenes.py": "cb8268681e1d64252ccd548c14086216654dd57a4da068da74ce2a4a33db4956",
+  "telepathy_scene.py": "69290898036d7ea55738328d20bcb6d5074770c4094169f96c8b3d698c4cb930",
+  "scene_set.py": "67829f72c23d60909fd4387d3e8be38eaf17f69737367f6e4bdc439915027509",
+  "extract_scenes.py": "9bf7b358f79e440ce331abfa346f032bde78ceb77bca2694f3533e0ad06781aa",
+  "run_swap.py": "c679ed1b69a5964d08936aeab98f235b96cdeddb42eb629095b5c4bcb645aa51",
+  "telepathy_swap.py": "0a6237d1b947fca0dfdf4f09facc2b580ec5a1893b37e9375ff993cc9092e923",
+  "run_vocab.py": "3ff4508c124a69fd1242a519abd3e0c1126db1e8514ebab62a54b39ded7422e2",
+  "telepathy_vocab.py": "9022ef730e44b38fd851dea6165a4f850111d6b12ba69405b9b7137cb94752da",
+  "vocab_set.py": "637b2c2d21ff71caefc5162429b0c2ebf7087074c9c5cc139020d0a391103f3b",
+  "extract_vocab.py": "f8b88eb6f76ca48f40c4d5db2b5dc1ffe045e6edea501627a354f75246b230c4",
+  "telepathy_phrase.py": "4e6ed89016db68286fdf2e03e1d6fc4a169eddfaa8597fd2031c6fa85a1bda30",
+  "run_sentence.py": "a4b6c62b28aefe1484cd9c98cc7573b48395466dd957292acb9d078eaa9e3e2e",
+  "telepathy_sentence.py": "15e46b34eba40d455184837ea483cc587419d14c59356f68c0c82497656b4ff0",
+  "sentence_set.py": "c2855215d81d93ca0b3e4ce7d33ee0668a01b973886a33c60d7d91879dbb2c7c",
+  "extract_sentences.py": "fe80c0b6d613a7fc22bcf551e939fb294cf3285912dd44695e32369f95da35b9",
+  "extract_pairs_own.py": "9e3ad6474d3b25254aaa842249790d849197e3928ba35fcd00c39ef8e666a000",
+  "extract_reps_clean.py": "fd52834589d69975022cbb1d285acbb51e23313d39189c4d2dfed526bac44800",
+  "own_pairs.py": "0e6eadb503b3690f33c92018c3e6eac6ba3ea8b2b733d017d59e6274f721f484",
+  "fresh_words.py": "861e4b9637118936a2deb8f2fba4cabd5aa722b4c371bf0c30a530f1bcda0ca1",
+  "run_blend.py": "818cd7422523a736c0626dc84f11587fa5e7ad5ce003a779bafe370019563db9",
+  "run_nolist.py": "80163c0700ef3c4388a7e66aab93aed90ed634f50e1e13cf277ce56b18a0a150",
+  "run_interpreter.py": "402a8317c6867fe6be5ed5d83bb41e89807f34ef4340766ff943289da995b829",
+  "run_forward.py": "f72a64f00d71cf501e68dab55d3a4e37c82ea2347263903b5c4c32616009fb15",
+  "telepathy_landmarks.py": "0d02292e77d8119c459094d51c78b194025930ab66639a09c1be6af9e5d97830",
+  "run_landmarks.py": "11c8c2b2d0f4499a004720b290646ec22d626d17766761a15fb007567723aff4",
+  "telepathy_search.py": "e9e8cc7028944196ebc953d11ef6c76d6dafb947e4feccca3c0be4c41f6b376c",
+  "telepathy_lib.py": "d914d0a63d7d29f105ae8e9ab2dcc52fe850ee137d368c53c5a0e0b2b4859e33",
+  "run.py": "2e7bbcf0d93e8a4176403794d9fbe365b82c487cb98034724d92aa6ea068066c"
+ },
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "seconds": 2940.2,
+ "result": {
+  "n_words": 5175,
+  "n_pairs": 28,
+  "rows": [
+   {
+    "a": "gemma-2-2b",
+    "b": "gpt2",
+    "labels": {
+     "nouns": 0.4444,
+     "who": 0.474,
+     "whom": 0.4149,
+     "verb": 0.4861,
+     "voice": 1.0,
+     "whole": 0.092
+    },
+    "last_at_first": [
+     0.5642,
+     0.4861,
+     0.5903,
+     0.4809,
+     0.5747,
+     0.5938,
+     0.533,
+     0.5226
+    ],
+    "agreed": 0.5039,
+    "understood": 1,
+    "voice_clues": [
+     -3.0742,
+     -1.5287,
+     -2.4874,
+     -2.029,
+     -2.1773,
+     -2.3326,
+     -2.4824,
+     -2.1518
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.5964,
+     "whom": 0.5625,
+     "both": 0.3073,
+     "turned": 0.0,
+     "verb": 0.9974,
+     "voice": 1.0,
+     "all": 0.3073,
+     "whole": 0.3073
+    },
+    "read_anyway": {
+     "who": 0.3359,
+     "whom": 0.3177,
+     "both": 0.0469,
+     "turned": 0.0,
+     "verb": 0.4974,
+     "voice": 1.0,
+     "all": 0.0365,
+     "whole": 0.0365
+    },
+    "read": {
+     "who": 0.3359,
+     "whom": 0.3177,
+     "both": 0.0469,
+     "turned": 0.0,
+     "verb": 0.4974,
+     "voice": 1.0,
+     "all": 0.0365,
+     "whole": 0.0365
+    },
+    "as_before": {
+     "nouns": 0.2127,
+     "who": 0.2361,
+     "whom": 0.1892,
+     "verb": 0.3559,
+     "voice": 1.0,
+     "whole": 0.0035
+    }
+   },
+   {
+    "a": "gemma-2-2b",
+    "b": "gpt2-large",
+    "labels": {
+     "nouns": 0.4722,
+     "who": 0.4913,
+     "whom": 0.4531,
+     "verb": 0.8594,
+     "voice": 1.0,
+     "whole": 0.1545
+    },
+    "last_at_first": [
+     0.6389,
+     0.6337,
+     0.6302,
+     0.6441,
+     0.6198,
+     0.6406,
+     0.6545,
+     0.6198
+    ],
+    "agreed": 0.6324,
+    "understood": 1,
+    "voice_clues": [
+     -2.5464,
+     -3.8185,
+     -3.0044,
+     -3.3536,
+     -3.4492,
+     -2.5164,
+     -3.4365,
+     -2.8474
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.5964,
+     "whom": 0.5625,
+     "both": 0.3073,
+     "turned": 0.0,
+     "verb": 0.9974,
+     "voice": 1.0,
+     "all": 0.3073,
+     "whole": 0.3073
+    },
+    "read_anyway": {
+     "who": 0.3516,
+     "whom": 0.3359,
+     "both": 0.0859,
+     "turned": 0.0,
+     "verb": 0.8724,
+     "voice": 1.0,
+     "all": 0.0833,
+     "whole": 0.0833
+    },
+    "read": {
+     "who": 0.3516,
+     "whom": 0.3359,
+     "both": 0.0859,
+     "turned": 0.0,
+     "verb": 0.8724,
+     "voice": 1.0,
+     "all": 0.0833,
+     "whole": 0.0833
+    },
+    "as_before": {
+     "nouns": 0.2543,
+     "who": 0.2708,
+     "whom": 0.2378,
+     "verb": 0.7205,
+     "voice": 1.0,
+     "whole": 0.0087
+    }
+   },
+   {
+    "a": "gemma-2-2b",
+    "b": "pythia-410m",
+    "labels": {
+     "nouns": 0.4523,
+     "who": 0.4861,
+     "whom": 0.4184,
+     "verb": 0.8611,
+     "voice": 1.0,
+     "whole": 0.1319
+    },
+    "last_at_first": [
+     0.6215,
+     0.5747,
+     0.5642,
+     0.6128,
+     0.592,
+     0.5764,
+     0.6302,
+     0.5538
+    ],
+    "agreed": 0.5221,
+    "understood": 1,
+    "voice_clues": [
+     -2.1017,
+     -1.4205,
+     -1.5836,
+     -1.7396,
+     -1.8778,
+     -1.736,
+     -2.4034,
+     -1.4067
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.5964,
+     "whom": 0.5625,
+     "both": 0.3073,
+     "turned": 0.0,
+     "verb": 0.9974,
+     "voice": 1.0,
+     "all": 0.3073,
+     "whole": 0.3073
+    },
+    "read_anyway": {
+     "who": 0.3255,
+     "whom": 0.3177,
+     "both": 0.0521,
+     "turned": 0.0,
+     "verb": 0.8724,
+     "voice": 1.0,
+     "all": 0.0521,
+     "whole": 0.0521
+    },
+    "read": {
+     "who": 0.3255,
+     "whom": 0.3177,
+     "both": 0.0521,
+     "turned": 0.0,
+     "verb": 0.8724,
+     "voice": 1.0,
+     "all": 0.0521,
+     "whole": 0.0521
+    },
+    "as_before": {
+     "nouns": 0.1953,
+     "who": 0.2066,
+     "whom": 0.184,
+     "verb": 0.6424,
+     "voice": 1.0,
+     "whole": 0.0
+    }
+   },
+   {
+    "a": "gemma-2-2b",
+    "b": "SmolLM2-1.7B",
+    "labels": {
+     "nouns": 0.4896,
+     "who": 0.4965,
+     "whom": 0.4826,
+     "verb": 0.974,
+     "voice": 1.0,
+     "whole": 0.1892
+    },
+    "last_at_first": [
+     0.6007,
+     0.5885,
+     0.5434,
+     0.6476,
+     0.6389,
+     0.6545,
+     0.6493,
+     0.6111
+    ],
+    "agreed": 0.5716,
+    "understood": 1,
+    "voice_clues": [
+     -2.025,
+     -2.6937,
+     -2.0921,
+     -2.9151,
+     -1.3018,
+     -3.1797,
+     -2.8389,
+     -2.4102
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.5964,
+     "whom": 0.5625,
+     "both": 0.3073,
+     "turned": 0.0,
+     "verb": 0.9974,
+     "voice": 1.0,
+     "all": 0.3073,
+     "whole": 0.3073
+    },
+    "read_anyway": {
+     "who": 0.3568,
+     "whom": 0.3099,
+     "both": 0.0703,
+     "turned": 0.0,
+     "verb": 0.9974,
+     "voice": 1.0,
+     "all": 0.0703,
+     "whole": 0.0703
+    },
+    "read": {
+     "who": 0.3568,
+     "whom": 0.3099,
+     "both": 0.0703,
+     "turned": 0.0,
+     "verb": 0.9974,
+     "voice": 1.0,
+     "all": 0.0703,
+     "whole": 0.0703
+    },
+    "as_before": {
+     "nouns": 0.23,
+     "who": 0.2378,
+     "whom": 0.2222,
+     "verb": 0.8021,
+     "voice": 1.0,
+     "whole": 0.0069
+    }
+   },
+   {
+    "a": "gemma-2-2b",
+    "b": "TinyLlama-1.1B",
+    "labels": {
+     "nouns": 0.4766,
+     "who": 0.4983,
+     "whom": 0.4549,
+     "verb": 0.8594,
+     "voice": 1.0,
+     "whole": 0.1545
+    },
+    "last_at_first": [
+     0.6042,
+     0.5955,
+     0.6128,
+     0.5851,
+     0.5833,
+     0.6302,
+     0.6163,
+     0.6545
+    ],
+    "agreed": 0.5981,
+    "understood": 1,
+    "voice_clues": [
+     -1.154,
+     -0.2437,
+     -0.7412,
+     -0.7811,
+     -0.9281,
+     -0.9594,
+     -0.64,
+     -1.1945
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.5964,
+     "whom": 0.5625,
+     "both": 0.3073,
+     "turned": 0.0,
+     "verb": 0.9974,
+     "voice": 1.0,
+     "all": 0.3073,
+     "whole": 0.3073
+    },
+    "read_anyway": {
+     "who": 0.3438,
+     "whom": 0.3203,
+     "both": 0.0573,
+     "turned": 0.0,
+     "verb": 0.8724,
+     "voice": 1.0,
+     "all": 0.0573,
+     "whole": 0.0573
+    },
+    "read": {
+     "who": 0.3438,
+     "whom": 0.3203,
+     "both": 0.0573,
+     "turned": 0.0,
+     "verb": 0.8724,
+     "voice": 1.0,
+     "all": 0.0573,
+     "whole": 0.0573
+    },
+    "as_before": {
+     "nouns": 0.0503,
+     "who": 0.059,
+     "whom": 0.0417,
+     "verb": 0.7691,
+     "voice": 0.0,
+     "whole": 0.0
+    }
+   },
+   {
+    "a": "gpt2",
+    "b": "gemma-2-2b",
+    "labels": {
+     "nouns": 0.48,
+     "who": 0.4878,
+     "whom": 0.4722,
+     "verb": 0.6615,
+     "voice": 1.0,
+     "whole": 0.092
+    },
+    "last_at_first": [
+     0.8698,
+     0.8247,
+     0.8021,
+     0.7969,
+     0.8559,
+     0.8299,
+     0.8021,
+     0.8715
+    ],
+    "agreed": 0.8116,
+    "understood": 1,
+    "voice_clues": [
+     -0.7493,
+     0.1903,
+     -1.0624,
+     -0.3431,
+     -0.447,
+     -0.5221,
+     -0.3819,
+     -0.0425
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.6979,
+     "whom": 0.6849,
+     "both": 0.4141,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.4141,
+     "whole": 0.4141
+    },
+    "read_anyway": {
+     "who": 0.4661,
+     "whom": 0.4479,
+     "both": 0.0391,
+     "turned": 0.0,
+     "verb": 0.6562,
+     "voice": 1.0,
+     "all": 0.026,
+     "whole": 0.026
+    },
+    "read": {
+     "who": 0.4661,
+     "whom": 0.4479,
+     "both": 0.0391,
+     "turned": 0.0,
+     "verb": 0.6562,
+     "voice": 1.0,
+     "all": 0.026,
+     "whole": 0.026
+    },
+    "as_before": {
+     "nouns": 0.2604,
+     "who": 0.276,
+     "whom": 0.2448,
+     "verb": 0.5625,
+     "voice": 1.0,
+     "whole": 0.0017
+    }
+   },
+   {
+    "a": "gpt2",
+    "b": "pythia-410m",
+    "labels": {
+     "nouns": 0.5243,
+     "who": 0.5226,
+     "whom": 0.526,
+     "verb": 0.8663,
+     "voice": 1.0,
+     "whole": 0.1858
+    },
+    "last_at_first": [
+     0.8125,
+     0.816,
+     0.809,
+     0.8438,
+     0.8576,
+     0.8177,
+     0.8177,
+     0.8507
+    ],
+    "agreed": 0.7726,
+    "understood": 1,
+    "voice_clues": [
+     -3.0238,
+     -2.9891,
+     -4.0509,
+     -2.7567,
+     -3.0538,
+     -2.7466,
+     -2.9064,
+     -3.2544
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.7161,
+     "whom": 0.7031,
+     "both": 0.4427,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.4427,
+     "whole": 0.4427
+    },
+    "read_anyway": {
+     "who": 0.487,
+     "whom": 0.4661,
+     "both": 0.0443,
+     "turned": 0.0,
+     "verb": 0.875,
+     "voice": 1.0,
+     "all": 0.0365,
+     "whole": 0.0365
+    },
+    "read": {
+     "who": 0.487,
+     "whom": 0.4661,
+     "both": 0.0443,
+     "turned": 0.0,
+     "verb": 0.875,
+     "voice": 1.0,
+     "all": 0.0365,
+     "whole": 0.0365
+    },
+    "as_before": {
+     "nouns": 0.237,
+     "who": 0.2448,
+     "whom": 0.2292,
+     "verb": 0.4392,
+     "voice": 1.0,
+     "whole": 0.0017
+    }
+   },
+   {
+    "a": "gpt2",
+    "b": "SmolLM2-1.7B",
+    "labels": {
+     "nouns": 0.447,
+     "who": 0.4514,
+     "whom": 0.4427,
+     "verb": 0.7465,
+     "voice": 1.0,
+     "whole": 0.0712
+    },
+    "last_at_first": [
+     0.8177,
+     0.8212,
+     0.8125,
+     0.8108,
+     0.7743,
+     0.8177,
+     0.7865,
+     0.8576
+    ],
+    "agreed": 0.7565,
+    "understood": 1,
+    "voice_clues": [
+     -1.6583,
+     -1.2662,
+     -1.5261,
+     -1.7351,
+     -2.3553,
+     -1.4807,
+     -1.8461,
+     -1.2794
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.724,
+     "whom": 0.7083,
+     "both": 0.4505,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.4505,
+     "whole": 0.4505
+    },
+    "read_anyway": {
+     "who": 0.4714,
+     "whom": 0.4479,
+     "both": 0.013,
+     "turned": 0.0,
+     "verb": 0.75,
+     "voice": 1.0,
+     "all": 0.0078,
+     "whole": 0.0078
+    },
+    "read": {
+     "who": 0.4714,
+     "whom": 0.4479,
+     "both": 0.013,
+     "turned": 0.0,
+     "verb": 0.75,
+     "voice": 1.0,
+     "all": 0.0078,
+     "whole": 0.0078
+    },
+    "as_before": {
+     "nouns": 0.2274,
+     "who": 0.2483,
+     "whom": 0.2066,
+     "verb": 0.3125,
+     "voice": 1.0,
+     "whole": 0.0
+    }
+   },
+   {
+    "a": "gpt2",
+    "b": "TinyLlama-1.1B",
+    "labels": {
+     "nouns": 0.4523,
+     "who": 0.4583,
+     "whom": 0.4462,
+     "verb": 0.625,
+     "voice": 1.0,
+     "whole": 0.0625
+    },
+    "last_at_first": [
+     0.8281,
+     0.8455,
+     0.7674,
+     0.8264,
+     0.8021,
+     0.8628,
+     0.7639,
+     0.849
+    ],
+    "agreed": 0.7804,
+    "understood": 1,
+    "voice_clues": [
+     -1.3598,
+     -2.2502,
+     -1.8251,
+     -1.0388,
+     -1.6996,
+     -2.4678,
+     -2.1742,
+     -1.3736
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.7161,
+     "whom": 0.7005,
+     "both": 0.4401,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.4401,
+     "whole": 0.4401
+    },
+    "read_anyway": {
+     "who": 0.4609,
+     "whom": 0.4479,
+     "both": 0.0156,
+     "turned": 0.0,
+     "verb": 0.625,
+     "voice": 1.0,
+     "all": 0.0078,
+     "whole": 0.0078
+    },
+    "read": {
+     "who": 0.4609,
+     "whom": 0.4479,
+     "both": 0.0156,
+     "turned": 0.0,
+     "verb": 0.625,
+     "voice": 1.0,
+     "all": 0.0078,
+     "whole": 0.0078
+    },
+    "as_before": {
+     "nouns": 0.23,
+     "who": 0.2205,
+     "whom": 0.2396,
+     "verb": 0.283,
+     "voice": 1.0,
+     "whole": 0.0
+    }
+   },
+   {
+    "a": "gpt2-large",
+    "b": "gemma-2-2b",
+    "labels": {
+     "nouns": 0.8212,
+     "who": 0.8368,
+     "whom": 0.8056,
+     "verb": 0.9931,
+     "voice": 1.0,
+     "whole": 0.6858
+    },
+    "last_at_first": [
+     0.8646,
+     0.8646,
+     0.8559,
+     0.8837,
+     0.8802,
+     0.8715,
+     0.875,
+     0.8385
+    ],
+    "agreed": 0.8472,
+    "understood": 1,
+    "voice_clues": [
+     -3.1486,
+     -2.6566,
+     -2.6452,
+     -3.7064,
+     -3.7149,
+     -3.0915,
+     -3.1991,
+     -3.4874
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.6406,
+     "whom": 0.6276,
+     "both": 0.3672,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.3672,
+     "whole": 0.3672
+    },
+    "read_anyway": {
+     "who": 0.5703,
+     "whom": 0.5312,
+     "both": 0.2708,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.2708,
+     "whole": 0.2708
+    },
+    "read": {
+     "who": 0.5703,
+     "whom": 0.5312,
+     "both": 0.2708,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.2708,
+     "whole": 0.2708
+    },
+    "as_before": {
+     "nouns": 0.329,
+     "who": 0.3576,
+     "whom": 0.3003,
+     "verb": 0.9774,
+     "voice": 1.0,
+     "whole": 0.0174
+    }
+   },
+   {
+    "a": "gpt2-large",
+    "b": "pythia-410m",
+    "labels": {
+     "nouns": 0.8273,
+     "who": 0.8281,
+     "whom": 0.8264,
+     "verb": 0.9896,
+     "voice": 1.0,
+     "whole": 0.6788
+    },
+    "last_at_first": [
+     0.8819,
+     0.8559,
+     0.8767,
+     0.8542,
+     0.8715,
+     0.8767,
+     0.8715,
+     0.8628
+    ],
+    "agreed": 0.8555,
+    "understood": 1,
+    "voice_clues": [
+     -2.9699,
+     -3.4887,
+     -3.3337,
+     -2.9591,
+     -2.993,
+     -3.7121,
+     -3.7381,
+     -2.4234
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.6406,
+     "whom": 0.6276,
+     "both": 0.3672,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.3672,
+     "whole": 0.3672
+    },
+    "read_anyway": {
+     "who": 0.5573,
+     "whom": 0.5208,
+     "both": 0.237,
+     "turned": 0.0,
+     "verb": 0.9948,
+     "voice": 1.0,
+     "all": 0.237,
+     "whole": 0.237
+    },
+    "read": {
+     "who": 0.5573,
+     "whom": 0.5208,
+     "both": 0.237,
+     "turned": 0.0,
+     "verb": 0.9948,
+     "voice": 1.0,
+     "all": 0.237,
+     "whole": 0.237
+    },
+    "as_before": {
+     "nouns": 0.2865,
+     "who": 0.3003,
+     "whom": 0.2726,
+     "verb": 0.9809,
+     "voice": 1.0,
+     "whole": 0.0069
+    }
+   },
+   {
+    "a": "gpt2-large",
+    "b": "SmolLM2-1.7B",
+    "labels": {
+     "nouns": 0.8116,
+     "who": 0.8212,
+     "whom": 0.8021,
+     "verb": 0.9861,
+     "voice": 1.0,
+     "whole": 0.6476
+    },
+    "last_at_first": [
+     0.8924,
+     0.8872,
+     0.8698,
+     0.8819,
+     0.8559,
+     0.8715,
+     0.8594,
+     0.875
+    ],
+    "agreed": 0.8585,
+    "understood": 1,
+    "voice_clues": [
+     -2.2532,
+     -3.0444,
+     -2.7545,
+     -3.5777,
+     -2.1031,
+     -3.3518,
+     -3.9747,
+     -2.1847
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.6406,
+     "whom": 0.6276,
+     "both": 0.3672,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.3672,
+     "whole": 0.3672
+    },
+    "read_anyway": {
+     "who": 0.5339,
+     "whom": 0.5156,
+     "both": 0.2161,
+     "turned": 0.0,
+     "verb": 0.9974,
+     "voice": 1.0,
+     "all": 0.2161,
+     "whole": 0.2161
+    },
+    "read": {
+     "who": 0.5339,
+     "whom": 0.5156,
+     "both": 0.2161,
+     "turned": 0.0,
+     "verb": 0.9974,
+     "voice": 1.0,
+     "all": 0.2161,
+     "whole": 0.2161
+    },
+    "as_before": {
+     "nouns": 0.3082,
+     "who": 0.3212,
+     "whom": 0.2951,
+     "verb": 0.9826,
+     "voice": 1.0,
+     "whole": 0.0122
+    }
+   },
+   {
+    "a": "gpt2-large",
+    "b": "TinyLlama-1.1B",
+    "labels": {
+     "nouns": 0.809,
+     "who": 0.816,
+     "whom": 0.8021,
+     "verb": 0.9913,
+     "voice": 1.0,
+     "whole": 0.6476
+    },
+    "last_at_first": [
+     0.8611,
+     0.8698,
+     0.8628,
+     0.8576,
+     0.8576,
+     0.8646,
+     0.8212,
+     0.8628
+    ],
+    "agreed": 0.842,
+    "understood": 1,
+    "voice_clues": [
+     0.006,
+     -1.8616,
+     -1.9701,
+     0.1213,
+     -1.3228,
+     -0.3832,
+     -1.2519,
+     -1.1149
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.6354,
+     "whom": 0.6198,
+     "both": 0.3568,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.3568,
+     "whole": 0.3568
+    },
+    "read_anyway": {
+     "who": 0.5547,
+     "whom": 0.5052,
+     "both": 0.2396,
+     "turned": 0.0026,
+     "verb": 0.9974,
+     "voice": 1.0,
+     "all": 0.2396,
+     "whole": 0.2396
+    },
+    "read": {
+     "who": 0.5547,
+     "whom": 0.5052,
+     "both": 0.2396,
+     "turned": 0.0026,
+     "verb": 0.9974,
+     "voice": 1.0,
+     "all": 0.2396,
+     "whole": 0.2396
+    },
+    "as_before": {
+     "nouns": 0.2934,
+     "who": 0.2969,
+     "whom": 0.2899,
+     "verb": 0.8021,
+     "voice": 1.0,
+     "whole": 0.0104
+    }
+   },
+   {
+    "a": "pythia-410m",
+    "b": "gemma-2-2b",
+    "labels": {
+     "nouns": 0.7743,
+     "who": 0.7778,
+     "whom": 0.7708,
+     "verb": 0.9878,
+     "voice": 0.9965,
+     "whole": 0.6198
+    },
+    "last_at_first": [
+     0.8264,
+     0.7587,
+     0.7882,
+     0.7639,
+     0.7917,
+     0.7656,
+     0.7326,
+     0.7847
+    ],
+    "agreed": 0.7457,
+    "understood": 1,
+    "voice_clues": [
+     0.883,
+     -0.5424,
+     0.2834,
+     0.6219,
+     0.6033,
+     0.8346,
+     0.612,
+     -0.2286
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.6484,
+     "whom": 0.6536,
+     "both": 0.3906,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.3906,
+     "whole": 0.3906
+    },
+    "read_anyway": {
+     "who": 0.5234,
+     "whom": 0.5052,
+     "both": 0.237,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.237,
+     "whole": 0.237
+    },
+    "read": {
+     "who": 0.5234,
+     "whom": 0.5052,
+     "both": 0.237,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.237,
+     "whole": 0.237
+    },
+    "as_before": {
+     "nouns": 0.0773,
+     "who": 0.0747,
+     "whom": 0.0799,
+     "verb": 0.6562,
+     "voice": 0.0035,
+     "whole": 0.0
+    }
+   },
+   {
+    "a": "pythia-410m",
+    "b": "gpt2",
+    "labels": {
+     "nouns": 0.7509,
+     "who": 0.7552,
+     "whom": 0.7465,
+     "verb": 0.5729,
+     "voice": 0.9965,
+     "whole": 0.3194
+    },
+    "last_at_first": [
+     0.7587,
+     0.7517,
+     0.7431,
+     0.7691,
+     0.7222,
+     0.7656,
+     0.7188,
+     0.7517
+    ],
+    "agreed": 0.7205,
+    "understood": 1,
+    "voice_clues": [
+     2.5949,
+     3.5551,
+     2.8293,
+     3.2279,
+     2.8596,
+     2.4337,
+     3.1619,
+     2.1967
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.6484,
+     "whom": 0.6536,
+     "both": 0.3906,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.3906,
+     "whole": 0.3906
+    },
+    "read_anyway": {
+     "who": 0.5104,
+     "whom": 0.4922,
+     "both": 0.2318,
+     "turned": 0.0,
+     "verb": 0.5625,
+     "voice": 1.0,
+     "all": 0.151,
+     "whole": 0.151
+    },
+    "read": {
+     "who": 0.5104,
+     "whom": 0.4922,
+     "both": 0.2318,
+     "turned": 0.0,
+     "verb": 0.5625,
+     "voice": 1.0,
+     "all": 0.151,
+     "whole": 0.151
+    },
+    "as_before": {
+     "nouns": 0.2361,
+     "who": 0.2413,
+     "whom": 0.2309,
+     "verb": 0.5573,
+     "voice": 0.9965,
+     "whole": 0.0069
+    }
+   },
+   {
+    "a": "pythia-410m",
+    "b": "gpt2-large",
+    "labels": {
+     "nouns": 0.7517,
+     "who": 0.75,
+     "whom": 0.7535,
+     "verb": 0.934,
+     "voice": 0.9965,
+     "whole": 0.533
+    },
+    "last_at_first": [
+     0.7569,
+     0.8056,
+     0.7344,
+     0.7587,
+     0.7656,
+     0.8003,
+     0.75,
+     0.7483
+    ],
+    "agreed": 0.7118,
+    "understood": 1,
+    "voice_clues": [
+     3.177,
+     1.8243,
+     3.5374,
+     2.7908,
+     2.7065,
+     2.3724,
+     2.2873,
+     2.8653
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.6484,
+     "whom": 0.6536,
+     "both": 0.3906,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.3906,
+     "whole": 0.3906
+    },
+    "read_anyway": {
+     "who": 0.5365,
+     "whom": 0.4792,
+     "both": 0.2266,
+     "turned": 0.0,
+     "verb": 0.9375,
+     "voice": 1.0,
+     "all": 0.2109,
+     "whole": 0.2109
+    },
+    "read": {
+     "who": 0.5365,
+     "whom": 0.4792,
+     "both": 0.2266,
+     "turned": 0.0,
+     "verb": 0.9375,
+     "voice": 1.0,
+     "all": 0.2109,
+     "whole": 0.2109
+    },
+    "as_before": {
+     "nouns": 0.2908,
+     "who": 0.2865,
+     "whom": 0.2951,
+     "verb": 0.7865,
+     "voice": 0.9965,
+     "whole": 0.0156
+    }
+   },
+   {
+    "a": "pythia-410m",
+    "b": "SmolLM2-1.7B",
+    "labels": {
+     "nouns": 0.7387,
+     "who": 0.7309,
+     "whom": 0.7465,
+     "verb": 0.6858,
+     "voice": 0.9965,
+     "whole": 0.3698
+    },
+    "last_at_first": [
+     0.7674,
+     0.7569,
+     0.7604,
+     0.6875,
+     0.7483,
+     0.7049,
+     0.7413,
+     0.7326
+    ],
+    "agreed": 0.6979,
+    "understood": 1,
+    "voice_clues": [
+     1.7457,
+     1.089,
+     1.5194,
+     1.3404,
+     1.3673,
+     1.2443,
+     1.6525,
+     1.127
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.6484,
+     "whom": 0.6536,
+     "both": 0.3906,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.3906,
+     "whole": 0.3906
+    },
+    "read_anyway": {
+     "who": 0.5026,
+     "whom": 0.5052,
+     "both": 0.2188,
+     "turned": 0.0026,
+     "verb": 0.6875,
+     "voice": 1.0,
+     "all": 0.151,
+     "whole": 0.151
+    },
+    "read": {
+     "who": 0.5026,
+     "whom": 0.5052,
+     "both": 0.2188,
+     "turned": 0.0026,
+     "verb": 0.6875,
+     "voice": 1.0,
+     "all": 0.151,
+     "whole": 0.151
+    },
+    "as_before": {
+     "nouns": 0.2361,
+     "who": 0.2413,
+     "whom": 0.2309,
+     "verb": 0.7587,
+     "voice": 0.9965,
+     "whole": 0.0052
+    }
+   },
+   {
+    "a": "pythia-410m",
+    "b": "TinyLlama-1.1B",
+    "labels": {
+     "nouns": 0.7778,
+     "who": 0.7951,
+     "whom": 0.7604,
+     "verb": 0.9271,
+     "voice": 0.9965,
+     "whole": 0.599
+    },
+    "last_at_first": [
+     0.7431,
+     0.7691,
+     0.8316,
+     0.7361,
+     0.7101,
+     0.7517,
+     0.7552,
+     0.8229
+    ],
+    "agreed": 0.7036,
+    "understood": 1,
+    "voice_clues": [
+     1.8459,
+     1.2851,
+     1.4288,
+     2.2691,
+     1.7223,
+     1.7507,
+     1.7024,
+     0.8729
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.6484,
+     "whom": 0.6536,
+     "both": 0.3906,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.3906,
+     "whole": 0.3906
+    },
+    "read_anyway": {
+     "who": 0.5052,
+     "whom": 0.4948,
+     "both": 0.2083,
+     "turned": 0.0,
+     "verb": 0.9375,
+     "voice": 1.0,
+     "all": 0.1979,
+     "whole": 0.1979
+    },
+    "read": {
+     "who": 0.5052,
+     "whom": 0.4948,
+     "both": 0.2083,
+     "turned": 0.0,
+     "verb": 0.9375,
+     "voice": 1.0,
+     "all": 0.1979,
+     "whole": 0.1979
+    },
+    "as_before": {
+     "nouns": 0.2283,
+     "who": 0.2569,
+     "whom": 0.1997,
+     "verb": 0.7934,
+     "voice": 0.9965,
+     "whole": 0.0052
+    }
+   },
+   {
+    "a": "SmolLM2-1.7B",
+    "b": "gemma-2-2b",
+    "labels": {
+     "nouns": 0.6389,
+     "who": 0.6597,
+     "whom": 0.6181,
+     "verb": 0.9705,
+     "voice": 0.9983,
+     "whole": 0.3993
+    },
+    "last_at_first": [
+     0.625,
+     0.5903,
+     0.6059,
+     0.6406,
+     0.6285,
+     0.6007,
+     0.6215,
+     0.6476
+    ],
+    "agreed": 0.6202,
+    "understood": 1,
+    "voice_clues": [
+     3.9696,
+     3.545,
+     4.4886,
+     2.5964,
+     3.4717,
+     3.2119,
+     2.8645,
+     3.8671
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.4766,
+     "whom": 0.4271,
+     "both": 0.2161,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.2161,
+     "whole": 0.2161
+    },
+    "read_anyway": {
+     "who": 0.3776,
+     "whom": 0.3177,
+     "both": 0.112,
+     "turned": 0.0026,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.112,
+     "whole": 0.112
+    },
+    "read": {
+     "who": 0.3776,
+     "whom": 0.3177,
+     "both": 0.112,
+     "turned": 0.0026,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.112,
+     "whole": 0.112
+    },
+    "as_before": {
+     "nouns": 0.2222,
+     "who": 0.2448,
+     "whom": 0.1997,
+     "verb": 0.8403,
+     "voice": 0.9983,
+     "whole": 0.0052
+    }
+   },
+   {
+    "a": "SmolLM2-1.7B",
+    "b": "gpt2",
+    "labels": {
+     "nouns": 0.421,
+     "who": 0.4358,
+     "whom": 0.4062,
+     "verb": 0.6111,
+     "voice": 0.9983,
+     "whole": 0.1076
+    },
+    "last_at_first": [
+     0.4688,
+     0.3906,
+     0.4375,
+     0.3889,
+     0.3924,
+     0.5069,
+     0.4444,
+     0.4497
+    ],
+    "agreed": 0.4362,
+    "understood": 1,
+    "voice_clues": [
+     2.4883,
+     1.599,
+     2.3618,
+     2.2887,
+     2.8536,
+     1.3885,
+     2.3194,
+     1.7876
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.4661,
+     "whom": 0.4193,
+     "both": 0.2083,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.2083,
+     "whole": 0.2083
+    },
+    "read_anyway": {
+     "who": 0.2344,
+     "whom": 0.1875,
+     "both": 0.0417,
+     "turned": 0.0,
+     "verb": 0.625,
+     "voice": 1.0,
+     "all": 0.0339,
+     "whole": 0.0339
+    },
+    "read": {
+     "who": 0.2344,
+     "whom": 0.1875,
+     "both": 0.0417,
+     "turned": 0.0,
+     "verb": 0.625,
+     "voice": 1.0,
+     "all": 0.0339,
+     "whole": 0.0339
+    },
+    "as_before": {
+     "nouns": 0.1363,
+     "who": 0.1615,
+     "whom": 0.1111,
+     "verb": 0.4062,
+     "voice": 0.9983,
+     "whole": 0.0017
+    }
+   },
+   {
+    "a": "SmolLM2-1.7B",
+    "b": "gpt2-large",
+    "labels": {
+     "nouns": 0.6163,
+     "who": 0.6146,
+     "whom": 0.6181,
+     "verb": 0.9132,
+     "voice": 0.9983,
+     "whole": 0.3576
+    },
+    "last_at_first": [
+     0.5573,
+     0.5799,
+     0.5816,
+     0.5729,
+     0.5538,
+     0.5608,
+     0.559,
+     0.5608
+    ],
+    "agreed": 0.5694,
+    "understood": 1,
+    "voice_clues": [
+     3.434,
+     3.5204,
+     4.1563,
+     3.1925,
+     3.3166,
+     3.6414,
+     3.4878,
+     3.2435
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.4766,
+     "whom": 0.4271,
+     "both": 0.2161,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.2161,
+     "whole": 0.2161
+    },
+    "read_anyway": {
+     "who": 0.349,
+     "whom": 0.3281,
+     "both": 0.1068,
+     "turned": 0.0,
+     "verb": 0.9375,
+     "voice": 1.0,
+     "all": 0.1042,
+     "whole": 0.1042
+    },
+    "read": {
+     "who": 0.349,
+     "whom": 0.3281,
+     "both": 0.1068,
+     "turned": 0.0,
+     "verb": 0.9375,
+     "voice": 1.0,
+     "all": 0.1042,
+     "whole": 0.1042
+    },
+    "as_before": {
+     "nouns": 0.1632,
+     "who": 0.1736,
+     "whom": 0.1528,
+     "verb": 0.9583,
+     "voice": 0.9983,
+     "whole": 0.0052
+    }
+   },
+   {
+    "a": "SmolLM2-1.7B",
+    "b": "pythia-410m",
+    "labels": {
+     "nouns": 0.5677,
+     "who": 0.5885,
+     "whom": 0.5469,
+     "verb": 0.9271,
+     "voice": 0.9983,
+     "whole": 0.2917
+    },
+    "last_at_first": [
+     0.4826,
+     0.5347,
+     0.5052,
+     0.4219,
+     0.5556,
+     0.4688,
+     0.5833,
+     0.4705
+    ],
+    "agreed": 0.4379,
+    "understood": 1,
+    "voice_clues": [
+     1.66,
+     1.61,
+     1.1208,
+     1.8811,
+     1.1086,
+     1.8217,
+     1.7932,
+     0.7236
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.4766,
+     "whom": 0.4271,
+     "both": 0.2161,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.2161,
+     "whole": 0.2161
+    },
+    "read_anyway": {
+     "who": 0.3203,
+     "whom": 0.2578,
+     "both": 0.0833,
+     "turned": 0.0,
+     "verb": 0.9427,
+     "voice": 1.0,
+     "all": 0.0833,
+     "whole": 0.0833
+    },
+    "read": {
+     "who": 0.3203,
+     "whom": 0.2578,
+     "both": 0.0833,
+     "turned": 0.0,
+     "verb": 0.9427,
+     "voice": 1.0,
+     "all": 0.0833,
+     "whole": 0.0833
+    },
+    "as_before": {
+     "nouns": 0.1615,
+     "who": 0.1753,
+     "whom": 0.1476,
+     "verb": 0.8038,
+     "voice": 0.9983,
+     "whole": 0.0069
+    }
+   },
+   {
+    "a": "SmolLM2-1.7B",
+    "b": "TinyLlama-1.1B",
+    "labels": {
+     "nouns": 0.5877,
+     "who": 0.5885,
+     "whom": 0.5868,
+     "verb": 0.9757,
+     "voice": 0.9983,
+     "whole": 0.3455
+    },
+    "last_at_first": [
+     0.6111,
+     0.5382,
+     0.5747,
+     0.5885,
+     0.5833,
+     0.5451,
+     0.5556,
+     0.5608
+    ],
+    "agreed": 0.5703,
+    "understood": 1,
+    "voice_clues": [
+     2.1175,
+     2.2235,
+     1.4053,
+     2.3495,
+     1.6517,
+     2.6138,
+     1.4421,
+     2.1824
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.4766,
+     "whom": 0.4271,
+     "both": 0.2161,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.2161,
+     "whole": 0.2161
+    },
+    "read_anyway": {
+     "who": 0.3464,
+     "whom": 0.3125,
+     "both": 0.0938,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.0938,
+     "whole": 0.0938
+    },
+    "read": {
+     "who": 0.3464,
+     "whom": 0.3125,
+     "both": 0.0938,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.0938,
+     "whole": 0.0938
+    },
+    "as_before": {
+     "nouns": 0.1814,
+     "who": 0.184,
+     "whom": 0.1788,
+     "verb": 0.8316,
+     "voice": 0.9983,
+     "whole": 0.0104
+    }
+   },
+   {
+    "a": "TinyLlama-1.1B",
+    "b": "gemma-2-2b",
+    "labels": {
+     "nouns": 0.4401,
+     "who": 0.4549,
+     "whom": 0.4253,
+     "verb": 0.9878,
+     "voice": 0.9965,
+     "whole": 0.1285
+    },
+    "last_at_first": [
+     0.5833,
+     0.5486,
+     0.5903,
+     0.5833,
+     0.5903,
+     0.5747,
+     0.599,
+     0.5747
+    ],
+    "agreed": 0.5469,
+    "understood": 1,
+    "voice_clues": [
+     1.6902,
+     2.2222,
+     2.5153,
+     1.8855,
+     2.3881,
+     2.0179,
+     2.0489,
+     2.0964
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.4844,
+     "whom": 0.474,
+     "both": 0.237,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.237,
+     "whole": 0.237
+    },
+    "read_anyway": {
+     "who": 0.2604,
+     "whom": 0.237,
+     "both": 0.0365,
+     "turned": 0.0,
+     "verb": 0.9974,
+     "voice": 1.0,
+     "all": 0.0365,
+     "whole": 0.0365
+    },
+    "read": {
+     "who": 0.2604,
+     "whom": 0.237,
+     "both": 0.0365,
+     "turned": 0.0,
+     "verb": 0.9974,
+     "voice": 1.0,
+     "all": 0.0365,
+     "whole": 0.0365
+    },
+    "as_before": {
+     "nouns": 0.2118,
+     "who": 0.2066,
+     "whom": 0.217,
+     "verb": 0.9722,
+     "voice": 0.9965,
+     "whole": 0.0069
+    }
+   },
+   {
+    "a": "TinyLlama-1.1B",
+    "b": "gpt2",
+    "labels": {
+     "nouns": 0.3637,
+     "who": 0.3733,
+     "whom": 0.3542,
+     "verb": 0.4931,
+     "voice": 0.9965,
+     "whole": 0.0538
+    },
+    "last_at_first": [
+     0.4861,
+     0.5069,
+     0.5538,
+     0.4878,
+     0.441,
+     0.5417,
+     0.533,
+     0.5677
+    ],
+    "agreed": 0.4818,
+    "understood": 1,
+    "voice_clues": [
+     3.1528,
+     0.8964,
+     1.4016,
+     2.3922,
+     1.6378,
+     1.6476,
+     2.4771,
+     0.7147
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.487,
+     "whom": 0.474,
+     "both": 0.2396,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.2396,
+     "whole": 0.2396
+    },
+    "read_anyway": {
+     "who": 0.2526,
+     "whom": 0.25,
+     "both": 0.0182,
+     "turned": 0.0,
+     "verb": 0.5,
+     "voice": 1.0,
+     "all": 0.013,
+     "whole": 0.013
+    },
+    "read": {
+     "who": 0.2526,
+     "whom": 0.25,
+     "both": 0.0182,
+     "turned": 0.0,
+     "verb": 0.5,
+     "voice": 1.0,
+     "all": 0.013,
+     "whole": 0.013
+    },
+    "as_before": {
+     "nouns": 0.1562,
+     "who": 0.1667,
+     "whom": 0.1458,
+     "verb": 0.3056,
+     "voice": 0.9965,
+     "whole": 0.0035
+    }
+   },
+   {
+    "a": "TinyLlama-1.1B",
+    "b": "gpt2-large",
+    "labels": {
+     "nouns": 0.4306,
+     "who": 0.441,
+     "whom": 0.4201,
+     "verb": 0.9913,
+     "voice": 0.9965,
+     "whole": 0.1562
+    },
+    "last_at_first": [
+     0.5226,
+     0.6094,
+     0.5625,
+     0.5781,
+     0.6076,
+     0.559,
+     0.625,
+     0.6024
+    ],
+    "agreed": 0.5312,
+    "understood": 1,
+    "voice_clues": [
+     1.9576,
+     1.932,
+     1.8551,
+     1.5953,
+     2.0721,
+     1.8841,
+     1.4214,
+     2.3371
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.4844,
+     "whom": 0.474,
+     "both": 0.237,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.237,
+     "whole": 0.237
+    },
+    "read_anyway": {
+     "who": 0.2422,
+     "whom": 0.2266,
+     "both": 0.0234,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.0234,
+     "whole": 0.0234
+    },
+    "read": {
+     "who": 0.2422,
+     "whom": 0.2266,
+     "both": 0.0234,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.0234,
+     "whole": 0.0234
+    },
+    "as_before": {
+     "nouns": 0.2005,
+     "who": 0.2083,
+     "whom": 0.1927,
+     "verb": 0.9635,
+     "voice": 0.9965,
+     "whole": 0.0035
+    }
+   },
+   {
+    "a": "TinyLlama-1.1B",
+    "b": "pythia-410m",
+    "labels": {
+     "nouns": 0.4045,
+     "who": 0.4201,
+     "whom": 0.3889,
+     "verb": 0.9913,
+     "voice": 0.9965,
+     "whole": 0.1302
+    },
+    "last_at_first": [
+     0.5052,
+     0.5399,
+     0.5243,
+     0.5434,
+     0.4583,
+     0.5295,
+     0.5174,
+     0.4896
+    ],
+    "agreed": 0.4644,
+    "understood": 1,
+    "voice_clues": [
+     2.5153,
+     2.3295,
+     1.8989,
+     2.2662,
+     1.8126,
+     2.1814,
+     2.4759,
+     2.5447
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.4792,
+     "whom": 0.4688,
+     "both": 0.237,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.237,
+     "whole": 0.237
+    },
+    "read_anyway": {
+     "who": 0.2318,
+     "whom": 0.2109,
+     "both": 0.0156,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.0156,
+     "whole": 0.0156
+    },
+    "read": {
+     "who": 0.2318,
+     "whom": 0.2109,
+     "both": 0.0156,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.0156,
+     "whole": 0.0156
+    },
+    "as_before": {
+     "nouns": 0.1597,
+     "who": 0.1597,
+     "whom": 0.1597,
+     "verb": 0.8472,
+     "voice": 0.9965,
+     "whole": 0.0069
+    }
+   },
+   {
+    "a": "TinyLlama-1.1B",
+    "b": "SmolLM2-1.7B",
+    "labels": {
+     "nouns": 0.5182,
+     "who": 0.526,
+     "whom": 0.5104,
+     "verb": 0.9913,
+     "voice": 0.9965,
+     "whole": 0.2465
+    },
+    "last_at_first": [
+     0.5451,
+     0.5712,
+     0.5972,
+     0.592,
+     0.592,
+     0.5712,
+     0.6146,
+     0.5295
+    ],
+    "agreed": 0.5217,
+    "understood": 1,
+    "voice_clues": [
+     2.7091,
+     3.3205,
+     3.8388,
+     2.7789,
+     2.9529,
+     3.0667,
+     3.4207,
+     2.7028
+    ],
+    "right_about_itself": 1,
+    "told": {
+     "who": 0.4844,
+     "whom": 0.474,
+     "both": 0.237,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.237,
+     "whole": 0.237
+    },
+    "read_anyway": {
+     "who": 0.3151,
+     "whom": 0.3229,
+     "both": 0.0677,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.0677,
+     "whole": 0.0677
+    },
+    "read": {
+     "who": 0.3151,
+     "whom": 0.3229,
+     "both": 0.0677,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.0677,
+     "whole": 0.0677
+    },
+    "as_before": {
+     "nouns": 0.1823,
+     "who": 0.1823,
+     "whom": 0.1823,
+     "verb": 0.8056,
+     "voice": 0.9965,
+     "whole": 0.0035
+    }
+   }
+  ],
+  "chorus_rows": [
+   {
+    "b": "gemma-2-2b",
+    "senders": [
+     "gpt2",
+     "pythia-410m",
+     "SmolLM2-1.7B",
+     "TinyLlama-1.1B"
+    ],
+    "understood": [
+     "gpt2",
+     "pythia-410m",
+     "SmolLM2-1.7B",
+     "TinyLlama-1.1B"
+    ],
+    "read": {
+     "who": 0.6615,
+     "whom": 0.5781,
+     "both": 0.3125,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.3125,
+     "whole": 0.3125
+    }
+   },
+   {
+    "b": "gpt2",
+    "senders": [
+     "gemma-2-2b",
+     "pythia-410m",
+     "SmolLM2-1.7B",
+     "TinyLlama-1.1B"
+    ],
+    "understood": [
+     "gemma-2-2b",
+     "pythia-410m",
+     "SmolLM2-1.7B",
+     "TinyLlama-1.1B"
+    ],
+    "read": {
+     "who": 0.5599,
+     "whom": 0.5312,
+     "both": 0.2448,
+     "turned": 0.0,
+     "verb": 0.7214,
+     "voice": 1.0,
+     "all": 0.1979,
+     "whole": 0.1979
+    }
+   },
+   {
+    "b": "gpt2-large",
+    "senders": [
+     "gemma-2-2b",
+     "pythia-410m",
+     "SmolLM2-1.7B",
+     "TinyLlama-1.1B"
+    ],
+    "understood": [
+     "gemma-2-2b",
+     "pythia-410m",
+     "SmolLM2-1.7B",
+     "TinyLlama-1.1B"
+    ],
+    "read": {
+     "who": 0.6302,
+     "whom": 0.5755,
+     "both": 0.3125,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.3125,
+     "whole": 0.3125
+    }
+   },
+   {
+    "b": "pythia-410m",
+    "senders": [
+     "gemma-2-2b",
+     "gpt2",
+     "SmolLM2-1.7B",
+     "TinyLlama-1.1B"
+    ],
+    "understood": [
+     "gemma-2-2b",
+     "gpt2",
+     "SmolLM2-1.7B",
+     "TinyLlama-1.1B"
+    ],
+    "read": {
+     "who": 0.5599,
+     "whom": 0.5365,
+     "both": 0.1875,
+     "turned": 0.0,
+     "verb": 1.0,
+     "voice": 1.0,
+     "all": 0.1875,
+     "whole": 0.1875
+    }
+   },
+   {
+    "b": "SmolLM2-1.7B",
+    "senders": [
+     "gemma-2-2b",
+     "gpt2",
+     "pythia-410m",
+     "TinyLlama-1.1B"
+    ],
+    "understood": [
+     "gemma-2-2b",
+     "gpt2",
+     "pythia-410m",
+     "TinyLlama-1.1B"
+    ],
+    "read": {
+     "who": 0.638,
+     "whom": 0.625,
+     "both": 0.3177,
+     "turned": 0.0,
+     "verb": 0.9974,
+     "voice": 1.0,
+     "all": 0.3177,
+     "whole": 0.3177
+    }
+   },
+   {
+    "b": "TinyLlama-1.1B",
+    "senders": [
+     "gemma-2-2b",
+     "gpt2",
+     "pythia-410m",
+     "SmolLM2-1.7B"
+    ],
+    "understood": [
+     "gemma-2-2b",
+     "gpt2",
+     "pythia-410m",
+     "SmolLM2-1.7B"
+    ],
+    "read": {
+     "who": 0.6693,
+     "whom": 0.625,
+     "both": 0.3385,
+     "turned": 0.0,
+     "verb": 0.9922,
+     "voice": 1.0,
+     "all": 0.3385,
+     "whole": 0.3385
+    }
+   }
+  ],
+  "dealt_rows": [
+   {
+    "a": "gemma-2-2b",
+    "b": "gpt2",
+    "labels": {
+     "nouns": 0.0104,
+     "who": 0.0156,
+     "whom": 0.0052,
+     "verb": 0.0,
+     "voice": 1.0,
+     "whole": 0.0
+    },
+    "last_at_first": [
+     0.0087,
+     0.0035,
+     0.0052,
+     0.0087,
+     0.0052,
+     0.0139,
+     0.0035,
+     0.0122
+    ],
+    "agreed": 0.0052,
+    "understood": 0,
+    "voice_clues": [
+     -0.4012,
+     0.3254,
+     1.0312,
+     0.9912,
+     -0.9159,
+     -0.8678,
+     -0.7571,
+     -1.6412
+    ],
+    "right_about_itself": 1
+   },
+   {
+    "a": "gpt2",
+    "b": "gemma-2-2b",
+    "labels": {
+     "nouns": 0.0017,
+     "who": 0.0017,
+     "whom": 0.0017,
+     "verb": 0.0,
+     "voice": 1.0,
+     "whole": 0.0
+    },
+    "last_at_first": [
+     0.0017,
+     0.0035,
+     0.0052,
+     0.0017,
+     0.0017,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "agreed": 0.0113,
+    "understood": 0,
+    "voice_clues": [
+     0.4188,
+     -0.5827,
+     -0.3264,
+     0.5365,
+     0.8401,
+     -0.5409,
+     0.4703,
+     -0.8969
+    ],
+    "right_about_itself": 1
+   },
+   {
+    "a": "gpt2-large",
+    "b": "gemma-2-2b",
+    "labels": {
+     "nouns": 0.0043,
+     "who": 0.0017,
+     "whom": 0.0069,
+     "verb": 0.1233,
+     "voice": 1.0,
+     "whole": 0.0
+    },
+    "last_at_first": [
+     0.0139,
+     0.0017,
+     0.0069,
+     0.0,
+     0.0,
+     0.0052,
+     0.0017,
+     0.0052
+    ],
+    "agreed": 0.0104,
+    "understood": 0,
+    "voice_clues": [
+     -1.4343,
+     -1.029,
+     -2.3813,
+     -1.2738,
+     -1.7071,
+     -1.4158,
+     -1.3418,
+     -2.1436
+    ],
+    "right_about_itself": 1
+   },
+   {
+    "a": "pythia-410m",
+    "b": "gemma-2-2b",
+    "labels": {
+     "nouns": 0.0035,
+     "who": 0.0017,
+     "whom": 0.0052,
+     "verb": 0.1285,
+     "voice": 0.0035,
+     "whole": 0.0
+    },
+    "last_at_first": [
+     0.0017,
+     0.0017,
+     0.0069,
+     0.0,
+     0.0,
+     0.0069,
+     0.0,
+     0.0017
+    ],
+    "agreed": 0.0126,
+    "understood": 0,
+    "voice_clues": [
+     -1.9284,
+     -0.234,
+     -0.2141,
+     -2.2569,
+     -0.8548,
+     -1.2128,
+     -0.2535,
+     -1.1568
+    ],
+    "right_about_itself": 1
+   },
+   {
+    "a": "SmolLM2-1.7B",
+    "b": "gemma-2-2b",
+    "labels": {
+     "nouns": 0.0026,
+     "who": 0.0017,
+     "whom": 0.0035,
+     "verb": 0.2448,
+     "voice": 0.9983,
+     "whole": 0.0
+    },
+    "last_at_first": [
+     0.0,
+     0.0035,
+     0.0017,
+     0.0,
+     0.0,
+     0.0,
+     0.0035,
+     0.0
+    ],
+    "agreed": 0.0069,
+    "understood": 0,
+    "voice_clues": [
+     1.8794,
+     1.7161,
+     2.5762,
+     1.9056,
+     1.8905,
+     2.6233,
+     2.6615,
+     0.9608
+    ],
+    "right_about_itself": 1
+   },
+   {
+    "a": "TinyLlama-1.1B",
+    "b": "gemma-2-2b",
+    "labels": {
+     "nouns": 0.0043,
+     "who": 0.0052,
+     "whom": 0.0035,
+     "verb": 0.309,
+     "voice": 0.9965,
+     "whole": 0.0
+    },
+    "last_at_first": [
+     0.0017,
+     0.0017,
+     0.0087,
+     0.0,
+     0.0,
+     0.0,
+     0.0017,
+     0.0104
+    ],
+    "agreed": 0.0135,
+    "understood": 0,
+    "voice_clues": [
+     1.1214,
+     2.6121,
+     1.7749,
+     1.8344,
+     1.3264,
+     1.6577,
+     1.486,
+     1.1549
+    ],
+    "right_about_itself": 1
+   }
+  ],
+  "dictionary": {
+   "found": 0.9056,
+   "mended": 0.9911
+  },
+  "understood": 1.0,
+  "right_about_itself": 1.0,
+  "claimed_and_wrong": 0,
+  "voice_settled": 1.0,
+  "labels": {
+   "nouns": 0.5818,
+   "who": 0.5921,
+   "whom": 0.5714,
+   "verb": 0.8521,
+   "voice": 0.9984,
+   "whole": 0.3018
+  },
+  "as_before": {
+   "nouns": 0.2128,
+   "who": 0.2228,
+   "whom": 0.2027,
+   "verb": 0.7113,
+   "voice": 0.9273,
+   "whole": 0.0056
+  },
+  "labels_whole_min": 0.0538,
+  "read": {
+   "n_rows": 28,
+   "who": 0.404396,
+   "whom": 0.378989,
+   "both": 0.111054,
+   "turned": 0.000279,
+   "verb": 0.861979,
+   "voice": 1.0,
+   "all": 0.102582,
+   "whole": 0.102582,
+   "whole_min": 0.0078,
+   "both_min": 0.013
+  },
+  "read_anyway": {
+   "n_rows": 28,
+   "who": 0.404396,
+   "whom": 0.378989,
+   "both": 0.111054,
+   "turned": 0.000279,
+   "verb": 0.861979,
+   "voice": 1.0,
+   "all": 0.102582,
+   "whole": 0.102582,
+   "whole_min": 0.0078,
+   "both_min": 0.013
+  },
+  "told": {
+   "n_rows": 28,
+   "who": 0.586686,
+   "whom": 0.566871,
+   "both": 0.319843,
+   "turned": 0.0,
+   "verb": 0.999536,
+   "voice": 1.0,
+   "all": 0.319843,
+   "whole": 0.319843,
+   "whole_min": 0.2083,
+   "both_min": 0.2083
+  },
+  "chorus": {
+   "whole": 0.277767,
+   "whole_min": 0.1875
+  },
+  "control": {
+   "set_is_the_plans": 1,
+   "models_present": [
+    "gpt2-medium",
+    "pythia-1.4b",
+    "Qwen3-0.6B",
+    "bloom-560m",
+    "gemma-3-1b",
+    "mamba-1.4b",
+    "gemma-2-2b",
+    "gpt2",
+    "gpt2-large",
+    "pythia-410m",
+    "SmolLM2-1.7B",
+    "TinyLlama-1.1B"
+   ],
+   "models_missing": [],
+   "together_against_alone": 1,
+   "against_stored_words": 1,
+   "shapes_ok": 1,
+   "read_again_as_before": 1,
+   "models_read": [
+    "gemma-2-2b",
+    "gpt2",
+    "gpt2-large",
+    "pythia-410m",
+    "SmolLM2-1.7B",
+    "TinyLlama-1.1B"
+   ],
+   "n_models": 6,
+   "events_in_common": 0,
+   "events_told_twice": 0,
+   "dealt_understood": 0,
+   "dealt_whole": 0.0,
+   "ok": 1
+  }
+ }
+}

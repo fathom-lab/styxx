@@ -1,0 +1,516 @@
+{
+ "source": "papers/mind-instrument/telepathy-v1/RESULT_telepathy_v1_strangers_2026_12_26.md",
+ "pairs": 30,
+ "understood": 23,
+ "whole_one": 0.169,
+ "whole_told": 0.3,
+ "whole_several": 0.596,
+ "shown": [
+  {
+   "which": "the middle pair",
+   "from": "mamba-1.4b",
+   "to": "pythia-1.4b",
+   "understood": true,
+   "whole": 0.143,
+   "messages": [
+    {
+     "sent": "the rocket followed the twin",
+     "said": "the dome followed the twin",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the athlete pushed the package",
+     "said": "the student pushed the package",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the professor reached the teenager",
+     "said": "the student reached the physician",
+     "same": [
+      false,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the tourist watched the girl",
+     "said": "the student watched the girl",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the deer replaced the telephone",
+     "said": "the wolves replaced the telephone",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the photographer guarded the wife",
+     "said": "the pastor guarded the wife",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the farm dropped the manager",
+     "said": "the nursery dropped the manager",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the witness moved the twin",
+     "said": "the jury moved the twin",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the boy moved the cave",
+     "said": "the slave moved the cave",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the whale carried the actor",
+     "said": "the whale carried the actress",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the teenager joined the market",
+     "said": "the grandson joined the tournament",
+     "same": [
+      false,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the cow covered the surgeon",
+     "said": "the baby covered the surgeon",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the twin was followed by the rocket",
+     "said": "the rebel was followed by the rocket",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the package was pushed by the athlete",
+     "said": "the file was pushed by the athlete",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the teenager was reached by the professor",
+     "said": "the painter was reached by the professor",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the girl was watched by the tourist",
+     "said": "the passenger was watched by the politician",
+     "same": [
+      false,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the telephone was replaced by the deer",
+     "said": "the telephone was replaced by the deer",
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the wife was guarded by the photographer",
+     "said": "the wife was guarded by the photographer",
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the manager was dropped by the farm",
+     "said": "the patient was dropped by the kitchen",
+     "same": [
+      false,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the twin was moved by the witness",
+     "said": "the officer was moved by the witness",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the cave was moved by the boy",
+     "said": "the tunnel was moved by the peasant",
+     "same": [
+      false,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the actor was carried by the whale",
+     "said": "the filmmaker was carried by the whale",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the market was joined by the teenager",
+     "said": "the timeline was joined by the teenager",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the surgeon was covered by the cow",
+     "said": "the physician was covered by the cow",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "which": "the best pair",
+   "from": "gpt2-medium",
+   "to": "pythia-1.4b",
+   "understood": true,
+   "whole": 0.398,
+   "messages": [
+    {
+     "sent": "the rocket followed the twin",
+     "said": "the rocket followed the twin",
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the athlete pushed the package",
+     "said": "the employer pushed the badge",
+     "same": [
+      false,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the professor reached the teenager",
+     "said": "the author reached the teenager",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the tourist watched the girl",
+     "said": "the tourist watched the girl",
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the deer replaced the telephone",
+     "said": "the sheep replaced the telephone",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the photographer guarded the wife",
+     "said": "the filmmaker guarded the wife",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the farm dropped the manager",
+     "said": "the farm dropped the manager",
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the witness moved the twin",
+     "said": "the gentleman moved the twin",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the boy moved the cave",
+     "said": "the boy moved the cave",
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the whale carried the actor",
+     "said": "the frog carried the actor",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the teenager joined the market",
+     "said": "the siblings joined the market",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the cow covered the surgeon",
+     "said": "the sheep covered the surgeon",
+     "same": [
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the twin was followed by the rocket",
+     "said": "the counterpart was followed by the rocket",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the package was pushed by the athlete",
+     "said": "the request was pushed by the athlete",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the teenager was reached by the professor",
+     "said": "the activist was reached by the professor",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the girl was watched by the tourist",
+     "said": "the woman was watched by the tourist",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the telephone was replaced by the deer",
+     "said": "the telephone was replaced by the deer",
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the wife was guarded by the photographer",
+     "said": "the wife was guarded by the photographer",
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the manager was dropped by the farm",
+     "said": "the manager was dropped by the farm",
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the twin was moved by the witness",
+     "said": "the manner was moved by the witness",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the cave was moved by the boy",
+     "said": "the cave was moved by the boy",
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the actor was carried by the whale",
+     "said": "the politician was carried by the whale",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the market was joined by the teenager",
+     "said": "the backs was joined by the teenager",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "sent": "the surgeon was covered by the cow",
+     "said": "the doctors was covered by the cow",
+     "same": [
+      true,
+      false,
+      true,
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "which": "a pair that did not understand",
+   "from": "Qwen3-0.6B",
+   "to": "gpt2-medium",
+   "understood": false,
+   "whole": 0.0,
+   "messages": []
+  }
+ ]
+}

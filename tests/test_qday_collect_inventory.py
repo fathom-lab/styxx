@@ -106,7 +106,12 @@ class World:
                                                              "reset": int(T.timestamp()) + 600}}}).encode(), b""
             if "/commits/" in args[2]:
                 return 0, b'{"verified":false,"reason":"unsigned"}\n', b""
-            return (0, b'[{"number":1}][{"number":2}]', b"") if "/pulls?" in args[2] else (0, b"[]", b"")
+            if "/pulls/" in args[2]:
+                return 0, b'{"number":2,"merged_by":"m"}\n', b""
+            if "/pulls?" in args[2]:
+                return 0, ('[{"number":1,"merge_commit_sha":null}][{"number":2,"merge_commit_sha":"%s"}]'
+                           % self.head).encode(), b""
+            return 0, b"[]", b""
         if "ls-remote" in args:
             return 0, b"abc\trefs/tags/v1\n", b""
         return ci.run(args, cwd=cwd, timeout=timeout)
@@ -163,6 +168,20 @@ def test_the_record_lists_follow_the_two_expressions(world):
     world.collect()
     assert (world.out / "S4_records.txt").read_text().split() == ["papers/x/PREREG_x.md", "papers/x/a.md.ots"]
     assert (world.out / "S7_records.txt").read_text().split() == ["styxx/slhdsa.py", "web/pq/verify.js"]
+
+
+def test_each_kept_pull_request_is_read_for_its_merging_account(world):
+    world.collect()
+    assert [c[2] for c in world.commands if c[0] == "gh" and "/pulls/" in c[2]] == ["repos/fathom-lab/styxx/pulls/2"]
+    row, = [json.loads(x) for x in (world.out / "S2_merged.jsonl").read_text().splitlines()]
+    assert row["id"] == "2" and json.loads(row["out"])["merged_by"] == "m"
+
+
+def test_no_kept_pull_request_is_an_empty_file(world):
+    world.collect()
+    col = world.collector()
+    col.one_each("S2", "none.jsonl", [], lambda n: ["gh", "api", n], 100, True)
+    assert (world.out / "none.jsonl").read_bytes() == b"" and col.items["none.jsonl"]["ok"]
 
 
 def test_dois_come_from_the_named_places_alone(world):

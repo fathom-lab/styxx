@@ -234,11 +234,10 @@ class Collector:
             self.say("  GitHub's hourly limit is close; waiting %d min" % (wait // 60 + 1))
             self.sleep(wait)
 
-    def per_commit(self, name, args_for, batch, github):
-        """One command per commit, one line per answer. The part file lets a cut-off run go on."""
+    def one_each(self, source, name, ids, args_for, batch, github):
+        """One command per id, one line per answer. The part file lets a cut-off run go on."""
         if name in self.items:
             return
-        ids = self.path("S1_commits.txt").read_text(encoding="utf-8").split()
         part, done = self.path(name + ".part"), {}
         if part.exists():
             for line in part.read_text(encoding="utf-8").splitlines():
@@ -262,17 +261,22 @@ class Collector:
                 with open(part, "ab") as f:
                     f.write("".join(json.dumps(r, sort_keys=True) + "\n" for r in got).encode("utf-8"))
                 done.update((r["id"], r) for r in got)
-                self.say("  %s: %d of %d commits" % (name, len(done), len(ids)))
+                self.say("  %s: %d of %d" % (name, len(done), len(ids)))
         data = "".join(json.dumps(done[i], sort_keys=True) + "\n" for i in ids).encode("utf-8")
         failed = [i for i in ids if done[i]["exit"] != 0]
-        self.save("S1", name, " ".join(args_for("<id>")), data, not failed, commits=len(ids), failed=failed)
-        part.unlink()
+        self.save(source, name, " ".join(args_for("<id>")), data, not failed, rows=len(ids), failed=failed)
+        if part.exists():
+            part.unlink()
+
+    def commits(self):
+        return self.path("S1_commits.txt").read_text(encoding="utf-8").split()
 
     def s1(self):
         self.save_command("S1", "S1_commits.txt", ["git", "rev-list", self.frame])
-        self.per_commit("S1_git.jsonl", lambda i: [
+        ids = self.commits()
+        self.one_each("S1", "S1_git.jsonl", ids, lambda i: [
             "git", "log", "-1", "--format=%H%x09%P%x09%G?%x09%GK%x09%aI%x09%cI%x09%an%x09%cn", i], 200, False)
-        self.per_commit("S1_github.jsonl", lambda i: [
+        self.one_each("S1", "S1_github.jsonl", ids, lambda i: [
             "gh", "api", "repos/%s/commits/%s" % (REPO, i), "--jq", ".commit.verification"], 100, True)
 
     def paged(self, source, name, address):
@@ -280,7 +284,14 @@ class Collector:
         return rows(data) if self.items[name]["ok"] else []
 
     def s2(self):
-        self.paged("S2", "S2_pulls.json", "repos/%s/pulls?state=closed&per_page=100" % REPO)
+        """The list names no merging account, which S2 asks for, so each pull request it keeps is read once more."""
+        found = self.paged("S2", "S2_pulls.json", "repos/%s/pulls?state=closed&per_page=100" % REPO)
+        frame = set(self.commits())
+        kept = [str(p["number"]) for p in found if p.get("merge_commit_sha") in frame]
+        self.one_each("S2", "S2_merged.jsonl", kept, lambda n: [
+            "gh", "api", "repos/%s/pulls/%s" % (REPO, n), "--jq",
+            "{number, created_at, merged_at, merge_commit_sha, opened_by: .user.login, merged_by: .merged_by.login}"],
+            100, True)
 
     def s3(self):
         self.save_command("S3", "S3_tags.txt", ["git", "ls-remote", "--tags", "https://github.com/%s" % REPO])
@@ -383,6 +394,8 @@ class Collector:
     def notes(self):
         """What a reader of the RESULT should know about how this ran (its item 1), computed from what was saved."""
         out = ["The Python pattern of S4 and S7 stands in for grep -iE; the expression is the plan's.",
+               "S2_merged.jsonl is one read more per kept pull request than the plan's S2 command: GitHub's list of pull "
+               "requests names no merging account, and S2 asks for it.",
                "S8's anchors are what fixed patterns find; P2 lists the rest by reading."]
         for name in ("S2_pulls.json", "S3_releases.json"):
             item = self.items.get(name)
