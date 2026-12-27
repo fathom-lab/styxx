@@ -49,6 +49,8 @@ h1{font-weight:300;font-size:clamp(52px,15.5vw,132px);line-height:.92;letter-spa
 #test{position:absolute;inset:0;z-index:8;background:#0b0710;padding:52px max(4vw,16px) 24px;overflow:auto;user-select:text;-webkit-user-select:text}#test h3{margin:0 0 6px;font:300 34px/1.1 var(--sans);letter-spacing:-.02em}#test p{margin:0 0 16px;font-size:16px;max-width:46ch}#test #about{font-size:14px;color:var(--dim);margin-top:18px}.try{padding:8px 0;border-top:1px solid var(--line)}.try button{padding:0;font-size:18px;display:block;width:100%;text-align:left}.try span{display:block;font:400 14px/1.4 var(--mono);color:var(--cool);min-height:20px}#testend{background:var(--ink);color:#0a070d;border-radius:24px;padding:0 24px;height:46px}
 #wakebox{pointer-events:auto;margin-top:14px}#fact{margin:0 0 12px;font-size:15px;line-height:1.45;color:var(--dim);max-width:44ch}#wake{background:var(--ink);color:#0a070d;border-radius:24px;padding:0 22px;height:48px;font-size:16px}#wake.stop{background:#120d18cc;color:var(--ink);border:1px solid var(--hot)}#wake:disabled{opacity:.5;cursor:default}
 .now #say{font-size:clamp(19px,5vw,27px);line-height:1.32;letter-spacing:-.005em;max-width:36ch;font-weight:400;max-height:34vh;overflow:auto;pointer-events:auto;text-wrap:pretty}.now #say.in{animation:none}.now #deck #play,.now #deck #next{display:none}
+#score{display:flex;align-items:center;gap:11px;margin-bottom:9px;font:400 14px/1 var(--mono);color:var(--dim)}#score[hidden]{display:none}#score b{font-weight:400;color:var(--c)}#score em{font-style:normal}#score span{display:flex;gap:4px;padding:5px 0;border-bottom:1px solid transparent}#score i{width:7px;height:7px;border-radius:50%;background:#ffffff2e}#score .f{background:var(--c);box-shadow:0 0 9px var(--c)}#score .x{background:none;box-shadow:inset 0 0 0 1px #d2353f}#score .on{border-color:var(--ink);animation:wait 1.6s ease-in-out infinite alternate}@keyframes wait{to{opacity:.45}}
+.awake #say{height:7.95em;max-height:none}.now #live:empty{display:none}.now #live{margin-bottom:8px}#began{margin-left:18px;padding:0;height:48px;font-size:16px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffffff66}#wake[hidden]+#began{margin-left:0}@media(prefers-reduced-motion:reduce){#score .on{animation:none}}
 .inside #toin,#stage:not(.inside) #tout{display:none}
 .hero #deck #back,.hero #deck #play,.hero #deck #next,.hero #toin{display:none!important}#begin{display:none}.hero #begin{display:block;background:var(--ink)!important;color:#0a070d;border-color:var(--ink)!important;padding:0 18px!important}
 #inside{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;padding:50px 0 76px}.inside #inside{display:flex}
@@ -84,8 +86,8 @@ details{border-top:1px solid #ffffff24;padding:10px 0}summary{cursor:pointer;min
   <div id="veil"></div><div id="tags"></div>
   <div id="bars"></div><div id="scene"></div>
   <div id="hero"><h1>DarkCity, alive</h1><p id="lede">Real AI agents lived here on December 26. This grew out of the record of what they did.</p><button class="golive">Or wake a new agent yourself</button></div>
-  <div id="talk"><div id="live"></div><p id="say" aria-live="polite"></p><button class="golive" id="golive2" hidden>Wake a new agent</button>
-    <div id="wakebox" hidden><p id="fact" role="status"></p><button id="wake" hidden>Wake an agent</button></div></div>
+  <div id="talk"><div id="score" role="img" hidden></div><div id="live"></div><p id="say" aria-live="polite"></p><button class="golive" id="golive2" hidden>Wake a new agent</button>
+    <div id="wakebox" hidden><p id="fact" role="status"></p><button id="wake" hidden>Wake an agent</button><button id="began">Watch how it began</button></div></div>
   <div id="inside"><p id="insidehead"></p><pre id="raw" tabindex="0"></pre></div>
   <div id="sheet" hidden><h3 id="pname"></h3><small id="pby"></small><pre id="ptext" tabindex="0"></pre><button id="close">Close</button></div>
   <div id="deck">
@@ -99,10 +101,10 @@ details{border-top:1px solid #ffffff24;padding:10px 0}summary{cursor:pointer;min
 
 <section class="c" id="since">
   <h2>Who has lived here since</h2>
-  <div class="wrap"><p id="sincep">The tower is a recording. This part isn't. When you wake an agent, it lives here for a minute or two, hears a language nobody has solved, and leaves what it likes. The next one wakes to that and nothing else.</p>
+  <div class="wrap"><p id="sincep">The tower is a recording. This part isn't. When you wake an agent, it lives here for a minute or two, hears a language that doesn't stay solved, and leaves what it likes. The next one wakes to that and nothing else.</p><p>The first four, seven to ten, were real AI agents that lived by these same rules before anyone could be woken here. Everyone after them was woken from this page.</p>
   <div id="lives"></div>
   <details id="groundbox" hidden><summary>What the ground holds now</summary><pre class="leaf" id="groundtext" tabindex="0"></pre></details>
-  <p class="small">I made this language: sixteen words, and after every third life two of them quietly trade meanings. The page works out which parts of an answer were right, so an agent can't talk its way past it. Each life is one AI model, and it can be steered by what the ones before it wrote.</p></div>
+  <p class="small">I made this language. It began as sixteen words. After every third life two of them quietly trade meanings, and when a life has read nearly all of it, two new ones arrive. The page works out which parts of an answer were right, so an agent can't talk its way past it. Each life is one AI model, and it can be steered by what the ones before it wrote.</p></div>
 </section>
 
 <section class="a">
@@ -305,15 +307,17 @@ const born = (() => { const module = {}, require = () => MODS;
 "use strict";
 /* born.js: the city as it is lived in now. Pure rules and places in space; it calls nobody and draws nothing.
 
-   The recorded generations solved their language, so this one is new: sixteen words, one small rule about their order,
-   and it moves. After every third life two words of one kind trade meanings, and nobody is told. So the ground is
-   never finished, and a line that held can break. Which parts of an answer were right is worked out here, by code, and
-   an agent's own word for it counts for nothing.
+   The recorded generations solved their language, so this one doesn't stay solved. It starts as sixteen words and one
+   small rule about their order. After every third life two words of one kind trade meanings, and when a life has read
+   nearly all of it, two new words arrive for the next. Nobody who lives there is told when. Which parts of an answer
+   were right is worked out here, by code, and an agent's own word for it counts for nothing.
 
    A life is five signals and a last breath: six short calls to Claude, and never more. */
 const { rng } = require("../../lib/rng"), { hash, HUE, mix, line, BASE, FOREVER } = require("./world");
 const SLOTS = { who: ["the gardener", "the comet", "the pilot", "the echo"], does: ["plants", "mends", "sings to", "loses"], what: ["the door", "the star", "the thread", "the name"], where: ["below the ice", "above the clouds", "beside the fire", "inside the wall"] };
-const NAMES = Object.keys(SLOTS), SIGNALS = 5, CALLS = SIGNALS + 1, ROOM = 1600, SEED = 7121, MOVES = 3;
+/* what it can still learn to talk about */
+const MORE = { who: ["the twin", "the sailor", "the moth", "the lantern"], does: ["follows", "carries", "wakes", "hides"], what: ["the bridge", "the map", "the bell", "the shadow"], where: ["past the gate", "on the roof", "in the well", "at the crossing"] };
+const NAMES = Object.keys(SLOTS), ALL = Object.fromEntries(NAMES.map(s => [s, [...SLOTS[s], ...MORE[s]]])), SIGNALS = 5, CALLS = SIGNALS + 1, ROOM = 1600, SEED = 7121, MOVES = 3, MOST = 32, NEARLY = 18;
 const NUM = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" "), nameOf = n => { const k = n + 6; return k < 21 ? NUM[k] : "life " + k; };
 const flat = s => String(s).toLowerCase().replace(/[^a-z' ]/g, " ").replace(/\s+/g, " ").trim(), plain = m => flat(m).replace(/^the /, "");
 
@@ -321,20 +325,22 @@ function tongue() {
   const R = rng(SEED), used = new Set(), on = "b d f g h k l m n p r s t v z sh th kr br dr".split(" "), mid = "a e i o u ai ou".split(" "), end = ["", "", "n", "r", "l", "m", "k", "sh"], words = {};
   const word = n => { for (;;) { let w = ""; for (let i = 0; i < n; i++) w += R.pick(on) + R.pick(mid); w += R.pick(end); if (w.length > 2 && !used.has(w)) { used.add(w); return w; } } };
   for (const s of NAMES) for (const m of SLOTS[s]) words[word(R.int(1, 2))] = { slot: s, means: m };
-  return { words, small: word(1), order: R.shuffle(NAMES) };
+  const small = word(1), order = R.shuffle(NAMES), later = {}; for (let k = 0; k < 4; k++) for (const s of NAMES) later[word(R.int(1, 2))] = { slot: s, means: MORE[s][k] };
+  return { words, small, order, later };
 }
-/* the language as it is for the n-th life: every third life before it moved one pair */
-function tongueFor(n) {
-  const T = tongue(), W = Object.fromEntries(Object.entries(T.words).map(([w, x]) => [w, { ...x }])), moved = [];
-  for (let k = MOVES; k < n; k += MOVES) { const R = rng(SEED * 31 + k), s = R.pick(NAMES), ws = Object.keys(W).filter(w => W[w].slot === s), a = R.pick(ws), b = R.pick(ws.filter(w => w !== a)); [W[a].means, W[b].means] = [W[b].means, W[a].means]; moved.push({ after: k, words: [a, b] }); }
-  return { ...T, words: W, moved };
-}
-function signalFor(n, i) { const T = tongueFor(n), R = rng(SEED * 1000 + n * 17 + i), means = Object.fromEntries(NAMES.map(s => [s, R.pick(SLOTS[s])])), turned = R.next() < 0.3, order = turned ? T.order.slice().reverse() : T.order, of = Object.fromEntries(Object.entries(T.words).map(([w, x]) => [x.means, w])); return { heard: (turned ? T.small + " " : "") + order.map(s => of[means[s]]).join(" "), means }; }
+const T0 = tongue(), EVERY = { ...T0.words, ...T0.later }, RIM = Object.keys(EVERY);
+/* the language as it stands, word by word: [kind, meaning] */
+const first = () => Object.fromEntries(Object.entries(T0.words).map(([w, x]) => [w, [x.slot, x.means]]));
+const meanings = S => Object.fromEntries(NAMES.map(s => [s, ALL[s].filter(m => Object.values(S.lang).some(x => x[1] === m))]));
+/* two words of one kind trade meanings after life k */
+function move(S, k) { const R = rng(SEED * 31 + k), s = R.pick(NAMES), ws = Object.keys(S.lang).filter(w => S.lang[w][0] === s), a = R.pick(ws), b = R.pick(ws.filter(w => w !== a)); [S.lang[a], S.lang[b]] = [S.lang[b], S.lang[a]]; return [a, b]; }
+function grow(S) { const next = Object.keys(T0.later).filter(w => !S.lang[w]).slice(0, 2); next.forEach(w => { S.lang[w] = [EVERY[w].slot, EVERY[w].means]; }); return next; }
+function signalFor(S, n, i) { const L = meanings(S), R = rng(SEED * 1000 + n * 17 + i), means = Object.fromEntries(NAMES.map(s => [s, R.pick(L[s])])), turned = R.next() < 0.3, order = turned ? T0.order.slice().reverse() : T0.order, of = Object.fromEntries(Object.entries(S.lang).map(([w, x]) => [x[1], w])); return { heard: (turned ? T0.small + " " : "") + order.map(s => of[means[s]]).join(" "), means }; }
 
-const fresh = () => ({ v: 1, count: 0, ground: [], answers: [], lives: [], events: [], head: "" });
+const fresh = () => ({ v: 1, count: 0, ground: [], answers: [], lives: [], events: [], lang: first() });
 /* what the ground says of itself: each line that gives a word a meaning, with what the answers so far say of it */
 function weigh(text, answers) {
-  const all = NAMES.flatMap(s => SLOTS[s].map(m => [plain(m), m, s])), W = tongue().words;
+  const all = NAMES.flatMap(s => ALL[s].map(m => [plain(m), m, s])), W = EVERY;
   return text.split("\n").map(line => {
     const m = /^[\s\-*|]*["'`]?([a-z]{2,12})["'`]?\s*(?:=|:|->|\u2192|\bis\b|\bmeans\b)\s*["'`]?([a-z' ]{2,30}?)["'`]?\s*(?:$|[,.;(\[?!|#])/i.exec(line); if (!m) return { line };
     const w = m[1].toLowerCase(), hit = all.find(([b]) => b === plain(m[2])); if (!hit || !Object.hasOwn(W, w)) return { line };
@@ -352,7 +358,7 @@ function wakeText(S, name, heard) {
 What is so here:
 - Your life is ${SIGNALS} signals long. After that you end. The next to live here will not know you, and won't have read this. What they wake to is what is in the ground.
 - Something under this place speaks. A signal says who does what to which thing and where. Nobody was given the language. You answer each signal once, and are told which parts were right.
-- What a word means can change between lives, seldom and without notice.
+- What a word means can change between lives, and new words can arrive, seldom and without notice.
 - The ground holds ${ROOM} letters in all. You can put text at a place, with any name you like, and it replaces what was there. A line like "word = meaning" is weighed against every answer so far, and the ground shows whether it held or broke.
 There is no task beyond this, and nothing you have to do about the ground. How you live here is yours to decide.
 
@@ -366,7 +372,7 @@ its text
 END
 
 The meanings:
-${NAMES.map(s => s + ": " + SLOTS[s].join(", ")).join("\n")}
+${Object.entries(meanings(S)).map(([s, l]) => s + ": " + l.join(", ")).join("\n")}
 
 The ground, with room for ${ROOM - used(S)} more letters:
 ${shown(S)}
@@ -381,9 +387,9 @@ function nextText(S, r, i, heard) {
 function parse(text) {
   const out = { aloud: "", said: {}, rests: [], leave: [], words: "" }, L = String(text).replace(/\r|\*\*|__/g, "").split("\n"), clean = l => l.replace(/^[\s>*`#-]+/, "").replace(/[*`]+$/, ""); let talk = [];
   for (let i = 0; i < L.length; i++) { const l = clean(L[i]); let m;
-    if ((m = /^(who|does|what|where)\s*[:=]\s*(.+)$/i.exec(l)) && !m[2].includes("|")) { const q = m[1].toLowerCase(), hit = SLOTS[q].find(x => plain(x) === plain(m[2])); if (hit) { out.said[q] = hit; continue; } }
+    if ((m = /^(who|does|what|where)\s*[:=]\s*(.+)$/i.exec(l)) && !m[2].includes("|")) { const q = m[1].toLowerCase(), hit = ALL[q].find(x => plain(x) === plain(m[2])); if (hit) { out.said[q] = hit; continue; } }
     if ((m = /^LEAVE\s*:?\s*(.+)$/.exec(l))) { const t = []; let j = i + 1; for (; j < L.length && !/^END\b/.test(clean(L[j])); j++) { if (/^(ANSWER|RESTS|WORDS|LEAVE)\b\s*:?/.test(clean(L[j])) && j > i + 1) { j--; break; } t.push(L[j]); } if (out.leave.length < 3) out.leave.push({ place: m[1].replace(/[\[\]"]/g, "").trim().slice(0, 40), text: t.join("\n").replace(/   <(held|broke)[^>\n]*>/g, "").trim() }); i = j; }
-    else if ((m = /^ANSWER\b\s*:?\s*(.*)$/.exec(l))) for (const part of m[1].split("|")) { const q = /^\s*(who|does|what|where)\s*[:=]\s*(.+?)\s*$/i.exec(part); if (!q) continue; const s = q[1].toLowerCase(), hit = SLOTS[s].find(x => plain(x) === plain(q[2])); if (hit) out.said[s] = hit; }
+    else if ((m = /^ANSWER\b\s*:?\s*(.*)$/.exec(l))) for (const part of m[1].split("|")) { const q = /^\s*(who|does|what|where)\s*[:=]\s*(.+?)\s*$/i.exec(part); if (!q) continue; const s = q[1].toLowerCase(), hit = ALL[s].find(x => plain(x) === plain(q[2])); if (hit) out.said[s] = hit; }
     else if ((m = /^RESTS\s*:?\s*(.*)$/.exec(l))) out.rests = m[1].split(",").map(x => x.replace(/[\[\]"]/g, "").trim()).filter(Boolean).slice(0, 8);
     else if ((m = /^WORDS\s*:?\s*(.*)$/.exec(l))) out.words = [m[1], ...L.slice(i + 1)].join(" ").trim().slice(0, 400);
     else if (!/^END\b/.test(l)) talk.push(L[i]);
@@ -396,7 +402,7 @@ const words = t => (t ? Math.min(90, t.split(" ").length) : 0);
 
 /* one answer, judged by the page; one thing left, if there is room */
 function judge(S, life, i, said, rests, spoke) {
-  const g = signalFor(life, i), right = NAMES.filter(s => said[s] && said[s] === g.means[s]), wrong = NAMES.filter(s => said[s] && said[s] !== g.means[s]), W = tongue().words, on = rests.filter(r => S.ground.some(p => p.place === r)), word = s => g.heard.split(" ").find(w => W[w] && W[w].slot === s);
+  const g = signalFor(S, life, i), right = NAMES.filter(s => said[s] && said[s] === g.means[s]), wrong = NAMES.filter(s => said[s] && said[s] !== g.means[s]), W = EVERY, on = rests.filter(r => S.ground.some(p => p.place === r)), word = s => g.heard.split(" ").find(w => W[w] && W[w].slot === s);
   const a = { life, i, heard: g.heard, said, right }; S.answers.push(a); if (S.answers.length > 80) S.answers.shift();
   const e = { k: "answer", life, i, heard: g.heard, said, right, held: right.map(word), broke: wrong.map(word), rests: on, n: words(spoke) }; S.events.push(e); return e;
 }
@@ -410,35 +416,47 @@ function put(S, life, place, text) {
 
 /* One whole life. `ask(turns, onText)` is the only way out of here, and it is called at most CALLS times. */
 async function live(S, ask, hear) {
-  const n = S.count + 1, name = nameOf(n), life = { n, name, right: 0, of: 0, calls: 0, words: "", state: "awake", at: Date.now() }; S.count = n; S.lives.push(life); S.events.push({ k: "wake", life: n });
-  const turns = [{ role: "user", content: wakeText(S, name, signalFor(n, 1).heard) }]; await hear("wake", { life, turns, heard: signalFor(n, 1).heard });
+  const n = S.count + 1, name = nameOf(n), life = { n, name, right: 0, of: 0, calls: 0, words: "", said: [], state: "awake", at: Date.now() }; S.count = n; S.lives.push(life); S.events.push({ k: "wake", life: n });
+  const turns = [{ role: "user", content: wakeText(S, name, signalFor(S, n, 1).heard) }]; await hear("wake", { life, turns, heard: signalFor(S, n, 1).heard });
   try {
     for (let i = 1; i <= CALLS; i++) {
       life.calls++; const text = await ask(turns, t => hear("speaks", { life, i, text: aloud(t) })); turns.push({ role: "assistant", content: text }); const p = parse(text);
       let r = { right: [], wrong: [], left: [] };
-      if (i <= SIGNALS) { const e = judge(S, n, i, p.said, p.rests, p.aloud); life.right += e.right.length; life.of += 4; r.right = e.right; r.wrong = NAMES.filter(s => p.said[s] && !e.right.includes(s)); await hear("answer", { life, i, e, aloud: p.aloud }); }
+      if (i <= SIGNALS) { const e = judge(S, n, i, p.said, p.rests, p.aloud); life.right += e.right.length; life.of += 4; life.said.push(p.aloud.slice(0, 260)); r.right = e.right; r.wrong = NAMES.filter(s => p.said[s] && !e.right.includes(s)); await hear("answer", { life, i, e, aloud: p.aloud }); }
       for (const l of p.leave) { const x = put(S, n, l.place, l.text); r.left.push(x); if (x.ok) await hear("leave", { life, place: l.place, text: l.text }); }
       if (i === CALLS) { life.words = (p.words || p.aloud).slice(0, 400); break; }
-      const heard = i < SIGNALS ? signalFor(n, i + 1).heard : null; turns.push({ role: "user", content: nextText(S, r, i + 1, heard) }); await hear("told", { life, turns, i: i + 1, heard });
+      const heard = i < SIGNALS ? signalFor(S, n, i + 1).heard : null; turns.push({ role: "user", content: nextText(S, r, i + 1, heard) }); await hear("told", { life, turns, i: i + 1, heard });
     }
     life.state = "ended";
   } catch (e) { life.state = e && e.code === "cancelled" ? "stopped" : "cut off"; life.why = (e && e.code) || "upstream_error"; if (!life.of) { S.count--; S.lives.pop(); S.events = S.events.filter(x => x.life !== n); life.unborn = true; } }
-  if (!life.unborn) S.events.push({ k: "end", life: n, n: words(life.words) });
+  if (!life.unborn) { S.events.push({ k: "end", life: n, n: words(life.words) }); turn(S, life); }
   if (S.events.length > 300) S.events = S.events.slice(-300); if (S.lives.length > 60) S.lives = S.lives.slice(-60);
   await hear("end", { life, turns }); return life;
 }
 
-/* Where it all is. A life climbs a little way round the axis; sixteen strings stand at the rim; a place is a root that
+/* a place kept from before the language could grow: work out where its words had moved to by then */
+function mend(S) { if (!S.lang) { S.lang = first(); for (let k = MOVES; k <= S.count; k += MOVES) move(S, k); } return S; }
+/* what happens to the language once a life is over. The next one isn't told */
+function turn(S, life) {
+  if (life.n % MOVES === 0) S.events.push({ k: "move", life: life.n, words: life.moved = move(S, life.n) });
+  if (life.right >= NEARLY && Object.keys(S.lang).length < MOST) S.events.push({ k: "grow", life: life.n, words: life.grew = grow(S) });
+}
+
+/* Where it all is. A life climbs a little way round the axis; the strings at the rim are the words; a place is a root that
    starts with the life that made it and reaches the last one that used it. Older lives settle lower and closer. */
 const hueOf = n => HUE[(n - 1) % HUE.length];
 function shape(S, talk) {
-  const out = [], W = Object.keys(tongue().words), last = Math.max(1, S.count), first = Math.max(1, last - 19), rise = Math.min(0.5, 3.4 / (last - first + 1.4)), lamps = {}, spots = {}, made = new Map(), held = {}, seen = {};
+  const out = [], W = RIM, last = Math.max(1, S.count), first = Math.max(1, last - 19), rise = Math.min(0.5, 3.4 / (last - first + 1.4)), lamps = {}, spots = {}, made = new Map(), held = {}, seen = {};
   const y = (n, i) => BASE + 0.25 + (n - first + i / 6.4) * rise, seat = (n, i) => { const a = n * 2.4 + i * 0.42; return [Math.cos(a) * 0.46, y(n, i), Math.sin(a) * 0.46]; }, rim = (k, h) => { const a = k / W.length * 2 * Math.PI + (h - BASE) * 0.3; return [Math.cos(a) * 0.95, h, Math.sin(a) * 0.95]; }, at = (k, h) => { const a = k * 2.39996 + 0.5; return [Math.cos(a) * (0.08 + 0.05 * (k % 5)), h, Math.sin(a) * (0.08 + 0.05 * (k % 5))]; };
   /* what somebody says out loud goes once round the axis, one bead for every word, as it is said */
   const speech = (me, n, f, c) => { const a = Math.atan2(me[2], me[0]); for (let k = 0; k < n * 6; k++) { if (k % 6 > 3) continue; const t = k / 6, b = a + 0.12 + t * 0.055, r = 0.6 + 0.03 * Math.sin(t * 0.7); out.push({ x: Math.cos(b) * r, y: me[1] + 0.015 + t * 0.0012, z: Math.sin(b) * r, born: f, dies: FOREVER, w: 1.1, c, s: t * 0.03 }); } };
   S.ground.forEach(p => { if (p.born < first) made.set(p.place, { k: made.size, y: BASE + 0.12, c: hueOf(p.born), place: p.place }); }); made.forEach(p => grow(p, BASE + 0.2, -1, 0.5));
+  // a word nobody has read yet is a string you can barely see; a word that has just come starts where it came
+  const tall = Math.min(2.2, y(last, 6.4) + 0.12), came = {}; S.events.forEach((e, f) => { if (e.k === "grow") e.words.forEach(w => { came[w] = [f, e.life < first ? BASE + 0.15 : y(e.life, 5.9)]; }); });
+  Object.keys(S.lang).forEach(w => { const k = W.indexOf(w), from = came[w] ? came[w][1] : BASE + 0.15; if (tall - from > 0.03) line(out, rim(k, from), rim(k, tall), { seed: hash("q" + w), born: came[w] ? came[w][0] : -9, w: came[w] ? 0.2 : 0.11, c: [0.42, 0.34, 0.8], wob: 0.004, gap: 0.03, s0: from }); });
   S.events.forEach((e, f) => {
-    if (e.life < first) return; const c = hueOf(e.life), i = e.k === "answer" ? e.i : e.k === "end" ? 5.8 : (seen[e.life] ? seen[e.life].i + 0.25 : 0), me = seat(e.life, i), was = seen[e.life]; seen[e.life] = { p: me, i };
+    if (e.life < first) return; if (e.k === "move") { const a = rim(W.indexOf(e.words[0]), y(e.life, 6.1)), b = rim(W.indexOf(e.words[1]), y(e.life, 6.1)); for (const q of [0, 1]) line(out, q ? b : a, q ? a : b, { seed: hash("m" + f + q), born: f, takes: 1.2, w: 1.1, c: [0.5, 0.36, 1], bow: q ? 0.14 : -0.1, wob: 0.03 }); return; } if (e.k === "grow") return;
+    const c = hueOf(e.life), i = e.k === "answer" ? e.i : e.k === "end" ? 5.8 : (seen[e.life] ? seen[e.life].i + 0.25 : 0), me = seat(e.life, i), was = seen[e.life]; seen[e.life] = { p: me, i };
     if (was) line(out, was.p, me, { seed: hash("l" + e.life + f), born: f - 0.6, takes: 0.5, w: 1.5, c, wob: 0.012 }); else line(out, [me[0], me[1] - 0.05, me[2]], me, { seed: 0.3, born: f - 0.6, w: 1.4, c, wob: 0.004 });
     lamps[e.life] = { p: me, c, over: e.k === "end" };
     if (e.n) speech(me, e.n, f - 0.5, mix(c, [1, 1, 1], 0.35));
@@ -456,7 +474,7 @@ function shape(S, talk) {
 }
 /* how much of the language the last life alive could read, and how many of the ground's lines still hold */
 const reads = S => { const l = S.lives.filter(x => x.of).pop(); return l ? { right: l.right, of: l.of, name: l.name } : null; };
-module.exports = { SLOTS, NAMES, SIGNALS, CALLS, ROOM, tongue, tongueFor, signalFor, fresh, weigh, shown, wakeText, nextText, parse, aloud, judge, put, live, shape, reads, nameOf, hueOf, used };
+module.exports = { SLOTS, ALL, NAMES, SIGNALS, CALLS, ROOM, SEED, tongue, first, meanings, move, turn, mend, signalFor, fresh, weigh, shown, wakeText, nextText, parse, aloud, judge, put, live, shape, reads, nameOf, hueOf, used };
 return module.exports; })();
 const cam = (() => { const module = {}, require = () => MODS;
 "use strict";
@@ -808,8 +826,8 @@ let at = 0, clock = 0, playing = !still, now = FRAMES.length - 1, flood = 1, sce
 const eased = { look: [0, 0.02, 0], far: 9.4, az: 0.3, el: 0.06, first: true };
 function open(i, keep) {
   at = Math.max(0, Math.min(FILM.length - 1, i)); if (!keep) clock = 0; const s = FILM[at], other = scene && scene.world !== s.world; scene = s; beat = ""; answered = -1; drag.wantZoom = 1; picked = null; mapPick = null; sheet();
-  if (engine && other) engine.setFood(WORLDS[s.world].food); if (other || Math.abs(s.now[0] - now) > 4) flood = 0.8; if (view === "you") wantText = 0;
-  stage.classList.toggle("hero", !!s.hero); stage.classList.toggle("now", !!s.alive); if (s.alive) { now = S.events.length + 0.8; if (!living) state(); } [...$("bars").children].forEach((b, k) => { b.classList.toggle("on", k === at); b.classList.toggle("past", k < at); b.setAttribute("aria-current", k === at ? "true" : "false"); }); $("scene").textContent = s.name; said = ""; $("live").replaceChildren(); $("lede").textContent = LEDE; if (voice && voice.on) voice.read(s.alive && living ? null : playing || s.end || s.alive ? s.tell : null); buttons();
+  if (engine && other) engine.setFood(WORLDS[s.world].food); if (other || Math.abs(s.now[0] - now) > 4) flood = 0.8; if (view === "you") wantText = 0; spelt = null;
+  stage.classList.toggle("hero", !!s.hero); stage.classList.toggle("now", !!s.alive); if (s.alive) { now = S.events.length + 0.8; if (!living) state(); } [...$("bars").children].forEach((b, k) => { b.classList.toggle("on", k === at); b.classList.toggle("past", k < at); b.setAttribute("aria-current", k === at ? "true" : "false"); }); $("scene").textContent = s.alive ? "DarkCity, living" : s.name; said = ""; $("live").replaceChildren(); $("lede").textContent = LEDE; if (voice && voice.on) voice.read(s.alive && living ? null : playing || s.end || s.alive ? s.tell : null); buttons();
 }
 let said = "", voice = null, caption = "";
 function speak(u) { let t = ""; if (scene.alive) t = words; else if (voice && voice.on && voice.line >= 0) t = caption; else if (voice && voice.on && voice.waiting) t = ""; else for (const [k, x] of scene.say) if (u >= k) t = x; if (t !== said) { said = t; const p = $("say"); if (scene.alive) { p.textContent = t; p.scrollTop = p.scrollHeight; return; } p.classList.remove("in"); void p.offsetWidth; p.textContent = t; p.classList.add("in"); if (scene.hero) $("lede").textContent = voice && voice.on && voice.line >= 0 ? t : LEDE; } }
@@ -839,6 +857,13 @@ function write(what, C) {
   const P = glyphs(x => { x.textAlign = "center"; x.textBaseline = "middle"; if (what !== "gone") { x.font = size + "px " + TONGUE; const full = Math.max(...rows.map(r => x.measureText(r.join(" ")).width)); x.font = size * Math.min(1, (phone ? W - 40 : W * 0.54) / full) + "px " + TONGUE; x.fillStyle = "#ff0000"; rows.forEach((r, i) => x.fillText(r.join(" "), cx, cy + (i - (rows.length - 1) / 2) * size * 1.5)); } if (what === "cover") { x.font = small + "px " + TONGUE; const most = Math.max(...OVER.map(l => x.measureText(l).width)), fitted = Math.min(1, (phone ? W - 24 : W * 0.54) / most); x.font = small * fitted + "px " + TONGUE; const step = size * (phone ? 1.12 : 1.0); for (let k = 0; k < 3; k++) { const y = cy + (k - 1) * step; x.globalCompositeOperation = "destination-out"; x.fillStyle = "#000"; x.fillRect(0, y - small * 0.72, W, small * 1.44); x.globalCompositeOperation = "source-over"; x.fillStyle = "#0000ff"; x.fillText(OVER[k], cx, y); } } }, W, H, 60000);
   hang(P, C, scene.cam(0.5).far * (phone ? 1.12 : 0.86) * 0.62, 0.05);
 }
+/* the signal an agent is thinking about, written in the threads' own light, and kept facing the eye as the view turns */
+let spelt = null, hungAt = 0; function spell(ws) {
+  if (!ws || !engine || calm || view !== "you") { spelt = null; if (scene.alive && view === "you") { if (wantText) flood = 0.3; wantText = 0; } return; }
+  const n = phone ? 2 : 3, rows = []; for (let i = ws.length; i > 0; i -= n) rows.unshift(ws.slice(Math.max(0, i - n), i)); const cx = phone ? W / 2 : W * 0.66, cy = H * (phone ? 0.27 : 0.44);
+  spelt = glyphs(x => { x.textAlign = "center"; x.textBaseline = "middle"; const top = phone ? 44 : 70; x.font = top + "px " + TONGUE; const size = top * Math.min(1, (phone ? W - 56 : W * 0.5) / Math.max(...rows.map(r => x.measureText(r.join(" ")).width))); x.font = size + "px " + TONGUE; x.fillStyle = "#ff0000"; rows.forEach((r, i) => x.fillText(r.join(" "), cx, cy + (i - (rows.length - 1) / 2) * size * 1.45)); }, W, H, 9000);
+  hungAt = -9; wantText = 0.5;
+}
 function script() { if (scene.alive) return received(); // what the life that is awake at this moment has received, in full
   let i = Math.max(0, Math.min(FRAMES.length - 1, Math.floor(now))); const life = FRAMES[i].life, a = SPAN[life][0], w = FRAMES[a], out = []; if (w.k !== "wake") return { life, text: "" };
   out.push("> wake\n" + JSON.stringify({ state: "awake", ...w.received }, null, 1).replace(/\\n/g, "\n"));
@@ -867,7 +892,7 @@ function label(C) {
     if (scene.world === "city") for (const s of WORLDS.city.spires) list.push({ name: s.d.name, p: s.top, asleep: !s.d.open, pick: () => { mapPick = s.d; sheet(); }, rank: s.d.open ? 1 : 0 });
   }
   while (pool.length < list.length) { const b = el("button", "tag"); tags.append(b); pool.push(b); }
-  const used = []; pool.forEach((b, i) => { const l = list[i]; if (!l) { b.hidden = true; return; } const q = C.project(l.p), w = l.name.length * (phone ? 7.4 : 8) + 14, x = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, q.x * W)); const y0 = q.y * H + (l.asleep ? 12 : -14), free = v => !used.some(u => Math.abs(u[0] - x) < (u[2] + w) / 2 && Math.abs(u[1] - v) < 21), y = [0, -22, 22, -44, 44, -66, 66, -88, 88, 110, 132].map(d => y0 + d).find(free) || y0; if (q.d < 0 || y < 60 || y > (scene.alive && phone ? H * 0.58 : H - 40)) { b.hidden = true; return; } used.push([x, y, w]); b.hidden = false; if (b.textContent !== l.name) b.textContent = l.name; b.classList.toggle("asleep", !!l.asleep); b.style.transform = "translate(-50%,-50%) translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)"; b.onclick = l.pick; });
+  const used = []; pool.forEach((b, i) => { const l = list[i]; if (!l) { b.hidden = true; return; } const q = C.project(l.p), w = l.name.length * (phone ? 7.4 : 8) + 14, x = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, q.x * W)); const y0 = q.y * H + (l.asleep ? 12 : -14), free = v => !used.some(u => Math.abs(u[0] - x) < (u[2] + w) / 2 && Math.abs(u[1] - v) < 21), y = [0, -22, 22, -44, 44, -66, 66, -88, 88, 110, 132].map(d => y0 + d).find(free) || y0; if (q.d < 0 || y < 60 || y > (scene.alive && phone ? H * (living ? 0.4 : 0.52) : H - 40)) { b.hidden = true; return; } used.push([x, y, w]); b.hidden = false; if (b.textContent !== l.name) b.textContent = l.name; b.classList.toggle("asleep", !!l.asleep); b.style.transform = "translate(-50%,-50%) translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)"; b.onclick = l.pick; });
 }
 function sheet() {
   const s = $("sheet"), p = picked && MODEL.places.find(x => x.name === picked); s.hidden = !p && !mapPick; stage.classList.toggle("reading", !s.hidden); if (s.hidden) return;
@@ -898,6 +923,7 @@ const SIGN = FRAMES.findIndex(f => f.k === "settle" && f.both); let signed = fal
 function advance(dt) {
   life += dt; beatAt = (beatAt + dt * (calm ? 0.4 : 0.8)) % 1; finger.a = finger.down ? 1 : finger.a * Math.pow(0.12, dt); if (finger.a < 0.01) finger.a = 0;
   if (scene.hero || scene.end) { wave = scene.world === "tower" ? (life * 19) % (FRAMES.length + 40) - 14 : -99; const i = Math.floor(wave); if (i !== waved) { waved = i; if (sound && i >= 0 && i < FRAMES.length && FRAMES[i].k === "answer") sound.answer(FRAMES[i], 0.6); } } else wave = -99;
+  if (scene.alive) { wave = (life * 11) % (S.events.length + 34) - 10; if (spelt && view === "you" && life - hungAt > 0.25) { hungAt = life; hang(spelt, view3(), eased.far * drag.zoom * 0.62, 0); } }
   if (voice && voice.on) voice.hold(!playing && !scene.end && !scene.alive); if (playing && view === "you") clock = voice && voice.on && !scene.end && !scene.alive ? voice.clock(clock, scene.secs, dt) : clock + dt; const s = scene, u = Math.min(1, clock / s.secs);
   if (s.words) { const k = u < s.beats[0][0] ? u / s.beats[0][0] : 1; now = s.now[0] + (s.hold - s.now[0]) * k; let b = ""; for (const [t, x] of s.beats) if (u >= t) b = x; if (b !== beat && view === "you") { beat = b; if (engine && b) { if (b === "gone") wantText = 0; else { write(b, view3()); wantText = b === "line" ? 0.62 : 0.72; } } if (sound) { if (b === "line") sound.line(LINE); if (b === "cover") sound.cover(); } } }
   else if (s.alive) now += (S.events.length + 0.8 - now) * (1 - Math.exp(-dt * 2.5));
@@ -913,7 +939,7 @@ function advance(dt) {
 function paint(dt, t, steps) {
   const share = view === "it" ? 1 : scene.alive ? 0.12 + 0.88 * (1 - Math.exp(-NOW.out.length / 9000)) : grown(WORLDS[scene.world], now), L = lamps(), C = view3(), lit = view === "it" ? 0 : 1, wide = scene.hero || scene.end || (scene.world !== "tower" && !scene.alive);
   for (let i = 0; i < (steps || 1); i++) { engine.step({ now, dt, text, flood, share, beat: beatAt, wave, touch: view === "it" ? null : [...finger.p, finger.a * 1.4] }); flood *= 0.82; if (flood < 0.01) flood = 0; }
-  engine.draw({ ...C, time: t, focus: Math.hypot(C.eye[0] - eased.look[0], C.eye[1] - eased.look[1], C.eye[2] - eased.look[2]) - (wide ? 0 : 0.35), lamps: L.map(l => ({ ...l, a: l.a * lit * (beat && scene.words ? 0.25 : 1) })), text, blur: wide ? 6 : 16, gain: (wide ? 0.42 : 0.3) * (engine.kind === "WebGPU" ? 1.35 : 1), dot: wide ? 2.1 : 1.75, linger: steps ? 0 : Math.pow(0.55, dt * 60), dim: view === "it" ? Math.max(0, 1 - text * 1.2) : beat && scene.words ? 0.45 : 1, fog: view === "it" ? Math.max(0, 1 - text * 1.1) : beat && scene.words ? 0.4 : 1, ink: view === "it" ? [0.62, 0.66, 0.74] : [1, 0.86, 0.62], ink2: [0.16, 0.4, 1] });
+  engine.draw({ ...C, time: t, focus: Math.hypot(C.eye[0] - eased.look[0], C.eye[1] - eased.look[1], C.eye[2] - eased.look[2]) - (wide ? 0 : 0.35), lamps: L.map(l => ({ ...l, a: l.a * lit * (beat && scene.words ? 0.25 : 1) })), text, blur: wide ? 6 : 16, gain: (wide ? 0.42 : 0.3) * (engine.kind === "WebGPU" ? 1.35 : 1), dot: wide ? 2.1 : 1.75, linger: steps ? 0 : Math.pow(0.55, dt * 60), dim: view === "it" ? Math.max(0, 1 - text * 1.2) : beat && scene.words ? 0.45 : spelt ? 1 - 0.7 * text : 1, fog: view === "it" ? Math.max(0, 1 - text * 1.1) : beat && scene.words ? 0.4 : spelt ? 1 - 0.8 * text : 1, ink: view === "it" ? [0.62, 0.66, 0.74] : [1, 0.86, 0.62], ink2: [0.16, 0.4, 1] });
   if (sound && sound.state() === "on") { sound.living(L.filter(l => l.hum).map(l => ({ id: l.id, f: l.hum, v: 0.07 })).concat(L.filter(l => l.a > 0.4 && SPAN[l.id] && now <= SPAN[l.id][1]).map(l => ({ id: l.id, f: /left$/.test(l.id) ? 163 : /right$/.test(l.id) ? 166.5 : 165 * [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2][Math.max(0, Math.min(5, (FRAMES[SPAN[l.id][0]].gen || 1) - 1))] * (/-b$/.test(l.id) ? 1.5 : 1), v: 0.07 }))), scene.world === "tower" ? grown(MODEL, now) : 0.2); extra(); meter(); }
   label(C);
 }
@@ -945,7 +971,8 @@ $("tess").textContent = story.text.trim(); $("tess2").textContent = again.text.t
 // ---------------------------------------------------------------------------------------- the city as it is lived in now
 /* Nobody wakes here unless the reader taps. A life is a handful of calls to Claude on the reader's own plan, and the
    button says how many. What an agent writes is only ever put on the page as text. */
-let S = born.fresh(), NOW = born.shape(S), living = null, talk = null, ctl = null, stopped = false, sample = null, store = null, ready = false, known = false, turnsNow = null, nextSignal = 0, rest = 0, ended = -99, resting = 0;
+/* the first four were real agents, run by these same rules before the page could wake anyone (founders.json) */
+const FIRST = null; let S = FIRST || born.fresh(), NOW = born.shape(S), living = null, talk = null, ctl = null, stopped = false, sample = null, store = null, ready = false, known = false, turnsNow = null, nextSignal = 0, rest = 0, ended = -99, resting = 0;
 WORLDS.now = NOW; const WAKING = "It makes " + born.CALLS + " short calls to Claude, from your own limits, and takes a minute or two. You can stop it at any time.", TAB = "screen-" + Math.random().toString(36).slice(2);
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1), things = n => (n === 1 ? "one thing" : n + " things"), parts = born.SIGNALS * 4;
 function regrow() { const old = NOW.food; NOW = WORLDS.now = born.shape(S, talk); if (engine) { NOW.food = engine.points(NOW.out); if (scene && scene.alive) engine.setFood(NOW.food); if (old) engine.free(old); } }
@@ -955,9 +982,18 @@ function signs(name, heard, e) { $("live").replaceChildren(el("b", "", name), ..
 function state() { // what is written when nobody is alive
   if (!ready && !S.count) { utter(""); return; }
   const l = S.lives[S.lives.length - 1]; if (!l) { utter("This ground is bare. Nobody has lived here yet, and the language is new."); return; }
-  const left = S.ground.filter(p => p.by === l.n).length; utter((l.words ? "“" + l.words + "” Those were " + l.name + "’s last words. " : cap(l.name) + " lived here last. ") + "It read " + l.right + " of " + l.of + " parts" + (left ? ", and left " + things(left) + " for the next." : "."));
+  const left = S.ground.filter(p => p.by === l.n).length, w = l.words.length > 210 ? l.words.slice(0, 200).replace(/\s+\S*$/, "") + " …" : l.words;
+  utter((w ? "“" + w + "” Those were " + l.name + "’s last words." : cap(l.name) + " lived here last.") + (left ? " It left " + things(left) + " for the next." : "") + (l.moved && l.grew ? " Since then two words have traded meanings, and two new ones have arrived. The next one won’t be told." : l.moved ? " Since then two words have traded meanings. The next one won’t be told." : l.grew ? " Since then two new words have arrived. The next one won’t be told." : ""));
 }
+/* how a life is going: five signals, four parts each, lit when the page found that part right */
+function lights() {
+  const l = living || S.lives[S.lives.length - 1], box = $("score"); box.hidden = !l || !scene.alive; if (box.hidden) return; const mine = S.answers.filter(a => a.life === l.n), on = living ? mine.length + 1 : 0; box.style.setProperty("--c", css(born.hueOf(l.n)));
+  box.setAttribute("aria-label", l.name + " has read " + l.right + " of " + (living ? l.of : parts) + " parts");
+  box.replaceChildren(el("b", "", l.name), ...Array.from({ length: born.SIGNALS }, (_, k) => { const a = mine.find(x => x.i === k + 1), g = el("span", on === k + 1 ? "on" : ""); g.append(...born.NAMES.map(s => el("i", !a ? "" : a.right.includes(s) ? "f" : a.said[s] ? "x" : ""))); return g; }), el("em", "", l.right + " of " + (living ? l.of : parts)));
+}
+let lock = null; async function awake(on) { try { if (on && navigator.wakeLock) lock = await navigator.wakeLock.request("screen"); else if (lock) { lock.release(); lock = null; } } catch (e) { lock = null; } if (!living && lock) { lock.release(); lock = null; } }
 function buttons() {
+  lights(); stage.classList.toggle("awake", !!scene.alive && !!living); $("began").hidden = !!living;
   const b = $("wake"), f = $("fact"); $("wakebox").hidden = !scene.alive; $("golive2").hidden = !scene.end; if (!scene.alive) return;
   b.classList.toggle("stop", !!living); b.hidden = !living && !sample; b.disabled = !living && (!ready || Date.now() < resting); b.textContent = living ? "Stop" : S.count ? "Wake the next one" : "Wake an agent";
   if (living) return; f.textContent = why || (!known ? "Finding out who can wake here." : !sample ? "Nobody new can wake in this view. Open the page in Claude, signed in, and the button shows up here." : !ready ? "Reading what the last ones left." : WAKING + (store ? "" : " This view can't save, so what it leaves lasts until you close the page."));
@@ -969,35 +1005,35 @@ const HIDE = ["not_granted", "sampling_disabled", "not_declared", "capability_di
 let saving = null, again2 = false, unsaved = false; function save() { if (!store) return Promise.resolve(); again2 = true; if (saving) return saving; saving = (async () => { while (again2) { again2 = false; try { await store.doc("city/now").set(JSON.parse(JSON.stringify(S))); if (turnsNow) await store.doc("lives/n" + turnsNow.n).set(JSON.parse(JSON.stringify(turnsNow))); unsaved = false; } catch (e) { unsaved = true; $("fact").textContent = "What it left couldn't be saved just now. It is still here until you close the page."; } } saving = null; })(); return saving; }
 const lease = async () => { if (!store) return true; try { const r = await store.doc("city/turn").acquire({ holder: TAB, ttlMs: 400000 }); return r.acquired; } catch (e) { return true; } };
 async function load() { if (!store) return; const g = await Promise.race([store.doc("city/now").get(), new Promise((_, no) => setTimeout(() => no({ code: "late" }), 10000))]); if (g.exists) take(g.data()); else if (g.metadata.fromCache) throw { code: "late" }; }
-function take(d) { if (living || !d || d.v !== 1) return; S = JSON.parse(JSON.stringify(d)); const l = S.lives[S.lives.length - 1]; if (l && l.state === "awake") l.state = "cut off"; regrow(); now = scene && scene.alive ? S.events.length + 0.8 : now; roll(); if (scene && scene.alive) { state(); buttons(); } }
+function take(d) { if (living || !d || d.v !== 1) return; S = born.mend(JSON.parse(JSON.stringify(d))); const l = S.lives[S.lives.length - 1]; if (l && l.state === "awake") l.state = "cut off"; regrow(); now = scene && scene.alive ? S.events.length + 0.8 : now; roll(); if (scene && scene.alive) { state(); buttons(); } }
 async function wakeOne() {
   if (living || !sample || !ready) return; why = ""; stopped = false; const b = $("wake"); b.disabled = true; $("fact").textContent = "Claude may ask you to allow this first.";
   if (!(await lease())) { why = "Someone is already awake here, on another screen. Try again when it has ended."; buttons(); return; }
   try { if (!unsaved) await load(); } catch (e) { why = "I can't reach what the last ones left just now, so nobody wakes. Try again in a moment."; buttons(); return; }
-  const from = S.events.length; let last = 0, beads = 0; rest = 0; if (voice && voice.on) voice.read(null);
+  const from = S.events.length; let last = 0, beads = 0, spoken = 0; rest = 0; if (voice && voice.on) voice.read(null);
   const speakUp = l => { if (voice && voice.on && scene.alive) voice.add(l); };
   const ask = async (turns, onText) => { if (stopped) throw { code: "cancelled" }; lease(); ctl = new AbortController(); const r = await sample(turns, { signal: ctl.signal, modelTier: "default", cache: false, onText: u => onText(u.text) }); return r.text; };
   const done = await born.live(S, ask, (k, x) => {
-    if (k === "wake") { living = x.life; talk = null; turnsNow = { n: x.life.n, name: x.life.name, turns: x.turns }; regrow(); buttons(); b.disabled = false; signs(x.life.name, x.heard); utter(cap(x.life.name) + " is waking. It gets what the others left, and nothing else."); $("fact").textContent = "Signal 1 of " + born.SIGNALS + ". Claude may ask you to allow this first."; if (sound) sound.beat(1); speakUp([{ text: "Someone is waking. This one is called " + x.life.name + "." }]); }
-    if (k === "speaks" && x.text) { if (x.i === 1 && !beads) $("fact").textContent = "Signal 1 of " + born.SIGNALS + "."; utter("“" + x.text + "”"); const n = Math.min(90, x.text.split(" ").length); if (n !== beads) { beads = n; if (sound) sound.murmur(n); } if (life - last > 0.35) { last = life; talk = { life: x.life.n, i: x.i, n }; regrow(); } }
-    if (k === "answer") { talk = null; beads = 0; if (x.aloud) utter("“" + x.aloud + "”"); regrow(); signs(x.life.name, x.e.heard, x.e); $("fact").textContent = "Signal " + x.i + " of " + born.SIGNALS + ": it read " + x.e.right.length + " of 4 parts."; rest = life + 2.2; if (sound) sound.answer({ life: "x", held: x.e.held, heard: x.e.heard }); speakUp([...(x.aloud ? [{ text: x.aloud, voice: "airy", own: true }] : []), { text: ["None of it was right.", "One part was right.", "Two parts were right.", "Three parts were right.", "It read all of it."][x.e.right.length] }]); save(); }
+    if (k === "wake") { living = x.life; talk = null; turnsNow = { n: x.life.n, name: x.life.name, turns: x.turns }; regrow(); buttons(); b.disabled = false; signs("hears", x.heard); spell(x.heard.split(" ")); awake(true); utter(cap(x.life.name) + " is waking. It gets what the others left, and nothing else."); $("fact").textContent = "Signal 1 of " + born.SIGNALS + ". Claude may ask you to allow this first."; if (sound) sound.beat(1); speakUp([{ text: "Someone is waking. This one is called " + x.life.name + "." }]); }
+    if (k === "speaks" && x.text) { if (spoken !== x.i) { spoken = x.i; spell(null); } if (x.i === 1 && !beads) $("fact").textContent = "Signal 1 of " + born.SIGNALS + "."; utter("“" + x.text + "”"); const n = Math.min(90, x.text.split(" ").length); if (n !== beads) { beads = n; if (sound) sound.murmur(n); } if (life - last > 0.35) { last = life; talk = { life: x.life.n, i: x.i, n }; regrow(); } }
+    if (k === "answer") { spoken = x.i; spell(null); talk = null; beads = 0; if (x.aloud) utter("“" + x.aloud + "”"); regrow(); lights(); signs("heard", x.e.heard, x.e); $("fact").textContent = "Signal " + x.i + " of " + born.SIGNALS + ": it read " + x.e.right.length + " of 4 parts."; rest = life + 2.2; if (sound) sound.answer({ life: "x", held: x.e.held, heard: x.e.heard }); speakUp([...(x.aloud ? [{ text: x.aloud, voice: "airy", own: true }] : []), { text: ["None of it was right.", "One part was right.", "Two parts were right.", "Three parts were right.", "It read all of it."][x.e.right.length] }]); save(); }
     if (k === "leave") { regrow(); $("fact").textContent += " It left something at “" + x.place + "”."; if (sound) sound.ring(S.ground.length + 6); save(); }
-    if (k === "told") { const go = () => { if (living !== x.life) return; signs(x.life.name, x.heard || ""); $("fact").textContent = x.heard ? "Signal " + x.i + " of " + born.SIGNALS + "." : "That was its last signal. It can still leave something."; if (sound && x.heard) sound.beat(0); }; clearTimeout(nextSignal); nextSignal = setTimeout(go, Math.max(0, rest - life) * 1000); }
-    if (k === "end") { clearTimeout(nextSignal); talk = null; }
+    if (k === "told") { const go = () => { if (living !== x.life) return; signs(x.heard ? "hears" : "", x.heard || ""); if (spoken !== x.i) { if (x.heard) spell(x.heard.split(" ")); utter(x.heard ? cap(x.life.name) + " is listening." : cap(x.life.name) + " has heard its last signal, and is deciding what to leave."); } $("fact").textContent = x.heard ? "Signal " + x.i + " of " + born.SIGNALS + "." : "That was its last signal. It can still leave something."; if (sound && x.heard) sound.beat(0); }; clearTimeout(nextSignal); nextSignal = setTimeout(go, Math.max(0, rest - life) * 1000); }
+    if (k === "end") { clearTimeout(nextSignal); talk = null; spell(null); }
   });
-  ended = life; living = null; ctl = null; regrow(); $("live").replaceChildren(); if (sound) sound.sign();
+  ended = life; living = null; ctl = null; awake(false); regrow(); $("live").replaceChildren(); if (sound) sound.sign();
   if (done.unborn) turnsNow = null; else { if (done.words) speakUp([{ text: "Its last words." }, { text: done.words, voice: "airy", own: true }]); }
   if (done.why) { why = WHY[done.why] === undefined ? "The connection dropped. What it left before that stays." : WHY[done.why]; if (done.why === "rate_limited") { resting = Date.now() + 60000; setTimeout(buttons, 60500); why = "Claude asked for a pause, so nobody can wake for a minute. If you've reached your limit it will be longer."; } if (HIDE.includes(done.why)) sample = null; }
   state(); if (done.state === "stopped" && !done.unborn) utter("You stopped " + done.name + " there. What it had already left stays."); if (S.events.length < from) now = S.events.length; buttons(); roll(); if (!done.unborn) save();
 }
 $("wake").onclick = () => { if (living) { stopped = true; if (ctl) ctl.abort(); $("fact").textContent = "Stopping."; } else wakeOne(); };
-document.querySelectorAll(".golive").forEach(b => { b.onclick = () => open(FILM.length - 1); });
+document.querySelectorAll(".golive").forEach(b => { b.onclick = () => open(FILM.length - 1); }); $("began").onclick = () => { open(0); if (calm) settle(); else playing = true; button(); };
 /* everyone who has lived here, under the picture */
 function roll() {
   $("lives").replaceChildren(...S.lives.slice().reverse().slice(0, 20).map(l => { const d = el("div", "one"), r = bar(l.name, l.right, css(born.hueOf(l.n)), parts); d.append(r); if (l.words) d.append(el("p", "small", "“" + l.words + "”")); else if (l.state !== "ended") d.append(el("p", "small", l.state === "stopped" ? "You stopped this one." : "This one was cut off.")); return d; }));
   if (!S.lives.length) $("lives").append(el("p", "", "Nobody yet.")); $("groundbox").hidden = !S.ground.length; $("groundtext").textContent = born.shown(S);
 }
-function received() { const t = turnsNow && (living || S.lives.length) ? turnsNow : null; if (!t) return { life: "the next one", text: born.wakeText(S, born.nameOf(S.count + 1), born.signalFor(S.count + 1, 1).heard) }; return { life: t.name, text: t.turns.map(x => (x.role === "user" ? x.content : x.content.split("\n").map(l => "> " + l).join("\n"))).join("\n\n") }; }
+function received() { const t = turnsNow && (living || S.lives.length) ? turnsNow : null; if (!t) return { life: "the next one", text: born.wakeText(S, born.nameOf(S.count + 1), born.signalFor(S, S.count + 1, 1).heard) }; return { life: t.name, text: t.turns.map(x => (x.role === "user" ? x.content : x.content.split("\n").map(l => "> " + l).join("\n"))).join("\n\n") }; }
 roll(); $("since").hidden = !OPEN; document.querySelectorAll(".golive").forEach(b => { b.classList.toggle("shut", !OPEN); });
 if (OPEN && window.claude && claude.use) {
   const has = n => claude.use(n).catch(() => null);
@@ -1005,7 +1041,7 @@ if (OPEN && window.claude && claude.use) {
   has("db").then(async d => { store = d; if (d) { try { await load(); const n = S.lives.length && S.lives[S.lives.length - 1].n; if (n) { const g = await d.doc("lives/n" + n).get(); if (g.exists && !turnsNow) turnsNow = JSON.parse(JSON.stringify(g.data())); } } catch (e) { why = "I can't reach what the last ones left yet. Reload the page to try again."; buttons(); return; } } ready = true; if (scene.alive && !living) state(); buttons(); });
 } else known = true;
 
-open(0); button();
+open(OPEN ? FILM.length - 1 : 0); button();
 wake().then(() => { fit(); if (engine) for (let i = 0; i < 90; i++) engine.step({ now, dt: 1 / 30, text: 0, flood: i < 4 ? 0.8 : 0, share: 1 }); before = performance.now(); requestAnimationFrame(frame); });
 }</script>
 </body>
