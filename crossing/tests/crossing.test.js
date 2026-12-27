@@ -19,7 +19,7 @@ test("no honest handover on the bench is called false, and no short one is paid"
   assert.equal(t.honest.accused, 0); assert.equal(t.liars.paid, 0);
 });
 /* What is still wrong is written here by number. A fix takes one off; nothing is added without a reason. */
-const STILL = { "round1.json": [], "round2.json": [35] };
+const STILL = { "round1.json": [], "round2.json": [] };
 for (const [file, left] of Object.entries(STILL)) test("what the attackers found in " + file + " stays fixed", () => {
   const got = load("attacks/" + file).findings.filter(f => !f.street).map(bench.attack);
   assert.deepEqual(got.filter(f => f.still).map(f => f.id), left);

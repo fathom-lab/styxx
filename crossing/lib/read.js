@@ -90,7 +90,7 @@ const clean = t => String(t).slice(0, MAX_TEXT).replace(/^\ufeff/, "").replace(/
 function records(text, need) {
   if (typeof text !== "string") return null;
   const t = clean(text);
-  let best = null;
+  let best = null, also = [];
   for (const sep of [",", ";", "\t", "|"]) {
     const rows = rowsOf(t, sep);
     if (!rows) continue;
@@ -98,10 +98,11 @@ function records(text, need) {
       const head = heading(rows[h], need);
       if (!head) continue;
       const fit = rows.slice(h + 1).filter(r => r.length === head.length).length;
+      if (fit) also.push(sep);
       if (!best || fit > best.fit) best = { rows, h, head, fit };
     }
   }
-  if (!best) return null;
+  if (!best || new Set(also).size > 1) return null;                 // two tables in one file: nobody picks one of them
   const { rows, h, head } = best;
   if (need.some(k => head.filter(x => x === k).length > 1)) return null;
   const out = [];

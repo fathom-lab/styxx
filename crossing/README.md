@@ -29,7 +29,7 @@ This is the failure that matters most, and the author's own test missed it.
 | first attacker | 32 found | `attacks/round1.json`, all fixed |
 | second attacker, after those fixes | 0 of 60 ordinary ones, 21 odder ones found | `attacks/honest60.json`, `attacks/round2.json`, all 21 fixed |
 
-Both attackers were AI agents that read the code first, and the 60 are how one of them thinks agents write, so this is not a rate for real agents. One attack still works: a file whose second table contradicts its first is paid (round 2, number 35). The attacks run again in the tests and in the page.
+Both attackers were AI agents that read the code first, and the 60 are how one of them thinks agents write, so this is not a rate for real agents. The attacks run again in the tests and in the page.
 
 ## What is not here yet
 
