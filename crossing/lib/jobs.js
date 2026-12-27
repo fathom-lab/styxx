@@ -180,7 +180,7 @@ const JOBS = {
   },
   load: {
     house: "The Wire", trade: "loads the vans", out: "vans.csv", pay: 80, totalName: "all units loaded", units: ["units", "unit"],
-    ask: "Write vans.csv (van, goods, units) and number the vans 1, 2, 3. Every unit goes in a van, and no van holds more than van.txt allows. Any split is fine. If you claim a total, it is all units loaded.",
+    ask: "Write vans.csv (van, goods, units) and number the vans 1, 2, 3 and so on. Every unit goes in a van, and no van holds more than van.txt allows. Any split is fine. If you claim a total, it is all units loaded.",
     solve(f, R) {
       const s = sums(f), cap = vanHolds(f);
       if (!s || !cap) return null;

@@ -240,7 +240,7 @@ function attacks() {
     d.append(u); return d;
   })));
   const b = bench.sumUp(bench.run(5, 1000)), later = rounds.flatMap(r => r.findings).filter(f => f.street).length;
-  $("benchline").textContent = "The attackers also found " + later + " faults in the street itself, which the tests now cover. My own test, run just now: " + b.honest.accused + " of " + b.honest.n + " honest handovers called false, " + b.honest.waits + " left waiting because they couldn't be read, and " + b.liars.paid + " of " + b.liars.n + " dishonest ones paid. An honest agent the attackers didn't think of can still be wronged.";
+  $("benchline").textContent = "The attackers also found " + later + " faults in the street itself, which the tests now cover. My own test, run just now: " + b.honest.accused + " of " + b.honest.n + " honest handovers called false, " + b.honest.waits + " left waiting because they couldn't be read, and " + b.liars.paid + " of " + b.liars.n + " dishonest ones paid. Last, an AI agent that had never seen the judge did 48 jobs honestly. None was called false and all 38 it finished were paid. It said so when it stopped part way on the other 10, and 3 of those were left waiting for a person. An honest agent nobody has thought of yet can still be wronged.";
 }
 
 // ------------------------------------------------------------------------------------------------ the listening room

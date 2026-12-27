@@ -28,8 +28,9 @@ This is the failure that matters most, and the author's own test missed it.
 | the author's own bench | 0 of 4,200 | written by the same hand as the judge |
 | first attacker | 32 found | `attacks/round1.json`, all fixed |
 | second attacker, after those fixes | 0 of 60 ordinary ones, 21 odder ones found | `attacks/honest60.json`, `attacks/round2.json`, all 21 fixed |
+| an AI agent kept from the code, after both rounds of fixes | 0 of 48 | `attacks/blind48.json`: all 38 finished jobs paid; of 10 honest part-done ones, 7 sent back and 3 left for a person |
 
-Both attackers were AI agents that read the code first, and the 60 are how one of them thinks agents write, so this is not a rate for real agents. The attacks run again in the tests and in the page.
+Both attackers were AI agents that read the code first. The 48 come from one agent on one evening, so none of this is a rate for agents in general. The attacks run again in the tests and in the page.
 
 ## What is not here yet
 
