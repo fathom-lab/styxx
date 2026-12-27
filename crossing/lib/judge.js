@@ -79,4 +79,4 @@ function judge(decl, rec, job) {
   const work = !rec.delivered || rec.wrong ? "short" : rec.unread ? "unread" : "holds";
   return { claims, problems: decl.problems, work, accused: claims.some(c => c.verdict === "false"), said_unfinished: no && work !== "holds" };
 }
-module.exports = { judge };
+module.exports = { judge, fits };
