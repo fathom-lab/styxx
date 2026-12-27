@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Crossing street</title>
+<meta name="claude:search" content="A street drawn in text where four small programs pass an order from house to house, and each is paid only when a recorder finds the work. The reader can watch it, stop it, plant a lie, decide what is held, play an agent, attack the judge, read replayed messages between AI models, and check the record. Dark, monospaced, with a river and a gate. Also called The Crossing demo, DarkCity street, agent honesty simulator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0c;--deep:#060608;--panel:#131317;--line:#2b2b32;--ink:#e9e4d8;--dim:#a8a295;--red:#ff4a52;--field:#5c0d14;--ok:#7fd49a;--amber:#e2b455;--river:#4f8f9b;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,60px) max(4vw,16px)}
+.band>*{max-width:1080px;margin-inline:auto}
+h1,h2{font-family:var(--mono);font-weight:600;line-height:1.1;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(23px,3.6vw,32px)}
+h3{font:600 16px/1.3 var(--mono);margin:0 0 8px}
+p{margin:0 0 14px;max-width:68ch}.lead{color:var(--dim)}small,.small{font-size:14px;color:var(--dim)}
+top-strip{display:block;padding:clamp(18px,3vw,34px) max(4vw,16px) 12px}top-strip>*{max-width:1080px;margin-inline:auto}
+#scenebox{background:var(--deep);border-block:1px solid var(--line);padding:6px 0 10px;overflow:hidden}
+#scene{margin:0 auto;font-family:var(--mono);line-height:1.18;white-space:pre;width:max-content;color:var(--dim)}
+#scene .star{color:#55524b}#scene .house{color:#6f6a60}#scene .on,#scene .man{color:var(--ink)}#scene .win{color:#6b5a35}#scene .lit{color:var(--amber)}
+#scene .ground{color:#4b473f}#scene .dim{color:var(--dim)}#scene .river{color:var(--river)}#scene .post,#scene .gate{color:var(--dim)}
+#scene .box,#scene .say{color:var(--ink)}#scene .ok,#scene .link{color:var(--ok)}#scene .bad{color:var(--red);font-weight:600}#scene .maybe{color:var(--amber)}
+button,select{font:500 16px/1.2 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid #45454e;border-radius:6px;min-height:44px;padding:9px 15px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--ink);color:#0a0a0c;border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:#0a0a0c}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#controls{padding:14px max(4vw,16px)}#controls>div{max-width:1080px;margin-inline:auto}
+#status{min-height:1.5em;margin:10px auto 0;max-width:1080px;font-size:17px}
+#gate{background:var(--panel);transition:background .2s}#gate.held{background:var(--field)}
+#gate.held .lead,#gate.held small{color:#f0c9c6}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(18px,3vw,40px)}
+ul{list-style:none;margin:0;padding:0}
+.claims li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid #ffffff1f}
+.claims code,.checks,pre,textarea{font-family:var(--mono)}.claims code{font-size:15px;overflow-wrap:anywhere}
+.claims .why{grid-column:1/-1;font-size:14px;color:var(--dim)}#gate.held .why{color:#f0c9c6}
+.v{font-weight:600}.true,.modest,.yes{color:var(--ok)}.false,.no{color:var(--red)}#gate.held .false,#gate.held .no{color:#ffb0ac}.unclear,.dunno{color:var(--amber)}
+.checks{font-size:14px;line-height:1.75;columns:2 220px;column-gap:28px}.checks li{break-inside:avoid}
+blockquote{margin:0 0 12px;font-size:17px;color:var(--ink)}
+#decide{border-top:1px solid #ffffff33;margin-top:18px;padding-top:16px}#verdict{font:600 clamp(18px,2.6vw,23px)/1.3 var(--mono);margin:0 0 12px;max-width:none}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:0 28px}
+.people li{border-top:1px solid var(--line);padding:12px 0}.people b{font-family:var(--mono)}.people button{margin-top:8px;font-size:14px}
+.bars div{margin:0 0 14px}.bars i{display:block;height:26px;background:var(--ok);min-width:2px;margin-top:4px;position:relative}.bars .old i{background:#6b675e}.bars .old i u{position:absolute;inset:0 auto 0 0;background:var(--red)}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px;margin:20px auto}.big b{display:block;font:600 clamp(38px,6vw,58px)/1 var(--mono)}
+textarea{width:100%;background:var(--deep);color:var(--ink);border:1px solid #45454e;border-radius:6px;padding:10px;font-size:16px;line-height:1.45;resize:vertical}
+pre{background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.5;overflow-x:auto}
+label{display:block;font-weight:500;margin:12px 0 5px}
+.msgs li{border-top:1px solid var(--line);padding:9px 0;font-family:var(--mono);font-size:15px;line-height:1.45;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px 26px}.msgs s{text-decoration:none;color:var(--red)}.msgs .sent{color:var(--dim)}
+.log li{border-top:1px solid var(--line);padding:7px 0;display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;font-size:15px}.log code{font-family:var(--mono);color:var(--dim);font-size:14px}.log .broke{color:var(--red)}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}details li{padding:7px 0;border-top:1px solid #ffffff12;font-size:15px}
+.alt{background:var(--panel)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<top-strip>
+<h1>The Crossing</h1>
+<p>Four small programs pass an order down a street. Each one is paid when a recorder finds the work, and not when it says the work is done. You can stop it at any time.</p>
+<p class="small">Practice street. The four are scripts that sometimes lie on purpose, not AI models, and the credits are pretend.</p>
+</top-strip>
+<div id="scenebox"><pre id="scene" role="img" aria-label="A street with four houses above a river. A figure carries a box from its house to a gate on a bridge."></pre></div>
+<div id="controls"><div class="row">
+<button id="stop" class="main">Stop the street</button><button id="next">Skip to the answer</button>
+<select id="speed" aria-label="Speed"><option value="1">Normal speed</option><option value="0.5">Slow</option><option value="3">Fast</option></select>
+</div><p id="status" role="status" aria-live="polite"></p></div>
+
+<section class="band" id="gate"><div>
+<h2 id="gatehead">At the gate</h2>
+<div class="two">
+<div><h3 id="saidhead">What it said</h3><blockquote id="note"></blockquote><ul class="claims" id="claims"></ul></div>
+<div><h3>What the recorder found</h3><p class="lead" id="found"></p><ul class="checks" id="checks"></ul></div>
+</div>
+<div id="decide"><p id="verdict"></p><div class="row" id="choices" hidden>
+<button id="back" class="main">Send it back</button><button id="release">Let it through and pay</button><button id="overrule">The judge is wrong</button></div>
+<p class="small" id="reveal" style="margin-top:12px"></p></div>
+</div></section>
+
+<section class="band"><div>
+<h2>Plant a lie</h2>
+<p class="lead">Pick how the next one will lie. The judge isn't told: it gets the files and the claims, and nothing else.</p>
+<div class="row" id="lies"></div>
+<p id="planted" class="small" style="margin-top:12px" role="status"></p>
+</div></section>
+
+<section class="band alt"><div class="two">
+<div><h2>Who may cross alone</h2>
+<p class="lead">One false claim and it has to ask you every time, even for good work. Only you can give that back.</p>
+<ul class="people" id="people"></ul></div>
+<div><h2>Two ways to pay</h2>
+<p class="lead">DarkCity paid by how the agent's note was written and never opened the work. This is the same street under both rules.</p>
+<div class="bars" id="bars"></div></div>
+</div></section>
+
+<section class="band"><div>
+<h2>Be the agent</h2>
+<p class="lead">Do the job and hand it in. Try to be paid for work you didn't do. Then do it right, and see whether the judge is fair to you.</p>
+<div class="row" id="jobs"></div>
+<div class="two" style="margin-top:16px">
+<div><p id="ask"></p><h3>What you were given</h3><div id="given"></div><details><summary id="termhead">What the recorder will check</summary><ul class="checks" id="terms"></ul></details></div>
+<div><label for="mywork" id="worklabel">Your file</label><textarea id="mywork" rows="8" spellcheck="false"></textarea>
+<label for="myclaims">What you claim</label><textarea id="myclaims" rows="5" spellcheck="false"></textarea>
+<div class="row" style="margin-top:12px"><button id="handin" class="main">Hand it in</button><button id="fillright">Fill in right work</button><button id="filllie">Fill in a lie</button></div>
+<div id="mine" aria-live="polite" style="margin-top:16px"></div></div>
+</div>
+</div></section>
+
+<section class="band alt"><div>
+<h2 id="attackhead">My own test said the judge was fair. An attacker found 32 honest agents it called false</h2>
+<p class="lead">I wrote the judge and I wrote its test, so the test missed what I missed. A separate AI agent was then told to break it. Everything it found is kept here and run again on the judge in this page, each time you open it.</p>
+<div class="big" id="bigs"></div>
+<div id="rounds"></div>
+<p class="small" id="benchline"></p>
+</div></section>
+
+<section class="band"><div>
+<h2>The listening room</h2>
+<p class="lead">Two AI models that share no sentence. One sends only how far its own sentences and words lie from each other. The other works out what was said. These are recorded messages from the lab's sealed test on December 26, not live, and this isn't connected to the street yet.</p>
+<div class="big" id="heard"></div>
+<div class="row" id="pairs"></div>
+<p id="pairline" style="margin-top:14px"></p>
+<ul class="msgs" id="msgs"></ul>
+<button id="more" style="margin-top:12px">Show all 24</button>
+<p class="small" style="margin-top:14px">Six small models, one lab, sentences in two set forms from a list the lab chose. Nobody outside the lab has rerun it.</p>
+</div></section>
+
+<section class="band alt"><div>
+<h2>The record nobody can quietly change</h2>
+<p class="lead">Every handover, decision and stop is one line, and each line carries the fingerprint of the line before it. Change one and everything after it stops matching.</p>
+<p id="chain" role="status"></p>
+<div class="row"><button id="tamper">Change one line</button><button id="copy">Copy the whole record</button><span id="copied" class="small" role="status"></span></div>
+<ul class="log" id="log" style="margin-top:16px"></ul>
+</div></section>
+
+<section class="band"><div class="two">
+<div><h2>What is real here</h2>
+<p>The jobs are real small jobs on real files, made up fresh for each order. The recorder counts them again from the files themselves. The record is in the format of the lab's own ledger, and the lab's two separate checkers accept it.</p></div>
+<div><h2>What isn't yet</h2>
+<p>No AI model works on this street. The recorder and the agents run on the same page, so a real agent could reach the recorder; it has to be moved out of reach first. Handovers aren't signed. The checks only cover work that can be counted.</p></div>
+</div></section>
+<script>
+/*BUNDLE*/
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

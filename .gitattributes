@@ -214,3 +214,6 @@ papers/real-convergence/reproduce.py -text
 # would change those bytes and the recorded hash would no longer match the committed file.
 papers/mind-instrument/telepathy-v1/extract_meta.json -text
 papers/mind-instrument/telepathy-v1/receipt_clean_reps.json -text
+
+# The Crossing: the built page and the attack files are compared byte for byte, and hold line endings on purpose.
+crossing/** text eol=lf
