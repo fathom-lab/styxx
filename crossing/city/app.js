@@ -118,7 +118,7 @@ async function wakeOne() {
     if (k === "end") { ghosts = []; }
   });
   living = null; ctl = null; awake(false); if (done.unborn) turnsNow = null; else await Promise.race([save(), new Promise(r => setTimeout(r, 1500))]); if (HIDE.includes(done.why)) sample = null; if (done.why === "rate_limited") { resting = Date.now() + 60000; setTimeout(button, 60500); }
-  grow(); told = ""; const mine = S.places.filter(p => p.by === done.n && !p.gone && !done.unborn).pop(); now = Math.min(now, end()); if (mine) { rest(); go("walk", mine); } else go("all"); fill();
+  grow(); told = ""; const mine = S.places.filter(p => p.by === done.n && !p.gone && !done.unborn).pop(); now = mine ? Math.min(now, end()) : end(); if (mine) { rest(); go("walk", mine); } else go("all"); fill();
   if (!done.unborn && !done.why) { told = ""; write(cap(done.name) + " is gone", "it left " + things(madeBy(done.n)), "“" + (done.words || done.said[done.said.length - 1]) + "”", hue(done.n)); since = life + 6; hush = life + 12; }
   if (done.why && done.why !== "cancelled") ask(done.unborn ? "Nobody woke" : cap(done.name) + " was cut off", (WHY[done.why] === undefined ? "The connection dropped." : WHY[done.why]) + (done.unborn ? "" : " What it had built stays."), ""); else if (unsaved) ask("This couldn't be saved", "What " + done.name + " built is here until you close the page.", ""); button();
 }
