@@ -44,3 +44,9 @@ Then one life more, `six`, wrote a page about itself and was copied. Each copy w
 `node crossing/life/check.js` checks all of it from the files: the chain, every score against the language, and the signatures (104 of 108 answers can be re-checked that way; the ledger keeps four in a tidied form that no longer matches what was signed).
 
 A slip in setting it up: several agents listed the names of files in the shared folder before they had read the rule against looking around. None opened anything there.
+
+## The living city
+
+`deep/alive.html` shows the same record as a slime mold growing in three dimensions (`node crossing/life/deep/build.js` makes it). `deep/world.js` gives every recorded thing a place and a moment, and the mold feeds on those lines, so what grows follows the run. It uses WebGPU where a browser has it (`deep/gpu.js`) and WebGL2 everywhere else (`deep/gl.js`). How a thread wanders, the shape, the colours and the glow are art, and the page says so. A test checks that no point stands for a moment that isn't in the run and that the captions match the ledgers.
+
+Both engines have been run on a software graphics driver only. The page has not been seen on a phone or in a browser by whoever wrote this.

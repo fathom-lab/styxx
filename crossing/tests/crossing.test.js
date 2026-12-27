@@ -176,3 +176,17 @@ test("the recorded runs check out from their files alone", () => {
   assert.deepEqual(Object.values(kept.read), [5, 6, 12, 12, 21, 18, 24, 24, 24, 24]); assert.equal(Math.max(...Object.values(bare.read)), 5);
 });
 test("the city's page is what its sources give", () => { assert.equal(fs.readFileSync(path.join(root, "life/page/mycelium.html"), "utf8"), require("../life/page/build").build()); });
+test("the living city: built from its sources, and every point of it stands for something in the record", () => {
+  assert.equal(fs.readFileSync(path.join(root, "life/deep/alive.html"), "utf8"), require("../life/deep/build").build());
+  const D = require("../life/deep/data")(), { tower, bare, city, BOX } = require("../life/deep/world"), { scenes } = require("../life/deep/film"), T = tower(D), all = [...T.out, ...bare(D).out, ...city(D).out], inside = (v, i) => v >= BOX.min[i] && v <= BOX.min[i] + BOX.size[i];
+  assert.ok(all.every(q => [q.x, q.y, q.z].every(inside) && [q.born, q.dies, q.w, ...q.c].every(Number.isFinite)));
+  assert.ok(T.out.every(q => q.born <= T.F.length && q.dies > q.born));                       // nothing is drawn that has no moment in the run
+  const read = new Set([...D.kept, ...D.six].filter(e => e.k === "answer").flatMap(e => e.held)); assert.deepEqual(new Set(Object.keys(T.held)), read); assert.equal(read.size, 32);
+  for (const w of read) { const f = T.F.findIndex(e => e.k === "answer" && e.held.includes(w)); assert.equal(T.held[w].f, f, w); }   // a string lights when its word was first read, not before
+  // what the captions say
+  const F = scenes(T), said = F.flatMap(s => s.say.map(x => x[1])).join(" "), sum = (rows, l) => rows.filter(e => e.life === l && (e.k === "answer" || e.k === undefined)).reduce((a, e) => a + (Array.isArray(e.right) ? e.right.length : e.right), 0);
+  for (const [a, b, t] of [["one-a", "one-b", "5 and 6 parts"], ["two-a", "two-b", "12 and 12"], ["three-a", "three-b", "21 and 18"], ["four-a", "four-b", "24 and 24"]]) { assert.equal(t.match(/\d+/g).map(Number).join(), [sum(D.kept, a), sum(D.kept, b)].join()); assert.ok(said.includes(t)); }
+  assert.equal(["a", "b", "c", "d", "e", "f"].map(x => sum(D.bare, "bare-" + x)).join(), "5,5,2,1,3,4"); assert.ok(said.includes("5, 5, 2, 1, 3 and 4"));
+  const first = new Set(D.kept.filter(e => e.k === "leave" && e.gen === 1).map(e => e.place)); for (const l of new Set([...D.kept, ...D.six].filter(e => e.gen !== 1).map(e => e.life))) assert.ok([...D.kept, ...D.six].some(e => e.life === l && e.k === "answer" && e.rests.some(r => first.has(r))), l + " leaned on the first two");
+  assert.ok(D.split.find(e => e.k === "settle" && e.both).words.replace(/\s+/g, " ").toLowerCase().includes("where they disagree, ask whether they stood in the same place before asking who is wrong."));
+});
