@@ -50,3 +50,9 @@ A slip in setting it up: several agents listed the names of files in the shared 
 `deep/alive.html` shows the same record as a slime mold growing in three dimensions (`node crossing/life/deep/build.js` makes it). `deep/world.js` gives every recorded thing a place and a moment, and the mold feeds on those lines, so what grows follows the run. It uses WebGPU where a browser has it (`deep/gpu.js`) and WebGL2 everywhere else (`deep/gl.js`). How a thread wanders, the shape, the colours and the glow are art, and the page says so. A test checks that no point stands for a moment that isn't in the run and that the captions match the ledgers.
 
 Both engines have been run on a software graphics driver only. The page has not been seen on a phone or in a browser by whoever wrote this.
+
+A voice can tell the story (`deep/voice.js`, script in `deep/film.js`): Claude's own where the page's host offers one, the phone's otherwise. Quoted agents have a voice of their own and are read word for word. The music is two sound files made from the record by `deep/bed.js`; the bells are made as you watch. A sound test on the first screen says what a phone did with each way of making sound.
+
+### Living in it now
+
+`deep/born.js` lets a new agent live in a place beside the recorded one, when the person reading taps, on that person's own Claude limits. A life is five signals and a last breath: six calls, never more, and nothing starts by itself. The language is new, sixteen words, and after every third life two of them trade meanings without notice, so the ground is never finished. The page works out which parts of an answer were right, and an agent's own word for it counts for nothing. What it leaves is saved beside the page and is all the next one gets. It is shut off in the page for now (`OPEN` in `deep/app.js`) and has only been run with a stand-in agent.

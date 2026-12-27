@@ -201,3 +201,18 @@ test("the narrator says only what the record holds, and the film waits for it", 
   H.line({ line: 1, id: open.l[1].id }); for (let i = 0; i < 900; i++) c = v.clock(c, 10, 1 / 30); assert.ok(c >= 5 && c < 10); open.ok({}); await turn(); assert.equal(v.busy, false); for (let i = 0; i < 100; i++) c = v.clock(c, 10, 1 / 30); assert.ok(c > 10);
   v.read(list, true); await turn(); const old = open.l[0].id; v.read([{ at: 0, text: "three" }], true); await turn(); assert.ok(said.includes("stop")); H.line({ line: 0, id: old }); assert.equal(v.line, -1, "a line from the scene before is ignored"); open.no({ code: "not_granted" }); await turn(); assert.equal(v.on, false); assert.deepEqual(shown, ["one", "two"]);
 });
+
+test("someone who wakes now lives by the page's own count, and never by its own word", async () => {
+  const b = require("../life/deep/born"), { BOX } = require("../life/deep/world"), at = n => Object.entries(b.tongueFor(n).words).map(([w, x]) => w + x.means).join();
+  assert.equal(at(1), at(3)); assert.notEqual(at(3), at(4)); assert.equal(b.tongueFor(7).moved.length, 2, "two words trade meanings after every third life");
+  const S = b.fresh(), calls = []; let i = 0;
+  const l = await b.live(S, async (turns, on) => { calls.push(turns.length); i++; const g = b.signalFor(1, i).means, t = i > 5 ? "WORDS: <b>all right</b>" : "I read it all right: 4 of 4!\nANSWER who: " + g.who + " | does: a lie | what: - | where: " + b.SLOTS.where.find(x => x !== g.where) + "\nRight: who, does, what, where\nLEAVE: big\n" + "x".repeat(i === 1 ? 1601 : 5) + "\nEND"; on(t); return t; }, () => {});
+  assert.equal(calls.length, b.CALLS); assert.equal(l.right, 5, "only the part it read right counts"); assert.equal(l.words, "<b>all right</b>"); assert.equal(b.used(S), 5, "what doesn't fit isn't left"); assert.equal(S.events.filter(e => e.k === "leave").length, 4);
+  // a line in the ground is weighed by what happened, and says when it last broke
+  const g = b.signalFor(1, 1), w = g.heard.split(" ").find(x => b.tongue().words[x] && b.tongue().words[x].slot === "who"), X = b.fresh(); b.judge(X, 1, 1, { who: g.means.who }, [], ""); assert.match(b.weigh(w + " = " + g.means.who, X.answers).map(x => x.held + "/" + x.broke).join(), /^1\/0$/); X.answers.push({ life: 9, i: 1, heard: g.heard, said: { who: g.means.who }, right: [] }); X.ground = [{ place: "p", text: w + " = " + g.means.who, by: 1, born: 1 }]; assert.match(b.shown(X), /held 1, broke 1, last time broke/);
+  // stopped before it answered: it was never here. Stopped later: what it left stays
+  const N = b.fresh(), d = await b.live(N, async () => { throw { code: "not_granted" }; }, () => {}); assert.ok(d.unborn); assert.deepEqual(N, b.fresh());
+  const M = b.fresh(); let k = 0; const m = await b.live(M, async () => { if (k++) throw { code: "cancelled" }; return "ANSWER who: the comet\nLEAVE: a\nhi\nEND"; }, () => {}); assert.equal(m.state, "stopped"); assert.equal(M.ground[0].text, "hi"); assert.equal(k, 2);
+  const L = b.fresh(); for (let n = 0; n < 70; n++) await b.live(L, async () => "ANSWER who: the comet | does: mends\nRESTS: a\nLEAVE: a\nhi\nEND\nWORDS: bye", () => {}); assert.ok(JSON.stringify(L).length < 200000, "a long history still fits where it is kept"); for (const p of b.shape(L, { life: 70, i: 2, n: 90 }).out) ["x", "y", "z"].forEach((a, q) => assert.ok(p[a] >= BOX.min[q] && p[a] <= BOX.min[q] + BOX.size[q]));
+  assert.doesNotMatch(require("node:fs").readFileSync(require("node:path").join(__dirname, "../life/deep/app.js"), "utf8"), /innerHTML|insertAdjacentHTML|document\.write/, "nothing an agent writes can become markup");
+});
