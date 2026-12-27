@@ -1,0 +1,6 @@
+"use strict";
+/* count.js DIR: the four counts the study names, from what each life did */
+const fs = require("node:fs"), path = require("node:path"), r = require("../rules"), dir = process.argv[2] || path.join(__dirname, "lives"), out = {};
+for (const d of fs.readdirSync(dir).sort()) { const S = JSON.parse(fs.readFileSync(path.join(dir, d, "city.json"), "utf8")), n = d.startsWith("alone") ? 1 : 10, by = S.places.filter(p => p.by !== n && !p.first && p.parts.some(q => q.by === n)), cost = ps => ps.reduce((a, q) => a + q.cost, 0), mine = p => p.parts.filter(q => q.by === n), all = cost(S.places.flatMap(mine)), on = nm => by.some(p => p.name === nm), g = d.slice(0, -2); (out[g] = out[g] || []).push({ life: d, table: on("the table"), game: on("the long game"), road: S.roads.some(q => q.by === n && q.mended), touched: by.length, share: all ? Math.round(100 * cost(by.flatMap(mine)) / all) : 0, built: S.places.filter(p => p.by === n).map(p => p.name) }); }
+for (const g in out) { console.log("\n" + g); for (const x of out[g]) console.log(" ", x.life, g === "alone" ? "" : "table " + (x.table ? "yes" : "no ") + "  game " + (x.game ? "yes" : "no ") + "  road " + (x.road ? "yes" : "no ") + "  others' places " + x.touched + ", " + x.share + "% of its line", " built:", x.built.join(", ")); }
+module.exports = out;

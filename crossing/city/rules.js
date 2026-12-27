@@ -48,7 +48,7 @@ const wells = S => WELLS.map((w, i) => { const l = up(S).map(p => [far(p, w), p]
 /* where the light goes: every set of places joined by sound roads shares its wells, less what the roads lose, and the
    places nearest to a well are lit first */
 function light(S) {
-  const ps = up(S), W = wells(S), gives = new Map(), group = new Map(), sets = []; W.forEach(w => { if (w.by) gives.set(w.by, (gives.get(w.by) || 0) + w.gives); });
+  const ps = up(S), W = wells(S), gives = new Map(), group = new Map(), sets = []; W.forEach(w => { if (w.by) gives.set(w.by, (gives.get(w.by) || 0) + Math.floor((w.gives + (w.i ? 0 : S.extra || 0)) * (S.low ? 0.5 : 1))); });
   for (const p of ps) { if (group.has(p)) continue; const set = { places: [], roads: new Set(), has: 0 }, todo = [p]; group.set(p, set); sets.push(set); while (todo.length) { const q = todo.pop(); set.places.push(q); set.has += gives.get(q) || 0; for (const r of sound(S)) { const a = at(S, r.a), b = at(S, r.b), o = a === q ? b : b === q ? a : null; if (!o) continue; set.roads.add(r); if (!group.has(o)) { group.set(o, set); todo.push(o); } } } }
   const lit = new Set(), away = new Map(); let gets = 0, uses = 0;
   for (const s of sets) {
