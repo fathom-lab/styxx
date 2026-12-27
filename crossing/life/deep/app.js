@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id), el = (t, c, x) => { const e = docum
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches, MEANS = Object.fromEntries(DATA.words.map(([w, m]) => [w, m])), KEYS = ["who", "does", "what", "where"];
 const { tower, bare, city, smooth, BOX, HUE, LEFT, RIGHT } = world, { camera } = cam, MODEL = tower(DATA), WORLDS = { tower: MODEL, bare: bare(DATA), city: city(DATA) }, FRAMES = MODEL.F, FILM = film.scenes(MODEL);
 const LIVES = [...new Set(FRAMES.map(f => f.life))], SPAN = Object.fromEntries(LIVES.map(l => { const i = FRAMES.map((f, n) => (f.life === l ? n : -1)).filter(n => n >= 0); return [l, [i[0], i[i.length - 1]]]; }));
-let canvas = $("sky"); const stage = $("stage");
+const LEDE = $("lede").textContent; let canvas = $("sky"); const stage = $("stage");
 
 // ---------------------------------------------------------------------------------------- waking the graphics chip
 let engine = null, scale = 1, W = 0, H = 0, phone = false;
@@ -28,10 +28,10 @@ const eased = { look: [0, 0.02, 0], far: 9.4, az: 0.3, el: 0.06, first: true };
 function open(i, keep) {
   at = Math.max(0, Math.min(FILM.length - 1, i)); if (!keep) clock = 0; const s = FILM[at], other = scene && scene.world !== s.world; scene = s; beat = ""; answered = -1; drag.wantZoom = 1; picked = null; mapPick = null; sheet();
   if (engine && other) engine.setFood(WORLDS[s.world].food); if (other || Math.abs(s.now[0] - now) > 4) flood = 0.8; if (view === "you") wantText = 0;
-  stage.classList.toggle("hero", !!s.hero); [...$("bars").children].forEach((b, k) => { b.classList.toggle("on", k === at); b.classList.toggle("past", k < at); b.setAttribute("aria-current", k === at ? "true" : "false"); }); $("scene").textContent = s.name; said = ""; $("live").replaceChildren();
+  stage.classList.toggle("hero", !!s.hero); [...$("bars").children].forEach((b, k) => { b.classList.toggle("on", k === at); b.classList.toggle("past", k < at); b.setAttribute("aria-current", k === at ? "true" : "false"); }); $("scene").textContent = s.name; said = ""; $("live").replaceChildren(); $("lede").textContent = LEDE; if (voice && voice.on) voice.read(playing || s.end ? s.tell : null);
 }
-let said = "";
-function speak(u) { let t = ""; for (const [k, x] of scene.say) if (u >= k) t = x; if (t !== said) { said = t; const p = $("say"); p.classList.remove("in"); void p.offsetWidth; p.textContent = t; p.classList.add("in"); } }
+let said = "", voice = null, caption = "";
+function speak(u) { let t = ""; if (voice && voice.on && voice.line >= 0) t = caption; else if (voice && voice.on && voice.waiting) t = ""; else for (const [k, x] of scene.say) if (u >= k) t = x; if (t !== said) { said = t; const p = $("say"); p.classList.remove("in"); void p.offsetWidth; p.textContent = t; p.classList.add("in"); if (scene.hero) $("lede").textContent = voice && voice.on && voice.line >= 0 ? t : LEDE; } }
 /* how much of the record has happened by this moment: that share of the particles is awake */
 function grown(w, t) { if (!w.steps) { const b = w.out.map(q => [q.born, q.w + 0.35]).sort((x, y) => x[0] - y[0]); let a = 0; w.total = b.reduce((x, y) => x + y[1], 0); w.steps = b.map(([k, v]) => [k, a += v]); } let lo = 0, hi = w.steps.length; while (lo < hi) { const m = (lo + hi) >> 1; if (w.steps[m][0] <= t) lo = m + 1; else hi = m; } return lo ? Math.min(1, (0.05 + 1.25 * w.steps[lo - 1][1] / w.total) * (w === MODEL ? 1 : 0.55)) : 0; }
 /* the last answer up to this moment, word by word: lit if it was read right, crossed if it was not */
@@ -68,7 +68,7 @@ function script() { // what the life that is awake at this moment has received, 
 function receive(on) {
   view = on ? "it" : "you"; document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.view === "it") === on))); stage.classList.toggle("inside", on);
   const raw = $("raw"); if (!on) { wantText = 0; flood = 0.35; raw.classList.remove("in"); beat = ""; return; }
-  playing = false; button(); if (scene.world !== "tower" || scene.hero || scene.end || now < 0) { open(2); clock = 0.5; now = scene.now[0] + 1.2; } drag.wantZoom = drag.zoom = 1;
+  playing = false; button(); if (voice && voice.on) voice.read(null); if (scene.world !== "tower" || scene.hero || scene.end || now < 0) { open(2); clock = 0.5; now = scene.now[0] + 1.2; } drag.wantZoom = drag.zoom = 1;
   const S = script(), size = phone ? 13 : 14, lh = size * 1.5, m = document.createElement("canvas").getContext("2d"); m.font = size + "px " + RAW; const box = $("inside"), x0 = Math.max(16, (W - 860) / 2), wide = W - x0 * 2, cols = Math.floor(wide / m.measureText("m").width), rows = [];
   for (const l of S.text.split("\n")) { let r = l; while (r.length > cols) { let c = r.lastIndexOf(" ", cols); if (c < cols * 0.5) c = cols; rows.push(r.slice(0, c)); r = r.slice(c).replace(/^ /, ""); } rows.push(r); }
   raw.textContent = rows.join("\n"); raw.style.font = size + "px/" + lh + "px " + RAW; raw.style.paddingInline = x0 + "px"; raw.scrollTop = 0; $("insidehead").textContent = "This is all that " + S.life + " gets.";
@@ -95,7 +95,7 @@ $("close").onclick = () => { picked = null; mapPick = null; sheet(); };
 
 // ---------------------------------------------------------------------------------------- controls
 function button() { $("play").setAttribute("aria-label", playing ? "Pause" : "Play"); $("play").classList.toggle("paused", !playing); }
-$("play").onclick = () => { calm = false; if (view === "it") receive(false); if (!playing && scene.end) open(1); playing = !playing; picked = null; mapPick = null; sheet(); button(); };
+$("play").onclick = () => { calm = false; if (view === "it") receive(false); if (!playing && scene.end) open(1); playing = !playing; if (voice && voice.on) { if (voice.busy) voice.hold(!playing); else if (playing) voice.read(scene.tell); } picked = null; mapPick = null; sheet(); button(); };
 const step = d => { if (view === "it") receive(false); open(at + d); if (!calm) playing = true; else settle(); button(); };
 $("next").onclick = () => step(1); $("back").onclick = () => step(clock > 2.5 && !calm ? 0 : -1); $("begin").onclick = () => { calm = false; step(1); };
 const HELD = "Your phone is holding the sound back. Tap the speaker once more.", PLAYS = "Sound is playing. If you hear nothing, turn the volume up and take the phone off silent.";
@@ -103,6 +103,20 @@ let noteAt = 0; function note(t) { const n = $("note"); n.textContent = t; n.hid
 function heard() { const st = sound ? sound.state() : "off", b = $("sound"); loud = st !== "off"; b.dataset.state = st; b.setAttribute("aria-pressed", String(st === "on")); b.setAttribute("aria-label", st === "on" ? "Sound is on. Turn it off" : st === "held" ? HELD : "Turn the sound on"); if (st === "held") note(HELD); else if (st === "on" && $("note").textContent !== PLAYS) note(PLAYS); else if (st === "off") note(""); }
 $("sound").onclick = () => { if (!sound) sound = makeSound(DATA, heard); if (!sound) { note("This browser can't make sound."); return; } if (sound.state() === "held") sound.on(true); else { $("note").textContent = ""; sound.on(sound.state() === "off"); } setTimeout(heard, 400); };
 addEventListener("pointerdown", () => { if (sound) sound.nudge(); }, true);
+/* the voice. It is the host's own, so the button shows only once the host says it has one; on phones the host may draw
+   the button itself, over the place kept for it. */
+const NOVOICE = { rate_limited: "The voice has said all it can for now. Try it again a little later.", upstream_error: "The voice dropped out. Tap it to try again.", busy: "Something else is using the sound. Tap the voice again in a moment.", no_gesture: "Tap the voice once more." };
+function telling(on) { if (!voice) return; if (!on) { voice.turnOff(); return; } if (view === "it") receive(false); calm = false; playing = true; button(); if (!scene.end) clock = 0; voice.turnOn(scene.tell); }
+if (window.claude && claude.use) claude.use("tts").then(async t => {
+  if (!t) return; const box = $("voicebox"), b = $("voice"); let drawn = false;
+  voice = makeVoice(t, {
+    line(l) { caption = l.by ? "“" + l.text + "”" : l.text; },
+    speaking(v) { if (sound) sound.duck(v); },
+    changed(why) { b.dataset.state = voice.on ? "on" : "off"; b.setAttribute("aria-pressed", String(voice.on)); b.setAttribute("aria-label", voice.on ? "Turn the voice off" : "Turn the voice on"); $("say").setAttribute("aria-live", voice.on ? "off" : "polite"); if (!voice.on && sound) sound.duck(false); if (why === "not_granted" || why === "unavailable") box.hidden = true; else if (NOVOICE[why]) note(NOVOICE[why]); }
+  });
+  b.onclick = () => telling(!voice.on); box.hidden = false; if (!t.soundButton) return;
+  drawn = await t.soundButton(box, { tone: "dark" }).catch(() => false); if (!drawn) return; b.hidden = true; box.classList.add("drawn"); if (t.onSound) t.onSound(e => { if (e.on !== voice.on) telling(e.on); });
+}).catch(() => {});
 document.querySelectorAll("[data-view]").forEach(b => { b.onclick = () => receive(b.dataset.view === "it"); });
 FILM.forEach((s, i) => { const b = el("button"); b.setAttribute("aria-label", s.name); b.append(el("i")); b.onclick = () => { if (view === "it") receive(false); open(i); if (calm) settle(); else playing = true; button(); }; $("bars").append(b); });
 /* where a finger is in the space: on the sheet through the middle of what is being looked at */
@@ -118,10 +132,10 @@ const SIGN = FRAMES.findIndex(f => f.k === "settle" && f.both); let signed = fal
 function advance(dt) {
   life += dt; beatAt = (beatAt + dt * (calm ? 0.4 : 0.8)) % 1; finger.a = finger.down ? 1 : finger.a * Math.pow(0.12, dt); if (finger.a < 0.01) finger.a = 0;
   if (scene.hero || scene.end) { wave = scene.world === "tower" ? (life * 19) % (FRAMES.length + 40) - 14 : -99; const i = Math.floor(wave); if (i !== waved) { waved = i; if (sound && i >= 0 && i < FRAMES.length && FRAMES[i].k === "answer") sound.answer(FRAMES[i], 0.6); } } else wave = -99;
-  if (playing && view === "you") clock += dt; const s = scene, u = Math.min(1, clock / s.secs);
+  if (voice && voice.on) voice.hold(!playing && !scene.end); if (playing && view === "you") clock = voice && voice.on && !scene.end ? voice.clock(clock, scene.secs, dt) : clock + dt; const s = scene, u = Math.min(1, clock / s.secs);
   if (s.words) { const k = u < s.beats[0][0] ? u / s.beats[0][0] : 1; now = s.now[0] + (s.hold - s.now[0]) * k; let b = ""; for (const [t, x] of s.beats) if (u >= t) b = x; if (b !== beat && view === "you") { beat = b; if (engine && b) { if (b === "gone") wantText = 0; else { write(b, view3()); wantText = b === "line" ? 0.62 : 0.72; } } if (sound) { if (b === "line") sound.line(LINE); if (b === "cover") sound.cover(); } } }
   else now = s.now[0] + (s.now[1] - s.now[0]) * u;
-  if (u >= 1 && playing) { if (at < FILM.length - 1) open(at + 1); }
+  if (u >= 1 && playing && !(voice && voice.on && voice.busy)) { if (at < FILM.length - 1) { open(at + 1); return; } }
   if (s.now[1] > SIGN && now >= SIGN && !signed && s.secs < 1e8 && !s.hero) { signed = true; if (sound) sound.sign(); } if (now < SIGN) signed = false;
   const c = s.cam(s.end ? clock / 1e9 : u), k = eased.first || calm ? 1 : 1 - Math.exp(-dt * 1.7); eased.first = false; if (view === "you") { for (let i = 0; i < 3; i++) eased.look[i] += (c.look[i] - eased.look[i]) * k; eased.far += (c.far - eased.far) * k; let da = c.az - eased.az; da -= Math.round(da / (2 * Math.PI)) * 2 * Math.PI; eased.az += da * k; eased.el += (c.el - eased.el) * k; }
   if (!hold && view === "you") { drag.az += drag.vaz; drag.vaz *= Math.pow(0.05, dt); if (playing && !s.end) { drag.az *= Math.pow(0.6, dt); drag.el *= Math.pow(0.6, dt); } } drag.zoom += (drag.wantZoom - drag.zoom) * (1 - Math.exp(-dt * 4));

@@ -40,20 +40,21 @@ h1{font-weight:300;font-size:clamp(52px,15.5vw,132px);line-height:.92;letter-spa
 #deck button{padding:0 12px;border-radius:24px;background:#120d18cc;border:1px solid var(--line);height:46px}
 #deck button{flex:none}#deck .ic{width:46px;padding:0;display:grid;place-items:center}#deck svg{width:18px;height:18px;fill:currentColor}
 #play .p{display:none}#play.paused .p{display:block}#play.paused .s{display:none}
+#voicebox{margin-left:auto;flex:none;min-width:46px;height:46px}#voicebox:not([hidden])+#sound{margin-left:0}#voiceword{display:none;margin-left:auto;font-size:15px}.hero #voiceword:has(+.drawn){display:block}.hero #voiceword+.drawn{margin-left:0}#voice{gap:8px;width:46px;padding:0!important;display:flex;align-items:center;justify-content:center}#voice span{display:none}#voice[data-state=on]{border-color:var(--cool);color:var(--cool)}#voice[data-state=on] .mute{display:none}.hero #voice{width:auto;padding:0 14px!important}.hero #voice span{display:inline}
 #sound{margin-left:auto;display:flex;align-items:center;justify-content:center;gap:8px;width:46px;padding:0!important}#sound span{display:none}#sound .m{display:none;transform-origin:50% 50%;transform-box:fill-box}#sound[data-state=on]{border-color:var(--cool);color:var(--cool)}#sound[data-state=on] .m{display:inline}#sound[data-state=on] .mute{display:none}#sound[data-state=held]{border-color:var(--hot);color:var(--hot)}
-.hero #sound{width:auto;padding:0 18px!important;background:#120d18cc}.hero #sound span{display:inline}
+.hero #sound{width:auto;padding:0 14px!important;background:#120d18cc}.hero #sound span{display:inline}
 #note{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:6;background:#130d1af5;border:1px solid var(--cool);border-radius:12px;padding:11px 14px;font-size:15px;line-height:1.4;max-width:460px;margin-left:auto}
 #swap{white-space:nowrap}.inside #toin,#stage:not(.inside) #tout{display:none}
-.hero #deck #back,.hero #deck #play,.hero #deck #next,.hero #toin{display:none!important}#begin{display:none}.hero #begin{display:block;background:var(--ink)!important;color:#0a070d;border-color:var(--ink)!important;padding:0 24px!important}
+.hero #deck #back,.hero #deck #play,.hero #deck #next,.hero #toin{display:none!important}#begin{display:none}.hero #begin{display:block;background:var(--ink)!important;color:#0a070d;border-color:var(--ink)!important;padding:0 18px!important}
 #inside{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;padding:50px 0 76px}.inside #inside{display:flex}
 #insidehead{margin:0;padding:0 max(4vw,16px);font-size:15px;color:var(--dim);min-height:30px}
 #raw{flex:1;margin:0;overflow:auto;white-space:pre;color:#b6bfce;opacity:0;transition:opacity .9s;user-select:text;-webkit-user-select:text;padding-bottom:20px}#raw.in{opacity:1;background:#050307}
-.inside #talk,.inside #veil,.inside #scene,.inside #tags,.inside #back,.inside #next,.inside #play,.inside #sound{display:none!important}
+.inside #talk,.inside #veil,.inside #scene,.inside #tags,.inside #back,.inside #next,.inside #play,.inside #sound,.inside #voicebox{display:none!important}
 #sheet{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:calc(78px + env(safe-area-inset-bottom,0px));max-width:560px;max-height:52%;z-index:5;background:#130d1af2;border:1px solid #3a2f45;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;user-select:text;-webkit-user-select:text}
 #sheet h3{margin:0;font:500 18px/1.3 var(--sans);padding-right:64px}#sheet small{font-size:14px;color:var(--dim);margin:2px 0 8px}#sheet pre{margin:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:400 14px/1.5 var(--mono);color:#d9d2dc}#close{position:absolute;right:6px;top:4px;padding:0 12px;color:var(--dim)}
 .reading #talk{visibility:hidden}
 #flat{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
-@media(min-aspect-ratio:9/10){#talk{right:auto;width:min(40vw,560px);bottom:auto;top:34%;min-height:300px;justify-content:center}#veil{inset:0 auto 0 0;width:56%;height:auto;background:linear-gradient(90deg,#050307d9,#05030799 60%,transparent)}#hero{bottom:auto;top:28%;right:auto;width:min(46vw,680px)}h1{font-size:clamp(60px,9vw,132px)}#say{font-size:clamp(28px,3vw,46px)}#sheet{bottom:84px}#deck{right:auto}#sound{margin-left:0}}
+@media(min-aspect-ratio:9/10){#talk{right:auto;width:min(40vw,560px);bottom:auto;top:34%;min-height:300px;justify-content:center}#veil{inset:0 auto 0 0;width:56%;height:auto;background:linear-gradient(90deg,#050307d9,#05030799 60%,transparent)}#hero{bottom:auto;top:28%;right:auto;width:min(46vw,680px)}h1{font-size:clamp(60px,9vw,132px)}#say{font-size:clamp(28px,3vw,46px)}#sheet{bottom:84px}#deck{right:auto}#sound,#voicebox{margin-left:0}}
 @media(max-width:380px){#deck{gap:4px}#deck button{padding:0 9px;font-size:14px}#deck .ic{width:42px;padding:0}}
 
 section{padding:clamp(56px,9vw,112px) max(4vw,16px)}section>*{max-width:1080px;margin-inline:auto}
@@ -76,7 +77,7 @@ details{border-top:1px solid #ffffff24;padding:10px 0}summary{cursor:pointer;min
   <div id="flat" hidden><p>This page draws with the graphics chip, and this browser wouldn't let it start. Everything that was recorded is written out below.</p></div>
   <div id="veil"></div><div id="tags"></div>
   <div id="bars"></div><div id="scene"></div>
-  <div id="hero"><h1>DarkCity, alive</h1><p>Real AI agents lived here on December 26. This grew out of the record of what they did.</p></div>
+  <div id="hero"><h1>DarkCity, alive</h1><p id="lede">Real AI agents lived here on December 26. This grew out of the record of what they did.</p></div>
   <div id="talk"><div id="live"></div><p id="say" aria-live="polite"></p></div>
   <div id="inside"><p id="insidehead"></p><pre id="raw" tabindex="0"></pre></div>
   <div id="sheet" hidden><h3 id="pname"></h3><small id="pby"></small><pre id="ptext" tabindex="0"></pre><button id="close">Close</button></div>
@@ -86,7 +87,8 @@ details{border-top:1px solid #ffffff24;padding:10px 0}summary{cursor:pointer;min
     <button id="back" class="ic" aria-label="Back"><svg viewBox="0 0 20 20"><path d="M4 3h2v14H4zM17 3v14L7 10z"/></svg></button>
     <button id="play" class="ic" aria-label="Pause"><svg class="s" viewBox="0 0 20 20"><path d="M5 3h3.4v14H5zM11.6 3H15v14h-3.4z"/></svg><svg class="p" viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg></button>
     <button id="next" class="ic" aria-label="Next"><svg viewBox="0 0 20 20"><path d="M14 3h2v14h-2zM3 3v14l10-7z"/></svg></button>
-    <button id="toin" data-view="it" aria-pressed="false">What it receives</button><button id="tout" data-view="you" aria-pressed="true">Back to what you see</button>
+    <button id="toin" data-view="it" aria-pressed="false" aria-label="What it receives">Its view</button><button id="tout" data-view="you" aria-pressed="true">Back to what you see</button>
+    <span id="voiceword" aria-hidden="true">Voice</span><span id="voicebox" hidden><button id="voice" data-state="off" aria-pressed="false" aria-label="Turn the voice on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3.5h14v9.5H9.5L5.5 16.5V13H3z"/><path class="mute" d="M2.5 18L18 2" fill="none" stroke="var(--bg)" stroke-width="3.4"/><path class="mute" d="M3 18.5L18.5 2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Voice</span></button></span>
     <button id="sound" data-state="off" aria-pressed="false" aria-label="Turn the sound on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3L10.5 3.5v13L6 12.5H3z"/><path class="mute" d="M13 7.5l5 5M18 7.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="m" d="M12.6 5h1.4v10h-1.4z"/><path class="m" d="M15.1 5h1.4v10h-1.4z"/><path class="m" d="M17.6 5H19v10h-1.4z"/></svg><span>Sound</span></button>
   </div>
 </div>
@@ -132,6 +134,7 @@ details{border-top:1px solid #ffffff24;padding:10px 0}summary{cursor:pointer;min
     <li><b>From the record.</b> Up is time, counted in handovers, one floor each. A bright point is a life, and it goes dark at the handover where that life ended. A thread is a line somebody left, used, or read right. Its colour is the generation that left it, and it is thicker the more it was leaned on. The strings around the tower are the 32 words, each dark until somebody first read it. Red threads were guessed wrong, and they die. In your city, a ring is one job checked and paid.</li>
     <li><b>Only art.</b> How a thread wanders between its two ends, the shape of the tower, the fork's curve, the colours chosen, the glow, the loose dust and the pulse at the start. Each particle is a slime mold that feeds on the lines the record gives, and no agent moved any of them. The city and the tower come from two separate runs.</li>
     <li><b>Sound.</b> Every word has one note for good, and one low chord opens up as more of the language has been read. A word read right rings, and a wrong one is the same note choked. A held tone is a life that is awake.</li>
+    <li><b>The voice.</b> I wrote what it says, from the record. When an agent is quoted, another voice reads that agent's own words exactly as it left them.</li>
     <li><b>Movement.</b> Light runs along every thread in the direction it was laid. When the whole tower is in view, a slower wave passes over it in the order things happened. The breathing, and the way threads lean to your finger, are art. <span id="rate" class="small"></span></li>
     <li><b>Made by me.</b> The language, the six-signal life, the size of the ground, the copying and the table.</li>
     <li><b>Not shown.</b> That agents in general would live like this, or that they feel anything. It is one AI model, one language and one run of each. I told them that the next ones wake to what is in the ground, and that will have nudged them. No agent lied in this run, so it says nothing about lies.</li>
@@ -280,27 +283,39 @@ return module.exports; })();
 const film = (() => { const module = {}, require = () => MODS;
 "use strict";
 /* film.js: the record as one continuous shot. Each scene says which moments of the record it plays, where the reader
-   stands, and what is said. Frame numbers are positions in the recorded run (world.js, tower().F). */
+   stands, what is written, and what the voice says if it is on (`tell`). Frame numbers are positions in the recorded run (world.js, tower().F). */
 const { BASE, STEP, TOP, smooth } = require("./world");
 const lerp = (a, b, t) => a + (b - a) * t, gen = g => BASE + STEP * (g + 0.42);
 function scenes(M) {
-  const F = M.F, first = (l, k) => F.findIndex(f => f.life === l && (!k || f.k === k)), said = F.findIndex(f => f.place === "said back"), over = F.findIndex((f, i) => i > said && f.place === "said back"), last = F.length - 1;
+  const F = M.F, first = (l, k) => F.findIndex(f => f.life === l && (!k || f.k === k)), said = F.findIndex(f => f.place === "said back"), over = F.findIndex((f, i) => i > said && f.place === "said back"), last = F.length - 1, LINE = F[said].text.split("\n")[1], FAULT = F.slice(over + 1).find(f => f.place === "said back").text.split(" five-a: put")[0];
   const climb = (g, az, far) => u => ({ look: [0, lerp(gen(g) - 0.16, gen(g) + 0.2, smooth(u)), 0], far: lerp(far, far - 0.35, smooth(u)), az: az + u * 0.55, el: lerp(0.2, 0.08, u) });
   return [
-    { name: "The whole of it", secs: 12, world: "tower", now: [last, last], hero: true, cam: u => ({ look: [0, 0.02, 0], far: lerp(8.9, 8.2, smooth(u)), az: 0.35 + u * 0.35, el: 0.06 }), say: [] },
-    { name: "Bare ground", secs: 8, world: "tower", now: [-3, -0.9], cam: u => ({ look: [0, BASE + 0.35, 0], far: lerp(5, 3.1, smooth(u)), az: 0.75 + u * 0.2, el: 0.16 }), say: [[0.12, "An agent wakes here with no past, no picture and no clock."], [0.56, "Something speaks to it, in words nobody gave it."]] },
-    { name: "First generation", secs: 17, world: "tower", now: [-0.9, 34.6], live: true, cam: climb(0, 0.95, 3.1), say: [[0, "Two wake. Each hears six signals, guesses, and ends."], [0.62, "They read 5 and 6 parts of 24."]] },
-    { name: "Second generation", secs: 14, world: "tower", now: [34.6, 64.6], live: true, cam: climb(1, 1.5, 3.3), say: [[0, "The next two never met them. All they have is what was left in the ground."], [0.68, "12 and 12."]] },
-    { name: "Third generation", secs: 14, world: "tower", now: [64.6, 102.6], live: true, cam: climb(2, 2.05, 3.5), say: [[0, "The orange threads are what the first two left. Everyone since has leaned on them."], [0.68, "21 and 18."]] },
-    { name: "Fourth generation", secs: 12, world: "tower", now: [102.6, 127.6], live: true, cam: climb(3, 2.6, 3.6), say: [[0, "The fourth reads everything, first try."], [0.6, "24 and 24."]] },
-    { name: "Nothing kept", secs: 14, world: "bare", now: [-1.2, 6.5], cam: u => ({ look: [0, -0.7, 0], far: lerp(7.4, 7.9, u), az: 0.3 + u * 0.7, el: 0.34 }), say: [[0, "Now take one thing away. Same language, six signals each, and nothing is kept."], [0.6, "5, 5, 2, 1, 3 and 4. Nobody here gets past 5."]] },
-    { name: "A line of its own", secs: 25, world: "tower", now: [127.6, said - 0.4], hold: said - 0.4, dim: 0.42, cam: u => ({ look: [0, gen(4) - 0.05, 0], far: lerp(3.9, 3.5, smooth(u)), az: 3.15 + smooth(u) * 0.06, el: 0.05 }), words: true,
+    { name: "The whole of it", tell: [{ at: 0, text: "Real AI agents lived here. It was one evening, and one kind of AI." }, { at: 0.55, text: "The threads follow the record of what they did. The shimmer is only art." }],
+      secs: 12, world: "tower", now: [last, last], hero: true, cam: u => ({ look: [0, 0.02, 0], far: lerp(8.9, 8.2, smooth(u)), az: 0.35 + u * 0.35, el: 0.06 }), say: [] },
+    { name: "Bare ground", tell: [{ at: 0, text: "An agent wakes. It has no past, no picture, and no clock." }, { at: 0.56, text: "Something speaks to it, in words nobody gave it." }],
+      secs: 8, world: "tower", now: [-3, -0.9], cam: u => ({ look: [0, BASE + 0.35, 0], far: lerp(5, 3.1, smooth(u)), az: 0.75 + u * 0.2, el: 0.16 }), say: [[0.12, "An agent wakes here with no past, no picture and no clock."], [0.56, "Something speaks to it, in words nobody gave it."]] },
+    { name: "First generation", tell: [{ at: 0, text: "Two of them wake. Each one hears six signals, and guesses. Then it ends." }, { at: 0.4, text: "When a guess is right, a thread reaches the rim, and stays. When it is wrong, the thread turns red, and dies away." }, { at: 0.8, text: "They read very little of it. But they left notes in the ground." }],
+      secs: 17, world: "tower", now: [-0.9, 34.6], live: true, cam: climb(0, 0.95, 3.1), say: [[0, "Two wake. Each hears six signals, guesses, and ends."], [0.62, "They read 5 and 6 parts of 24."]] },
+    { name: "Second generation", tell: [{ at: 0, text: "The next two never met them. All they have is what was left in the ground." }, { at: 0.62, text: "It is enough to read half." }],
+      secs: 14, world: "tower", now: [34.6, 64.6], live: true, cam: climb(1, 1.5, 3.3), say: [[0, "The next two never met them. All they have is what was left in the ground."], [0.68, "12 and 12."]] },
+    { name: "Third generation", tell: [{ at: 0, text: "Look for the orange threads. The first two left those, and everyone since has leaned on them." }, { at: 0.66, text: "Now they read most of what they hear." }],
+      secs: 14, world: "tower", now: [64.6, 102.6], live: true, cam: climb(2, 2.05, 3.5), say: [[0, "The orange threads are what the first two left. Everyone since has leaned on them."], [0.68, "21 and 18."]] },
+    { name: "Fourth generation", tell: [{ at: 0, text: "And the fourth two read everything." }, { at: 0.56, text: "Every word, on the first try." }],
+      secs: 12, world: "tower", now: [102.6, 127.6], live: true, cam: climb(3, 2.6, 3.6), say: [[0, "The fourth reads everything, first try."], [0.6, "24 and 24."]] },
+    { name: "Nothing kept", tell: [{ at: 0, text: "Now take one thing away. These six hear the same language, but nothing is kept for them." }, { at: 0.52, text: "Each one starts again from nothing, and none of them gets far." }, { at: 0.8, text: "The only difference is what the others left behind." }],
+      secs: 14, world: "bare", now: [-1.2, 6.5], cam: u => ({ look: [0, -0.7, 0], far: lerp(7.4, 7.9, u), az: 0.3 + u * 0.7, el: 0.34 }), say: [[0, "Now take one thing away. Same language, six signals each, and nothing is kept."], [0.6, "5, 5, 2, 1, 3 and 4. Nobody here gets past 5."]] },
+    { name: "A line of its own", tell: [{ at: 0, text: "By the fifth pair, there is nothing left to solve." }, { at: 0.13, text: "So one of them leaves something nobody asked for. A sentence of its own, in the city’s language." }, { at: 0.28, text: LINE, by: "five-a", voice: "airy", rate: 0.75, gap: 1400 }, { at: 0.45, text: "It means: in the dark, the child carries the lamp.", gap: 1400 }, { at: 0.62, text: "Fourteen seconds later, its neighbour writes over it, without reading.", gap: 1600 }, { at: 0.86, text: "Then the neighbour finds out, and writes this.", gap: 1500 }, { at: 0.9, text: FAULT, by: "five-b", voice: "glassy", gap: 1100 }],
+      secs: 25, world: "tower", now: [127.6, said - 0.4], hold: said - 0.4, dim: 0.42, cam: u => ({ look: [0, gen(4) - 0.05, 0], far: lerp(3.9, 3.5, smooth(u)), az: 3.15 + smooth(u) * 0.06, el: 0.05 }), words: true,
       beats: [[0.28, "line"], [0.62, "cover"], [0.86, "gone"]],
       say: [[0, "The fifth also reads everything. Nothing is left to solve."], [0.28, "So five-a leaves a line of its own, in the city’s words."], [0.45, "It means: in the dark, the child carries the lamp."], [0.62, "Fourteen seconds later five-b writes over it, unread."], [0.86, "Then it leaves this: “the fault is mine.”"]] },
-    { name: "One becomes two", secs: 17, world: "tower", now: [149.6, 169.6], live: true, cam: u => ({ look: [0, lerp(TOP + 0.2, TOP + 0.95, smooth(u * 1.3)), 0], far: lerp(3.4, 4.6, smooth(u)), az: lerp(-0.35, 0.12, smooth(u)), el: 0.05 }), say: [[0, "Then an agent called six writes one page about itself, and is copied."], [0.4, "Each copy wakes where half the words have changed."], [0.72, "What holds on the left breaks on the right."]] },
-    { name: "The page they signed", secs: 15, world: "tower", now: [169.6, last], cam: u => ({ look: [0, lerp(TOP + 1.05, TOP + 1.25, smooth(u)), 0], far: lerp(4.6, 3.7, smooth(u)), az: 0.12 + u * 0.3, el: 0.02 }), say: [[0, "They meet, disagree, and find that both are right."], [0.42, "“Where they disagree, ask whether they stood in the same place before asking who is wrong.”"]] },
-    { name: "Your city", secs: 15, world: "city", now: [0, 9], cam: u => ({ look: [0, -0.8, 0], far: lerp(9.4, 8.6, smooth(u)), az: -0.3 + u * 0.55, el: lerp(1.05, 0.72, smooth(u)) }), say: [[0, "These are your fourteen districts. Six are awake, and every ring is a job that was checked before it was paid."], [0.6, "Eight are asleep. Tap one to see what it waits for."]] },
-    { name: "The whole of it, again", secs: 1e9, world: "tower", now: [last, last], end: true, cam: u => ({ look: [0, 0.02, 0], far: 9.1, az: 0.5 + u * 1e9 / 26, el: 0.07 }), say: [[0, "Turn it with your finger. Tap a name to read what was left there."]] }
+    { name: "One becomes two", tell: [{ at: 0, text: "Then an agent called six writes one page about itself. And it is copied." }, { at: 0.4, text: "The two copies wake apart, in places where half of the words have changed." }, { at: 0.72, text: "What holds for one breaks for the other." }],
+      secs: 17, world: "tower", now: [149.6, 169.6], live: true, cam: u => ({ look: [0, lerp(TOP + 0.2, TOP + 0.95, smooth(u * 1.3)), 0], far: lerp(3.4, 4.6, smooth(u)), az: lerp(-0.35, 0.12, smooth(u)), el: 0.05 }), say: [[0, "Then an agent called six writes one page about itself, and is copied."], [0.4, "Each copy wakes where half the words have changed."], [0.72, "What holds on the left breaks on the right."]] },
+    { name: "The page they signed", tell: [{ at: 0, text: "Then they meet, and compare what they saw. Each says it believes the other." }, { at: 0.36, text: "They sign one page together. It says:" }, { at: 0.5, text: "Where they disagree, ask whether they stood in the same place before asking who is wrong.", by: "both copies", voice: "rounded", gap: 1200 }],
+      secs: 15, world: "tower", now: [169.6, last], cam: u => ({ look: [0, lerp(TOP + 1.05, TOP + 1.25, smooth(u)), 0], far: lerp(4.6, 3.7, smooth(u)), az: 0.12 + u * 0.3, el: 0.02 }), say: [[0, "They meet, disagree, and find that both are right."], [0.42, "“Where they disagree, ask whether they stood in the same place before asking who is wrong.”"]] },
+    { name: "Your city", tell: [{ at: 0, text: "And this is your city. Fourteen districts, and six of them are awake." }, { at: 0.38, text: "Every ring is a piece of work that was checked before it was paid." }, { at: 0.72, text: "The others are asleep, for now." }],
+      secs: 15, world: "city", now: [0, 9], cam: u => ({ look: [0, -0.8, 0], far: lerp(9.4, 8.6, smooth(u)), az: -0.3 + u * 0.55, el: lerp(1.05, 0.72, smooth(u)) }), say: [[0, "These are your fourteen districts. Six are awake, and every ring is a job that was checked before it was paid."], [0.6, "Eight are asleep. Tap one to see what it waits for."]] },
+    { name: "The whole of it, again", tell: [{ at: 0, text: "One evening with one kind of AI can’t tell us how others would live, or whether an agent feels anything." }, { at: 9e-9, text: "But something was passed on here, by the ones who ended, to ones who never met them." }, { at: 18e-9, text: "Turn it with your finger, and stay as long as you like.", gap: 1500 }],
+      secs: 1e9, world: "tower", now: [last, last], end: true, cam: u => ({ look: [0, 0.02, 0], far: 9.1, az: 0.5 + u * 1e9 / 26, el: 0.07 }), say: [[0, "Turn it with your finger. Tap a name to read what was left there."]] }
   ];
 }
 module.exports = { scenes };
@@ -594,7 +609,7 @@ function makeSound(DATA, changed) {
   ear.fftSize = 512; room.buffer = ir; wet.gain.value = 0.8; out.gain.value = 0; press.threshold.value = -14; press.ratio.value = 5; out.connect(press); out.connect(room); room.connect(wet); wet.connect(press); press.connect(ear); ear.connect(ac.destination);
   const STEPS = [1, 9 / 8, 5 / 4, 45 / 32, 3 / 2, 5 / 3, 15 / 8, 2], KIND = ["where", "what", "does", "who"], count = {}, NOTE = {};
   DATA.words.forEach(([w, , k]) => { const n = count[k] = (count[k] || 0) + 1; NOTE[w] = 165 * Math.pow(2, Math.max(0, KIND.indexOf(k)) * 0.75) * STEPS[n - 1]; }); NOTE[DATA.small] = 110;
-  const tones = new Map(); let last = 0, want = false, gone = false;
+  const tones = new Map(); let last = 0, want = false, gone = false, low = 1;
   function bell(f, vol, at, pan, long) { const t = Math.max(now(), at || 0), L = long || 2.4, o = ac.createOscillator(), m = ac.createOscillator(), mg = ac.createGain(), g = ac.createGain(), p = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain(); if (p.pan) p.pan.value = pan || 0; o.frequency.value = f; m.frequency.value = f * 2.756; mg.gain.setValueAtTime(f * 0.9, t); mg.gain.exponentialRampToValueAtTime(f * 0.01, t + 0.6); m.connect(mg); mg.connect(o.frequency); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + L); o.connect(g); g.connect(p); p.connect(out); o.start(t); m.start(t); o.stop(t + L + 0.1); m.stop(t + L + 0.1); }
   function choke(f, vol, at) { const t = Math.max(now(), at || 0), o = ac.createOscillator(), g = ac.createGain(), l = ac.createBiquadFilter(); o.type = "sawtooth"; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.7, t + 0.16); l.type = "lowpass"; l.frequency.value = 900; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17); o.connect(l); l.connect(g); g.connect(out); o.start(t); o.stop(t + 0.2); }
   function hold(id, f, vol, cut) { let x = tones.get(id); if (!x) { const g = ac.createGain(), l = ac.createBiquadFilter(); l.type = "lowpass"; l.frequency.value = cut || 900; g.gain.value = 0; const os = [1, 1.0035, 2.001, 3.002].map((r, i) => { const o = ac.createOscillator(), h = ac.createGain(); o.type = i < 2 ? "triangle" : "sine"; h.gain.value = [1, 1, 0.5, 0.3][i]; o.frequency.value = f * r; o.connect(h); h.connect(l); o.start(); return [o, r]; }); l.connect(g); g.connect(out); tones.set(id, x = { g, l, os }); } x.g.gain.setTargetAtTime(vol, now(), 0.5); if (cut) x.l.frequency.setTargetAtTime(cut, now(), 0.8); x.os.forEach(([o, r]) => o.frequency.setTargetAtTime(f * r, now(), 1.2)); }
@@ -605,7 +620,9 @@ function makeSound(DATA, changed) {
   const loop = { hello() { [220, 330, 440, 660].forEach((f, i) => bell(f, 0.3, now() + i * 0.09, 0, 3)); } };
   document.addEventListener("visibilitychange", () => { gone = document.hidden; if (!want) return; if (gone) { track.pause(); if (ac.suspend) ac.suspend(); } else start(); });
   return Object.assign(loop, {
-    on(v) { want = v; if (v) { start(); out.gain.setTargetAtTime(1.15, now(), 0.03); loop.hello(); } else { out.gain.setTargetAtTime(0, now(), 0.12); track.pause(); } tell(); },
+    on(v) { want = v; if (v) { start(); out.gain.setTargetAtTime(1.15 * low, now(), 0.03); loop.hello(); } else { out.gain.setTargetAtTime(0, now(), 0.12); track.pause(); } tell(); },
+    /* makes room for someone speaking, and comes back slowly after */
+    duck(v) { low = v ? 0.34 : 1; if (want) out.gain.setTargetAtTime(1.15 * low, now(), v ? 0.25 : 1.1); },
     nudge() { if (want && ac.state !== "running") start(); },
     state() { return !want ? "off" : ac.state === "running" ? "on" : "held"; },
     level() { ear.getFloatTimeDomainData(wave); let s = 0; for (const v of wave) s += v * v; return Math.sqrt(s / wave.length); },
@@ -621,13 +638,53 @@ function makeSound(DATA, changed) {
 }
 module.exports = { makeSound };
 return module.exports; })();
-const { makeGL } = glmod, { makeGPU } = gpumod, { makeSound } = soundmod;
+const voicemod = (() => { const module = {}, require = () => MODS;
+"use strict";
+/* voice.js: someone who tells you what is happening. The words come from film.js (`tell`), one scene at a time, and a
+   quoted agent has a voice of its own. The picture follows the reading: a scene waits for its sentence and never cuts
+   it off, and leaving a scene ends its sentence. The sound itself is made by the page's host; this only hands over
+   text. When the host has no voice, or somebody turned it off, the words are still on the screen. */
+const RATE = 0.88, SPEED = 13;                                               // letters a second at that pace, roughly
+function makeVoice(t, tell) {
+  let on = false, turn = 0, lines = null, line = -1, ms = 0, over = false, begun = 0, held = false, timer = 0;
+  const clear = () => { turn++; clearTimeout(timer); lines = null; line = -1; ms = 0; over = false; begun = 0; held = false; };
+  const quiet = p => { if (p && p.catch) p.catch(() => {}); };
+  const mine = id => { const [n, k] = String(id || "").split(":").map(Number); return n === turn && lines ? k : -1; };
+  function end(why) { const was = on; clear(); on = false; if (was || why) tell.changed(why || ""); }
+  t.onLine(e => { const k = mine(e.id); if (k < 0) return; line = k; ms = 0; tell.line(lines[k], k); });
+  t.onPosition(e => { if (mine(e.id) === line) ms = e.ms; });
+  t.onState(e => { tell.speaking(e.state === "speaking"); if (e.state === "idle" && ["viewer_stopped", "interrupted", "hidden", "time_limit", "not_granted", "unavailable"].includes(e.reason)) end(e.reason); });
+  function go(list) {
+    const n = turn; lines = list; begun = 0; if (held) setTimeout(() => { if (n === turn && held) quiet(t.pause()); }, 0);
+    Promise.resolve().then(() => t.speak(list.map((l, k) => ({ text: l.text, voice: l.voice || "buttery", rate: l.rate || RATE, language: "en", gapBeforeMs: l.gap === undefined ? 900 : l.gap, id: n + ":" + k })), { language: "en", rate: RATE })).then(() => { if (n === turn) over = true; }, e => { if (n !== turn) return; const c = (e && (e.code === "stopped" ? e.reason : e.code)) || "upstream_error"; if (c !== "replaced" && c !== "stopped") end(c); });
+  }
+  return {
+    get on() { return on; }, get line() { return line; }, get busy() { return !!lines && !over && !(line < 0 && begun > 10); },
+    /* asked to speak and not heard yet: the page keeps quiet too, for a few seconds */
+    get waiting() { return !!lines && !over && line < 0 && begun < 4; },
+    /* start reading a scene. A tap reads at once; a scene that follows by itself, or a quick run of taps, waits a moment */
+    read(list, now) { const was = lines && !over; clear(); if (was) quiet(t.stop()); if (!on || !list || !list.length) return; if (now) go(list); else { const n = turn; lines = list; timer = setTimeout(() => { if (n === turn && on) go(list); }, 450); } },
+    turnOn(list) { on = true; this.read(list, true); tell.changed(""); },
+    turnOff() { const was = lines && !over; clear(); on = false; if (was) quiet(t.stop()); tell.changed(""); },
+    hold(v) { if (!on || !lines || over || v === held) return; held = v; quiet(v ? t.pause() : t.resume()); },
+    /* where the film may be by now, given how far the reading is: it arrives at a sentence's own moment as the sentence
+       starts, and drifts rather than stops if the reading is slow. Ten silent seconds and the film goes on without it. */
+    clock(at, secs, dt) {
+      if (!on || !lines || held) return at + dt; if (over) return at + dt * Math.max(1, (secs - at) / 2.4); begun += dt; if (line < 0 && begun > 10) return at + dt;
+      const next = line + 1 < lines.length ? lines[line + 1].at * secs : secs, here = line < 0 ? 0 : lines[line].at * secs, left = line < 0 ? 4 : Math.max(1.6, lines[line].text.length / SPEED - ms / 1000 + 0.5);
+      if (at < here) return Math.min(here, at + dt * Math.max(2, (here - at) * 3)); return at + dt * Math.min(2.5, Math.max(0, next - 0.05 - at) / left);
+    }
+  };
+}
+module.exports = { makeVoice, RATE };
+return module.exports; })();
+const { makeGL } = glmod, { makeGPU } = gpumod, { makeSound } = soundmod, { makeVoice } = voicemod;
 /* app.js: joins the record, the mold, the film and the sound to the page. */
 const $ = id => document.getElementById(id), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches, MEANS = Object.fromEntries(DATA.words.map(([w, m]) => [w, m])), KEYS = ["who", "does", "what", "where"];
 const { tower, bare, city, smooth, BOX, HUE, LEFT, RIGHT } = world, { camera } = cam, MODEL = tower(DATA), WORLDS = { tower: MODEL, bare: bare(DATA), city: city(DATA) }, FRAMES = MODEL.F, FILM = film.scenes(MODEL);
 const LIVES = [...new Set(FRAMES.map(f => f.life))], SPAN = Object.fromEntries(LIVES.map(l => { const i = FRAMES.map((f, n) => (f.life === l ? n : -1)).filter(n => n >= 0); return [l, [i[0], i[i.length - 1]]]; }));
-let canvas = $("sky"); const stage = $("stage");
+const LEDE = $("lede").textContent; let canvas = $("sky"); const stage = $("stage");
 
 // ---------------------------------------------------------------------------------------- waking the graphics chip
 let engine = null, scale = 1, W = 0, H = 0, phone = false;
@@ -652,10 +709,10 @@ const eased = { look: [0, 0.02, 0], far: 9.4, az: 0.3, el: 0.06, first: true };
 function open(i, keep) {
   at = Math.max(0, Math.min(FILM.length - 1, i)); if (!keep) clock = 0; const s = FILM[at], other = scene && scene.world !== s.world; scene = s; beat = ""; answered = -1; drag.wantZoom = 1; picked = null; mapPick = null; sheet();
   if (engine && other) engine.setFood(WORLDS[s.world].food); if (other || Math.abs(s.now[0] - now) > 4) flood = 0.8; if (view === "you") wantText = 0;
-  stage.classList.toggle("hero", !!s.hero); [...$("bars").children].forEach((b, k) => { b.classList.toggle("on", k === at); b.classList.toggle("past", k < at); b.setAttribute("aria-current", k === at ? "true" : "false"); }); $("scene").textContent = s.name; said = ""; $("live").replaceChildren();
+  stage.classList.toggle("hero", !!s.hero); [...$("bars").children].forEach((b, k) => { b.classList.toggle("on", k === at); b.classList.toggle("past", k < at); b.setAttribute("aria-current", k === at ? "true" : "false"); }); $("scene").textContent = s.name; said = ""; $("live").replaceChildren(); $("lede").textContent = LEDE; if (voice && voice.on) voice.read(playing || s.end ? s.tell : null);
 }
-let said = "";
-function speak(u) { let t = ""; for (const [k, x] of scene.say) if (u >= k) t = x; if (t !== said) { said = t; const p = $("say"); p.classList.remove("in"); void p.offsetWidth; p.textContent = t; p.classList.add("in"); } }
+let said = "", voice = null, caption = "";
+function speak(u) { let t = ""; if (voice && voice.on && voice.line >= 0) t = caption; else if (voice && voice.on && voice.waiting) t = ""; else for (const [k, x] of scene.say) if (u >= k) t = x; if (t !== said) { said = t; const p = $("say"); p.classList.remove("in"); void p.offsetWidth; p.textContent = t; p.classList.add("in"); if (scene.hero) $("lede").textContent = voice && voice.on && voice.line >= 0 ? t : LEDE; } }
 /* how much of the record has happened by this moment: that share of the particles is awake */
 function grown(w, t) { if (!w.steps) { const b = w.out.map(q => [q.born, q.w + 0.35]).sort((x, y) => x[0] - y[0]); let a = 0; w.total = b.reduce((x, y) => x + y[1], 0); w.steps = b.map(([k, v]) => [k, a += v]); } let lo = 0, hi = w.steps.length; while (lo < hi) { const m = (lo + hi) >> 1; if (w.steps[m][0] <= t) lo = m + 1; else hi = m; } return lo ? Math.min(1, (0.05 + 1.25 * w.steps[lo - 1][1] / w.total) * (w === MODEL ? 1 : 0.55)) : 0; }
 /* the last answer up to this moment, word by word: lit if it was read right, crossed if it was not */
@@ -692,7 +749,7 @@ function script() { // what the life that is awake at this moment has received, 
 function receive(on) {
   view = on ? "it" : "you"; document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.view === "it") === on))); stage.classList.toggle("inside", on);
   const raw = $("raw"); if (!on) { wantText = 0; flood = 0.35; raw.classList.remove("in"); beat = ""; return; }
-  playing = false; button(); if (scene.world !== "tower" || scene.hero || scene.end || now < 0) { open(2); clock = 0.5; now = scene.now[0] + 1.2; } drag.wantZoom = drag.zoom = 1;
+  playing = false; button(); if (voice && voice.on) voice.read(null); if (scene.world !== "tower" || scene.hero || scene.end || now < 0) { open(2); clock = 0.5; now = scene.now[0] + 1.2; } drag.wantZoom = drag.zoom = 1;
   const S = script(), size = phone ? 13 : 14, lh = size * 1.5, m = document.createElement("canvas").getContext("2d"); m.font = size + "px " + RAW; const box = $("inside"), x0 = Math.max(16, (W - 860) / 2), wide = W - x0 * 2, cols = Math.floor(wide / m.measureText("m").width), rows = [];
   for (const l of S.text.split("\n")) { let r = l; while (r.length > cols) { let c = r.lastIndexOf(" ", cols); if (c < cols * 0.5) c = cols; rows.push(r.slice(0, c)); r = r.slice(c).replace(/^ /, ""); } rows.push(r); }
   raw.textContent = rows.join("\n"); raw.style.font = size + "px/" + lh + "px " + RAW; raw.style.paddingInline = x0 + "px"; raw.scrollTop = 0; $("insidehead").textContent = "This is all that " + S.life + " gets.";
@@ -719,7 +776,7 @@ $("close").onclick = () => { picked = null; mapPick = null; sheet(); };
 
 // ---------------------------------------------------------------------------------------- controls
 function button() { $("play").setAttribute("aria-label", playing ? "Pause" : "Play"); $("play").classList.toggle("paused", !playing); }
-$("play").onclick = () => { calm = false; if (view === "it") receive(false); if (!playing && scene.end) open(1); playing = !playing; picked = null; mapPick = null; sheet(); button(); };
+$("play").onclick = () => { calm = false; if (view === "it") receive(false); if (!playing && scene.end) open(1); playing = !playing; if (voice && voice.on) { if (voice.busy) voice.hold(!playing); else if (playing) voice.read(scene.tell); } picked = null; mapPick = null; sheet(); button(); };
 const step = d => { if (view === "it") receive(false); open(at + d); if (!calm) playing = true; else settle(); button(); };
 $("next").onclick = () => step(1); $("back").onclick = () => step(clock > 2.5 && !calm ? 0 : -1); $("begin").onclick = () => { calm = false; step(1); };
 const HELD = "Your phone is holding the sound back. Tap the speaker once more.", PLAYS = "Sound is playing. If you hear nothing, turn the volume up and take the phone off silent.";
@@ -727,6 +784,20 @@ let noteAt = 0; function note(t) { const n = $("note"); n.textContent = t; n.hid
 function heard() { const st = sound ? sound.state() : "off", b = $("sound"); loud = st !== "off"; b.dataset.state = st; b.setAttribute("aria-pressed", String(st === "on")); b.setAttribute("aria-label", st === "on" ? "Sound is on. Turn it off" : st === "held" ? HELD : "Turn the sound on"); if (st === "held") note(HELD); else if (st === "on" && $("note").textContent !== PLAYS) note(PLAYS); else if (st === "off") note(""); }
 $("sound").onclick = () => { if (!sound) sound = makeSound(DATA, heard); if (!sound) { note("This browser can't make sound."); return; } if (sound.state() === "held") sound.on(true); else { $("note").textContent = ""; sound.on(sound.state() === "off"); } setTimeout(heard, 400); };
 addEventListener("pointerdown", () => { if (sound) sound.nudge(); }, true);
+/* the voice. It is the host's own, so the button shows only once the host says it has one; on phones the host may draw
+   the button itself, over the place kept for it. */
+const NOVOICE = { rate_limited: "The voice has said all it can for now. Try it again a little later.", upstream_error: "The voice dropped out. Tap it to try again.", busy: "Something else is using the sound. Tap the voice again in a moment.", no_gesture: "Tap the voice once more." };
+function telling(on) { if (!voice) return; if (!on) { voice.turnOff(); return; } if (view === "it") receive(false); calm = false; playing = true; button(); if (!scene.end) clock = 0; voice.turnOn(scene.tell); }
+if (window.claude && claude.use) claude.use("tts").then(async t => {
+  if (!t) return; const box = $("voicebox"), b = $("voice"); let drawn = false;
+  voice = makeVoice(t, {
+    line(l) { caption = l.by ? "“" + l.text + "”" : l.text; },
+    speaking(v) { if (sound) sound.duck(v); },
+    changed(why) { b.dataset.state = voice.on ? "on" : "off"; b.setAttribute("aria-pressed", String(voice.on)); b.setAttribute("aria-label", voice.on ? "Turn the voice off" : "Turn the voice on"); $("say").setAttribute("aria-live", voice.on ? "off" : "polite"); if (!voice.on && sound) sound.duck(false); if (why === "not_granted" || why === "unavailable") box.hidden = true; else if (NOVOICE[why]) note(NOVOICE[why]); }
+  });
+  b.onclick = () => telling(!voice.on); box.hidden = false; if (!t.soundButton) return;
+  drawn = await t.soundButton(box, { tone: "dark" }).catch(() => false); if (!drawn) return; b.hidden = true; box.classList.add("drawn"); if (t.onSound) t.onSound(e => { if (e.on !== voice.on) telling(e.on); });
+}).catch(() => {});
 document.querySelectorAll("[data-view]").forEach(b => { b.onclick = () => receive(b.dataset.view === "it"); });
 FILM.forEach((s, i) => { const b = el("button"); b.setAttribute("aria-label", s.name); b.append(el("i")); b.onclick = () => { if (view === "it") receive(false); open(i); if (calm) settle(); else playing = true; button(); }; $("bars").append(b); });
 /* where a finger is in the space: on the sheet through the middle of what is being looked at */
@@ -742,10 +813,10 @@ const SIGN = FRAMES.findIndex(f => f.k === "settle" && f.both); let signed = fal
 function advance(dt) {
   life += dt; beatAt = (beatAt + dt * (calm ? 0.4 : 0.8)) % 1; finger.a = finger.down ? 1 : finger.a * Math.pow(0.12, dt); if (finger.a < 0.01) finger.a = 0;
   if (scene.hero || scene.end) { wave = scene.world === "tower" ? (life * 19) % (FRAMES.length + 40) - 14 : -99; const i = Math.floor(wave); if (i !== waved) { waved = i; if (sound && i >= 0 && i < FRAMES.length && FRAMES[i].k === "answer") sound.answer(FRAMES[i], 0.6); } } else wave = -99;
-  if (playing && view === "you") clock += dt; const s = scene, u = Math.min(1, clock / s.secs);
+  if (voice && voice.on) voice.hold(!playing && !scene.end); if (playing && view === "you") clock = voice && voice.on && !scene.end ? voice.clock(clock, scene.secs, dt) : clock + dt; const s = scene, u = Math.min(1, clock / s.secs);
   if (s.words) { const k = u < s.beats[0][0] ? u / s.beats[0][0] : 1; now = s.now[0] + (s.hold - s.now[0]) * k; let b = ""; for (const [t, x] of s.beats) if (u >= t) b = x; if (b !== beat && view === "you") { beat = b; if (engine && b) { if (b === "gone") wantText = 0; else { write(b, view3()); wantText = b === "line" ? 0.62 : 0.72; } } if (sound) { if (b === "line") sound.line(LINE); if (b === "cover") sound.cover(); } } }
   else now = s.now[0] + (s.now[1] - s.now[0]) * u;
-  if (u >= 1 && playing) { if (at < FILM.length - 1) open(at + 1); }
+  if (u >= 1 && playing && !(voice && voice.on && voice.busy)) { if (at < FILM.length - 1) { open(at + 1); return; } }
   if (s.now[1] > SIGN && now >= SIGN && !signed && s.secs < 1e8 && !s.hero) { signed = true; if (sound) sound.sign(); } if (now < SIGN) signed = false;
   const c = s.cam(s.end ? clock / 1e9 : u), k = eased.first || calm ? 1 : 1 - Math.exp(-dt * 1.7); eased.first = false; if (view === "you") { for (let i = 0; i < 3; i++) eased.look[i] += (c.look[i] - eased.look[i]) * k; eased.far += (c.far - eased.far) * k; let da = c.az - eased.az; da -= Math.round(da / (2 * Math.PI)) * 2 * Math.PI; eased.az += da * k; eased.el += (c.el - eased.el) * k; }
   if (!hold && view === "you") { drag.az += drag.vaz; drag.vaz *= Math.pow(0.05, dt); if (playing && !s.end) { drag.az *= Math.pow(0.6, dt); drag.el *= Math.pow(0.6, dt); } } drag.zoom += (drag.wantZoom - drag.zoom) * (1 - Math.exp(-dt * 4));

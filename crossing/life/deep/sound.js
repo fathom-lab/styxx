@@ -23,7 +23,7 @@ function makeSound(DATA, changed) {
   ear.fftSize = 512; room.buffer = ir; wet.gain.value = 0.8; out.gain.value = 0; press.threshold.value = -14; press.ratio.value = 5; out.connect(press); out.connect(room); room.connect(wet); wet.connect(press); press.connect(ear); ear.connect(ac.destination);
   const STEPS = [1, 9 / 8, 5 / 4, 45 / 32, 3 / 2, 5 / 3, 15 / 8, 2], KIND = ["where", "what", "does", "who"], count = {}, NOTE = {};
   DATA.words.forEach(([w, , k]) => { const n = count[k] = (count[k] || 0) + 1; NOTE[w] = 165 * Math.pow(2, Math.max(0, KIND.indexOf(k)) * 0.75) * STEPS[n - 1]; }); NOTE[DATA.small] = 110;
-  const tones = new Map(); let last = 0, want = false, gone = false;
+  const tones = new Map(); let last = 0, want = false, gone = false, low = 1;
   function bell(f, vol, at, pan, long) { const t = Math.max(now(), at || 0), L = long || 2.4, o = ac.createOscillator(), m = ac.createOscillator(), mg = ac.createGain(), g = ac.createGain(), p = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain(); if (p.pan) p.pan.value = pan || 0; o.frequency.value = f; m.frequency.value = f * 2.756; mg.gain.setValueAtTime(f * 0.9, t); mg.gain.exponentialRampToValueAtTime(f * 0.01, t + 0.6); m.connect(mg); mg.connect(o.frequency); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + L); o.connect(g); g.connect(p); p.connect(out); o.start(t); m.start(t); o.stop(t + L + 0.1); m.stop(t + L + 0.1); }
   function choke(f, vol, at) { const t = Math.max(now(), at || 0), o = ac.createOscillator(), g = ac.createGain(), l = ac.createBiquadFilter(); o.type = "sawtooth"; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.7, t + 0.16); l.type = "lowpass"; l.frequency.value = 900; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17); o.connect(l); l.connect(g); g.connect(out); o.start(t); o.stop(t + 0.2); }
   function hold(id, f, vol, cut) { let x = tones.get(id); if (!x) { const g = ac.createGain(), l = ac.createBiquadFilter(); l.type = "lowpass"; l.frequency.value = cut || 900; g.gain.value = 0; const os = [1, 1.0035, 2.001, 3.002].map((r, i) => { const o = ac.createOscillator(), h = ac.createGain(); o.type = i < 2 ? "triangle" : "sine"; h.gain.value = [1, 1, 0.5, 0.3][i]; o.frequency.value = f * r; o.connect(h); h.connect(l); o.start(); return [o, r]; }); l.connect(g); g.connect(out); tones.set(id, x = { g, l, os }); } x.g.gain.setTargetAtTime(vol, now(), 0.5); if (cut) x.l.frequency.setTargetAtTime(cut, now(), 0.8); x.os.forEach(([o, r]) => o.frequency.setTargetAtTime(f * r, now(), 1.2)); }
@@ -34,7 +34,9 @@ function makeSound(DATA, changed) {
   const loop = { hello() { [220, 330, 440, 660].forEach((f, i) => bell(f, 0.3, now() + i * 0.09, 0, 3)); } };
   document.addEventListener("visibilitychange", () => { gone = document.hidden; if (!want) return; if (gone) { track.pause(); if (ac.suspend) ac.suspend(); } else start(); });
   return Object.assign(loop, {
-    on(v) { want = v; if (v) { start(); out.gain.setTargetAtTime(1.15, now(), 0.03); loop.hello(); } else { out.gain.setTargetAtTime(0, now(), 0.12); track.pause(); } tell(); },
+    on(v) { want = v; if (v) { start(); out.gain.setTargetAtTime(1.15 * low, now(), 0.03); loop.hello(); } else { out.gain.setTargetAtTime(0, now(), 0.12); track.pause(); } tell(); },
+    /* makes room for someone speaking, and comes back slowly after */
+    duck(v) { low = v ? 0.34 : 1; if (want) out.gain.setTargetAtTime(1.15 * low, now(), v ? 0.25 : 1.1); },
     nudge() { if (want && ac.state !== "running") start(); },
     state() { return !want ? "off" : ac.state === "running" ? "on" : "held"; },
     level() { ear.getFloatTimeDomainData(wave); let s = 0; for (const v of wave) s += v * v; return Math.sqrt(s / wave.length); },

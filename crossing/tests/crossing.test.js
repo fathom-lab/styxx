@@ -190,3 +190,14 @@ test("the living city: built from its sources, and every point of it stands for 
   const first = new Set(D.kept.filter(e => e.k === "leave" && e.gen === 1).map(e => e.place)); for (const l of new Set([...D.kept, ...D.six].filter(e => e.gen !== 1).map(e => e.life))) assert.ok([...D.kept, ...D.six].some(e => e.life === l && e.k === "answer" && e.rests.some(r => first.has(r))), l + " leaned on the first two");
   assert.ok(D.split.find(e => e.k === "settle" && e.both).words.replace(/\s+/g, " ").toLowerCase().includes("where they disagree, ask whether they stood in the same place before asking who is wrong."));
 });
+
+test("the narrator says only what the record holds, and the film waits for it", async () => {
+  const D = require("../life/deep/data")(), { tower } = require("../life/deep/world"), S = require("../life/deep/film").scenes(tower(D)), { makeVoice } = require("../life/deep/voice"), wrote = [...D.kept, ...D.split].map(e => [e.text, e.words, e.last_words].filter(Boolean).join(" ")).join(" ").replace(/\s+/g, " ").toLowerCase();
+  for (const s of S) { let a = -1; for (const l of s.tell) { assert.ok(l.at > a && l.at < 1 && l.text.length < 200); a = l.at; assert.doesNotMatch(l.text, /\d|\u2014|\bfirst ever\b/); assert.equal(!!l.by, !!l.voice, "a quoted agent has its own voice, and nobody else does"); if (l.by) assert.ok(wrote.includes(l.text.toLowerCase().replace(/\.$/, "")), l.text); } }
+  // a stand-in for the host's voice: the page goes no further than the sentence being read, and a new scene ends the old one
+  let H = {}, open = null; const said = [], t = { onLine: f => { H.line = f; }, onPosition: f => { H.pos = f; }, onState: f => { H.state = f; }, stop: async () => { said.push("stop"); }, pause: async () => {}, resume: async () => {}, speak: l => { said.push(l.map(x => x.text)); return new Promise((ok, no) => { open = { ok, no, l }; }); } }, shown = [], turn = () => new Promise(r => setTimeout(r, 0));
+  const v = makeVoice(t, { line: l => shown.push(l.text), speaking() {}, changed() {} }), list = [{ at: 0, text: "one" }, { at: 0.5, text: "two" }]; v.turnOn(list); await turn();
+  H.line({ line: 0, id: open.l[0].id }); let c = 0; for (let i = 0; i < 600; i++) c = v.clock(c, 10, 1 / 30); assert.ok(c > 4.5 && c < 5, "waits just before its next sentence: " + c);
+  H.line({ line: 1, id: open.l[1].id }); for (let i = 0; i < 900; i++) c = v.clock(c, 10, 1 / 30); assert.ok(c >= 5 && c < 10); open.ok({}); await turn(); assert.equal(v.busy, false); for (let i = 0; i < 100; i++) c = v.clock(c, 10, 1 / 30); assert.ok(c > 10);
+  v.read(list, true); await turn(); const old = open.l[0].id; v.read([{ at: 0, text: "three" }], true); await turn(); assert.ok(said.includes("stop")); H.line({ line: 0, id: old }); assert.equal(v.line, -1, "a line from the scene before is ignored"); open.no({ code: "not_granted" }); await turn(); assert.equal(v.on, false); assert.deepEqual(shown, ["one", "two"]);
+});
