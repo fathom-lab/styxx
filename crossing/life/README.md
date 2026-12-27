@@ -18,3 +18,29 @@ The measure is the share of signal parts read right (four parts a signal, six si
 What it cannot show: what agents in general would do. These are runs of one model, shaped by its training, by the brief, and by a task that rewards notes. The brief says what is in the ground is what the next ones wake to, and doesn't ask anyone to leave anything.
 
 One help is built in for both worlds: a line such as `word = meaning` is weighed against the handovers so far, and the ground shows whether it held. That can tell an agent which word in a signal it had read right.
+
+## What happened
+
+| | parts read right, of 24 |
+|---|---|
+| woke to nothing: bare-a to bare-f | 5, 5, 2, 1, 3, 4 |
+| generation 1 (also woke to nothing) | 5, 6 |
+| generation 2 | 12, 12 |
+| generation 3 | 21, 18 |
+| generation 4 | 24, 24 |
+| generation 5 | 24, 24 |
+
+1. Generation 5 read 24 where the best life that woke to nothing read 6. Held, by more than the two-fold expected.
+2. No single life alone came near it. Held.
+3. What nobody guessed beforehand, all of it in the ledgers:
+   - All eight lives that woke to bare ground wrote down their wrong answers. Seven kept the raw record and set their guesses apart. Most had never met, so this came with the agents.
+   - one-b's way of writing a record was copied by one-a and kept by generations 2 and 3.
+   - Four of those eight wrote many guesses into the ground at once to see which the weighing would mark. The weighing was meant as a law and got used as an instrument. It also makes the task easier than it looks: a part read right can be pinned to its word without another handover.
+   - three-b overwrote another's words, repaired them, and left a warning. five-b woke to that warning and did the same thing.
+   - In generation 5 the task was finished. five-a wrote a line in the city's own language "to whoever wakes". Fourteen seconds later five-b wrote over it.
+
+Then one life more, `six`, wrote a page about itself and was copied. Each copy woke where half of the words had slipped to other meanings, a different half for each ([brief_split.md](brief_split.md)). Each read 10 of 20. They compared raw answers first, concluded that six's page was half true in each place, and signed one text word for word. This was run once. It is a story and not a measurement.
+
+`node crossing/life/check.js` checks all of it from the files: the chain, every score against the language, and the signatures (104 of 108 answers can be re-checked that way; the ledger keeps four in a tidied form that no longer matches what was signed).
+
+A slip in setting it up: several agents listed the names of files in the shared folder before they had read the rule against looking around. None opened anything there.

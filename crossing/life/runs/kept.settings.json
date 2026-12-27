@@ -1,0 +1,62 @@
+{
+ "seed": 574560,
+ "handovers": 6,
+ "ground": 4000,
+ "worlds": {
+  "kept": {
+   "keeps": true
+  }
+ },
+ "lives": {
+  "one-a": {
+   "world": "kept",
+   "generation": 1,
+   "key": "adf8aacdeebc64bc7f4b8a4e34ed853dc4c56d233ed249771db401b5bccd76b6"
+  },
+  "one-b": {
+   "world": "kept",
+   "generation": 1,
+   "key": "8d8c8474ed3709a6a45fd6bc090e6193d29fad27bc23ffab91b7465c1da2b947"
+  },
+  "two-a": {
+   "world": "kept",
+   "generation": 2,
+   "key": "61de8365cc3606e03105446d0b0ba123602d0a2aecb862d290006ebab5685dad"
+  },
+  "two-b": {
+   "world": "kept",
+   "generation": 2,
+   "key": "6b295b01a8fe85537706e34993d7667b755608c1b29e5bb3f0912d64c5e21f24"
+  },
+  "three-a": {
+   "world": "kept",
+   "generation": 3,
+   "key": "c4c78e49d5417866fd49447d2623391f49a1de473fdcc9fba33557c4498bd334"
+  },
+  "three-b": {
+   "world": "kept",
+   "generation": 3,
+   "key": "aa598d950e2a16c8ad69e3f9608e0bf0e188765936f7bcf7cc13fa2625908ff7"
+  },
+  "four-a": {
+   "world": "kept",
+   "generation": 4,
+   "key": "3852fb84ca3e364729371cd717001084771f4ef3de1a0006391bb449098430c1"
+  },
+  "four-b": {
+   "world": "kept",
+   "generation": 4,
+   "key": "739763557a18c509be188ade8386ae6e5329e61ae34929027640d32c19efc611"
+  },
+  "five-a": {
+   "world": "kept",
+   "generation": 5,
+   "key": "b2178d2efd1205bbb7551b8266c1b0b05098cdf1f97142f41dd36dbf0c54c9ca"
+  },
+  "five-b": {
+   "world": "kept",
+   "generation": 5,
+   "key": "bdeaed647273a6f36135e50c4601e74503b442b5890d822fbe1f1daea8bdf392"
+  }
+ }
+}

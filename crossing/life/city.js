@@ -39,6 +39,14 @@ function weigh(text, answers, T) {
   });
 }
 
+/* The same language somewhere else: in the kinds named, every word has slipped to another meaning of its kind. */
+function turned(T, kinds) {
+  if (!kinds) return T;
+  const words = {};
+  for (const [w, x] of Object.entries(T.words)) { const all = SLOTS[x.slot]; words[w] = kinds.includes(x.slot) ? { slot: x.slot, means: all[(all.indexOf(x.means) + 3) % 8] } : x; }
+  return { ...T, words, of: Object.fromEntries(Object.entries(words).map(([w, x]) => [x.means, w])) };
+}
+
 function openCity(o) {
   const dir = o.dir, f = n => path.join(dir, n), conf = JSON.parse(fs.readFileSync(f("settings.json"), "utf8"));
   const book = new Book(conf.name || "under-darkcity", o.clock, KINDS, SAYS), worlds = {}, lives = {};
@@ -46,7 +54,7 @@ function openCity(o) {
   const keep = () => { const ls = book.text().split("\n").filter(Boolean); fs.appendFileSync(f("ledger.jsonl"), ls.slice(kept).join("\n") + (ls.length > kept ? "\n" : ""), { mode: 0o600 }); kept = ls.length; };
   if (fs.existsSync(f("ledger.jsonl"))) throw new Error("there is a ledger here already");
   const tongues = {}, tongueOf = s => tongues[s] || (tongues[s] = makeTongue(s));
-  for (const [n, w] of Object.entries(conf.worlds)) worlds[n] = { ...w, name: n, ground: {}, answers: [], T: tongueOf(w.seed || conf.seed) };
+  for (const [n, w] of Object.entries(conf.worlds)) worlds[n] = { ...w, name: n, ground: Object.fromEntries(Object.entries(w.ground0 || {}).map(([k, text]) => [k, { text, version: 1 }])), answers: [], T: turned(tongueOf(w.seed || conf.seed), w.turned) };
   for (const [n, l] of Object.entries(conf.lives)) book.write("key", { of: n, key: l.key });
   keep();
 
@@ -60,7 +68,6 @@ function openCity(o) {
     if (!c) return { state: "nobody by that name was ever here" };
     if (lives[name]) return { state: "you are already awake" };
     const L = lives[name] = { name, world: c.world, generation: c.generation, T: worlds[c.world].T, span: c.handovers || conf.handovers, done: 0, ground: {}, answers: [], R: rng(conf.seed * 1000 + (c.ears || Object.keys(conf.lives).indexOf(name))), ended: false };
-    if (c.tongue) L.T = tongueOf(c.tongue);
     L.sig = signal(L.T, L.R);
     const got = { ...(c.home ? { your_memory: c.home } : {}), ground: show(L), room_in_the_ground: (conf.ground || 4000) - size(groundOf(L)), meanings: SLOTS, ...next(L) };
     book.write("wake", { life: name, world: c.world, generation: c.generation, received: JSON.stringify(got) }); keep();
@@ -122,5 +129,5 @@ function openCity(o) {
   });
   return { server, book, worlds, lives, wake, acts };
 }
-module.exports = { openCity, weigh };
+module.exports = { openCity, weigh, turned };
 if (require.main === module) { const a = process.argv.slice(2), g = (k, d) => { const i = a.indexOf("--" + k); return i < 0 ? d : a[i + 1]; }; const c = openCity({ dir: g("dir", ".") }); c.server.listen(Number(g("port", 8760)), "127.0.0.1", () => console.log("the city is awake on " + g("port", 8760))); }

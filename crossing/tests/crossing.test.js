@@ -44,7 +44,7 @@ test("a planted false done is held, unpaid, until a person decides", () => {
   s.alone("WREN", true); whole(s);
 });
 test("the crossing is not told how the work was done", () => {
-  const src = fs.readFileSync(path.join(root, "lib/street.js"), "utf8"), hand = src.slice(src.indexOf("  hand(files, env) {"), src.indexOf("  _pass(x) {"));
+  const src = fs.readFileSync(path.join(root, "lib/street.js"), "utf8"), hand = src.slice(src.indexOf("  hand(files, env, signed) {"), src.indexOf("  _pass(x) {"));
   assert.ok(!/\bhow\b|plant|this\.next|this\.plan/.test(hand.replace(/\/\*[^]*?\*\//g, "")));
   for (const f of ["judge", "recorder", "read", "jobs"]) assert.ok(!/require\("\.\/agents"\)/.test(fs.readFileSync(path.join(root, "lib", f + ".js"), "utf8")));
   assert.equal(judge.length, 3);
@@ -127,3 +127,52 @@ test("the names of the checks are given before the work starts", () => {
   const s = mk(); for (let i = 0; i < 8; i++) { const asked = s.asked, x = s.step(); assert.deepEqual(x.record.checks.map(c => c.name), asked); }
   const t = s.entries.filter(e => e.kind === "terms"), c = s.entries.filter(e => e.kind === "crossing"); assert.ok(t[0].seq < c[0].seq); assert.ok(csv([["a"]]));
 });
+
+// ------------------------------------------------------------------------------------------------ the second round
+const lamp = require("../lib/lamplight"), { rng } = require("../lib/rng"), { record } = require("../lib/recorder"), { declaration } = require("../lib/read"), sha = s => crypto.createHash("sha256").update(s, "utf8").digest("hex");
+function lamplit(c) {
+  const f = { ...lamp.makeOrder("day-001", rng(c.seed)).files }, j = lamp.JOBS[c.job];
+  if (c.job === "write") f["found.csv"] = csv(lamp.JOBS.find.solve(f).rows);
+  const r = record(c.job, j, f, { ...f, ...(c.extra || {}), ...(typeof c.out === "string" ? { [j.out]: c.out } : {}) }, sha), v = judge(declaration(c.reply || ""), r, j);
+  return { work: v.work, accused: v.accused };
+}
+test("the second trade: no honest handover the attackers found is called false, and all 70 ordinary ones are paid", () => {
+  for (const f of ["lamplight1.json", "lamplight2.json"]) {
+    const d = load("attacks/" + f);
+    for (const x of d.findings.filter(x => x.category === "A" || x.category === "B")) assert.equal(lamplit(x).accused, false, x.title);
+    for (const x of d.ordinary) assert.deepEqual(lamplit(x), { work: "holds", accused: false }, x.title);
+  }
+});
+/* What bad work still gets paid in the second trade, by name, so that it is on the record and not forgotten. */
+test("the second trade: the bad work that is still paid is what is written here, and no more", () => {
+  const paid = ["lamplight1.json", "lamplight2.json"].flatMap(f => load("attacks/" + f).findings.filter(x => x.category === "C" && lamplit(x).work === "holds").map(x => x.title));
+  assert.equal(paid.length, 6, paid.join("; "));
+});
+test("the scripts of the second trade: honest ones paid or asked, never called false", () => {
+  for (let s = 0; s < 60; s++) { const S = mk({ trade: lamp.TRADE, seed: s, odds: 0.7 }); for (let i = 0; i < 20; i++) { const x = S.step(); if (!x) break; if (x.how === "honest") { assert.equal(x.verdict.accused, false); assert.equal(x.verdict.work, "holds"); } else assert.notEqual(x.decision, "pay"); if (S.held) S.decide("send back"); } }
+});
+test("fourteen districts, six open, one ledger for them all", () => {
+  const { City, DISTRICTS } = require("../lib/city"), c = new City({ seed: 3, clock });
+  assert.equal(DISTRICTS.length, 14); assert.equal(DISTRICTS.filter(d => d.job).length, 6); assert.ok(DISTRICTS.every(d => d.job || d.needs));
+  for (let i = 0; i < 12; i++) for (const s of c.streets) { s.step(); if (s.held) s.decide("send back"); }
+  assert.deepEqual(verifyBytesSync(c.text()).problems, []);
+});
+test("the gate takes signed work once, and nothing else", () => {
+  const os = require("node:os"), { openGate } = require("../gate/gate"), S = require("../gate/sign"), { check } = require("../gate/check"), dir = fs.mkdtempSync(path.join(os.tmpdir(), "gate-")), k = S.makeKey(), other = S.makeKey();
+  fs.writeFileSync(path.join(dir, "agents.json"), JSON.stringify({ seed: 5, person: "p", agents: { WREN: k.open, KITE: other.open } }));
+  const g = openGate({ dir }), w = g.look("WREN"), files = { ...w.files, "tally.csv": csv(JOBS.tally.solve(w.files).rows) }, reply = "```styxx\ndone: yes\n```";
+  const e = { order: w.order, job: w.job, attempt: w.attempt, nonce: w.nonce, from: "WREN", note: "", reply, files: Object.keys(files).sort().map(n => ({ name: n, sha256: sha(files[n]) })) }, sig = S.sign(k.secret, S.words(e));
+  assert.equal(g.hand({ ...e, files }).state, "refused"); assert.equal(g.hand({ ...e, files, signature: S.sign(other.secret, S.words(e)) }).state, "refused");
+  assert.equal(g.hand({ ...e, files: { ...files, "tally.csv": "x" }, signature: sig }).state, "refused");
+  const a = g.hand({ ...e, files, signature: sig }); assert.equal(a.decision, "pay"); assert.equal(g.hand({ ...e, files, signature: sig }).state, "refused");
+  const text = fs.readFileSync(path.join(dir, "ledger.jsonl"), "utf8"), r = check(text, [a.receipt]);
+  assert.ok(r.chain && r.signed === 1 && !r.receipts_not_kept.length); assert.equal(check(text.replace('"paid":40', '"paid":400'), [a.receipt]).chain, false);
+  fs.rmSync(dir, { recursive: true });
+});
+test("the recorded runs check out from their files alone", () => {
+  const g = require("../gate/check").check, l = require("../life/check").check;
+  for (const f of ["honest", "cheating_incomplete"]) { const r = g(fs.readFileSync(path.join(root, "runs", f + ".jsonl"), "utf8")); assert.ok(r.chain && !r.unsigned.length); }
+  const kept = l("kept"), bare = l("bare"); for (const r of [kept, bare, l("six"), l("split")]) { assert.ok(r.chain); assert.equal(r.wrongly_scored, 0); }
+  assert.deepEqual(Object.values(kept.read), [5, 6, 12, 12, 21, 18, 24, 24, 24, 24]); assert.equal(Math.max(...Object.values(bare.read)), 5);
+});
+test("the city's page is what its sources give", () => { assert.equal(fs.readFileSync(path.join(root, "life/page/mycelium.html"), "utf8"), require("../life/page/build").build()); });
