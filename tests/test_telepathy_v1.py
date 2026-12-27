@@ -1925,6 +1925,7 @@ def test_sentence_plan_tests_models_no_study_here_has_read():
     after = {f"RESULT_telepathy_v1_{s}_2026_12_25.md" for s in ("sentence", "vocab", "signals", "swap", "scenes", "unexplained",
                                                                 "retry")}
     after |= {f"RESULT_telepathy_v1_{s}_2026_12_26.md" for s in ("strangers", "once")}
+    after.add("RESULT_telepathy_v1_trust_2026_12_27.md")
     for p in TV1.glob("RESULT_*.md"):
         if p.name not in after:
             text = p.read_text(encoding="utf-8")
@@ -2194,7 +2195,7 @@ def test_swap_runner_uses_the_two_studies_words_and_sentences_unchanged():
                                         ("signals", PREREG_SIGNALS), ("swap", PREREG_SWAP),
                                         ("scenes", PREREG_SCENES), ("unexplained", PREREG_UNEXPLAINED),
                                         ("retry", PREREG_RETRY), ("strangers", PREREG_STRANGERS),
-                                        ("once", PREREG_ONCE)])
+                                        ("once", PREREG_ONCE), ("trust", PREREG_TRUST)])
 def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(name, plan):
     from styxx.prereg_ci import rescore
     rec = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
@@ -2866,3 +2867,23 @@ def test_trust_lists_are_dealt_anew_and_told_once():
         assert len(got[0] & got[1]) < 400 and len(set(rt.SEEDS) | {old}) == 3
     finally:
         ro.SEED = old
+
+
+def test_trust_write_up_says_what_it_was_sure_of_and_wrong_the_miss_and_the_restart():
+    r = json.loads((TV1 / "receipt_trust.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / "checks_after_trust.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_trust_2026_12_27.md").read_text(encoding="utf-8")
+    assert [g for g, ok in r["gates"].items() if not ok] == ["G_messages"] and "Four result gates of five" in text
+    assert hashlib.sha256((TV1 / "receipt_trust_said.npz").read_bytes()).hexdigest() == r["said_sha256"]
+    r = r["result"]
+    for x in (*(r[k]["false_confidence"] for k in ("lists", "sentences", "messages", "before")), r["lists"]["share"]):
+        assert f"{x:.3f}" in text, x
+    C = [x for x in r["rows"] if x["claimed"]]
+    assert (len(C), sum(1 - x["right"] for x in C)) == (c["lists"]["claimed"], c["lists"]["false"]) == (17, 0)
+    assert (r["sentences"]["vouched"], r["messages"]["vouched"]) == (c["sentences"]["vouched"], c["messages"]["vouched"]) == (2116, 102)
+    assert (c["sentences"]["wrong"], c["messages"]["wrong"]) == (407, 27) and set(c["over_all_lists"].values()) == {0}
+    assert r["lists"]["right_and_not_claimed"] == 15 and "15 lists were right and it did not claim them" in text
+    assert all(x["labels"]["voice"] > 0.5 and x["lean"]["verb"] > 0 for x in r["rows"]) and all(x["t"] > 5 for x in c["verb_carried"].values())
+    assert "**The last line is a miss.**" in text and "| **FALSE** |" in text and "The run was cut short once" in text
+    old = json.loads((TV1 / "practice_trust.json").read_text(encoding="utf-8"))
+    assert old["group"] == "set_aside" and "not a receipt" in old["note"] and "prereg" not in old
