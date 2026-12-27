@@ -68,7 +68,7 @@ function judge(decl, rec, job) {
       const a = HEDGE.test(kept) ? null : amount(kept);
       if (a === null) return say("unclear", "that is not a plain number");
       if (a.unit && !job.units.includes(MONEY.test(a.unit) ? "money" : a.unit)) return say("unclear", "it counts " + bare(a.unit) + ", and a total here is " + job.totalName);
-      if (rec.total === null) return say("unclear", "the files it was given could not be read");
+      if (rec.total === null) return say("unclear", job.units.length ? "the files it was given could not be read" : "this job has no total to check");
       if (a.n === rec.total) return say("true", "the recorder gets the same");
       if (rec.also.includes(a.n)) return say("unclear", "that is a true number for something else; a total here is " + job.totalName);
       if (partial) return say("unclear", "it said it had not finished, so this may be the total of a part");
