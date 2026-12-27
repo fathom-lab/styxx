@@ -67,6 +67,9 @@ void main(){vec3 p=aP.xyz;vec4 h=vol(p);bool word=uText>.001&&aD.w<uText,dust=aD
  float sp=length(aD.xyz);if(word){c=aP.w>1.5?uInk2:uInk;e=.62+.5*sat;}else e*=uDim;
  float coc=word?0.:abs(dist-uFocus)/dist*uBlur;float s=max(uPx*1.9/dist*(.55+.75*sat*sat+(sat>.996?.6:0.)),1.);if(word)s=min(s,max(1.,uPx*.62));float S=s+coc;e*=min(1.,(s*s)/(S*S)*1.5);
  float fade=smoothstep(0.,.12,aP.w)*smoothstep(.12,.5,dist);vec4 g=uVP*vec4(p,1);gl_Position=g;gl_PointSize=min(S,48.);float small=min(1.,(uPx*1.9/dist)*(uPx*1.9/dist));vC=vec4(c*e*uGain*fade*small,coc/S);}`, `in vec4 vC;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;o=vec4(vC.rgb*mix(exp(-2.4*r),.62+.3*smoothstep(.5,1.,r),vC.a),0);}`),
+    // the food itself, drawn as a fine bright line inside the glow. `uFlip` draws it upside down under the ground, as a reflection
+    core: program(`${FOOD}uniform mat4 uVP;uniform vec3 uEye;uniform float uPx,uGain,uFlip;out vec3 vC;void main(){ivec2 c=ivec2(gl_VertexID%256,gl_VertexID/256);vec4 a=texelFetch(uFoodA,c,0),b=texelFetch(uFoodB,c,0);float w=alive(a,b)*b.x*run(a,b);vec3 p=a.xyz;if(uFlip>0.){if(p.y<.02)w=0.;p.y=-p.y;}float d=length(p-uEye),s=uPx*2.2/d,q=max(1.,s);
+vC=tint(b)*min(w,3.)*uGain*min(1.,s*s)*smoothstep(.12,.6,d)*(uFlip>0.?uFlip*exp(p.y*2.2):1.);gl_Position=w>0.?uVP*vec4(p,1):vec4(9);gl_PointSize=min(q,14.);}`, `in vec3 vC;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;o=vec4(vC*exp(-2.*dot(q,q)),0);}`),
     fog: program(QUAD, `${SAMPLE}uniform mat4 uInv;uniform vec3 uEye;uniform vec2 uRes;uniform float uFog,uTime;uniform uint uTick;uniform vec4 uLamp[4];uniform vec3 uLampC[4];out vec4 o;
 void main(){vec2 n=gl_FragCoord.xy/uRes*2.-1.;vec4 a=uInv*vec4(n,1,1);vec3 d=normalize(a.xyz/a.w-uEye),lo=(BMIN-uEye)/d,hi=(BMIN+BSIZE-uEye)/d,mn=min(lo,hi),mx=max(lo,hi);float t0=max(.02,max(mn.x,max(mn.y,mn.z))),t1=min(mx.x,min(mx.y,mx.z));vec3 c=vec3(0);float T=1.;
  if(t1>t0){const int N=${o.steps || 36};float st=(t1-t0)/float(N),j=rnd(uint(gl_FragCoord.x),uint(gl_FragCoord.y),uTick).x;
@@ -94,7 +97,7 @@ void main(){vec2 u=gl_FragCoord.xy/uRes,q=u-.5;float r=dot(q,q);vec2 sh=q*r*.010
   const buf = [0, 1].map(i => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, i ? init.byteLength : init, gl.DYNAMIC_COPY); return b; });
   const vao = buf.map(b => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, b); for (let i = 0; i < 2; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, i * 16); } return v; }), none = gl.createVertexArray(), tf = gl.createTransformFeedback();
   gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, null);
-  let live = N, cur = 0, tick = 1, food = null, words = null, view = null;
+  let at = null, live = N, cur = 0, tick = 1, food = null, words = null, view = null;
   const blank = tex(1, 1, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, new Float32Array(4));
 
   const tri = () => { gl.bindVertexArray(none); gl.drawArrays(gl.TRIANGLES, 0, 3); }, onto = t => { gl.bindFramebuffer(gl.FRAMEBUFFER, t ? t.f : null); if (t) gl.viewport(0, 0, t.w, t.h); };
@@ -106,7 +109,7 @@ void main(){vec2 u=gl_FragCoord.xy/uRes,q=u-.5;float r=dot(q,q);vec2 sh=q*r*.010
   function step(s) {
     tick++; gl.disable(gl.BLEND); const k = s.dt * 30;
     const F = food || { n: 0, a: blank, b: blank }, base = { uTrail: trail[0].t, uFoodA: F.a, uFoodB: F.b, uNow: s.now, uBeat: s.beat || 0, uWave: s.wave === undefined ? -99 : s.wave, uFlow: s.flow === undefined ? 1 : s.flow, uFoodN: F.n, uTick: tick, uDt: s.dt, uText: words ? s.text : 0 };
-    onto(trail[1]); use(P.move, { ...base, uJit: (s.jit || 0.16) * Math.sqrt(k), uSpeed: s.speed || 0.34, uSense: s.sense || 0.045, uTurn: 1 - Math.pow(0.45, k), uTextN: words ? words.n : 0, uText2: words ? words.t : blank, uFlood: s.flood || 0, uShare: s.share === undefined ? 1 : s.share, uTouch: s.touch || [0, 0, 0, 0] });
+    at = base; onto(trail[1]); use(P.move, { ...base, uJit: (s.jit || 0.16) * Math.sqrt(k), uSpeed: s.speed || 0.34, uSense: s.sense || 0.045, uTurn: 1 - Math.pow(0.45, k), uTextN: words ? words.n : 0, uText2: words ? words.t : blank, uFlood: s.flood || 0, uShare: s.share === undefined ? 1 : s.share, uTouch: s.touch || [0, 0, 0, 0] });
     gl.bindVertexArray(vao[cur]); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, tf); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, buf[1 - cur]); gl.enable(gl.RASTERIZER_DISCARD); gl.beginTransformFeedback(gl.POINTS); gl.drawArrays(gl.POINTS, 0, live); gl.endTransformFeedback(); gl.disable(gl.RASTERIZER_DISCARD); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, null); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, null); cur = 1 - cur;
     onto(trail[1]); use(P.spread, { uTrail: trail[0].t, uKeep: Math.pow(s.keep || 0.9, k), uMix: (s.mix === undefined ? 0.3 : s.mix) * k }); tri();
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
@@ -120,10 +123,13 @@ void main(){vec2 u=gl_FragCoord.xy/uRes,q=u-.5;float r=dot(q,q);vec2 sh=q*r*.010
     gl.disable(gl.BLEND); onto(v.fog); use(P.fog, { ...L, uInv: s.inv, uRes: [v.fog.w, v.fog.h], uFog: s.fog === undefined ? 1 : s.fog }); tri();
     const ling = s.linger || 0; onto(v.hdr); gl.enable(gl.BLEND); if (ling && !v.fresh) { gl.blendColor(ling, ling, ling, ling); gl.blendFunc(gl.ZERO, gl.CONSTANT_COLOR); use(P.black, {}); tri(); } else { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); } v.fresh = false; gl.blendFunc(gl.ONE, gl.ONE);
     use(P.dots, { ...L, uVP: s.vp, uFocus: s.focus, uBlur: (s.blur === undefined ? 14 : s.blur) * v.h / 900, uPx: v.h / 900 * (s.dot || 2.1), uGain: (s.gain || 0.34) * (1 - ling) * 300000 / live, uText: words ? s.text : 0, uInk: s.ink || [1, 0.9, 0.75], uInk2: s.ink2 || [0.2, 0.42, 1], uDim: s.dim === undefined ? 1 : s.dim }); gl.bindVertexArray(vao[cur]); gl.drawArrays(gl.POINTS, 0, live);
+    if (s.core && food && at) for (const flip of s.mirror ? [0, s.mirror] : [0]) { use(P.core, { ...at, uVP: s.vp, uEye: eye, uPx: v.h / 900 * (s.dot || 2.1), uGain: s.core * (1 - ling), uFlip: flip }); gl.bindVertexArray(none); gl.drawArrays(gl.POINTS, 0, food.n); }
     gl.disable(gl.BLEND); let from = v.hdr; v.mips.forEach((m, i) => { onto(m); use(P.down, { uT: from.t, uPix: [1 / from.w, 1 / from.h], uKnee: i ? 0 : 6 }); tri(); from = m; });
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); for (let i = v.mips.length - 1; i > 0; i--) { const a = v.mips[i], b = v.mips[i - 1]; onto(b); use(P.up, { uT: a.t, uPix: [1 / a.w, 1 / a.h], uRes: [b.w, b.h], uAmt: 0.85 }); tri(); }
     gl.disable(gl.BLEND); onto(null); gl.viewport(0, 0, v.w, v.h); use(P.show, { uT: v.hdr.t, uBloom: v.mips[0].t, uFogT: v.fog.t, uRes: [v.w, v.h], uTime: s.time, uTick: tick, uBloomAmt: s.bloom === undefined ? 0.16 : s.bloom, uExpose: s.expose || 1, uFade: s.fade === undefined ? 1 : s.fade }); tri();
   }
-  return { kind: "WebGL2", points, free(f) { gl.deleteTexture(f.a); gl.deleteTexture(f.b); }, letters, setFood(f) { food = f; }, step, draw, resize, get count() { return live; }, set count(n) { live = Math.max(20000, Math.min(N, Math.round(n))); }, max: N, volume: V };
+  return { kind: "WebGL2", points, free(f) { gl.deleteTexture(f.a); gl.deleteTexture(f.b); }, letters, setFood(f) { food = f; },
+    // new places for the points from `from` on, which has to be the start of a row (a multiple of 256): xyz and the moment each was born
+    shift(f, from, A) { gl.bindTexture(gl.TEXTURE_2D, f.a); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, from / 256, 256, A.length / 1024, gl.RGBA, gl.FLOAT, A); }, step, draw, resize, get count() { return live; }, set count(n) { live = Math.max(20000, Math.min(N, Math.round(n))); }, max: N, volume: V };
 }
 module.exports = { makeGL };
