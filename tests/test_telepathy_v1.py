@@ -43,6 +43,7 @@ PREREG_UNEXPLAINED = TV1 / "PREREG_telepathy_v1_unexplained_2026_12_25.md"
 PREREG_RETRY = TV1 / "PREREG_telepathy_v1_retry_2026_12_25.md"
 PREREG_STRANGERS = TV1 / "PREREG_telepathy_v1_strangers_2026_12_26.md"
 PREREG_ONCE = TV1 / "PREREG_telepathy_v1_once_2026_12_26.md"
+PREREG_TRUST = TV1 / "PREREG_telepathy_v1_trust_2026_12_27.md"
 
 
 def _load(name: str, path: Path):
@@ -469,6 +470,22 @@ def _locked(prereg: Path) -> dict:
                                                            "run_forward.py", "telepathy_landmarks.py",
                                                            "run_landmarks.py", "telepathy_search.py", "telepathy_lib.py",
                                                            "run.py"]),
+                                          (PREREG_TRUST, ["run_trust.py", "telepathy_trust.py", "run_once.py",
+                                                          "telepathy_once.py", "run_strangers.py",
+                                                          "telepathy_strangers.py", "run_retry.py",
+                                                          "telepathy_retry.py", "run_unexplained.py",
+                                                          "telepathy_unexplained.py", "run_scenes.py",
+                                                          "telepathy_scene.py", "scene_set.py", "extract_scenes.py",
+                                                          "run_swap.py", "telepathy_swap.py", "run_vocab.py",
+                                                          "telepathy_vocab.py", "vocab_set.py", "extract_vocab.py",
+                                                          "telepathy_phrase.py", "run_sentence.py",
+                                                          "telepathy_sentence.py", "sentence_set.py",
+                                                          "extract_sentences.py", "extract_pairs_own.py",
+                                                          "extract_reps_clean.py", "own_pairs.py", "fresh_words.py",
+                                                          "run_blend.py", "run_nolist.py", "run_interpreter.py",
+                                                          "run_forward.py", "telepathy_landmarks.py",
+                                                          "run_landmarks.py", "telepathy_search.py",
+                                                          "telepathy_lib.py", "run.py"]),
                                           (PREREG_ONCE, ["run_once.py", "telepathy_once.py", "run_strangers.py",
                                                          "telepathy_strangers.py", "run_retry.py",
                                                          "telepathy_retry.py", "run_unexplained.py",
@@ -2650,9 +2667,10 @@ def test_strangers_write_up_states_the_receipts_figures_what_was_not_understood_
 
 # ---- told once: no event in common, and every event told only once ----------------------------------------------------
 
-def _told_once(n=576, seed=6):
+def _told_once(n=576, seed=6, verb=(1.0, 1.0), away=0.0):
     """Two made-up models whose lists tell different events, once each. A noun's mark on a sentence is much the same when it
-    stands first and when it stands last, as it is inside the older models."""
+    stands first and when it stands last, as it is inside the older models. `verb`: how strongly an active and a passive sentence
+    carry their verb; `away`: how much farther from the words the passive ones lie."""
     import run_sentence as rs
     import telepathy_phrase as tp
     import telepathy_unexplained as tu
@@ -2670,7 +2688,8 @@ def _told_once(n=576, seed=6):
         x, Q = t[rows], np.linalg.qr(r.standard_normal((80, 80)))[0]
         f, l = np.where(x[:, 3] == 0, x[:, 0], x[:, 1]), np.where(x[:, 3] == 0, x[:, 1], x[:, 0])
         own = [m + 0.03 * r.standard_normal(m.shape) for m in (mix[0], mix[1], V, O)]
-        S = (0.6 * U[f] @ own[0] + U[l] @ own[1] + own[2][x[:, 2]] + own[3][x[:, 3]] + 0.03 * r.standard_normal((len(x), 80))) @ Q
+        V1 = own[2][x[:, 2]] * np.array(verb)[x[:, 3], None] + away * x[:, 3, None] * (np.arange(80) == 60)
+        S = (0.6 * U[f] @ own[0] + U[l] @ own[1] + V1 + own[3][x[:, 3]] + 0.03 * r.standard_normal((len(x), 80))) @ Q
         W = (U @ np.eye(24, 80) + 0.02 * r.standard_normal((288, 80))) @ Q
         D, far = tp.distances(S, S), tp.distances(S, W)
         side.append((x, (tp.embed(D, D[:1], 80)[0], tu.towards(D, tp.distances(W, W), far), far)))
@@ -2769,3 +2788,81 @@ def test_once_write_up_states_the_receipts_figures_what_it_cost_and_the_one_fals
     assert wrong == [("pythia-1.4b", "gpt2-medium")] and "had it backwards" in text and "It costs a lot" in text
     old = json.loads((TV1 / "practice_once.json").read_text(encoding="utf-8"))
     assert old["group"] == "set_aside" and "not a receipt" in old["note"] and "prereg" not in old
+
+
+# ---- trust: when it says that it has understood -------------------------------------------------------------------------
+
+def test_trust_leans_the_way_the_active_heap_is_and_says_little_when_nothing_tells():
+    import telepathy_strangers as st
+    import telepathy_trust as tt
+    G, ((true, a), (tell, b)) = _told_once(verb=(1.25, 0.75), away=0.15)
+    q = {c: 0.9 * x + 0.1 / x.shape[1] for c, x in st.known(true, 192, 16).items()}
+    p = np.random.default_rng(0).permutation(16)            # the names of the verbs do not matter to it
+    for Q in (q, {**q, "verb": q["verb"][:, p]}):
+        one = tt.lean(a, b, G, tell, 16, Q, 1)
+        two = tt.lean(a, b, G, tell, 16, {**Q, "voice": Q["voice"][:, ::-1]}, 1)
+        assert one["verb"] > 2 and one["sum"] > 4 and abs(one["sum"] + two["sum"]) < 1e-6
+        assert (st.labels(tt.turned({**Q, "voice": Q["voice"][:, ::-1]}, two))[:, 3] == true[:, 3]).all()
+    even = {**q, "voice": np.eye(2)[np.random.default_rng(1).integers(2, size=len(true))]}
+    assert abs(tt.lean(a, b, G, tell, 16, even, 1)["sum"]) < 6 and max(abs(x) for k, x in one.items() if k != "sum") <= tt.CLIP
+
+
+def test_trust_two_that_read_alone_agree_on_first_nouns_only_where_there_is_something_to_read():
+    import telepathy_strangers as st
+    import telepathy_trust as tt
+    G, ((true, a), (tell, b)) = _told_once()
+    half = [np.random.default_rng(1).permutation(288)[k::2] for k in (0, 1)]
+    old = tt.to.STAGES
+    tt.to.STAGES = old[:2]                                  # enough to see it
+    try:
+        got = [tt.alone((a[0], a[1][:, h], a[2][:, h]), (b[0], b[1][:, h], b[2][:, h]), G, tell, 16, [k]) for k, h in enumerate(half)]
+    finally:
+        tt.to.STAGES = old
+    alike, t = tt.same(*got), np.column_stack([np.where(true[:, 3] == 0, *x) for x in ((true[:, 1], true[:, 0]), (true[:, 0], true[:, 1]))])
+    assert alike[:, 1].mean() > 0.3
+    right = np.column_stack([got[0][c].argmax(1) for c in ("last", "first")]) == t
+    k = alike.all(1)
+    assert right[k].all(1).mean() > right.all(1).mean() + 0.05
+    r = np.random.default_rng(3)
+    assert tt.same({**got[0], "first": r.random((576, 192))}, got[1])[:, 1].mean() < 0.05
+    assert st.PARTS and set(tt.NOUNS) == {"last", "first", "verb"}
+
+
+def test_trust_reads_messages_as_the_words_first_reader_and_says_how_clear_they_are():
+    import run_sentence as rs
+    import telepathy_once as to
+    import telepathy_strangers as st
+    import telepathy_swap as sw
+    import telepathy_trust as tt
+    r = np.random.default_rng(2)
+    t = rs.tables()[0][r.permutation(1536)]
+    U, mix = r.standard_normal((192, 24)), r.standard_normal((2, 24, 60))
+    V, O = r.standard_normal((16, 60)), r.standard_normal((2, 60))
+    f, last = np.where(t[:, 3] == 0, t[:, 0], t[:, 1]), np.where(t[:, 3] == 0, t[:, 1], t[:, 0])
+    Y = U[f] @ mix[0] + U[last] @ mix[1] + 3 * V[t[:, 2]] + 3 * O[t[:, 3]] + 9.0 * r.standard_normal((len(t), 60))
+    G = U @ U.T
+    m = to.learn(Y[:900], G, G, st.known(t[:900], 192, 16), 16)
+    z, true = Y[900:1100], t[900:1100]
+    got, clear = tt.read_sure([m], [z], [np.arange(192)])
+    assert (got == sw.read([m], [z])).all() and (clear >= 0).all()
+    ok = (got == true).all(1)
+    assert 0.2 < ok.mean() < 1 and ok[clear > np.median(clear)].mean() > ok[clear <= np.median(clear)].mean()
+
+
+def test_trust_lists_are_dealt_anew_and_told_once():
+    import run_once as ro
+    import run_sentence as rs
+    import run_trust as rt
+    old = ro.SEED
+    ro._W.update(names=["x", "y", "z"], shared=rs.tables()[0])
+    try:
+        got = []
+        for k in range(2):
+            rt._deal(k)
+            ia, ib = ro.lists("x", "y")
+            A, B = ({tuple(x) for x in ro._W["shared"][i][:, :3]} for i in (ia, ib))
+            assert (len(A), len(B)) == (len(ia), len(ib)) == (576, 191) and not A & B
+            got.append(set(ia.tolist()))
+        assert len(got[0] & got[1]) < 400 and len(set(rt.SEEDS) | {old}) == 3
+    finally:
+        ro.SEED = old
