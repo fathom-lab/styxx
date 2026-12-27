@@ -115,4 +115,4 @@ function city(DATA) {
   });
   return { out, spires };
 }
-module.exports = { tower, bare, city, hash, HUE, LEFT, RIGHT, SIGNED, BOX, STEP, BASE, TOP, smooth, mix };
+module.exports = { line, FOREVER, tower, bare, city, hash, HUE, LEFT, RIGHT, SIGNED, BOX, STEP, BASE, TOP, smooth, mix };

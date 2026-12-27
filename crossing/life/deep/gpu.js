@@ -125,6 +125,6 @@ fn film(a:vec3f)->vec3f{let x=a*.72;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59
   // nothing is shown until one whole step has run without a complaint; otherwise the page falls back to WebGL2
   resize(64, 64); setTest(); await dev.queue.onSubmittedWorkDone(); await new Promise(r => setTimeout(r, 0)); if (failed) throw new Error(failed);
   function setTest() { step({ now: 0, dt: 1 / 30, text: 0 }); }
-  return { kind: "WebGPU", points, letters, setFood(f) { food = f; }, step, draw, resize, get dead() { return lost || failed; }, get count() { return live; }, set count(n) { live = Math.max(20000, Math.min(N, Math.round(n))); }, max: N, volume: V, dev };
+  return { kind: "WebGPU", points, free(f) { dev.queue.onSubmittedWorkDone().then(() => f.b.destroy(), () => {}); }, letters, setFood(f) { food = f; }, step, draw, resize, get dead() { return lost || failed; }, get count() { return live; }, set count(n) { live = Math.max(20000, Math.min(N, Math.round(n))); }, max: N, volume: V, dev };
 }
 module.exports = { makeGPU };

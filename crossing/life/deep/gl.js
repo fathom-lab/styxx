@@ -124,6 +124,6 @@ void main(){vec2 u=gl_FragCoord.xy/uRes,q=u-.5;float r=dot(q,q);vec2 sh=q*r*.010
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); for (let i = v.mips.length - 1; i > 0; i--) { const a = v.mips[i], b = v.mips[i - 1]; onto(b); use(P.up, { uT: a.t, uPix: [1 / a.w, 1 / a.h], uRes: [b.w, b.h], uAmt: 0.85 }); tri(); }
     gl.disable(gl.BLEND); onto(null); gl.viewport(0, 0, v.w, v.h); use(P.show, { uT: v.hdr.t, uBloom: v.mips[0].t, uFogT: v.fog.t, uRes: [v.w, v.h], uTime: s.time, uTick: tick, uBloomAmt: s.bloom === undefined ? 0.16 : s.bloom, uExpose: s.expose || 1, uFade: s.fade === undefined ? 1 : s.fade }); tri();
   }
-  return { kind: "WebGL2", points, letters, setFood(f) { food = f; }, step, draw, resize, get count() { return live; }, set count(n) { live = Math.max(20000, Math.min(N, Math.round(n))); }, max: N, volume: V };
+  return { kind: "WebGL2", points, free(f) { gl.deleteTexture(f.a); gl.deleteTexture(f.b); }, letters, setFood(f) { food = f; }, step, draw, resize, get count() { return live; }, set count(n) { live = Math.max(20000, Math.min(N, Math.round(n))); }, max: N, volume: V };
 }
 module.exports = { makeGL };
