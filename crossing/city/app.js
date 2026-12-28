@@ -2,24 +2,21 @@
 const $ = id => document.getElementById(id), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches, { hue, spot, top, BOX } = plan, stage = $("stage"), css = c => "rgb(" + c.map(v => Math.round(255 * Math.pow(Math.min(1, v * 0.8 + 0.2), 1 / 2.2))).join() + ")", cap = s => s.charAt(0).toUpperCase() + s.slice(1), smooth = world.smooth;
 const things = l => (l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l[l.length - 1] : l[0] || "nothing");
-let S = home.unpack(BUILT || rules.fresh()), canvas = $("sky"), engine = null, food = null, W = 0, H = 0, phone = false, scale = 1, life = 0;
+let S = home.unpack(BUILT || rules.fresh()), canvas = $("sky"), engine = null, W = 0, H = 0, phone = false, scale = 1, life = 0;
 
 if (S.v !== 2) home.begin(S);
 
 // ---------------------------------------------------------------------------------------- waking the graphics chip
-const tier = (() => { const small = Math.min(screen.width, screen.height) < 700, touch = navigator.maxTouchPoints > 1; return small ? { count: 280000, vol: [136, 64, 136], px: 1.5 } : touch ? { count: 420000, vol: [144, 68, 144], px: 1.5 } : { count: 600000, vol: [152, 72, 152], px: 1.5 }; })();
-let noGPU = false; async function wake() {
-  engine = null; const swap = () => { const c = canvas.cloneNode(false); canvas.replaceWith(c); canvas = c; };
-  /* on Windows, Chrome puts WebGPU on the small built-in chip whatever is asked for, and WebGL2 was measured at more than twice the speed there */
-  const wants = /[?&#]gpu\b/.test(location.href) || !/[?&#]gl\b/.test(location.href) && !/Windows/.test(navigator.userAgent);
-  if (!noGPU && wants && navigator.gpu) { try { engine = await makeGPU(canvas, { ...tier, box: BOX }); } catch (e) { console.warn("WebGPU did not start:", e && e.message); } if (!engine) swap(); }
-  if (!engine) { try { const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" }); if (gl) engine = makeGL(gl, { ...tier, box: BOX }); } catch (e) { console.warn("WebGL2 did not start:", e && e.message); } }
-  touch(); if (!engine) { $("flat").hidden = false; return; } food = null; grow(); fit();
-  canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); engine = null; }); canvas.addEventListener("webglcontextrestored", () => { wake(); });
+const tier = { px: Math.min(screen.width, screen.height) < 700 ? 2 : 1.75 };
+function wake() {
+  engine = null; loaded = ""; try { const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" }); if (gl) engine = glass.makeGlass(gl, scene); } catch (e) { console.warn("WebGL2 did not start:", e && e.message); }
+  touch(); if (!engine) { $("flat").hidden = false; return; } grow(); fit();
 }
+canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); engine = null; }); canvas.addEventListener("webglcontextrestored", () => wake());
 function fit() { W = stage.clientWidth; H = stage.clientHeight; phone = W / H < 0.9; if (!engine || !W) return; const r = Math.min(devicePixelRatio || 1, tier.px) * scale, k = Math.min(1, Math.sqrt(5e6 / (W * H * r * r))), w = Math.max(200, Math.round(W * r * k)), h = Math.max(200, Math.round(H * r * k)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } engine.resize(w, h); }
 addEventListener("resize", fit);
-let ghosts = [], drawnNow = null; function grow() { if (!engine) return; const old = food, out = plan.draw(S, DATA, ghosts, sees() ? visit : mode === "live" ? site : null, mode === "ride" && trip ? trip.pts : null, mode === "self" && self && self.x ? self.x.day : undefined); drawnNow = out.going ? out : null; food = engine.points(out); if (drawnNow) engine.shift(food, out.going, plan.moved(out, still ? 0 : life, live2)); engine.setFood(food); if (old) engine.free(old); }
+/* the standing part of the city is only made again when something in the record has changed */
+let ghosts = [], loaded = "", lights = null; function grow() { if (!engine) return; const pts = mode === "ride" && trip ? trip.pts : null, k = [S.events.length, S.day, (S.door || []).filter(q => q.a).length, ghosts.length, ghosts.reduce((a, g) => a + g.parts.length, 0), pts ? trip.word + trip.from.name + pts.length : ""].join("|"); if (k === loaded) return; loaded = k; engine.load(scene.build(S, DATA, ghosts, pts)); }
 
 // ---------------------------------------------------------------------------------------- what is being looked at
 /* self: one of them, from close by. log: what they say, one voice at a time, and the city goes where each one lives. ride: following a thought (ride.js).
@@ -28,7 +25,7 @@ const sees = () => mode === "ride" || mode === "log" || mode === "self";
 let mode = "log", now = 0, flood = 1, visit = null, since = 0, playing = false, wave = -99, tour = [], drag = { az: 0, el: 0, vaz: 0 }, eased = { look: [0, 0.3, 0], far: 9, az: 0.5, el: 0.62, fov: 0.6, first: true }, busyUntil = 0;
 const last = () => S.events.length - 1, end = () => last() + 1.5, works = () => S.works || [], open = () => [...S.places, ...works()].filter(p => p.gone === undefined);
 const nameOf = n => home.who(S, n);
-function go(m, p) { const was = sees() ? visit : null; mode = m; since = life; visit = p || null; if ((sees() ? visit : null) !== was) { face = visit ? aim(visit) : 0; grow(); } if (!holdZoom) { zoom.want = m === "all" || m === "replay" ? 0 : 2; if (m !== "self") self = null; } if (m !== "live" && !holdZoom) drag.az = drag.el = 0; if (m !== "ride") trip = null; $("go").hidden = true; button(); tell(); }
+function go(m, p) { const was = sees() ? visit : null; mode = m; since = life; visit = p || null; if ((sees() ? visit : null) !== was) { face = visit ? aim(visit) : 0; grow(); } if (!holdZoom) { zoom.want = m === "all" || m === "replay" ? 0 : m === "log" ? 1.1 : 2; if (m !== "self") self = null; } if (m !== "live" && !holdZoom) drag.az = drag.el = 0; if (m !== "ride") trip = null; $("go").hidden = true; button(); tell(); }
 function after() { const l = open(); if (!l.length) return null; tour = tour.filter(p => l.includes(p)).slice(-Math.floor(l.length * 0.7)); const from = visit || S.places[0], rest = l.filter(p => p !== visit && !tour.includes(p)), p = (rest.length ? rest : l).sort((a, b) => rules.far(a, from) - rules.far(b, from))[0]; tour.push(p); return p;
 }
 let told = ""; function write(who, by, what, c) { shown = null; $("who").hidden = !who; $("what").className = ""; const k = who + "|" + by + "|" + what; if (k === told) return; told = k; $("who").textContent = who; $("by").textContent = by; $("what").textContent = what; $("by").hidden = !by; stage.style.setProperty("--c", c ? css(c) : "var(--ink)"); }
@@ -58,7 +55,7 @@ function advance(dt) {
   if (!still && !hold && life > busyUntil && now > last() && mode === "log" && !playing && life - since > 11 && $("go").hidden && !V[at]) look(after()); print();
   wave = still ? -99 : (life * 14) % (S.events.length + 60) - 20;
   const c = view(), k = eased.first || still ? 1 : 1 - Math.exp(-dt * (c.k || (sees() ? 1.1 : 1.5))); eased.first = false; for (let i = 0; i < 3; i++) eased.look[i] += (c.look[i] - eased.look[i]) * k; eased.far += (c.far - eased.far) * k; let a = c.az - eased.az; a -= Math.round(a / (2 * Math.PI)) * 2 * Math.PI; eased.az += a * k; eased.el += (c.el - eased.el) * k; eased.fov += ((c.fov || 0.6) - eased.fov) * k;
-  if (!hold) { drag.az += drag.vaz; drag.vaz *= Math.pow(0.05, dt); } zoom.z += (zoom.want - zoom.z) * (still ? 1 : 1 - Math.exp(-dt * 5)); open2(dt);
+  if (!hold) { drag.az += drag.vaz; drag.vaz *= Math.pow(0.05, dt); } zoom.z += (zoom.want - zoom.z) * (still ? 1 : 1 - Math.exp(-dt * (life < 9 && zoom.want === 1.1 ? 0.45 : 5))); open2(dt);
   if (document.activeElement !== $("roll") || mode === "replay" || mode === "live") { $("roll").value = now / end(); } $("roll").style.setProperty("--at", Math.min(100, 100 * now / end()) + "%");
 }
 /* the one who is awake is a lamp: over what it is building, or over the first tower while it reads and thinks */
@@ -68,21 +65,21 @@ let site = null; const lamp = [0, 1.7, 0]; function lamps(dt) {
   if (mode === "ride" && trip) out.push(...rideLamps()); if (finger.a > 0.02) out.push({ p: finger.p, c: [1, 0.92, 0.8], a: finger.a * 0.5 }); return out;
 }
 function paint(dt, t) {
-  const C = eye(), going = mode === "ride" && trip && trip.phase === "go", share = Math.min(1, 0.4 + S.events.length / 160), inn = mode === "self" || mode === "log" ? Math.max(0, Math.min(1, (zoom.z - 1.9) / 0.8)) : 0, wide = !going && !(sees() && visit && zoom.z > 0.8) && mode !== "live"; if (drawnNow && food) engine.shift(food, drawnNow.going, plan.moved(drawnNow, still ? 0 : life, live2)); odd = !odd; owed += dt; if (level < 2 || odd) { engine.step({ now, dt: Math.min(1 / 20, owed), text: 0, flood, share, beat: (life * 0.55) % 1, wave, touch: [...finger.p, finger.a * 1.2], speed: 0.11, sense: 0.03, jit: 0.1 }); owed = 0; } flood *= 0.82; if (flood < 0.01) flood = 0;
-  engine.draw({ ...C, time: t, focus: Math.hypot(C.eye[0] - eased.look[0], C.eye[1] - eased.look[1], C.eye[2] - eased.look[2]) - 0.1, lamps: lamps(dt), text: 0, blur: wide ? 5 : 9, gain: (wide ? 0.62 : 0.4 + 0.12 * inn) * (engine.kind === "WebGPU" ? 1.35 : 1), dot: wide ? 2.2 : 1.6 - 0.35 * inn, linger: Math.pow(0.5, dt * 60), dim: 1, core: wide ? 0.5 : 0.62 + 0.75 * inn, mirror: 0.34, fog: wide ? 0.8 : 0.55 - 0.5 * inn, ink: [1, 0.86, 0.62], ink2: [0.16, 0.4, 1] }); label(C, going);
+  const C = eye(), going = mode === "ride" && trip && trip.phase === "go", self1 = mode === "self" && self, wide = mode === "all" || mode === "replay" ? 1 : Math.max(0, Math.min(1, (eased.far - 2.4) / 3)), seen = sees() && !going && zoom.z > 0.8 ? visit : mode === "live" ? site : null, L = lamps(dt); lights = scene.state(S, now, seen, C.eye, lights, !!self1);
+  const own = scene.people(S, still ? 0 : life, { until: mode === "replay" ? dayAt() : undefined, near: visit && sees() && visit.home !== undefined ? visit.home : undefined, self: self1 ? self1.r.id : undefined, day: self1 && self1.x ? self1.x.day : undefined, open: live2, awake: living && mode === "live" ? living.by - 100 : undefined, dim: self1 ? 0.35 : seen ? 0.8 : 1, lamps: L });
+  engine.draw({ ...C, time: still ? 0 : t % 3600, now, state: lights, own, lamps: L, wide, gain: self1 ? 0.7 : 0.85 - 0.25 * wide, bloom: 0.10, light: 1.25 }); label(C, going);
 }
-/* a slow chip: from the second drop on, the light moves on every other frame and is only drawn on the ones between */
-let odd = false, owed = 0; let level = 0, slow = 0, frames = 0, spent = 0, thirty = false, given = false, before = 0; function pace(dt) { // fewer particles and pixels, step by step, until the chip keeps up; a steady 30 a second is a phone saving power
-  frames++; spent += dt; if (spent < 1.2) return; const ms = 1000 * spent / frames, half = ms > 31.5 && ms < 35; frames = 0; spent = 0;
-  if (half && thirty) { if (level === 1 && !given) { given = true; level = 0; scale = 1; engine.count = engine.max; fit(); } if (given) return; } thirty = half; if (ms > 22 && level < 5) { if (slow++ >= 1) { level++; slow = 0; scale = Math.max(0.55, scale * 0.86); fit(); engine.count = engine.count * 0.68; } } else slow = 0;
+/* fewer pixels, step by step, until the chip keeps up. A steady 30 a second is a phone saving power */
+let level = 0, slow = 0, frames = 0, spent = 0, before = 0; function pace(dt) {
+  frames++; spent += dt; if (spent < 1.2) return; const ms = 1000 * spent / frames, half = ms > 31.5 && ms < 35; frames = 0; spent = 0; if (ms > 22 && !half && level < 5) { if (slow++ >= 1) { level++; slow = 0; scale = Math.max(0.5, scale * 0.84); fit(); } } else slow = 0;
 }
-function frame(ms) { requestAnimationFrame(frame); const raw = (ms - before) / 1000; before = ms; if (engine && engine.dead) { noGPU = true; const c = canvas.cloneNode(false); canvas.replaceWith(c); canvas = c; wake(); return; } if (document.hidden || !W || busy()) return; const big = $("term").className === "big", dt = Math.min(1 / 24, Math.max(1 / 144, raw)); finger.a = finger.down ? 1 : finger.a * Math.pow(0.12, dt); advance(dt); if (engine && !big) { paint(dt, ms / 1000); if (raw < 0.25) pace(raw); } }
+function frame(ms) { requestAnimationFrame(frame); const raw = (ms - before) / 1000; before = ms; if (document.hidden || !W || busy()) return; const big = $("term").className === "big", dt = Math.min(1 / 24, Math.max(1 / 144, raw)); finger.a = finger.down ? 1 : finger.a * Math.pow(0.12, dt); advance(dt); if (engine && !big) { paint(dt, ms / 1000); if (raw < 0.25) pace(raw); } }
 
 // ---------------------------------------------------------------------------------------- names, and hands
 const NUMBER = "no one two three four five six seven eight nine ten eleven twelve".split(" "), pool = [], tags = $("tags"); let floor = 0; function label(C, going) {
   /* far off you see who lives here. Nearer, the places round the one you're at. Right up close, the days somebody has lived */
   const f = now, z = zoom.z, far = mode === "all" || mode === "log" && z < 1.4 && !playing, near = going ? 1.3 : 99, who = mode === "self" && self || mode === "live" || mode === "replay" || going ? [] : (S.residents || []).filter(r => r.named && (far || mode === "ride" && trip && trip.phase === "grow" || visit && visit.home === r.id)).map(r => { const c = bodyOf(r); return { name: r.name, q: C.project([c[0], c[1] + 0.25, c[2]]), by: 100 + r.id, on: true, go: () => { if (!stuck()) meet(r); } }; });
-  const spots = far || mode === "live" || mode === "self" ? [] : [...S.places, ...works()].filter(p => p.born <= f && !(p.gone <= f) && !(p === visit && p.home !== undefined)).map(p => { const q = C.project(spot(p, top(p) + 0.5)), lit = p.lit.filter(x => x[0] <= f).pop(); return { name: p.name, q, on: p === visit, dark: !(lit && lit[1]), go: () => { rest(); rideTo(p); }, near: Math.hypot(q.x - 0.5, (q.y - 0.4) * H / W) + (p === visit ? -9 : 0) }; }).filter(o => o.q.d > 0.2 && o.q.d < near && o.q.x > -0.05 && o.q.x < 1.05).sort((a, b) => a.near - b.near).slice(0, mode === "replay" ? 14 : mode === "ride" && !going ? 4 : 3);
+  const spots = far || mode === "live" || mode === "self" ? [] : [...S.places, ...works()].filter(p => p.born <= f && !(p.gone <= f) && !(p === visit && p.home !== undefined) && (mode !== "log" || p === visit)).map(p => { const q = C.project(spot(p, top(p) + 0.5)), lit = p.lit.filter(x => x[0] <= f).pop(); return { name: p.name, q, on: p === visit, dark: !(lit && lit[1]), go: () => { rest(); rideTo(p); }, near: Math.hypot(q.x - 0.5, (q.y - 0.4) * H / W) + (p === visit ? -9 : 0) }; }).filter(o => o.q.d > 0.2 && o.q.d < near && o.q.x > -0.05 && o.q.x < 1.05).sort((a, b) => a.near - b.near).slice(0, mode === "replay" ? 2 : mode === "ride" && !going ? 3 : 2);
   const list = [...(mode === "self" && self ? dayTags(C) : []), ...who, ...spots], used = []; let n = 0; floor = phone ? ($("foot").offsetTop || H * 0.55) + 6 : H * 0.9;
   for (const o of list) { const w = o.name.length * 7.9 + 14, x = o.q.x * W, y = o.q.y * H; if (!(o.q.d > 0.05) || x < w / 2 || x > W - w / 2 || y < 104 || y > floor || used.some(u => Math.abs(u[0] - x) < (u[2] + w) / 2 && Math.abs(u[1] - y) < 24)) continue; used.push([x, y, w]); let b = pool[n]; if (!b) { b = el("button", "tag"); tags.append(b); pool.push(b); b.onclick = () => b.go(); } n++; b.hidden = false; b.go = o.go; if (b.textContent !== o.name) b.textContent = o.name; b.classList.toggle("dark", !!o.dark); b.classList.toggle("on", !!o.on); b.classList.toggle("name", !!o.by); if (o.by) b.style.setProperty("--c", css(hue(o.by))); else b.style.removeProperty("--c"); b.style.transform = "translate(" + (x - w / 2).toFixed(1) + "px," + (y - 13).toFixed(1) + "px)"; }
   for (; n < pool.length; n++) pool[n].hidden = true; const t = S.residents && S.residents.length ? cap(NUMBER[S.residents.length] || String(S.residents.length)) + " AI agents live here. They built it, and each night they forget everything but their own notes." : "AI agents built this city, one after another."; if ($("sums").textContent !== t) $("sums").textContent = t;
@@ -255,4 +252,4 @@ if (window.claude && claude.use) {
   has("db").then(async d => { store = d; try { await load(); } catch (e) { setTimeout(() => load().catch(() => {}), 6000); } ready = true; button(); again2(); });
 } else known = true;
 fit(); now = still ? end() : dawn(); root = still ? 0 : count(now - 0.5); playing = !still; if (still) at = V.length; turnTo(now); go("log"); icon(); fill(); invite();
-wake().then(() => { fit(); if (engine) for (let i = 0; i < 40; i++) engine.step({ now, dt: 1 / 30, text: 0, flood: i < 4 ? 0.8 : 0, share: 1 }); before = performance.now(); requestAnimationFrame(frame); });
+wake(); fit(); before = performance.now(); requestAnimationFrame(frame);

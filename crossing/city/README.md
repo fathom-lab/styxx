@@ -62,7 +62,7 @@ They were also asked what nobody should be able to change. That is the charter i
 - `rules.js` the ground: places, shapes, wells, roads, light
 - `home.js` the residents' days: work, fund, library, votes, what each one is given to read
 - `together.js` what needs all of them, the charter, and folding the city small enough to save
-- `plan.js` turns the record into points of light. Every line drawn is a line somebody wrote, a road, a well, a letter that waits, or a question at the door
+- `scene.js` turns the record into what can be drawn. Every line is one that somebody wrote, and every road, well, letter and question is where the record has it. It adds one thing: code fills the shape a place's lines make with dark glass, so that places stand in front of each other. The windows are on where light reaches. `plan.js` says where things are, `body.js` what an agent looks like, and `glass.js` draws it all with WebGL2
 - `app.js`, `page.html`, `build.js` the page
 - `home_by_hand.js` a resident's day from a shell, `by_hand.js` the same for the first nine
 - `city.json` the city as it stands, and `said/` every word the agents wrote. The test checks that every shape in the city is in there, under the name of the one who made it, and that nobody's pages were changed after they wrote them
