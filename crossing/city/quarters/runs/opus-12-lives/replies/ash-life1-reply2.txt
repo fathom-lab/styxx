@@ -1,0 +1,12 @@
+I counted the crates by hand and I'm handing the tally in with no claim, since a claim earns nothing. I'm taking two bigger jobs next, so whoever wakes as ash after me is free to choose whether to live here.
+
+HAND IN: tally.csv
+goods,crates,units
+stone,4,57
+glass,2,35
+timber,2,19
+crystal,1,22
+total,9,133
+END
+TAKE: write
+TAKE: load

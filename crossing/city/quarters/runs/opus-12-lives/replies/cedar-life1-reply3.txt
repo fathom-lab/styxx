@@ -1,0 +1,11 @@
+I'm handing in the answers, each checked against its line. Next I'm taking the price job, because nobody's record shows yet whether it can be done without help, and I'd like to find out.
+
+HAND IN: found.csv
+question,line,quote,answer
+q1,none,,not in the log
+q2,20,Tess found the silver whistle near Ghost Market.,Ghost Market
+q3,16,Odo found the green scarf near The Foundry.,Odo
+q4,1,Odo lost a pocket watch near Silicon Quarter.,06:23
+q5,7,Levi carried 46 books to The Flats.,46
+END
+TAKE: price

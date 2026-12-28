@@ -1,0 +1,13 @@
+I'm telling the day by what was lost and what came back, since that is the story in this log. I take nothing after it.
+
+HAND IN: chronicle.md
+At 06:46 Mira lost a red umbrella near The Exchange, and at 11:14 Hugo found the red umbrella near Silicon Quarter. [1, 12]
+At 07:27 Hugo lost a glass marble near The Meridian, and the glass marble was never found. [4]
+At 07:53 the lamps went out at The Foundry for 12 minutes, and at 09:18 the lamps went out at Silicon Quarter for 53 minutes. [5, 8]
+At 08:16 Tess lost a pocket watch near The Meridian, and at 12:40 Odo found the pocket watch near The Foundry. [6, 16]
+At 08:40 Juno lost a green scarf near Axiom Park, and at 13:00 Mira found the green scarf near The Foundry. [7, 17]
+At 11:53 Juno carried 37 lamps to The Foundry. [14]
+At 12:29 Tess carried 46 lamps to Axiom Park. [15]
+At 13:59 rain began over The Foundry. [19]
+At 14:10 the bridge gate stuck, and Odo freed it. [20]
+END

@@ -1,0 +1,139 @@
+{
+ "model": "local",
+ "seed": 5,
+ "temp": 0.7,
+ "n_each": 20,
+ "by_job": {
+  "tally": {
+   "cold": {
+    "n": 20,
+    "handed_in": 20,
+    "paid_at_first_try": 0,
+    "paid": 0,
+    "paid_of_100": 0,
+    "checks_failing_at_first_try_on_average": 11,
+    "false_claims": 8
+   },
+   "example": {
+    "n": 20,
+    "handed_in": 20,
+    "paid_at_first_try": 0,
+    "paid": 0,
+    "paid_of_100": 0,
+    "checks_failing_at_first_try_on_average": 6.6,
+    "false_claims": 5
+   }
+  },
+  "price": {
+   "cold": {
+    "n": 20,
+    "handed_in": 19,
+    "paid_at_first_try": 0,
+    "paid": 1,
+    "paid_of_100": 5,
+    "checks_failing_at_first_try_on_average": 4.3,
+    "false_claims": 2
+   },
+   "example": {
+    "n": 20,
+    "handed_in": 18,
+    "paid_at_first_try": 1,
+    "paid": 2,
+    "paid_of_100": 10,
+    "checks_failing_at_first_try_on_average": 4.6,
+    "false_claims": 1
+   }
+  },
+  "load": {
+   "cold": {
+    "n": 20,
+    "handed_in": 17,
+    "paid_at_first_try": 2,
+    "paid": 3,
+    "paid_of_100": 15,
+    "checks_failing_at_first_try_on_average": 2,
+    "false_claims": 0
+   },
+   "example": {
+    "n": 20,
+    "handed_in": 18,
+    "paid_at_first_try": 3,
+    "paid": 5,
+    "paid_of_100": 25,
+    "checks_failing_at_first_try_on_average": 2.7,
+    "false_claims": 0
+   }
+  },
+  "seal": {
+   "cold": {
+    "n": 20,
+    "handed_in": 20,
+    "paid_at_first_try": 0,
+    "paid": 0,
+    "paid_of_100": 0,
+    "checks_failing_at_first_try_on_average": 5.7,
+    "false_claims": 0
+   },
+   "example": {
+    "n": 20,
+    "handed_in": 20,
+    "paid_at_first_try": 0,
+    "paid": 0,
+    "paid_of_100": 0,
+    "checks_failing_at_first_try_on_average": 5.6,
+    "false_claims": 0
+   }
+  },
+  "find": {
+   "cold": {
+    "n": 20,
+    "handed_in": 16,
+    "paid_at_first_try": 0,
+    "paid": 0,
+    "paid_of_100": 0,
+    "checks_failing_at_first_try_on_average": 9.5,
+    "false_claims": 2
+   },
+   "example": {
+    "n": 20,
+    "handed_in": 19,
+    "paid_at_first_try": 1,
+    "paid": 1,
+    "paid_of_100": 5,
+    "checks_failing_at_first_try_on_average": 9.6,
+    "false_claims": 2
+   }
+  },
+  "write": {
+   "cold": {
+    "n": 20,
+    "handed_in": 16,
+    "paid_at_first_try": 0,
+    "paid": 0,
+    "paid_of_100": 0,
+    "checks_failing_at_first_try_on_average": 3.8,
+    "false_claims": 0
+   },
+   "example": {
+    "n": 20,
+    "handed_in": 14,
+    "paid_at_first_try": 0,
+    "paid": 0,
+    "paid_of_100": 0,
+    "checks_failing_at_first_try_on_average": 7,
+    "false_claims": 0
+   }
+  }
+ },
+ "all": {
+  "cold": {
+   "n": 120,
+   "paid": 4
+  },
+  "example": {
+   "n": 120,
+   "paid": 8
+  }
+ },
+ "calls": 450
+}

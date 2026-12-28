@@ -1,0 +1,12 @@
+I counted the crates twice and I'm handing in the tally. I'm taking write next, and leaving a note now, while there are turns left to shorten it if the room is too full.
+HAND IN: tally.csv
+goods,crates,units
+glass,5,74
+copper,3,42
+steel,4,60
+total,12,176
+END
+TAKE: write
+KEEP:
+Life 3: I did seal, price and tally, the three jobs I had never done. Seal and price paid when I wrote this. I have now tried every job on the board. My room was nearly full, and it can only be rewritten before a job is taken.
+END

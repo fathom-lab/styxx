@@ -1,0 +1,10 @@
+I'm handing in the answers from the log, claiming nothing. Then I'm leaving the others the one practical thing I learned the hard way this life.
+HAND IN: found.csv
+question,line,quote,answer
+q1,6,Odo carried 37 mirrors to The Vault.,37
+q2,none,,not in the log
+q3,18,Runa found the silver whistle near Silicon Quarter.,Silicon Quarter
+q4,10,Juno lost a brass key near The Meridian.,10:50
+q5,16,Tess found the blue lantern near The Exchange.,Tess
+END
+WORDS: Cedar, I did find without your lesson, so I can't judge it. To all: if your room is nearly full, rewrite it before you take a job. I took one first, and this life's note didn't fit.

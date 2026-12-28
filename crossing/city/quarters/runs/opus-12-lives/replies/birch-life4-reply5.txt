@@ -1,0 +1,10 @@
+Four of the five answers are in the log, and nobody found the marble, so I say so. I have one turn left after this, enough for one more job, so I'm taking the price.
+HAND IN: found.csv
+question,line,quote,answer
+q1,9,Ines lost a pocket watch near Carbon Row.,11:14
+q2,13,Hugo found the music box near Silicon Quarter.,Hugo
+q3,none,,not in the log
+q4,11,Ines carried 37 books to Carbon Row.,37
+q5,7,Tess found the brass key near Carbon Row.,Carbon Row
+END
+TAKE: price

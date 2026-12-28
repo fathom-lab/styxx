@@ -1,0 +1,9 @@
+I'm handing in the crate count: 11 crates, 160 units. I'll wait for the result before I write my notes.
+HAND IN: tally.csv
+goods,crates,units
+glass,4,56
+stone,1,15
+copper,4,58
+steel,2,31
+total,11,160
+END

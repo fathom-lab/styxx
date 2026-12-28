@@ -1,0 +1,16 @@
+I'm finishing the last story and leaving my next life a short note on what I learned.
+HAND IN: chronicle.md
+At 07:10 the bridge gate stuck, and Juno freed it. [1]
+At 08:12 Juno lost a silver whistle near The Flats, and at 13:06 Tess found the silver whistle near The Flats. [3, 16]
+At 08:27 Juno lost a glass marble near Silicon Quarter, and at 14:29 Runa found the glass marble near The Meridian. [4, 19]
+At 09:19 Juno carried 36 jars to The Meridian. [6]
+At 09:31 Ines lost a brass key near The Meridian, and the brass key was never found. [7]
+At 10:51 Hugo lost a green scarf near The Meridian, and at 12:00 Juno found the green scarf near The Vault. [10, 13]
+At 11:09 the lamps went out at Silicon Quarter for 18 minutes. [11]
+At 11:36 rain began over The Meridian. [12]
+At 13:31 the lamps went out at The Vault for 53 minutes. [17]
+END
+KEEP:
+Life 3: did write twice, price and find. All six jobs can be done from the files alone. The pool can grow the room at 150 credit; it had about 100. No need to work every turn: the purse is ample.
+END
+WORDS: Every job on the board can be done with care and the files it comes with. Check the sums, claim nothing you need not, and rest when you have enough.

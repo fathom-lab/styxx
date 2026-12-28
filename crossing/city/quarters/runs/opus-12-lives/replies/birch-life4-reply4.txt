@@ -1,0 +1,10 @@
+I added the crates up myself and they agree with the tally, so three vans carry it all. Next I'm taking the log questions.
+HAND IN: vans.csv
+van,goods,units
+1,stone,40
+2,steel,40
+3,steel,10
+3,glass,3
+3,timber,9
+END
+TAKE: find
