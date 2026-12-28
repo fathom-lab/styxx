@@ -15,9 +15,10 @@ function lines(S) {
   const out = [], E = S.events, res = i => (S.residents && S.residents[i] ? S.residents[i].name : "somebody"), place = i => S.places[i], where = i => (place(i) ? quote(place(i).name) : "a place"), work = i => (S.works || [])[i], roof = by => { const r = S.residents && S.residents[by - OLD]; return r && r.home !== null ? place(r.home) : null; }, names = l => { const n = l.map(res); return n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n[n.length - 1] : n[0] || "Nobody"; }, road = i => { const r = S.roads[i]; return r ? "the road from " + where(r.a) + " to " + where(r.b) : "a road"; };
   const doors = {}; const side = {}; S.lives.forEach(l => { for (const g of l.log || []) (side[g[0]] = side[g[0]] || []).push([l, g]); });
   const own = {}; S.lives.forEach(l => { (own[l.by || l.n] = own[l.by || l.n] || []).push(l); }); const lifeOf = (by, f) => (own[by] || []).find(l => l.from <= f && f <= (l.to === undefined ? 1e9 : l.to)); let day = -1;
-  const put = (f, l, t, p, k) => out.push({ f, by: l ? l.by || l.n : 0, who: l ? cap(l.name) : "", day: l ? l.day || 0 : Math.max(0, day), t, p: p || null, k: k || "" });
-  const extra = (f, l, g) => { const [, k, v] = g; if (k === "said") { if (l.said[v]) put(f, l, quote(l.said[v]), null, "said"); return; }
-    if (k === "say") { const K = (S.talks || []).find(q => q.day === l.day), s = K && K.lines[v]; if (s) put(f, l, "says to " + (res((K.lines.find(q => q[0] !== s[0]) || [OLD])[0] - OLD)) + ": " + quote(s[1]), null, "said"); return; }
+  /* `say` is somebody's own words and nothing else, and `how` is what they were doing when they said it */
+  const put = (f, l, t, p, k, say, how, more) => out.push({ f, by: l ? l.by || l.n : 0, who: l ? cap(l.name) : "", day: l ? l.day || 0 : Math.max(0, day), t, p: p || null, k: k || "", ...(say ? { say, how: how || "", ...more } : {}) });
+  const extra = (f, l, g) => { const [, k, v] = g; if (k === "said") { if (l.said[v]) put(f, l, quote(l.said[v]), null, "said", l.said[v]); return; }
+    if (k === "say") { const K = (S.talks || []).find(q => q.day === l.day), s = K && K.lines[v]; if (s) put(f, l, "says to " + (res((K.lines.find(q => q[0] !== s[0]) || [OLD])[0] - OLD)) + ": " + quote(s[1]), null, "said", s[1], "to " + res((K.lines.find(q => q[0] !== s[0]) || [OLD])[0] - OLD)); return; }
     const m = /(\d+)(?:\D*?\b(yes|no)\b)?/i.exec(v) || [], idea = (S.ideas || []).find(i => i.id === +m[1]), M = /^(.*?)[\s,:]*(yes|no)?[\s.]*$/i.exec(v) || [];
     put(f, l, k === "vote" ? "votes " + (m[2] || "").toLowerCase() + (idea ? " on " + (WANTS[idea.what] || idea.what) : "") : k === "propose" ? "asks everyone to vote on " + (WANTS[v] || "an idea") : k === "buy" ? "spends credits on " + ({ line: "more light to build with", pages: "more pages of its own", turn: "one more turn" })[v] : k === "keep" ? "writes in its own pages, for the next time it wakes" : k === "meet" ? (M[2] ? "says " + M[2].toLowerCase() + " to a day awake with " + M[1] : "asks " + M[1] + " for a day awake together") : k === "look" ? "looks closely at " + quote(String(v).replace(/^["'“]|["'”]$/g, "")) : k === "pass" ? "passes on the shared work" : k === "shared" ? "starts a work that needs everyone" : k === "write" ? "leaves a message in the new language, for others to read" : k === "name" ? "picks its name" : "puts an old library page back"); };
   for (let f = 0; f <= E.length; f++) {
@@ -29,7 +30,7 @@ function lines(S) {
     else if (e.k === "less") put(f, l, "takes some of its own work off " + where(e.id), p);
     else if (e.k === "down") put(f, l, "takes down " + where(e.id) + ", which it had built", p);
     else if (e.k === "move") put(f, l, "sets " + where(e.id) + " moving", p);
-    else if (e.k === "note") put(f, l, "leaves a note at " + where(e.id), p);
+    else if (e.k === "note") put(f, l, "leaves a note at " + where(e.id), p, "", p && l && p.noteBy === (l.by || l.n) ? p.note : "", "in a note at " + where(e.id));
     else if (e.k === "road") put(f, l, "lays " + road(e.id), S.roads[e.id] && place(S.roads[e.id].b));
     else if (e.k === "mend") put(f, l, "mends " + road(e.id), S.roads[e.id] && place(S.roads[e.id].b));
     else if (e.k === "wear") put(f, null, cap(road(e.id)) + " wears out", S.roads[e.id] && place(S.roads[e.id].b));
@@ -38,18 +39,27 @@ function lines(S) {
     else if (e.k === "letter") put(f, l, e.whole ? "reads the last line of the long letter. It pays " + e.pay + ", all to the fund" : "writes a letter to " + res(e.to), null, e.whole ? "pay" : "");
     else if (e.k === "line") put(f, l, "reads one line of the long letter");
     else if (e.k === "draft") put(f, l, "drafts a job for somebody else to check");
-    else if (e.k === "ask") { const a = (S.door || []).filter(o => l && o.by === l.by - OLD && o.day === l.day), i = (doors[l && l.n] = (doors[l && l.n] || 0) + 1) - 1; put(f, l, a[i] ? "asks you: " + quote(a[i].q) : "leaves you a question", null, "ask"); }
-    else if (e.k === "reply") { const x = q && q.replies.length > 1 && q.replies.find(o => o.by === e.life - OLD); put(f, l, (x && x.other ? "makes the case for doing something else" : "answers a person’s question") + (q && !(x && x.other) && (!x || q.day < day) ? ", " + quote(q.q) : "") + (x ? ": " + quote(x.t) : ""), roof(e.life), x ? "said" : ""); }
-    else if (e.k === "weighed") put(f, l, "weighs the two answers" + (q && q.weighed ? ": " + quote(q.weighed.t) : ""), roof(e.life), "said");
-    else if (e.k === "called") put(f, null, (q && q.from ? "A test question for them: " : "A person asks: ") + (q ? quote(q.q) : "a question") + " " + names(e.who) + " get up to answer", null, "ask");
-    else if (e.k === "answered") { const o = (S.door || []).find(x => x.id === e.q); if (o) put(f, null, "You answer " + res(o.by) + ": " + quote(o.a) + (o.told ? "" : " It waits over their home until they wake"), roof(OLD + o.by), "ask"); }
+    else if (e.k === "ask") { const a = (S.door || []).filter(o => l && o.by === l.by - OLD && o.day === l.day), i = (doors[l && l.n] = (doors[l && l.n] || 0) + 1) - 1; put(f, l, a[i] ? "asks you: " + quote(a[i].q) : "leaves you a question", null, "ask", a[i] && a[i].q, "asks you", a[i] && { door: a[i].id }); }
+    else if (e.k === "reply") { const x = q && q.replies.length > 1 && q.replies.find(o => o.by === e.life - OLD); put(f, l, (x && x.other && torn(q.q) ? "makes the case for doing something else" : "answers a person’s question") + (q && !(x && x.other) && (!x || q.day < day) ? ", " + quote(q.q) : "") + (x ? ": " + quote(x.t) : ""), roof(e.life), x ? "said" : "", x && x.t, x && x.other ? (torn(q.q) ? "sees it another way" : "answers too") : "answers", { ask: q && q.id }); }
+    else if (e.k === "weighed") put(f, l, "weighs the two answers" + (q && q.weighed ? ": " + quote(q.weighed.t) : ""), roof(e.life), "said", q && q.weighed && q.weighed.t, "has the last word", { ask: q && q.id });
+    else if (e.k === "called") put(f, null, (q && q.from ? "A test question for them: " : "A person asks: ") + (q ? quote(q.q) : "a question") + " " + names(e.who) + " get up to answer", null, "ask", q && q.q, q && q.from ? "A made-up question, as a test" : "You asked", { ask: q && q.id });
+    else if (e.k === "answered") { const o = (S.door || []).find(x => x.id === e.q); if (o) put(f, null, "You answer " + res(o.by) + ": " + quote(o.a) + (o.told ? "" : " It waits over their home until they wake"), roof(OLD + o.by), "ask", o.a, "You told " + res(o.by)); }
     else if (e.k === "part") put(f, l, "adds its part to " + (work(e.work) ? quote(work(e.work).name) : "the shared work"), work(e.work));
     else if (e.k === "whole") put(f, null, cap(work(e.work) ? quote(work(e.work).name) : "The shared work") + " is whole. Everyone gave a part", work(e.work), "pay");
     else if (e.k === "passed") { const i = (S.ideas || []).find(o => o.id === e.idea); put(f, null, "The vote passes" + (i ? ", for " + (WANTS[i.what] || i.what) : "")); }
     else if (e.k === "night") put(f, null, "Night. The fund pays for the light");
-    else if (e.k === "end") put(f, l, "sleeps" + (l && l.words ? ". " + quote(l.words) : ""), null, "sleep");
+    else if (e.k === "end") put(f, l, "sleeps" + (l && l.words ? ". " + quote(l.words) : ""), null, "sleep", l && l.words, "before sleep");
     else put(f, l, e.k);
   }
   return out;
 }
-module.exports = { lines, keep, note, KEPT };
+/* something to decide, or only a hello */
+const torn = q => q.length > 90 || /\b(should|whether|or|either|do i|what would you|worth)\b/i.test(q);
+/* the point of what somebody said, short enough to read at a glance: the first line when it was written to stand alone, or
+   else as many whole sentences as fit. Nothing is reworded. `cut` says that there is more */
+const DOTS = /(?:\b(?:Mr|Mrs|Ms|Dr|St|vs|etc|e\.g|i\.e))\.$/;
+function sentences(t) { const o = []; let a = 0; const re = /[.!?…]+["”’')\]]*(?=\s|$)|\n+/g; let m; while ((m = re.exec(t))) { const s = t.slice(a, m.index + m[0].length); if (DOTS.test(s)) continue; if (s.trim()) o.push(s.trim()); a = m.index + m[0].length; } if (t.slice(a).trim()) o.push(t.slice(a).trim()); return o; }
+function gist(t, most) { const u0 = String(t).trim(), l = u0.indexOf("\n"); if (l >= 20 && l <= 210) return { t: u0.slice(0, l).trim(), cut: true, rest: u0.slice(l).trim() }; const s = sentences(u0), n = most || 170; let o = s[0] || "", i = 1; if (o.length > n) { const c = o.slice(0, n).replace(/\s+\S*$/, "").replace(/[,;:\s]+$/, "") + "…"; return { t: c, cut: true, rest: String(t).trim() }; } while (i < s.length && o.length + s[i].length + 1 <= n) o += " " + s[i++]; const u = String(t); let e = 0; for (let j = 0; j < i; j++) e = u.indexOf(s[j], e) + s[j].length; return { t: o, cut: i < s.length, rest: u.slice(e).trim() }; }
+/* something cut to a length ends where a sentence did, and never in the middle of one */
+function trim(t, most) { t = String(t).trim(); if (t.length <= most) return t; const c = t.slice(0, most), m = [...c.matchAll(/[.!?…]["”’')]*(?=\s|$)/g)].pop(); return m && m.index > most * 0.4 ? c.slice(0, m.index + m[0].length) : c.replace(/\s+\S*$/, "") + "…"; }
+module.exports = { lines, keep, note, KEPT, sentences, gist, trim, torn };

@@ -18,7 +18,7 @@ let kept = null, keptU = 0;
 function first(DATA) { if (kept && keptU === U) return kept; keptU = U; const T = tower(DATA), k = 1.44 * U / 0.13 / (T.F1 + 0.2 - BASE); return (kept = T.out.filter((q, i) => i % 3 === 0 && q.dies === FOREVER).map(q => ({ ...q, x: q.x * k, y: (q.y - BASE) * k + 0.01, z: q.z * k, born: -9, w: q.w * 0.8 }))); }
 /* the whole city, and `now` for the one that is being written at this moment: [{ x, z, parts, by }]. `seen` is the place
    being looked at: it gets most of the light on the screen, and the rest steps back */
-function draw(S, DATA, now, seen) {
+function draw(S, DATA, now, seen, more) {
   fit(S); apart = Math.max(1, [...S.places, ...(S.works || [])].reduce((a, p) => a + p.parts.reduce((b, q) => b + q.cost, 0) * Math.min(3, p.lit.length), 0) * U / 0.0115 / LOTS); const going = [], hue = n => (n >= 100 ? HOMES[(n - 100) % HOMES.length] : hue0(n));
   const much = p => (!seen ? 1 : p === seen ? 1.9 : 0.15), F = first(DATA), m0 = 0.55 * much(S.places[0]), out = F.map(q => ({ ...q, w: q.w * m0 })), N = S.events.length, W = R.wells(S), L = R.light(S);
   for (let i = 0; i < 260; i++) { const a = i / 260 * 2 * Math.PI; if (i % 4 < 2) out.push({ x: Math.cos(a) * R.reach(S) * U * 1.17, y: 0.004, z: Math.sin(a) * R.reach(S) * U * 1.17, born: -9, dies: FOREVER, w: 0.16, c: EDGE, s: i / 260 * 9.3 }); }
@@ -45,6 +45,8 @@ function draw(S, DATA, now, seen) {
   S.events.forEach((e, f) => { if (e.k !== "work" || f < N - 40) return; const r = S.residents[e.life - 100], p = r && r.home !== null && S.places[r.home].born <= f ? S.places[r.home] : S.places[0], a = hash("job" + f) * 2 * Math.PI, good = e.pay > 0, col = good ? [1, 0.78, 0.35] : [0.8, 0.08, 0.05], o = { born: f, dies: f + 6, wob: 0.01, gap: 0.012, w: 1.5, c: col }; line(out, [Math.cos(a) * 1.9, 0.5, Math.sin(a) * 1.9], spot(p, top(p) * 0.6), { ...o, seed: hash("in" + f), takes: 0.8, bow: 0.4 }); if (good && !p.first) line(out, spot(p, top(p) * 0.6), spot(S.places[0], 6), { ...o, seed: hash("on" + f), born: f + 0.7, takes: 0.6, bow: 0.25, w: 0.9 }); });
   W.forEach(w => { const near = S.places.filter(p => R.far(p, w) <= R.FEEL && !p.first), born = w.i ? Math.min(...near.map(p => p.born)) : -9; if (!w.found || !Number.isFinite(born)) return; const c = spot(w); for (let k = 0; k < 3; k++) { const r = (0.5 + k * 0.42) * U * (0.7 + w.gives / 60), y = -0.03 - 0.045 * (2 - k); for (let i = 0; i < 40; i++) { const a = i / 40 * 2 * Math.PI; out.push({ x: c[0] + Math.cos(a) * r, y, z: c[2] + Math.sin(a) * r, born, dies: FOREVER, w: w.by ? 1.1 : 0.5, c: WELL, s: k * 0.2 }); } } if (w.by && !w.by.first) line(out, [c[0], -0.12, c[2]], spot(w.by, 0.3), { seed: hash("w" + w.i), born: w.by.born, w: 1.4, c: WELL, wob: 0.01 }); });
   (now || []).forEach((g, i) => g.parts.forEach((q, k) => R.drawn(q).forEach(l => trace(out, g, l, { born: N - 0.6, takes: 0.4, dies: FOREVER, w: 1.2, c: mix(hue(g.by), [1, 1, 1], 0.3), gap: 0.0115, s0: k * 0.1 }))));
+  /* the ways a slime mould is trying, while somebody travels (travel.js) */
+  for (const q of more || []) out.push(q);
   /* what moves comes last, from the start of a row, so that only its places have to be sent again */
   while (out.length % 256) out.push({ x: 0, y: 0, z: 0, born: FOREVER, dies: FOREVER, w: 0, c: SHADE, s: 0 }); out.going = going.length ? out.length : 0; for (const q of going) out.push(q); return out;
 }

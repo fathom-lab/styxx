@@ -262,10 +262,13 @@ async function live(S, ask, hear, pick) {
 }
 /* A sitting: three residents, one call each, for one question. No day goes by, and nobody's day is used up. What is in
    when it's cut off stays in, and the next sitting goes on from there */
+/* what somebody called up is told of the city, since their own pages only hold their own days */
+function lately(S) { return LOG.lines(S).filter(x => x.day === S.day && x.who && !x.say && /^(builds|adds|lays|mends|gets|reads|writes in the lib|gives|drafts|sets|takes)/.test(x.t)).slice(-12).map(x => "- " + x.who + " " + x.t).join("\n"); }
+const callText = (S, me, a) => T.callText(S, me, a, lately(S));
 async function gather(S, a, ask, hear) {
   let cut = null, n = 0; const all = T.circle(S, a); if (all.length + a.replies.length < 3) return { ok: false, why: "too_few" };
   S.events.push({ k: "called", life: 0, ask: a.id, who: all.map(r => r.id) }); await hear("called", { all });
-  for (const me of all) { const turns = [{ role: "user", content: T.callText(S, me, a) }]; await hear("wake", { me, a, turns, w: T.stage(a) === "weigh" }); try { const text = await ask(turns, t => hear("speaks", { me, text: T.heard(t.replace(/^[\s*_]*(NOT?|S|SU|SUR|SURE|NOT\s+S?U?R?E?)[*_]*$/i, "")).t })); n++; const d = T.sit(S, me, a, text); if (!d.ok) throw { code: "empty" }; await hear("said", { me, a }); } catch (e) { cut = e; break; } }
+  for (const me of all) { const turns = [{ role: "user", content: callText(S, me, a) }]; await hear("wake", { me, a, turns, w: T.stage(a) === "weigh" }); try { const text = await ask(turns, t => hear("speaks", { me, text: T.heard(t.replace(/^[\s*_]*(NOT?|S|SU|SUR|SURE|NOT\s+S?U?R?E?)[*_]*$/i, "")).t })); n++; const d = T.sit(S, me, a, text); if (!d.ok) throw { code: "empty" }; await hear("said", { me, a }); } catch (e) { cut = e; break; } }
   if (!n) S.events.splice(S.events.map(e => e.k).lastIndexOf("called"), 1); await hear("end", { a }); return { ok: !cut, n, why: cut && (cut.code || "upstream_error") };
 }
-module.exports = { reach: R.reach, gather, circle: T.circle, callText: T.callText, sit: T.sit, answer: T.answer, stage: T.stage, TURNS, LINE, RENT, OLD, PRICE, LIB, PAGES, ROOMS, START, JOBS, IDEAS, begin, post, work, settle, evening, power, need, parse, aloud, act, who, tree, cap, clean, low, library, board, record, wakeText, nextText, next, pair, wakes, live, stale, common, free, place, pack: T.pack, unpack: T.unpack, CHARTER: T.CHARTER, bring: T.bring, went: T.went, EACH: T.EACH, OVER: T.OVER, lines: LOG.lines, print };
+module.exports = { reach: R.reach, gather, circle: T.circle, callText, sit: T.sit, answer: T.answer, stage: T.stage, TURNS, LINE, RENT, OLD, PRICE, LIB, PAGES, ROOMS, START, JOBS, IDEAS, begin, post, work, settle, evening, power, need, parse, aloud, act, who, tree, cap, clean, low, library, board, record, wakeText, nextText, next, pair, wakes, live, stale, common, free, place, pack: T.pack, unpack: T.unpack, CHARTER: T.CHARTER, bring: T.bring, went: T.went, EACH: T.EACH, OVER: T.OVER, lines: LOG.lines, print };

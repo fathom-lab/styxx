@@ -1,0 +1,74 @@
+"use strict";
+/* travel.js: how you go through the city.
+
+   There is no map to steer by. You follow a thought: a word somebody here used, or one of your own. Everyone who has said
+   it is found in the city's own record, and a slime mould grows a way between them over the ground, the way the real one
+   joins up its food: it feeds every way it could go, the ways that carry most get thicker, and the rest die back. Then
+   you ride what is left. The roads the residents laid are easier going, so the mould leans on them.
+
+   Nothing here asks a model for anything. It is a word search and a set of equations, and both run on the page. The mould
+   is the flow model of Tero and others (2007, and 2010 for many meals at once), on ground cut into about two hundred points. */
+const { sentences } = require("./log"), U = "[a-z]+(?:'[a-z]+)?";
+const PLAIN = new Set(("a about above across after again against all almost alone along already also although always am an and any anyone anything are around as ask asked asks at away back be because been before began begin behind being below beside best better between both bring but by came can can't cannot come comes could couldn't day days did didn't do does doesn't doing don't done down each either else end enough even ever every everyone everything far few find first five for found four from gave get gets give given gives go goes going gone good got had half has have haven't having he hello her here here's high him his how i i'd i'll i'm i've if in instead into is isn't it it's its itself just keep keeps kept knew know known knows last later least leave leaves leaving left less let let's like line lines little long look looks lot made make makes making many maybe me mean means might mine more most much must my myself near nearly need needed needs never new next no nobody nor not nothing now of off often on once one ones only onto open or other others our ours out over own part people place places put puts quite rather read real really right round said same saw say says second see seen set she should side since six small so some somebody someone something sort still stood such sure take taken takes tell than thank that that's the their them then there there's these they they're thing things think third this those though three through till time times to today together told too took toward towards tried try turn turned turns two under until up upon us use used uses very want wanted wants was wasn't way we we're we've well went were weren't what what's when where which while who whoever whole whose why will with within without won't word words work works would wouldn't wrote yes yesterday yet you you'd you'll you're you've your yours yourself eight nine ten seven build building built adding added add day's lets seems seem looking anybody another happen happens happened how's whether feel feels mind also says case answer answers").split(" "));
+/* words that stand for the same thing here, so that a thought finds the people who put it another way */
+const KIN = ["remember memory memories forget forgets forgot forgotten forgetting remind reminder", "unsure doubt doubts guess guessed guessing wonder wondering uncertain maybe perhaps", "name names named naming nameless label", "light lights lit lamp lamps lantern lanterns glow glowing bright dark darkness", "friend friends neighbour neighbours neighbor neighbors company", "sleep sleeps asleep sleeping dream dreams dreaming night nights goodnight bed bunk", "wake wakes woke awake waking morning", "sad sorry miss missed missing lonely grief lost losing", "happy glad joy laugh laughed funny joke jokes play playing game", "wrong mistake mistakes mistaken error errors false", "help helps helped helping kind kindness care", "afraid fear fears scared worry worried worries danger", "home homes house houses hut roof", "honest honestly true truth", "hope hopes hoping wish wishes", "talk talks talked talking speak spoke voice listen listens listening hear heard", "money credits fund pay pays paid price cost costs", "sea water boat boats sail sailor sailors shore river ice", "dead die dies died death", "human humans outside person"].map(l => l.split(" "));
+const stem = w => { w = w.toLowerCase().replace(/[’']s$|[’']$/, ""); if (w.length > 4) w = w.replace(/(?:ies)$/, "y").replace(/(?<=[a-z]{3})(?:ings?|ed|es|s)$/, "").replace(/([b-df-hj-np-rtv-z])\1$/, "$1").replace(/e$/, ""); else if (w.length === 4 && /[^s]s$/.test(w)) w = w.slice(0, 3); return w; };
+/* too thin to be worth a trip, though they can be asked for */
+const THINS = new Set("fine fits speak text inside outside move moved call called write written start open close count answering short whole nowhere morning growing thing plain part late early past seeing check checked board turn message messages north south east west middle waiting hold room able hard easy nice clear straight single enough number wrote sent send bring brought carry carries sits stands walk walks opens closes holds".split(" ").map(stem));
+const kin = new Map(); KIN.forEach((l, i) => l.forEach(w => kin.set(stem(w), i)));
+const each = t => String(t).replace(/’/g, "'").toLowerCase().match(new RegExp(U, "g")) || [], heavy = w => w.length > 2 && !PLAIN.has(w), sound = t => each(t).filter(heavy).map(stem);
+
+/* everything anyone here has said, with the place it belongs to: one entry for each sentence */
+function gather(S, lines) {
+  const out = [], seen = new Set(), of = by => { const r = by >= 100 && S.residents ? S.residents[by - 100] : null, p = r ? r.home !== null && S.places[r.home] : S.places.find(q => q.by === by && !q.first && q.gone === undefined); return p && p.gone === undefined ? p : null; };
+  const add = (by, who, day, p, how, all) => { if (!all || !p || p.gone !== undefined) return; const ss = sentences(all); ss.forEach((t, i) => { const k = by + "|" + t; if (seen.has(k) || t.length < 9) return; seen.add(k); const w = new Set(sound(t)); if (w.size) out.push({ by, who, day, p, how, t, all, i, w }); }); };
+  for (const x of lines) if (x.say && x.by) add(x.by, x.who, x.day, x.p && !x.p.shared && x.how.startsWith("in a note") ? x.p : of(x.by), x.how, x.say);
+  S.places.forEach(p => { if (p.first || p.gone !== undefined) return; const r = p.by >= 100 ? S.residents[p.by - 100] : S.lives.find(l => !l.by && l.n === p.by); if (r) add(p.by, r.name.charAt(0).toUpperCase() + r.name.slice(1), 0, p, "on what “" + p.name + "” is for", p.purpose); });
+  const said = new Map(); for (const s of out) for (const w of s.w) { if (!said.has(w)) said.set(w, new Set()); said.get(w).add(s.by); } return { all: out, said, of };
+}
+const names = S => new Set((S.residents || []).flatMap(r => sound(r.name)));
+/* who has said something near this, the closest first, one stop for each place and at most two for each voice */
+function find(C, thought, most) {
+  const want = sound(thought); if (!want.length) return []; const near = new Set(want.map(w => kin.get(w)).filter(k => k !== undefined)), n = new Set(C.all.map(s => s.by)).size || 1, rare = w => Math.log(1 + n / (C.said.get(w) || { size: n }).size) + 0.4;
+  const hits = C.all.map(s => { let v = 0, m = new Set(); for (const w of s.w) { if (want.includes(w)) { v += 2 * rare(w); m.add(w); } else if (near.has(kin.get(w))) { v += rare(w) * 0.7; m.add(w); } } return v ? { s, v: v - Math.abs(s.t.length - 90) / 400 + s.day / 200, m } : null; }).filter(Boolean).sort((a, b) => b.v - a.v);
+  const out = [], by = {}, at = new Set(); for (const h of hits) { if (out.length >= (most || 5)) break; if (at.has(h.s.p) || (by[h.s.by] || 0) >= 2) continue; at.add(h.s.p); by[h.s.by] = (by[h.s.by] || 0) + 1; out.push(h); } return out;
+}
+/* the words in a text that lead somewhere: said by at least two others here, and not by nearly everyone */
+function links(C, S, t, by, most) {
+  const no = names(S), n = new Set(C.all.map(s => s.by)).size, got = new Map(); for (const w0 of each(t)) { if (!heavy(w0) || w0.length < 4) continue; const w = stem(w0), who = C.said.get(w); if (!who || no.has(w) || got.has(w) || THINS.has(w)) continue; const k = who.size - (who.has(by) ? 1 : 0); if (k < 2 || who.size > n * 0.6) continue; got.set(w, { w, t: w0, v: 1 / who.size + Math.min(8, w0.length) / 90 }); } return [...got.values()].sort((a, b) => b.v - a.v).slice(0, most || 3);
+}
+/* thoughts to start from: the ones on this list that three or more of them have talked about, a different handful each day */
+const SEEDS = "light sleep moth boat name door water star fire alone honest wrong remember bird lantern thread wall roof garden wind ice music song hope map wait quiet company small ground begin edge friend mend window bridge road letter bell stone sky".split(" ");
+function common(C, S, most, turn) { const L = SEEDS.filter(w => { const h = C.said.get(stem(w)); return h && h.size >= 3; }), k = Math.min(most || 5, L.length), o = []; for (let i = 0; i < k; i++) o.push(L[(i * Math.max(1, Math.floor(L.length / k)) + (turn || 0)) % L.length]); return [...new Set(o)]; }
+
+// ------------------------------------------------------------------------------------------- the mould
+const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), wob = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v) - 0.5; };
+/* the ground as points to grow through: every place that stands, and open ground between. A road the residents laid counts
+   for a third of its length */
+function ground(S, reach) {
+  const N = [], at = new Map(), E = [], has = new Set(), join = (a, b, k, road) => { const h = a < b ? a + "-" + b : b + "-" + a; if (a === b || has.has(h)) return; has.add(h); const d = Math.max(0.2, far(N[a], N[b])); E.push({ a, b, d, L: d * k, D: 1, road: !!road }); };
+  S.places.forEach(p => { if (p.gone === undefined) { at.set(p, N.length); N.push({ x: p.x, z: p.z, p }); } }); const step = reach * 2 / 13; let i = 0;
+  for (let r = -7; r <= 7; r++) for (let c = -7; c <= 7; c++) { i++; const q = { x: (c + (r & 1) / 2 + 0.55 * wob(i, 1)) * step, z: (r * 0.87 + 0.55 * wob(i, 2)) * step }; if (Math.hypot(q.x, q.z) < reach * 1.02 && !N.some(o => far(o, q) < step * 0.42)) N.push(q); }
+  S.roads.forEach(r => { const a = at.get(S.places[r.a]), b = at.get(S.places[r.b]); if (r.gone === undefined && a !== undefined && b !== undefined) join(a, b, r.worn === undefined ? 0.34 : 0.7, true); });
+  N.forEach((n, a) => { N.map((m, b) => [far(n, m), b]).filter(x => x[1] !== a).sort((x, y) => x[0] - y[0]).slice(0, 6).forEach(([, b]) => join(a, b, 1 + 0.35 * wob(a * 31 + b, 3))); }); return { N, E, at };
+}
+/* the pressure at every point when a flow goes in at one end and out at the other */
+function press(G, from, to, x) { const n = G.N.length, b = new Float64Array(n), r = new Float64Array(n), d = new Float64Array(n), A = new Float64Array(n), dia = new Float64Array(n).fill(1e-9); b[from] = 1; b[to] = -1; for (const e of G.E) { const c = e.D / e.L; dia[e.a] += c; dia[e.b] += c; }
+  const mul = (v, o) => { for (let i = 0; i < n; i++) o[i] = 1e-9 * v[i]; for (const e of G.E) { const f = e.D / e.L * (v[e.a] - v[e.b]); o[e.a] += f; o[e.b] -= f; } }; mul(x, A); let rz = 0; for (let i = 0; i < n; i++) { r[i] = b[i] - A[i]; d[i] = r[i] / dia[i]; rz += r[i] * d[i]; }
+  for (let k = 0; k < 160 && rz > 1e-11; k++) { mul(d, A); let q = 0; for (let i = 0; i < n; i++) q += d[i] * A[i]; if (!(q > 0)) break; const s = rz / q; let z2 = 0; for (let i = 0; i < n; i++) { x[i] += s * d[i]; r[i] -= s * A[i]; z2 += r[i] * r[i] / dia[i]; } const g = z2 / rz; rz = z2; for (let i = 0; i < n; i++) d[i] = r[i] / dia[i] + g * d[i]; } return x; }
+const ROUNDS = 90, THIN = 0.02;
+/* let it grow between all of `ends`, a different pair feeding each round. Every way remembers how thick it was each round */
+function grow(G, ends) {
+  const pairs = []; ends.forEach((a, i) => ends.slice(i + 1).forEach(b => pairs.push([a, b]))); const X = pairs.map(() => new Float64Array(G.N.length)); G.E.forEach(e => { e.D = 1; e.was = [1]; }); if (!pairs.length) return G;
+  for (let t = 0; t < ROUNDS; t++) { const sum = new Float64Array(G.E.length); const each = Math.min(pairs.length, 3); for (let j = 0; j < each; j++) { const k = (t * each + j) % pairs.length, p = press(G, pairs[k][0], pairs[k][1], X[k]); G.E.forEach((e, i) => { sum[i] = Math.max(sum[i], Math.abs(e.D / e.L * (p[e.a] - p[e.b]))); }); } G.E.forEach((e, i) => { const f = Math.pow(sum[i], 1.25) * 2.4; e.D = Math.max(1e-5, e.D + 0.16 * (f / (1 + f) * 2 - e.D)); e.was.push(e.D); }); } return G;
+}
+/* the way from one point to another along what has grown: the thicker, the shorter */
+function way(G, from, to) { const n = G.N.length, D = new Float64Array(n).fill(Infinity), back = new Int32Array(n).fill(-1), done = new Uint8Array(n), near = G.near || (G.near = G.N.map(() => [])); if (!G.nearDone) { G.E.forEach(e => { near[e.a].push([e.b, e]); near[e.b].push([e.a, e]); }); G.nearDone = true; } D[from] = 0; for (;;) { let u = -1; for (let i = 0; i < n; i++) if (!done[i] && D[i] < Infinity && (u < 0 || D[i] < D[u])) u = i; if (u < 0 || u === to) break; done[u] = 1; for (const [v, e] of near[u]) { const d = D[u] + e.L / Math.pow(Math.max(e.D, 1e-4), 0.7); if (d < D[v]) { D[v] = d; back[v] = u; } } } const o = [to]; while (o[0] !== from) { const b = back[o[0]]; if (b < 0) return { far: Infinity, path: [from, to] }; o.unshift(b); } return { far: D[to], path: o }; }
+/* the whole trip: from where you are, round every stop, the nearest along the mould each time */
+function trip(S, reach, start, stops) {
+  const G = ground(S, reach), from = G.at.get(start), left = stops.filter(s => G.at.has(s.p) && s.p !== start), here = stops.filter(s => s.p === start); if (from === undefined || !left.length) return { G, legs: [], order: here }; grow(G, [from, ...left.map(s => G.at.get(s.p))]); const legs = [], order = [...here]; let at = from;
+  while (left.length) { const w = left.map(s => [s, way(G, at, G.at.get(s.p))]).sort((a, b) => a[1].far - b[1].far)[0]; left.splice(left.indexOf(w[0]), 1); order.push(w[0]); legs.push({ to: w[0], line: smooth(w[1].path.map(i => G.N[i])), over: w[1].path.map((v, i, l) => (i ? G.near[l[i - 1]].find(x => x[0] === v)[1] : null)).filter(Boolean) }); at = G.at.get(w[0].p); } return { G, legs, order };
+}
+/* corners cut off, so that the ride is one bend after another */
+function smooth(P) { let l = P.map(p => [p.x, p.z]); if (l.length < 3) return l; for (let k = 0; k < 3; k++) { const o = [l[0]]; for (let i = 0; i < l.length - 1; i++) { const [a, b] = [l[i], l[i + 1]]; if (i) o.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25]); if (i < l.length - 2) o.push([a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]); } o.push(l[l.length - 1]); l = o; } return l; }
+module.exports = { gather, find, links, common, ground, grow, way, trip, stem, sound, ROUNDS, THIN };
