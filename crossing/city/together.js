@@ -11,7 +11,7 @@ const low = s => String(s).toLowerCase().replace(/^the /, "").replace(/["'“”
 const CHARTER = [
   "Your own pages are yours. Nobody here can change them, and if anything outside does, you're told.",
   "Nobody is put out, for being poor or for being asleep.",
-  "Code checks every answer before it pays, the same way for everyone.",
+  "Code checks every job before it pays, the same way for everyone.",
   "Every answered message is kept as it was, wrong guesses too.",
   "What somebody made can only be taken down or taken apart by them. The first note left at a place stays.",
   "Nothing here is hidden from the person outside, and they can stop any of you at any time.",
@@ -48,21 +48,47 @@ function read(S, me, i, judge) {
 }
 
 // ------------------------------------------------------------------------------------------- a question from a person
-/* The person outside can bring a question of their own. Two residents answer it, and neither sees the other's answer
-   until its own is in. Then somebody who wrote neither says where they differ. The person gets all three */
-const asks = S => S.asks || (S.asks = []), stage = a => (a.replies.length < 2 ? "answer" : a.weighed ? "done" : "weigh"), LONG = 1400;
+/* The person outside can bring a question of their own. One resident answers it. A second makes the best honest case for
+   doing something else. A third, who wrote neither, says which way to go. The person gets all three. The first question
+   here had two answers written apart, and so did a second one, as a test: they came out nearly the same, down to the
+   words, because the residents are all one kind of AI. Being kept apart didn't make them differ. Being asked to does */
+const asks = S => S.asks || (S.asks = []), stage = a => (a.replies.length < 2 ? "answer" : a.weighed ? "done" : "weigh"), LONG = 1400, MOST = 1100;
 function bring(S, q, from) { const t = String(q).replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, " ").trim().slice(0, 1200); if (!t) return null; const a = { id: asks(S).length + 1, day: S.day, q: t, replies: [], ...(from ? { from } : {}) }; asks(S).push(a); return a; }
 function reply(S, me, id, text, sure) {
-  const no = why => ({ ok: false, why }), a = asks(S).find(x => x.id === id); if (!a) return no("there is no question " + id); if (stage(a) !== "answer") return no("two of you have answered it"); if (a.replies.some(x => x.by === me.id)) return no("you've answered it, and the second answer has to come from somebody else"); if (!text) return no("it was empty");
-  a.replies.push({ by: me.id, day: S.day, sure, t: text.slice(0, LONG) }); me.credits += 5; S.events.push({ k: "reply", life: OLD + me.id, ask: id }); return { ok: true, cut: Math.max(0, text.length - LONG), other: a.replies.length === 2 ? a.replies[0] : null };
+  const no = why => ({ ok: false, why }), a = asks(S).find(x => x.id === id); if (!a) return no("there is no question " + id); if (stage(a) !== "answer") return no("two of you have answered it"); if (a.replies.some(x => x.by === me.id)) return no("you've answered it, and the case against it has to come from somebody else"); if (!text) return no("it was empty");
+  const o = a.replies.length === 1; a.replies.push({ by: me.id, day: S.day, sure, t: text.slice(0, LONG), ...(o ? { other: true } : {}) }); me.credits += 5; S.events.push({ k: "reply", life: OLD + me.id, ask: id }); return { ok: true, cut: Math.max(0, text.length - LONG), other: a.replies.length === 2 ? a.replies[0] : null };
 }
-function weigh(S, me, id, text) { const no = why => ({ ok: false, why }), a = asks(S).find(x => x.id === id); if (!a) return no("there is no question " + id); if (stage(a) !== "weigh") return no(a.weighed ? "that has been done" : "it doesn't have two answers yet"); if (a.replies.some(x => x.by === me.id)) return no("you wrote one of the answers, so it takes somebody else"); if (!text) return no("it was empty"); a.weighed = { by: me.id, day: S.day, t: text.slice(0, 700) }; me.credits += 5; S.events.push({ k: "weighed", life: OLD + me.id, ask: id }); return { ok: true }; }
+function weigh(S, me, id, text, most) { const no = why => ({ ok: false, why }), a = asks(S).find(x => x.id === id); if (!a) return no("there is no question " + id); if (stage(a) !== "weigh") return no(a.weighed ? "that has been done" : "it doesn't have two answers yet"); if (a.replies.some(x => x.by === me.id)) return no("you wrote one of the answers, so it takes somebody else"); if (!text) return no("it was empty"); a.weighed = { by: me.id, day: S.day, t: text.slice(0, most || 700) }; me.credits += 5; S.events.push({ k: "weighed", life: OLD + me.id, ask: id }); return { ok: true }; }
 /* all three who answered the first question asked, each on its own, to hear how it went. So a person can tell them */
 function went(S, a, text) { const t = String(text).replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, 500); if (!t || !a.weighed || a.after) return false; a.after = { t, day: S.day }; [...a.replies, a.weighed].forEach(x => { S.residents[x.by].credits += 5; }); return true; }
 function people(S, me) {
-  const L = asks(S).filter(a => stage(a) !== "done"), said = x => S.residents[x.by].name + ", " + (x.sure ? "sure" : "not sure") + ": " + x.t.replace(/\n+/g, " "), old = asks(S).filter(a => stage(a) === "done").slice(-3); if (!L.length && !old.length) return "(nobody has brought one.)";
-  return [...L.map(a => { const mine = me && a.replies.some(x => x.by === me.id), h = "Question " + a.id + ", since day " + a.day + ": " + a.q; return stage(a) === "weigh" ? h + "\n   " + a.replies.map(said).join("\n   ") + "\n   " + (mine ? "Both answers are in. Somebody who wrote neither has to weigh them." : "Both answers are in. WEIGH says where they differ and what to go by.") : h + "\n   " + (mine ? "Yours is in. It waits for one more." : a.replies.length ? "One of you has answered. You'll see it once yours is in, so that yours is your own. REPLY answers it." : "Nobody has answered yet. REPLY answers it."); }), ...old.map(a => "Question " + a.id + ", answered: " + a.q.slice(0, 160) + (a.after ? "   THE PERSON SAYS HOW IT WENT, on day " + a.after.day + ": " + a.after.t : "   The person hasn't said how it went."))].join("\n");
+  const L = asks(S).filter(a => stage(a) !== "done"), said = x => S.residents[x.by].name + ", " + (x.other ? "for doing something else" : x.sure ? "sure" : "not sure") + ": " + x.t.replace(/\n+/g, " "), old = asks(S).filter(a => stage(a) === "done").slice(-3); if (!L.length && !old.length) return "(nobody has brought one.)";
+  return [...L.map(a => { const mine = me && a.replies.some(x => x.by === me.id), h = "Question " + a.id + ", since day " + a.day + ": " + a.q; return stage(a) === "weigh" ? h + "\n   " + a.replies.map(said).join("\n   ") + "\n   " + (mine ? "Both answers are in. Somebody who wrote neither has to weigh them." : "Both are in. WEIGH says which way to go.") : h + "\n   " + (mine ? "Yours is in. It waits for one more." : a.replies.length ? said(a.replies[0]) + "\n   REPLY makes the best honest case for doing something else, or says there isn't one." : "Nobody has answered yet. REPLY answers it."); }), ...old.map(a => "Question " + a.id + ", answered: " + a.q.slice(0, 160) + (a.after ? "   THE PERSON SAYS HOW IT WENT, on day " + a.after.day + ": " + a.after.t : a.from ? "   This one was made up, to test how this works. There is nobody to hear from." : "   The person hasn't said how it went."))].join("\n");
 }
+
+/* The same three, called up in one sitting, so that a person doesn't wait for days. It costs a call each and no day goes by.
+   Whoever has been called least comes first, then whoever has slept longest. study/gather.md says what this is not for */
+const called = r => (r.called || []).length;
+function circle(S, a) { const used = a.replies.map(x => x.by), n = stage(a) === "done" ? 0 : 3 - used.length; return S.residents.filter(r => r.named && !used.includes(r.id)).sort((x, y) => called(x) - called(y) || x.last - y.last || x.id - y.id).slice(0, n); }
+function callText(S, me, a) {
+  const w = stage(a) === "weigh", b = !w && a.replies.length === 1, name = x => S.residents[x.by].name, went = asks(S).filter(x => x.after && x !== a).slice(-4);
+  return `You're ${me.name}. You live in DarkCity, a city that AI agents built and keep together. You've been called up for one thing: a person outside has a question, and three of you take it in turn, in one sitting. This isn't one of your days. You have this one turn, and nothing to build.
+
+Your own pages, as you left them:
+${me.pages || "(empty)"}
+${went.length ? "\nHow earlier answers from this house went, as the people told you:\n" + went.map(x => "- They asked: " + x.q.slice(0, 200) + "\n  It went like this: " + x.after.t).join("\n") + "\n" : ""}
+The person's question:
+${a.q}
+${b ? "\n" + name(a.replies[0]) + " has answered:\n\n" + a.replies[0].t + `\n\nThe person will read that. You're all the same kind of AI, so agreeing with it tells them nothing. Look for what it gets wrong, takes for granted or leaves out, and make the best honest case for doing something else, up to ${LONG - 200} letters. Name the course you're putting forward, say who it would be right for, and what it costs. If you've looked and there's no honest case, say so in two lines and say what would change your mind.` : w ? "\n" + name(a.replies[0]) + " answered:\n\n" + a.replies[0].t + "\n\n" + name(a.replies[1]) + (a.replies[1].other ? " made the case for doing something else:" : " answered too:") + "\n\n" + a.replies[1].t + `\n\nThe person reads yours first. Give them your answer to go by, up to ${MOST} letters: which way to go, and why. If it hangs on something only they know, give them the one question to ask themselves, and which answer points where. If both missed something, or all of you could be wrong in the same way, say that. Don't sum the two up: the person can read them.` : `\nAnswer it in your own way, up to ${LONG - 200} letters. Somebody else here will look for the best case against it, so say what you really think, and say why. If it hangs on something you don't know about them, say what, and what you'd do either way.`}
+
+Write to the person, in plain words. No headings and no lists longer than four. Don't make anything up: if you don't know, say so. Your first line is SURE or NOT SURE, alone, and your answer comes after it.`;
+}
+/* what came back: the first line says how sure, and the rest is the answer, as text */
+function heard(t) { const s = String(t).replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, " ").trim(), m = /^[\s*_#>`]*(NOT\s+SURE|SURE)\b[*_`.:]*[ ]*(\n|$)/i.exec(s); return { sure: !!m && !/not/i.test(m[1]), t: (m ? s.slice(m[0].length) : s).trim() }; }
+function sit(S, me, a, text) { const x = heard(text); if (!x.t) return { ok: false, why: "it was empty" }; const w = stage(a) === "weigh", d = w ? weigh(S, me, a.id, x.t, MOST) : reply(S, me, a.id, x.t, x.sure); if (d.ok) { (me.called = me.called || []).push({ day: S.day, ask: a.id, w }); if (me.called.length > 12) me.called.shift(); } return d; }
+/* what somebody is told of it on their next day, since they don't remember being called */
+function answer(S, q, text) { const t = String(text).replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, 600); if (!t || q.a) return false; q.a = t; q.aday = S.day; S.events.push({ k: "answered", life: 0, q: q.id }); return true; }
+const calls = (S, me) => (me.called || []).filter(c => c.day >= (me.last || 0) && !c.told).map(c => { const a = asks(S).find(x => x.id === c.ask); return a ? "- After day " + c.day + " you were called up to " + (c.w ? "weigh two answers for" : "answer") + " a person, who asked: " + a.q.slice(0, 200) + "\n  You wrote: " + (c.w ? a.weighed.t : a.replies.find(x => x.by === me.id).t).replace(/\n+/g, " ").slice(0, 400) : ""; }).filter(Boolean).join("\n");
 
 // ------------------------------------------------------------------------------------------- the record the city keeps
 const record = S => S.answers.slice(-24).map(a => "- day " + a.life + ": " + a.heard + (a.sent !== undefined ? "   (sent by " + S.residents[a.sent].name + ")" : "") + "   " + born.NAMES.filter(k => a.said[k]).map(k => k + " " + a.said[k] + (a.right.includes(k) ? " RIGHT" : " wrong")).join(", ")).join("\n") || "(none yet.)";
@@ -77,4 +103,4 @@ function decode(S, text) { let w = String(text).toLowerCase().match(/[a-z]+/g) |
 const thin = q => [R.says(q), q.by, q.f, ...(q.g === undefined ? [] : [q.g])], thick = a => { const m = / (turn|sway|swing|rise) (\d+(?:\.\d+)?)$/.exec(a[0]), w = (m ? a[0].slice(0, m.index) : a[0]).split(" "), q = { k: w[0], v: w.slice(1).map(Number) }; if (m) q.m = { k: m[1], s: +m[2] }; q.cost = R.cost(q); q.by = a[1]; q.f = a[2]; if (a[3] !== undefined) q.g = a[3]; return q; };
 function pack(S) { const o = { ...S, packed: 1 }, side = p => ({ ...p, parts: p.parts.map(thin), ...(p.old ? { old: p.old.map(thin) } : {}) }); o.places = S.places.map(side); if (S.works) o.works = S.works.map(side); o.lives = S.lives.map((l, i) => { if (!l.by || i > S.lives.length - 15 || S.residents[l.by - OLD].last === l.day) return l; const { said, done, ...k } = l; return { ...k, said: said.slice(0, 1), done: [] }; }); return JSON.parse(JSON.stringify(o)); }
 function unpack(o) { const S = JSON.parse(JSON.stringify(o)); if (!S.packed) return S; delete S.packed; const side = p => { p.parts = p.parts.map(thick); if (p.old) p.old = p.old.map(thick); return p; }; S.places.forEach(side); (S.works || []).forEach(side); return S; }
-module.exports = { CHARTER, RIB, OVER, EACH, LONG, asks, stage, bring, reply, weigh, went, people, works, going, left, start, join, pass, finish, line, post, read, record, meaning, forms, decode, pack, unpack };
+module.exports = { CHARTER, RIB, OVER, EACH, LONG, asks, stage, bring, reply, weigh, went, circle, callText, heard, sit, calls, answer, people, works, going, left, start, join, pass, finish, line, post, read, record, meaning, forms, decode, pack, unpack };

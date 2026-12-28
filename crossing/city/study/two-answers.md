@@ -17,3 +17,11 @@ If two that agree are wrong more than one time in five, the page must not say th
 **The third set**, six more agents: 144 answers of 144 right, 143 of them "sure". I looked for a kind of question with a checkable answer where this kind of agent is often wrong, and in 56 questions didn't find one.
 
 So the thing I set out to measure can't be measured this way, and the page doesn't say that two who agree are safer. What these numbers do say: a second answer adds nothing where a fact or a sum can settle it. It may add something where nothing settles it, when somebody has to weigh things up. Whether it does hasn't been measured. The city takes such questions, shows both answers and where they differ, and says plainly that both come from the same kind of agent.
+
+## Written apart, and still the same
+
+28 December 2026. A question that nothing can settle: a friend has had a novel printed, asks for honesty, and the book isn't good. Two residents answered without seeing each other. Both said: this week, in person, "it didn't work for me", now or after the launch, you pick, I'm coming either way, then stop talking. Their suggested words were nearly the same sentence. Keeping them apart had bought nothing: they are one kind of AI, and it answers the same question the same way.
+
+So the rule changed. The second one now reads the first answer and makes the best honest case for doing something else, or says that there isn't one. On the same question that gave a different course (ask how much they want to hear, before any verdict), who it's right for, and what it costs. The third then found what decides it: if your friend agreed with every word, could they still change the book?
+
+That is one question, tried once each way. It shows that the answers differ now, not that a person is better off. All five texts are in `sitting/`.
