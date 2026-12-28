@@ -1,0 +1,52 @@
+# The city page in a real browser (measured 2026-12-27, between about 22:48Z and 22:58Z UTC)
+
+Page: `crossing/city/darkcity.html` at commit 51869572, served from 127.0.0.1 by python http.server.
+Machine: Windows 11 laptop, Intel Arc integrated graphics (xe-lpg) plus an RTX 4070 laptop GPU, 240 Hz panel
+(a blank page gets 238.8 animation frames a second), display scale 1.5.
+How frames were counted: requestAnimationFrame callbacks over 8 to 10 seconds, with the pane in view.
+
+## Chromium 156 (the Claude desktop app's browser pane), GPU = Intel Arc
+The page asks WebGPU for the high-performance adapter. Chrome on Windows ignores that (its console says so:
+crbug.com/369219127), so the page runs on the integrated chip, not on the RTX 4070.
+
+| engine | viewport (CSS px) | canvas (device px) | points tier | state | frames/s | median ms | p95 ms | worst ms |
+|---|---|---|---|---|---|---|---|---|
+| WebGPU (default) | 278 x 832 | 417 x 1248 | 600k | playing back | 79.9 | 12.5 | 16.8 | 50.2 |
+| WebGPU | 375 x 812 phone emulation | 563 x 1218 | 280k | playing back | 130.2 | 8.3 | 9.2 | 41.6 |
+| WebGPU | 375 x 812 phone emulation | 563 x 1218 | 280k | whole city | 136.7 | 8.3 | 8.5 | 20.9 |
+| WebGPU | 1280 x 800 | 1920 x 1200 | 600k | playing back | 68.0 | 12.6 | 20.8 | 29.2 |
+| WebGPU | 1280 x 800 | 1920 x 1200 | 600k | whole city | 64.2 | 16.6 | 20.9 | 29.2 |
+| WebGPU | 1280 x 800 | 1920 x 1200 | 600k | dragging the view | 65.2 | 16.6 | 20.8 | 29.2 |
+| WebGL2 (`?gl`) | 1280 x 800 | 1920 x 1200 | 600k | playing back | 153.5 | 8.2 | 8.4 | 16.7 |
+| WebGL2 (`?gl`) | 1280 x 800 | 1920 x 1200 | 600k | whole city | 151.5 | 8.3 | 8.4 | 16.7 |
+| WebGL2 (`?gl`) | 375 x 812 phone emulation | 563 x 1218 | 280k | playing back | 220.2 | 4.2 | 8.3 | 12.5 |
+| WebGL2 (`?gl`) | 375 x 812 phone emulation | 563 x 1218 | 280k | after a tap on Whole city | 191.4 | 4.2 | 8.4 | 37.7 |
+
+So on this machine the fallback engine is more than twice as fast as the default one.
+
+## At phone size (375 x 812, touch emulation, Chromium)
+- Nothing overflows sideways; no heading, word or control is outside the screen.
+- No place name is cut off, none overlap, none cover the words or the controls.
+- Every button is at least 44 px; the Builders sheet opens, scrolls (7,289 px), lists the 9 lives and the full
+  starting words (33,599 letters); Close works.
+- Dragging turns the view and the wheel zooms (synthetic pointer events; a finger pinch was not tried).
+- Fonts come from fonts.googleapis.com: one outside request. Without it the page falls back to system fonts.
+- Console: only the adapter warning above. No errors.
+- Turned sideways (812 x 375): nothing is cut, but the words and controls take 187 of 375 px and the city is left
+  about 136 px of height between the title and the words.
+
+## WebKit 26.4 (Safari's engine, Playwright build for Windows, iPhone 14 emulation 390 x 664, scale 3)
+- No WebGPU in this build, so the page takes the WebGL2 path. It draws: 21 to 22 percent of the canvas pixels are
+  lit when read back, no GL error, no console error, no layout cut, Builders opens.
+- 18.5 frames a second playing back and 20.0 in the whole-city view; every frame took over 33 ms. The page lowered
+  its own drawing size while watched (433 x 737, then 372 x 634) and still stayed near 20.
+- This is WebKit on Windows, not Safari on an iPhone: its graphics path is not Apple's, so the number says the page
+  is heavy for this build, not what a phone will do.
+- A Playwright screenshot of the page in WebKit shows a black canvas; reading the canvas pixels shows that is the
+  screenshot, not the page.
+
+## Not tested
+- Any real phone (its GPU, heat, Safari itself, finger gestures).
+- The button that wakes the next agent: it stays hidden unless the page's host lets it ask Claude.
+- Firefox; the reduced-motion setting; a slow network; the other two pages (`page/crossing.html`, `life/page/*`).
+- Playwright's Chromium would not start on this box ("spawn UNKNOWN"), so the Pixel 7 emulation was not run.
