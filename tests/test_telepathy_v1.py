@@ -49,6 +49,7 @@ PREREG_SURE = TV1 / "PREREG_telepathy_v1_sure_2026_12_28.md"
 PREREG_ASK = TV1 / "PREREG_telepathy_v1_ask_2026_12_28.md"
 PREREG_WHAT = TV1 / "PREREG_telepathy_v1_what_2026_12_28.md"
 PREREG_ROOM = TV1 / "PREREG_telepathy_v1_room_2026_12_28.md"
+PREREG_TELEPHONE = TV1 / "PREREG_telepathy_v1_telephone_2026_12_28.md"
 
 
 def _load(name: str, path: Path):
@@ -3214,3 +3215,113 @@ def test_room_write_up_says_what_was_mended_how_many_it_takes_and_what_is_not_fo
     assert all("| " + " | ".join(x) + " |" in text for x in c["misunderstood"]) and len(c["misunderstood"]) == 28
     assert c["heard_as_the_same_wrong_verb"]["every_time"] == 26 and k["tables_not_one_to_one"] == 0
     assert "What is misunderstood the same way on both sides is not found" in text and "was too simple" in text and "Outside reruns: 0" in text
+
+
+# ---- telephone: a message goes round a circle -------------------------------------------------------------------------
+
+def test_telephone_plan_locks_every_file_the_game_needs_as_it_is():
+    import run_telephone as rp
+    got = _locked(PREREG_TELEPHONE)
+    assert set(got) == {*rp.LOCKED, "telephone_listeners.npz"} and len(got) > 45
+    for f, h in got.items():
+        assert hashlib.sha256((TV1 / f).read_bytes()).hexdigest() == h, f
+    old = json.loads((TV1 / "practice_telephone.json").read_text(encoding="utf-8"))
+    assert old["group"] == "set_aside" and "not a receipt" in old["note"] and "prereg" not in old
+    assert all(got[f] == h for f, h in old["locked_sha256"].items()) and old["locked_sha256"] == rp._locked()
+
+
+def test_telephone_nobody_sits_by_its_own_family_or_hears_the_same_neighbour_twice():
+    import telepathy_telephone as tl
+    fam = dict(zip("abcdef", "XXYZVW"))
+    got = tl.circles(sorted(fam), fam, np.random.default_rng(0), 2)
+    next_to = [(x, y) for o in got for x, y in zip(o, o[1:] + o[:1])]
+    assert len(set(next_to)) == 12 and all(fam[x] != fam[y] for x, y in next_to) and all(sorted(o) == sorted(fam) for o in got)
+
+
+def test_telephone_games_are_new_events_from_every_seat_and_the_listeners_are_there():
+    import run_telephone as rp
+    names = [f[0] for f in rp.xs.FRESH]
+    G, (nouns, taken) = rp.games(names), rp.known()
+    assert len(G) == 48 and sum(len(g["events"]) for g in G) == 768 and G[0]["order"] == rp.games(names[::-1])[0]["order"]
+    old = {tuple(sorted(p)) for p in taken}
+    assert not [e for g in G for e in g["events"].tolist() if tuple(sorted(e[:2])) in old or e[0] == e[1]]
+    assert all(np.isin(g["events"][:, :2], nouns).all() for g in G if g["kind"] == "known") and len(nouns) == 96
+    assert all(sorted(g["events"][:, 2]) == list(range(16)) for g in G)
+    with np.load(rp.LISTENERS) as z:
+        about = json.loads(str(z["about"]))
+        for g in G:
+            for x, y in zip(g["order"], g["order"][1:] + g["order"][:1]):
+                assert z[f"{g['deal']}|{x}|{y}|first"].shape == (576, 192) and sorted(z[f"{g['deal']}|{x}|{y}|verbs"]) == list(range(16))
+    assert about["sure_sha256"] == hashlib.sha256((TV1 / "receipt_sure.json").read_bytes()).hexdigest()
+    assert about["room_said_sha256"] == hashlib.sha256((TV1 / "receipt_room_said.npz").read_bytes()).hexdigest()
+
+
+class _Toy:
+    """A listener that hears right, but that one takes verb 3 for 4 and 4 for 3."""
+
+    def __init__(self, swap):
+        self.swap = swap
+
+    def hear(self, X, said, lines):
+        t = np.asarray(X, dtype=int).copy()
+        assert (t[:, :2] == said).all()
+        if self.swap:
+            t[:, 2] = np.array([0, 1, 2, 4, 3, *range(5, 16)])[t[:, 2]]
+        return t, t, np.ones((len(t), 2), dtype=bool)
+
+
+def _toy_game(monkeypatch, swaps, say=None):
+    import run_telephone as rp
+    names = sorted(f[0] for f in rp.xs.FRESH)
+    monkeypatch.setattr(rp, "listener", lambda z, k, a, b: _Toy(b in swaps))
+    G, log, spoken = rp.play(names, say or (lambda m, want, hop: {t: np.array(t) for t in want}), None)
+    return rp, G, log, spoken
+
+
+def test_telephone_what_is_understood_comes_home_and_nothing_else_does(monkeypatch):
+    rp, G, log, spoken = _toy_game(monkeypatch, ())
+    for w in rp.WAYS:
+        x = rp.tally(G, log[w])
+        assert x["known"]["home"] == x["any"]["home"] == x["known"]["proof"] == 1.0 and x["wear"] == 0.0
+        assert (log[w]["said"][:, 1:, :, :3] == log[w]["end"][:, :-1, :, :3]).all()
+        assert 0.4 < log[w]["said"][:, 1:, :, 3].mean() < 0.6     # each says it in a voice of its own
+    rp, G, log, _ = _toy_game(monkeypatch, ("bloom-560m",))
+    x = rp.tally(G, log["asks"])["known"]
+    assert x["home"] == 0.875 and x["went_wrong_in"] == {"who": 0, "whom": 0, "verb": 48} and x["proof"] == 1.0
+
+
+def test_telephone_one_that_comes_home_by_two_mistakes_is_no_proof(monkeypatch):
+    rp, G, log, _ = _toy_game(monkeypatch, ("bloom-560m", "gemma-3-1b"))
+    x = rp.tally(G, log["careful"])["known"]
+    assert x["home"] == 1.0 and x["proof"] == 0.875 and x["right_so_far"][-1] == 0.875
+
+
+def test_telephone_a_message_nobody_has_states_for_is_lost(monkeypatch):
+    def say(m, want, hop):
+        return {t: np.array(t) for t in want if t[2] != 7}
+    rp, G, log, _ = _toy_game(monkeypatch, (), say)
+    x = rp.tally(G, log["asks"])["known"]
+    assert x["home"] == 0.9375 and (log["asks"]["end"][:, -1] == -1).any()
+
+
+def test_telephone_laptop_keeps_what_it_read_and_goes_on(monkeypatch, tmp_path):
+    import run_telephone as rp
+    r = np.random.default_rng(0)
+    old, opened = r.normal(size=(24, 8)), []
+    test = np.column_stack([np.arange(24), np.arange(24) + 30, np.arange(24) % 16, np.arange(24) % 2])
+    monkeypatch.setattr(rp, "_W", {"test": test, "state": {"m": {"new": old}}})
+    words = rp.texts()
+    at = {x: i for i, t in enumerate(test.tolist()) for x in rp.ss.texts(words[t[0]], rp.ss.VERBS[t[2]], words[t[1]], t[3])}
+
+    def opener(repo, rev):
+        opened.append(repo)
+        return (lambda x: x), (lambda x: old[at[x]][None] if x in at else np.full((1, 8), len(x) + 1.0)), {"layer": 5}, lambda: None
+    todo = [("m", "repo", "rev", 5)]
+    a, b = (100, 200, 3, 0), (300, 400, 5, 1)
+    got = rp.Laptop(tmp_path, opener, todo)("m", [a], 0)
+    assert np.allclose(got[a], 8 ** -0.5) and opened == ["repo"]
+    again = rp.Laptop(tmp_path, opener, todo)
+    assert np.allclose(again("m", [a], 0)[a], got[a]) and opened == ["repo"] and again.about["m"]["min_cos"] > 0.9999
+    assert set(again("m", [a, b], 0)) == {a, b} and opened == ["repo", "repo"]
+    with pytest.raises(ValueError, match="layer"):
+        rp.Laptop(tmp_path / "x", opener, [("m", "repo", "rev", 6)])("m", [a], 0)

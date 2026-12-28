@@ -136,6 +136,10 @@ dictionary found without labels.
 | `practice_room.json` | its rehearsal on the older six models. It gates nothing |
 | `receipt_room.json`, `receipt_room_said.npz`, `RESULT_telepathy_v1_room_2026_12_28.md` | its receipt, what every listener made of every round, and the write-up: **every gate holds**. On the claimed lists verbs heard right go from 0.900 to 0.992: of 28 that were misunderstood 0.938 are mended, and no list is worse. Whole events in the talks of `what` go from 0.822 to 0.905. With the answers dealt at random 0.062 of the verbs are right. Two in a room are not enough |
 | `checks_after_room.py`, `checks_after_room.json` | checks run after that receipt, not gated: everything counted again, the rounds worked out another way, and every verb that was taken for another one |
+| `PREREG_telepathy_v1_telephone_2026_12_28.md` | sealed plan, not run yet: six strangers in a circle, each of which understands the one before and says it again in a sentence that it has never read. Does what the first one meant come home? |
+| `telepathy_telephone.py`, `run_telephone.py` | the circle, what is said and what a listener makes of it; and the game, played on a machine that has the models, with its scorer (numpy only) |
+| `telephone_listeners.npz` | what each listener knows of its neighbour, as the sealed runs of `sure` and `room` had found it |
+| `practice_telephone.json` | its rehearsal on the older six models, from stored states. It gates nothing |
 | `checks_after_scenes.py`, `checks_after_scenes.json` | checks run after that receipt, not gated: separate code counts both halves again, and what was said in place of a missed noun |
 | `RERUN.md`, `rerun.py` | how to rerun these studies yourself: one command, no GPU, every number compared with its receipt. Outside reruns: 0 |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
