@@ -1931,7 +1931,7 @@ def test_sentence_plan_tests_models_no_study_here_has_read():
                                                                 "retry")}
     after |= {f"RESULT_telepathy_v1_{s}_2026_12_26.md" for s in ("strangers", "once")}
     after.add("RESULT_telepathy_v1_trust_2026_12_27.md")
-    after |= {f"RESULT_telepathy_v1_{s}_2026_12_28.md" for s in ("sure", "ask", "what")}
+    after |= {f"RESULT_telepathy_v1_{s}_2026_12_28.md" for s in ("sure", "ask", "what", "room")}
     for p in TV1.glob("RESULT_*.md"):
         if p.name not in after:
             text = p.read_text(encoding="utf-8")
@@ -2202,7 +2202,7 @@ def test_swap_runner_uses_the_two_studies_words_and_sentences_unchanged():
                                         ("scenes", PREREG_SCENES), ("unexplained", PREREG_UNEXPLAINED),
                                         ("retry", PREREG_RETRY), ("strangers", PREREG_STRANGERS),
                                         ("once", PREREG_ONCE), ("trust", PREREG_TRUST), ("sure", PREREG_SURE),
-                                        ("ask", PREREG_ASK), ("what", PREREG_WHAT)])
+                                        ("ask", PREREG_ASK), ("what", PREREG_WHAT), ("room", PREREG_ROOM)])
 def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(name, plan):
     from styxx.prereg_ci import rescore
     rec = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
@@ -2213,9 +2213,11 @@ def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(nam
         on = TV1 / "receipt_sure.json"
         assert rec["lists_from"]["sha256"] == hashlib.sha256(on.read_bytes()).hexdigest()
         assert json.loads(on.read_text(encoding="utf-8"))["result"]["control"]["ok"] == 1
+    elif name == "room":                                    # this one goes on from what two receipts stored, and its control is a gate
+        assert len(rec["goes_on_from_sha256"]) == 4 and rec["gates"]["G_ctrl"]
     else:
         assert rec["result"]["control"]["ok"] == 1
-    for f, h in rec["arrays_sha256"].items():
+    for f, h in {**rec.get("arrays_sha256", {}), **rec.get("goes_on_from_sha256", {})}.items():
         assert hashlib.sha256((TV1 / f).read_bytes()).hexdigest() == h, f
     text = (TV1 / plan.name.replace("PREREG", "RESULT")).read_text(encoding="utf-8")
     assert f"## verdict: `{rec['verdict']}`" in text and "Outside reruns: 0" in text
@@ -3184,3 +3186,18 @@ def test_room_a_listener_uses_only_what_it_heard():
     mine = {q: h for q, h in heard.items() if q[1] == "c"}
     a, b = tm.work_out("c", heard, own, names, said, back, 16), tm.work_out("c", mine, own, names, said, back, 16)
     assert set(a) == set(names) - {"c"} and all((a[m] == b[m]).all() for m in a)
+
+
+def test_room_write_up_says_what_was_mended_how_many_it_takes_and_what_is_not_found():
+    r, c, text = _written("room")
+    k = c["counted_again"]
+    assert (k["verbs_before"], k["verbs_after"], k["mended"]) == \
+           (r["verbs"]["claimed"]["before"], r["verbs"]["claimed"]["after"], r["misunderstood"]["mended"])
+    assert abs(k["whole_after"] - r["whole"]["after"]) < 2e-4 and k["misunderstood"] == r["misunderstood"]["verbs"] == 28
+    for x in (*r["verbs"]["claimed"].values(), *r["verbs"]["all"].values(), *r["whole"].values(), *c["by_votes"].values(),
+              *(x["after"] for x in r["by_size_of_the_room"].values())):
+        assert f"{x:.3f}" in text, x
+    assert r["by_size_of_the_room"]["2"]["after"] < r["by_size_of_the_room"]["2"]["before"] and "**Two are not enough.**" in text
+    assert all("| " + " | ".join(x) + " |" in text for x in c["misunderstood"]) and len(c["misunderstood"]) == 28
+    assert c["heard_as_the_same_wrong_verb"]["every_time"] == 26 and k["tables_not_one_to_one"] == 0
+    assert "What everybody has wrong in the same way is not found" in text and "Outside reruns: 0" in text
