@@ -1930,6 +1930,7 @@ def test_sentence_plan_tests_models_no_study_here_has_read():
                                                                 "retry")}
     after |= {f"RESULT_telepathy_v1_{s}_2026_12_26.md" for s in ("strangers", "once")}
     after.add("RESULT_telepathy_v1_trust_2026_12_27.md")
+    after |= {f"RESULT_telepathy_v1_{s}_2026_12_28.md" for s in ("sure", "ask", "what")}
     for p in TV1.glob("RESULT_*.md"):
         if p.name not in after:
             text = p.read_text(encoding="utf-8")
@@ -2199,13 +2200,20 @@ def test_swap_runner_uses_the_two_studies_words_and_sentences_unchanged():
                                         ("signals", PREREG_SIGNALS), ("swap", PREREG_SWAP),
                                         ("scenes", PREREG_SCENES), ("unexplained", PREREG_UNEXPLAINED),
                                         ("retry", PREREG_RETRY), ("strangers", PREREG_STRANGERS),
-                                        ("once", PREREG_ONCE), ("trust", PREREG_TRUST)])
+                                        ("once", PREREG_ONCE), ("trust", PREREG_TRUST), ("sure", PREREG_SURE),
+                                        ("ask", PREREG_ASK), ("what", PREREG_WHAT)])
 def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(name, plan):
     from styxx.prereg_ci import rescore
     rec = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
     sc = rescore(plan.read_text(encoding="utf-8"), rec)
     assert sc["code"] is None and (sc["verdict"], sc["gates"]) == (rec["verdict"], rec["gates"])
-    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(plan) and rec["result"]["control"]["ok"] == 1
+    assert rec["smoke"] is False and rec["locked_sha256"] == _locked(plan)
+    if name in ("ask", "what"):                             # these go on from the lists of `sure`, whose control stands for them
+        on = TV1 / "receipt_sure.json"
+        assert rec["lists_from"]["sha256"] == hashlib.sha256(on.read_bytes()).hexdigest()
+        assert json.loads(on.read_text(encoding="utf-8"))["result"]["control"]["ok"] == 1
+    else:
+        assert rec["result"]["control"]["ok"] == 1
     for f, h in rec["arrays_sha256"].items():
         assert hashlib.sha256((TV1 / f).read_bytes()).hexdigest() == h, f
     text = (TV1 / plan.name.replace("PREREG", "RESULT")).read_text(encoding="utf-8")
@@ -3071,3 +3079,56 @@ def test_what_every_event_is_said_once():
     a, b = rh.said_in(test, 0), rh.said_in(test, 1)
     assert len({tuple(x) for x in test[a, :3]}) == 192 and 60 < test[a, 3].sum() < 132 and (a != b).any()
     assert set(rn.LOCKED) < set(rh.LOCKED)
+
+
+# ---- the runs of 2026-12-28 -------------------------------------------------------------------------------------------
+
+def _written(name):
+    r = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
+    c = json.loads((TV1 / f"checks_after_{name}.json").read_text(encoding="utf-8"))
+    assert all(r["gates"].values()) and hashlib.sha256((TV1 / f"receipt_{name}_said.npz").read_bytes()).hexdigest() == r["said_sha256"]
+    return r["result"], c, (TV1 / f"RESULT_telepathy_v1_{name}_2026_12_28.md").read_text(encoding="utf-8")
+
+
+def test_sure_write_up_says_what_it_was_sure_of_and_wrong_and_how_close_it_was():
+    r, c, text = _written("sure")
+    C = [x for x in r["rows"] if x["claimed"]]
+    assert (len(C), sum(1 - x["right"] for x in C)) == (c["lists"]["claimed"], c["lists"]["false"]) == (18, 0)
+    assert (c["messages"]["sure"], c["messages"]["wrong"], c["messages"]["not_as_the_runner"]) == (154, 11, 0)
+    assert len(c["sure_and_wrong"]) == 11 and set(c["over_all_lists"].values()) == {0}
+    assert all(f"| {x[0]} | {x[1]} | {x[2]} |" in text for x in c["sure_and_wrong"])
+    assert sum(x["right"] and not x["claimed"] for x in r["rows"]) == 13 and "13 lists that were right are still left unclaimed" in text
+    assert "one list fewer would have missed it" in text and "It does not show that it understands more" in text
+    g = [x for x in r["several_rows"]["claimed"] if (x["b"], x["deal"]) == ("gpt2-medium", 1)][0]
+    assert (g["sure"], g["sure"] - g["sure_right"]) == (17, 5) and "sure of 17 messages and 5 were wrong" in text
+    for s in {x["a"] for x in r["rows"]}:                   # its guess for the first nouns runs high for every sender
+        x = [y for y in r["rows"] if y["a"] == s]
+        assert 0 < np.mean([y["well"][0] - y["well_right"][0] for y in x]) < 0.085
+    assert "runs high** for every one of the six" in text
+
+
+def test_ask_write_up_says_what_asking_did_and_what_a_wrong_answer_does():
+    r, c, text = _written("ask")
+    assert (c["sure"]["at_once"], c["sure"]["sure"], c["sure"]["wrong"], c["sure"]["not_as_the_runner"]) == (66, 470, 13, 0)
+    assert (r["in_the_end"]["sure"], r["in_the_end"]["wrong"], r["talks"]) == (470, 13, 7)
+    for x in (r["whole"]["once"], r["whole"]["in_the_end"], r["in_the_end"]["share"], r["in_the_end"]["false_confidence"],
+              r["answers_to_another_question"]["share"]):
+        assert f"{x:.3f}" in text, x
+    w = c["what_asking_did"]
+    assert sum(w.values()) == 1344 and w["whole to wrong"] == 35 and "35 events of 1,344 were whole before it asked and were not after" in text
+    assert all(x["sure_of_a_wrong_answer_right"] == 0 for x in r["rows"]) and "all of them were wrong" in text
+    assert sum({"passed", "reached"} <= set((x[1] + " " + x[2]).split()) for x in c["sure_and_wrong"]) == 3 and "In three of them it is the verb" in text
+
+
+def test_what_write_up_says_what_the_words_did_and_what_the_sentence_did():
+    r, c, text = _written("what")
+    W, k = r["whole"], c["whole"]
+    assert [round(W[a], 4) for a in ("at_first", "in_the_end", "if_said_at_random", "after_another_sentence")] == \
+           [k[a] for a in ("first", "end", "unasked", "other")]
+    assert all(f"{x:.3f}" in text for x in k.values()) and f"{r['words_an_event']:.2f} words asked for" in text
+    assert c["what_is_said"]["words"] == c["what_is_said"]["words_at_random"] and c["what_is_said"]["other_sentence_is_its_own"] == 0
+    left = c["still_wrong_in_the_end"]
+    assert max(("who", "whom", "verb"), key=left.get) == "verb" and "it cannot ask for it" in text
+    assert (r["none"]["events"], r["none"]["right"]) == (227, 90) and "it had 90 whole" in text
+    assert {x["a"] for x in r["rows"]} == {"gpt2-medium", "pythia-1.4b", "bloom-560m", "mamba-1.4b"} and len(r["rows"]) == 18
+    assert "Two words said by themselves would give both nouns" in text

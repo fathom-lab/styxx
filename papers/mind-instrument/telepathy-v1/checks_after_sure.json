@@ -1,0 +1,109 @@
+{
+ "over_all_lists": {
+  "sentences": 0,
+  "events": 0,
+  "told_twice": 0
+ },
+ "lists": {
+  "claimed": 18,
+  "false": 0,
+  "not_as_the_runner": 0
+ },
+ "messages": {
+  "sure": 154,
+  "wrong": 11,
+  "not_as_the_runner": 0
+ },
+ "well_by_threes": {
+  "from_the_runners": [
+   0.0265,
+   0.0182
+  ],
+  "from_what_is_so": [
+   0.0626,
+   0.0353
+  ]
+ },
+ "without_one_part": {
+  "without halves": {
+   "sure": 318,
+   "wrong": 31,
+   "false_confidence": 0.0975
+  },
+  "without one_alone": {
+   "sure": 163,
+   "wrong": 14,
+   "false_confidence": 0.0859
+  },
+  "without clear": {
+   "sure": 284,
+   "wrong": 31,
+   "false_confidence": 0.1092
+  },
+  "without heard_again": {
+   "sure": 171,
+   "wrong": 25,
+   "false_confidence": 0.1462
+  }
+ },
+ "nouns_off_in_wrong_ones": {
+  "1": 11
+ },
+ "sure_and_wrong": [
+  [
+   "bloom-560m",
+   "the sailor faced the choir",
+   "the priest faced the choir"
+  ],
+  [
+   "gemma-3-1b",
+   "the sailor faced the choir",
+   "the priest faced the choir"
+  ],
+  [
+   "bloom-560m",
+   "the frog covered the pig",
+   "the monkey covered the pig"
+  ],
+  [
+   "bloom-560m",
+   "the wagon covered the surgeon (passive)",
+   "the wagon covered the physician (passive)"
+  ],
+  [
+   "gpt2-medium",
+   "the girl replaced the tourist",
+   "the girlfriend replaced the tourist"
+  ],
+  [
+   "gpt2-medium",
+   "the tourist watched the girl (passive)",
+   "the tourist watched the girlfriend (passive)"
+  ],
+  [
+   "gpt2-medium",
+   "the reporter dropped the bride (passive)",
+   "the reporter dropped the actress (passive)"
+  ],
+  [
+   "gpt2-medium",
+   "the driver dropped the rocket (passive)",
+   "the driver dropped the missile (passive)"
+  ],
+  [
+   "gpt2-medium",
+   "the officer touched the rocket (passive)",
+   "the officer touched the missile (passive)"
+  ],
+  [
+   "mamba-1.4b",
+   "the reporter dropped the bride (passive)",
+   "the reporter dropped the actress (passive)"
+  ],
+  [
+   "mamba-1.4b",
+   "the flag guarded the restaurant (passive)",
+   "the flag guarded the hotel (passive)"
+  ]
+ ]
+}

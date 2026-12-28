@@ -1,0 +1,259 @@
+{
+ "prereg": "papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_ask_2026_12_28.md",
+ "smoke": false,
+ "group": "fresh",
+ "seed": 20270911,
+ "seeds": [
+  20270901,
+  20270902
+ ],
+ "arrays_sha256": {
+  "extract_vocab_meta.json": "c40f517b78fee67be7ccf04ac7396f5bc2fce0d3910539b0124070fc2e3fe6b1",
+  "vocab_gpt2-medium.npz": "921166dfa1a94f74bcc19980ba2ae2a9cb80fb0a2c8d84b905e6f1712dae54fd",
+  "vocab_pythia-1.4b.npz": "6aecf5aa6fa86b224a545e05ed1717d2fd799ddc4813c660254d458d77554542",
+  "vocab_Qwen3-0.6B.npz": "3ffbb2e18bc9eec8dc63e261ea02112e03c6c5008eea6229e0882249f85960ae",
+  "vocab_bloom-560m.npz": "2ba733087b8708671e8aa0e0f729163d344126f4fdc9edc6399b8f840289f106",
+  "vocab_gemma-3-1b.npz": "4a7f33ddb428a37898d57dbd908ee0267f6f8755d00904491dd03a60d702b364",
+  "vocab_mamba-1.4b.npz": "637c533434f03b9220140f2418a8fef8e3fe0c72e5b8efb2d77e4dca9a7f7ea5",
+  "vocab_gemma-2-2b.npz": "15253bc633ccb722d20d8d5d2f7641dd95d17ed5b7fe1f5a4b9c49310efed62f",
+  "vocab_gpt2.npz": "ae08eadbd7a0ce69dd93e62a233a638c0210ba8106da63525fcbbb8317f24467",
+  "vocab_gpt2-large.npz": "aca5a1e93c4a9d6e6ceb6d8711dee1784c7cc14d342f1650ea859e5d129d35a2",
+  "vocab_pythia-410m.npz": "e8019082279afd85077aecbb4a4d606365caf1677ad05bd8dfd135a234ec2134",
+  "vocab_SmolLM2-1.7B.npz": "5fc2ece8b059d4da80d6ac187a8adc35df311e580d8d069bef5b8c532990001b",
+  "vocab_TinyLlama-1.1B.npz": "e4d744cbfc86db9a241b995d1de72105af4da6badcca64cd895c538a17f4b328",
+  "sentence_shared.npz": "940cb3268c08868c41472678a23829fc07c2190a719156dc928f42ae41135bd8",
+  "scene_shared.npz": "43443329dc6bb4531811e77d2d006545df936e18d05a4f9c35a89d27d71a0f1d",
+  "scene_test.npz": "b42d2d30109f7572592b5b6709b7483ce7ddc1d299662462acb05dda20b775b1",
+  "extract_scenes_meta.json": "148ca8f5e9eb2650f7f60107b99a08f73051f65c3de4e00cf6a4af64a44ac6de",
+  "sentence_test.npz": "ed6bcc4d72b12a676036590d6d5e3234568bad70e2325bec26930cba644679b7",
+  "sentence_words.npz": "9ff984ff14a73ddd251e4ccbf40cdfcf955b2a1823e1ae712c42026ff1e6d272"
+ },
+ "lists_from": {
+  "file": "receipt_sure.json",
+  "sha256": "44ba7dca6f337f399fab80e5d433eaddce9621e9614efd00c2d6083e222a126e",
+  "lists_sha256": {
+   "0_gpt2-medium_bloom-560m.npz": "a686849232dc020d2845e553598f5d50389f4ee22c32e4243edba1fb102313df",
+   "0_pythia-1.4b_bloom-560m.npz": "0b778ef2e6745e6defd8be21ed8576e12d9106c3917786de76da6ec679ad283d",
+   "0_gpt2-medium_gemma-3-1b.npz": "cb94f8556807e301d38174bb229e7a4bf17a42c9235c1a6e04e29379b801ed0c",
+   "0_pythia-1.4b_gemma-3-1b.npz": "bfee8c64ae4327c8a3c65d1daaca70cbeb23a3523179185c85a88dfb92eb70bf",
+   "0_mamba-1.4b_gemma-3-1b.npz": "84d9f64482f9d6311f421bf985be56b1d88f98c77f1095260beed7f9ce546b88",
+   "0_gpt2-medium_mamba-1.4b.npz": "5640503aa38f762cd20b4c30970fb418185cf4cf3dde589bb15be5cc123748d8",
+   "0_pythia-1.4b_mamba-1.4b.npz": "2376ecb215e7322d41477718cb187d913fb2240bdb2f939b54117487b60b428c",
+   "1_pythia-1.4b_gpt2-medium.npz": "26f0c4e84ba8f9678b9afa3176db842c01de428618c9ed92556cf0db0ba4ea72",
+   "1_bloom-560m_gpt2-medium.npz": "ce01ab609aa2fb824a9f75f9ae81c205e7745ebffb9a28335ef61fddfbc711b6",
+   "1_gpt2-medium_bloom-560m.npz": "175dfbf6453f042b9c97d6283450c53a724c7ecd5fa8275592665e868596eca9",
+   "1_pythia-1.4b_bloom-560m.npz": "3aeed35f44aae653e04d75f1b905d735db291f6a2579cda13e287057e133317c",
+   "1_gpt2-medium_gemma-3-1b.npz": "392c643a0da06e4955da8ea9bfa37d77010cf0586723bb6e1ce8ae3a66f6e3a0",
+   "1_pythia-1.4b_gemma-3-1b.npz": "2becb053939867d77a267fcda340611cbd3f626622874cbd2277d308cccdcd35",
+   "1_gpt2-medium_mamba-1.4b.npz": "920bf3b96822b1cccea99f9ef1dae2ec4e13f74dfce78ae48b7652e6acab4c2e",
+   "1_pythia-1.4b_mamba-1.4b.npz": "bb522b2da3a5427b5e69f9a775c21195023352fd25f2910c134a42cfd217fc5c"
+  }
+ },
+ "said_sha256": "336d5ead0c8f230fb51eff058f333032f4624d2704c2da94e550f1cfd1b106a9",
+ "locked_sha256": {
+  "run_ask.py": "0cf95b9dbd631b0f3e2e814d166b7cc3536e051072758c4a25281eb9570d6c65",
+  "telepathy_ask.py": "07912c5ff84f59d2a4ce9038c8bd66e8ab373574048b4f5033686c7a1bffb091",
+  "run_sure.py": "a3c25027a4ae50630d2af94e86403f54492cc97db9fd880f97c5842c299b7ed7",
+  "telepathy_sure.py": "fdebeed84ba06eea443bc63f27c674e2ac5cecc3e976b1ae37e99c872c85efc0",
+  "run_trust.py": "8da7eb4f49992c867d535813170e2173abbc33001bcd88d9a35be9e33e7b5cdc",
+  "telepathy_trust.py": "2fff572d9c7e3a1d037125280ded3d0ba80edd33402324e781ffb41cfdb2c6ef",
+  "run_once.py": "d27d37335efb80aabcbedb81b1478470a893f388fb99e5615e413f8f11a2aa7a",
+  "telepathy_once.py": "7a1efa7ca355359f235efa6860ffacdb840c9a842b07456c620523cc6584d0a7",
+  "run_strangers.py": "2fe7bba2e4810cab705535b8c2c8eadb0cde913d78be3e4ed309bba05cf2a50e",
+  "telepathy_strangers.py": "7654d529bfb2672618ce9c3ccf04b65732d87e98992e61a5a6635d36c60b35fe",
+  "run_retry.py": "d03cd6b8dc7cb33124c38cfe1eb32fe74453ef3ca3d8dbb1899ef1282a4d3e2e",
+  "telepathy_retry.py": "9c9e658f0bf5ef1c0a540bc34a152c617adbbd01bba2f73dbd0cbd29f2e3d2b5",
+  "run_unexplained.py": "2e3df1dd8499fbc4a791f3b88a8354e210d3394194e27b9c1e719a6064bf1977",
+  "telepathy_unexplained.py": "8f2eb38f715bbafd3491b63052494f8445ed9cd2aff11d1582b756cb06f404c4",
+  "run_scenes.py": "cb8268681e1d64252ccd548c14086216654dd57a4da068da74ce2a4a33db4956",
+  "telepathy_scene.py": "69290898036d7ea55738328d20bcb6d5074770c4094169f96c8b3d698c4cb930",
+  "scene_set.py": "67829f72c23d60909fd4387d3e8be38eaf17f69737367f6e4bdc439915027509",
+  "extract_scenes.py": "9bf7b358f79e440ce331abfa346f032bde78ceb77bca2694f3533e0ad06781aa",
+  "run_swap.py": "c679ed1b69a5964d08936aeab98f235b96cdeddb42eb629095b5c4bcb645aa51",
+  "telepathy_swap.py": "0a6237d1b947fca0dfdf4f09facc2b580ec5a1893b37e9375ff993cc9092e923",
+  "run_vocab.py": "3ff4508c124a69fd1242a519abd3e0c1126db1e8514ebab62a54b39ded7422e2",
+  "telepathy_vocab.py": "9022ef730e44b38fd851dea6165a4f850111d6b12ba69405b9b7137cb94752da",
+  "vocab_set.py": "637b2c2d21ff71caefc5162429b0c2ebf7087074c9c5cc139020d0a391103f3b",
+  "extract_vocab.py": "f8b88eb6f76ca48f40c4d5db2b5dc1ffe045e6edea501627a354f75246b230c4",
+  "telepathy_phrase.py": "4e6ed89016db68286fdf2e03e1d6fc4a169eddfaa8597fd2031c6fa85a1bda30",
+  "run_sentence.py": "a4b6c62b28aefe1484cd9c98cc7573b48395466dd957292acb9d078eaa9e3e2e",
+  "telepathy_sentence.py": "15e46b34eba40d455184837ea483cc587419d14c59356f68c0c82497656b4ff0",
+  "sentence_set.py": "c2855215d81d93ca0b3e4ce7d33ee0668a01b973886a33c60d7d91879dbb2c7c",
+  "extract_sentences.py": "fe80c0b6d613a7fc22bcf551e939fb294cf3285912dd44695e32369f95da35b9",
+  "extract_pairs_own.py": "9e3ad6474d3b25254aaa842249790d849197e3928ba35fcd00c39ef8e666a000",
+  "extract_reps_clean.py": "fd52834589d69975022cbb1d285acbb51e23313d39189c4d2dfed526bac44800",
+  "own_pairs.py": "0e6eadb503b3690f33c92018c3e6eac6ba3ea8b2b733d017d59e6274f721f484",
+  "fresh_words.py": "861e4b9637118936a2deb8f2fba4cabd5aa722b4c371bf0c30a530f1bcda0ca1",
+  "run_blend.py": "818cd7422523a736c0626dc84f11587fa5e7ad5ce003a779bafe370019563db9",
+  "run_nolist.py": "80163c0700ef3c4388a7e66aab93aed90ed634f50e1e13cf277ce56b18a0a150",
+  "run_interpreter.py": "402a8317c6867fe6be5ed5d83bb41e89807f34ef4340766ff943289da995b829",
+  "run_forward.py": "f72a64f00d71cf501e68dab55d3a4e37c82ea2347263903b5c4c32616009fb15",
+  "telepathy_landmarks.py": "0d02292e77d8119c459094d51c78b194025930ab66639a09c1be6af9e5d97830",
+  "run_landmarks.py": "11c8c2b2d0f4499a004720b290646ec22d626d17766761a15fb007567723aff4",
+  "telepathy_search.py": "e9e8cc7028944196ebc953d11ef6c76d6dafb947e4feccca3c0be4c41f6b376c",
+  "telepathy_lib.py": "d914d0a63d7d29f105ae8e9ab2dcc52fe850ee137d368c53c5a0e0b2b4859e33",
+  "run.py": "2e7bbcf0d93e8a4176403794d9fbe365b82c487cb98034724d92aa6ea068066c"
+ },
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "seconds": 153.1,
+ "result": {
+  "n_words": 5175,
+  "talks": 7,
+  "events": 1344,
+  "rows": [
+   {
+    "deal": 0,
+    "b": "bloom-560m",
+    "senders": [
+     "gpt2-medium",
+     "pythia-1.4b"
+    ],
+    "events": 192,
+    "sure_at_once": 22,
+    "sure_at_once_right": 22,
+    "sure_after": 68,
+    "sure_after_right": 67,
+    "whole_once": 0.4271,
+    "whole_in_the_end": 0.7448,
+    "sure_of_a_wrong_answer": 5,
+    "sure_of_a_wrong_answer_right": 0
+   },
+   {
+    "deal": 0,
+    "b": "gemma-3-1b",
+    "senders": [
+     "gpt2-medium",
+     "pythia-1.4b",
+     "mamba-1.4b"
+    ],
+    "events": 192,
+    "sure_at_once": 7,
+    "sure_at_once_right": 7,
+    "sure_after": 50,
+    "sure_after_right": 45,
+    "whole_once": 0.3333,
+    "whole_in_the_end": 0.6302,
+    "sure_of_a_wrong_answer": 0,
+    "sure_of_a_wrong_answer_right": 0
+   },
+   {
+    "deal": 0,
+    "b": "mamba-1.4b",
+    "senders": [
+     "gpt2-medium",
+     "pythia-1.4b"
+    ],
+    "events": 192,
+    "sure_at_once": 7,
+    "sure_at_once_right": 7,
+    "sure_after": 69,
+    "sure_after_right": 68,
+    "whole_once": 0.3854,
+    "whole_in_the_end": 0.7708,
+    "sure_of_a_wrong_answer": 4,
+    "sure_of_a_wrong_answer_right": 0
+   },
+   {
+    "deal": 1,
+    "b": "gpt2-medium",
+    "senders": [
+     "pythia-1.4b",
+     "bloom-560m"
+    ],
+    "events": 192,
+    "sure_at_once": 9,
+    "sure_at_once_right": 6,
+    "sure_after": 67,
+    "sure_after_right": 67,
+    "whole_once": 0.2865,
+    "whole_in_the_end": 0.7083,
+    "sure_of_a_wrong_answer": 5,
+    "sure_of_a_wrong_answer_right": 0
+   },
+   {
+    "deal": 1,
+    "b": "bloom-560m",
+    "senders": [
+     "gpt2-medium",
+     "pythia-1.4b"
+    ],
+    "events": 192,
+    "sure_at_once": 8,
+    "sure_at_once_right": 7,
+    "sure_after": 57,
+    "sure_after_right": 56,
+    "whole_once": 0.4323,
+    "whole_in_the_end": 0.6979,
+    "sure_of_a_wrong_answer": 2,
+    "sure_of_a_wrong_answer_right": 0
+   },
+   {
+    "deal": 1,
+    "b": "gemma-3-1b",
+    "senders": [
+     "gpt2-medium",
+     "pythia-1.4b"
+    ],
+    "events": 192,
+    "sure_at_once": 3,
+    "sure_at_once_right": 3,
+    "sure_after": 45,
+    "sure_after_right": 45,
+    "whole_once": 0.3333,
+    "whole_in_the_end": 0.6615,
+    "sure_of_a_wrong_answer": 5,
+    "sure_of_a_wrong_answer_right": 0
+   },
+   {
+    "deal": 1,
+    "b": "mamba-1.4b",
+    "senders": [
+     "gpt2-medium",
+     "pythia-1.4b"
+    ],
+    "events": 192,
+    "sure_at_once": 10,
+    "sure_at_once_right": 10,
+    "sure_after": 48,
+    "sure_after_right": 47,
+    "whole_once": 0.3594,
+    "whole_in_the_end": 0.7188,
+    "sure_of_a_wrong_answer": 3,
+    "sure_of_a_wrong_answer_right": 0
+   }
+  ],
+  "at_once": {
+   "sure": 66,
+   "share": 0.0491,
+   "false_confidence": 0.0606
+  },
+  "in_the_end": {
+   "sure": 470,
+   "share": 0.3497,
+   "wrong": 13,
+   "false_confidence": 0.0277
+  },
+  "asked": 1278,
+  "whole": {
+   "once": 0.3653,
+   "in_the_end": 0.7046,
+   "gain": 0.3393
+  },
+  "answers_to_another_question": {
+   "sure": 24,
+   "share": 0.0179
+  }
+ },
+ "verdict": "ASK__it_asks_and_then_it_understands__and_can_be_believed",
+ "gates": {
+  "G_talks": true,
+  "G_understands": true,
+  "G_speaks": true,
+  "G_believed": true,
+  "G_listens": true
+ },
+ "gates_sha256": "7d2157b414c419036d467d2d228d8fc117f115cc100af0e2a82522fa5791c341"
+}
