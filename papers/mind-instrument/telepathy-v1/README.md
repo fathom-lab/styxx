@@ -131,6 +131,9 @@ dictionary found without labels.
 | `practice_what.json` | its rehearsal on the same practice lists. It gates nothing |
 | `receipt_what.json`, `receipt_what_said.npz`, `RESULT_telepathy_v1_what_2026_12_28.md` | its receipt, what was heard, asked for and had in the end, and the write-up: **every gate holds**. Two models talk by themselves, and the events the receiver has whole go from 0.173 to 0.822 for 1.33 words asked for an event. As many words said at random give 0.618, and the right words with another sentence 0.017 |
 | `checks_after_what.py`, `checks_after_what.json` | checks run after that receipt, not gated: everything counted again as text, whether it asked for the noun it had wrong, and what is still wrong in the end |
+| `PREREG_telepathy_v1_room_2026_12_28.md` | sealed plan: models that say back to each other what they heard. Can each find out, by listening alone, which verbs of the others it had misunderstood, and take them right from then on? |
+| `telepathy_room.py`, `run_room.py` | a round of talk, and what one listener makes of it; and the scorer, which goes on from what `run_sure.py` and `run_what.py` stored (numpy only) |
+| `practice_room.json` | its rehearsal on the older six models. It gates nothing |
 | `checks_after_scenes.py`, `checks_after_scenes.json` | checks run after that receipt, not gated: separate code counts both halves again, and what was said in place of a missed noun |
 | `RERUN.md`, `rerun.py` | how to rerun these studies yourself: one command, no GPU, every number compared with its receipt. Outside reruns: 0 |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |

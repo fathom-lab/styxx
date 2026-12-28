@@ -48,6 +48,7 @@ PREREG_TRUST = TV1 / "PREREG_telepathy_v1_trust_2026_12_27.md"
 PREREG_SURE = TV1 / "PREREG_telepathy_v1_sure_2026_12_28.md"
 PREREG_ASK = TV1 / "PREREG_telepathy_v1_ask_2026_12_28.md"
 PREREG_WHAT = TV1 / "PREREG_telepathy_v1_what_2026_12_28.md"
+PREREG_ROOM = TV1 / "PREREG_telepathy_v1_room_2026_12_28.md"
 
 
 def _load(name: str, path: Path):
@@ -3026,7 +3027,8 @@ def test_ask_every_event_is_said_once_and_a_dealt_answer_is_never_its_own():
     assert (got[0][0] != got[1][0]).any() and set(rn.LOCKED) < set(ra.LOCKED)
 
 
-@pytest.mark.parametrize("plan,runner", [(PREREG_SURE, "run_sure"), (PREREG_ASK, "run_ask"), (PREREG_WHAT, "run_what")])
+@pytest.mark.parametrize("plan,runner", [(PREREG_SURE, "run_sure"), (PREREG_ASK, "run_ask"), (PREREG_WHAT, "run_what"),
+                                         (PREREG_ROOM, "run_room")])
 def test_sure_and_ask_plans_lock_every_file_they_stand_on_as_it_is(plan, runner):
     sys.path.insert(0, str(TV1)) if str(TV1) not in sys.path else None
     text, locked = plan.read_text(encoding="utf-8"), __import__(runner).LOCKED
@@ -3132,3 +3134,53 @@ def test_what_write_up_says_what_the_words_did_and_what_the_sentence_did():
     assert (r["none"]["events"], r["none"]["right"]) == (227, 90) and "it had 90 whole" in text
     assert {x["a"] for x in r["rows"]} == {"gpt2-medium", "pythia-1.4b", "bloom-560m", "mamba-1.4b"} and len(r["rows"]) == 18
     assert "Two words said by themselves would give both nouns" in text
+
+
+# ---- room: saying back what was heard ---------------------------------------------------------------------------------
+
+def _room(k=6, wrong=4, n=16, each=24, seed=0):
+    """Models that hear each other, each with some verbs of each other taken for one another, every time."""
+    r = np.random.default_rng(seed)
+    own, names, heard = np.repeat(np.arange(n), each), list("abcdef")[:k], {}
+    for a in names:
+        for b in names:
+            if a != b:
+                to, x = np.arange(n), r.choice(n, wrong, replace=False)
+                to[x] = np.roll(x, 1)
+                heard[(a, b)] = to[own]
+    return own, names, heard
+
+
+def _after(own, names, heard, seed=0, **kw):
+    import telepathy_room as tm
+    said, back = tm.round_of(heard, own, names, 16, np.random.default_rng(seed), **kw)
+    return np.mean([(to[heard[(a, me)]] == own).mean() for me in names
+                    for a, to in tm.work_out(me, heard, own, names, said, back, 16).items()])
+
+
+def test_room_mends_what_each_had_misunderstood_and_dealt_answers_do_not():
+    own, names, heard = _room()
+    assert np.mean([(h == own).mean() for h in heard.values()]) == 0.75
+    assert _after(own, names, heard) > 0.97 and _after(own, names, heard, dealt=True) < 0.25
+    own, names, heard = _room(wrong=0)                      # nothing was misunderstood, and nothing is spoilt
+    assert _after(own, names, heard) == 1.0
+
+
+def test_room_does_not_find_what_everybody_has_wrong_in_the_same_way():
+    own, names, heard = _room(wrong=0)
+    to = np.arange(16)
+    to[[3, 4]] = [4, 3]
+    heard = {(a, b): (to[h] if a == "a" else h) for (a, b), h in heard.items()}
+    import telepathy_room as tm
+    said, back = tm.round_of(heard, own, names, 16, np.random.default_rng(0))
+    got = tm.work_out("b", heard, own, names, said, back, 16)
+    assert (got["a"] == np.arange(16)).all()                # b keeps what it had wrong: all the others have it wrong too
+
+
+def test_room_a_listener_uses_only_what_it_heard():
+    import telepathy_room as tm
+    own, names, heard = _room(seed=3)
+    said, back = tm.round_of(heard, own, names, 16, np.random.default_rng(1))
+    mine = {q: h for q, h in heard.items() if q[1] == "c"}
+    a, b = tm.work_out("c", heard, own, names, said, back, 16), tm.work_out("c", mine, own, names, said, back, 16)
+    assert set(a) == set(names) - {"c"} and all((a[m] == b[m]).all() for m in a)
