@@ -1,0 +1,378 @@
+{
+ "over_all_lists": {
+  "sentences": 0,
+  "events": 0,
+  "told_twice": 0
+ },
+ "lists": {
+  "claimed": 17,
+  "false": 0,
+  "backwards": 0
+ },
+ "sentences": {
+  "vouched": 2116,
+  "wrong": 407
+ },
+ "messages": {
+  "vouched": 102,
+  "wrong": 27
+ },
+ "first_alike_and_nouns_right": {
+  "correlation": 0.843,
+  "nouns_right_if_claimed": [
+   0.512,
+   0.579,
+   0.582,
+   0.598,
+   0.636,
+   0.656,
+   0.666,
+   0.707,
+   0.711,
+   0.755,
+   0.789,
+   0.792,
+   0.802,
+   0.802,
+   0.804,
+   0.807,
+   0.812
+  ],
+  "nouns_right_if_not": [
+   0.097,
+   0.145,
+   0.153,
+   0.155,
+   0.159,
+   0.16,
+   0.187,
+   0.205,
+   0.213,
+   0.23,
+   0.234,
+   0.236,
+   0.352,
+   0.352,
+   0.359,
+   0.379,
+   0.392,
+   0.397,
+   0.405,
+   0.406,
+   0.415,
+   0.42,
+   0.431,
+   0.432,
+   0.452,
+   0.453,
+   0.464,
+   0.498,
+   0.511,
+   0.532,
+   0.55,
+   0.553,
+   0.56,
+   0.561,
+   0.562,
+   0.576,
+   0.583,
+   0.589,
+   0.602,
+   0.613,
+   0.62,
+   0.66,
+   0.804
+  ]
+ },
+ "verb_carried": {
+  "gpt2-medium": {
+   "active": 1.099,
+   "passive": 0.893,
+   "t": 18.5
+  },
+  "pythia-1.4b": {
+   "active": 1.122,
+   "passive": 0.858,
+   "t": 25.4
+  },
+  "Qwen3-0.6B": {
+   "active": 1.056,
+   "passive": 0.899,
+   "t": 12.0
+  },
+  "bloom-560m": {
+   "active": 1.101,
+   "passive": 0.884,
+   "t": 18.8
+  },
+  "gemma-3-1b": {
+   "active": 1.084,
+   "passive": 0.857,
+   "t": 13.8
+  },
+  "mamba-1.4b": {
+   "active": 1.034,
+   "passive": 0.916,
+   "t": 9.5
+  }
+ },
+ "vouched_messages": [
+  [
+   "bloom-560m",
+   "the market replaced the patient",
+   "the market replaced the patient"
+  ],
+  [
+   "bloom-560m",
+   "the tunnel watched the clock",
+   "the interval watched the clock"
+  ],
+  [
+   "bloom-560m",
+   "the fence joined the choir (passive)",
+   "the fence joined the choir (passive)"
+  ],
+  [
+   "bloom-560m",
+   "the clock matched the passenger (passive)",
+   "the clock matched the driver (passive)"
+  ],
+  [
+   "bloom-560m",
+   "the musician watched the village (passive)",
+   "the musician watched the village (passive)"
+  ],
+  [
+   "bloom-560m",
+   "the flag guarded the restaurant (passive)",
+   "the flag guarded the restaurant (passive)"
+  ],
+  [
+   "gemma-3-1b",
+   "the tourist covered the fish",
+   "the tourist covered the fish"
+  ],
+  [
+   "gemma-3-1b",
+   "the choir crushed the tank",
+   "the choir crushed the tank"
+  ],
+  [
+   "bloom-560m",
+   "the package faced the dancer",
+   "the product faced the dancer"
+  ],
+  [
+   "bloom-560m",
+   "the reporter dropped the bride",
+   "the actress dropped the bride"
+  ],
+  [
+   "bloom-560m",
+   "the orchestra touched the agent",
+   "the orchestra touched the agent"
+  ],
+  [
+   "bloom-560m",
+   "the tourist covered the fish",
+   "the tourist covered the fish"
+  ],
+  [
+   "bloom-560m",
+   "the editor passed the rat",
+   "the editor passed the rat"
+  ],
+  [
+   "bloom-560m",
+   "the fence joined the choir (passive)",
+   "the fence joined the choir (passive)"
+  ],
+  [
+   "bloom-560m",
+   "the turtle followed the restaurant (passive)",
+   "the turtle followed the restaurant (passive)"
+  ],
+  [
+   "bloom-560m",
+   "the cow faced the chicken (passive)",
+   "the cow faced the chicken (passive)"
+  ],
+  [
+   "bloom-560m",
+   "the coach followed the orchestra (passive)",
+   "the taxi followed the orchestra (passive)"
+  ],
+  [
+   "bloom-560m",
+   "the owl followed the patient (passive)",
+   "the owl followed the patient (passive)"
+  ],
+  [
+   "gpt2-medium",
+   "the statue reached the student",
+   "the sculpture reached the student"
+  ],
+  [
+   "gpt2-medium",
+   "the assistant dropped the singer",
+   "the actress dropped the singer"
+  ],
+  [
+   "gpt2-medium",
+   "the runner covered the governor",
+   "the volunteer covered the governor"
+  ],
+  [
+   "gpt2-medium",
+   "the chicken covered the butterfly (passive)",
+   "the chicken covered the butterfly (passive)"
+  ],
+  [
+   "gpt2-medium",
+   "the door reached the village (passive)",
+   "the door reached the village (passive)"
+  ],
+  [
+   "gpt2-medium",
+   "the musician passed the chicken (passive)",
+   "the musician passed the chicken (passive)"
+  ]
+ ],
+ "vouched_and_wrong": [
+  [
+   "bloom-560m",
+   "the tunnel watched the clock",
+   "the interval watched the clock"
+  ],
+  [
+   "bloom-560m",
+   "the newspaper crushed the widow",
+   "the woman crushed the widow"
+  ],
+  [
+   "bloom-560m",
+   "the monkey followed the reporter",
+   "the monkey followed the journalist"
+  ],
+  [
+   "bloom-560m",
+   "the clock matched the passenger (passive)",
+   "the clock matched the driver (passive)"
+  ],
+  [
+   "bloom-560m",
+   "the bottle passed the guitarist (passive)",
+   "the drink passed the guitarist (passive)"
+  ],
+  [
+   "gemma-3-1b",
+   "the frog crushed the book",
+   "the monkey crushed the book"
+  ],
+  [
+   "gemma-3-1b",
+   "the wagon covered the surgeon",
+   "the coach covered the surgeon"
+  ],
+  [
+   "gemma-3-1b",
+   "the tunnel watched the clock",
+   "the interval watched the clock"
+  ],
+  [
+   "bloom-560m",
+   "the package faced the dancer",
+   "the product faced the dancer"
+  ],
+  [
+   "bloom-560m",
+   "the assistant carried the owl",
+   "the mentor carried the owl"
+  ],
+  [
+   "bloom-560m",
+   "the reporter dropped the bride",
+   "the actress dropped the bride"
+  ],
+  [
+   "bloom-560m",
+   "the statue reached the student",
+   "the sculpture reached the student"
+  ],
+  [
+   "bloom-560m",
+   "the tunnel watched the clock",
+   "the corridor watched the clock"
+  ],
+  [
+   "bloom-560m",
+   "the coach followed the orchestra (passive)",
+   "the taxi followed the orchestra (passive)"
+  ],
+  [
+   "gpt2-medium",
+   "the statue reached the student",
+   "the sculpture reached the student"
+  ],
+  [
+   "gpt2-medium",
+   "the assistant dropped the singer",
+   "the actress dropped the singer"
+  ],
+  [
+   "gpt2-medium",
+   "the governor reached the professor",
+   "the physician reached the professor"
+  ],
+  [
+   "gpt2-medium",
+   "the runner covered the governor",
+   "the volunteer covered the governor"
+  ],
+  [
+   "gpt2-medium",
+   "the tourist watched the girl (passive)",
+   "the tourist watched the girlfriend (passive)"
+  ],
+  [
+   "gpt2-medium",
+   "the newspaper crushed the widow (passive)",
+   "the newspaper crushed the wife (passive)"
+  ],
+  [
+   "gpt2-medium",
+   "the governor reached the professor (passive)",
+   "the governor reached the physician (passive)"
+  ],
+  [
+   "pythia-1.4b",
+   "the island joined the door",
+   "the basin joined the door"
+  ],
+  [
+   "pythia-1.4b",
+   "the customer dropped the journalist",
+   "the researcher dropped the journalist"
+  ],
+  [
+   "pythia-1.4b",
+   "the photographer guarded the wife",
+   "the girlfriend guarded the wife"
+  ],
+  [
+   "pythia-1.4b",
+   "the island followed the student",
+   "the businessman followed the student"
+  ],
+  [
+   "pythia-1.4b",
+   "the rat reached the assistant (passive)",
+   "the rat reached the mice (passive)"
+  ],
+  [
+   "pythia-1.4b",
+   "the flag guarded the restaurant (passive)",
+   "the flag guarded the nightclub (passive)"
+  ]
+ ]
+}
