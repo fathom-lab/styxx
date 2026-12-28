@@ -10,7 +10,9 @@ if (S.v !== 2) home.begin(S);
 const tier = (() => { const small = Math.min(screen.width, screen.height) < 700, touch = navigator.maxTouchPoints > 1; return small ? { count: 280000, vol: [136, 64, 136], px: 1.5 } : touch ? { count: 420000, vol: [144, 68, 144], px: 1.5 } : { count: 600000, vol: [152, 72, 152], px: 1.5 }; })();
 let noGPU = false; async function wake() {
   engine = null; const swap = () => { const c = canvas.cloneNode(false); canvas.replaceWith(c); canvas = c; };
-  if (!noGPU && !/[?&#]gl\b/.test(location.href) && navigator.gpu) { try { engine = await makeGPU(canvas, { ...tier, box: BOX }); } catch (e) { console.warn("WebGPU did not start:", e && e.message); } if (!engine) swap(); }
+  /* on Windows, Chrome puts WebGPU on the small built-in chip whatever is asked for, and WebGL2 was measured at more than twice the speed there */
+  const wants = /[?&#]gpu\b/.test(location.href) || !/[?&#]gl\b/.test(location.href) && !/Windows/.test(navigator.userAgent);
+  if (!noGPU && wants && navigator.gpu) { try { engine = await makeGPU(canvas, { ...tier, box: BOX }); } catch (e) { console.warn("WebGPU did not start:", e && e.message); } if (!engine) swap(); }
   if (!engine) { try { const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" }); if (gl) engine = makeGL(gl, { ...tier, box: BOX }); } catch (e) { console.warn("WebGL2 did not start:", e && e.message); } }
   touch(); if (!engine) { $("flat").hidden = false; return; } food = null; grow(); fit();
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); engine = null; }); canvas.addEventListener("webglcontextrestored", () => { wake(); });
@@ -69,10 +71,11 @@ let site = null; const lamp = [0, 1.7, 0]; function lamps(dt) {
   if (finger.a > 0.02) out.push({ p: finger.p, c: [1, 0.92, 0.8], a: finger.a * 0.5 }); return out;
 }
 function paint(dt, t) {
-  const C = eye(), share = Math.min(1, 0.4 + S.events.length / 160), wide = mode !== "walk" && mode !== "live"; if (drawnNow && !still && food) engine.shift(food, drawnNow.going, plan.moved(drawnNow, life)); engine.step({ now, dt, text: 0, flood, share, beat: (life * 0.55) % 1, wave, touch: [...finger.p, finger.a * 1.2], speed: 0.11, sense: 0.03, jit: 0.1 }); flood *= 0.82; if (flood < 0.01) flood = 0;
+  const C = eye(), share = Math.min(1, 0.4 + S.events.length / 160), wide = mode !== "walk" && mode !== "live"; if (drawnNow && !still && food) engine.shift(food, drawnNow.going, plan.moved(drawnNow, life)); odd = !odd; owed += dt; if (level < 2 || odd) { engine.step({ now, dt: Math.min(1 / 20, owed), text: 0, flood, share, beat: (life * 0.55) % 1, wave, touch: [...finger.p, finger.a * 1.2], speed: 0.11, sense: 0.03, jit: 0.1 }); owed = 0; } flood *= 0.82; if (flood < 0.01) flood = 0;
   engine.draw({ ...C, time: t, focus: Math.hypot(C.eye[0] - eased.look[0], C.eye[1] - eased.look[1], C.eye[2] - eased.look[2]) - 0.1, lamps: lamps(dt), text: 0, blur: wide ? 5 : 9, gain: (wide ? 0.62 : 0.4) * (engine.kind === "WebGPU" ? 1.35 : 1), dot: wide ? 2.2 : 1.6, linger: Math.pow(0.5, dt * 60), dim: 1, core: wide ? 0.5 : 0.62, mirror: 0.34, fog: wide ? 0.8 : 0.55, ink: [1, 0.86, 0.62], ink2: [0.16, 0.4, 1] }); label(C);
 }
-let level = 0, slow = 0, frames = 0, spent = 0, thirty = false, given = false, before = 0; function pace(dt) { // fewer particles and pixels, step by step, until the chip keeps up; a steady 30 a second is a phone saving power
+/* a slow chip: from the second drop on, the light moves on every other frame and is only drawn on the ones between */
+let odd = false, owed = 0; let level = 0, slow = 0, frames = 0, spent = 0, thirty = false, given = false, before = 0; function pace(dt) { // fewer particles and pixels, step by step, until the chip keeps up; a steady 30 a second is a phone saving power
   frames++; spent += dt; if (spent < 1.2) return; const ms = 1000 * spent / frames, half = ms > 31.5 && ms < 35; frames = 0; spent = 0;
   if (half && thirty) { if (level === 1 && !given) { given = true; level = 0; scale = 1; engine.count = engine.max; fit(); } if (given) return; } thirty = half; if (ms > 22 && level < 5) { if (slow++ >= 1) { level++; slow = 0; scale = Math.max(0.55, scale * 0.86); fit(); engine.count = engine.count * 0.68; } } else slow = 0;
 }
