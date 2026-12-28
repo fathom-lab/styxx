@@ -1,0 +1,1645 @@
+{
+ "prereg": "papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_telephone_2026_12_28.md",
+ "smoke": false,
+ "group": "fresh",
+ "seed": 20270941,
+ "arrays_sha256": {
+  "extract_vocab_meta.json": "c40f517b78fee67be7ccf04ac7396f5bc2fce0d3910539b0124070fc2e3fe6b1",
+  "vocab_gpt2-medium.npz": "921166dfa1a94f74bcc19980ba2ae2a9cb80fb0a2c8d84b905e6f1712dae54fd",
+  "vocab_pythia-1.4b.npz": "6aecf5aa6fa86b224a545e05ed1717d2fd799ddc4813c660254d458d77554542",
+  "vocab_Qwen3-0.6B.npz": "3ffbb2e18bc9eec8dc63e261ea02112e03c6c5008eea6229e0882249f85960ae",
+  "vocab_bloom-560m.npz": "2ba733087b8708671e8aa0e0f729163d344126f4fdc9edc6399b8f840289f106",
+  "vocab_gemma-3-1b.npz": "4a7f33ddb428a37898d57dbd908ee0267f6f8755d00904491dd03a60d702b364",
+  "vocab_mamba-1.4b.npz": "637c533434f03b9220140f2418a8fef8e3fe0c72e5b8efb2d77e4dca9a7f7ea5",
+  "vocab_gemma-2-2b.npz": "15253bc633ccb722d20d8d5d2f7641dd95d17ed5b7fe1f5a4b9c49310efed62f",
+  "vocab_gpt2.npz": "ae08eadbd7a0ce69dd93e62a233a638c0210ba8106da63525fcbbb8317f24467",
+  "vocab_gpt2-large.npz": "aca5a1e93c4a9d6e6ceb6d8711dee1784c7cc14d342f1650ea859e5d129d35a2",
+  "vocab_pythia-410m.npz": "e8019082279afd85077aecbb4a4d606365caf1677ad05bd8dfd135a234ec2134",
+  "vocab_SmolLM2-1.7B.npz": "5fc2ece8b059d4da80d6ac187a8adc35df311e580d8d069bef5b8c532990001b",
+  "vocab_TinyLlama-1.1B.npz": "e4d744cbfc86db9a241b995d1de72105af4da6badcca64cd895c538a17f4b328",
+  "sentence_shared.npz": "940cb3268c08868c41472678a23829fc07c2190a719156dc928f42ae41135bd8",
+  "scene_shared.npz": "43443329dc6bb4531811e77d2d006545df936e18d05a4f9c35a89d27d71a0f1d",
+  "scene_test.npz": "b42d2d30109f7572592b5b6709b7483ce7ddc1d299662462acb05dda20b775b1",
+  "extract_scenes_meta.json": "148ca8f5e9eb2650f7f60107b99a08f73051f65c3de4e00cf6a4af64a44ac6de",
+  "sentence_test.npz": "ed6bcc4d72b12a676036590d6d5e3234568bad70e2325bec26930cba644679b7",
+  "sentence_words.npz": "9ff984ff14a73ddd251e4ccbf40cdfcf955b2a1823e1ae712c42026ff1e6d272"
+ },
+ "told_sha256": "81d8b0d7932a64958da6798b5bbcea9e867ba0dd5af8309605da194713192a3f",
+ "listeners_sha256": "4e4b22fea78b40cff1473395c8c1f091f7fc2122067294682fbe85c81d409b17",
+ "locked_sha256": {
+  "run_telephone.py": "9255888ca1ee0b0ffc4b01c70faca2bda96dcff9e637e438a2735bee6dcc7a31",
+  "telepathy_telephone.py": "f0173ceada2327ef5524e23bc8ff70922f95b83282b34d1a19ec4cf3e4852fe4",
+  "run_room.py": "529b0b3f71c4780fb549fae42a822f0f60857e97619c3e5724904d9f5ab96247",
+  "telepathy_room.py": "a04f6da017db31c949ff5d70528f14dc207c059f84e9009a25fea42a81ae2c32",
+  "run_what.py": "04ea809fc59295d08598eb509d5efcfd5db143099510946661a87b7abbb7edce",
+  "telepathy_what.py": "d3e8a271323e61a1505ad37c90dc15ff814f0b6ce9ed1704df267e5cd3c1a7b7",
+  "run_sure.py": "a3c25027a4ae50630d2af94e86403f54492cc97db9fd880f97c5842c299b7ed7",
+  "telepathy_sure.py": "fdebeed84ba06eea443bc63f27c674e2ac5cecc3e976b1ae37e99c872c85efc0",
+  "run_trust.py": "8da7eb4f49992c867d535813170e2173abbc33001bcd88d9a35be9e33e7b5cdc",
+  "telepathy_trust.py": "2fff572d9c7e3a1d037125280ded3d0ba80edd33402324e781ffb41cfdb2c6ef",
+  "run_once.py": "d27d37335efb80aabcbedb81b1478470a893f388fb99e5615e413f8f11a2aa7a",
+  "telepathy_once.py": "7a1efa7ca355359f235efa6860ffacdb840c9a842b07456c620523cc6584d0a7",
+  "run_strangers.py": "2fe7bba2e4810cab705535b8c2c8eadb0cde913d78be3e4ed309bba05cf2a50e",
+  "telepathy_strangers.py": "7654d529bfb2672618ce9c3ccf04b65732d87e98992e61a5a6635d36c60b35fe",
+  "run_retry.py": "d03cd6b8dc7cb33124c38cfe1eb32fe74453ef3ca3d8dbb1899ef1282a4d3e2e",
+  "telepathy_retry.py": "9c9e658f0bf5ef1c0a540bc34a152c617adbbd01bba2f73dbd0cbd29f2e3d2b5",
+  "run_unexplained.py": "2e3df1dd8499fbc4a791f3b88a8354e210d3394194e27b9c1e719a6064bf1977",
+  "telepathy_unexplained.py": "8f2eb38f715bbafd3491b63052494f8445ed9cd2aff11d1582b756cb06f404c4",
+  "run_scenes.py": "cb8268681e1d64252ccd548c14086216654dd57a4da068da74ce2a4a33db4956",
+  "telepathy_scene.py": "69290898036d7ea55738328d20bcb6d5074770c4094169f96c8b3d698c4cb930",
+  "scene_set.py": "67829f72c23d60909fd4387d3e8be38eaf17f69737367f6e4bdc439915027509",
+  "extract_scenes.py": "9bf7b358f79e440ce331abfa346f032bde78ceb77bca2694f3533e0ad06781aa",
+  "run_swap.py": "c679ed1b69a5964d08936aeab98f235b96cdeddb42eb629095b5c4bcb645aa51",
+  "telepathy_swap.py": "0a6237d1b947fca0dfdf4f09facc2b580ec5a1893b37e9375ff993cc9092e923",
+  "run_vocab.py": "3ff4508c124a69fd1242a519abd3e0c1126db1e8514ebab62a54b39ded7422e2",
+  "telepathy_vocab.py": "9022ef730e44b38fd851dea6165a4f850111d6b12ba69405b9b7137cb94752da",
+  "vocab_set.py": "637b2c2d21ff71caefc5162429b0c2ebf7087074c9c5cc139020d0a391103f3b",
+  "extract_vocab.py": "f8b88eb6f76ca48f40c4d5db2b5dc1ffe045e6edea501627a354f75246b230c4",
+  "telepathy_phrase.py": "4e6ed89016db68286fdf2e03e1d6fc4a169eddfaa8597fd2031c6fa85a1bda30",
+  "run_sentence.py": "a4b6c62b28aefe1484cd9c98cc7573b48395466dd957292acb9d078eaa9e3e2e",
+  "telepathy_sentence.py": "15e46b34eba40d455184837ea483cc587419d14c59356f68c0c82497656b4ff0",
+  "sentence_set.py": "c2855215d81d93ca0b3e4ce7d33ee0668a01b973886a33c60d7d91879dbb2c7c",
+  "extract_sentences.py": "fe80c0b6d613a7fc22bcf551e939fb294cf3285912dd44695e32369f95da35b9",
+  "extract_pairs_own.py": "9e3ad6474d3b25254aaa842249790d849197e3928ba35fcd00c39ef8e666a000",
+  "extract_reps_clean.py": "fd52834589d69975022cbb1d285acbb51e23313d39189c4d2dfed526bac44800",
+  "own_pairs.py": "0e6eadb503b3690f33c92018c3e6eac6ba3ea8b2b733d017d59e6274f721f484",
+  "fresh_words.py": "861e4b9637118936a2deb8f2fba4cabd5aa722b4c371bf0c30a530f1bcda0ca1",
+  "run_blend.py": "818cd7422523a736c0626dc84f11587fa5e7ad5ce003a779bafe370019563db9",
+  "run_nolist.py": "80163c0700ef3c4388a7e66aab93aed90ed634f50e1e13cf277ce56b18a0a150",
+  "run_interpreter.py": "402a8317c6867fe6be5ed5d83bb41e89807f34ef4340766ff943289da995b829",
+  "run_forward.py": "f72a64f00d71cf501e68dab55d3a4e37c82ea2347263903b5c4c32616009fb15",
+  "telepathy_landmarks.py": "0d02292e77d8119c459094d51c78b194025930ab66639a09c1be6af9e5d97830",
+  "run_landmarks.py": "11c8c2b2d0f4499a004720b290646ec22d626d17766761a15fb007567723aff4",
+  "telepathy_search.py": "e9e8cc7028944196ebc953d11ef6c76d6dafb947e4feccca3c0be4c41f6b376c",
+  "telepathy_lib.py": "d914d0a63d7d29f105ae8e9ab2dcc52fe850ee137d368c53c5a0e0b2b4859e33",
+  "run.py": "2e7bbcf0d93e8a4176403794d9fbe365b82c487cb98034724d92aa6ea068066c"
+ },
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "seconds": 391.4,
+ "result": {
+  "control": {
+   "models": 6,
+   "min_cos": 0.999996,
+   "same_files": 1,
+   "began_as_dealt": 1,
+   "told_on_what_was_heard": 1,
+   "heard_again_the_same": 0.9959,
+   "ok": 1
+  },
+  "asks": {
+   "known": {
+    "messages": 384,
+    "home": 0.3646,
+    "home_n": 140,
+    "right_so_far": [
+     0.8229,
+     0.6797,
+     0.599,
+     0.513,
+     0.4375,
+     0.362
+    ],
+    "as_it_began": [
+     0.8229,
+     0.6797,
+     0.6016,
+     0.5156,
+     0.4401,
+     0.3646
+    ],
+    "home_and_right_all_the_way": 139,
+    "proof": 0.9929,
+    "a_step": [
+     0.8229,
+     0.8333,
+     0.849,
+     0.8438,
+     0.8411,
+     0.8177
+    ],
+    "a_step_while_right": [
+     0.8229,
+     0.8259,
+     0.8812,
+     0.8565,
+     0.8528,
+     0.8274
+    ],
+    "at_first": 0.0894,
+    "words_a_step": 1.5139,
+    "went_wrong_in": {
+     "who": 137,
+     "whom": 163,
+     "verb": 44
+    }
+   },
+   "any": {
+    "messages": 384,
+    "home": 0.1979,
+    "home_n": 76,
+    "right_so_far": [
+     0.6901,
+     0.5417,
+     0.3984,
+     0.3229,
+     0.2526,
+     0.1927
+    ],
+    "as_it_began": [
+     0.6901,
+     0.5443,
+     0.4036,
+     0.3281,
+     0.2552,
+     0.1979
+    ],
+    "home_and_right_all_the_way": 74,
+    "proof": 0.9737,
+    "a_step": [
+     0.6901,
+     0.75,
+     0.7344,
+     0.7604,
+     0.7604,
+     0.7578
+    ],
+    "a_step_while_right": [
+     0.6901,
+     0.7849,
+     0.7356,
+     0.8105,
+     0.7823,
+     0.7629
+    ],
+    "at_first": 0.0182,
+    "words_a_step": 1.6246,
+    "went_wrong_in": {
+     "who": 191,
+     "whom": 194,
+     "verb": 130
+    }
+   },
+   "later_steps": 0.8488,
+   "wear": -0.0259,
+   "by_circle": [
+    {
+     "deal": 0,
+     "order": [
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B"
+     ],
+     "kind": "known",
+     "home": 7,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B"
+     ],
+     "kind": "any",
+     "home": 3,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m"
+     ],
+     "kind": "known",
+     "home": 11,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m"
+     ],
+     "kind": "any",
+     "home": 5,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b"
+     ],
+     "kind": "known",
+     "home": 6,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b"
+     ],
+     "kind": "any",
+     "home": 2,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "known",
+     "home": 4,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "any",
+     "home": 3,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b"
+     ],
+     "kind": "known",
+     "home": 7,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b"
+     ],
+     "kind": "any",
+     "home": 1,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium"
+     ],
+     "kind": "known",
+     "home": 7,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium"
+     ],
+     "kind": "any",
+     "home": 2,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "known",
+     "home": 6,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "any",
+     "home": 2,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B"
+     ],
+     "kind": "known",
+     "home": 5,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B"
+     ],
+     "kind": "any",
+     "home": 3,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b"
+     ],
+     "kind": "known",
+     "home": 7,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b"
+     ],
+     "kind": "any",
+     "home": 4,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium"
+     ],
+     "kind": "known",
+     "home": 5,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium"
+     ],
+     "kind": "any",
+     "home": 7,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m"
+     ],
+     "kind": "known",
+     "home": 3,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m"
+     ],
+     "kind": "any",
+     "home": 3,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b"
+     ],
+     "kind": "known",
+     "home": 2,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b"
+     ],
+     "kind": "any",
+     "home": 4,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b"
+     ],
+     "kind": "known",
+     "home": 5,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b"
+     ],
+     "kind": "any",
+     "home": 5,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b"
+     ],
+     "kind": "known",
+     "home": 9,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b"
+     ],
+     "kind": "any",
+     "home": 3,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "known",
+     "home": 3,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "any",
+     "home": 6,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium"
+     ],
+     "kind": "known",
+     "home": 6,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium"
+     ],
+     "kind": "any",
+     "home": 3,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m"
+     ],
+     "kind": "known",
+     "home": 7,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m"
+     ],
+     "kind": "any",
+     "home": 0,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B"
+     ],
+     "kind": "known",
+     "home": 2,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B"
+     ],
+     "kind": "any",
+     "home": 5,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium"
+     ],
+     "kind": "known",
+     "home": 5,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium"
+     ],
+     "kind": "any",
+     "home": 2,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b"
+     ],
+     "kind": "known",
+     "home": 4,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b"
+     ],
+     "kind": "any",
+     "home": 1,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b"
+     ],
+     "kind": "known",
+     "home": 8,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b"
+     ],
+     "kind": "any",
+     "home": 3,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "known",
+     "home": 9,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "any",
+     "home": 2,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B"
+     ],
+     "kind": "known",
+     "home": 7,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B"
+     ],
+     "kind": "any",
+     "home": 1,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m"
+     ],
+     "kind": "known",
+     "home": 5,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m"
+     ],
+     "kind": "any",
+     "home": 6,
+     "of": 16
+    }
+   ]
+  },
+  "careful": {
+   "known": {
+    "messages": 384,
+    "home": 0.7083,
+    "home_n": 272,
+    "right_so_far": [
+     0.9323,
+     0.8724,
+     0.8333,
+     0.7917,
+     0.7292,
+     0.6901
+    ],
+    "as_it_began": [
+     0.9323,
+     0.8724,
+     0.8359,
+     0.7943,
+     0.7396,
+     0.7083
+    ],
+    "home_and_right_all_the_way": 265,
+    "proof": 0.9743,
+    "a_step": [
+     0.9323,
+     0.9375,
+     0.9505,
+     0.9427,
+     0.9219,
+     0.9323
+    ],
+    "a_step_while_right": [
+     0.9323,
+     0.9358,
+     0.9552,
+     0.95,
+     0.9211,
+     0.9464
+    ],
+    "at_first": 0.0838,
+    "words_a_step": 1.8407,
+    "went_wrong_in": {
+     "who": 48,
+     "whom": 44,
+     "verb": 42
+    }
+   },
+   "any": {
+    "messages": 384,
+    "home": 0.4375,
+    "home_n": 168,
+    "right_so_far": [
+     0.8359,
+     0.7266,
+     0.6458,
+     0.5573,
+     0.4844,
+     0.4245
+    ],
+    "as_it_began": [
+     0.8359,
+     0.7318,
+     0.6562,
+     0.5677,
+     0.4922,
+     0.4375
+    ],
+    "home_and_right_all_the_way": 163,
+    "proof": 0.9702,
+    "a_step": [
+     0.8359,
+     0.8464,
+     0.8594,
+     0.8359,
+     0.8281,
+     0.8333
+    ],
+    "a_step_while_right": [
+     0.8359,
+     0.8692,
+     0.8889,
+     0.8629,
+     0.8692,
+     0.8763
+    ],
+    "at_first": 0.0113,
+    "words_a_step": 1.8911,
+    "went_wrong_in": {
+     "who": 76,
+     "whom": 81,
+     "verb": 143
+    }
+   },
+   "later_steps": 0.9417,
+   "wear": -0.0094,
+   "by_circle": [
+    {
+     "deal": 0,
+     "order": [
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B"
+     ],
+     "kind": "known",
+     "home": 16,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B"
+     ],
+     "kind": "any",
+     "home": 5,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m"
+     ],
+     "kind": "known",
+     "home": 13,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m"
+     ],
+     "kind": "any",
+     "home": 9,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b"
+     ],
+     "kind": "known",
+     "home": 12,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b"
+     ],
+     "kind": "any",
+     "home": 6,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "known",
+     "home": 12,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "mamba-1.4b",
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "any",
+     "home": 8,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b"
+     ],
+     "kind": "known",
+     "home": 16,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gpt2-medium",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b"
+     ],
+     "kind": "any",
+     "home": 3,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium"
+     ],
+     "kind": "known",
+     "home": 12,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "mamba-1.4b",
+      "gpt2-medium"
+     ],
+     "kind": "any",
+     "home": 7,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "known",
+     "home": 11,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "any",
+     "home": 4,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B"
+     ],
+     "kind": "known",
+     "home": 11,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B"
+     ],
+     "kind": "any",
+     "home": 6,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b"
+     ],
+     "kind": "known",
+     "home": 12,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b"
+     ],
+     "kind": "any",
+     "home": 5,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium"
+     ],
+     "kind": "known",
+     "home": 11,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "bloom-560m",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium"
+     ],
+     "kind": "any",
+     "home": 12,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m"
+     ],
+     "kind": "known",
+     "home": 10,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m"
+     ],
+     "kind": "any",
+     "home": 6,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b"
+     ],
+     "kind": "known",
+     "home": 10,
+     "of": 16
+    },
+    {
+     "deal": 0,
+     "order": [
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "pythia-1.4b",
+      "gpt2-medium",
+      "bloom-560m",
+      "mamba-1.4b"
+     ],
+     "kind": "any",
+     "home": 8,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b"
+     ],
+     "kind": "known",
+     "home": 8,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b"
+     ],
+     "kind": "any",
+     "home": 10,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b"
+     ],
+     "kind": "known",
+     "home": 10,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b"
+     ],
+     "kind": "any",
+     "home": 7,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "known",
+     "home": 8,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "any",
+     "home": 8,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium"
+     ],
+     "kind": "known",
+     "home": 10,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "bloom-560m",
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium"
+     ],
+     "kind": "any",
+     "home": 7,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m"
+     ],
+     "kind": "known",
+     "home": 12,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "Qwen3-0.6B",
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m"
+     ],
+     "kind": "any",
+     "home": 5,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B"
+     ],
+     "kind": "known",
+     "home": 11,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "mamba-1.4b",
+      "pythia-1.4b",
+      "gemma-3-1b",
+      "gpt2-medium",
+      "bloom-560m",
+      "Qwen3-0.6B"
+     ],
+     "kind": "any",
+     "home": 6,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium"
+     ],
+     "kind": "known",
+     "home": 10,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium"
+     ],
+     "kind": "any",
+     "home": 7,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b"
+     ],
+     "kind": "known",
+     "home": 9,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b"
+     ],
+     "kind": "any",
+     "home": 8,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b"
+     ],
+     "kind": "known",
+     "home": 13,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b"
+     ],
+     "kind": "any",
+     "home": 9,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "known",
+     "home": 11,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "Qwen3-0.6B",
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b"
+     ],
+     "kind": "any",
+     "home": 5,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B"
+     ],
+     "kind": "known",
+     "home": 12,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "bloom-560m",
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B"
+     ],
+     "kind": "any",
+     "home": 7,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m"
+     ],
+     "kind": "known",
+     "home": 12,
+     "of": 16
+    },
+    {
+     "deal": 1,
+     "order": [
+      "gpt2-medium",
+      "pythia-1.4b",
+      "mamba-1.4b",
+      "gemma-3-1b",
+      "Qwen3-0.6B",
+      "bloom-560m"
+     ],
+     "kind": "any",
+     "home": 10,
+     "of": 16
+    }
+   ]
+  },
+  "words_with_another_sentence": 0.0065
+ },
+ "verdict": "TELEPHONE__it_comes_home__and_that_is_proof_that_all_had_it",
+ "gates": {
+  "G_ctrl": true,
+  "G_home": true,
+  "G_careful": true,
+  "G_proof": true,
+  "G_wear": true,
+  "G_sentence": true
+ },
+ "gates_sha256": "0e35f2c24b7f578b2bed09a976dbf6ab52317474b26663fde35a8d6cecebbe13",
+ "amended_by": "papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_telephone_amended_2026_12_28.md"
+}

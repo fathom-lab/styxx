@@ -50,6 +50,7 @@ PREREG_ASK = TV1 / "PREREG_telepathy_v1_ask_2026_12_28.md"
 PREREG_WHAT = TV1 / "PREREG_telepathy_v1_what_2026_12_28.md"
 PREREG_ROOM = TV1 / "PREREG_telepathy_v1_room_2026_12_28.md"
 PREREG_TELEPHONE = TV1 / "PREREG_telepathy_v1_telephone_2026_12_28.md"
+PREREG_TELEPHONE_AMENDED = TV1 / "PREREG_telepathy_v1_telephone_amended_2026_12_28.md"
 
 
 def _load(name: str, path: Path):
@@ -1932,7 +1933,7 @@ def test_sentence_plan_tests_models_no_study_here_has_read():
                                                                 "retry")}
     after |= {f"RESULT_telepathy_v1_{s}_2026_12_26.md" for s in ("strangers", "once")}
     after.add("RESULT_telepathy_v1_trust_2026_12_27.md")
-    after |= {f"RESULT_telepathy_v1_{s}_2026_12_28.md" for s in ("sure", "ask", "what", "room")}
+    after |= {f"RESULT_telepathy_v1_{s}_2026_12_28.md" for s in ("sure", "ask", "what", "room", "telephone")}
     for p in TV1.glob("RESULT_*.md"):
         if p.name not in after:
             text = p.read_text(encoding="utf-8")
@@ -3325,3 +3326,47 @@ def test_telephone_laptop_keeps_what_it_read_and_goes_on(monkeypatch, tmp_path):
     assert set(again("m", [a, b], 0)) == {a, b} and opened == ["repo", "repo"]
     with pytest.raises(ValueError, match="layer"):
         rp.Laptop(tmp_path / "x", opener, [("m", "repo", "rev", 6)])("m", [a], 0)
+
+
+def _table(plan):
+    return json.loads(plan.read_text(encoding="utf-8").split("```gates")[1].split("```")[0])
+
+
+def test_telephone_amendment_changes_one_path_and_no_bar():
+    was, now = _table(PREREG_TELEPHONE), _table(PREREG_TELEPHONE_AMENDED)
+    assert was["gates"]["G_wear"].pop("metric") == "result.asks.known.wear" and now["gates"]["G_wear"].pop("metric") == "result.asks.wear"
+    assert was == now
+    text = " ".join(PREREG_TELEPHONE_AMENDED.read_text(encoding="utf-8").split())
+    assert "with most of its outcome seen" in text and "cannot be a prediction" in text
+    for name, sha in _locked(PREREG_TELEPHONE_AMENDED).items():
+        assert hashlib.sha256((TV1 / name).read_bytes().replace(b"\r\n", b"\n") if not name.endswith(".npz")
+                              else (TV1 / name).read_bytes()).hexdigest() == sha, name
+
+
+def test_telephone_receipt_is_the_amended_tables_reading_and_the_sealed_table_refuses_it():
+    from styxx.prereg_ci import rescore
+    rec = json.loads((TV1 / "receipt_telephone.json").read_text(encoding="utf-8"))
+    assert rescore(PREREG_TELEPHONE.read_text(encoding="utf-8"), rec)["code"] == "SCORER_REFUSES"
+    sc = rescore(PREREG_TELEPHONE_AMENDED.read_text(encoding="utf-8"), rec)
+    assert sc["code"] is None and (sc["verdict"], sc["gates"]) == (rec["verdict"], rec["gates"]) and all(rec["gates"].values())
+    assert rec["amended_by"].endswith(PREREG_TELEPHONE_AMENDED.name) and rec["prereg"].endswith(PREREG_TELEPHONE.name)
+    assert {**rec["locked_sha256"], "telephone_listeners.npz": rec["listeners_sha256"]} == _locked(PREREG_TELEPHONE)
+    assert rec["smoke"] is False and rec["result"]["control"]["ok"] == 1
+    assert rec["told_sha256"] == hashlib.sha256((TV1 / "telephone_told.npz").read_bytes()).hexdigest()
+
+
+def test_telephone_write_up_says_the_slip_first_and_how_much_was_asked_for():
+    r = json.loads((TV1 / "receipt_telephone.json").read_text(encoding="utf-8"))["result"]
+    c = json.loads((TV1 / "checks_after_telephone.json").read_text(encoding="utf-8"))
+    text = (TV1 / "RESULT_telepathy_v1_telephone_2026_12_28.md").read_text(encoding="utf-8")
+    assert text.index("could not be scored as it was sealed") < text.index("## verdict") and "with most of the outcome seen" in text.split("\n")[0]
+    for w in ("asks", "careful"):
+        assert c[w]["as_the_receipt"] and len(c[w]["ten_that_went_wrong"]) == 10
+        for x in ("known", "any"):
+            k = r[w][x]
+            assert c[w][x]["home"] == k["home_n"] and c[w][x]["home"] - c[w][x]["home_but_wrong_on_the_way"] == k["home_and_right_all_the_way"]
+            assert "| " + " | ".join(f"{y:.3f}" for y in k["right_so_far"]) + " |" in text
+        h = c[w]["heard_without_asking"]
+        assert f"{1 - h['nouns'] / h['of_nouns']:.1%}" in text and f"{h['right']:.3f}" in text and f"{h['verbs_right']:.3f}" in text
+        assert all(f"| {t['from'][0]} | {t['began']} | {t['heard'][-1]} |" in text for t in c[w]["ten_that_went_wrong"])
+    assert "No model makes up a wording" in text and "Outside reruns: 0" in text

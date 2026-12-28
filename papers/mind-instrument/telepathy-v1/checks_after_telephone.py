@@ -1,4 +1,4 @@
-"""Checks after the game of `run_telephone.py`, not gated. Written before the game was played.
+"""Checks after the game of `run_telephone.py`, not gated. Parts 1 to 4 written before the game had reached this machine.
 
     python papers/mind-instrument/telepathy-v1/checks_after_telephone.py [receipt] [folder of telephone_told.npz] [out]
 
@@ -6,6 +6,8 @@
 2. Of those that came home, how many had been wrong on the way.
 3. Which neighbours understand each other how often, whatever the speaker meant.
 4. The way of the first ten known-noun messages that went wrong, for each way of playing, in the order of the game.
+5. (Added after the game was scored.) Of the nouns that a listener did not ask for, how many it had right, and of the verbs, which it cannot
+   ask for.
 """
 import json
 import sys
@@ -32,10 +34,15 @@ def main():
     with np.load(Path(arg[1] or HERE) / rp.FILES[0]) as z:
         for w in rp.WAYS:
             said, end, asked = (z[f"{w}|{c}"].tolist() for c in ("said", "end", "asked"))
+            none, verbs = [], []
             right, home, late, n, pair, wrong, first = {}, Counter(), Counter(), Counter(), {}, [], Counter()
             for i, g in enumerate(G):
                 x = g["kind"]
                 for j, e in enumerate(g["events"].tolist()):
+                    if x == "known":
+                        for h in range(len(end[i])):
+                            none += [end[i][h][j][c] == said[i][h][j][c] for c in (0, 1) if not asked[i][h][j][c]]
+                            verbs.append(end[i][h][j][2] == said[i][h][j][2])
                     trail = [tell(end[i][h][j]) for h in range(len(end[i]))]
                     began, so_far = tell(e), True
                     n[x] += 1
@@ -59,6 +66,8 @@ def main():
                                            max(abs(a - b) for a, b in zip(res[w][x]["right_so_far"], rec[w][x]["right_so_far"])) < 1e-4
                                            for x in n)
             res[w]["what_is_wrong_at_the_first_mistake"] = dict(first)
+            res[w]["heard_without_asking"] = {"nouns": len(none), "of_nouns": 2 * len(verbs), "right": round(sum(none) / len(none), 4),
+                                              "verbs_right": round(sum(verbs) / len(verbs), 4)}
             res[w]["neighbours"] = {f"{a}, {b}": round(p[0] / p[1], 4) for (a, b), p in sorted(pair.items(), key=lambda q: q[1][0] / q[1][1])}
             res[w]["ten_that_went_wrong"] = wrong
     Path(arg[2] or HERE / "checks_after_telephone.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")

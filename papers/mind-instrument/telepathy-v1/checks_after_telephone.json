@@ -1,0 +1,519 @@
+{
+ "asks": {
+  "known": {
+   "messages": 384,
+   "right_so_far": [
+    0.8229,
+    0.6797,
+    0.599,
+    0.513,
+    0.4375,
+    0.362
+   ],
+   "home": 140,
+   "home_but_wrong_on_the_way": 1,
+   "words_asked": 3488
+  },
+  "any": {
+   "messages": 384,
+   "right_so_far": [
+    0.6901,
+    0.5417,
+    0.3984,
+    0.3229,
+    0.2526,
+    0.1927
+   ],
+   "home": 76,
+   "home_but_wrong_on_the_way": 2,
+   "words_asked": 3743
+  },
+  "as_the_receipt": true,
+  "what_is_wrong_at_the_first_mistake": {
+   "whom": 107,
+   "who": 83,
+   "verb": 29,
+   "who+whom": 22,
+   "whom+verb": 1,
+   "who+verb": 2,
+   "who+whom+verb": 0
+  },
+  "heard_without_asking": {
+   "nouns": 1120,
+   "of_nouns": 4608,
+   "right": 0.7054,
+   "verbs_right": 0.9809
+  },
+  "neighbours": {
+   "Qwen3-0.6B, pythia-1.4b": 0.625,
+   "Qwen3-0.6B, mamba-1.4b": 0.6979,
+   "Qwen3-0.6B, bloom-560m": 0.7057,
+   "bloom-560m, mamba-1.4b": 0.7083,
+   "gemma-3-1b, Qwen3-0.6B": 0.7083,
+   "bloom-560m, Qwen3-0.6B": 0.7292,
+   "gemma-3-1b, mamba-1.4b": 0.75,
+   "bloom-560m, gpt2-medium": 0.7708,
+   "gemma-3-1b, gpt2-medium": 0.776,
+   "gpt2-medium, Qwen3-0.6B": 0.7812,
+   "mamba-1.4b, pythia-1.4b": 0.7969,
+   "bloom-560m, pythia-1.4b": 0.8021,
+   "gpt2-medium, bloom-560m": 0.8385,
+   "mamba-1.4b, gpt2-medium": 0.8438,
+   "gpt2-medium, pythia-1.4b": 0.849,
+   "pythia-1.4b, gpt2-medium": 0.8698,
+   "mamba-1.4b, gemma-3-1b": 0.8776,
+   "pythia-1.4b, gemma-3-1b": 0.8854,
+   "pythia-1.4b, mamba-1.4b": 0.8906
+  },
+  "ten_that_went_wrong": [
+   {
+    "from": [
+     "bloom-560m",
+     "pythia-1.4b",
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B"
+    ],
+    "began": "the surgeon matched the son",
+    "heard": [
+     "the surgeon matched the son",
+     "the surgeon matched the son",
+     "the surgeon matched the son",
+     "the surgeon matched the son",
+     "the surgeon matched the son",
+     "the surgeon matched the wife"
+    ]
+   },
+   {
+    "from": [
+     "bloom-560m",
+     "pythia-1.4b",
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B"
+    ],
+    "began": "the manager touched the frog",
+    "heard": [
+     "the manager touched the monkey",
+     "the manager touched the monkey",
+     "the manager touched the monkey",
+     "the manager touched the monkey",
+     "the manager touched the monkey",
+     "the manager touched the monkey"
+    ]
+   },
+   {
+    "from": [
+     "bloom-560m",
+     "pythia-1.4b",
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B"
+    ],
+    "began": "the musician pushed the office",
+    "heard": [
+     "the musician pushed the office",
+     "the musician pushed the office",
+     "the musician pushed the office",
+     "the musician pushed the office",
+     "the musician pushed the office",
+     "the musician pushed the shop"
+    ]
+   },
+   {
+    "from": [
+     "bloom-560m",
+     "pythia-1.4b",
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B"
+    ],
+    "began": "the assistant carried the book",
+    "heard": [
+     "the assistant carried the book",
+     "the assistant carried the book",
+     "the assistant carried the book",
+     "the assistant carried the book",
+     "the assistant carried the book",
+     "the assistant carried the keyboard"
+    ]
+   },
+   {
+    "from": [
+     "bloom-560m",
+     "pythia-1.4b",
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B"
+    ],
+    "began": "the newspaper replaced the witness",
+    "heard": [
+     "the newspaper replaced the witness",
+     "the newspaper replaced the witness",
+     "the newspaper replaced the witness",
+     "the newspaper replaced the witness",
+     "the newspaper replaced the supervisor",
+     "the newspaper replaced the supervisor"
+    ]
+   },
+   {
+    "from": [
+     "bloom-560m",
+     "pythia-1.4b",
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B"
+    ],
+    "began": "the statue reached the professor",
+    "heard": [
+     "the statue reached the professor",
+     "the statue reached the professor",
+     "the statue reached the professor",
+     "the statue reached the professor",
+     "the rapper reached the professor",
+     "the yoyo reached the professor"
+    ]
+   },
+   {
+    "from": [
+     "bloom-560m",
+     "pythia-1.4b",
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B"
+    ],
+    "began": "the infant followed the turtle",
+    "heard": [
+     "the infant followed the turtle",
+     "the infant followed the turtle",
+     "the infant followed the turtle",
+     "the infant followed the turtle",
+     "the infant followed the turtle",
+     "the infant followed the rake"
+    ]
+   },
+   {
+    "from": [
+     "bloom-560m",
+     "pythia-1.4b",
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B"
+    ],
+    "began": "the wagon joined the photographer",
+    "heard": [
+     "the printer joined the photographer",
+     "the printer joined the photographer",
+     "the printer joined the photographer",
+     "the printer joined the photographer",
+     "the printer joined the photographer",
+     "the printer joined the photographer"
+    ]
+   },
+   {
+    "from": [
+     "bloom-560m",
+     "pythia-1.4b",
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B"
+    ],
+    "began": "the bottle covered the monkey",
+    "heard": [
+     "the bottle covered the monkey",
+     "the bottle covered the monkey",
+     "the bottle covered the monkey",
+     "the bottle covered the monkey",
+     "the ing covered the monkey",
+     "the ing covered the leopard"
+    ]
+   },
+   {
+    "from": [
+     "pythia-1.4b",
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B",
+     "bloom-560m"
+    ],
+    "began": "the patient covered the passenger",
+    "heard": [
+     "the patient covered the rider",
+     "the patient covered the rider",
+     "the patient covered the rider",
+     "the patient covered the rider",
+     "the patient covered the rider",
+     "the patient covered the rider"
+    ]
+   }
+  ]
+ },
+ "careful": {
+  "known": {
+   "messages": 384,
+   "right_so_far": [
+    0.9323,
+    0.8724,
+    0.8333,
+    0.7917,
+    0.7292,
+    0.6901
+   ],
+   "home": 272,
+   "home_but_wrong_on_the_way": 7,
+   "words_asked": 4241
+  },
+  "any": {
+   "messages": 384,
+   "right_so_far": [
+    0.8359,
+    0.7266,
+    0.6458,
+    0.5573,
+    0.4844,
+    0.4245
+   ],
+   "home": 168,
+   "home_but_wrong_on_the_way": 5,
+   "words_asked": 4357
+  },
+  "as_the_receipt": true,
+  "what_is_wrong_at_the_first_mistake": {
+   "whom": 35,
+   "verb": 39,
+   "who": 38,
+   "who+whom": 0,
+   "whom+verb": 0,
+   "who+verb": 0
+  },
+  "heard_without_asking": {
+   "nouns": 367,
+   "of_nouns": 4608,
+   "right": 0.8638,
+   "verbs_right": 0.9818
+  },
+  "neighbours": {
+   "bloom-560m, mamba-1.4b": 0.7396,
+   "Qwen3-0.6B, mamba-1.4b": 0.8073,
+   "bloom-560m, Qwen3-0.6B": 0.8125,
+   "bloom-560m, gpt2-medium": 0.8281,
+   "gemma-3-1b, Qwen3-0.6B": 0.8464,
+   "Qwen3-0.6B, pythia-1.4b": 0.849,
+   "mamba-1.4b, pythia-1.4b": 0.849,
+   "pythia-1.4b, gpt2-medium": 0.8698,
+   "bloom-560m, pythia-1.4b": 0.8854,
+   "gemma-3-1b, mamba-1.4b": 0.8958,
+   "Qwen3-0.6B, bloom-560m": 0.8984,
+   "gpt2-medium, bloom-560m": 0.9141,
+   "gpt2-medium, Qwen3-0.6B": 0.9167,
+   "gemma-3-1b, gpt2-medium": 0.9167,
+   "mamba-1.4b, gpt2-medium": 0.9271,
+   "mamba-1.4b, gemma-3-1b": 0.9375,
+   "pythia-1.4b, gemma-3-1b": 0.9453,
+   "gpt2-medium, pythia-1.4b": 0.9635,
+   "pythia-1.4b, mamba-1.4b": 0.9688
+  },
+  "ten_that_went_wrong": [
+   {
+    "from": [
+     "pythia-1.4b",
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B",
+     "bloom-560m"
+    ],
+    "began": "the deer matched the reporter",
+    "heard": [
+     "the deer matched the reporter",
+     "the deer matched the reporter",
+     "the deer matched the reporter",
+     "the deer matched the reporter",
+     "the whale matched the reporter",
+     "the whale matched the reporter"
+    ]
+   },
+   {
+    "from": [
+     "pythia-1.4b",
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B",
+     "bloom-560m"
+    ],
+    "began": "the detective followed the dancer",
+    "heard": [
+     "the detective followed the dancer",
+     "the detective followed the dancer",
+     "the detective followed the dancer",
+     "the rectangular followed the dancer",
+     "the rectangular followed the dancer",
+     "the rectangular followed the dancer"
+    ]
+   },
+   {
+    "from": [
+     "pythia-1.4b",
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B",
+     "bloom-560m"
+    ],
+    "began": "the drummer replaced the painter",
+    "heard": [
+     "the drummer replaced the painter",
+     "the drummer replaced the painter",
+     "the drummer replaced the painter",
+     "the drummer replaced the pet",
+     "the drummer replaced the pet",
+     "the drummer replaced the pet"
+    ]
+   },
+   {
+    "from": [
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B",
+     "bloom-560m",
+     "pythia-1.4b"
+    ],
+    "began": "the restaurant replaced the farm",
+    "heard": [
+     "the restaurant replaced the pub",
+     "the rectangular replaced the pub",
+     "the rectangular replaced the pub",
+     "the rectangular replaced the pub",
+     "the rectangular replaced the pub",
+     "the rectangular replaced the pub"
+    ]
+   },
+   {
+    "from": [
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B",
+     "bloom-560m",
+     "pythia-1.4b"
+    ],
+    "began": "the guitarist faced the student",
+    "heard": [
+     "the guitarist faced the student",
+     "the guitarist faced the student",
+     "the guitarist faced the student",
+     "the guitarist faced the student",
+     "the musician faced the student",
+     "the musician faced the student"
+    ]
+   },
+   {
+    "from": [
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B",
+     "bloom-560m",
+     "pythia-1.4b"
+    ],
+    "began": "the choir reached the tunnel",
+    "heard": [
+     "the choir reached the tunnel",
+     "the choir reached the tunnel",
+     "the choir reached the tunnel",
+     "the choir reached the crate",
+     "the choir reached the crate",
+     "the choir reached the crate"
+    ]
+   },
+   {
+    "from": [
+     "gemma-3-1b",
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B",
+     "bloom-560m",
+     "pythia-1.4b"
+    ],
+    "began": "the newspaper watched the rat",
+    "heard": [
+     "the newspaper watched the rat",
+     "the newspaper watched the rat",
+     "the newspaper watched the rat",
+     "the newspaper watched the elf",
+     "the newspaper watched the elf",
+     "the newspaper watched the elf"
+    ]
+   },
+   {
+    "from": [
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B",
+     "bloom-560m",
+     "pythia-1.4b",
+     "gemma-3-1b"
+    ],
+    "began": "the tank reached the guitarist",
+    "heard": [
+     "the vessel reached the guitarist",
+     "the vessel reached the guitarist",
+     "the vessel reached the guitarist",
+     "the vessel reached the musician",
+     "the vessel reached the musician",
+     "the vessel reached the musician"
+    ]
+   },
+   {
+    "from": [
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B",
+     "bloom-560m",
+     "pythia-1.4b",
+     "gemma-3-1b"
+    ],
+    "began": "the duck passed the magazine",
+    "heard": [
+     "the duck passed the magazine",
+     "the duck passed the magazine",
+     "the duck passed the magazine",
+     "the duck passed the magazine",
+     "the duck passed the cartridge",
+     "the duck passed the cartridge"
+    ]
+   },
+   {
+    "from": [
+     "mamba-1.4b",
+     "gpt2-medium",
+     "Qwen3-0.6B",
+     "bloom-560m",
+     "pythia-1.4b",
+     "gemma-3-1b"
+    ],
+    "began": "the agent pushed the author",
+    "heard": [
+     "the agent pushed the author",
+     "the agent pushed the author",
+     "the agent pushed the author",
+     "the agent pushed the author",
+     "the agent pushed the author",
+     "the manager pushed the author"
+    ]
+   }
+  ]
+ }
+}
