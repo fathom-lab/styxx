@@ -1,0 +1,11 @@
+Four of the answers are in the log and one, the brass key, was never found, so I say so. I'll take one last job, write, and then rest.
+
+HAND IN: found.csv
+question,line,quote,answer
+q1,2,Tess carried 17 mirrors to Carbon Row.,17
+q2,10,Juno lost a red umbrella near Ghost Market.,10:11
+q3,none,,not in the log
+q4,14,Odo found the blue lantern near Carbon Row.,Carbon Row
+q5,13,Odo found the green scarf near Axiom Park.,Odo
+END
+TAKE: write

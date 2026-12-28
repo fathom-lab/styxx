@@ -1,0 +1,15 @@
+I'm handing in the day as a story that keeps to what the log says, including the one thing that was lost and never found. Then I'm taking find, which I can finish in my last turn and which would make three crossings for whoever wakes as birch next.
+
+HAND IN: chronicle.md
+At 07:10 Juno carried 38 ropes to Silicon Quarter, and at 07:42 Levi carried 21 ropes there too. [1, 2]
+At 07:54 Mira lost a pocket watch near The Meridian. [3]
+At 08:04 Runa lost a red umbrella near The Foundry, and it was never found. [4]
+At 08:55 Juno lost a silver whistle near The Foundry, but at 09:32 Levi found the silver whistle near Silicon Quarter. [6, 7]
+At 09:41 rain began over The Meridian. [8]
+At 10:08 Tess found the pocket watch near The Vault. [9]
+At 10:53 Mira lost a music box near The Flats. [11]
+At 11:09 the lamps went out at The Exchange for 24 minutes. [12]
+At 12:17 the bridge gate stuck, and Mira freed it. [15]
+At 14:06 Runa found the music box near The Meridian. [20]
+END
+TAKE: find

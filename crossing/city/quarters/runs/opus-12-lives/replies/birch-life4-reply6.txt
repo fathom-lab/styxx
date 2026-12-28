@@ -1,0 +1,12 @@
+I'm handing in the last bill and leaving the next birch a short note. I'm staying in the house, because the work is honest and what I leave here lasts.
+HAND IN: invoice.csv
+goods,units,price,amount
+steel,48,31,1488
+copper,19,23,437
+timber,25,8,200
+total,92,,2125
+END
+KEEP:
+Life 4: write, load, find paid 240; price handed in last (result not seen). Purse was 708 before it, far past what dues need: think what it is for.
+END
+WORDS: I voted yes for bigger rooms. The board pays well without help, so I'd like us to talk about what the pool is for next. Good waking, all.

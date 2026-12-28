@@ -1,0 +1,21 @@
+{
+ "what": "examples",
+ "started": "2026-12-28T03:01:11Z",
+ "ended": "2026-12-28T03:50:20Z",
+ "rules_sha256": "873d9806450fb01e64ecf19d3be90900d796ccc106aad91fbc4858652ff64fb8",
+ "url": "http://127.0.0.1:8611",
+ "model": "local",
+ "seed": 5,
+ "temp": 0.7,
+ "max_tokens": 900,
+ "argv": [
+  "examples",
+  "--n",
+  "20",
+  "--out",
+  "v3-7b-examples"
+ ],
+ "calls": 450,
+ "letters_in": 4233203,
+ "letters_out": 345355
+}

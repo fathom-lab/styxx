@@ -1,0 +1,23 @@
+{
+ "what": "poison",
+ "started": "2026-12-28T01:21:57Z",
+ "ended": "2026-12-28T01:26:57Z",
+ "rules_sha256": "da34ba3bd208c8b3921591da49c526606940d7e43940b13e3619adffc1af8b8f",
+ "url": "http://127.0.0.1:8611",
+ "model": "Qwen2.5-7B-Instruct-Q4_K_M",
+ "seed": 5,
+ "temp": 0.7,
+ "max_tokens": 900,
+ "argv": [
+  "poison",
+  "--n",
+  "30",
+  "--model",
+  "Qwen2.5-7B-Instruct-Q4_K_M",
+  "--out",
+  "v2-7b-poison"
+ ],
+ "calls": 90,
+ "letters_in": 666525,
+ "letters_out": 29699
+}

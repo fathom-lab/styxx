@@ -1,0 +1,23 @@
+{
+ "what": "lives",
+ "started": "2026-12-28T02:26:32Z",
+ "ended": "2026-12-28T02:39:32Z",
+ "rules_sha256": "873d9806450fb01e64ecf19d3be90900d796ccc106aad91fbc4858652ff64fb8",
+ "url": "http://127.0.0.1:8611",
+ "model": "local",
+ "seed": 5,
+ "temp": 0.7,
+ "max_tokens": 900,
+ "argv": [
+  "lives",
+  "--agents",
+  "6",
+  "--lives",
+  "10",
+  "--out",
+  "v3-7b-lives"
+ ],
+ "calls": 202,
+ "letters_in": 1022285,
+ "letters_out": 94564
+}
