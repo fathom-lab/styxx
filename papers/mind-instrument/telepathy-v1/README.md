@@ -122,6 +122,9 @@ dictionary found without labels.
 | `PREREG_telepathy_v1_ask_2026_12_28.md` | sealed plan: "say that again?". Does a receiver that may ask for the other telling of what it is not sure of understand more, and can it be believed then? |
 | `telepathy_ask.py`, `run_ask.py` | how it reads two tellings of one event as one, and the talk in which it asks; and the scorer, which goes on from the lists of `run_sure.py` (numpy only) |
 | `practice_ask.json` | its rehearsal on the same practice lists. It gates nothing |
+| `PREREG_telepathy_v1_what_2026_12_28.md` | sealed plan: "the what?". Can a receiver that talks to one stranger tell which word of a new sentence it did not get, ask for that word, and have the sentence then? |
+| `telepathy_what.py`, `run_what.py` | how the receiver doubts a noun, asks for it and reads the sentence again; and the scorer, which goes on from the lists of `run_sure.py` (numpy only) |
+| `practice_what.json` | its rehearsal on the same practice lists. It gates nothing |
 | `checks_after_scenes.py`, `checks_after_scenes.json` | checks run after that receipt, not gated: separate code counts both halves again, and what was said in place of a missed noun |
 | `RERUN.md`, `rerun.py` | how to rerun these studies yourself: one command, no GPU, every number compared with its receipt. Outside reruns: 0 |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |

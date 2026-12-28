@@ -47,6 +47,7 @@ PREREG_ONCE = TV1 / "PREREG_telepathy_v1_once_2026_12_26.md"
 PREREG_TRUST = TV1 / "PREREG_telepathy_v1_trust_2026_12_27.md"
 PREREG_SURE = TV1 / "PREREG_telepathy_v1_sure_2026_12_28.md"
 PREREG_ASK = TV1 / "PREREG_telepathy_v1_ask_2026_12_28.md"
+PREREG_WHAT = TV1 / "PREREG_telepathy_v1_what_2026_12_28.md"
 
 
 def _load(name: str, path: Path):
@@ -3017,7 +3018,7 @@ def test_ask_every_event_is_said_once_and_a_dealt_answer_is_never_its_own():
     assert (got[0][0] != got[1][0]).any() and set(rn.LOCKED) < set(ra.LOCKED)
 
 
-@pytest.mark.parametrize("plan,runner", [(PREREG_SURE, "run_sure"), (PREREG_ASK, "run_ask")])
+@pytest.mark.parametrize("plan,runner", [(PREREG_SURE, "run_sure"), (PREREG_ASK, "run_ask"), (PREREG_WHAT, "run_what")])
 def test_sure_and_ask_plans_lock_every_file_they_stand_on_as_it_is(plan, runner):
     sys.path.insert(0, str(TV1)) if str(TV1) not in sys.path else None
     text, locked = plan.read_text(encoding="utf-8"), __import__(runner).LOCKED
@@ -3028,3 +3029,45 @@ def test_sure_and_ask_plans_lock_every_file_they_stand_on_as_it_is(plan, runner)
     old = json.loads((TV1 / f"practice_{runner[4:]}.json").read_text(encoding="utf-8"))
     assert old["group"] == "set_aside" and "not a receipt" in old["note"] and "prereg" not in old
     assert all(old["locked_sha256"][f] == h for f, h in got.items())
+
+
+# ---- what: "the what?" ------------------------------------------------------------------------------------------------
+
+def test_what_it_asks_for_the_noun_it_doubts_and_has_the_sentence_when_told():
+    import telepathy_trust as tt
+    import telepathy_what as tw
+    m, Y, t, a, _ = _two_tellings(9.0)
+    H, r = tw.Heard(m, Y[a], np.arange(192)), t[a]
+    one = tt.read_sure([m], [Y[a]], [np.arange(192)])[0]
+    assert (np.array([H.best(s)[0] for s in range(len(r))]) == one).all()       # with nothing told it reads as ever
+    got = [tw.ask(H, s, r[s, :2]) for s in range(len(r))]
+    end, words = np.array([x[0] for x in got]), np.array([len(x[2]) for x in got])
+    assert (end == r).all(1).mean() > (one == r).all(1).mean() + 0.2 and 0 < words.mean() < 2 and all(x[3] for x in got)
+    asked = [(s, x[2][0]) for s, x in enumerate(got) if x[2] and (one[s, :2] != r[s, :2]).sum() == 1]
+    assert np.mean([one[s, k] != r[s, k] for s, k in asked]) > 0.6              # mostly for the one of the two it had wrong
+    wrong = np.array([tw.ask(H, (s + 1) % len(r), r[s, :2])[0] for s in range(len(r))])
+    assert (wrong == r).all(1).mean() < 0.1                                     # the words alone are not the sentence
+
+
+def test_what_told_nouns_stay_and_ruled_out_ones_go():
+    import telepathy_what as tw
+    m, Y, t, a, _ = _two_tellings(9.0)
+    H = tw.Heard(m, Y[a], np.arange(192))
+    for s in range(12):
+        e, top = H.best(s)
+        assert H.best(s, (7, None))[0][0] == 7 and H.best(s, (None, 9))[0][1] == 9 and H.best(s, (7, 9))[0][:2] == (7, 9)
+        assert H.best(s, but=(e[0], None))[0][0] != e[0] and H.best(s, but=(None, e[1]))[0][1] != e[1]
+        d = H.doubts(s, e, top)
+        assert min(d) >= 0 and H.doubts(s, H.best(s, (e[0], None))[0], top, (e[0], None))[0] == np.inf
+
+
+def test_what_every_event_is_said_once():
+    import run_scenes as rc
+    import run_sure as rn
+    import run_what as rh
+    import scene_set as sc
+    import sentence_set as ss
+    test = rc.in_vocabulary(ss.tellings(sc.events()), 2)
+    a, b = rh.said_in(test, 0), rh.said_in(test, 1)
+    assert len({tuple(x) for x in test[a, :3]}) == 192 and 60 < test[a, 3].sum() < 132 and (a != b).any()
+    assert set(rn.LOCKED) < set(rh.LOCKED)

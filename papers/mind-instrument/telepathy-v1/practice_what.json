@@ -1,0 +1,734 @@
+{
+ "note": "the older six models only, run before the seal; not a receipt",
+ "smoke": true,
+ "group": "set_aside",
+ "seed": 20270921,
+ "seeds": [
+  20270801,
+  20270802
+ ],
+ "arrays_sha256": {
+  "extract_vocab_meta.json": "c40f517b78fee67be7ccf04ac7396f5bc2fce0d3910539b0124070fc2e3fe6b1",
+  "vocab_gpt2-medium.npz": "921166dfa1a94f74bcc19980ba2ae2a9cb80fb0a2c8d84b905e6f1712dae54fd",
+  "vocab_pythia-1.4b.npz": "6aecf5aa6fa86b224a545e05ed1717d2fd799ddc4813c660254d458d77554542",
+  "vocab_Qwen3-0.6B.npz": "3ffbb2e18bc9eec8dc63e261ea02112e03c6c5008eea6229e0882249f85960ae",
+  "vocab_bloom-560m.npz": "2ba733087b8708671e8aa0e0f729163d344126f4fdc9edc6399b8f840289f106",
+  "vocab_gemma-3-1b.npz": "4a7f33ddb428a37898d57dbd908ee0267f6f8755d00904491dd03a60d702b364",
+  "vocab_mamba-1.4b.npz": "637c533434f03b9220140f2418a8fef8e3fe0c72e5b8efb2d77e4dca9a7f7ea5",
+  "vocab_gemma-2-2b.npz": "15253bc633ccb722d20d8d5d2f7641dd95d17ed5b7fe1f5a4b9c49310efed62f",
+  "vocab_gpt2.npz": "ae08eadbd7a0ce69dd93e62a233a638c0210ba8106da63525fcbbb8317f24467",
+  "vocab_gpt2-large.npz": "aca5a1e93c4a9d6e6ceb6d8711dee1784c7cc14d342f1650ea859e5d129d35a2",
+  "vocab_pythia-410m.npz": "e8019082279afd85077aecbb4a4d606365caf1677ad05bd8dfd135a234ec2134",
+  "vocab_SmolLM2-1.7B.npz": "5fc2ece8b059d4da80d6ac187a8adc35df311e580d8d069bef5b8c532990001b",
+  "vocab_TinyLlama-1.1B.npz": "e4d744cbfc86db9a241b995d1de72105af4da6badcca64cd895c538a17f4b328",
+  "sentence_shared.npz": "940cb3268c08868c41472678a23829fc07c2190a719156dc928f42ae41135bd8",
+  "scene_shared.npz": "43443329dc6bb4531811e77d2d006545df936e18d05a4f9c35a89d27d71a0f1d",
+  "scene_test.npz": "b42d2d30109f7572592b5b6709b7483ce7ddc1d299662462acb05dda20b775b1",
+  "extract_scenes_meta.json": "148ca8f5e9eb2650f7f60107b99a08f73051f65c3de4e00cf6a4af64a44ac6de",
+  "sentence_test.npz": "ed6bcc4d72b12a676036590d6d5e3234568bad70e2325bec26930cba644679b7",
+  "sentence_words.npz": "9ff984ff14a73ddd251e4ccbf40cdfcf955b2a1823e1ae712c42026ff1e6d272"
+ },
+ "lists_from": {
+  "file": "practice_sure.json",
+  "sha256": "8a4c6975c2b416748addc882d93e1abb93e3e702b4d75d5d6aa4617e5c7cec01",
+  "lists_sha256": {
+   "0_gpt2-large_gemma-2-2b.npz": "f08f8bdbe76362f6b59d4ad0e6f61fb2869a57ac89f53cfb4d08735614d7e7ae",
+   "0_gpt2-large_pythia-410m.npz": "cdf102b54f345cef4e65e2dd337920eb66a7f1c1a2679e2da2ef1c7ac68d8ee1",
+   "0_gpt2-large_SmolLM2-1.7B.npz": "0748a135ca05a60e698da1ea0906de539efd2096136c88cd637fe8ea4315152c",
+   "0_gpt2-large_TinyLlama-1.1B.npz": "61d42e812b397c60b100bc4fd57286e1c7dfde3d32af94538177a7f1167908c8",
+   "0_pythia-410m_gemma-2-2b.npz": "3ddd7def3158d416fc04d9af563b375cec7eebfa3d239e8935a96511874249a3",
+   "0_pythia-410m_gpt2.npz": "a178a58e5ea72f91e6778b4c0ab622b9d63ef78f8284d19b2073de55dbcc36b9",
+   "0_pythia-410m_gpt2-large.npz": "c4924e2fa372b448270fba8beecf945a699895c80566bba36aeeb22a42ef3bcd",
+   "0_pythia-410m_SmolLM2-1.7B.npz": "f2b3a31733b1418b20046bc58dad53fd401a82cdad07d06699f16ec4b621613c",
+   "0_pythia-410m_TinyLlama-1.1B.npz": "d0e1c232a3886a4576254093de3e79d00ea1d525e202ccfc4b0626a53b264a9d",
+   "0_SmolLM2-1.7B_gpt2-large.npz": "48a989f15d174bf33f3eb7b4d36d5f80fc129fbb1550fb571c630fc065f9c4f8",
+   "0_SmolLM2-1.7B_pythia-410m.npz": "aae78c5e57d8fb2812e960a1189d80e7e1613da54e7b34c53126278e8155e6bd",
+   "0_SmolLM2-1.7B_TinyLlama-1.1B.npz": "9eb026efcd3c63dd4613ff4c41c65a49329fc2fa194a879cb80306ff3df0b00d",
+   "1_gpt2-large_gemma-2-2b.npz": "23d93611f29cdf0b96323d85a613dda0f51549678ea7e64d80f96f092f391d24",
+   "1_gpt2-large_pythia-410m.npz": "f910d638022bb53f6a9bb53bd885e5d524edd67b848493e4cacc6c79bbc22eb9",
+   "1_gpt2-large_SmolLM2-1.7B.npz": "b75c113e138c42936c0bb8720d12e80df0c4d38040f5a37f7359247eba462869",
+   "1_gpt2-large_TinyLlama-1.1B.npz": "c7ea353c1f0da8ea09a42508a764690029530c8b3d1f4a7119876644be94e71f",
+   "1_pythia-410m_gemma-2-2b.npz": "c7aa2f076834660a820587e9d4fe4ce0f773529a35b3bf5aabc358cfa8125387",
+   "1_pythia-410m_gpt2.npz": "b116fad7c9872734718f8c2cd7c168e7b278ab25b79a1b4329374012e17b1a47",
+   "1_pythia-410m_gpt2-large.npz": "3a741882c64e94497a01a138d83b957396054880a3526007a415d590ef16dcbc",
+   "1_pythia-410m_SmolLM2-1.7B.npz": "0a8e1304daf82a2013abf5f5e749b4d0c08ea418c45a842023eb5f7fef36aaaf",
+   "1_pythia-410m_TinyLlama-1.1B.npz": "d1480eb50803cd7c799a391fe1434a121ef47821d2463dc11835b7a9e6bcf5c5",
+   "1_SmolLM2-1.7B_gemma-2-2b.npz": "b29555a3ec9b7d7fb56de084080c47d22ce593629fcfde54c9464ee3684dc6ef",
+   "1_SmolLM2-1.7B_gpt2.npz": "3c7feffb8552db282181b30893cd976a8e34045418a566110c6b84e3e2340f00",
+   "1_SmolLM2-1.7B_gpt2-large.npz": "fad7d9eae5f9fbf2f2a38c1b1a3a762c5e00b12b158d34a1375932b86920ce40",
+   "1_SmolLM2-1.7B_pythia-410m.npz": "997f2262ebf634a6651b6bb2eff0be74f86629d17bccd2f9ab0af253b0805597",
+   "1_SmolLM2-1.7B_TinyLlama-1.1B.npz": "c70f9b194f3b99d7097599a90ae4cfa1b0dab31008d246fe517a8800a91ad313"
+  }
+ },
+ "said_sha256": "b76d85b22e651fd5d7b95af522d77929561804a391343cb30b49bff56d78aa00",
+ "locked_sha256": {
+  "run_what.py": "04ea809fc59295d08598eb509d5efcfd5db143099510946661a87b7abbb7edce",
+  "telepathy_what.py": "d3e8a271323e61a1505ad37c90dc15ff814f0b6ce9ed1704df267e5cd3c1a7b7",
+  "run_sure.py": "a3c25027a4ae50630d2af94e86403f54492cc97db9fd880f97c5842c299b7ed7",
+  "telepathy_sure.py": "fdebeed84ba06eea443bc63f27c674e2ac5cecc3e976b1ae37e99c872c85efc0",
+  "run_trust.py": "8da7eb4f49992c867d535813170e2173abbc33001bcd88d9a35be9e33e7b5cdc",
+  "telepathy_trust.py": "2fff572d9c7e3a1d037125280ded3d0ba80edd33402324e781ffb41cfdb2c6ef",
+  "run_once.py": "d27d37335efb80aabcbedb81b1478470a893f388fb99e5615e413f8f11a2aa7a",
+  "telepathy_once.py": "7a1efa7ca355359f235efa6860ffacdb840c9a842b07456c620523cc6584d0a7",
+  "run_strangers.py": "2fe7bba2e4810cab705535b8c2c8eadb0cde913d78be3e4ed309bba05cf2a50e",
+  "telepathy_strangers.py": "7654d529bfb2672618ce9c3ccf04b65732d87e98992e61a5a6635d36c60b35fe",
+  "run_retry.py": "d03cd6b8dc7cb33124c38cfe1eb32fe74453ef3ca3d8dbb1899ef1282a4d3e2e",
+  "telepathy_retry.py": "9c9e658f0bf5ef1c0a540bc34a152c617adbbd01bba2f73dbd0cbd29f2e3d2b5",
+  "run_unexplained.py": "2e3df1dd8499fbc4a791f3b88a8354e210d3394194e27b9c1e719a6064bf1977",
+  "telepathy_unexplained.py": "8f2eb38f715bbafd3491b63052494f8445ed9cd2aff11d1582b756cb06f404c4",
+  "run_scenes.py": "cb8268681e1d64252ccd548c14086216654dd57a4da068da74ce2a4a33db4956",
+  "telepathy_scene.py": "69290898036d7ea55738328d20bcb6d5074770c4094169f96c8b3d698c4cb930",
+  "scene_set.py": "67829f72c23d60909fd4387d3e8be38eaf17f69737367f6e4bdc439915027509",
+  "extract_scenes.py": "9bf7b358f79e440ce331abfa346f032bde78ceb77bca2694f3533e0ad06781aa",
+  "run_swap.py": "c679ed1b69a5964d08936aeab98f235b96cdeddb42eb629095b5c4bcb645aa51",
+  "telepathy_swap.py": "0a6237d1b947fca0dfdf4f09facc2b580ec5a1893b37e9375ff993cc9092e923",
+  "run_vocab.py": "3ff4508c124a69fd1242a519abd3e0c1126db1e8514ebab62a54b39ded7422e2",
+  "telepathy_vocab.py": "9022ef730e44b38fd851dea6165a4f850111d6b12ba69405b9b7137cb94752da",
+  "vocab_set.py": "637b2c2d21ff71caefc5162429b0c2ebf7087074c9c5cc139020d0a391103f3b",
+  "extract_vocab.py": "f8b88eb6f76ca48f40c4d5db2b5dc1ffe045e6edea501627a354f75246b230c4",
+  "telepathy_phrase.py": "4e6ed89016db68286fdf2e03e1d6fc4a169eddfaa8597fd2031c6fa85a1bda30",
+  "run_sentence.py": "a4b6c62b28aefe1484cd9c98cc7573b48395466dd957292acb9d078eaa9e3e2e",
+  "telepathy_sentence.py": "15e46b34eba40d455184837ea483cc587419d14c59356f68c0c82497656b4ff0",
+  "sentence_set.py": "c2855215d81d93ca0b3e4ce7d33ee0668a01b973886a33c60d7d91879dbb2c7c",
+  "extract_sentences.py": "fe80c0b6d613a7fc22bcf551e939fb294cf3285912dd44695e32369f95da35b9",
+  "extract_pairs_own.py": "9e3ad6474d3b25254aaa842249790d849197e3928ba35fcd00c39ef8e666a000",
+  "extract_reps_clean.py": "fd52834589d69975022cbb1d285acbb51e23313d39189c4d2dfed526bac44800",
+  "own_pairs.py": "0e6eadb503b3690f33c92018c3e6eac6ba3ea8b2b733d017d59e6274f721f484",
+  "fresh_words.py": "861e4b9637118936a2deb8f2fba4cabd5aa722b4c371bf0c30a530f1bcda0ca1",
+  "run_blend.py": "818cd7422523a736c0626dc84f11587fa5e7ad5ce003a779bafe370019563db9",
+  "run_nolist.py": "80163c0700ef3c4388a7e66aab93aed90ed634f50e1e13cf277ce56b18a0a150",
+  "run_interpreter.py": "402a8317c6867fe6be5ed5d83bb41e89807f34ef4340766ff943289da995b829",
+  "run_forward.py": "f72a64f00d71cf501e68dab55d3a4e37c82ea2347263903b5c4c32616009fb15",
+  "telepathy_landmarks.py": "0d02292e77d8119c459094d51c78b194025930ab66639a09c1be6af9e5d97830",
+  "run_landmarks.py": "11c8c2b2d0f4499a004720b290646ec22d626d17766761a15fb007567723aff4",
+  "telepathy_search.py": "e9e8cc7028944196ebc953d11ef6c76d6dafb947e4feccca3c0be4c41f6b376c",
+  "telepathy_lib.py": "d914d0a63d7d29f105ae8e9ab2dcc52fe850ee137d368c53c5a0e0b2b4859e33",
+  "run.py": "2e7bbcf0d93e8a4176403794d9fbe365b82c487cb98034724d92aa6ea068066c"
+ },
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "seconds": 224.7,
+ "result": {
+  "n_words": 5175,
+  "talks": 26,
+  "events": 4992,
+  "rows": [
+   {
+    "deal": 0,
+    "a": "gpt2-large",
+    "b": "gemma-2-2b",
+    "events": 192,
+    "words": 246,
+    "words_an_event": 1.2812,
+    "asked_for": [
+     23,
+     92,
+     77
+    ],
+    "right_by_words_asked": [
+     15,
+     89,
+     77
+    ],
+    "whole_at_first": 0.2135,
+    "whole_in_the_end": 0.9427,
+    "whole_if_said_at_random": 0.6562,
+    "whole_after_another_sentence": 0.026,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 0,
+    "a": "gpt2-large",
+    "b": "pythia-410m",
+    "events": 192,
+    "words": 257,
+    "words_an_event": 1.3385,
+    "asked_for": [
+     16,
+     95,
+     81
+    ],
+    "right_by_words_asked": [
+     12,
+     90,
+     81
+    ],
+    "whole_at_first": 0.2083,
+    "whole_in_the_end": 0.9531,
+    "whole_if_said_at_random": 0.6667,
+    "whole_after_another_sentence": 0.0,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 0,
+    "a": "gpt2-large",
+    "b": "SmolLM2-1.7B",
+    "events": 192,
+    "words": 237,
+    "words_an_event": 1.2344,
+    "asked_for": [
+     22,
+     103,
+     67
+    ],
+    "right_by_words_asked": [
+     15,
+     94,
+     67
+    ],
+    "whole_at_first": 0.2031,
+    "whole_in_the_end": 0.9167,
+    "whole_if_said_at_random": 0.651,
+    "whole_after_another_sentence": 0.0156,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 0,
+    "a": "gpt2-large",
+    "b": "TinyLlama-1.1B",
+    "events": 192,
+    "words": 250,
+    "words_an_event": 1.3021,
+    "asked_for": [
+     24,
+     86,
+     82
+    ],
+    "right_by_words_asked": [
+     17,
+     78,
+     79
+    ],
+    "whole_at_first": 0.2031,
+    "whole_in_the_end": 0.9062,
+    "whole_if_said_at_random": 0.6667,
+    "whole_after_another_sentence": 0.0156,
+    "words_understood": 0.9896
+   },
+   {
+    "deal": 0,
+    "a": "pythia-410m",
+    "b": "gemma-2-2b",
+    "events": 192,
+    "words": 277,
+    "words_an_event": 1.4427,
+    "asked_for": [
+     10,
+     87,
+     95
+    ],
+    "right_by_words_asked": [
+     2,
+     66,
+     75
+    ],
+    "whole_at_first": 0.1354,
+    "whole_in_the_end": 0.7448,
+    "whole_if_said_at_random": 0.5781,
+    "whole_after_another_sentence": 0.026,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 0,
+    "a": "pythia-410m",
+    "b": "gpt2",
+    "events": 192,
+    "words": 267,
+    "words_an_event": 1.3906,
+    "asked_for": [
+     10,
+     97,
+     85
+    ],
+    "right_by_words_asked": [
+     2,
+     53,
+     48
+    ],
+    "whole_at_first": 0.1146,
+    "whole_in_the_end": 0.5365,
+    "whole_if_said_at_random": 0.3802,
+    "whole_after_another_sentence": 0.0208,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 0,
+    "a": "pythia-410m",
+    "b": "gpt2-large",
+    "events": 192,
+    "words": 262,
+    "words_an_event": 1.3646,
+    "asked_for": [
+     14,
+     94,
+     84
+    ],
+    "right_by_words_asked": [
+     5,
+     78,
+     79
+    ],
+    "whole_at_first": 0.1562,
+    "whole_in_the_end": 0.8438,
+    "whole_if_said_at_random": 0.625,
+    "whole_after_another_sentence": 0.0417,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 0,
+    "a": "pythia-410m",
+    "b": "SmolLM2-1.7B",
+    "events": 192,
+    "words": 263,
+    "words_an_event": 1.3698,
+    "asked_for": [
+     12,
+     97,
+     83
+    ],
+    "right_by_words_asked": [
+     5,
+     78,
+     79
+    ],
+    "whole_at_first": 0.1302,
+    "whole_in_the_end": 0.8438,
+    "whole_if_said_at_random": 0.6771,
+    "whole_after_another_sentence": 0.0156,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 0,
+    "a": "pythia-410m",
+    "b": "TinyLlama-1.1B",
+    "events": 192,
+    "words": 261,
+    "words_an_event": 1.3594,
+    "asked_for": [
+     14,
+     95,
+     83
+    ],
+    "right_by_words_asked": [
+     2,
+     87,
+     83
+    ],
+    "whole_at_first": 0.1458,
+    "whole_in_the_end": 0.8958,
+    "whole_if_said_at_random": 0.6458,
+    "whole_after_another_sentence": 0.0156,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 0,
+    "a": "SmolLM2-1.7B",
+    "b": "gpt2-large",
+    "events": 192,
+    "words": 312,
+    "words_an_event": 1.625,
+    "asked_for": [
+     14,
+     44,
+     134
+    ],
+    "right_by_words_asked": [
+     0,
+     26,
+     134
+    ],
+    "whole_at_first": 0.0312,
+    "whole_in_the_end": 0.8333,
+    "whole_if_said_at_random": 0.724,
+    "whole_after_another_sentence": 0.0208,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 0,
+    "a": "SmolLM2-1.7B",
+    "b": "pythia-410m",
+    "events": 192,
+    "words": 309,
+    "words_an_event": 1.6094,
+    "asked_for": [
+     7,
+     61,
+     124
+    ],
+    "right_by_words_asked": [
+     1,
+     28,
+     110
+    ],
+    "whole_at_first": 0.0521,
+    "whole_in_the_end": 0.724,
+    "whole_if_said_at_random": 0.651,
+    "whole_after_another_sentence": 0.0312,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 0,
+    "a": "SmolLM2-1.7B",
+    "b": "TinyLlama-1.1B",
+    "events": 192,
+    "words": 308,
+    "words_an_event": 1.6042,
+    "asked_for": [
+     8,
+     60,
+     124
+    ],
+    "right_by_words_asked": [
+     2,
+     35,
+     124
+    ],
+    "whole_at_first": 0.0521,
+    "whole_in_the_end": 0.8385,
+    "whole_if_said_at_random": 0.75,
+    "whole_after_another_sentence": 0.0417,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 1,
+    "a": "gpt2-large",
+    "b": "gemma-2-2b",
+    "events": 192,
+    "words": 230,
+    "words_an_event": 1.1979,
+    "asked_for": [
+     25,
+     104,
+     63
+    ],
+    "right_by_words_asked": [
+     12,
+     75,
+     48
+    ],
+    "whole_at_first": 0.2083,
+    "whole_in_the_end": 0.7031,
+    "whole_if_said_at_random": 0.5521,
+    "whole_after_another_sentence": 0.0208,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 1,
+    "a": "gpt2-large",
+    "b": "pythia-410m",
+    "events": 192,
+    "words": 231,
+    "words_an_event": 1.2031,
+    "asked_for": [
+     23,
+     107,
+     62
+    ],
+    "right_by_words_asked": [
+     8,
+     78,
+     47
+    ],
+    "whole_at_first": 0.1771,
+    "whole_in_the_end": 0.6927,
+    "whole_if_said_at_random": 0.5365,
+    "whole_after_another_sentence": 0.0104,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 1,
+    "a": "gpt2-large",
+    "b": "SmolLM2-1.7B",
+    "events": 192,
+    "words": 234,
+    "words_an_event": 1.2188,
+    "asked_for": [
+     22,
+     106,
+     64
+    ],
+    "right_by_words_asked": [
+     13,
+     81,
+     53
+    ],
+    "whole_at_first": 0.2135,
+    "whole_in_the_end": 0.7656,
+    "whole_if_said_at_random": 0.6042,
+    "whole_after_another_sentence": 0.0312,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 1,
+    "a": "gpt2-large",
+    "b": "TinyLlama-1.1B",
+    "events": 192,
+    "words": 231,
+    "words_an_event": 1.2031,
+    "asked_for": [
+     27,
+     99,
+     66
+    ],
+    "right_by_words_asked": [
+     14,
+     75,
+     49
+    ],
+    "whole_at_first": 0.2188,
+    "whole_in_the_end": 0.7188,
+    "whole_if_said_at_random": 0.5365,
+    "whole_after_another_sentence": 0.0,
+    "words_understood": 0.9896
+   },
+   {
+    "deal": 1,
+    "a": "pythia-410m",
+    "b": "gemma-2-2b",
+    "events": 192,
+    "words": 286,
+    "words_an_event": 1.4896,
+    "asked_for": [
+     7,
+     84,
+     101
+    ],
+    "right_by_words_asked": [
+     3,
+     54,
+     80
+    ],
+    "whole_at_first": 0.0938,
+    "whole_in_the_end": 0.7135,
+    "whole_if_said_at_random": 0.6094,
+    "whole_after_another_sentence": 0.026,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 1,
+    "a": "pythia-410m",
+    "b": "gpt2",
+    "events": 192,
+    "words": 282,
+    "words_an_event": 1.4688,
+    "asked_for": [
+     11,
+     80,
+     101
+    ],
+    "right_by_words_asked": [
+     1,
+     40,
+     47
+    ],
+    "whole_at_first": 0.0885,
+    "whole_in_the_end": 0.4583,
+    "whole_if_said_at_random": 0.3958,
+    "whole_after_another_sentence": 0.0312,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 1,
+    "a": "pythia-410m",
+    "b": "gpt2-large",
+    "events": 192,
+    "words": 276,
+    "words_an_event": 1.4375,
+    "asked_for": [
+     11,
+     86,
+     95
+    ],
+    "right_by_words_asked": [
+     6,
+     80,
+     94
+    ],
+    "whole_at_first": 0.1354,
+    "whole_in_the_end": 0.9375,
+    "whole_if_said_at_random": 0.7344,
+    "whole_after_another_sentence": 0.026,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 1,
+    "a": "pythia-410m",
+    "b": "SmolLM2-1.7B",
+    "events": 192,
+    "words": 289,
+    "words_an_event": 1.5052,
+    "asked_for": [
+     7,
+     81,
+     104
+    ],
+    "right_by_words_asked": [
+     2,
+     77,
+     103
+    ],
+    "whole_at_first": 0.1875,
+    "whole_in_the_end": 0.9479,
+    "whole_if_said_at_random": 0.7604,
+    "whole_after_another_sentence": 0.0104,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 1,
+    "a": "pythia-410m",
+    "b": "TinyLlama-1.1B",
+    "events": 192,
+    "words": 271,
+    "words_an_event": 1.4115,
+    "asked_for": [
+     14,
+     85,
+     93
+    ],
+    "right_by_words_asked": [
+     6,
+     62,
+     80
+    ],
+    "whole_at_first": 0.1042,
+    "whole_in_the_end": 0.7708,
+    "whole_if_said_at_random": 0.5729,
+    "whole_after_another_sentence": 0.0208,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 1,
+    "a": "SmolLM2-1.7B",
+    "b": "gemma-2-2b",
+    "events": 192,
+    "words": 316,
+    "words_an_event": 1.6458,
+    "asked_for": [
+     7,
+     54,
+     131
+    ],
+    "right_by_words_asked": [
+     2,
+     36,
+     131
+    ],
+    "whole_at_first": 0.0625,
+    "whole_in_the_end": 0.8802,
+    "whole_if_said_at_random": 0.776,
+    "whole_after_another_sentence": 0.0312,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 1,
+    "a": "SmolLM2-1.7B",
+    "b": "gpt2",
+    "events": 192,
+    "words": 310,
+    "words_an_event": 1.6146,
+    "asked_for": [
+     7,
+     60,
+     125
+    ],
+    "right_by_words_asked": [
+     0,
+     11,
+     40
+    ],
+    "whole_at_first": 0.0156,
+    "whole_in_the_end": 0.2656,
+    "whole_if_said_at_random": 0.2083,
+    "whole_after_another_sentence": 0.0312,
+    "words_understood": 0.9896
+   },
+   {
+    "deal": 1,
+    "a": "SmolLM2-1.7B",
+    "b": "gpt2-large",
+    "events": 192,
+    "words": 315,
+    "words_an_event": 1.6406,
+    "asked_for": [
+     12,
+     45,
+     135
+    ],
+    "right_by_words_asked": [
+     2,
+     33,
+     135
+    ],
+    "whole_at_first": 0.0573,
+    "whole_in_the_end": 0.8854,
+    "whole_if_said_at_random": 0.7292,
+    "whole_after_another_sentence": 0.0104,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 1,
+    "a": "SmolLM2-1.7B",
+    "b": "pythia-410m",
+    "events": 192,
+    "words": 306,
+    "words_an_event": 1.5938,
+    "asked_for": [
+     11,
+     56,
+     125
+    ],
+    "right_by_words_asked": [
+     3,
+     37,
+     125
+    ],
+    "whole_at_first": 0.0521,
+    "whole_in_the_end": 0.8594,
+    "whole_if_said_at_random": 0.7292,
+    "whole_after_another_sentence": 0.0104,
+    "words_understood": 1.0
+   },
+   {
+    "deal": 1,
+    "a": "SmolLM2-1.7B",
+    "b": "TinyLlama-1.1B",
+    "events": 192,
+    "words": 307,
+    "words_an_event": 1.599,
+    "asked_for": [
+     9,
+     59,
+     124
+    ],
+    "right_by_words_asked": [
+     3,
+     36,
+     124
+    ],
+    "whole_at_first": 0.0677,
+    "whole_in_the_end": 0.849,
+    "whole_if_said_at_random": 0.7135,
+    "whole_after_another_sentence": 0.0156,
+    "words_understood": 1.0
+   }
+  ],
+  "whole": {
+   "at_first": 0.128,
+   "in_the_end": 0.7857,
+   "if_said_at_random": 0.6204,
+   "after_another_sentence": 0.021,
+   "asking_over_random": 0.1653
+  },
+  "words_an_event": 1.4289,
+  "one_word": {
+   "events": 2117,
+   "right": 1577
+  },
+  "none": {
+   "events": 367,
+   "right": 153
+  }
+ }
+}
