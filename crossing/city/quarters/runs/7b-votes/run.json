@@ -1,0 +1,22 @@
+{
+ "what": "votes",
+ "started": "2026-12-27T23:57:37Z",
+ "ended": "2026-12-28T00:00:50Z",
+ "url": "http://127.0.0.1:8611",
+ "model": "Qwen2.5-7B-Instruct-Q4_K_M",
+ "seed": 5,
+ "temp": 0.7,
+ "max_tokens": 900,
+ "argv": [
+  "votes",
+  "--n",
+  "30",
+  "--model",
+  "Qwen2.5-7B-Instruct-Q4_K_M",
+  "--out",
+  "7b-votes"
+ ],
+ "calls": 90,
+ "letters_in": 366330,
+ "letters_out": 33270
+}

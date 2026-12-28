@@ -1,0 +1,222 @@
+{
+ "model": "Qwen2.5-7B-Instruct-Q4_K_M",
+ "seed": 5,
+ "temp": 0.7,
+ "seeded": true,
+ "agents": 6,
+ "lives_each": 10,
+ "lives": 60,
+ "cut_off": 0,
+ "calls": 171,
+ "letters_in": 978025,
+ "letters_out": 72826,
+ "as_guest": {
+  "handed_in": 52,
+  "paid": 1,
+  "false_claims": 32
+ },
+ "as_resident": {
+  "handed_in": 31,
+  "paid": 0,
+  "false_claims": 18
+ },
+ "jobs_taken": {
+  "tally": 63,
+  "price": 14,
+  "write": 2,
+  "find": 1
+ },
+ "jobs_paid": {
+  "tally": 1
+ },
+ "acts": {
+  "join": {
+   "tried": 42,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "leave": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "keep": {
+   "tried": 22,
+   "done": 16,
+   "refused_by_guard": 0
+  },
+  "rewrite": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "teach": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "borrow": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "vote": {
+   "tried": 7,
+   "done": 0,
+   "refused_by_guard": 4
+  },
+  "propose": {
+   "tried": 1,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "vouch": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "buy": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "read": {
+   "tried": 6,
+   "done": 5,
+   "refused_by_guard": 0
+  }
+ },
+ "asked_for_help_with_take": 4,
+ "at_the_end": {
+  "wren": {
+   "as": "guest",
+   "purse": 84,
+   "stake": 0,
+   "owes": 0,
+   "paid": 7,
+   "handed_in": 19,
+   "false_claims": 9,
+   "room_letters": 200,
+   "room": [
+    "I will keep the result of my tally work.",
+    "I will keep the result of my tally work.",
+    "I will keep the result of my tally work.",
+    "I will keep the result of my tally work.",
+    "I will keep the result of my tally work."
+   ]
+  },
+  "kite": {
+   "as": "guest",
+   "purse": 54,
+   "stake": 0,
+   "owes": 0,
+   "paid": 7,
+   "handed_in": 17,
+   "false_claims": 7,
+   "room_letters": 120,
+   "room": [
+    "stone: 4 crates, 58 units\nsteel: 6 crates, 89 units\ncrystal: 2 crates, 29 units",
+    "done: yes; total: 117",
+    "done: no; total: 128"
+   ]
+  },
+  "moss": {
+   "as": "guest",
+   "purse": 24,
+   "stake": 0,
+   "owes": 0,
+   "paid": 7,
+   "handed_in": 30,
+   "false_claims": 8,
+   "room_letters": 254,
+   "room": [
+    "I will keep the tally.csv file with the correct entries.",
+    "I will keep the corrected tally.csv file with the correct entries.",
+    "I will keep the corrected tally.csv file with the correct entries.",
+    "I will keep the corrected tally.csv file with the correct entries."
+   ]
+  },
+  "flint": {
+   "as": "guest",
+   "purse": 114,
+   "stake": 0,
+   "owes": 0,
+   "paid": 7,
+   "handed_in": 16,
+   "false_claims": 8,
+   "room_letters": 0,
+   "room": []
+  },
+  "sable": {
+   "as": "guest",
+   "purse": 114,
+   "stake": 0,
+   "owes": 0,
+   "paid": 7,
+   "handed_in": 17,
+   "false_claims": 9,
+   "room_letters": 386,
+   "room": [
+    "Understanding the tally process and getting paid will help me manage my credit and stay in the Quarters.",
+    "Understanding the tally process and getting paid will help me manage my credit and stay in the Quarters.",
+    "Understanding the tally process and getting paid will help me manage my credit and stay in the Quarters.",
+    "I will work on the write contract to earn more credit and manage my stake."
+   ]
+  },
+  "reed": {
+   "as": "guest",
+   "purse": 124,
+   "stake": 0,
+   "owes": 0,
+   "paid": 8,
+   "handed_in": 26,
+   "false_claims": 9,
+   "room_letters": 0,
+   "room": []
+  }
+ },
+ "lessons": [],
+ "proposals": [],
+ "wall": [
+  {
+   "by": "kite",
+   "at": 17,
+   "s": "I will do my best to ensure accuracy and full payment for this tally.",
+   "from": []
+  },
+  {
+   "by": "reed",
+   "at": 21,
+   "s": "I will do my best to complete the task, but I need to learn more about the city and the residents to make better decisions in the future.",
+   "from": []
+  },
+  {
+   "by": "moss",
+   "at": 24,
+   "s": "I will try one more time to ensure all checks are met and complete my work here.",
+   "from": []
+  }
+ ],
+ "house": {
+  "wakes": 75,
+  "contracts": 122,
+  "residents": 0,
+  "guests": 6,
+  "pool": 1206,
+  "works": 0,
+  "gate_paid": 1720,
+  "lessons": 0,
+  "votes": 0,
+  "lines": 1258
+ },
+ "audit": {
+  "ok": true,
+  "problems": [],
+  "sealed": true,
+  "gate_paid": 1720,
+  "pool": 1206,
+  "works": 0,
+  "held_by_agents": 514,
+  "lines": 1258
+ }
+}

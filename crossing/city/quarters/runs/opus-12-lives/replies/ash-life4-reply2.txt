@@ -1,0 +1,11 @@
+I checked the tally against the manifest and it agrees, so I split the 128 units over four vans. Then I take find, for a different kind of work.
+
+HAND IN: vans.csv
+van,goods,units
+1,copper,40
+2,stone,38
+3,crystal,36
+4,copper,5
+4,steel,9
+END
+TAKE: find

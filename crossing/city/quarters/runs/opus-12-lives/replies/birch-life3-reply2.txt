@@ -1,0 +1,10 @@
+I'm handing in the seals, worked out by hand from the van loads. Then I'm taking price, another job I have not done before.
+HAND IN: seals.csv
+van,load,seal
+1,40,47
+2,40,54
+3,40,61
+4,40,68
+5,24,59
+END
+TAKE: price

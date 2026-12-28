@@ -1,5 +1,7 @@
 # The city page in a real browser (measured 2026-12-27, between about 22:48Z and 22:58Z UTC)
 
+The cloud session's newer page was measured again on 2026-12-28: the section before "Not tested".
+
 Page: `crossing/city/darkcity.html` at commit 51869572, served from 127.0.0.1 by python http.server.
 Machine: Windows 11 laptop, Intel Arc integrated graphics (xe-lpg) plus an RTX 4070 laptop GPU, 240 Hz panel
 (a blank page gets 238.8 animation frames a second), display scale 1.5.
@@ -44,6 +46,39 @@ So on this machine the fallback engine is more than twice as fast as the default
   is heavy for this build, not what a phone will do.
 - A Playwright screenshot of the page in WebKit shows a black canvas; reading the canvas pixels shows that is the
   screenshot, not the page.
+
+## The newer page, measured again (2026-12-28, between about 05:05Z and 05:16Z UTC)
+
+Page: `crossing/city/darkcity.html` at commit e1660c6e of `claude/project-thread-a1dwm9`, which is 24 commits after
+the one this branch stands on. It was exported to a scratch folder and served from 127.0.0.1. Same machine, same
+browser pane, same way of counting, 8 seconds each, the page as it opens (it shows one agent's words, 212 of 216).
+
+| viewport (CSS px) | canvas (device px) | frames/s | median ms | p95 ms | worst ms | WebGL2 draw calls a second |
+|---|---|---|---|---|---|---|
+| 278 x 832 (the pane as it stood) | 417 x 1248 | 239.3 | 4.2 | 4.3 | 8.4 | 5,748 |
+| 1280 x 800 | 1920 x 1200 | 224.4 | 4.2 | 8.3 | 12.6 | 5,840 |
+| 375 x 812 phone emulation | 563 x 1218 | 238.3 | 4.2 | 4.3 | 12.6 | 6,198 |
+
+- The page now draws with WebGL2 from the start. In the two runs where it was counted (the first two rows), no
+  WebGPU work was submitted in 8 seconds. About 24 to 26 WebGL2 draw calls ran for each frame.
+- The first 8 seconds after the first load gave 228.9 frames a second at 278 x 832. The row above is the next run.
+- On its default engine the older page got 80 frames a second at 278 x 832, 68 at 1280 x 800 and 130 at phone
+  size, each while playing back (the tables above).
+- The first and third rows are at the panel's own rate, which is 240 a second. The second row, 224.4, is a little
+  under it. So they show that the page keeps up, or nearly keeps up, with this panel on this machine. They do not show how much room is left, and they say nothing about a phone's chip.
+
+At phone size (375 x 812, an Android user agent, 5 touch points):
+- Nothing overflows sideways, and no element reaches outside the screen.
+- 15 controls are in view. Six are under 44 px one way: the name "Bodkin" (60 x 28), the first of the three links at the top (41 x 44), the three
+  words inside the text that can be tapped ("pairam", "ludoush", "swapped": 28 high), and "Read it all" (71 x 40).
+- One line is cut with three dots: the line under the words ("Bodkin reads a message in the new la..."). "Full log"
+  stands beside it.
+- The smallest text is 15 px.
+- A screenshot shows the city drawn with buildings and lit windows, the words and the controls. Nothing overlaps.
+- The console showed nothing from this page on its first load: no error and no warning.
+
+Not done this time: Safari's engine, the `?gl` switch, dragging and zooming, turning the phone sideways, and the
+sheets behind the three links at the top, "Travel", "Ask them" and "Full log". None was opened.
 
 ## Not tested
 - Any real phone (its GPU, heat, Safari itself, finger gestures).

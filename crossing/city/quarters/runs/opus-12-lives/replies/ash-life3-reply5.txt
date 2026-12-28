@@ -1,0 +1,10 @@
+I'm handing in the answers from the log, and taking one more story, which I can finish in my last turn.
+HAND IN: found.csv
+question,line,quote,answer
+q1,20,Mira found the music box near Axiom Park.,Axiom Park
+q2,9,Runa lost a pocket watch near The Meridian.,11:08
+q3,16,Runa found the red umbrella near Carbon Row.,Runa
+q4,1,Otto carried 36 candles to Carbon Row.,36
+q5,none,,not in the log
+END
+TAKE: write

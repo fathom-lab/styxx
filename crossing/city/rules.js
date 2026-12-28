@@ -96,7 +96,10 @@ function parse(text, open) {
 function act(S, life, s) {
   const no = why => ({ ok: false, k: s.k, name: s.name || s.a, why }), by = life.n, pay = c => { life.stuff = one(life.stuff - c); };
   if (s.k === "build" || s.k === "add") {
-    const parts = [], bad = []; for (const l of s.lines) { const p = shape(l); if (!p) bad.push(clean(l, 40) + " isn't a shape"); else if (p.no) bad.push(p.no); else parts.push(p); } const cost = one(parts.reduce((a, p) => a + p.cost, 0));
+    const parts = [], bad = []; for (const l of s.lines) { const p = shape(l); if (!p) bad.push(clean(l, 40) + " isn't a shape"); else if (p.no) bad.push(p.no); else parts.push(p); }
+    /* the same shape in the same spot adds nothing anyone can see. On day 25 somebody paid for one twice */
+    if (s.k === "add" && S.v === 2) { const q = find(S, s.name), has = q && new Set(q.parts.map(says)); if (has) { const n = parts.length; for (let i = n - 1; i >= 0; i--) if (has.has(says(parts[i]))) parts.splice(i, 1); if (parts.length < n) bad.push((n - parts.length) + (n - parts.length === 1 ? " shape is" : " shapes are") + " there already, so nothing was paid for it"); } }
+    const cost = one(parts.reduce((a, p) => a + p.cost, 0));
     if (parts.length > PARTS) return no("a place can hold " + PARTS + " shapes"); if (!parts.length) return no(bad[0] || "there are no shapes in it"); if (cost > life.stuff) return no("it takes " + cost + " steps of line and you have " + life.stuff);
     if (s.k === "add") { const p = find(S, s.name); if (!p) return no("nothing here has that name"); if (p.first) return no("the first tower can't be changed"); if (p.parts.length + parts.length > PARTS) return no("it has as many parts as a place can hold"); pay(cost); const f = S.events.length; p.parts.push(...parts.map(q => ({ ...q, by, f }))); happen(S, { k: "add", life: by, id: S.places.indexOf(p), cost }); return { ok: true, k: s.k, name: p.name, cost, bad }; }
     if (!s.name) return no("it needs a name"); if (find(S, s.name)) return no("something here already has that name"); if (!Number.isFinite(s.x) || !Number.isFinite(s.z)) return no("write where it stands, like AT 4, -3"); const x = one(s.x), z = one(s.z);
