@@ -116,6 +116,12 @@ dictionary found without labels.
 | `practice_trust.json` | its rehearsal on the older six models. It gates nothing |
 | `receipt_trust.json`, `receipt_trust_said.npz`, `RESULT_telepathy_v1_trust_2026_12_27.md` | its receipt, what each receiver took each list and the messages to say, and the write-up: **four result gates of five, a partial miss**. It claimed 17 lists of 60 and none was wrong, where the receiver before, held to the same line, was wrong in 15 of 46. Of the sentences it was sure of 0.192 were wrong. **Of the new messages it was sure of 0.265 were wrong, against a bar of 0.2, and it left 15 lists that were right unclaimed** |
 | `checks_after_trust.py`, `checks_after_trust.json` | checks run after that receipt, not gated: that nothing is on both lists or told twice, every claim counted again, how strongly active and passive sentences carry their verb in each model, and every message it was sure of and had wrong |
+| `PREREG_telepathy_v1_sure_2026_12_28.md` | sealed plan: can a receiver that hears several strangers say the same things tell how well it understands each of them, and be sure only when it should be? It asks again for the line that the trust study missed |
+| `telepathy_sure.py`, `run_sure.py` | how the receiver asks the strangers about each other: how well it understands each one by how they agree, which way round their sentences are, and which new messages to be sure of; and the scorer (numpy only) |
+| `practice_sure.json` | its rehearsal on the older six models, two deals. It gates nothing |
+| `PREREG_telepathy_v1_ask_2026_12_28.md` | sealed plan: "say that again?". Does a receiver that may ask for the other telling of what it is not sure of understand more, and can it be believed then? |
+| `telepathy_ask.py`, `run_ask.py` | how it reads two tellings of one event as one, and the talk in which it asks; and the scorer, which goes on from the lists of `run_sure.py` (numpy only) |
+| `practice_ask.json` | its rehearsal on the same practice lists. It gates nothing |
 | `checks_after_scenes.py`, `checks_after_scenes.json` | checks run after that receipt, not gated: separate code counts both halves again, and what was said in place of a missed noun |
 | `RERUN.md`, `rerun.py` | how to rerun these studies yourself: one command, no GPU, every number compared with its receipt. Outside reruns: 0 |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
