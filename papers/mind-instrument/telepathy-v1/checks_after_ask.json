@@ -1,0 +1,86 @@
+{
+ "what_is_said": {
+  "events": 1344,
+  "answers_of_another_event": 0,
+  "dealt_answers_of_its_own": 0
+ },
+ "sure": {
+  "at_once": 66,
+  "sure": 470,
+  "wrong": 13,
+  "not_as_the_runner": 0
+ },
+ "what_asking_did": {
+  "whole to whole": 456,
+  "wrong to whole": 491,
+  "wrong to wrong": 362,
+  "whole to wrong": 35
+ },
+ "sure_and_wrong": [
+  [
+   "bloom-560m",
+   "the market dropped the whale (passive)",
+   "the market dropped the sheep (passive)"
+  ],
+  [
+   "gemma-3-1b",
+   "the author moved the mayor (passive)",
+   "the writer moved the mayor (passive)"
+  ],
+  [
+   "gemma-3-1b",
+   "the editor passed the monkey (passive)",
+   "the editor reached the monkey (passive)"
+  ],
+  [
+   "gemma-3-1b",
+   "the mayor passed the driver",
+   "the mayor reached the driver"
+  ],
+  [
+   "gemma-3-1b",
+   "the newspaper crushed the widow",
+   "the newspaper crushed the wife"
+  ],
+  [
+   "gemma-3-1b",
+   "the statue reached the student (passive)",
+   "the statue passed the student (passive)"
+  ],
+  [
+   "mamba-1.4b",
+   "the duck joined the widow (passive)",
+   "the duck joined the wife (passive)"
+  ],
+  [
+   "gpt2-medium",
+   "the girl replaced the tourist",
+   "the girlfriend replaced the tourist"
+  ],
+  [
+   "gpt2-medium",
+   "the reporter dropped the bride (passive)",
+   "the reporter dropped the actress (passive)"
+  ],
+  [
+   "gpt2-medium",
+   "the tourist watched the girl (passive)",
+   "the tourist watched the girlfriend (passive)"
+  ],
+  [
+   "bloom-560m",
+   "the frog covered the pig",
+   "the monkey covered the pig"
+  ],
+  [
+   "bloom-560m",
+   "the patient crushed the editor (passive)",
+   "the patient crushed the professor (passive)"
+  ],
+  [
+   "mamba-1.4b",
+   "the son touched the theater (passive)",
+   "the grandson touched the theater (passive)"
+  ]
+ ]
+}
