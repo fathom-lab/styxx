@@ -1,0 +1,221 @@
+{
+ "counted_again": {
+  "messages": 6912,
+  "right before": 6223,
+  "right after, over all rounds": 137132,
+  "misunderstood": 28,
+  "mended, over all rounds": 525,
+  "verbs_before": 0.9003,
+  "verbs_after": 0.992,
+  "mended": 0.9375,
+  "whole_before": 0.8223,
+  "whole_after": 0.9049,
+  "tables_not_one_to_one": 0
+ },
+ "by_votes": {
+  "claimed": 0.9863,
+  "all": 0.9782
+ },
+ "heard_as_the_same_wrong_verb": {
+  "share_mean": 0.9643,
+  "every_time": 26
+ },
+ "misunderstood": [
+  [
+   "gpt2-medium, gemma-3-1b, deal 1",
+   "reached",
+   "carried",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "gpt2-medium, gemma-3-1b, deal 1",
+   "passed",
+   "reached",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "gpt2-medium, gemma-3-1b, deal 1",
+   "carried",
+   "passed",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "pythia-1.4b, gpt2-medium, deal 1",
+   "moved",
+   "pushed",
+   "12 of 24",
+   "2 of 20"
+  ],
+  [
+   "pythia-1.4b, gemma-3-1b, deal 1",
+   "reached",
+   "passed",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "pythia-1.4b, gemma-3-1b, deal 1",
+   "passed",
+   "carried",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "pythia-1.4b, gemma-3-1b, deal 1",
+   "carried",
+   "matched",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "pythia-1.4b, gemma-3-1b, deal 1",
+   "matched",
+   "dropped",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "pythia-1.4b, gemma-3-1b, deal 1",
+   "dropped",
+   "reached",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "mamba-1.4b, gemma-3-1b, deal 1",
+   "followed",
+   "moved",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "mamba-1.4b, gemma-3-1b, deal 1",
+   "pushed",
+   "replaced",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "mamba-1.4b, gemma-3-1b, deal 1",
+   "touched",
+   "covered",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "mamba-1.4b, gemma-3-1b, deal 1",
+   "covered",
+   "pushed",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "mamba-1.4b, gemma-3-1b, deal 1",
+   "replaced",
+   "followed",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "mamba-1.4b, gemma-3-1b, deal 1",
+   "moved",
+   "touched",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "gpt2-medium, gemma-3-1b, deal 2",
+   "pushed",
+   "matched",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "gpt2-medium, gemma-3-1b, deal 2",
+   "matched",
+   "dropped",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "gpt2-medium, gemma-3-1b, deal 2",
+   "dropped",
+   "pushed",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "gpt2-medium, mamba-1.4b, deal 2",
+   "passed",
+   "dropped",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "gpt2-medium, mamba-1.4b, deal 2",
+   "dropped",
+   "passed",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "pythia-1.4b, Qwen3-0.6B, deal 2",
+   "pushed",
+   "faced",
+   "24 of 24",
+   "19 of 20"
+  ],
+  [
+   "pythia-1.4b, Qwen3-0.6B, deal 2",
+   "touched",
+   "moved",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "pythia-1.4b, Qwen3-0.6B, deal 2",
+   "faced",
+   "pushed",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "pythia-1.4b, Qwen3-0.6B, deal 2",
+   "moved",
+   "touched",
+   "24 of 24",
+   "19 of 20"
+  ],
+  [
+   "bloom-560m, gpt2-medium, deal 2",
+   "pushed",
+   "moved",
+   "12 of 24",
+   "5 of 20"
+  ],
+  [
+   "bloom-560m, gpt2-medium, deal 2",
+   "joined",
+   "matched",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "bloom-560m, gpt2-medium, deal 2",
+   "carried",
+   "joined",
+   "24 of 24",
+   "20 of 20"
+  ],
+  [
+   "bloom-560m, gpt2-medium, deal 2",
+   "matched",
+   "pushed",
+   "24 of 24",
+   "20 of 20"
+  ]
+ ]
+}

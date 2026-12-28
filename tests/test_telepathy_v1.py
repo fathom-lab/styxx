@@ -48,6 +48,7 @@ PREREG_TRUST = TV1 / "PREREG_telepathy_v1_trust_2026_12_27.md"
 PREREG_SURE = TV1 / "PREREG_telepathy_v1_sure_2026_12_28.md"
 PREREG_ASK = TV1 / "PREREG_telepathy_v1_ask_2026_12_28.md"
 PREREG_WHAT = TV1 / "PREREG_telepathy_v1_what_2026_12_28.md"
+PREREG_ROOM = TV1 / "PREREG_telepathy_v1_room_2026_12_28.md"
 
 
 def _load(name: str, path: Path):
@@ -1930,7 +1931,7 @@ def test_sentence_plan_tests_models_no_study_here_has_read():
                                                                 "retry")}
     after |= {f"RESULT_telepathy_v1_{s}_2026_12_26.md" for s in ("strangers", "once")}
     after.add("RESULT_telepathy_v1_trust_2026_12_27.md")
-    after |= {f"RESULT_telepathy_v1_{s}_2026_12_28.md" for s in ("sure", "ask", "what")}
+    after |= {f"RESULT_telepathy_v1_{s}_2026_12_28.md" for s in ("sure", "ask", "what", "room")}
     for p in TV1.glob("RESULT_*.md"):
         if p.name not in after:
             text = p.read_text(encoding="utf-8")
@@ -2201,7 +2202,7 @@ def test_swap_runner_uses_the_two_studies_words_and_sentences_unchanged():
                                         ("scenes", PREREG_SCENES), ("unexplained", PREREG_UNEXPLAINED),
                                         ("retry", PREREG_RETRY), ("strangers", PREREG_STRANGERS),
                                         ("once", PREREG_ONCE), ("trust", PREREG_TRUST), ("sure", PREREG_SURE),
-                                        ("ask", PREREG_ASK), ("what", PREREG_WHAT)])
+                                        ("ask", PREREG_ASK), ("what", PREREG_WHAT), ("room", PREREG_ROOM)])
 def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(name, plan):
     from styxx.prereg_ci import rescore
     rec = json.loads((TV1 / f"receipt_{name}.json").read_text(encoding="utf-8"))
@@ -2212,9 +2213,11 @@ def test_december_25_receipts_are_the_sealed_tables_reading_of_their_numbers(nam
         on = TV1 / "receipt_sure.json"
         assert rec["lists_from"]["sha256"] == hashlib.sha256(on.read_bytes()).hexdigest()
         assert json.loads(on.read_text(encoding="utf-8"))["result"]["control"]["ok"] == 1
+    elif name == "room":                                    # this one goes on from what two receipts stored, and its control is a gate
+        assert len(rec["goes_on_from_sha256"]) == 4 and rec["gates"]["G_ctrl"]
     else:
         assert rec["result"]["control"]["ok"] == 1
-    for f, h in rec["arrays_sha256"].items():
+    for f, h in {**rec.get("arrays_sha256", {}), **rec.get("goes_on_from_sha256", {})}.items():
         assert hashlib.sha256((TV1 / f).read_bytes()).hexdigest() == h, f
     text = (TV1 / plan.name.replace("PREREG", "RESULT")).read_text(encoding="utf-8")
     assert f"## verdict: `{rec['verdict']}`" in text and "Outside reruns: 0" in text
@@ -3026,7 +3029,8 @@ def test_ask_every_event_is_said_once_and_a_dealt_answer_is_never_its_own():
     assert (got[0][0] != got[1][0]).any() and set(rn.LOCKED) < set(ra.LOCKED)
 
 
-@pytest.mark.parametrize("plan,runner", [(PREREG_SURE, "run_sure"), (PREREG_ASK, "run_ask"), (PREREG_WHAT, "run_what")])
+@pytest.mark.parametrize("plan,runner", [(PREREG_SURE, "run_sure"), (PREREG_ASK, "run_ask"), (PREREG_WHAT, "run_what"),
+                                         (PREREG_ROOM, "run_room")])
 def test_sure_and_ask_plans_lock_every_file_they_stand_on_as_it_is(plan, runner):
     sys.path.insert(0, str(TV1)) if str(TV1) not in sys.path else None
     text, locked = plan.read_text(encoding="utf-8"), __import__(runner).LOCKED
@@ -3132,3 +3136,81 @@ def test_what_write_up_says_what_the_words_did_and_what_the_sentence_did():
     assert (r["none"]["events"], r["none"]["right"]) == (227, 90) and "it had 90 whole" in text
     assert {x["a"] for x in r["rows"]} == {"gpt2-medium", "pythia-1.4b", "bloom-560m", "mamba-1.4b"} and len(r["rows"]) == 18
     assert "Two words said by themselves would give both nouns" in text
+
+
+# ---- room: saying back what was heard ---------------------------------------------------------------------------------
+
+def _room(k=6, wrong=4, n=16, each=24, seed=0):
+    """Models that hear each other, each with some verbs of each other taken for one another, every time."""
+    r = np.random.default_rng(seed)
+    own, names, heard = np.repeat(np.arange(n), each), list("abcdef")[:k], {}
+    for a in names:
+        for b in names:
+            if a != b:
+                to, x = np.arange(n), r.choice(n, wrong, replace=False)
+                to[x] = np.roll(x, 1)
+                heard[(a, b)] = to[own]
+    return own, names, heard
+
+
+def _after(own, names, heard, seed=0, **kw):
+    import telepathy_room as tm
+    said, back = tm.round_of(heard, own, names, 16, np.random.default_rng(seed), **kw)
+    return np.mean([(to[heard[(a, me)]] == own).mean() for me in names
+                    for a, to in tm.work_out(me, heard, own, names, said, back, 16).items()])
+
+
+def test_room_mends_what_each_had_misunderstood_and_dealt_answers_do_not():
+    own, names, heard = _room()
+    assert np.mean([(h == own).mean() for h in heard.values()]) == 0.75
+    assert _after(own, names, heard) > 0.97 and _after(own, names, heard, dealt=True) < 0.25
+    own, names, heard = _room(wrong=0)                      # nothing was misunderstood, and nothing is spoilt
+    assert _after(own, names, heard) == 1.0
+
+
+def _swapped(own, names, heard, who):
+    """What `who(a, b)` says is heard with two verbs taken for one another; what every one but the first makes of the first."""
+    import telepathy_room as tm
+    to = np.arange(16)
+    to[[3, 4]] = [4, 3]
+    heard = {(a, b): (to[h] if who(a, b) else h) for (a, b), h in heard.items()}
+    said, back = tm.round_of(heard, own, names, 16, np.random.default_rng(0))
+    return [tm.work_out(m, heard, own, names, said, back, 16) for m in names[1:]]
+
+
+def test_room_does_not_find_what_is_misunderstood_the_same_way_on_both_sides():
+    own, names, heard = _room(wrong=0)
+    for got in _swapped(own, names, heard, lambda a, b: "a" in (a, b)):     # everybody has a wrong, and a everybody
+        assert (got["a"] == np.arange(16)).all()                            # every answer fits, so all of them keep it
+
+
+def test_room_what_all_have_wrong_of_one_who_has_them_right_is_left_to_chance():
+    own, names, heard = _room(wrong=0)
+    for got in _swapped(own, names, heard, lambda a, b: a == "a"):
+        # what a says speaks for the one, what a answers for the other, as often: which of the two wins hangs on rounding
+        assert sorted(got["a"][[3, 4]]) == [3, 4] and all(got["a"][v] == v for v in range(16) if v not in (3, 4))
+        assert all((got[m] == np.arange(16)).all() for m in got if m != "a")
+
+
+def test_room_a_listener_uses_only_what_it_heard():
+    import telepathy_room as tm
+    own, names, heard = _room(seed=3)
+    said, back = tm.round_of(heard, own, names, 16, np.random.default_rng(1))
+    mine = {q: h for q, h in heard.items() if q[1] == "c"}
+    a, b = tm.work_out("c", heard, own, names, said, back, 16), tm.work_out("c", mine, own, names, said, back, 16)
+    assert set(a) == set(names) - {"c"} and all((a[m] == b[m]).all() for m in a)
+
+
+def test_room_write_up_says_what_was_mended_how_many_it_takes_and_what_is_not_found():
+    r, c, text = _written("room")
+    k = c["counted_again"]
+    assert (k["verbs_before"], k["verbs_after"], k["mended"]) == \
+           (r["verbs"]["claimed"]["before"], r["verbs"]["claimed"]["after"], r["misunderstood"]["mended"])
+    assert abs(k["whole_after"] - r["whole"]["after"]) < 2e-4 and k["misunderstood"] == r["misunderstood"]["verbs"] == 28
+    for x in (*r["verbs"]["claimed"].values(), *r["verbs"]["all"].values(), *r["whole"].values(), *c["by_votes"].values(),
+              *(x["after"] for x in r["by_size_of_the_room"].values())):
+        assert f"{x:.3f}" in text, x
+    assert r["by_size_of_the_room"]["2"]["after"] <= r["by_size_of_the_room"]["2"]["before"] and "**Two are not enough.**" in text
+    assert all("| " + " | ".join(x) + " |" in text for x in c["misunderstood"]) and len(c["misunderstood"]) == 28
+    assert c["heard_as_the_same_wrong_verb"]["every_time"] == 26 and k["tables_not_one_to_one"] == 0
+    assert "What is misunderstood the same way on both sides is not found" in text and "was too simple" in text and "Outside reruns: 0" in text
