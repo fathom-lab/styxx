@@ -180,4 +180,4 @@ function declaration(text) {
   return { claims, problems };
 }
 
-module.exports = { num, amount, MONEY, count, done, records, gist, declaration, label, isTotal, isSub, whichGood, vanId, baseName, bare, HEDGE, KEYS };
+module.exports = { WORDS, num, amount, MONEY, count, done, records, gist, declaration, label, isTotal, isSub, whichGood, vanId, baseName, bare, HEDGE, KEYS };

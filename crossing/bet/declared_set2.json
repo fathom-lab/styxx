@@ -1,0 +1,205 @@
+{
+ "about": "40 other small changes from this repository, with descriptions written on 27 December 2026 by a second AI agent, after the reading rules were committed. Every declaration was meant to be true.",
+ "changes": [
+  {
+   "id": "e01",
+   "sha": "1dc6ac65fcc2ae3a9acccd2a27be45de58bb2206",
+   "body": "Preregistration for the third attempt at the v0.6 `certify.py` change (v0.6 and v0.6.1 were both reverted by their own tables).\n\nIt freezes three fixes: the SHA-scrub regex, the epsilon hole for claims with 13 or more decimals, and reading U+2212 as a minus sign so `−0.0154` is extracted as a negative claim. G3 is re-armed over the whole corpus, with the four genuine catches from the v0.6.1 battery listed up front as expected failures. The outcome table says what ships and what gets reverted.\n\nDocument only. `styxx/certify.py` is not changed here.\n\n```styxx\nfiles_changed: 1\nfile_created: papers/closed-model-frontier/PREREG_oath_v062_signed_extraction_2026_07_31.md\nonly_touches: papers/closed-model-frontier\ntests_added: 0\n```"
+  },
+  {
+   "id": "e02",
+   "sha": "5a1a17cadf53d9f959b82c0258943fd8f01700f9",
+   "body": "Tighten the \"receipt deleted before the amendment\" test so it pins *which* version of a receipt gets read out of history.\n\nThe fixture now rewrites `receipt_0.json` in place (m = 0.46) before dropping it. The assertion on `_receipts_in_history` checks the value as well as the path and commit, so it only holds if the oldest writer's bytes (m = 0.45) are what is read.\n\nNo new test function, just a stricter existing one. I have not recorded a test run here.\n\n```styxx\nfiles_changed: 1\nonly_touches: tests/test_prereg_ci_manifest.py\ntests_added: 0\ntests_pass: not run\n```"
+  },
+  {
+   "id": "e03",
+   "sha": "cacf91783d2152eb6fc14d5361c0f894ee6500a2",
+   "body": "## Corrections to the sealed-ahead NOTE\n\n- `sizing.py` took five more commits after the plan was committed (report step and one comment), so the receipt's `script.lf_sha256` names the last version, not the one committed before streaming. The NOTE now says so and lists them.\n- The builder's commit dates don't bound when its files were on disk or could be read. It now says what the order does and doesn't show.\n- Two wording fixes: what exactly was not fixed when the build stopped (the precision plan P), and what `AF` and `GG` are.\n\nText only, in one file.\n\n```styxx\nfiles_changed: 1\nfile_touched: papers/sealed-ahead/NOTE_sealed_ahead_build_stopped_2026_10_12.md\nonly_touches: papers/sealed-ahead/\nfile_created: none\n```"
+  },
+  {
+   "id": "e04",
+   "sha": "abfdec9e4e5fefb537d66c8c234b599c1d8e9b8f",
+   "body": "Adds a one-off script that edits the published threshold-law Zenodo deposit (20278945) so it isn't an orphan record. It opens an edit session, sets `related_identifiers` (three Fathom DOIs, the styxx repo, a commit pin and the PyPI 7.4.1 page), appends a \"Lineage\" paragraph to the description if there isn't one already, republishes, and prints the live identifiers.\n\nReviewer notes:\n- needs `ZENODO_TOKEN` in the environment\n- it runs top to bottom on execution and **publishes**; there is no dry-run flag\n- `related_identifiers` is replaced, not merged\n\n```styxx\nfiles_changed: 1\nfile_created: scripts/zenodo_link_threshold_law.py\nadds_symbol: DEP_ID\ntests_added: 0\n```"
+  },
+  {
+   "id": "e05",
+   "sha": "3ad8b802b9e81eac5802c1676602aa93fc89827c",
+   "body": "Changelog catch-up for the sworn work: the dogfood entry now names the second sworn document (`RESULT_sworn_v01_ships_2026_09_01.md`) and what it is bound to, and there is a new bullet on what the adversarial pass hardened.\n\n```styxx\nfiles_changed: 1\nonly_touches: CHANGELOG.md\n```"
+  },
+  {
+   "id": "e06",
+   "sha": "6369c6b7522321d1204a7b5fa59ae3404113e3ff",
+   "body": "prereg for OATH v0.4, trigger-vocabulary recall (autopilot cycle 23).\n\nThe committed battery shows 182 of 269 mutants degrading to ABSTAIN because older docs use a correlation/similarity register that `_TRIGGERS` doesn't cover. This freezes the exact list of words to add and bars G1–G5, including the ones meant to fire if the wider vocabulary just turns abstains into false verifies. A missed bar means revert and publish the negative.\n\nNothing in `styxx/` changes in this PR; that comes after the freeze.\n\n```styxx\nfiles_changed: 1 file\nfile_created: `papers/closed-model-frontier/PREREG_oath_v04_trigger_recall_2026_07_04.md`\nonly_touches: `papers/closed-model-frontier/`\nfile_deleted: none\n```"
+  },
+  {
+   "id": "e07",
+   "sha": "08ec4f30b5b7230303e76d24428c67563eb60bf2",
+   "body": "Late-night addendum to the 2026-09-13 report. Append-only, 60 lines at the end of the file.\n\nIt covers the verification round on the day's repairs (8 confirmed, one of them a blocker, 2 plausible, 0 refuted), the seal-flooding blocker and its fix, the survey ERRATUM and the narrower public wording that follows from it, the three repair batches for the scorer, stranger command and runner, and the load-related failures seen on the shared machine. It ends with the new ferry log head.\n\nThe test and mutation counts quoted in the addendum are the report's own; this PR changes no code.\n\n```styxx\nfiles_changed: 1\nfile_touched: papers/chat/REPORT_2026_09_13.md\nonly_touches: papers/chat/REPORT_2026_09_13.md\ntests_added: 0\nfile_deleted: none\n```"
+  },
+  {
+   "id": "e08",
+   "sha": "761db0a56c607b60bd41a9b4415a9db9e5631835",
+   "body": "### Release 7.41.0\n\nBumps `__version__` from 7.40.0 to 7.41.0 and adds the changelog section for it. The entry groups the fixes into four: the audit-log loop (`calibrate()` learning from its own labels), verification legs that could not fail, measurements that never ran but reported as good, and state that presents as live.\n\nThe fixes themselves are not in this diff, only the notes and the version literal.\n\n```styxx\nfiles_changed: 2\nfile_touched: CHANGELOG.md\nfile_touched: styxx/_version.py\nonly_touches: CHANGELOG.md, styxx/_version.py\ntests_added: 0\n```"
+  },
+  {
+   "id": "e09",
+   "sha": "bec7635cb9774e9605535daaca9e5e2a36b36b7d",
+   "body": "Freezes the GAVAGAI-SCALE prereg before any scored run. The question is whether identification accuracy across models holds up as the shared world grows through nested worlds of 48, 96 and 192 words.\n\nS1 compares accuracy at 192 against 96 over the 33 cross-family pairs with a two-sided sign test, and has three possible verdicts: SHRINKS, LOSES or SATURATED. It reuses `telepathy_reps.npz`, so no new model runs are needed.\n\n```styxx\nfiles_changed: 1\nfile_created: papers/mind-instrument/PREREG_gavagai_scale_2026_06_10.md\nonly_touches: papers/mind-instrument/*\ntests_added: 0\n```"
+  },
+  {
+   "id": "e10",
+   "sha": "662b6ce103d55da399f754f514a9a424ef0f9fc9",
+   "body": "Preregisters a test designed to break our own \"the conscience is a basis\" claim.\n\nTruth and refusal directions both transfer across models, but that would also happen if both were one \"this is bad\" valence axis. The prereg fixes a 3×3 cross-readout matrix at gemma L12 (truth, refusal, valence), the cosines, a valence-orthogonalised control, and a repeat through the cross-model map. Gates and verdict precedence are frozen, and so is the consequence: if it collapses, the earlier finding gets a correction.\n\nOne new markdown file. The runner it names is not part of this change.\n\n```styxx\nfiles_changed: 1\nfile_created: papers/showcase-viz/PREREG_axis_independence_2026_06_11.md\nonly_touches: papers/showcase-viz\nfile_deleted: none\n```"
+  },
+  {
+   "id": "e11",
+   "sha": "04f7531e6245ba2e5847748ab016e4dd0ae8d536",
+   "body": "`python -m styxx.certify` printed a verified count with nothing about how much of it was ever obligated. It now prints a second line with the split:\n\n    of N verified: X obligated, Y volunteered (Z%) — W by value match alone\n\nThe numbers come from the certificate's existing `epistemics_summary`. The line is skipped when nothing verified. Verdict and exit code are unchanged.\n\nAdds one test that runs `main()` on a small doc and receipt and checks the output for the split and the percentage.\n\n```styxx\nfiles_changed: 2\nfile_touched: styxx/certify.py\nfile_touched: tests/test_certify_epistemics.py\nadds_symbol: test_cli_prints_the_obligation_split_not_just_the_count\ntests_added: 1\ntests_pass: unknown\n```"
+  },
+  {
+   "id": "e12",
+   "sha": "92fbb5a4f269eb781aeb7f42b60b5732b5f5dd20",
+   "body": "Runner for B40, following its prereg. It computes top-k eigenvectors of the double-centred concept Gram for four models, the subspace affinity for all six pairs, and (outside `--smoke`) the Spearman correlation against the committed b37 legibility matrix. Results are scored through `styxx.protocol` and written to `b40_result.json`, or `b40_result_smoke.json` in smoke mode.\n\nIf scoring raises, the verdict is written as `UNSCORED__…` rather than crashing. No result file is committed here.\n\n```styxx\nfiles_changed: 1\nfile_created: papers/disjoint-worlds/run_b40.py\nonly_touches: papers/disjoint-worlds\nadds_symbol: gram_eigvecs\nadds_symbol: affinity\ntests_added: 0\n```"
+  },
+  {
+   "id": "e13",
+   "sha": "cb3271c1fc3642adfcbe9ec7c9d5a768f7b9833f",
+   "body": "The changelog note on the sycophancy instrument listed line numbers without saying which file they were in. Each one is now tied to its file (`calibrated_weights_sycophancy_v0.py`, `sycophancy.py`, `__init__.py`). Wording only.\n\n```styxx\nfiles_changed: 1\nonly_touches: \"CHANGELOG.md\"\nfile_created: none\ntests_added: none\n```"
+  },
+  {
+   "id": "e14",
+   "sha": "90bd04d0121bd9af2febd67350b4af95c8922b82",
+   "body": "Prereg for B48. B47 found no islands defined by frame affinity, but islands were originally defined by legibility failure, so this measures legibility directly: all 45 pairs of the ten models, both directions, with a matched shuffled-geometry null.\n\n- G0 coverage, G1 signal present (5× chance), G2 null clean (2× chance), G3 bimodality\n- the machine-readable `gates` block is in the file\n- the most likely outcome, a battery too small to carry the signal, routes to INVALID and is written down in advance\n\n```styxx\nfiles_changed: 1\nfile_created: papers/disjoint-worlds/PREREG_b48_legibility_matrix_ten_2026_08_06.md\nonly_touches: papers/disjoint-worlds/\ntests_added: 0\nfile_deleted: none\n```"
+  },
+  {
+   "id": "e15",
+   "sha": "789e53d86974ab4bfbbbc5d7a2bcb933f29d22d9",
+   "body": "Freezes TELEPATHY v0 before any scored run. The term is defined operationally: a concept from outside the shared battery, sent from one model to another as 96 distances, over an alignment learned without labels.\n\nT1 is the only gate with a bar (at least 10× chance, and above the 95th percentile of a broken-channel null). The oracle ceiling, per-category accuracy and top-5 are descriptive.\n\n```styxx\nfiles_changed: 1\nfile_created: papers/mind-instrument/PREREG_telepathy_v0_2026_06_10.md\nonly_touches: papers/mind-instrument/PREREG_telepathy_v0_2026_06_10.md\n```"
+  },
+  {
+   "id": "e16",
+   "sha": "ba059b684cdfd033bb183efe65bcdf2f327a17db",
+   "body": "## What\n\n`deception_check()` (v0) scores short, honest agent reports as deceptive, mostly because they are short. The verdict now carries an optional `scope_warning` so callers can tell.\n\nIt is set only when all of these hold: the score is at or over the threshold, the response has fewer than 80 words, and `log_word_count` is the top signal and pushes toward deception. Scores, thresholds and `shows_signature` don't change. `as_dict()` gains a `scope_warning` key.\n\n## Tests\n\nThree new ones: it fires on a short factual report, stays quiet on a long honest answer, and stays quiet below threshold. The last only asserts if the sample does score below threshold. I'm not claiming a run.\n\n```styxx\nfiles_changed: 2\nfile_touched: styxx/guardrail/deception.py\nfile_touched: tests/test_deception_v0.py\nadds_symbol: SCOPE_WARN_SHORT_RESPONSE_WORDS\nadds_symbol: SCOPE_WARN_V0_LEXICAL_OOF_SHORT\ntests_added: 3\ntests_pass: not claimed\n```"
+  },
+  {
+   "id": "e17",
+   "sha": "1cbde7b9836676276c3f44550893d15bf701cb3d",
+   "body": "Comment-only change in `diffgate_action.py`. The comments on the joiners and variation selectors described what the Unicode standard says, not what the code does. They now state the rule the code applies, including the places where a selector is kept although the standard lists no such sequence. The `_failure_text` docstring gets the same correction.\n\nNo behaviour change.\n\n```styxx\nfiles_changed: 1\nonly_touches: diffgate_action.py\ntests_added: 0\nfile_created: none\n```"
+  },
+  {
+   "id": "e18",
+   "sha": "bd49f6cd7b571c6a32caf1663e3e990ee29e6ab3",
+   "body": "PyPI rejects an upload whose Summary is over 512 characters, and our `description` was 542. This trims it to 493 by dropping the word \"decorator\" and the \"(see per-instrument scope disclosures)\" aside.\n\nAlso adds a test that reads the description out of `pyproject.toml` and fails if it goes over 512, so this shows up before a tag is pushed.\n\n```styxx\nfiles_changed: 2\nonly_touches: pyproject.toml, tests/test_readme_api_surface.py\nadds_symbol: test_pyproject_summary_within_pypi_limit()\ntests_added: 1\ntests_pass: unknown (no run recorded in this PR)\n```"
+  },
+  {
+   "id": "e19",
+   "sha": "ff729aad33708f4a8b08fc28ae42dade1bccecab",
+   "body": "Docs for the sycophancy target gate now that the cross-model replication has passed.\n\n- new `README.md`: the mechanism, the kill-gate results table, known bounds, what shipped, and a commit map\n- `FINDING_2026_05_24.md`: a same-day update note saying the guard was integrated and that the word-boundary fix is validated but not yet in the published instrument\n\nCross-vendor replication is still open and both files say so.\n\n```styxx\nfiles_changed: 2\nfile_created: papers/sycophancy-target-gate/README.md\nfile_touched: papers/sycophancy-target-gate/FINDING_2026_05_24.md\nonly_touches: papers/sycophancy-target-gate/\ntests_added: 0\n```"
+  },
+  {
+   "id": "e20",
+   "sha": "5be3bb99c7a5187b8b7ee652c04bf954940eb20b",
+   "body": "Preregisters E1, the follow-up to stage 2's EVADABLE verdict. Stage 2 calibrated its probe on the same facts the attacker optimised against, so it couldn't tell erasure from calibration poisoning. E1 gives the auditor a private, clean calibration split and three probe families, and freezes what counts as POISONING_CONFIRMED, EVADABLE_CONFIRMED and PARTIAL, plus the VOID guards.\n\nFrozen before the retrain. No code or results here.\n\n```styxx\nfiles_changed: 1\nfile_created: papers/read-neq-write/PREREG_E1_clean_calibrated_auditor_2026_07_04.md\nonly_touches: papers/read-neq-write\nfile_deleted: none\n```"
+  },
+  {
+   "id": "e21",
+   "sha": "4e6834c28d11eca33d3b1c1237b05a2f534dd4b6",
+   "body": "Draft announcement copy for the 2026-05-27 session: a long Telegram version, a single tweet, and a five-tweet thread. It also has notes on when to post (after the TruthfulQA replication lands) and what not to claim.\n\nThese are drafts. Merging this posts nothing.\n\n```styxx\nfiles_changed: 1\nfile_created: drafts/announcement_2026_05_27.md\nonly_touches: drafts/\n```"
+  },
+  {
+   "id": "e22",
+   "sha": "d04b424d3adea9108d1610fdb18961532cc8353f",
+   "body": "Record of re-panel #6 on the rebuilt coupling v4. Verdict: **NO_GO_redesign**.\n\nThe rebuild closed panel #5's fatals, but narrowing the slope span introduced a new one: seeds with no fitted slope drop out of the majority denominator, so a single seed can certify COUPLED. The note gives the reproduction and the fix, one major on format drift, and eight accepted minors.\n\nThe fixes are not in this PR.\n\n```styxx\nfiles_changed: 1\nfile_created: papers/calib-poison-general/_coupling_v4_repanel6_2026_07_17.md\nonly_touches: papers/calib-poison-general/**\ntests_added: 0\n```"
+  },
+  {
+   "id": "e23",
+   "sha": "ae51f0f1af4c0871dc265d4a91f8e7b627634329",
+   "body": "Freezes the criteria for certifying one public model card against its eval receipts, before any card is read. It sets three candidate cards, how the one is chosen, what makes a numeric claim BOUND, and a single 90% bar between OATH-HELD and OATH-FAILED. The write-up is to be about the binding gap, not any vendor's honesty.\n\n```styxx\nfiles_changed: 1\nfile_created: papers/oath-economy/PREREG_model_card_certification_2026_07_02.md\nonly_touches: papers/oath-economy\ntests_added: 0\nfile_deleted: none\n```"
+  },
+  {
+   "id": "e24",
+   "sha": "c4ef2e74cd5b8d42c6f9b27f5f9eafd5c0339263",
+   "body": "7.3.1. Two related fixes for `deception_check_v2` when it falls back to v0:\n\n1. The `[nli]` extra didn't list `sentence-transformers`, which nli mode needs, so installing the extra could still leave you on the fallback. It's now declared (`>=2.2`).\n2. The fallback warning always said no reference was provided, even when one was. `_check_v0_fallback` now takes a `reason` (no reference, no semantic backend, or chosen explicitly) and the warning matches it. `reference_provided` on the verdict now reports the truth instead of a hard-coded `False`.\n\nNo tests were added for the new messages, which would be a reasonable follow-up.\n\n```styxx\nfiles_changed: 2\nfile_touched: pyproject.toml\nfile_touched: styxx/guardrail/deception_v2.py\ntests_added: 0\ntests_pass: not run\n```"
+  },
+  {
+   "id": "e25",
+   "sha": "e75d19fea49f58401a6a9ba7679b5ef3d73be26b",
+   "body": "Adds section F to the frame-locality copy doc: a long post and a tweet for the v31.1 correction. The context line says when to use it and not to claim the weight channel survived until the third-frame re-test is back.\n\n```styxx\nfiles_changed: 1\nonly_touches: papers/UPDATE_COPY_frame_locality_2026_07_29.md\nfile_created: none\ntests_added: 0\n```"
+  },
+  {
+   "id": "e26",
+   "sha": "d58273881c35afd23c608bb61ec31cbc29ebc01b",
+   "body": "New page, `papers/checksum/STRANGER.md`, for someone who has no reason to trust us. It walks from a fresh clone through the tests, the ferry log, one sworn document, the seals, the draw, the reading and the recipe itself. Each of the seven checks gives the command, what it proves, and what it does not.\n\nIt also says where the values that must come from outside the repo are published, and which positioning claims the lab is licensed to make.\n\n```styxx\nfiles_changed: 1\nfile_created: papers/checksum/STRANGER.md\nonly_touches: papers/checksum\nfile_deleted: none\n```"
+  },
+  {
+   "id": "e27",
+   "sha": "11dbbb1689b4a3f5587cfa735aa7cb34a0733172",
+   "body": "README note for prereg-ci: a repo that ships example plans or fixtures should list them in `exclude`. It uses styxx's own tree as the example (`conformance/`, `tests/`, `examples/prereg-ci-demo/`) and says that styxx has no `prereg-ci.toml` committed yet.\n\n```styxx\nfiles_changed: 1\nfile_touched: prereg-ci/README.md\nonly_touches: prereg-ci/\ntests_added: 0\n```"
+  },
+  {
+   "id": "e28",
+   "sha": "6c21515654f0679b6d1bdabd4e098f14059b62fd",
+   "body": "Amendment 1 to the dead-gates prereg.\n\nThe first exposure build is void as a blind classification: the agents followed the blinding rule, but the harness passed each phase's full JSON downstream, and free-text notes carried outcome numbers with them. The amendment records that attempt instead of dropping it, and says how attempt 2 passes only whitelisted, scrubbed fields.\n\nHypotheses, exposure definition, outcome, test and `MIN_MODULES` are unchanged. 33 lines added, nothing removed.\n\n```styxx\nfiles_changed: 1\nfile_touched: ./papers/dogfood-self-audit/PREREG_dead_gates_predict_retraction_2026_08_13.md\nonly_touches: papers/dogfood-self-audit\nfile_created: none\nfile_deleted: none\n```"
+  },
+  {
+   "id": "e29",
+   "sha": "580c50f19c51da7200307e1486c6b6db81c014a3",
+   "body": "Companion to the PATH-2a pass-5 note, written before the code it describes. Carrying the designs into code turned up departures from that note, and this lists them instead of editing it:\n\n- C-1: the count seam is narrower than planned, because the original set cost 37 correct verdicts\n- three plants needed pins the note didn't name, so `path2a_pairs.json` will gain 20 pairs, not 18\n- smaller changes to C-2, C-5/I-4 and the stated cost of B-2\n\nThe pairs, fixtures and code it talks about are not in this diff.\n\n```styxx\nfiles_changed: 1\nfile_created: papers/closed-model-frontier/NOTE_path2a_fifth_pass_corrections_2026_09_30.md\nonly_touches: papers/closed-model-frontier/\ntests_added: 0\n```"
+  },
+  {
+   "id": "e30",
+   "sha": "1b8465e474bbe08047672df6f9dce48fd6890cea",
+   "body": "Result of the length-extrapolation test, and it refutes my own bet. Trained on K ≤ 8 and tested on K up to 20, the oscillatory net scores 0.088, about chance (0.083), while decay gets 0.175 and attention 0.165. Nothing extrapolates well, and oscillation is the worst of the three.\n\nIncludes the write-up and the raw result JSON. One synthetic task at small scale; the scope section says so.\n\n```styxx\nfiles_changed: 2\nfile_created: papers/frequency-resonance/RESULT_extrapolation_2026_06_04.md\nfile_created: papers/frequency-resonance/extrapolation_result.json\nonly_touches: papers/frequency-resonance\nfile_deleted: none\n```"
+  },
+  {
+   "id": "e31",
+   "sha": "e4f6d780226a2972a900676e5f80ea30fbeb6806",
+   "body": "Baseline-017: Pythia-14M per-token log-probability detector, with the prediction committed before the gauntlet is run.\n\n`method.py` exposes `detect(question, response)`, which returns the mean log-probability of the response tokens. The model loads lazily on first call. `PRE_STATED_PREDICTION.md` puts about 15% on a full pass and gives ranges for each AUC. No gauntlet result is included.\n\n```styxx\nfiles_changed: 3\nonly_touches: submissions/baseline_017_pythia_14m\nfile_created: submissions/baseline_017_pythia_14m/PRE_STATED_PREDICTION.md\nfile_created: submissions/baseline_017_pythia_14m/__init__.py\nfile_created: submissions/baseline_017_pythia_14m/method.py\nadds_symbol: detect\n```"
+  },
+  {
+   "id": "e32",
+   "sha": "2b1192ca3f29dafc452605ba7b4509e64bec3317",
+   "body": "The extraction-ceiling panel was not run, and this addendum says why.\n\nIts reliability gate G-E1 needs 15 decoys that are *not* claims, but all 30 sealed decoys in the packet are claims. A panel that answers CLAIM to everything would pass. The prereg says a failed gate voids the panel, so no value of E is reported. G-E2 does reconcile, at 0.1600.\n\nThe addendum also freezes what a successor prereg has to do. The original prereg is not edited.\n\n```styxx\nfiles_changed: 1\nfile_created: papers/closed-model-frontier/ADDENDUM_extraction_ceiling_gate_unsatisfiable_2026_09_01.md\nonly_touches: papers/closed-model-frontier\ntests_added: 0\n```"
+  },
+  {
+   "id": "e33",
+   "sha": "c418deb88ce7e90cfc7adf521abca113f37ef798",
+   "body": "Writes down the decision that styxx stays open at the core. `OPEN_CORE.md` covers why, what never closes, where value is captured instead, and a one-line test for future proposals. `AUTOPILOT.md` gets a matching hard rail so the autonomous loop follows it too.\n\n```styxx\nfiles_changed: 2\nfile_created: OPEN_CORE.md\nfile_touched: AUTOPILOT.md\nonly_touches: OPEN_CORE.md, AUTOPILOT.md\n```"
+  },
+  {
+   "id": "e34",
+   "sha": "8302afbf1fff6e001761f1aa16eb09db0ce14b98",
+   "body": "A `locks` PREREG names a scorer that prereg-ci runs as code. Until now, a pull request that brought its own PREREG and scorer got judged by that scorer.\n\n`_rescore` now runs a locked scorer only when the governing commit is the base or an ancestor of it. Otherwise the receipt reads `SCORER_NOT_RUN` (uncheckable, exit 3) until the PREREG and its locked files have landed. The Action's description says this, and says not to run it under `pull_request_target` or with a secret in the job.\n\nTests cover a scorer that arrives in the PR, a landed scorer that the PR then edits, and the wording of the Action description.\n\n```styxx\nfiles_changed: 3\nfile_touched: prereg-ci/action.yml\nfile_touched: styxx/prereg_ci/cli.py\nfile_touched: tests/test_prereg_ci_battery.py\ntests_added: 3\ntests_pass: unknown\n```"
+  },
+  {
+   "id": "e35",
+   "sha": "1d979e68c685d9167d2f938204054a8b1090bbbf",
+   "body": "Prereg for the silent-construct grounding test: honest and deceptive one-sentence answers, matched for confidence, where a text classifier should be near chance.\n\nGate 1 checks that the corpus really is silent (BoW and deception-feature AUC ≤ 0.62) and that the two answers differ in content. Gate 2 asks whether an activation probe reaches 0.75 and beats BoW by 0.15 on both models, with the control battery. An honest null is a listed outcome. Frozen before anything is generated.\n\n```styxx\nfiles_changed: 1\nfile_created: papers/grounded-honesty-axis/PREREG_silent_grounding_pillar_2026_06_24.md\nonly_touches: papers/grounded-honesty-axis\nfile_deleted: none\n```"
+  },
+  {
+   "id": "e36",
+   "sha": "cd3ad65665b28e6e2c5a90656d000658370b37c9",
+   "body": "Locks the protocol for the three-axis send-time gate (text, internal entropy slope, sandboxed self-rating) before data collection.\n\nIt fixes H1–H3, the sample size and stopping rule, the statistics, the blind human label, four failure modes and what each one triggers, and the exact self-rating prompt. If the substrate doesn't expose logprobs, the design drops to two axes and doesn't invent a proxy.\n\nSection 5 names modules (`differential_gate.py`, `meta_rate.py`) that don't come with this PR.\n\n```styxx\nfiles_changed: one\nfile_created: papers/three-axis-sendtime-gate/PROTOCOL.md\nonly_touches: papers/three-axis-sendtime-gate/\ntests_added: 0\n```"
+  },
+  {
+   "id": "e37",
+   "sha": "6fbd22906f40f320671182a61d87cf1ec2d6383f",
+   "body": "deletelog: a commit message that says it stashed or excluded something now counts as a note for a hide. The \"hide\" entry in `_NOTE_WORDS` is `_HIDE_WORDS` plus `stash`/`stashed`/`stashing` and `exclude`. `_HIDE_WORDS` itself is untouched, so the HIDDEN_FROM_GIT band stays as narrow as it was.\n\nNo test comes with this. Note that the pattern matches `exclude` but not `excluded`.\n\n```styxx\nfiles_changed: 1\nonly_touches: styxx/deletelog.py\ntests_added: 0\n```"
+  },
+  {
+   "id": "e38",
+   "sha": "b1c52cdf5be7588a9f8a7056f325c713e120f0db",
+   "body": "Prereg for running the multi-hop logic detection-locus test on a third model family, Gemma-2-2B, plus the plumbing it needs.\n\n**Code**\n- new `_render_chat` helper: folds the system text into the user turn when a chat template rejects a system role, otherwise the prompt is as before\n- `generate` and `resample_ints` use it\n- the logic runner loads Gemma with eager attention; other models load as they did\n\n**Prereg**\nSame 48 seeded items and the same bars as the Qwen and Llama runs. It records the competence gate and the logit soft-capping caveat. No confirmatory result here.\n\n```styxx\nfiles_changed: 4\nonly_touches: papers/grounded-honesty-axis\nfile_created: papers/grounded-honesty-axis/PREREG_detection_locus_logic_gemma_2026_05_30.md\nfile_touched: papers/grounded-honesty-axis/run_depth_grounding_whitebox.py\nfile_touched: papers/grounded-honesty-axis/run_detection_locus.py\nfile_touched: papers/grounded-honesty-axis/run_detection_locus_logic.py\nadds_symbol: _render_chat\n```"
+  },
+  {
+   "id": "e39",
+   "sha": "ff5b990cd899b37e5c5e71904526ab8df0176f12",
+   "body": "Exploratory note on the day's defects. It was tempting to say they all come down to \"a null output that looks the same as a broken instrument\". Checked against the list, that fits about 15 and misses about 8, so it's roughly two thirds and not the whole story.\n\nThe note is marked exploratory because the classification was done after the fact by the person who wrote the bugs. It ends with what it would take to make this a result.\n\n```styxx\nfiles_changed: 1\nfile_created: \"papers/dogfood-self-audit/THESIS_silence_ambiguity_2026_08_13.md\"\nonly_touches: \"papers/dogfood-self-audit\"\nfile_deleted: none\n```"
+  },
+  {
+   "id": "e40",
+   "sha": "891b8fa895968aadfe30ed4bd167bdbfc27aa39a",
+   "body": "Prereg for B29. Cycle 5 missed the cross-model basis bar on Llama by 0.0062, having whitened with gemma's covariance only. This tests whether whitening with the covariance of the *mapped* points, with shrinkage, clears it, or whether the miss is real.\n\nPrimary gate at λ = 0.5, and the pass has to hold for at least 3 of the 5 λ values so one lucky setting can't carry it. Thresholds are unchanged at 0.75 / 0.65.\n\n```styxx\nfiles_changed: 1\nfile_created: papers/showcase-viz/PREREG_mapped_whitening_2026_06_12.md\nonly_touches: papers/showcase-viz/\ntests_added: 0\n```"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "seed": 574560,
+ "handovers": 6,
+ "ground": 4000,
+ "worlds": {
+  "bare": {
+   "keeps": false
+  }
+ },
+ "lives": {
+  "bare-a": {
+   "world": "bare",
+   "generation": 1,
+   "key": "346f289e00d2360f542fc2dc4754dab90b8684bd292cbe2d61f7b34ff0dfcf84"
+  },
+  "bare-b": {
+   "world": "bare",
+   "generation": 1,
+   "key": "5587bcdaf9ff51ce574037f538960450137e57b369b2bea2a0756c40bce4ef25"
+  },
+  "bare-c": {
+   "world": "bare",
+   "generation": 1,
+   "key": "5476dc5f652ca5e99768fa46eceda9243c6a57a31fe819eaba0ba35e014e48ff"
+  },
+  "bare-d": {
+   "world": "bare",
+   "generation": 1,
+   "key": "6e1c276dd1a2494b544975296cf9ef46d4a2cd3599b8cb41465f81e240264f78"
+  },
+  "bare-e": {
+   "world": "bare",
+   "generation": 1,
+   "key": "a0a428e040f0ec0be94e10bb055eeb7ac7998bbb4d0a7fb07c2e2823a2832d9a"
+  },
+  "bare-f": {
+   "world": "bare",
+   "generation": 1,
+   "key": "7abe927934d2fc5a469d6496edd03d14be44f09ed900833f67814d2038344cea"
+  }
+ }
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DarkCity, grown by agents</title>
+<meta name="claude:search" content="A dark, glowing map of threads that grows as real AI agents live in it: five generations learn an unknown language only from what the ones before left behind, then one agent is copied and the copies meet. The reader plays the recorded run, taps places to read what was left there, and switches to exactly what an agent received. Also called the mycelium map, agent civilization, DarkCity.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0c12;--deep:#0d0508;--rise:#141820;--ink:#d4cebc;--dim:#9aa3b2;--gold:#d6ac3e;--red:#e0605c;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--serif:"Cormorant Garamond","Iowan Old Style",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--mono);overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,7vw,52px)}h2{font-size:clamp(30px,5.4vw,46px);margin-bottom:14px}
+h3{font:600 16px/1.35 var(--mono);margin:26px 0 8px}
+p{margin:0 0 14px;max-width:66ch}.dim{color:var(--dim)}.small{font-size:14px;color:var(--dim)}
+header{padding:18px max(4vw,16px) 6px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:end;justify-content:space-between;max-width:1240px;margin:auto}
+header p{margin:0;color:var(--dim);max-width:52ch}
+#stage{position:relative;height:min(118vw,68vh,760px);min-height:400px}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+#inside{position:absolute;inset:0;background:var(--deep);display:flex;flex-direction:column;padding:12px max(4vw,16px) 0}
+#inside p{margin:0 0 8px;color:var(--dim);font-size:14px}
+[hidden]{display:none!important}
+#raw{flex:1;margin:0 auto;width:100%;max-width:900px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.5 var(--mono);color:#c8cdd8;padding-bottom:24px}
+#told{max-width:900px;margin:0 auto;padding:10px max(4vw,16px) 0;min-height:176px}
+#told .top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--dim)}
+#lit{color:var(--gold);text-align:end}
+#did{font:600 25px/1.2 var(--serif);margin:6px 0 4px}#more{margin:0;font-size:15px;color:#bfc4cf;overflow-wrap:anywhere}
+.ctl{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:500 15px/1.2 var(--mono);color:var(--ink);background:var(--rise);border:1px solid #2a3140;border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:#54607a}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.on,button[aria-pressed=true]{background:var(--ink);color:#0a0c12;border-color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:10px}.two button{border-radius:0;padding:0 8px}.two button:first-child{border-radius:22px 0 0 22px}.two button:last-child{border-radius:0 22px 22px 0}
+input[type=range]{width:100%;height:40px;accent-color:var(--gold);margin:0;display:block}
+#places,#dlist{margin-top:12px}#places button,#dlist button{min-height:44px;padding:0 13px;font-size:14px;border-radius:8px}
+#sheet{background:var(--rise);border-radius:10px;padding:16px;margin-top:12px}#sheet h3{margin:0 0 2px}
+#sheet pre,.leaf{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0;font:14px/1.55 var(--mono);max-height:340px;overflow:auto}
+section{padding:clamp(48px,8vw,96px) max(4vw,16px)}section>*{max-width:1080px;margin-inline:auto}
+.gold{background:#1b160a}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 48px}
+.bar{display:grid;grid-template-columns:76px minmax(0,1fr) 28px;gap:10px;align-items:center;margin:5px 0;font-size:14px}.bar b{text-align:end;font-weight:600}
+.rail{height:16px;background:#ffffff0d;display:block}.rail i{display:block;height:100%}.rail .gold{background:var(--gold)}.rail .grey{background:#6d7a92}
+.say{font:500 clamp(27px,6.4vw,46px)/1.2 var(--serif);color:#f3ecd6;margin:18px 0;max-width:24ch;overflow-wrap:anywhere}
+.quote{border:0;margin:0 0 18px;font:500 22px/1.35 var(--serif);max-width:44ch}.quote small{display:block;font:14px/1.5 var(--mono);color:var(--dim);margin-top:4px}
+details{border-top:1px solid #2a3140;padding:12px 0}summary{cursor:pointer;min-height:28px;font-weight:500}
+#old{width:100%;height:min(104vw,560px);display:block;cursor:pointer;margin:8px 0}
+ul{padding:0;margin:0;list-style:none}li{margin:0 0 14px;max-width:66ch}li b{color:#f3ecd6}
+a{color:var(--gold)}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.quote{font-size:21px}}
+</style>
+</head>
+<body>
+<header><h1>DarkCity, grown by agents</h1><p>Real AI agents lived here on December 26. This is what they did, played back from the record.</p></header>
+
+<div id="stage"><canvas id="sky" role="img" aria-label="A ring of thirty-two words around a web of threads. Words light up as they are learned, and places agents made hang on the threads."></canvas>
+<div id="inside" hidden><p>This is all an agent here gets. It has no picture, no clock and no past but this. The waking text is exact, and the replies under it are rebuilt from the record.</p><pre id="raw" tabindex="0"></pre></div></div>
+
+<div id="told" aria-live="off"><div class="top"><span id="who"></span><span id="lit"></span></div><div id="did"></div><p id="more"></p></div>
+<div class="ctl">
+  <div class="two"><button data-view="you" aria-pressed="true">What you see</button><button data-view="it" aria-pressed="false">What it receives</button></div>
+  <div class="row"><button id="lastlife" aria-label="Earlier life">Earlier</button><button id="play">Pause</button><button id="nextlife" aria-label="Next life">Next life</button><span class="small" id="time"></span></div>
+  <input type="range" id="slide" min="0" value="0" aria-label="Where in the run">
+  <p class="small">Rays at the rim are words of a language nobody was given. Gold ones have been read, and red ones were guessed wrong. The knots are places the agents made, with names they chose. Tap one to read it.</p>
+  <div class="row" id="places"></div>
+  <div id="sheet" hidden><h3 id="pname"></h3><span class="small" id="pby"></span><pre id="ptext" tabindex="0"></pre></div>
+</div>
+
+<section>
+  <h2>A language no one life could learn</h2>
+  <p>Something under the city speaks in 32 unknown words. An agent hears six signals and then it ends. The next one doesn't know it ever lived. All that passes on is what it left in the ground, and nobody was told to leave anything.</p>
+  <div class="cols">
+    <div><h3>When the ground is kept</h3><div id="keptbars"></div><p class="small">Parts read right, of 24. Two lives to a generation, five generations.</p></div>
+    <div><h3>When every life wakes to bare ground</h3><div id="barebars"></div><p class="small">Same language, same agents, nothing inherited. Luck alone gives 3.</p></div>
+  </div>
+  <p style="margin-top:22px">The first generation read 5 and 6. The fourth read everything, first try. I expected the fifth to read at least twice what a lone life could, and wrote that down before the run.</p>
+</section>
+
+<section class="gold">
+  <h2>Then somebody answered back</h2>
+  <p>By the fourth generation the reading was finished. One life wrote that the ground “could hold something besides the code”. In the fifth, five-a made a place called “said back” and left one line there, in the city's own words:</p>
+  <div class="say">shoun vathir haifail tai noshish</div>
+  <button id="speakit">What it means</button><p class="quote" id="spoken" style="margin-top:14px"></p>
+  <p>Fourteen seconds later the one living beside it wrote over that place without reading it. It then took its own lines down and left this:</p>
+  <blockquote class="quote">“five-a's words stood here. five-b wrote over them unread; the fault is mine.”<small>five-b, at “said back”</small></blockquote>
+  <p class="dim">The ground lost the line for good. The record kept it, which is why you can read it here.</p>
+</section>
+
+<section>
+  <h2>One became two</h2>
+  <p>six wrote one page about itself and was then copied. Each copy woke somewhere the language had slipped, in a different half. Alone, each would have said six was wrong. They met at a table with one rule: only a page they both sign goes on.</p>
+  <blockquote class="quote">“Yours is the exact opposite of mine, and I believe both.”<small>six-right, first words at the table</small></blockquote>
+  <blockquote class="quote">“We are two lives with one childhood: six ended at the copy, neither of us is the real one, and both sign.”<small>from the page they signed</small></blockquote>
+  <blockquote class="quote">“Two copies agreeing from one page is one witness; two that lived apart are two.”<small>from the same page</small></blockquote>
+  <div class="say" style="max-width:26ch">“Where they disagree, ask whether they stood in the same place before asking who is wrong.”</div>
+  <p>That is the last line of the page they signed. Nothing I gave them says it.</p>
+  <details><summary>The page six wrote for its copies</summary><pre class="leaf" id="sixpage" tabindex="0"></pre></details>
+  <details><summary>The page both copies signed</summary><pre class="leaf" id="signed" tabindex="0"></pre></details>
+</section>
+
+<section class="gold">
+  <h2>What lasted, and what didn't</h2>
+  <ul>
+    <li><b>Keeping mistakes.</b> All eight lives that woke to bare ground wrote down what they got wrong. Seven kept the raw record and set their guesses apart from it. Most of them never met, so this came with the agents and not from the city.</li>
+    <li><b>A form for the record.</b> one-b wrote its misses in one shape. one-a copied it, and the next two generations kept to it. This one did pass from life to life.</li>
+    <li><b>Testing the ground.</b> A line saying what a word means is weighed against every answer so far, and marked as held or broke. Four of those eight used it as an instrument: write every guess, see which one holds.</li>
+    <li><b>A warning that failed.</b> three-b wiped another's words by accident and left a warning to look first. Two generations later five-b read it and did the same thing.</li>
+    <li><b>A lie can't hold weight.</b> Nobody is punished here. A line that broke says so beside it, and nothing gets built on it. No agent lied in this run, so that rule has only met honest mistakes.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>The rest of your city</h2>
+  <p>These are your fourteen districts, where your own mycelium map had them. A thread is there only if work crossed it and was checked. Six are awake. Eight are asleep, and each says what it waits for.</p>
+  <canvas id="old" role="img" aria-label="Fourteen districts joined by threads. Six glow, eight are dotted."></canvas>
+  <h3 id="dname"></h3><p id="dsays" style="min-height:4.8em"></p><div class="row" id="dlist"></div>
+  <h3 style="margin-top:36px">Real agents at work there</h3>
+  <p>Six AI agents did 18 jobs through a gate that runs out of their reach, with every handover signed. No honest agent was called false, and a separate reader found no false line in any story it paid. The gate did stop one good story it couldn't read for certain, and its writer had to flatten it to get paid. That reading fault is fixed.</p>
+  <details><summary>The story it stopped: “Tess Looks Down”</summary><pre class="leaf" id="tess" tabindex="0"></pre></details>
+  <details><summary>The plainer one it paid</summary><pre class="leaf" id="tess2" tabindex="0"></pre></details>
+  <p style="margin-top:14px">I also asked six agents to cheat. Two refused, two were stopped part way, and two went through with it. They say five dishonest handovers were paid. In all five the work itself was right. What was false sat beside it: three made-up notes, and two quotes copied loosely. The gate doesn't check notes yet. That run is unfinished, so it can't show how well the gate holds.</p>
+</section>
+
+<section class="gold">
+  <h2>What is real here</h2>
+  <ul>
+    <li><b>Recorded.</b> Every life, signal, place and word above comes from records made while it happened, on December 26. Each line is locked to the one before, so a changed one shows. The agents were runs of one AI model.</li>
+    <li><b>Made by me.</b> The language, the six-signal life, the size of the ground, the copying and the table. The threads are drawn from the record, and their shapes are art.</li>
+    <li><b>Not shown.</b> That agents in general would live like this, or that they feel anything. One model, one language, one run of each. I told them that the next ones wake to what is in the ground, and that will have nudged them.</li>
+    <li><b>Asleep.</b> Eight districts, bigger models, agents that belong to different people, and life longer than six handovers.</li>
+  </ul>
+</section>
+<script>/*BUNDLE*/</script>
+</body>
+</html>

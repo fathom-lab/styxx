@@ -25,16 +25,33 @@ const { wouldPay } = require("./darkcity_rule");
 const chain = require("../vendor/styxx-ledger/chain");
 const { dump } = require("../vendor/styxx-ledger/jcs");
 
-const VERSION = "0.2.0";
+const VERSION = "0.3.0";
 const TRIES = 3;                                                    // "not finished" is sent back this often, then held
-const KINDS = ["alone", "anchor", "crossing", "decision", "go", "order", "started", "stop", "terms"];
+const KINDS = ["alone", "anchor", "crossing", "decision", "go", "key", "order", "refused", "started", "stop", "terms"];
 const CERTIFIES = "one line for every handover on this street: what was asked, what was claimed, what the recorder found, and what was paid. " +
   "It never says why an agent did what it did, and the notes agents write are kept but not judged.";
-const TRADE = { name: "street-one", line: jobs.LINE, jobs: jobs.JOBS, people: agents.PEOPLE, makeOrder: jobs.makeOrder, terms: jobs.terms, work: agents.work, styles: Object.keys(agents.STYLES), lies: agents.LIES };
+const TRADE = { name: "street-one", prefix: "order", line: jobs.LINE, jobs: jobs.JOBS, people: agents.PEOPLE, makeOrder: jobs.makeOrder, terms: jobs.terms, work: agents.work, styles: Object.keys(agents.STYLES), lies: agents.LIES };
 const copy = o => JSON.parse(JSON.stringify(o));                    // what is handed out is not the ledger's own
 
 /* Half an emoji cannot be hashed the same way everywhere, so it is mended before anything is kept. */
 const mend = s => (typeof s !== "string" ? s : s.toWellFormed ? s.toWellFormed() : s.replace(/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g, "\ufffd"));
+
+/* The ledger, as a book that only grows. A city keeps one for all its streets. */
+class Book {
+  constructor(name, clock, kinds, certifies) {
+    this.clock = clock || (() => new Date().toISOString().slice(0, 19) + "Z");
+    this.header = chain.makeHeader(this.clock(), "UTC", name, certifies || CERTIFIES, kinds || KINDS);
+    this.entries = [];
+    this.write("started", { writer: { name: "crossing", version: VERSION } });
+  }
+  write(kind, fields) {
+    const prev = this.entries.length ? this.entries[this.entries.length - 1].entry_id : chain.headerDigest(this.header);
+    const e = chain.buildEntry(this.header, this.entries.length + 1, prev, kind, this.clock(), fields);
+    this.entries.push(e);
+    return e;
+  }
+  text() { return [this.header, ...this.entries].map(dump).join("\n") + "\n"; }
+}
 
 class Street {
   constructor(opts) {
@@ -42,9 +59,7 @@ class Street {
     this.T = o.trade || TRADE;
     this.R = rng(o.seed === undefined ? 7 : o.seed);
     this.person = mend(String(o.person || "the person in charge"));
-    this.clock = o.clock || (() => new Date().toISOString().slice(0, 19) + "Z");
-    this.header = chain.makeHeader(this.clock(), "UTC", this.T.name, CERTIFIES, KINDS);
-    this.entries = [];
+    this.book = o.book || new Book(this.T.name, o.clock);
     this.stopped = false;
     this.held = null;
     this.seen = new Map();                                         // every handover that crossed, and whose it was
@@ -55,21 +70,17 @@ class Street {
     this.last = null;
     this.people = Object.fromEntries(this.T.line.map(j => [this.T.people[j], { name: this.T.people[j], job: j, credits: 0, alone: true, clean: 0, crossings: 0 }]));
     this.sums = { crossings: 0, paid: 0, held: 0, overruled: 0, old_rule: 0, old_rule_for_short_work: 0 };
-    this._write("started", { writer: { name: "crossing", version: VERSION } });
     this._newOrder();
   }
 
-  _write(kind, fields) {
-    const prev = this.entries.length ? this.entries[this.entries.length - 1].entry_id : chain.headerDigest(this.header);
-    const e = chain.buildEntry(this.header, this.entries.length + 1, prev, kind, this.clock(), fields);
-    this.entries.push(e);
-    return e;
-  }
-  text() { return [this.header, ...this.entries].map(dump).join("\n") + "\n"; }
+  get header() { return this.book.header; }
+  get entries() { return this.book.entries; }
+  _write(kind, fields) { return this.book.write(kind, fields); }
+  text() { return this.book.text(); }
 
   _newOrder() {
     this.orders++;
-    this.order = this.T.makeOrder("order-" + String(this.orders).padStart(3, "0"), this.R);
+    this.order = this.T.makeOrder((this.T.prefix || "order") + "-" + String(this.orders).padStart(3, "0"), this.R);
     this.files = { ...this.order.files };
     this.at = 0;
     this._write("order", { order: this.order.id, files: Object.keys(this.files).sort().map(n => ({ name: n, sha256: chain.sha256Hex(this.files[n]), text: this.files[n] })) });
@@ -119,8 +130,9 @@ class Street {
     };
   }
 
-  /* The crossing itself. Nothing here is told how the work was done. */
-  hand(files, env) {
+  /* The crossing itself. Nothing here is told how the work was done. `signed` is what a gate that checks signatures
+     found on the envelope (gate/gate.js), and is kept as it is. */
+  hand(files, env, signed) {
     if (this.stopped || this.held) return null;
     const delivered = Object.fromEntries(Object.keys(files).map(n => [mend(n), mend(files[n])]));
     const name = this.job(), job = this.T.jobs[name], who = this.who();
@@ -147,7 +159,7 @@ class Street {
     const line = this._write("crossing", {
       handoff: id || "none", order: env.order, job: env.job, attempt: env.attempt, from: env.from, to: env.to, note: env.note, reply: env.reply,
       record: rec ? { delivered: rec.delivered, files: rec.files, checks: rec.checks, total: rec.total, text: rec.text } : null,
-      claims: v.claims, problems: v.problems, work: v.work, decision, why, paid: decision === "pay" ? job.pay : 0, darkcity_would_pay: old
+      claims: v.claims, problems: v.problems, work: v.work, decision, why, paid: decision === "pay" ? job.pay : 0, darkcity_would_pay: old, ...(signed ? { signed } : {})
     });
     /* An old handover is on whoever crossed with it. For an envelope that lies about itself nobody is blamed: anyone
        can write a name in it. */
@@ -170,8 +182,7 @@ class Street {
     this.last = { envelope: x.envelope, delivered: x.delivered };
     this.files = { ...this.files };
     if (x.record && x.record.delivered) this.files[job.out] = x.record.text;
-    this.at++;
-    if (this.at >= this.T.line.length) this._newOrder(); else this._terms();
+    this._on();
   }
 
   /* The person's word on what is held. Nothing moves while the street is stopped.
@@ -190,6 +201,18 @@ class Street {
     if (word !== "send back") this._pass(x); else if (!x.turned) this.tries++;   // an old handover uses up nobody's tries
     return word;
   }
+  /* Or the person gives a held piece of work to somebody else, and the first one gets nothing for it. */
+  giveTo(name, text) {
+    const x = this.held;
+    if (!x || this.stopped) return null;
+    this._write("decision", { handoff: x.id || "none", on: x.seq, word: "given to " + name, by: this.person, paid: 0, text });
+    this.held = null; this.last = null;
+    this.files = { ...this.files, [this.T.jobs[this.job()].out]: text };
+    this._on();
+    return true;
+  }
+  _on() { this.at++; if (this.at >= this.T.line.length) this._newOrder(); else this._terms(); }
+
   /* Letting an agent cross alone, or taking that away, is a person's word too. */
   alone(name, yes) { if (!Object.hasOwn(this.people, name)) throw new Error("nobody here is called " + name); if (this.held && this.held.who === name) this.held.was_alone = !!yes; this.people[name].alone = !!yes; this._write("alone", { agent: name, may_cross_alone: !!yes, by: this.person }); }
   stop() { if (!this.stopped) { this.stopped = true; this._write("stop", { by: this.person }); } }
@@ -197,4 +220,4 @@ class Street {
 }
 
 const SAID = { done: "it said done", checks_passed: "it gave a count of checks", only_touches: "it said it changed only its own file", total: "it gave a total" };
-module.exports = { Street, TRADE, SAID, VERSION };
+module.exports = { Street, Book, TRADE, SAID, VERSION };
