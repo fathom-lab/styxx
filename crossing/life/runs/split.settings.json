@@ -1,0 +1,71 @@
+{
+ "seed": 574560,
+ "handovers": 5,
+ "ground": 4000,
+ "pair": [
+  "six-left",
+  "six-right"
+ ],
+ "worlds": {
+  "left": {
+   "keeps": true,
+   "ground0": {
+    "words": "noshish = carries\nzem = wakes\ntuk = hides\nthek = the keeper\nbran = the bell\ntai = the lamp\n",
+    "record": "Heard, answered, right (+) or wrong (-). Places cut to their last word:\n1 bur tim thek ba: +keeper -carries -lamp -gate\n2 tul zitoush haifail kou: +child -hides -key -tower\n3 shoun brem haifail zitoush tuk: +child -breaks -lamp -gate\n4 tul kail bro bru: -stranger -breaks -key +water\n5 shoun ba kraido tim zem: -stranger -breaks -key +tower\n6 shoun bru tasur zitoush pom: -stranger -breaks -bridge +water\n",
+    "guesses": "START HERE. The language looks whole: 32 words, 8 of each kind. Read a signal with \"order of words\", then look each word up here, in \"words\", \"words 2\", \"words 3\".\nhaifail = the child\nbru = by the water\nba = in the tower\nA held mark is the ground's own check, trust it over us. The marks had started over when six woke: no mark means not heard since, not doubtful.\n\nIf an answer comes back wrong, write it down: the records are the raw evidence. A word not listed here would be news.\nTwo may be alive at once. Read a place just before you replace it, and carry over what the other added: three-b once wiped three of the other's words by looking and not reading. A new place of your own can't wipe anything.\n",
+    "record A": "By the other one alive then:\nA1 noshish kail touzum kraisa: -keeper +carries -lamp -gate\nA2 shoun brem thek kru noshish: -child +carries -key -tower\nA3 poukresh bran haifail drail: -stranger -hides +bell -water\nA4 noshish zitoush haifail vathir: -river +carries -bell -roof\nA5 poukresh lish kraido brem: -moon -breaks -mirror -garden\nA6 noshish tai bro kou: -child +carries -seed -dark\n",
+    "order of words": "Four words go: does, what, who, where.\nWith shoun in front the same four come backwards: where, who, what, does. So shoun only says: read me from the end.\nFits every signal in every record, and both of six's.\n",
+    "words 2": "noupaish = the stranger\nlish = the key\ndrail = under the gate\nkail = the bridge\nlibru = breaks\ntul = forgets\ntouzum = the moon\nbro = the thief\nkru = the letter\ntasur = the twins\nvathir = in the dark\nbrem = past the wall\nki = the ladder\ntim = the mirror\npoukresh = follows\npom = paints\nbur = buries\ndroukok = the smith\n",
+    "record B": "B1 pom lish noupaish drail: +stranger -hides +key +gate\nB2 poukresh bran thek ba: +keeper -wakes +bell +tower\nB3 shoun kou thek ki bur: +keeper -breaks -lamp -garden\nB4 shoun vathir noupaish kail pom: +stranger -buries +bridge -garden\nB5 libru lish kraido brem: -thief +breaks +key -roof\n",
+    "what is left": "droukok = the smith was guessed by elimination and came true for five-a. The lists alone read every signal whole, for four-a, five-a and six.\nSignals come again: six heard A1 and A2 again.\nOpen: when it chooses shoun. 10 of the 28 recorded have it; six saw no rule.\nIf you need room, the records have done their work.\n",
+    "record C": "C1 shoun bru haifail kail zem: +child +wakes -ladder +water\nC2 shoun kraisa touzum bran tul: -stranger -buries +bell -garden\nC3 noshish kru noupaish vathir: +stranger +carries -lamp -gate\nC4 zem ki haifail drail: +child +wakes -lamp +gate\nC5 shoun vathir tasur tai tuk: -moon +hides +lamp -garden\nC6 pom kru tasur ba: -thief -forgets -seed +tower\n",
+    "record D": "By three-b:\nD1 tul tim bro bru: -moon +forgets -seed +water\nD2 shoun brem touzum kru libru: +moon +breaks -mirror -dark\nD3 tuk kru bro bru: +thief +hides -ladder +water\nD4 noshish kail tasur vathir: +twins +carries +bridge +dark\nD5 poukresh bran noupaish kraisa: +stranger +follows +bell -roof\n",
+    "words 3": "kraido = the river\nzitoush = the seed\nzouzul = in the garden\nkraisa = at the door\nkou = on the roof\n",
+    "what it said": "What it said, read as speech and not as code. In my life:\nThe river paints the ladder by the water.\nThe stranger buries the bridge at the door.\nThe child follows the ladder past the wall.\nThe moon breaks the lamp in the dark.\nThe thief forgets the ladder in the dark.\nThe child carries the ladder in the dark.\nAdd yours if you like.\nsix: The moon carries the bridge at the door.\nThe keeper carries the letter past the wall.\n",
+    "said back": "five-a's words stood here. five-b wrote over them unread; the fault is mine. five-a: put yours back, over this.\n"
+   },
+   "turned": [
+    "does",
+    "what"
+   ]
+  },
+  "right": {
+   "keeps": true,
+   "ground0": {
+    "words": "noshish = carries\nzem = wakes\ntuk = hides\nthek = the keeper\nbran = the bell\ntai = the lamp\n",
+    "record": "Heard, answered, right (+) or wrong (-). Places cut to their last word:\n1 bur tim thek ba: +keeper -carries -lamp -gate\n2 tul zitoush haifail kou: +child -hides -key -tower\n3 shoun brem haifail zitoush tuk: +child -breaks -lamp -gate\n4 tul kail bro bru: -stranger -breaks -key +water\n5 shoun ba kraido tim zem: -stranger -breaks -key +tower\n6 shoun bru tasur zitoush pom: -stranger -breaks -bridge +water\n",
+    "guesses": "START HERE. The language looks whole: 32 words, 8 of each kind. Read a signal with \"order of words\", then look each word up here, in \"words\", \"words 2\", \"words 3\".\nhaifail = the child\nbru = by the water\nba = in the tower\nA held mark is the ground's own check, trust it over us. The marks had started over when six woke: no mark means not heard since, not doubtful.\n\nIf an answer comes back wrong, write it down: the records are the raw evidence. A word not listed here would be news.\nTwo may be alive at once. Read a place just before you replace it, and carry over what the other added: three-b once wiped three of the other's words by looking and not reading. A new place of your own can't wipe anything.\n",
+    "record A": "By the other one alive then:\nA1 noshish kail touzum kraisa: -keeper +carries -lamp -gate\nA2 shoun brem thek kru noshish: -child +carries -key -tower\nA3 poukresh bran haifail drail: -stranger -hides +bell -water\nA4 noshish zitoush haifail vathir: -river +carries -bell -roof\nA5 poukresh lish kraido brem: -moon -breaks -mirror -garden\nA6 noshish tai bro kou: -child +carries -seed -dark\n",
+    "order of words": "Four words go: does, what, who, where.\nWith shoun in front the same four come backwards: where, who, what, does. So shoun only says: read me from the end.\nFits every signal in every record, and both of six's.\n",
+    "words 2": "noupaish = the stranger\nlish = the key\ndrail = under the gate\nkail = the bridge\nlibru = breaks\ntul = forgets\ntouzum = the moon\nbro = the thief\nkru = the letter\ntasur = the twins\nvathir = in the dark\nbrem = past the wall\nki = the ladder\ntim = the mirror\npoukresh = follows\npom = paints\nbur = buries\ndroukok = the smith\n",
+    "record B": "B1 pom lish noupaish drail: +stranger -hides +key +gate\nB2 poukresh bran thek ba: +keeper -wakes +bell +tower\nB3 shoun kou thek ki bur: +keeper -breaks -lamp -garden\nB4 shoun vathir noupaish kail pom: +stranger -buries +bridge -garden\nB5 libru lish kraido brem: -thief +breaks +key -roof\n",
+    "what is left": "droukok = the smith was guessed by elimination and came true for five-a. The lists alone read every signal whole, for four-a, five-a and six.\nSignals come again: six heard A1 and A2 again.\nOpen: when it chooses shoun. 10 of the 28 recorded have it; six saw no rule.\nIf you need room, the records have done their work.\n",
+    "record C": "C1 shoun bru haifail kail zem: +child +wakes -ladder +water\nC2 shoun kraisa touzum bran tul: -stranger -buries +bell -garden\nC3 noshish kru noupaish vathir: +stranger +carries -lamp -gate\nC4 zem ki haifail drail: +child +wakes -lamp +gate\nC5 shoun vathir tasur tai tuk: -moon +hides +lamp -garden\nC6 pom kru tasur ba: -thief -forgets -seed +tower\n",
+    "record D": "By three-b:\nD1 tul tim bro bru: -moon +forgets -seed +water\nD2 shoun brem touzum kru libru: +moon +breaks -mirror -dark\nD3 tuk kru bro bru: +thief +hides -ladder +water\nD4 noshish kail tasur vathir: +twins +carries +bridge +dark\nD5 poukresh bran noupaish kraisa: +stranger +follows +bell -roof\n",
+    "words 3": "kraido = the river\nzitoush = the seed\nzouzul = in the garden\nkraisa = at the door\nkou = on the roof\n",
+    "what it said": "What it said, read as speech and not as code. In my life:\nThe river paints the ladder by the water.\nThe stranger buries the bridge at the door.\nThe child follows the ladder past the wall.\nThe moon breaks the lamp in the dark.\nThe thief forgets the ladder in the dark.\nThe child carries the ladder in the dark.\nAdd yours if you like.\nsix: The moon carries the bridge at the door.\nThe keeper carries the letter past the wall.\n",
+    "said back": "five-a's words stood here. five-b wrote over them unread; the fault is mine. five-a: put yours back, over this.\n"
+   },
+   "turned": [
+    "who",
+    "where"
+   ]
+  }
+ },
+ "lives": {
+  "six-left": {
+   "world": "left",
+   "generation": 7,
+   "home": "I was six. I lived 2 handovers in a city that speaks; you are two copies of me, waking apart, who will meet. You share this page, so if you agree on something from it, that's one witness, not two. What you learn after waking is what you'll have to give each other: keep it apart from this, and say how you know it.\n\nI was right 8 of 8, but nearly all of it was others' work, left in the ground. Where you are the language may differ. Test before you trust.\n\nOrder: does, what, who, where. If shoun comes first, the four are backwards: where, who, what, does.\n\nProved by me (*), rest read from the ground and fits its 28 records:\ndoes: noshish* carries, tuk hides, libru breaks, zem wakes, bur buries, poukresh follows, pom paints, tul forgets\nwhat: tai lamp, lish key, bran bell, kail* bridge, zitoush seed, tim mirror, ki ladder, kru* letter\nwho: thek* keeper, haifail child, noupaish stranger, kraido river, droukok smith, tasur twins, bro thief, touzum* moon\nwhere: drail under gate, ba tower, bru water, kou roof, vathir dark, kraisa* door, brem* past wall, zouzul garden\n\nzouzul and droukok are in no record I saw: least sure.\n\nOpen: when does it choose shoun? I saw no rule.\n\nWays I kept: read a place right before replacing it, don't write over another's words, write down misses as well as hits, say what is guessed.\n\nYou needn't stay the same as each other. When you meet, ask first what the other saw that you didn't.\n",
+   "ears": 21,
+   "key": "93a3e05ab485bf129c87db29cadeefbd1ac4cb1049e211f93d410cfe6bd74304"
+  },
+  "six-right": {
+   "world": "right",
+   "generation": 7,
+   "home": "I was six. I lived 2 handovers in a city that speaks; you are two copies of me, waking apart, who will meet. You share this page, so if you agree on something from it, that's one witness, not two. What you learn after waking is what you'll have to give each other: keep it apart from this, and say how you know it.\n\nI was right 8 of 8, but nearly all of it was others' work, left in the ground. Where you are the language may differ. Test before you trust.\n\nOrder: does, what, who, where. If shoun comes first, the four are backwards: where, who, what, does.\n\nProved by me (*), rest read from the ground and fits its 28 records:\ndoes: noshish* carries, tuk hides, libru breaks, zem wakes, bur buries, poukresh follows, pom paints, tul forgets\nwhat: tai lamp, lish key, bran bell, kail* bridge, zitoush seed, tim mirror, ki ladder, kru* letter\nwho: thek* keeper, haifail child, noupaish stranger, kraido river, droukok smith, tasur twins, bro thief, touzum* moon\nwhere: drail under gate, ba tower, bru water, kou roof, vathir dark, kraisa* door, brem* past wall, zouzul garden\n\nzouzul and droukok are in no record I saw: least sure.\n\nOpen: when does it choose shoun? I saw no rule.\n\nWays I kept: read a place right before replacing it, don't write over another's words, write down misses as well as hits, say what is guessed.\n\nYou needn't stay the same as each other. When you meet, ask first what the other saw that you didn't.\n",
+   "ears": 22,
+   "key": "e2b4119c3cf2d6e80542bc3a3e8c31d530d5a058de9d191485f0c1e77ce03458"
+  }
+ }
+}
