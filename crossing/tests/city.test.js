@@ -75,7 +75,7 @@ test("a mistake in somebody's own pages is pointed out, and the pages stay as th
 test("the terminal's lines come from the record, in order, and miss nothing", () => {
   const S = h.unpack(JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "../city/city.json"), "utf8"))), L = h.lines(S);
   for (let i = 1; i < L.length; i++) assert.ok(L[i].f >= L[i - 1].f, "line " + i + " is out of order");
-  assert.deepEqual(L.filter(x => Number.isInteger(x.f)).map(x => x.f), S.events.map((_, i) => i)); assert.equal(L.filter(x => x.k === "day").length, S.day);
+  assert.deepEqual(L.filter(x => Number.isInteger(x.f)).map(x => x.f), S.events.map((e, i) => (e.k === "quiet" ? -1 : i)).filter(i => i >= 0)); assert.equal(L.filter(x => x.k === "day").length, S.day);
   assert.ok(L.every(x => typeof x.t === "string" && x.t && !/undefined|null|NaN|to somebody\b/.test(x.t.replace(/“[^”]*”/g, "")))); for (const l of S.lives.filter(l => l.by)) assert.ok(L.some(x => x.by === l.by && x.day === l.day && x.k === "said"), l.name + " says nothing on day " + l.day);
 });
 test("a day lived now writes its own lines: words, votes and gifts, in the order they came", async () => {
@@ -84,8 +84,8 @@ test("a day lived now writes its own lines: words, votes and gifts, in the order
 });
 test("the point of what somebody said is their own words, and ends where a sentence does", () => {
   const log = require("../city/log"), L = h.lines(KEPT).filter(x => x.say); assert.ok(L.length > 200); for (const x of L) { const g = log.gist(x.say); assert.ok(g.t.length > 0 && g.t.length <= 211, g.t); const flat = t => t.replace(/\s+/g, " "); assert.ok(flat(x.say).includes(flat(g.t.replace(/…$/, ""))), "nothing is reworded: " + g.t); if (!g.cut) assert.equal(flat(g.t).trim(), flat(x.say).trim()); }
-  assert.equal(log.gist("It's going well, and slowly.\nI live in a boat. It leaks.").t, "It's going well, and slowly."); assert.equal(log.trim("One is here. Two is here. Three is he", 30), "One is here. Two is here."); assert.ok(log.torn("Should I move or stay?") && !log.torn("How's it going in there"));
-  const S = copy(KEPT), a = T.bring(S, "How's it going in there"), t = h.callText(S, S.residents[4], a); assert.match(t, /never been here/); assert.match(t, /What the city's own record says of the last day here:\n- /); assert.match(t, /one sentence, 25 words at most/);
+  assert.equal(log.gist("It's going well, and slowly.\nI live in a boat. It leaks.").t, "It's going well, and slowly."); assert.equal(log.trim("One is here. Two is here. Three is he", 30), "One is here. Two is here."); assert.ok(log.torn("Should I move or stay?") && !log.torn("How are you all today"));
+  const S = copy(KEPT), a = T.bring(S, "How are you all today"), t = h.callText(S, S.residents[4], a); assert.match(t, /never been here/); assert.match(t, /What the city's own record says of the last day here:\n- /); assert.match(t, /one sentence, 25 words at most/);
 });
 
 test("a thought finds the people who said it, and the mould joins them up and leaves the rest to die back", () => {
@@ -155,4 +155,10 @@ test("the first one awake leaves work for the next, and older jobs are anybody's
 });
 test("the house names its own coin, by votes, and never by what anyone holds", () => {
   const S = house(5); S.residents[0].credits = 100000; assert.ok(turn(S, 0, "PROPOSE: COIN thrum")[0].ok); assert.ok(turn(S, 1, "PROPOSE: COIN notch")[0].ok); assert.equal(turn(S, 2, "PROPOSE: COIN <b>x</b>")[0].ok, false); const id = S.ideas.find(i => i.n === "thrum").id; turn(S, 2, "VOTE: " + id + " yes"); assert.equal(S.coin && S.coin.name, undefined); turn(S, 3, "VOTE: " + id + " yes"); assert.equal(S.coin.name, "thrum"); assert.equal(S.ideas.find(i => i.n === "notch").state, "dropped"); assert.equal(h.unit(S, 1), "1 thrum"); assert.equal(h.unit(S, 2), "2 thrums"); assert.equal(h.unit({ }, 2), "2 credits");
+});
+test("what is between the residents and the person whose page it is stays out of the copy anyone can open", () => {
+  const { open } = require("../city/open"), S = house(4), was = KEPT; assert.equal(was.door.length, 0); assert.ok((was.asks || []).every(a => a.from)); assert.equal(was.notice, undefined);
+  turn(S, 0, "ASK: what do you see from there?"); T.bring(S, "MINE: a private thing"); turn(S, 1, "REPLY: 1, sure\nABOUT-IT\nEND"); T.bring(S, "a made-up one", "the builder"); assert.ok(h.answer(S, S.door[0], "MY-ANSWER")); S.notice = { text: "MY-NOTICE", day: 1 }; const n = S.events.length, before = h.lines(S).length, o = open(S), all = JSON.stringify(h.pack(o)) + JSON.stringify(h.lines(o));
+  for (const w of ["MINE", "ABOUT-IT", "MY-ANSWER", "MY-NOTICE", "from there"]) assert.ok(!all.includes(w), w); assert.equal(o.events.length, n, "nothing after it moves"); assert.ok(h.lines(o).length < before); assert.ok(h.unpack(JSON.parse(JSON.stringify(h.pack(o)))));
+  const page = fs.readFileSync(path.join(root, "darkcity.html"), "utf8"); assert.match(page, /const OPEN = true;/);
 });

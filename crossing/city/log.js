@@ -25,6 +25,7 @@ function lines(S) {
   for (let f = 0; f <= E.length; f++) {
     for (const [l, g] of (side[f] || []).sort((a, b) => (a[1][3] || 0) - (b[1][3] || 0))) extra(f - 0.5, l, g); const e = E[f]; if (!e) break; const l = e.life ? lifeOf(e.life, f) || (e.life >= OLD && S.residents[e.life - OLD] ? { by: e.life, name: S.residents[e.life - OLD].name, day: Math.max(0, day) } : null) : null, p = place(e.id), q = (S.asks || []).find(a => a.id === e.ask);
     if (e.k === "wake") { if (l && l.day && l.day !== day) { day = l.day; out.push({ f: f - 0.4, by: 0, who: "", day, t: "day " + day, p: null, k: "day" }); } else if (l && !l.day) day = 0; put(f, l, l && l.day ? "wakes" : "wakes, with no memory of anyone before", l && l.by ? place((S.residents[l.by - OLD] || {}).home) : null, "wake"); }
+    else if (e.k === "quiet") continue;
     else if (e.k === "work") put(f, l, (e.right + e.wrong > 1 ? "reads a message in the new language, " + (e.wrong ? e.right + " of " + (e.right + e.wrong) + " parts" : "all of it") + " right" : e.right ? "gets a job right" : e.wrong ? "gets a job wrong" : "leaves a job open") + (e.pay > 0 ? ", and it pays " + e.pay : e.pay < 0 ? ", and it costs " + -e.pay : ""), null, e.pay > 0 ? "pay" : "");
     else if (e.k === "build") put(f, l, "builds " + where(e.id), p);
     else if (e.k === "add") put(f, l, "adds to " + where(e.id), p);

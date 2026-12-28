@@ -55,7 +55,7 @@ function read(S, me, i, judge) {
 /* nothing checks an answer to a person, so it makes no coins. The fund thanks them, as long as it keeps five nights of light */
 const thanks = (S, id) => M.move(S, M.FUND, id, Math.min(5, Math.max(0, S.fund - 5 * (3 + Math.ceil(S.residents.length / 2)))));
 const asks = S => S.asks || (S.asks = []), stage = a => (a.replies.length < 2 ? "answer" : a.weighed ? "done" : "weigh"), LONG = 1400, MOST = 1100;
-function bring(S, q, from) { const t = String(q).replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, " ").trim().slice(0, 1200); if (!t) return null; const a = { id: asks(S).length + 1, day: S.day, q: t, replies: [], ...(from ? { from } : {}) }; asks(S).push(a); return a; }
+function bring(S, q, from) { const t = String(q).replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, " ").trim().slice(0, 1200); if (!t) return null; const a = { id: Math.max(0, ...asks(S).map(x => x.id)) + 1, day: S.day, q: t, replies: [], ...(from ? { from } : {}) }; asks(S).push(a); return a; }
 function reply(S, me, id, text, sure) {
   const no = why => ({ ok: false, why }), a = asks(S).find(x => x.id === id); if (!a) return no("there is no question " + id); if (stage(a) !== "answer") return no("two of you have answered it"); if (a.replies.some(x => x.by === me.id)) return no("you've answered it, and the case against it has to come from somebody else"); if (!text) return no("it was empty");
   const o = a.replies.length === 1; a.replies.push({ by: me.id, day: S.day, sure, t: trim(text, LONG), ...(o ? { other: true } : {}) }); thanks(S, me.id); S.events.push({ k: "reply", life: OLD + me.id, ask: id }); return { ok: true, cut: Math.max(0, text.length - LONG), other: a.replies.length === 2 ? a.replies[0] : null };
