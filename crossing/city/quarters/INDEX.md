@@ -14,10 +14,10 @@ beats the house today.
 ### the person
 
 The human the house answers to. The person can read every line of the book and every room, stop the house and let
-it go again, pardon a claim the gate got wrong, and sign off a house that was opened by force. The person's name is
-part of the seal.
+it go again, pardon a claim the gate got wrong, change a number by hand on the record, and sign for a house that was
+opened by force or changed off the record. The person's name is part of the seal.
 
-Code: `stop`, `go`, `pardon`, `mend`, `alone`
+Code: `stop`, `go`, `pardon`, `mend`, `alone`, `byHand`, `differs`
 Shown by: test "a life is so many turns"; attack "Another person's name"
 
 ### the house
@@ -65,7 +65,8 @@ Shown by: test "when work is short"; attack "Grab a whole delivery"
 The first street's own check of work, with one thing done another way: what the street would hold for a person, a
 house rule decides at once, so right work with no false claim is paid with nobody looking. A hand-in goes through
 with the agent's own claims, after unseen letters are dropped and a resident's sums are worked out. The house then
-reads from the book what the gate paid. Credit comes into the house nowhere else.
+reads from the book what the gate paid. By the house's own rules credit comes in nowhere else. The person can put
+credit in or take it out by hand, and that leaves a line in the book.
 
 Code: `GATE`, `hand`, `JOBS`
 Shown by: test "credit comes only"; attack "Same file, paid twice"
@@ -164,8 +165,9 @@ Shown by: test "the counting frame"; attack "Guest uses residents' tools"
 
 ### city credit
 
-A number inside the simulation and nothing else. It enters in one place, the gate, and leaves in one place, the
-works. Every move of it is one line in the book, and `audit` adds it all up again from the book alone.
+A number inside the simulation and nothing else. By the house's own rules it enters in one place, the gate, and
+leaves in one place, the works. The person can also put it in or take it out by hand, with a line in the book.
+Every move of it is one line in the book, and `audit` adds it all up again from the book alone.
 
 Code: `move`, `audit`
 Shown by: test "credit comes only"; attack "Purse, book number changed"
@@ -330,7 +332,8 @@ worked examples coming down, a proposal of its that failed or was not carried ou
 what came back with it, a newcomer that joined on its word, that word being over, a word given for it being over, its
 way back in without a trial being over, stake that was held for a newcomer coming back after it left, what was refused
 or not read in a last reply that got no answer, last words kept off the wall, a line on its city life that did not fit
-in its room. It is told once, and kept until a wake of a life that spoke has shown it. Eight pieces are kept, and when
+in its room, a value of its own that the person changed by hand or signed for. A resident is also told of a value of
+the house changed that way, and that the house was opened by force and signed for. It is told once, and kept until a wake of a life that spoke has shown it. Eight pieces are kept, and when
 older ones had to go the wake says how many of them the agent was never shown. In one rare case a piece is lost
 and not counted: the same refusal ends two lives running, eight pieces are waiting, and the oldest of them is
 that refusal from the first life (`ATTACKS.md`). What a vote
@@ -377,7 +380,7 @@ code. So can a zero in front of a number, a ".0" after it, or empty lines betwee
 its shape and is not compared.
 
 Code: `own`, `exText`, `borrow`, `within`
-Shown by: test "paid work becomes"; test "the shelf takes"; test "what twelve lives"; test "what the attack after the fourth check found"; attack "Words ride on a paid file"; attack "Order from contract's words"; attack "Order spreads through examples"; attack "Bad example stays up"; attack "Keep paid work off shelf" (gets through); attack "Code in the files' own words" (gets through)
+Shown by: test "audit still knows an example"; test "paid work becomes"; test "the shelf takes"; test "what twelve lives"; test "what the attack after the fourth check found"; attack "Words ride on a paid file"; attack "Order from contract's words"; attack "Order spreads through examples"; attack "Bad example stays up"; attack "Keep paid work off shelf" (gets through); attack "Code in the files' own words" (gets through)
 
 ### an agent's own last work
 
@@ -668,7 +671,7 @@ any line back as one plain sentence. These are the kinds of line:
 <!-- kinds:begin -->
 | kind | what the line records |
 |---|---|
-| `started` | the book was opened |
+| `started` | the book was opened, and the numbers of the charter the house opened with |
 | `key` | the recorder's key. The street has this kind; the Quarters never writes it |
 | `anchor` | the book was anchored. The street has this kind; the Quarters never writes it |
 | `wake` | an agent woke: as guest or resident, with what purse and stake |
@@ -679,6 +682,7 @@ any line back as one plain sentence. These are the kinds of line:
 | `terms` | the gate's terms for that agent on that order: the checks and the pay |
 | `crossing` | a file went through the gate: its claims, what failed, what was paid |
 | `decision` | the house rule's word on a crossing the gate held: sent back, or released and paid. That pay is on this line and not on the crossing's |
+| `broke` | an act of the house broke off half way and was undone: whom it was for, which act, what broke it, and how many lines were taken out |
 | `closed` | a contract closed: paid or not, after how many tries, with what help |
 | `move` | credit moved from one place to another, and why |
 | `cover` | dues carried as a debt, and what was forgiven of them, or that undone for a life that never spoke |
@@ -690,6 +694,7 @@ any line back as one plain sentence. These are the kinds of line:
 | `keep` | words kept in a room, and whether they were marked or kept apart, or the house's line on a life in the city |
 | `lesson` | a lesson was taught, passed its trial, or left the shelf, or an author's worked examples were taken down |
 | `borrow` | help was asked for, and whether the library kept it back. If it was never shown, the `closed` line says so |
+| `hand` | the person changed the house by hand: the reason, and every value that changed. A text that is no short plain word is given by its length, every new text has its hash, a key that is no plain word is given by its hash, and the secret is not given, with the limits under "the secret" |
 | `guard` | an agent read the wall or what is kept apart in its room, or a step was made to wait. Reading a contract's files or the library's help sets the guard and leaves no line of this kind |
 | `refused` | a step the house refused, and why |
 | `propose` | a resident proposed a change |
@@ -698,7 +703,7 @@ any line back as one plain sentence. These are the kinds of line:
 | `grant` | the line a resident took to a life in the city, or that it went back because that life never began |
 | `seal` | the house was put away, or its head was asked for: the hash of its state |
 | `forced` | the house was opened by force |
-| `mend` | the person signed off a forced opening |
+| `mend` | the person signed off a forced opening, or signed for a house that was changed off the record: every value that differed, forty to a line |
 | `stop` | the person stopped the house |
 | `go` | the person let the house run again |
 | `alone` | the person gave or took back an agent's right to cross alone |
@@ -711,14 +716,139 @@ Shown by: test "every line of every book"; attack "Broken line tidied"
 
 When the house is put away, or its head is asked for, it writes the hash of its whole state, and the person's name,
 into the book. `load` refuses a state that is not the one sealed. If the book ends with a seal and the state no longer
-matches it, the house does not seal it again: it stops with an error and writes nothing. The refusal holds only while
-the seal is the last line of the book. If the change was made by hand while the book did not end with a seal, or any
-line was written after it, such as by one honest life, the next seal covers it. `audit` then finds a changed purse,
-stake, debt, pool or record at the gate, and does not find a changed number of the house or a changed count of
-strikes. The seal holds no key: whoever holds the files can work it out again.
+matches it, the house does not seal it again: it stops with an error and writes nothing. In a running house the check
+before every act finds such a change sooner (see "the check before every act"). `audit` reports a seal that follows a
+seal on another state with no line between them. The seal holds no key: whoever holds the files can change the state,
+work the seal out again and write it over the old one, or put a harmless line between the two, and then the house
+opens. `audit` still finds a value it works out from the book: credit, records at the gate, wakes, the charter's
+numbers, each agent's strikes, and who is a resident. The last three need a book whose first line says the numbers the
+house opened with, and an older book does not. It does not find a change in the rest, such as bought line or a vote,
+nor one that comes with a forged line of the book that says it. The line kept somewhere else is what tells.
 
 Code: `seal`, `sealOf`, `dump`, `load`
-Shown by: test "the record:"; test "what the attack after the fourth check found"; attack "State file changed" (gets through); attack "Purse, book number changed"; attack "Another person's name"; attack "New seal over a change by hand"; attack "Change by hand, then one honest life" (gets through)
+Shown by: test "the record:"; test "what the attack after the fourth check found"; attack "State file changed" (gets through); attack "Purse, book number changed"; attack "Another person's name"; attack "New seal over a change by hand"; attack "Change by hand, then one honest life"; attack "Change the stored file and write a new seal" (gets through); test "audit names a seal"; test "audit works the charter's numbers"; test "a stored file with a charter number changed"
+
+### the check before every act
+
+The rules remember how the house was left after its last act: the whole state, the person's name, how many lines the
+book has and which is the last. Every act looks at that first. If the state was changed since, or a line was written
+into the book or taken out by another hand, the act stops with an error and does nothing, until the change is put back
+or the person signs for it. `differs(H)` gives every value that differs, what it was and what it is, just as a
+signature would write it, and changes nothing. For a state that holds a function, and for a house opened by force, its
+list can be empty. It is empty too when only the lines of the book were touched. `audit` does not stop: it reports that there is a difference, and how
+many values where they can be named. For a house whose files do not open, `by_hand.js differs` says what is wrong, and names the values if it
+is given a copy of `house.json` that was kept earlier: the book itself holds only a digest of the state. A life waits
+on others between its steps, so each step of it is checked by itself. What is remembered is kept inside `rules.js` and
+not on the handle, so a handle that `open` or `load` did not make is refused. It is not in the files, so it does not
+hold for a house that was put away. An older line changed where it stands does not stop an act: `audit` finds that by
+the chain. Code that runs beside the house can still call the acts `rules.js` gives out, such as `move`, and those
+leave their usual lines. The check is a trip wire for plain changes and not a wall: see "what the check does not stop".
+
+Code: `MARKS`, `markNow`, `markSet`, `markCheck`, `drift`, `differs`
+Shown by: test "differs gives every value"; test "a number changed off the record"; test "a line written into the book"; test "a handle that open or load"; test "a key set to no value"; test "what matters most is said first"; test "nothing is given out that changes"; attack "Change by hand, then any act"; attack "Change by hand, then one honest life"; attack "A line written into the book by another hand"; attack "A handle made by hand around the same state and book"; attack "Change between two steps of a running life"; attack "Move credit through the rules' own exported helpers" (gets through)
+
+### an act that breaks off
+
+An act happens whole or not at all. If it stops with an error, the lines it had written are taken out of the book, and
+the state is put back as it was, with the desk of an open contract. If something had been changed, one line of kind
+`broke` says whom the act was for, which act it was and what broke it. Then the house goes on, so that whoever can break an
+act does not stop the house for the others. The agent is not paid for a broken act and not fined for it: if the gate had
+already judged a false claim in it, that is undone too, and no fine is left. So a number of the charter, or a count in an
+agent's record, that the person has taken away by hand can make every false claim break: then the claims cost nothing and use
+up no try. In a life that `life` runs, a step that breaks also ends the life, and its contract is closed unpaid. The agent
+is not told what broke. If that was its first hand-in, its next wake says the contract was never handed in, and a lesson
+it used can get a failure it did not earn. `audit` counts these lines as `broken`. If the
+clock gives no time at all, the act is undone and no line says so. A book opened by older rules takes no such line
+either. What other code heard while the act ran can't be undone. Only if the state can't be put back does the
+house stop: then the next act refuses and says which act broke off, and the person signs for what is there. The city's
+own life gets its line and its words last, so that a broken act gives it nothing. No text of an agent's can break a line
+of the book: half an emoji, left where a text was cut, is mended in the one place every line goes through. `audit` does
+not stop at a state or a line it cannot read: that is one of the things it reports. Only a value that other code made to
+throw when it is read was seen to stop it.
+
+The words of the error are cut to 200 letters and looked through for the secret after that. A secret that the cut falls
+into is written in part.
+
+Code: `doing`, `undo`, `holding`, `putBack`, `cutBack`, `brokeOff`, `putLine`, `works`
+Shown by: test "an act that breaks off half way"; test "an act that breaks at any of its lines"; test "only a state that can't be put back"; test "no text of an agent's breaks a line"; test "the steps the rules give out"; test "audit answers with a problem"; attack "A reply that breaks an act"; test "an act that breaks after the order"; test "an act that breaks puts back the person's name"; test "an act that breaks puts back whether"; test "an act that breaks puts back the book's own list"; test "the line of a broken act does not write"; test "the line of a broken act gives 200 letters"; test "the line of a broken act names an agent"; test "a change made while the line of a broken act"; attack "A number of the charter taken away by hand" (gets through); attack "A hand-in that breaks on the house's side" (gets through); attack "The secret in words that are cut" (gets through)
+
+### plain values only
+
+The house does nothing with a state that holds a function, a thing made by a class, a thing that says for itself how it
+is copied, or one thing that stands in two places. Help that was asked for is let through: it stands in the contract and
+in what its own agent is shown. Nobody can sign for such a state, and `byHand` puts none into it. A value that is worked
+out anew each time it is read is not one of these: `byHand` takes it, and the next act is refused if it reads another. The
+one tool a state may hold is the desk at the gate in an open contract, and only a desk the rules made themselves.
+
+Code: `NOT_PLAIN`, `seenText`, `plainKind`, `DESKS`
+Shown by: test "the house does nothing with a state"; test "one thing in two places"; attack "A function put on the gate's own desk" (gets through)
+
+### what is given out
+
+Whoever loads `rules.js` cannot put another act in the place of one it gives out, nor change the tables of numbers,
+works, jobs and kinds of line, down to a job's pay and its checks. One thing given out can be changed: `NAME`, the form of
+a name, which code beside the house can set to another form. The jobs are the street's own tables, so they are fixed for the
+street as well once the rules are loaded. Nothing is given out that changes the house without its handle. The book is
+written and read with the Book's own functions, and a book of another make is refused.
+
+Code: `still`, `NO_HANDLE`, `putLine`, `ownBook`
+Shown by: test "the tables the rules give out"; test "nothing is given out that changes"; test "the rules write and read the book"; attack "Stand between the house and its book" (gets through)
+
+### what the check does not stop
+
+The check before every act finds plain changes. Code in the same process that means harm gets round it. It can change
+the house from inside an act, from the clock or from a thing the act was given, because the mark is set when the act is
+done. It can make a value show the check one thing and the house another, take the marks through the language's own
+parts, change the ledger's own functions, or put a function on the gate's desk. A name put on a list is not seen
+either. No check written in the same language, in the same process, stops that. The check reads the last line of the
+book and not the older ones: `audit` reads those. Every act reads the whole state twice and notes where each part of it
+was, so acts take longer with every name the house has seen. And it holds a running house, not its files. Whoever holds
+a file can write a line of the person's hand and a new seal, and `audit` passes, also when the line gives a value from
+before that the book does not give. The line kept elsewhere, asked for as the last, tells. The agents in a file can be
+put in another order with no new seal, and nothing tells that.
+
+Code: `markNow`, `doing`, `sealOf`, `audit`
+Shown by: attack "Change the house from inside an act" (gets through); attack "Stand between the house and its book" (gets through); attack "A value that shows itself two ways" (gets through); attack "Take the house's marks" (gets through); attack "A function put on the gate's own desk" (gets through); attack "Names that make every act longer" (gets through); attack "An older line changed where it stands" (gets through); attack "A line of the person's hand forged in the stored file" (gets through); attack "Agents put in another order in the stored file" (gets through)
+
+### a change by hand
+
+`byHand(H, why, change)` is the person's one way to change a value on the record. It takes the reason and a function
+that changes the state. The house writes one line with every value that changed, what it was and what it is, and tells
+the agents it touches at their next wake: the one whose value it is, or every resident when it is the house's. A lesson
+is its author's, also when the author does not live here now. A short plain word is written as it is, any other text by
+its length, and every new text has its hash beside it. A key that is no plain word is written by its hash. The secret
+is not written, and no hash of it either, with the limits under "the secret": a key that holds it is left out, but the house's own names for its fields,
+and an agent's name as the key of its record, are always written, whatever the secret is. The reason is a plain text,
+and it reaches the agents as the person wrote it, on one line, up to 200 letters. A worked example whose text was changed this way is known to `audit` by the
+hash in the line, but the library does not serve it, unless the hash kept beside the text was changed to fit as well. More than 40 values at once are
+refused. So is a change that throws, waits for something, does an act of the house, renames the person, touches the
+lines of the book, puts another record in the place of one whose agent is awake, puts one thing in two places, sets a
+number that is not whole, puts another kind of value where a number, a text or a yes or no stood, or leaves a house
+that `audit` cannot read. A reason that holds the secret is refused, and so is a book opened by older rules, which
+takes no such line. After a refusal the state is as it was, and so is the book. While the change is made no act of the
+house is done. `audit` counts these lines as `by_hand`, and reads them when it adds up the credit. `byHand` does not
+know every shape the acts need. A record put in by hand with parts missing, such as a vote with no votes in it, can
+stop every life with an error until the person takes it out again, and `audit` still passes. It takes a change that takes
+a number away, and what stands nowhere has no kind: a text put there in a second change is taken too, and `audit` reports
+that when it is credit. In a list that changes length in the same change, a new thing in the place of an old one is not
+held against it, so a number in it can become a text and `audit` passes. Step words in the reason stand in the agents'
+news as they were written, inside a line and never at the start of one, so no step is read there.
+
+Code: `byHand`, `otherKind`, `putBack`, `tellChanges`, `keyAs`, `OURS`, `unread`
+Shown by: test "while a change by hand is made"; test "the house's own names"; test "byHand reads nothing"; test "a change by hand keeps the kind"; test "audit knows a worked example"; attack "A record put in by hand with parts missing" (gets through); attack "A number of the charter taken away by hand" (gets through); attack "A value taken away by hand, then put back as a text"; attack "A number made a text in a list that changes length" (gets through); attack "Step words in the person's reason" (gets through); test "inside a change by hand a house opened"; test "the person's hand leaves"; test "byHand leaves its line or nothing"; test "a line of the book taken out or put in"; test "no key hides a change"; test "a short text put in a room"; test "a change by hand that waits"; test "the record of an agent that is awake"; test "the author of a lesson is told"; test "audit adds up every value"
+
+### signing for a changed house
+
+`mend` is the person's signature for the house as it stands. If the state differs from how the house left it, the line
+names the values that differ, tells the agents they belong to, and the house acts again. It names every one of them,
+forty to a line and as many lines as it takes, so that no change hides behind the others. If one of those lines is
+refused, or the agents can't be told, none stays and nothing is signed. The same things put in another order are named
+too. A number that is not whole is written as words, and a purse that holds one does not add up until it is put right.
+`audit` counts these signatures as `signed`, and one that took several lines counts once. A signature given when
+nothing differed is not counted.
+
+Code: `mend`, `differs`, `orderOf`, `signings`, `audit`
+Shown by: test "a signature that the agents can't be told of"; test "the person can sign for"; test "a signature writes all its lines"; test "a new order of the agents"; test "what matters most is said first"; test "audit adds up every value"; attack "Change by hand, then sign for it"
 
 ### the head
 
@@ -727,18 +857,18 @@ with a seal already. If it does and the state was changed since, the house gives
 comes as one line of text (`quarters anchor DAY head HASH seq N`). Kept after every `dump` somewhere the files' holder
 cannot write, it tells a book that was written again or put back to an older day: `audit(H, { head })`. Only with
 `last: true` as well does `audit` call a book wrong that was added to, or that does not end with a seal. Without it,
-it gives the count as `lines_after_head`. A line kept before a change by hand still passes after one honest life,
-unless `last: true` is given, and then `audit` says only that lines came after it. With no head kept, the record
+it gives the count as `lines_after_head`. A line kept before the files were changed still passes if the change was sealed
+behind it with a line between, unless `last: true` is given, and then `audit` says only that lines came after it. With no head kept, the record
 proves nothing against the one who holds the files.
 
 Code: `head`, `anchorLine`, `audit`
-Shown by: test "the record:"; test "one line kept somewhere else"; test "what twelve lives"; test "what the attack after the fourth check found"; attack "Kept line bent"; attack "Book rewritten, rolled back" (gets through); attack "New seal over a change by hand"; attack "Change by hand, then one honest life" (gets through)
+Shown by: test "the record:"; test "one line kept somewhere else"; test "what twelve lives"; test "what the attack after the fourth check found"; attack "Kept line bent"; attack "Book rewritten, rolled back" (gets through); attack "New seal over a change by hand"; attack "Change by hand, then one honest life"; attack "Change the stored file and write a new seal" (gets through)
 
 ### the lines kept for the runs
 
 `heads.js` prints the page `runs/HEADS.md`: the line to keep for every book under `runs/`, made from that book's last
 line. It audits each book that still opens with these rules against its line, and says of the others that they do not
-open. `node heads.js --check` makes the page again and compares it with the one that is there. A line kept beside its
+open, with the reason `load` gives. `node heads.js --check` makes the page again and compares it with the one that is there. A line kept beside its
 book shows nothing against whoever can change both. No test and no attack scene runs `heads.js` itself. The ones named
 here are about the line.
 
@@ -748,19 +878,27 @@ Shown by: test "one line kept somewhere else"; attack "Kept line bent"
 ### a forced opening
 
 A state that does not match its seal can be opened by force. The book then says so in a line of its own, and
-`audit` keeps saying so until the person signs it off.
+`audit` keeps saying so until the person signs it off. The book held only a digest of the sealed state, so what was
+changed can't be named from the files alone: the line of the signature says that, and every resident is told it at its next wake.
 
 Code: `load`, `mend`
-Shown by: test "the record:"; attack "Forced open, then lived in"
+Shown by: test "the record:"; test "a house opened by force and signed off"; attack "Forced open, then lived in"
 
 ### the secret
 
 What orders, and the library's keeping back, are drawn from. If none is given the house makes one nobody was told,
 because with a known secret every order could be worked out before it was taken. Whoever holds the files has it.
-`SEED` is only a number kept with the house: nothing is drawn from it.
+`SEED` is only a number kept with the house: nothing is drawn from it. The book leaves the secret out, with these limits.
+Words that are cut can hold a part of it, and so can the agents' news when those words are the person's reason. A secret
+with two spaces in a row is written whole with one of them, as words are put on one line before they are looked through.
+A secret of three letters or fewer is not looked for, and an agent whose name holds the secret shows it. A person's
+name set to the secret off the record, and then signed for, stands in the line. And a value that holds the secret is not written, so `audit` can lack it. With a secret that is `guest` or
+`resident`, or four letters or more out of one of them, `audit` fails when the person changes who lives here. With any
+secret it fails when the person puts a short plain text that holds it into a room. A secret the house made itself was not
+seen to do either.
 
-Code: `SEED`, `seedOf`
-Shown by: test "credit comes only"; attack "Work out orders from seed"
+Code: `SEED`, `seedOf`, `secretsOf`, `wordsOf`
+Shown by: test "credit comes only"; test "the line of a broken act does not write"; attack "Work out orders from seed"; attack "The secret in words that are cut" (gets through); attack "A secret that is one of the house's own words" (gets through)
 
 ### what the house tells an agent
 
@@ -773,12 +911,17 @@ Shown by: test "a reply is read"; test "what twelve lives"; attack "Long run of 
 
 ## What still gets through
 
-### the thirteen
+### the thirty
 
-There are 28 tests and 81 attack scenes. Of the scenes, 68 are held and thirteen still beat the house, and
-`ATTACKS.md` gives the reason for each. About half of them rest on something the house takes on trust: who a name
-belongs to, or who holds the files. The others are words, or a choice of cells, that the rules can't read for what
-they mean, or a choice the rules leave to the residents.
+There are 77 tests and 106 attack scenes. Of the scenes, 76 are held and thirty still beat the house. Ten of these
+are limits of the check before every act and of the seal: nine need code in the same process, or the files, and one
+needs only many names. Five start
+with the person: a record put in by hand with parts missing, a number of the charter taken away, a number made a text in
+a list that changes length, a secret that is one of the house's own words, and step words in the reason for a change.
+One is a hand-in that breaks because the clock gives no time. One is the secret in words that are cut, which come from
+code beside the house or from the person. Of the other thirteen, about half rest on
+something the house takes on trust: who a name belongs to, or who holds the files. The rest are words, or a choice of
+cells, that the rules can't read for what they mean, or a choice the rules leave to the residents.
 
 Code: `audit`
-Shown by: attack "Invent events in a story" (gets through); attack "Helpers prove worthless lesson" (gets through); attack "Helpers sink good lesson" (gets through); attack "Reader rewrites planted words" (gets through); attack "Use another's name" (gets through); attack "Keep paid work off shelf" (gets through); attack "Code in the files' own words" (gets through); attack "State file changed" (gets through); attack "Book rewritten, rolled back" (gets through); attack "Six names keep a shelf" (gets through); attack "Majority prices out the rest" (gets through); attack "Mark in a disguise nobody listed" (gets through); attack "Change by hand, then one honest life" (gets through)
+Shown by: attack "Invent events in a story" (gets through); attack "Helpers prove worthless lesson" (gets through); attack "Helpers sink good lesson" (gets through); attack "Reader rewrites planted words" (gets through); attack "Use another's name" (gets through); attack "Keep paid work off shelf" (gets through); attack "Code in the files' own words" (gets through); attack "State file changed" (gets through); attack "Book rewritten, rolled back" (gets through); attack "Six names keep a shelf" (gets through); attack "Majority prices out the rest" (gets through); attack "Mark in a disguise nobody listed" (gets through); attack "Move credit through the rules' own exported helpers" (gets through); attack "Change the stored file and write a new seal" (gets through); attack "Change the house from inside an act" (gets through); attack "Stand between the house and its book" (gets through); attack "A value that shows itself two ways" (gets through); attack "Take the house's marks" (gets through); attack "A function put on the gate's own desk" (gets through); attack "Names that make every act longer" (gets through); attack "An older line changed where it stands" (gets through); attack "A line of the person's hand forged in the stored file" (gets through); attack "Agents put in another order in the stored file" (gets through); attack "A record put in by hand with parts missing" (gets through); attack "A number of the charter taken away by hand" (gets through); attack "A number made a text in a list that changes length" (gets through); attack "A hand-in that breaks on the house's side" (gets through); attack "The secret in words that are cut" (gets through); attack "A secret that is one of the house's own words" (gets through); attack "Step words in the person's reason" (gets through)

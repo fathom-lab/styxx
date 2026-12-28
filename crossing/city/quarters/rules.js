@@ -32,6 +32,16 @@ const { rng } = require("../../lib/rng");
 const chain = require("../../vendor/styxx-ledger/chain");
 const { verifyBytesSync } = require("../../vendor/styxx-ledger/verify");
 const { dump: sorted } = require("../../vendor/styxx-ledger/jcs");
+/* the book's own two functions, as they were when this file loaded. The rules write and read a book with these and never
+   with what stands on the handle, so a function put in the place of `book.write` or `book.text` changes nothing. A line
+   counts as written only if it stands at the end of the book afterwards. Every text that
+   goes into a line is mended first (`deep`), here and nowhere else, so nobody who writes a line can forget it: the gate cuts
+   an agent's words at a number of letters, and half an emoji left by such a cut made the book refuse the line. IN_HAND
+   holds a house and its book while a change by hand is made: no act of the house is done then. What is left: the functions these two call in turn (the ledger's own
+   file, the clock) are looked up when they are called, and code in this process can change those */
+const bookWrite = Book.prototype.write, bookText = Book.prototype.text, IN_HAND = new WeakSet(), HAND_ONLY = "byHand changes the state and nothing else: do the house's acts before it or after it. Nothing was changed";
+const ownBook = b => !!b && typeof b === "object" && Object.getPrototypeOf(b) === Book.prototype && Array.isArray(b.entries), textOf = b => bookText.call(b);
+const putLine = (b, kind, fields) => { if (IN_HAND.has(b)) throw new Error(HAND_ONLY); const es = b.entries, n = es.length, e = bookWrite.call(b, kind, deep(fields)); if (b.entries !== es || es.length !== n + 1 || es[n] !== e) throw new Error("the book did not take the line: something stands between the house and its book"); return e; };
 
 const GUEST = 4, TRIES = 2, FOUNDERS = 3, WATCH = 10, LESSON = 500, SAYS = 200, RUN = 20, OPEN = 40, STALE = 40, WALL = 8, BOARD = 12, LINE_MOST = 100, SHOWN = 3500, SEED = 4177, STEPS = 12, READS = 24000;
 const GATE = "the gate", POOL = "the pool", BUILT = "the works", RULE = "the house rule, with nobody at the gate", NAME = /^(?=.{2,12}$)[a-z][a-z0-9]*(-[a-z0-9]+)?$/;
@@ -80,13 +90,17 @@ const CHARTER = {
 /* one more number, 0 or 1, which is a rule and not a size: how short work is shared */
 CHARTER.share = [1, 0, 1, "when work is short: 1, a delivery of orders is split evenly among the residents lately awake and one more part for all guests together, rounded down. A resident's part is never less than one, so with fewer orders than residents the last to wake get none; what is left is anyone's once each of those residents has had a wake; 0, first come, first served. The board holds 12 orders at most, and the rest of a larger delivery is lost"];
 const WORKS = { frame: { by: 1, cost: 300 }, room: { by: 200, cost: 150 }, calls: { by: 1, cost: 250 }, line: { by: 10, cost: 100 }, shelf: { by: 2, cost: 100 }, rooms: { by: 2, cost: 200 } };
-const KINDS = ["forced", "mend", "admit", "alone", "amend", "anchor", "board", "borrow", "closed", "cover", "crossing", "decision", "go", "grant", "guard", "keep", "key", "leave", "lesson", "move", "order", "out", "propose", "refused", "seal", "sleep", "started", "stop", "strike", "take", "terms", "vote", "vouch", "wake"].sort();
+const KINDS = ["forced", "mend", "admit", "alone", "amend", "anchor", "board", "borrow", "broke", "closed", "cover", "crossing", "decision", "go", "grant", "guard", "hand", "keep", "key", "leave", "lesson", "move", "order", "out", "propose", "refused", "seal", "sleep", "started", "stop", "strike", "take", "terms", "vote", "vouch", "wake"].sort();
 const CERTIFIES = "one line for every act in the Quarters: who woke, what work crossed the gate and what it was paid, every credit that moved and why, " +
   "every word kept, taught, borrowed or voted, and every act that was refused. Reading the charter leaves no line, and steps after the twelfth in one reply are not read at all. It never says why an agent did what it did.";
 const JOBS = Object.fromEntries(TRADES.flatMap(T => T.line.map(j => [j, { T, job: T.jobs[j] }])));
 /* these are looked up by words an agent wrote, so they hold nothing but what is written here */
 for (const o of [CHARTER, WORKS, JOBS]) Object.setPrototypeOf(o, null);
 const bare = o => Object.assign(Object.create(null), o);
+/* and these are given out, and the rules only read them. So they are frozen all the way down: nobody can set a job's pay,
+   its checks, a limit or a cost from outside. The jobs are the street's own tables, so they are frozen for the street too */
+const still = (o, met) => { if (!o || (typeof o !== "object" && typeof o !== "function") || met.has(o)) return; met.add(o); Object.freeze(o); for (const v of Object.values(o)) still(v, met); };
+const TABLES = new WeakSet(); still([CHARTER, WORKS, KINDS, JOBS], TABLES);
 
 const well = s => (typeof s === "string" && s.toWellFormed ? s.toWellFormed() : s);
 /* letters nobody sees, which can hide a word from the house and not from a reader, are dropped; odd line breaks are line breaks */
@@ -105,7 +119,7 @@ const WORD = 24, wordFor = q => span(q, WORD, 2), risk = (q, v) => (v.vouched ==
 /* how many different borrowers have to be paid using a lesson before it is past its trial: `proof`, or every other resident if they are fewer */
 const need = q => Math.max(1, Math.min(q.charter.proof, residents(q).length - 1));
 /* what the house has to tell an agent that was asleep when it happened. Shown at its next wake that speaks */
-const tell = (q, name, text) => { const w = q.who[name]; if (w) { (w.news || (w.news = [])).push(text); if (w.news.length > 8) { w.news.shift(); w.missed = (w.missed || 0) + 1; w.shifted = (w.shifted || 0) + 1; } } };            // eight are kept, the oldest go first, and the wake says how many went
+const tell = (q, name, text) => { const w = q.who && q.who[name]; if (w && typeof w === "object" && (!w.news || Array.isArray(w.news))) { (w.news || (w.news = [])).push(text); if (w.news.length > 8) { w.news.shift(); w.missed = (w.missed || 0) + 1; w.shifted = (w.shifted || 0) + 1; } } };            // eight are kept, the oldest go first, and the wake says how many went
 /* a worked example's record, by author and job: who was last paid with that author's examples, who last failed, and when they came off the shelf */
 const exrec = (q, job, by) => { const J = q.exrec || (q.exrec = {}), A = Object.hasOwn(J, job) ? J[job] : (J[job] = {}); return Object.hasOwn(A, by) ? A[by] : (A[by] = { paid: [], failed: [], down: null }); };
 const shelved = (q, job, by) => { const R = exrec(q, job, by); return R.down === null || R.down === undefined || q.rn - R.down >= stale(q); };
@@ -127,7 +141,7 @@ const seedOf = (q, what, n) => parseInt(sha(q.secret + "/" + what + "/" + n).sli
 // ------------------------------------------------------------------------------------------- the house and its book
 const unguessed = () => { const b = new Uint8Array(16); (globalThis.crypto || require("crypto").webcrypto).getRandomValues(b); return Array.from(b, x => x.toString(16).padStart(2, "0")).join(""); };
 function open(opts) {
-  const o = opts || {}, book = o.book || new Book("quarters", o.clock, KINDS, CERTIFIES);
+  const o = opts || {}; if (o.book && !ownBook(o.book)) throw new Error("the book given to a house has to be made by the street's own Book"); const book = o.book || new Book("quarters", o.clock, KINDS, CERTIFIES);
   const seed = o.seed === undefined ? SEED : o.seed;
   /* `secret` is what orders, and the library's keeping back, are drawn from. Left out, the house makes one that nobody
      can work out. Give one only to run the same house twice, as a test does: whoever knows it knows every order before it is shown */
@@ -135,26 +149,82 @@ function open(opts) {
   if (o.every !== undefined && (!Number.isSafeInteger(o.every) || o.every < 1)) throw new Error("every is a whole number of wakes, 1 or more");
   const q = { v: 2, seed, secret: o.secret === undefined ? unguessed() : String(o.secret), n: 0, rn: 0, c: 0, pool: 0, works: 0, gate: 0, stopped: false, work: o.work === undefined ? null : o.work, every: o.every || 6, offers: 0, batch: 0, batchAt: 0, part: 0, gpart: 0, gtook: 0, recent: [], jobs: Array.isArray(o.jobs) ? o.jobs.filter(j => Object.hasOwn(JOBS, j)) : null, examples: {}, shown: {}, charter: Object.fromEntries(Object.entries(CHARTER).map(([k, v]) => [k, v[0]])), who: Object.create(null), lessons: [], props: [], wall: [], base: {} };
   if (o.fair === false) q.charter.share = 0; if (o.guard === false) q.guard = false;                // a house without the guard, to measure what the guard is worth
-  return { q, book, person: one(o.person || "the person in charge", 80) };
+  /* the first line of the book says the numbers the house opens with, so that audit can work out from the book what each
+     one is now. A book that was given to the house has its first line already, and gets one more */
+  const first = o.book ? book.entries.find(e => e.kind === "started") : book.entries.pop();
+  putLine(book, "started", { writer: first ? first.writer : { name: "quarters", version: "2" }, charter: { ...q.charter } });
+  const H = { q, book, person: one(o.person || "the person in charge", 80) }; markSet(H); return H;
 }
-const deep = v => (typeof v === "string" ? well(v) : Array.isArray(v) ? v.map(deep) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x)])) : v);
-const write = (H, kind, fields) => H.book.write(kind, deep(fields));
+const deep = v => (typeof v === "string" ? well(v) : Array.isArray(v) ? v.map(deep) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [well(k), deep(x)])) : v);
+const write = (H, kind, fields) => putLine(H.book, kind, fields);
 const fresh = name => ({ name, as: "guest", purse: 0, stake: 0, bonds: 0, owes: 0, covered: 0, strikes: 0, run: 0, lies: 0, paid: 0, earned: 0, tried: 0, trial: 0, lives: 0, last: 0, before: 0, rlast: 0, since: 0, lived: 0, by: null, founder: false, words: [], backs: null, back: false, watch: 0, alone: true, mark: null, note: "", ok: false, relief: false, now: { paid: 0, spent: 0 }, room: [], line: 0, did: {}, log: [], best: {}, fines: [], read: null, others: null, shown: [], queue: [], house: [], contract: null, calls: GUEST, woke: null, batch: 0, took: 0, heard: 0, saw: null, news: [], gave: 0 });
 /* the house between lives, as something that can be written to a file and opened again. It is sealed first: the last
    line of the book names the state it goes with, so a state changed by hand does not open */
 const stateOf = H => copy({ ...H.q, who: Object.fromEntries(Object.entries(H.q.who).map(([k, w]) => [k, { ...w, contract: null, shown: [], queue: [], house: [], read: null, others: null }])) });
 /* the seal is taken over a key-sorted form, so a store that writes the keys in another order changes nothing, and it
-   covers the person's name, which goes into the book on every stop, go and pardon */
+   covers the person's name, which goes into the book on every stop, go and pardon. So the seal says nothing of order:
+   whoever holds the file can put the agents in another order with no new seal, and load and audit pass, also with a
+   line kept elsewhere. The order is held by the mark of a running house only. What goes by it is who comes first where
+   agents are gone through one by one; orders of work go by `recent`, which is a list, and a list's order is sealed */
 const sealOf = (state, person) => sha(sorted({ q: state, person: String(person) }));
+/* What the house last left behind it: the whole state, also what an agent holds during a life, and where the book
+   stood. Every act of the house checks it first and sets it again when it is done (the end of this file wraps every
+   act so). A number changed by hand between two acts, or a line written into the book by another hand, stops the
+   house at its next act, until the person puts it back or signs for the house as it stands (`mend`, which writes
+   down every value that differs). The one way to change a number by hand is `byHand`, which leaves a line.
+   What the mark is for: it is a trip wire for plain changes. It finds a value set by hand in the state, a line written
+   at the end of the book or taken out of it, and an act of the house that broke off half way.
+   What it is not: a wall against code that means harm in the same process. Such code can change the language's own
+   parts (JSON, WeakMap, Object) and take or write the mark itself, give a value a getter, hide a key, wrap a thing in a
+   Proxy, change the gate's own tools, or do its work inside an act, from the clock or from a thing the act was given:
+   the mark is set when the act is done and covers all that happened in it. No check written in the same language, in
+   the same process, stops that. Nor does the mark read the older lines of the book again: audit does, by their chain.
+   It is not in the book either: a house written to a file is held by its last seal, and whoever can write the file
+   can write a seal. Every act pays for the mark with two passes over the whole state, so an act takes longer with
+   every name the house has ever seen */
+const MARKS = new WeakMap(), DESKS = new WeakSet();                // DESKS: the desks at the gate that this house's rules made themselves
+/* the state as the mark sees it. An open contract holds the book too, and the book is held by its last line, so it is
+   left out here. What JSON has no word for (a number that is none, a thing set to no value) would be left out of a copy
+   or read as nothing, so it is written as a word that begins with a letter nobody types; a text that begins with that
+   letter gets one more of it, so that a word of the house's and a text never read the same */
+/* One pass gives the text the digest is taken over, with the keys in the order they stand in. A function, a thing made
+   by a class, or a thing that says for itself how it is copied (toJSON, as a date has) could show the mark one thing
+   and the house another; and one thing that stands in two places changes in both when one is changed (two agents with
+   one room). The house does not act on a state that holds any of these, and nobody can sign for it */
+const plainKind = o => { const p = Object.getPrototypeOf(o); return p === null || p === Object.prototype || p === Array.prototype; };
+const ODDLY = "\u0001", oddWord = v => typeof v === "string" && v[0] === ODDLY && v[1] !== ODDLY, realText = v => (v[0] === ODDLY ? v.slice(1) : v), isSet = v => !!v && typeof v === "object" && !Array.isArray(v);
+const seenText = H => { let odd = false, text = ""; const tools = new Set(), met = new Set(), twin = new Map(), asText = (k, v) => (v === H.book ? undefined : v === undefined ? ODDLY + "(no value)" : typeof v === "number" && !Number.isFinite(v) ? ODDLY + "(the number " + v + ")" : typeof v === "string" && v[0] === ODDLY ? ODDLY + v : v);
+  /* an open contract holds the gate's own desk: a tool with functions in it, and no part of the house's numbers. Only a desk that `take` made is let through as a tool, and only as `desk`. What it shows of itself is taken, and nothing more is asked of it: a function a hand puts on that desk is not seen */
+  for (const w of Object.values((H.q && H.q.who) || {})) if (w && w.contract && typeof w.contract === "object") { if (DESKS.has(w.contract.desk)) tools.add(w.contract.desk);
+    /* the one thing an honest house holds in two places: help that was asked for stands in the contract, and in the same agent's queue, or among what it was shown */
+    const h = w.contract.help; if (h && h.q && [w.queue, w.shown].some(l => Array.isArray(l) && l.includes(h.q))) twin.set(h, h.q); }
+  try { text = JSON.stringify(H.q, function (k, v) { const raw = this[k]; if (k === "__proto__") odd = true;
+    if (raw && typeof raw === "object" && raw !== H.book) { if (k !== "q" || twin.get(this) !== raw) { if (met.has(raw)) odd = true; met.add(raw); } if (tools.has(raw)) return JSON.parse(JSON.stringify(raw, asText) || "null"); if (!plainKind(raw) || typeof raw.toJSON === "function") odd = true; }
+    else if (typeof raw === "function" || typeof raw === "symbol") odd = true;
+    return asText(k, v); }); } catch (e) { odd = true; }
+  return { text: text || "", odd }; };
+const seen = H => JSON.parse(seenText(H).text || "{}");
+const markNow = H => { const es = H.book.entries, last = es[es.length - 1], t = seenText(H), person = String(H.person); return { state: sha(t.text + "\n" + person), odd: t.odd, seq: es.length, head: last ? last.entry_id : "", text: t.text, person }; };
+const markSet = H => { MARKS.set(H, markNow(H)); };
+const NOT_OURS = "the book on this house's handle is not one the street's own Book made", NOT_PLAIN = "the state holds something that is not a plain value: a function, a thing made by a class, a thing that says for itself how it is copied, or one thing that stands in two places";
+/* what an act of the house that broke off half way left behind: see `doing`, at the end of this file */
+const brokeOff = k => "an act of the house (" + k + ") broke off half way and left a change behind, and no line of the book says how";
+const drift = H => { const at = MARKS.get(H); if (!at) return "this house was not opened by these rules, and nothing says where it was left"; if (!ownBook(H.book)) return NOT_OURS; const m = markNow(H); return m.odd ? NOT_PLAIN : m.state !== at.state ? (at.broke ? brokeOff(at.broke) : "the state was changed since the house last acted, and no line of the book says how") : m.seq !== at.seq || m.head !== at.head ? "the book was written to since the house last acted, and not by the house" : ""; };
+/* every value that differs from where the house last stood, as a signature given now would write it. It is not behind the
+   check, as audit is not, and it writes nothing: so the person can put the values back, or see what is being signed for */
+const unlike = H => { const at = MARKS.get(H); if (!at) throw new Error("this house was not opened by these rules, and nothing says where it was left"); const t = seenText(H).text; if (!t) throw new Error("the state can't be read, so nothing can be said of its values"); const all = t === at.text ? [] : differs(JSON.parse(at.text), JSON.parse(t)); if (at.person !== String(H.person)) all.unshift({ at: "(the person's name)", was: shownAs(at.person), now: shownAs(String(H.person)) }); return all; };
+/* how many values differ, for the refusal and for audit */
+const howMany = H => { let n = 0; try { n = unlike(H).length; } catch (e) { /* no mark, or nothing that can be read */ } return (n ? ". " + (n === 1 ? "1 value differs, and differs(H) gives it" : n + " values differ, and differs(H) gives each of them") : ""); };
+const markCheck = H => { if (H && (IN_HAND.has(H) || IN_HAND.has(H.book))) throw new Error(HAND_ONLY); const d = drift(H); if (d) throw new Error(d === NOT_PLAIN ? d + ". The house does nothing more until that is taken out of the state: nobody can sign for it" : d === NOT_OURS ? d + ". The house does nothing more until its own book is put back: nobody can sign for it" : MARKS.get(H) ? d + ". The house does nothing more until the person puts it back, or signs for the house as it stands (mend). byHand is the way to change a number: it leaves a line" + howMany(H) : d); };
 function seal(H) {
   const s = sealOf(stateOf(H), H.person), es = H.book.entries, last = es[es.length - 1];
   /* a seal straight after a seal, on another state: something changed the state and no line says how. No step of the
      house does that, so the house does not seal it again. `head`, `anchorLine` and `dump` all come through here: before
      this, asking for the line to keep put a new seal on a state changed by hand, and the new line vouched for it */
-  if (last && last.kind === "seal" && last.state !== s) throw new Error("the state was changed after the book was sealed, and no line of the book says how. The house does not seal it again: audit says what differs");
+  if (last && last.kind === "seal" && last.state !== s) throw new Error("the state was changed after the book was sealed, and no line of the book says how. The house does not seal it again, and audit reports it");
   if (!last || last.kind !== "seal") write(H, "seal", { state: s, wake: H.q.n }); return s;
 }
-function dump(H) { seal(H); return { q: stateOf(H), book: H.book.text(), person: H.person }; }
+function dump(H) { seal(H); return { q: stateOf(H), book: textOf(H.book), person: H.person }; }
 function load(d, opts) {
   const o = opts || {}, text = String(d.book), v = verifyBytesSync(text), bad = [], person = one(d.person || "the person in charge", 80); if (!v.ok) bad.push("the book's chain does not hold");
   let rows = []; try { rows = text.split("\n").filter(l => l.trim()).map(l => JSON.parse(l)); } catch (e) { bad.push("a line of the book cannot be read"); }
@@ -163,11 +233,29 @@ function load(d, opts) {
   const book = Object.create(Book.prototype); book.clock = o.clock || (() => new Date().toISOString().slice(0, 19) + "Z"); book.header = rows[0]; book.entries = rows.slice(1);
   const q = copy(d.q); q.who = bare(q.who); const H = { q, book, person };
   /* a house opened by force says so in its own book, and `audit` goes on saying so until the person signs it off (`mend`) */
-  if (bad.length) { H.damaged = bad; book.write("forced", deep({ problems: bad, by: person })); }
-  return H;
+  if (bad.length) { H.damaged = bad; putLine(book, "forced", { problems: bad, by: person }); }
+  markSet(H); return H;
 }
-/* the person's word that a house opened by force has been looked at and is to be trusted again. The line stays in the book */
-function mend(H) { write(H, "mend", { by: H.person, was: H.damaged || [] }); delete H.damaged; }
+/* the person's word that a house opened by force has been looked at and is to be trusted again, and the person's
+   signature for a house that is not as the house left it. The line stays in the book. If the state differs, the lines
+   say every value that differs, forty to a line, so the book holds afterwards what it did not hold before. A house
+   opened by force is another matter: the book had only a digest of the state it was sealed with, so nobody can say which
+   values differ from that. The line says so (`unnamed`), and every resident is told it */
+const UNNAMED = "the house was opened by force, and what in it differs from the sealed state cannot be named: the book held only a digest of that state";
+function mend(H) {
+  if (H && (IN_HAND.has(H) || IN_HAND.has(H.book))) throw new Error(HAND_ONLY); const at = MARKS.get(H), d = drift(H); if (!at) throw new Error(d + ". There is nothing to sign for: open it with load, and sign for that");
+  if (d === NOT_PLAIN) throw new Error(d + ". Nobody can sign for that: take it out of the state, and then put back or sign"); if (d === NOT_OURS) throw new Error(d + ". Nobody can sign for that: put the house's own book back");
+  const all = d ? unlike(H) : [];
+  /* every value goes into the book, forty to a line, so that none hides behind the others. The lines are made before the
+     first is written, and if one is refused none stays: a signing cut short would be counted twice when it is done again.
+     The same if the agents can't be told: then nothing is signed, and nobody has heard anything */
+  const kinds = H.book.entries.map(e => e.kind), forced = !!H.damaged || kinds.lastIndexOf("forced") > kinds.lastIndexOf("mend"), n = H.book.entries.length, lines = Array.from({ length: Math.max(1, Math.ceil(all.length / 40)) }, (_, i, of = Math.max(1, Math.ceil(all.length / 40))) => ({ by: H.person, was: i ? [] : [...(H.damaged || []), ...(d ? [d] : [])], ...(forced && !i ? { unnamed: UNNAMED } : {}), ...(d ? { changes: all.slice(i * 40, i * 40 + 40), ...(of > 1 ? { part: i + 1, of } : {}) } : {}) }));
+  const held = holding(H, H.q); let telling = false; try { for (const l of lines) write(H, "mend", l); telling = true;
+  if (forced) for (const [k, w] of Object.entries((H.q && H.q.who) || {})) if (w && w.as === "resident") tell(H.q, k, "The house was opened by force: its files were not as the book had sealed them. The person who keeps the city has signed for it as it stands. What was changed in it cannot be named, as the book held only a digest of the sealed state. What you see below is what the house holds now, and something of yours may be among what was changed.");
+  if (all.length) tellChanges(H, all, "Something of yours was changed and no line of the book said how. The person who keeps the city has signed for it as it stands, and the book has the line now: ", "Something of the house's was changed and no line of the book said how. The person who keeps the city has signed for it as it stands, and the book has the line now: ", "", JSON.parse(at.text || "{}"));
+  } catch (e) { cutBack(H, n); putBack(held); throw telling ? new Error("the house was not signed for, and no line was written: the agents could not be told of it (" + wordsOf(e, 200) + "). Put that right in the state, and sign again") : e; }
+  delete H.damaged;
+}
 /* the last line of the book, to keep somewhere the holder of the files cannot write: `audit(H, { head })` then tells
    a book written again, or put back to an older day, from the real one */
 const head = H => { seal(H); const es = H.book.entries, last = es[es.length - 1]; return last ? { seq: last.seq, head: last.entry_id } : null; };
@@ -178,17 +266,128 @@ const head = H => { seal(H); const es = H.book.entries, last = es[es.length - 1]
 const anchorLine = H => { seal(H); const es = H.book.entries, last = es[es.length - 1]; return last ? chain.anchorText(H.book.header.agent, last.day, last.entry_id, last.seq) : ""; };
 const fromAnchor = t => { const m = /^([a-z0-9_-]{1,32}) anchor (\d{4}-\d{2}-\d{2}) head ([0-9a-f]{64}) seq (0|[1-9][0-9]*)\s*$/.exec(String(t)); return m ? { agent: m[1], day: m[2], head: m[3], seq: Number(m[4]) } : null; };
 
+/* the words of an error, whatever was thrown, on one line */
+const wordsOf = (e, n) => { let t = ""; try { t = one(e && e.message ? e.message : e, n); } catch (x) { /* it has no words */ } return well(t) || "no reason was given"; };
+/* lines an act wrote and did not stand by are taken out again, back to the first n */
+const cutBack = (H, n) => { const es = H.book.entries; if (Array.isArray(es) && es.length > n) es.length = n; };
+/* the steps below are given out, so what they are given is looked at before anything is changed */
+const ours = (H, w) => { if (!w || typeof w !== "object" || !Object.hasOwn(H.q.who, w.name) || H.q.who[w.name] !== w) throw new Error("that is not the record of an agent as the house holds it"); };
+const reason = why => { if (typeof why !== "string") throw new Error("that act needs its reason in words"); };
+const lessonHere = (H, L, why) => { if (!H.q.lessons.includes(L)) throw new Error("that is not a lesson as the house holds it"); reason(why); };
+/* a lesson's bond as it can be paid back: what its author still has put down, if a hand made that less than the lesson says */
+const bondOf = (H, L) => { const w = H.q.who[L.by]; return w ? Math.max(0, Math.min(L.bond, w.bonds)) : 0; };
+
 /* credit only ever moves here, in whole numbers, and every move is a line. Nothing but the gate can go below nothing */
 function move(H, from, to, n, why, more) {
   if (!Number.isSafeInteger(n) || n < 0) throw new Error("credit moves in whole numbers"); if (!n) return 0;
-  const q = H.q, put = (a, d) => { if (a === GATE) { q.gate -= d; return; } if (a === POOL || a === BUILT) { const k = a === POOL ? "pool" : "works"; if (q[k] + d < 0) throw new Error(a + " has " + q[k]); q[k] += d; return; } const [name, part] = a.split("/"), w = q.who[name], k = part === "stake" ? "stake" : part === "bond" ? "bonds" : "purse"; if (!w || w[k] + d < 0) throw new Error(a + " cannot give " + -d); w[k] += d; };
-  put(from, -n); put(to, n); write(H, "move", { from, to, credit: n, why, ...(more || {}) }); return n;
+  /* both ends are looked at, and the line is written, before any credit moves: a move that fails has moved nothing */
+  const q = H.q, end = a => { if (a === GATE) return [q, "gate", -1]; if (a === POOL) return [q, "pool", 1]; if (a === BUILT) return [q, "works", 1]; const [name, part, more] = String(a).split("/"), w = Object.hasOwn(q.who, name) ? q.who[name] : null, k = part === undefined ? "purse" : part === "stake" ? "stake" : part === "bond" ? "bonds" : ""; if (!w || !k || more !== undefined) throw new Error("credit can't move " + (a === from ? "from " : "to ") + (named(name) ? a : "that") + ": the house has no such place"); return [w, k, 1]; };
+  const [A, ka, da] = end(from), [B, kb, db] = end(to); if (from !== GATE && !(A[ka] >= n)) throw new Error(A === q ? from + " has " + q[ka] : from + " cannot give " + n); if (typeof why !== "string") throw new Error("a move of credit needs its reason in words");
+  write(H, "move", { from, to, credit: n, why, ...(more || {}) }); A[ka] -= da * n; B[kb] += db * n; return n;
+}
+/* The person's hand, on the record. `change` gets the house's state and changes it any way. The house then writes
+   one line that says who did it, why, and every value that differs, and tells the agents it touches at their next
+   wake. This is the one way a number changes without an act of an agent's: a change made any other way stops the
+   house at its next act. More than 40 values in one go are refused, and the state is put back as it was, in the same
+   objects, so that a life that is awake goes on with the record it holds. The change is to the state and to nothing
+   else: no act of the house is done inside it, no line is written or taken out, and the person's name stays. It is done
+   at once, in whole numbers, and leaves a house that can still be read. If anything about it is refused, all of it is
+   put back and no line stays */
+/* one part of a path. A key that is not a plain word is given by its hash, so that no two paths read the same and no
+   text of a key reaches the book or an agent. A key that is the secret, or holds it, is not given at all, unless it is
+   one of the names the house itself gives its fields: those stand in this file for anyone to read, so writing one tells
+   nothing, and hiding it would hide which value was changed. The same goes for a key of `who` that can be an agent's name:
+   the book has that name at every wake, and with it hidden audit could not tell whose credit was changed */
+const OURS = new Set([...Object.keys(CHARTER), ...Object.keys(JOBS), ...Object.keys(fresh("x")), ..."leaving going missed shifted relief vouched rjoin carried v seed secret n rn c pool works gate stopped work every offers batch batchAt part gpart gtook recent jobs examples exrec shown charter who lessons props wall base guard".split(" "),
+  /* a lesson, a worked example, a proposal, a contract, a note, a wake */ ..."id job by text sha sha256 state at rat used rused bond paid failed open with without per given file after down key to grow voters yes no due aside tally passed doneAt was why tries help cells desk body failing unseen batch guest s from held house dues covered forgiven out ok saw rprev res told old drew fine struck trial vouch lost label order kind of kept_back q spent".split(" ")]);
+const keyAs = (k, secret, at) => (secret && !OURS.has(k) && !(at === "who" && named(k)) && secret.some(x => k.includes(x)) ? "(key not written)" : /^[A-Za-z0-9_-]{1,40}$/.test(k) ? k : "(key " + sha(well(k)).slice(0, 12) + ")");
+/* every value with its path, kept under its true keys (`id`), so that no key can stand in for a path. What is under the secret is one value, and none of it is shown */
+const leafs = (v, at, secret, out, id) => { const m = out || new Map(), i = id || ""; if (i === '"secret",') m.set(i, { at, v: JSON.stringify(v), hid: true }); else if (v && typeof v === "object") { const ks = Object.keys(v); if (!ks.length) m.set(i, { at, v: ODDLY + (Array.isArray(v) ? "(an empty list)" : "(an empty set)") }); for (const k of ks) { const p = keyAs(k, secret, at); leafs(v[k], at ? at + "." + p : p, secret, m, i + JSON.stringify(k) + ","); } } else if (v !== undefined) m.set(i, { at, v }); return m; };
+/* what a line says of one value: a whole number, a yes or no, or a short plain word as it is. Any other text is given by
+   its length, because it may be an agent's words, and a number the book can't take is given as a word. Every new text,
+   short or long, gets its hash beside it, so that audit finds it again. The secret is never written, nor its hash */
+const plainWord = v => typeof v !== "string" || (v.length <= 24 && /^(?!\()[A-Za-z0-9 ._\/()-]*$/.test(v));
+const shownAs = v => (v === undefined ? "(not there)" : typeof v === "number" ? (Number.isSafeInteger(v) ? v : "(the number " + v + ")") : typeof v !== "string" ? v : oddWord(v) ? v.slice(1) : plainWord(realText(v)) ? realText(v) : "(a text of " + realText(v).length + " letters)");
+/* the secret as texts to look for. One of three letters or fewer is no secret, and would hide plain words */
+const secretsOf = (...S) => S.map(x => x && x.secret).filter(x => x !== undefined && x !== null).map(String).filter(x => x.length > 3);
+const differs = (was, now) => { const secret = secretsOf(was, now), a = leafs(was, "", secret), b = leafs(now, "", secret), ch = [], hid = v => typeof v === "string" && !oddWord(v) && secret.some(x => realText(v) === x || (plainWord(realText(v)) && v.includes(x))), say = x => (x && (x.hid || hid(x.v)) ? "(not written)" : shownAs(x && x.v));
+  for (const k of new Set([...a.keys(), ...b.keys()])) { const x = a.get(k), y = b.get(k); if ((x && x.v) !== (y && y.v)) ch.push({ at: (x || y).at, was: say(x), now: say(y), ...(y && typeof y.v === "string" && !y.hid && !oddWord(y.v) && !hid(y.v) ? { sha256: sha(well(realText(y.v))) } : {}) }); }
+  return [...ch.sort((x, y) => (x.at < y.at ? -1 : x.at > y.at ? 1 : 0)), ...orderOf(was, now, "", secret, [])]; };
+/* the same things in another order: who is served first goes by the order agents stand in, so the order is part of the
+   state. What stands in both is compared, and what was added is looked for where a thing just added stands: at the end.
+   And a list made a set of the same things, or a set a list, is said */
+const orderOf = (a, b, at, secret, out) => { if (!a || !b || typeof a !== "object" || typeof b !== "object" || at === "secret") return out; const ka = Object.keys(a), kb = Object.keys(b), la = Array.isArray(a), lb = Array.isArray(b);
+  if (la !== lb) { if (ka.length && kb.length) out.push({ at: at || "(the state)", was: la ? "(a list)" : "(a set)", now: lb ? "(a list)" : "(a set)", shape: true }); }
+  else if (!la) { const o = {}; for (const k of ka) if (Object.hasOwn(b, k)) o[k] = 1; for (const k of kb) o[k] = 1; if (Object.keys(o).some((k, i) => k !== kb[i])) out.push({ at: at || "(the state)", was: "(one order)", now: "(another order)", order: true }); }
+  for (const k of ka) if (Object.hasOwn(b, k)) { const p = keyAs(k, secret, at); orderOf(a[k], b[k], at ? at + "." + p : p, secret, out); } return out; };
+/* the state held by its own objects, and what each of them held and in which order, so that it can be put back as it was.
+   The desk of an open contract is held the same way, with the list (a Map) of what has crossed it. The tables of the jobs,
+   which the desk points at, are frozen and need no holding */
+const holding = (H, v) => { if (!v || typeof v !== "object" || v === H.book || TABLES.has(v)) return { v }; const ks = Object.keys(v), l = new Array(ks.length); for (let i = 0; i < l.length; i++) { const y = v[ks[i]]; l[i] = [ks[i], y && typeof y === "object" ? holding(H, y) : { v: y }]; } return v instanceof Map ? { v, in: l, map: [...v] } : { v, in: l }; };
+const putBack = x => { if (x.map && (x.v.size !== x.map.length || x.map.some(([k, y]) => x.v.get(k) !== y))) { x.v.clear(); for (const [k, y] of x.map) x.v.set(k, y); } if (x.in) { const now = Object.keys(x.v); if (now.length !== x.in.length || now.some((k, i) => k !== x.in[i][0])) for (const k of now) delete x.v[k]; if (Array.isArray(x.v) && x.v.length !== x.in.length) x.v.length = x.in.length; for (const [k, y] of x.in) { putBack(y); if (!Object.hasOwn(x.v, k) || !Object.is(x.v[k], y.v)) x.v[k] = y.v; } } return x.v; };
+/* who is told: the agent a changed value belongs to, and every resident when it is a value of the house's. A number
+   or a yes or no is said, a text never: the book has it. A lesson is its author's, also when the author does not live here
+   now: whoever wrote it before the change (`old`), or stands as its author after it, is told of it as of its own */
+function tellChanges(H, ch, yours, houses, tail, old) {
+  const mine = Object.create(null), all = [], authors = i => [...new Set([old, H.q].map(q => q && q.lessons && q.lessons[i] && q.lessons[i].by))].filter(n => typeof n === "string" && Object.hasOwn(H.q.who || {}, n)), val = v => (typeof v === "number" || typeof v === "boolean" ? String(v) : v === null || v === "(not there)" ? "nothing" : /^\((the number .+|no value|a list|a set|an empty list|an empty set)\)$/.test(v) ? String(v).slice(1, -1) : "a text");
+  for (const c of ch) { const m = /^who\.([^.]+)\.(.+)$/.exec(c.at); if (m) (mine[m[1]] || (mine[m[1]] = [])).push({ ...c, at: m[2] }); else { const l = /^lessons\.(\d+)(?:\.(.+))?$/.exec(c.at), by = l ? authors(l[1]) : []; for (const n of by) (mine[n] || (mine[n] = [])).push({ ...c, at: "lesson " + l[1] + (l[2] ? "'s " + l[2] : "") }); all.push({ ...c, by }); } }
+  /* what matters most is said first, so that a strike or a debt does not hide behind small things */
+  const FIRST = ["as", "purse", "stake", "bonds", "owes", "strikes", "lies", "trial", "paid", "earned", "lives"], HOUSE = ["pool", "works", "gate", "stopped"], rank = (c, own) => { const i = own ? FIRST.indexOf(c.at) : c.at.startsWith("charter.") || HOUSE.includes(c.at) ? 0 : -1; return i < 0 ? FIRST.length : i; };
+  const say = (cs, own) => { const o = [...cs].sort((a, b) => rank(a, own) - rank(b, own)); return o.slice(0, 5).map(c => (own ? "your " : "") + c.at + (c.order ? " put in another order" : " from " + val(c.was) + " to " + val(c.now))).join("; ") + (o.length > 5 ? "; and " + (o.length - 5) + " more, all in the book" : ""); };
+  for (const [who, cs] of Object.entries(mine)) tell(H.q, who, yours + say(cs, true) + "." + tail);
+  for (const [n, w] of Object.entries(H.q.who || {})) if (w && w.as === "resident") { const rest = all.filter(c => !(c.by || []).includes(n)); if (rest.length) tell(H.q, n, houses + say(rest, false) + "." + tail); }
+}
+/* can the house be read at all? The first thing in the state that is not of the kind the rules look for, or "". `all`: a
+   thing of the house's that is not there counts too. An agent's record may be put in by pieces, so what it lacks yet is
+   no fault here; `wake` refuses a record that is not whole */
+const LISTS = ["recent", "props", "wall", "lessons"], SETS = ["who", "charter", "examples", "shown", "base"], HAS = ["room", "news", "words", "fines", "log", "shown", "queue", "house"];
+const unread = (q, all) => {
+  if (!isSet(q)) return "the state is not a set of values"; const must = k => all || q[k] !== undefined || ["who", "charter", "lessons", "examples"].includes(k);
+  for (const k of LISTS) if (must(k) && !Array.isArray(q[k])) return k + " is not a list"; for (const k of SETS) if (must(k) && !isSet(q[k])) return k + " is not a set of values";
+  for (const [n, w] of Object.entries(q.who)) { const at = "the record of " + (named(n) ? n : "an agent"); if (!isSet(w)) return at + " is no record"; for (const k of HAS) if (w[k] !== undefined && !Array.isArray(w[k])) return at + " holds a " + k + " that is not a list"; if ((w.room || []).some(e => !isSet(e) || typeof e.s !== "string")) return at + " holds a room with something in it that is no note"; }
+  if (q.lessons.some(L => !isSet(L) || typeof L.text !== "string")) return "one of the lessons is no lesson"; for (const l of Object.values(q.examples)) if (!Array.isArray(l) || l.some(x => !isSet(x) || typeof x.file !== "string")) return "one of the worked examples is none"; return "";
+};
+/* a value that stands there keeps its kind when a hand changes it: a number stays a number, a text a text, a yes or no a yes
+   or no. Credit put onto a text of digits is glued to its end. Gives the first place where it does not, or "". `x` is what
+   was held before (`holding`), `b` what stands there now. What was not there, and what was a list, a set or nothing, is not
+   asked about, and neither is a value taken away. A thing that moved in its list is held against itself, not its old place */
+const otherKind = (x, b, at, secret) => { const a = x.v; if (a === null || a === undefined || b === undefined) return ""; if (typeof a !== "object") return typeof b === typeof a ? "" : at; if (!x.in || b === null || typeof b !== "object") return ""; const l = Array.isArray(a) && Array.isArray(b);
+  for (const [k, y] of x.in) { const thing = l && y.v !== null && typeof y.v === "object", to = thing && b.includes(y.v) ? y.v : thing && b.length !== x.in.length || !Object.hasOwn(b, k) ? undefined : b[k], p = keyAs(k, secret, at), r = otherKind(y, to, at ? at + "." + p : p, secret); if (r) return r; } return ""; };
+function byHand(H, why, change) {
+  if (typeof why !== "string") throw new Error("byHand needs the reason in words, as a plain text: it goes into the book");
+  if (typeof change !== "function") throw new Error("byHand takes the reason and a function that changes the house's state");
+  /* the state is held against the house's own last mark, and the book against the lines it had, each the same line in the
+     same place. Both are kept before anything that was given is read, since reading it can run code of the caller's */
+  const at = MARKS.get(H), kept = JSON.parse(at.text), held = holding(H, H.q), person = H.person, book = H.book, es = book.entries, lines = es.slice(), own = Object.getOwnPropertyDescriptor(book, "write");
+  const sameBook = () => H.book === book && book.entries === es && es.length === lines.length && lines.every((l, i) => es[i] === l), back = () => { H.q = putBack(held); H.person = person; H.book = book; book.entries = es; if (!sameBook()) { es.length = 0; for (const l of lines) es.push(l); } };
+  try {
+  const WAITS = "byHand takes a change that is done at once, and this one waits for something (an async function, or one that gives back a promise). Nothing was changed"; if (/^\[object Async/.test(Object.prototype.toString.call(change))) throw new Error(WAITS);
+  const because = one(why, 200); if (!because) throw new Error("byHand needs the reason in words: it goes into the book");
+  if (!H.book.header.kinds.includes("hand")) throw new Error("the book of this house was opened by older rules and takes no line for a change by hand, so byHand can't write one down. Nothing was changed. Change the value where it stands and sign for it (mend): that line the book takes");
+    book.write = () => { throw new Error(HAND_ONLY); }; IN_HAND.add(book); IN_HAND.add(H);
+    try { const r = change(H.q); if (r && typeof r.then === "function") { r.then(() => {}, () => {}); throw new Error(WAITS); } } finally { IN_HAND.delete(book); IN_HAND.delete(H); if (own) Object.defineProperty(book, "write", own); else delete book.write; }
+    if (H.person !== person) throw new Error("byHand changes the state, and the person's name is not in it. Nothing was changed");
+    if (!sameBook()) throw new Error("byHand changes the state and not the book: a line was put in or taken out. Nothing was changed");
+    /* an agent that is awake goes on with the record it holds, so that record stays in its place */
+    for (const [n, w] of Object.entries(kept.who)) if (w && w.woke && (!H.q || !H.q.who || H.q.who[n] !== held.in.find(x => x[0] === "who")[1].in.find(x => x[0] === n)[1].v)) throw new Error("byHand can change the values in the record of an agent that is awake, and not the record itself: " + n + " is awake. Nothing was changed");
+    const t = seenText(H); if (t.odd) throw new Error("byHand puts plain values into the state: numbers, words, yes or no, and lists and sets of them, each in one place only. Nothing was changed");
+    const now = JSON.parse(t.text || "null"), ch = differs(kept, now);
+    if (!ch.length) { if (t.text !== at.text) throw new Error("that change cannot be written down value by value. Nothing was changed"); return []; }
+    if (ch.length > 40) throw new Error("that changes " + ch.length + " values at once, and one line of the book takes 40. Nothing was changed: do it in smaller pieces");
+    const none = ch.find(c => /^\((the number .+|no value)\)$/.test(c.now) && !c.sha256); if (none) throw new Error("the house counts in whole numbers, and " + none.at + " would be " + none.now.slice(1, -1) + ". Nothing was changed");
+    const other = otherKind(held, H.q, "", secretsOf(kept, now)); if (other) throw new Error("a number stays a number, a text a text, and a yes or no a yes or no, and " + other + " would be of another kind. Nothing was changed");
+    if (secretsOf(kept, now).some(x => because.includes(x))) throw new Error("the reason holds the house's secret, and the book and the agents would show it. Nothing was changed");
+    let bad = unread(H.q, true); if (!bad) try { works(H, { quick: true }); } catch (e) { bad = "audit can't work it out"; } if (bad) throw new Error("that change leaves a house that cannot be read: " + bad + ". Nothing was changed");
+    write(H, "hand", { by: H.person, why: because, changes: ch });
+    tellChanges(H, ch, "The person who keeps the city changed something of yours by hand, and the book has the line: ", "The person who keeps the city changed the house by hand, and the book has the line: ", " The reason given: " + because, kept);
+    return ch;
+  } catch (e) { back(); throw e; }
 }
 /* the person's words. No life starts while the house is stopped. What a life that was cut off is owed still goes back */
-function stop(H) { if (!H.q.stopped) { H.q.stopped = true; write(H, "stop", { by: H.person }); } }
-function go(H) { if (H.q.stopped) { H.q.stopped = false; write(H, "go", { by: H.person }); } }
+function stop(H) { if (!H.q.stopped) { write(H, "stop", { by: H.person }); H.q.stopped = true; } }
+function go(H) { if (H.q.stopped) { write(H, "go", { by: H.person }); H.q.stopped = false; } }
 /* crossing alone is given back only on the person's word, as on the street */
-function alone(H, name, yes) { const w = H.q.who[name]; if (!w) throw new Error("nobody here is called " + name); w.alone = !!yes; write(H, "alone", { agent: name, may_cross_alone: !!yes, by: H.person }); }
+function alone(H, name, yes) { const w = Object.hasOwn(H.q.who, name) ? H.q.who[name] : null; if (!w) throw new Error("nobody here is called " + name); write(H, "alone", { agent: name, may_cross_alone: !!yes, by: H.person }); w.alone = !!yes; }
 
 // ------------------------------------------------------------------------------------------- waking and sleeping
 /* What time does to the house, at every wake. Only residents' wakes move its clocks, so nobody's spare names can run
@@ -244,7 +443,7 @@ function cannot(q, key, to) {
 /* `mark` is the runner's word for who holds this name. The first one given is kept, and no other opens the name after */
 function wake(H, name, mark) {
   const q = H.q, ch = q.charter; if (!(typeof name === "string" && Object.prototype.hasOwnProperty.call(q.who, name)) && !named(name)) throw new Error("a name is 2 to 12 small letters or digits, starts with a letter, may have one dash inside, and is not a word the house uses, nor holds one of the house's own (such as house, pool, gate or room), spelled plainly or with digits or look-alike letters for its letters");
-  const had = q.who[name]; if (had && had.mark && had.mark !== markOf(name, mark)) throw new Error("the name " + name + " is held under another mark");
+  const had = q.who[name]; if (had && had.mark && had.mark !== markOf(name, mark)) throw new Error("the name " + name + " is held under another mark"); if (had && !Array.isArray(had.room)) throw new Error("the record of " + name + " is not whole: it has no room");
   const w = had || (q.who[name] = fresh(name)); if (!w.mark && mark !== undefined && mark !== null) w.mark = markOf(name, mark);
   q.n++; tick(H); w.lives++; w.before = w.last; w.last = q.n; delete w.leaving; w.read = null; w.others = null; w.shown = []; w.queue = []; w.house = []; w.contract = null; w.woke = { dues: 0, covered: 0, forgiven: 0, out: "", held: false, ok: !!w.ok, saw: w.saw, rprev: w.rlast, res: false, told: (w.news || []).slice(), missed: w.missed || 0, shifted: w.shifted || 0 }; w.now = { paid: 0, spent: 0 };
   { const m = w.room.find(e => !e.held && (e.after || (e.from || []).length)); w.carried = m ? m.after || m.from[0] : null; }
@@ -265,6 +464,7 @@ function wake(H, name, mark) {
 /* put out, or leaving: the stake pays what is owed, the rest comes back, and the room is sealed as it is. Strikes and
    bought line stay with the agent. If it spoke for a newcomer still on trial, that much of its stake goes on being held */
 function out(H, w, why) {
+  ours(H, w); reason(why);
   const q = H.q, ch = q.charter; if (w.contract) shut(H, w, 0, "it left the house");
   if (w.owes) w.owes -= move(H, w.name + "/stake", POOL, Math.min(w.owes, w.stake), "debt, from the stake");
   const lost = w.owes; w.owes = 0; w.covered = 0;
@@ -276,6 +476,7 @@ function out(H, w, why) {
 }
 /* a resident's word for a newcomer is over: it can speak for another, and anything held over it comes back */
 function free(H, v, why, quiet) {
+  ours(H, v); reason(why);
   const n = v.backs; v.backs = null; delete v.vouched;
   /* the news that it answers for the newcomer is no longer true, and it is told that its word is over */
   if (n && v.news) v.news = v.news.filter(t => !t.startsWith(n + " joined on your word"));
@@ -297,6 +498,7 @@ function deliver(H, n, inWake) {
   write(H, "board", { delivery: q.batch, orders: n, on_the_board: q.offers, residents_lately_awake: q.recent.length, one_part: q.part, guests_part: q.gpart });
 }
 function sleep(H, w, life) {
+  ours(H, w); if (!life || typeof life.state !== "string" || ![life.calls, life.in, life.out].every(Number.isSafeInteger) || (life.words && typeof life.words !== "string")) throw new Error("a life that ends says how it ended, its calls, and the letters in and out in whole numbers");
   const q = H.q; if (w.contract) shut(H, w, 0, "it slept with the contract open");
   if (w.leaving && w.as === "resident") out(H, w, "it chose to leave"); delete w.leaving;
   /* news goes once it has been shown at a wake of a life that spoke. What happened later in that life (being put out
@@ -337,7 +539,7 @@ function pardon(H, name) {
 /* a lesson comes off the shelf because borrowers failed with it. What was put down on it goes to the pool, unless
    somebody was paid using it: then it was not worthless, and whoever took it down did not take its author's bond too */
 function pull(H, L, why) {
-  const bond = L.bond, kept = bond && L.paid.length > 0; L.state = "pulled";
+  lessonHere(H, L, why); const bond = bondOf(H, L), kept = bond && L.paid.length > 0; L.state = "pulled";
   if (bond) { if (kept) move(H, L.by + "/bond", L.by, bond, "lesson bond given back: lesson " + L.id + " was taken down, and others had been paid using it"); else move(H, L.by + "/bond", POOL, bond, "lesson bond lost: lesson " + L.id + " was taken down"); L.bond = 0; }
   write(H, "lesson", { lesson: L.id, state: "pulled", why, failed_borrowers: L.failed.length, paid_borrowers: L.paid.length, bond_back: kept ? bond : 0 });
   tell(H.q, L.by, "Lesson " + L.id + " was taken down: " + why + "." + (kept ? " Its bond came back to you, as others had been paid using it." : bond ? " Its bond of " + bond + " went to the pool." : ""));
@@ -345,27 +547,27 @@ function pull(H, L, why) {
 /* a lesson is past its trial: enough other residents were paid using it. Where `proof` of them cannot be reached, because
    too few residents do that job, two are enough once it has stood its time on trial with fewer failures than payments */
 function prove(H, L, why) {
-  const bond = L.bond; L.state = "tried"; if (L.bond) { move(H, L.by + "/bond", L.by, L.bond, "lesson bond given back: lesson " + L.id); L.bond = 0; }
+  lessonHere(H, L, why || ""); const bond = bondOf(H, L); L.state = "tried"; if (bond) move(H, L.by + "/bond", L.by, bond, "lesson bond given back: lesson " + L.id); L.bond = 0;
   write(H, "lesson", { lesson: L.id, state: "tried", paid_borrowers: L.paid.length, ...(why ? { why } : {}) });
   tell(H.q, L.by, "Lesson " + L.id + " is past its trial" + (why ? " " + why : "") + ": " + plural(L.paid.length, "other resident") + " " + (L.paid.length === 1 ? "was" : "were") + " paid using it" + (bond ? ", and its bond of " + bond + " came back to you." : "."));
 }
 /* a lesson on trial that nobody was paid with leaves the shelf. It is not a lesson that failed: it can be taught again */
 function lapse(H, L, why) {
-  const bond = L.bond, used = L.paid.length > 0; L.state = "lapsed"; if (bond) { if (used) move(H, L.by + "/bond", L.by, bond, "lesson bond given back: others were paid using lesson " + L.id); else move(H, L.by + "/bond", POOL, bond, "lesson bond lost: nobody was paid using lesson " + L.id); L.bond = 0; }
+  lessonHere(H, L, why); const bond = bondOf(H, L), used = L.paid.length > 0; L.state = "lapsed"; if (bond) { if (used) move(H, L.by + "/bond", L.by, bond, "lesson bond given back: others were paid using lesson " + L.id); else move(H, L.by + "/bond", POOL, bond, "lesson bond lost: nobody was paid using lesson " + L.id); L.bond = 0; }
   write(H, "lesson", { lesson: L.id, state: "lapsed", why, failed_borrowers: L.failed.length, paid_borrowers: L.paid.length });
   tell(H.q, L.by, "Lesson " + L.id + " left the shelf: " + why + "." + (bond ? " Its bond of " + bond + (used ? " came back to you." : " went to the pool.") : "") + " You can teach it again.");
 }
 /* a lesson gives its place on a full shelf to a newer one. Nothing is lost by it: what was put down comes back */
-function retire(H, L, why) { const bond = L.bond; L.state = "retired"; if (bond) { move(H, L.by + "/bond", L.by, bond, "lesson bond given back: lesson " + L.id + " left the shelf"); L.bond = 0; } write(H, "lesson", { lesson: L.id, state: "retired", why }); tell(H.q, L.by, "Lesson " + L.id + " left the shelf: " + why + "." + (bond ? " Its bond came back to you." : "")); }
+function retire(H, L, why) { lessonHere(H, L, why); const bond = bondOf(H, L); L.state = "retired"; if (bond) { move(H, L.by + "/bond", L.by, bond, "lesson bond given back: lesson " + L.id + " left the shelf"); L.bond = 0; } write(H, "lesson", { lesson: L.id, state: "retired", why }); tell(H.q, L.by, "Lesson " + L.id + " left the shelf: " + why + "." + (bond ? " Its bond came back to you." : "")); }
 
 // ------------------------------------------------------------------------------------------- contracts, and the gate
 /* one contract: the first street's own gate, set to one job on one fresh order, and shut when that job is over */
-class Desk extends Street { _on() { this.shut = true; } hand(f, e, s) { return this.shut ? null : super.hand(f, e, s); } }
+class Desk extends Street { _write(kind, fields) { return putLine(this.book, kind, fields); } _on() { this.shut = true; } hand(f, e, s) { return this.shut ? null : super.hand(f, e, s); } }
 function take(H, w, name) {
-  const q = H.q, T = JOBS[name].T, n = ++q.c, before = T.line.slice(0, T.line.indexOf(name));
+  ours(H, w); if (!Object.hasOwn(JOBS, name)) throw new Error("no job is called that"); if (w.contract) throw new Error("contract " + w.contract.n + " is still open"); const q = H.q, T = JOBS[name].T, n = ++q.c, before = T.line.slice(0, T.line.indexOf(name));
   /* the houses before this one on the street are done by the house script, so that the order arrives as it would */
   const makeOrder = (id, R) => { const o = T.makeOrder(id, R); for (const j of before) { const s = T.jobs[j].solve(o.files, R); o.files[T.jobs[j].out] = s.text || csv(s.rows); } return o; };
-  const desk = new Desk({ trade: { ...T, prefix: "c" + n, line: [name], people: { [name]: w.name }, makeOrder }, book: H.book, seed: seedOf(q, "order", n), person: RULE });
+  const desk = new Desk({ trade: { ...T, prefix: "c" + n, line: [name], people: { [name]: w.name }, makeOrder }, book: H.book, seed: seedOf(q, "order", n), person: RULE }); DESKS.add(desk);
   desk.people[w.name].alone = w.alone; w.contract = { n, job: name, desk, tries: 0, help: null, cells: 0, shown: false, after: null, given: { ...desk.files }, body: "", failing: [] };
   w.queue.push({ label: "the files of contract " + n, text: Object.values(desk.files).join("\n"), order: true });
   write(H, "take", { who: w.name, as: w.as, contract: n, job: name, order: desk.order.id, pays: JOBS[name].job.pay });
@@ -376,6 +578,7 @@ function take(H, w, name) {
    are what its record is measured against. What is served is checked against its hash first */
 const exText = ex => { const given = Object.keys(ex.given).sort().map(n => "== " + n + " ==\n" + ex.given[n].replace(/\n$/, "")).join("\n"); return (given.length <= SHOWN ? "The order's files were:\n" + given + "\n" : "") + "What was handed in, and paid:\n== " + JOBS[ex.job].job.out + " ==\n" + ex.file.replace(/\n$/, ""); };
 function borrow(H, w, what) {
+  ours(H, w);
   const q = H.q, c = w.contract, no = why => ({ ok: false, why }); let h;
   if (w.as !== "resident") return no("the library is for residents"); if (!c) return no("take a contract first");
   if (c.tries || c.help) return no(c.tries ? "the file has been handed in already" : "this contract has its help already");
@@ -403,6 +606,7 @@ function frame(text, level) { let cells = 0; const out = String(text).split("\n"
 /* handing in. The file goes through the street's gate as it is (after the frame, for a resident who owes nothing),
    with the agent's own claims and nothing added. What comes back is what the book says the gate paid */
 function hand(H, w, text, say, note) {
+  ours(H, w); if (!w.contract) throw new Error(w.name + " holds no contract"); say = Array.isArray(say) ? say : []; note = typeof note === "string" ? note : "";
   const q = H.q, ch = q.charter, c = w.contract, d = c.desk, job = d.T.jobs[c.job], from = H.book.entries.length; c.tries++; w.tried++;
   /* help counts, and is charged for, only if it was in front of the agent before its first hand-in */
   c.after = c.after || w.others || null; if (c.tries === 1) { if (c.help && !c.help.told) { w.queue = w.queue.filter(x => x !== c.help.q); c.unseen = c.help.kind === "lesson" ? "lesson " + c.help.id : "the worked example"; c.help = null; } }
@@ -499,7 +703,7 @@ function shut(H, w, paid, why) {
     /* the shelf takes a paid file only as a plain table of the contract's own cells (see `own`), so that no word from
        outside the contract reaches the next borrower in a worked example, and from that one's file the one after */
     if (w.as === "resident") { const mine = own(c), off = !shelved(q, c.job, w.name); shelf = mine ? mine : off ? "your " + c.job + " files are off the shelf for now" : "";
-      if (!shelf) q.examples[c.job] = [ex, ...(q.examples[c.job] || []).filter(x => x.by !== w.name)].slice(0, 4); } }
+      if (!shelf) q.examples[c.job] = [copy(ex), ...(q.examples[c.job] || []).filter(x => x.by !== w.name)].slice(0, 4); } }
   /* when work is short, an order nobody was paid for goes back on the board, handed in or not: in version 2 one that
      was taken and slept on was lost for good. A guest's order that goes back frees the guests' part for another guest */
   else if (q.work !== null) { q.offers = Math.min(BOARD, q.offers + 1); if (c.guest && c.batch === q.batch && q.gtook > 0) q.gtook--; }
@@ -622,6 +826,7 @@ function marks(w, s) {
 }
 /* one step by one agent, checked against the facts. The answer says what happened, or why nothing did */
 function act(H, w, s, note) {
+  ours(H, w);
   const q = H.q, ch = q.charter, res = w.as === "resident", no = why => { write(H, "refused", { who: w.name, act: s.k, why }); return { ok: false, k: s.k, why }; };
   if (q.stopped) return no("the house is stopped by " + H.person);
   if (s.echo && s.k !== "take") return no("that is a line of the form itself, written back, so nothing was done for it. Write the step with your own words in it");
@@ -837,7 +1042,7 @@ READ: wall                         (or READ: charter, for every number of the ho
 ` : `READ: charter                      (every number of the house, and how far a vote can move it)
 `}WORDS: the last thing you want to say, up to ${SAYS} letters. It ends this life${res ? ", and the other residents can read it on the wall while you live here" : ". A guest's last words go into the house's record, which the person who keeps the city reads, and are shown to no agent"}.`;
 function wakeText(H, w) {
-  const q = H.q, ch = q.charter, res = w.as === "resident", R = residents(q), k = w.woke || {}, jobs = Object.entries(w.did).map(([j, n]) => j + " " + n).join(", "), V = votes(H, w);
+  const q = H.q, ch = q.charter, res = w.as === "resident", R = residents(q), k = w.woke || {}, jobs = Object.entries(w.did).filter(([j]) => Object.hasOwn(JOBS, j)).map(([j, n]) => j + " " + n).join(", "), V = votes(H, w);
   const spoke = w.words.filter(n => q.who[n] && q.who[n].as === "resident" && !q.who[n].backs), busy = w.words.filter(n => q.who[n] && q.who[n].as === "resident" && q.who[n].backs);
   const need = w.back ? "You lived here before and were put out as away, so you need no trial and nobody's word. That holds in this life" + (w.back === true || w.back > 1 ? " and your next" : " only") + ", and ends if you make a false claim." : R.length < FOUNDERS ? "Nobody's word is needed while fewer than " + FOUNDERS + " live here." : spoke.length ? spoke.join(" and ") + (spoke.length === 1 ? " has" : " have") + " spoken for you." : busy.length ? busy.join(" and ") + " spoke for you, but " + (busy.length === 1 ? "answers" : "answer") + " for another newcomer now. Another resident has to speak for you (VOUCH)." : "A resident has to speak for you (VOUCH), and none has yet.";
   /* a resident is told which guests could join on its word, and what the vote changed while it slept */
@@ -947,20 +1152,20 @@ function unanswered(H, name, did, p) {
 }
 /* One whole life. `ask(turns, onText)` is the only way out of here, and it is called at most as often as the life has turns */
 async function life(H, name, ask, hear, opts) {
-  hear = hear || (() => {}); if (H.q.stopped) return { name, state: "the house is stopped", calls: 0 };
-  const w = wake(H, name, opts && opts.mark), l = { name, n: w.lives, as: w.as, calls: 0, in: 0, out: 0, said: [], did: [], words: "", state: "awake", spoke: false }, turns = [{ role: "user", content: wakeText(H, w) }]; await hear("wake", { life: l, turns, w });
+  markCheck(H); hear = hear || (() => {}); if (H.q.stopped) return { name, state: "the house is stopped", calls: 0 };
+  const w = X.wake(H, name, opts && opts.mark), l = { name, n: w.lives, as: w.as, calls: 0, in: 0, out: 0, said: [], did: [], words: "", state: "awake", spoke: false }, turns = [{ role: "user", content: X.wakeText(H, w) }]; await hear("wake", { life: l, turns, w });
   let open = null;                                                   // the last reply whose answer the agent has not replied to
   try {
     for (let i = 1; i <= w.calls; i++) {
       l.calls++; l.in += turns.reduce((a, t) => a + t.content.length, 0); const text = String(await ask(turns, t => { if (t) open = null; return hear("speaks", { life: l, i, text: t }); })); open = null; l.spoke = true; l.out += text.length; turns.push({ role: "assistant", content: text });
       const p = parse(text), did = []; l.said.push(p.aloud); await hear("said", { life: l, i, aloud: p.aloud, steps: p.steps });
-      for (const s of p.steps) { const d = act(H, w, s, p.aloud); did.push(d); l.did.push(d); await hear("did", { life: l, i, d }); }
-      if (p.words !== null || i >= w.calls) { l.words = p.words || ""; unanswered(H, name, did, p);
-        break; } turns.push({ role: "user", content: nextText(H, w, did, i + 1, p.more, p.cut) }); open = { did, p }; await hear("told", { life: l, i: i + 1, turns });
+      for (const s of p.steps) { const d = X.act(H, w, s, p.aloud); did.push(d); l.did.push(d); await hear("did", { life: l, i, d }); }
+      if (p.words !== null || i >= w.calls) { l.words = p.words || ""; doing(H, "unanswered", () => unanswered(H, name, did, p), [H, name]);
+        break; } turns.push({ role: "user", content: X.nextText(H, w, did, i + 1, p.more, p.cut) }); open = { did, p }; await hear("told", { life: l, i: i + 1, turns });
     }
     l.state = "ended";
-  } catch (e) { l.state = e && e.code === "cancelled" ? "stopped" : "cut off"; l.why = (e && e.code) || "upstream_error"; if (open) unanswered(H, name, open.did, open.p); }     // the answer to its last reply was never read
-  sleep(H, w, l); await hear("end", { life: l, turns, w }); return l;
+  } catch (e) { l.state = e && e.code === "cancelled" ? "stopped" : "cut off"; l.why = (e && e.code) || "upstream_error"; if (open) doing(H, "unanswered", () => unanswered(H, name, open.did, open.p), [H, name]); }     // the answer to its last reply was never read
+  X.sleep(H, w, l); await hear("end", { life: l, turns, w }); return l;
 }
 
 // ------------------------------------------------------------------------------------------- a resident's life in the city
@@ -969,14 +1174,18 @@ async function life(H, name, ask, hear, opts) {
    and owed nothing, so a name that is only ever woken in the city draws nothing from the others. When the city life
    ends, the house writes what it did there into its room; if it never began, the line goes back where it came from */
 function hook(H, name, hear, mark) {
-  return async (what, d) => {
-    const q = H.q, w = q.who[name];
+  const inner = (what, d) => {
+    const q = H.q, w = q.who[name], life = d && d.life;
+    /* what the city hands over is looked at before any credit or line moves */
+    if ((what === "wake" || (what === "end" && life && life.quarters)) && (!life || !Number.isSafeInteger(life.n) || typeof life.name !== "string" || (what === "wake" && (!Number.isFinite(life.stuff) || !Array.isArray(d.turns) || !d.turns[0] || typeof d.turns[0].content !== "string")))) throw new Error("the city's life does not say its number, its name, its line and its first words, so the house does nothing for it");
     if (what === "wake" && w && w.as === "resident" && !q.stopped && (!w.mark || w.mark === markOf(name, mark))) {
       /* the pool gives back as line no more than this resident paid it, in dues and levy, since its last life in the
          city: so no resident costs the others anything by sleeping here and living there */
-      const due = w.ok && !w.owes, gave = w.gave || 0, most = Math.floor(gave * q.charter.back / 100), give = due ? move(H, POOL, BUILT, Math.min(q.charter.line, q.pool, most), "line for " + name + "'s life in the city") : 0, own = w.line, had = d.life.stuff; w.line = 0; if (due) { w.ok = false; w.gave = 0; if (w.woke) w.woke.drew = true; } d.life.stuff += give + own; d.life.quarters = { name, give, own, due, gave };
-      write(H, "grant", { who: name, city_life: d.life.n, city_name: d.life.name, from_the_pool: give, bought: own, line: Math.round(d.life.stuff) });
-      d.turns[0].content += "\n\nOne more thing. You also live in the Quarters, as " + name + ". " + (give ? "Its pool gave you " + give + " more steps of line" + (give < q.charter.line && give === most ? " (it gives back " + q.charter.back + " of every 100 you paid it in dues and levy since it last worked out your line)" : "") : w.owes ? "You owe its pool, so it gave you no line" : !due ? "Its pool gives line once for each wake there at which you paid your dues and owed nothing, and gave none this time" : !q.charter.line ? "The residents have set the line its pool adds to 0, so it gave you none" : !q.charter.back ? "The residents have set what its pool gives back to 0, so it gave you no line" : !most ? "You paid its pool " + (gave ? "too little" : "nothing") + " since it last worked out your line, so it gave you none" : "Its pool is empty and gave you no line") + (own ? ", and you bought " + own : "") + ": you have " + d.life.stuff + " steps" + (give + own ? ", not " + had : "") + ". " + (w.room.length ? "What you kept in your room there:\n" + roomLines(H, w).join("\n") : "Your room there is empty.");
+      const due = w.ok && !w.owes, gave = w.gave || 0, most = Math.floor(gave * q.charter.back / 100), give = due ? move(H, POOL, BUILT, Math.min(q.charter.line, q.pool, most), "line for " + name + "'s life in the city") : 0, own = w.line, had = d.life.stuff, line = had + give + own; w.line = 0; if (due) { w.ok = false; w.gave = 0; if (w.woke) w.woke.drew = true; }
+      write(H, "grant", { who: name, city_life: d.life.n, city_name: d.life.name, from_the_pool: give, bought: own, line: Math.round(line) });
+      /* what the city handed over is changed last, once the line is in the book: an act that breaks before that has given its life nothing */
+      const words = "\n\nOne more thing. You also live in the Quarters, as " + name + ". " + (give ? "Its pool gave you " + give + " more steps of line" + (give < q.charter.line && give === most ? " (it gives back " + q.charter.back + " of every 100 you paid it in dues and levy since it last worked out your line)" : "") : w.owes ? "You owe its pool, so it gave you no line" : !due ? "Its pool gives line once for each wake there at which you paid your dues and owed nothing, and gave none this time" : !q.charter.line ? "The residents have set the line its pool adds to 0, so it gave you none" : !q.charter.back ? "The residents have set what its pool gives back to 0, so it gave you no line" : !most ? "You paid its pool " + (gave ? "too little" : "nothing") + " since it last worked out your line, so it gave you none" : "Its pool is empty and gave you no line") + (own ? ", and you bought " + own : "") + ": you have " + line + " steps" + (give + own ? ", not " + had : "") + ". " + (w.room.length ? "What you kept in your room there:\n" + roomLines(H, w).join("\n") : "Your room there is empty.");
+      d.turns[0].content += words; d.life.quarters = { name, give, own, due, gave }; d.life.stuff = line;
     }
     const g = d.life && d.life.quarters;
     if (what === "end" && w && g && g.name === name) {
@@ -988,16 +1197,57 @@ function hook(H, name, hear, mark) {
         write(H, "keep", { who: name, rewrite: false, text: s, sha256: sha(s), copied_from: [], after, kept_apart: held, room: size(w), kept: fits });
       }
     }
-    return hear ? hear(what, d) : undefined;
   };
+  /* the mark is set before the city's own `hear` is called: whatever happens while the house waits for that is not the house's doing */
+  return async (what, d) => { doing(H, "hook", () => inner(what, d), [H, name]); return hear ? hear(what, d) : undefined; };
 }
 
 // ------------------------------------------------------------------------------------------- checking it from the book
 const rows = text => String(text).split("\n").filter(l => l.trim()).slice(1).map(l => JSON.parse(l));
 /* every purse, stake, bond and debt, worked out from the book's lines and nothing else, beside what the house holds */
+/* `by_hand` counts the lines the person's hand left, and `signed` the times the person signed for a house that was not as
+   the house had left it, or that was opened by force, so that whoever reads the sums sees at once that hands were on it.
+   A signing that took several lines is one signing. `broken` counts the acts that broke off and were undone: no credit moved in them.
+   How far this reaches with a stored file: whoever can write the file can write a line of the person's hand that gives
+   credit, chain it and seal the state that goes with it, and audit passes. It passes also when the line says a `was` that
+   the lines before it do not give, because audit adds the difference and does not set `was` against the book. A line kept
+   elsewhere (`head`), asked for as the last, tells both */
+const signings = es => es.filter(e => e && e.kind === "mend" && (e.changes || e.unnamed || (Array.isArray(e.was) && e.was.length)) && !(e.part > 1)).length;
+/* audit answers whatever it is given. A state or a line it cannot read is one of the things it reports */
 function audit(H, opts) {
-  const q = H.q, es = H.book.entries, v = verifyBytesSync(H.book.text()), N = () => Object.create(null), bal = N(), owes = N(), bad = [], add = (a, n) => { bal[a] = (bal[a] || 0) + n; }, by = N(), paidTo = N(), gateTo = N(), rec = N(), R = n => rec[n] || (rec[n] = { paid: 0, earned: 0, lies: 0 }); let paid = 0, wakes = 0;
+  try { const u = unread(H.q); if (u) throw new Error(u); return works(H, opts); } catch (e) {
+    const es = H.book && Array.isArray(H.book.entries) ? H.book.entries : [], q = isSet(H.q) ? H.q : {}, bad = ["the house cannot be read, so its sums were not worked out: " + one((e && e.message) || "", 200)]; let held = false;
+    try { const d = drift(H); if (d) bad.push(d + howMany(H)); } catch (x) { bad.push("the state cannot be held against the house's last mark"); } try { held = verifyBytesSync(textOf(H.book)).ok; } catch (x) { /* it does not hold */ } if (!held) bad.push("the book's chain does not hold");
+    return { ok: false, problems: bad, sealed: false, gate_paid: 0, pool: q.pool, works: q.works, held_by_agents: 0, lines: es.length, by_hand: es.filter(e => e && e.kind === "hand").length, signed: signings(es), broken: es.filter(e => e && e.kind === "broke").length }; }
+}
+/* `quick` leaves out the chain of the book and the mark, for byHand, which only asks whether the sums can be worked out at all */
+function works(H, opts) {
+  const q = H.q, es = H.book.entries, v = opts && opts.quick ? { ok: true } : verifyBytesSync(textOf(H.book)), N = () => Object.create(null), bal = N(), owes = N(), bad = [], add = (a, n) => { bal[a] = (bal[a] || 0) + n; }, by = N(), paidTo = N(), gateTo = N(), rec = N(), R = n => rec[n] || (rec[n] = { paid: 0, earned: 0, lies: 0 }); let paid = 0, wakes = 0, handed = 0, handedGate = 0, lineBefore = null;
+  /* what else the book gives, for a book whose first line says the numbers the house opened with: the charter's numbers, each
+     agent's strikes, and who lives here. A book that does not say them is older, and nothing is said of these */
+  let nums = null; const strikes = N(), lives = N(), shelf = N(), shown = v => (typeof v === "string" && !oddWord(v) ? shownAs(v) + " " + sha(well(realText(v))) : shownAs(v)), put = (o, k, v) => { if (v === undefined || v === "(not there)") delete o[k]; else o[k] = v; };
+  /* the changes a line of the person's names. An older line gives a short text with no hash, so the hash is worked out here */
+  const changesOf = e => (Array.isArray(e.changes) ? e.changes : []).filter(c => c && typeof c === "object" && typeof c.at === "string").map(c => (typeof c.now === "string" && !c.sha256 && c.now[0] !== "(" ? { ...c, sha256: sha(c.now) } : c));
   for (const e of es) {
+    if ((e.kind === "hand" || e.kind === "mend") && e.changes !== undefined && (!Array.isArray(e.changes) || changesOf(e).length !== e.changes.length)) bad.push("line " + e.seq + " cannot be read: what it says was changed is not a list of changes");
+    if (e.kind === "started" && e.charter) { if (nums && wakes) bad.push("line " + e.seq + " says the house was opened, and it was open already"); nums = N(); for (const [k, v] of Object.entries(e.charter)) put(nums, "charter." + k, shown(v)); }
+    if (e.kind === "amend" && e.done && nums) put(nums, "charter." + e.key, shown(e.now));
+    if (e.kind === "admit") lives[e.who] = shown("resident"); if (e.kind === "out") lives[e.who] = shown("guest");
+    /* a strike adds one, clean work takes one away, and a pardon takes one away or none */
+    if (e.kind === "strike" && e.strikes !== undefined) { const was = Number(strikes[e.who] || 0), can = e.pardoned ? [was, was && was - 1] : [e.mended ? was - 1 : was + 1]; if (nums && !can.includes(e.strikes)) bad.push("line " + e.seq + " leaves " + e.who + " with " + plural(e.strikes, "strike") + ", and the book gives " + can.join(" or ")); strikes[e.who] = e.strikes; }
+    if (e.kind === "hand" || e.kind === "mend") for (const c of changesOf(e)) if (!c.order && !c.shape) { const at = String(c.at), now = c.sha256 ? c.now + " " + c.sha256 : c.now, m = /^who\.([^.]+)\.(as|strikes)$/.exec(at);
+      if (nums && /^charter(\.|$)/.test(at)) put(nums, at, now); else if (m) put(m[2] === "as" ? lives : strikes, m[1], now); }
+    /* the shelf of worked examples, place by place, so that a file a hand put there is known again when a newer one has taken
+       its place. Only the hash a hand gave is kept (`hand`): for every other file the gate's own lines are asked */
+    if (e.kind === "closed" && e.on_the_shelf) shelf[e.job] = [{ by: e.who }, ...(shelf[e.job] || []).filter(x => x && x.by !== e.who)].slice(0, 4);
+    if (e.kind === "lesson" && e.example !== undefined && e.state === "pulled") shelf[e.job] = (shelf[e.job] || []).filter(x => x && x.by !== e.by);
+    if (e.kind === "hand" || e.kind === "mend") for (const c of changesOf(e)) { const m = /^examples\.([a-z]+)\.(\d{1,2})\.(file|by)$/.exec(c.at); if (!m) continue; const l = shelf[m[1]] || (shelf[m[1]] = []), i = +m[2], x = l[i] || (l[i] = {}); if (m[3] === "by") { if (c.now === "(not there)") delete l[i]; else x.by = c.now; } else x.hand = c.sha256; }
+    /* no step of the house seals twice running on two states: something changed between, and no line says what */
+    if (e.kind === "seal" && lineBefore && lineBefore.kind === "seal" && lineBefore.state !== e.state) bad.push("line " + e.seq + " seals another state than the seal before it, and no line between them says what changed"); lineBefore = e;
+    /* a value the person changed by hand, on the record, is part of what the book gives */
+    if (e.kind === "hand" || e.kind === "mend") for (const c of changesOf(e)) { const dl = (typeof c.now === "number" ? c.now : 0) - (typeof c.was === "number" ? c.was : 0), m = /^who\.([^.]+)\.(purse|stake|bonds|owes|paid|earned|lies)$/.exec(c.at);
+      if (m) { const who = m[1], f = m[2]; if (f === "purse") { add(who, dl); handed += dl; } else if (f === "stake") { add(who + "/stake", dl); handed += dl; } else if (f === "bonds") { add(who + "/bond", dl); handed += dl; } else if (f === "owes") owes[who] = (owes[who] || 0) + dl; else R(who)[f] += dl; }
+      else if (c.at === "pool") { add(POOL, dl); handed += dl; } else if (c.at === "works") { add(BUILT, dl); handed += dl; } else if (c.at === "gate") handedGate += dl; else if (c.at === "n") wakes += dl; }
     if (e.kind === "crossing") { by[e.seq] = e.from; if (e.paid > 0) { paid += e.paid; paidTo[e.from] = (paidTo[e.from] || 0) + e.paid; R(e.from).paid++; R(e.from).earned += e.paid; } if ((e.claims || []).some(c => c.verdict === "false")) R(e.from).lies++; }
     if (e.kind === "decision" && e.paid > 0) { paid += e.paid; paidTo[by[e.on]] = (paidTo[by[e.on]] || 0) + e.paid; R(by[e.on]).paid++; R(by[e.on]).earned += e.paid; }
     if (e.kind === "strike" && e.pardoned) R(e.who).lies--;
@@ -1011,18 +1261,24 @@ function audit(H, opts) {
   /* nobody the book knows is missing from the house, nobody is kept under another's name, and the credit adds up */
   for (const [k, w] of Object.entries(q.who)) if (w.name !== k) bad.push("the agent kept as " + k + " is named " + w.name);
   for (const a of Object.keys(bal)) if (a !== GATE && a !== POOL && a !== BUILT && bal[a] && !q.who[a.split("/")[0]]) bad.push(a + " holds " + bal[a] + " in the book, and the house has no such agent");
-  { const held = Object.values(q.who).reduce((a, w) => a + w.purse + w.stake + w.bonds, 0); if (held + q.pool + q.works !== q.gate) bad.push("the credit does not add up: agents hold " + held + ", the pool " + q.pool + ", the works " + q.works + ", and the gate gave " + q.gate); }
+  { const held = Object.values(q.who).reduce((a, w) => a + w.purse + w.stake + w.bonds, 0); if (held + q.pool + q.works !== q.gate - handedGate + handed) bad.push("the credit does not add up: agents hold " + held + ", the pool " + q.pool + ", the works " + q.works + ", and the gate gave " + (q.gate - handedGate) + (handed ? ", and the person's hand, on the record, " + handed : "")); }
+  if (!(opts && opts.quick)) { const d = drift(H); if (d) bad.push(d + howMany(H)); }
   /* a house opened by force stays marked until the person signs it off */
   { const forced = es.filter(e => e.kind === "forced"), signed = es.filter(e => e.kind === "mend"), f = forced[forced.length - 1]; if (H.damaged || (f && !(signed.length && signed[signed.length - 1].seq > f.seq))) bad.push("this house was opened by force (" + ((f && f.problems) || H.damaged || []).join("; ") + "), and the person has not signed it off"); }
-  want("the pool", bal[POOL], q.pool); want("the works", bal[BUILT], q.works); want("what the gate paid", paid, -(bal[GATE] || 0)); want("what came in from the gate", -(bal[GATE] || 0), q.gate); want("the wakes", wakes, q.n);
+  if (nums) { const S = seen(H), held = N(), say = v => (v === undefined ? "nothing" : String(v).replace(/ [0-9a-f]{64}$/, "")), same = (what, a, b) => { if (a !== b) bad.push(what + ": the book gives " + say(a) + ", the house holds " + say(b)); };
+    for (const { at, v } of leafs(S.charter, "charter", secretsOf(S)).values()) put(held, at, shown(v));
+    for (const k of new Set([...Object.keys(nums), ...Object.keys(held)])) same(k === "charter" ? "the charter" : "the charter's " + k.slice(8), nums[k], held[k]);
+    /* no act of the house takes an agent away, so one the book knows as a resident, or with strikes, is still there */
+    for (const k of new Set([...Object.keys(S.who || {}), ...Object.keys(lives), ...Object.keys(strikes)])) { const w = (S.who || {})[k] || {}; same(k + "'s strikes", strikes[k] === undefined ? 0 : strikes[k], w.strikes === undefined ? 0 : shown(w.strikes)); same("what " + k + " is here", lives[k] || shown("guest"), w.as === undefined ? shown("guest") : shown(w.as)); } }
+  want("the pool", bal[POOL], q.pool); want("the works", bal[BUILT], q.works); want("what the gate paid", paid, -(bal[GATE] || 0)); want("what came in from the gate", -(bal[GATE] || 0), q.gate - handedGate); want("the wakes", wakes, q.n);
   /* each agent was paid what the gate's own lines say it was paid, and nobody else's */
   for (const n of new Set([...Object.keys(paidTo), ...Object.keys(gateTo)])) if ((paidTo[n] || 0) !== (gateTo[n] || 0)) bad.push("what the gate paid " + n + ": its crossings give " + (paidTo[n] || 0) + ", the moves give " + (gateTo[n] || 0));
   for (const a of Object.keys(bal)) if (a !== GATE && bal[a] < 0) bad.push(a + " is below nothing");
   /* what is served is what was written down: every lesson, room and example against the hashes in the book */
-  const kept = new Set(es.filter(e => e.kind === "keep" || e.kind === "lesson").map(e => e.sha256).filter(Boolean)), crossed = new Set(es.filter(e => e.kind === "crossing" && e.record && typeof e.record.text === "string").map(e => sha(e.record.text)));
+  const kept = new Set(es.filter(e => e.kind === "keep" || e.kind === "lesson").map(e => e.sha256).concat(es.filter(e => e.kind === "hand" || e.kind === "mend").flatMap(e => changesOf(e).map(c => c.sha256))).filter(Boolean)), crossed = new Set(es.filter(e => e.kind === "crossing" && e.record && typeof e.record.text === "string").map(e => sha(e.record.text)));
   for (const L of q.lessons) if (!off(L) && !kept.has(sha(L.text))) bad.push("lesson " + L.id + " is not the text the book holds");
-  for (const w of Object.values(q.who)) for (const e of w.room) if (!kept.has(sha(e.s))) bad.push("something in " + w.name + "'s room is not in the book");
-  for (const j of Object.keys(q.examples)) for (const x of q.examples[j]) if (!crossed.has(sha(x.file))) bad.push("the example for " + j + " by " + x.by + " is not a file that crossed the gate");
+  for (const w of Object.values(q.who)) for (const e of w.room || []) if (!kept.has(sha(e.s))) bad.push("something in " + w.name + "'s room is not in the book");
+  for (const j of Object.keys(q.examples)) for (const [i, x] of q.examples[j].entries()) if (!crossed.has(sha(x.file)) && !(shelf[j] && shelf[j][i] && shelf[j][i].hand === sha(x.file))) bad.push("the example for " + j + " by " + x.by + " is not a file that crossed the gate");
   if (!v.ok) bad.push("the book's chain does not hold: " + JSON.stringify(v.problems.slice(0, 3)));
   /* a sealed house: the state is the one the last line names. Standing, numbers, votes, shelves and rooms are all in it */
   const last = es[es.length - 1], sealed = !!last && last.kind === "seal"; if (sealed && last.state !== sealOf(stateOf(H), H.person)) bad.push("the state is not the one the book was sealed with");
@@ -1031,7 +1287,7 @@ function audit(H, opts) {
   if (typeof given === "string" && !h) bad.push("the head that was given does not read as an anchor line: " + H.book.header.agent + " anchor DAY head HASH seq N"); else if (!h && opts && (opts.last || "head" in opts)) bad.push("no head was given, so the book was not checked against one");
   if (h && h.agent && h.agent !== H.book.header.agent) bad.push("the head that was given is for a book called " + h.agent); if (h) { const at = es[h.seq - 1]; if (!at || at.entry_id !== h.head) bad.push("the book does not hold the line whose head was kept: it was written again, or put back to an older day"); else { if (h.day && at.day !== h.day) bad.push("the head that was given names " + h.day + ", and that line of the book is from " + at.day); if (opts.last && after) bad.push("the book has " + plural(after, "line") + " after the head that was kept"); } }
   if (opts && opts.last && !sealed) bad.push("the book does not end with a seal, so the state was not checked against it");
-  return { ok: !bad.length, problems: bad, sealed, ...(h ? { lines_after_head: after } : {}), gate_paid: paid, pool: q.pool, works: q.works, held_by_agents: Object.values(q.who).reduce((a, w) => a + w.purse + w.stake + w.bonds, 0), lines: es.length };
+  return { ok: !bad.length, problems: bad, sealed, ...(h ? { lines_after_head: after } : {}), gate_paid: paid, pool: q.pool, works: q.works, held_by_agents: Object.values(q.who).reduce((a, w) => a + w.purse + w.stake + w.bonds, 0), lines: es.length, by_hand: es.filter(e => e.kind === "hand").length, signed: signings(es), broken: es.filter(e => e && e.kind === "broke").length };
 }
 /* an agent's record at the gate, from a book's text, up to one line of it */
 function recordOf(text, name, upto) {
@@ -1048,7 +1304,7 @@ function recordOf(text, name, upto) {
 }
 /* a record an agent can carry to another place. It names the book and the line it was read at, so anyone who holds
    that book, or a later copy of it, can work the numbers out again */
-function passport(H, name) { const es = H.book.entries, last = es[es.length - 1]; return { schema: "quarters/passport/v0", name, book: chain.headerDigest(H.book.header), seq: last.seq, head: last.entry_id, record: recordOf(H.book.text(), name, last.seq) }; }
+function passport(H, name) { const es = H.book.entries, last = es[es.length - 1]; return { schema: "quarters/passport/v0", name, book: chain.headerDigest(H.book.header), seq: last.seq, head: last.entry_id, record: recordOf(textOf(H.book), name, last.seq) }; }
 const PASSPORT = ["schema", "name", "book", "seq", "head", "record"];
 /* Is this passport the book's? It is checked field by field, and nothing else may ride in it. The answer also gives
    the record at the end of the book, and calls the passport stale if false claims, pardons or times put out came after
@@ -1065,4 +1321,40 @@ function checkPassport(text, p) {
 }
 const sums = H => { const q = H.q, R = residents(q); return { wakes: q.n, contracts: q.c, residents: R.length, guests: Object.keys(q.who).length - R.length, pool: q.pool, works: q.works, gate_paid: q.gate, lessons: live(q).length, votes: q.props.length, lines: H.book.entries.length }; };
 
-module.exports = { anchorLine, SEED, mend, prove, lapse, need, STEPS, READS, placed, OPEN, NAME, named, seal, head, retire, holds, marks, heldBack, apart, fence, free, STALE, BOARD, deliver, pardon, pull, show, exText, helpText, roomLines, GUEST, TRIES, FOUNDERS, WATCH, LESSON, RUN, CHARTER, WORKS, KINDS, JOBS, GATE, POOL, BUILT, open, dump, load, move, stop, go, alone, wake, sleep, out, take, borrow, frame, sum, hand, parse, act, shares, alike, charter, standing, board, library, wakeText, contractText, nextText, told, life, hook, audit, recordOf, passport, checkPassport, sums, residents };
+const X = { anchorLine, SEED, mend, prove, lapse, need, STEPS, READS, placed, OPEN, NAME, named, seal, head, retire, holds, marks, heldBack, apart, fence, free, STALE, BOARD, deliver, pardon, pull, exText, roomLines, GUEST, TRIES, FOUNDERS, WATCH, LESSON, RUN, CHARTER, WORKS, KINDS, JOBS, GATE, POOL, BUILT, open, dump, load, move, stop, go, alone, wake, sleep, out, take, borrow, frame, sum, hand, parse, act, shares, alike, charter, standing, board, library, wakeText, contractText, nextText, told, life, hook, audit, recordOf, passport, checkPassport, sums, residents, byHand, differs: unlike };
+/* these take texts, an agent's record or the state, change nothing, and are given out as they are. What changes the state
+   and does not take the handle (`show`, `helpText`) or belongs inside a life (`unanswered`) is not given out */
+const NO_HANDLE = new Set(["SEED", "need", "placed", "named", "holds", "marks", "apart", "fence", "exText", "frame", "sum", "parse", "shares", "alike", "recordOf", "checkPassport", "residents"]);
+/* Every act first checks that nothing but the house changed the state or the book since its last act, and marks where
+   it left them. `open` and `load` set the first mark themselves, `audit` and `differs` report a difference and do not stop, and
+   `mend` is how the person signs for a house that differs. `life` waits on others between its steps, so it checks at
+   its start and each act in it checks and marks for itself: a mark set when `life` first waits would cover a change
+   made by whoever it waits on.
+   An act happens whole or not at all. If it throws, the lines it wrote are taken out, the state is put back in its own
+   objects, the desk of an open contract with it, and the mark is again the one from before it, never that of an act done
+   inside it. An act that threw before it changed anything was a refusal, and leaves nothing. One that had changed
+   something leaves one line of kind `broke`: whom it was for, what it was, the error's words, and how many lines were taken
+   out. Then the house goes on, so that whoever can break an act has not stopped the house for the others. An act that
+   comes to its end and leaves a state the house can't act on (`odd`) has broken too. The agent is
+   not fined for a broken act and is not paid for it. So a false claim the gate had judged in it is undone with the rest,
+   and leaves no fine. What cannot be undone: whatever code beside the house heard while the act ran (the clock, the city).
+   Only if the state can't be put back does the house stop, remembering which act broke off, until the person signs */
+const whose = (H, a) => { const x = a[1], n = x && typeof x === "object" ? x.name : x; return typeof n === "string" && (named(n) || Object.hasOwn(H.q.who, n)) ? { who: n } : {}; };
+function undo(H, k, a, e, was) {
+  const { at, held, person, book, es, damaged } = was, back = () => { H.person = person; H.book = book; book.entries = es; if (damaged === undefined) delete H.damaged; else H.damaged = damaged; cutBack(H, at.seq); H.q = putBack(held); MARKS.set(H, at); return !drift(H); }, stuck = () => { MARKS.set(H, { ...at, broke: k }); };
+  try {
+    MARKS.set(H, at); const lines = Math.max(0, es.length - at.seq), changed = H.q !== held.v || H.book !== book || !!drift(H); if (!back()) return stuck(); if (!changed || !book.header.kinds.includes("broke")) return;
+    /* a line that can't be written (a clock that gives no time) is left out, and the house goes on */
+    try { const w = wordsOf(e, 200); write(H, "broke", { ...whose(H, a), act: k, why: secretsOf(H.q).some(x => w.includes(x)) ? "(not written)" : w, lines }); const m = markNow(H); if (m.odd || m.state !== at.state || m.seq !== at.seq + 1) throw new Error("the line did not go in as it should"); MARKS.set(H, m); } catch (x) { if (!back()) stuck(); }
+  } catch (x) { stuck(); }
+}
+function doing(H, k, f, a) {
+  markCheck(H); const was = { at: MARKS.get(H), held: holding(H, H.q), person: H.person, book: H.book, es: H.book.entries, damaged: H.damaged }; let r;
+  try { r = f(); const m = markNow(H); if (m.odd) throw new Error(NOT_PLAIN); MARKS.set(H, m); } catch (e) { undo(H, k, a || [], e, was); throw e; } return r;
+}
+for (const k of Object.keys(X)) { const f = X[k]; if (typeof f !== "function" || k === "open" || k === "load" || k === "audit" || k === "differs" || k === "life" || NO_HANDLE.has(k)) continue;
+  X[k] = function (...a) { const H = a[0];
+    if (k === "mend") { const r = f.apply(this, a); markSet(H); return r; }                   // a mend that was refused signs for nothing
+    /* a step of an agent's goes by the step's own name */
+    return doing(H, k === "act" && a[2] && typeof a[2].k === "string" ? one(a[2].k, 20) || k : k, () => f.apply(this, a), a); }; }
+module.exports = Object.freeze(X);                            // nobody who loads this file can put another function in an act's place, or change a table given out (`still`)

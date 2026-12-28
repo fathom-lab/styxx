@@ -16,7 +16,8 @@ for (const name of fs.existsSync(runs) ? fs.readdirSync(runs).sort() : []) {
   const line = chain.anchorText(L[0].agent, last.day, last.entry_id, last.seq), hf = path.join(runs, name, "house.json"); let how = "there is no house.json beside it, so it was not opened";
   if (fs.existsSync(hf)) {
     try { const d = JSON.parse(fs.readFileSync(hf, "utf8")); if (!d.book) d.book = text; const H = q.load(d, { clock: () => last.timestamp }), a = q.audit(H, { head: line, last: true }); how = a.ok ? "opens with the rules in this folder, and audit passes with this line" : "opens with the rules in this folder, and audit says: " + a.problems[0]; }
-    catch (e) { how = "does not open with the rules in this folder: it was written by an older version of them"; }
+    /* the reason is `load`'s own. An older version's house and a house changed by hand can fail the same check, so the page does not say which it is */
+    catch (e) { how = "does not open with the rules in this folder. The reason given: " + String((e && e.message) || e).replace(/\s+/g, " ").replace(/\|/g, "/").slice(0, 200) + ". A house written by an older version of the rules and a house changed since can both fail so"; }
   }
   rows.push("| `runs/" + name + "` | " + (L.length - 1) + " | `" + line + "` | " + how + " |");
 }

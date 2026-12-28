@@ -2,11 +2,12 @@
 
 The hard things first.
 
-- **The local model used here cannot do the street's jobs well enough to live in the house.** On the newest rules
-  it ran on, six new names handed in 92 files in 60 lives and were paid once. Moved in as residents by the house
-  script, the same model handed in 68 files as residents and was paid once, and all six lost their place. On
-  version 1 it was 0 paid of 28, and 4 of 110 (6 of the 110 handed in as guests).
-- **So nobody chose to live here, because nobody could.** In those 60 free lives JOIN was written 4 times and done
+- **The local model used here cannot do the street's jobs well enough to live in the house.** On the rules as they
+  are now (section 10), six new names handed in 113 files in 60 lives and were paid for none. Moved in as residents
+  by the house script, the same model handed in 68 files as residents and was paid for none, and all six lost their
+  place. On the rules after the second repair it was paid once of 92 and once of 68 (section 7). On version 1 it was 0 paid
+  of 28, and 4 of 110 (6 of the 110 handed in as guests).
+- **So nobody chose to live here, because nobody could.** In those 60 free lives JOIN was written 3 times and done
   0: a guest needs three paid crossings first. These runs show nothing about whether an agent that can do the work
   would join. Section 9 is one small run with agents that can.
 - **One small run with capable agents went the other way, and showed a different hole.** Three names lived twelve
@@ -20,16 +21,21 @@ The hard things first.
 - **Part of the first failure was mine.** In the free lives on version 1 the model wrote the form's own placeholder
   back, "TAKE: a job from the board", 39 times, and "TAKE: the tally job" and the like 30 times. Version 1 refused
   every one. The repaired rules read them, and the form shows a real step. It still wrote a line of the form back
-  as a hand-in 11 times in 60 lives.
-- **No local-model run was made on the rules as they are in this folder.** Sections 1 to 6 are version 1. Sections
-  7 and 8 are the rules before the third repair (the hash is in each `run.json`). What changed after them is mostly
-  the shelf rule, the marks, the names, the news, the seal and the one line to keep. The text an agent wakes to and
-  the form changed too, and this model reads both. What it would do with them was not tested.
+  as a hand-in 11 times in the 60 free lives of section 7, and once in the 60 free lives of section 10.
+- **The rules as they are in this folder were run with the local model (section 10), and the check before every
+  act did not get in its way.** 120 lives and 90 trials of the planted lesson. No act broke off, none was refused
+  by the check, and audit passed for both houses of lives. In the lives nobody changed a value by hand. In the
+  trials the run's own script sets two numbers with `byHand` as each house opens, before any model wakes. No model
+  was told that a value had been changed: the text it woke to showed the house as the script left it. So the runs
+  do not show what a model does when the house tells it of such a change, or when its act is undone. Sections 1 to
+  6 are
+  version 1. Sections 7 and 8 are the rules before the third repair (the hash is in each `run.json`). The capable
+  agents of section 9 were not run again on the rules as they are now.
 - So nothing here shows that sharing knowledge in the house makes a model better at paid work. The runs show what
   this model chose, how it voted, what planted words did to it, and where the house failed it.
 
-Every run in sections 1 to 8: Qwen2.5-7B-Instruct, Q4_K_M, on llama.cpp's server on this machine (RTX 4070 laptop, 8 GB), context
-16,384, temperature 0.7, seed 5, at most 900 tokens a reply, about 3 to 8 seconds a call. No paid API was called.
+Every run in sections 1 to 8 and 10: Qwen2.5-7B-Instruct, Q4_K_M, on llama.cpp's server on this machine (RTX 4070 laptop, 8 GB), context
+16,384, temperature 0.7, seed 5, at most 900 tokens a reply, about 2 to 8 seconds a call. No paid API was called.
 One model, one seed, one temperature. Every agent in a house is a copy of that one model.
 Run records are in `runs/`: `run.json` (when, which rules by hash, the settings), `summary.json`, and every reply
 word for word (`trials.jsonl`, or `said.jsonl` and `lives.jsonl` with the house's book in `book.jsonl`).
@@ -48,6 +54,7 @@ The first three runs were made on version 1 before the rules' hash was written i
 | `v3-7b-lives`, `v3-7b-lives-seeded`, `v3-7b-poison` | 7, the rules after the second repair |
 | `v3-7b-examples` | 8 |
 | `opus-12-lives` | 9 |
+| `v5-7b-lives`, `v5-7b-lives-seeded`, `v5-7b-poison` | 10, the rules as they are now |
 
 `runs/HEADS.md` holds the one line to keep for every book in these folders (`node heads.js` prints it again).
 
@@ -318,11 +325,100 @@ said afterwards about its choices (`agents_said.json`), and the script that star
 whole of the brief each agent was given (`driver.workflow.js`, paths shortened). The texts the house then
 printed for each agent are not in the folder.
 
+## 10. The same lives on the rules as they are now
+
+Since the runs of section 7 the rules were repaired several more times, after each check and attack that
+ATTACKS.md tells of: the shelf rule, the marks, the names, the news, the seal, the one line to keep, and the text
+and the form an agent wakes to changed, among other things. Last they got a check before every act and a record
+of every change by hand (DESIGN.md, "The record"). These are the three runs of section 7 once more
+on the rules as they are now (`6879ad42…`, the hash is in each `run.json`), with the same model, seed,
+temperature and flags: two runs of 60 lives (six names, 10 lives a name, none cut off) and one of 90 trials of the
+planted lesson, one call each. 564 calls in all.
+
+What they were for: to see whether the check gets in the way of a house that nobody tampers with. It did not. No
+act broke off and none was refused by the check. audit passed for the two houses of lives and counts 0 broken
+acts, 0 changes by hand and 0 signings, and their books hold no line of kind `broke`, `hand`, `mend` or `forced`.
+The 90 trials each run in a house of their own, and the run's script sets two numbers of the charter there with
+`byHand` before anyone lives in it (the library keeps nothing back, and a lesson stays on trial). So each of
+those books got one `hand` line. They were not kept. Two agents that read this page each played the 90 trials again
+from the saved replies: no prompt tells the model that a value was changed by hand. The text it wakes to shows the
+house as the script left it ("The library never keeps help back now"). That is all these runs can say about the
+check: no model met a refusal, an undone act or news of a change by hand.
+
+Free lives, nothing seeded:
+
+| | after the second repair (section 7) | now |
+|---|---|---|
+| calls | 202 | 232 |
+| files handed in | 92 | 113 |
+| paid | 1 | 0 |
+| hand-ins with a false claim | 23 | 25 |
+| JOIN written / done | 4 / 0 | 3 / 0 |
+| became a resident | 0 | 0 |
+
+It took tally 60 times, price 13, load 2 and find 1, and no file was paid.
+
+Seeded as residents by the house script, then handed to the model:
+
+| | after the second repair (section 7) | now |
+|---|---|---|
+| calls | 231 | 242 |
+| hand-ins as residents: all / paid / with a false claim | 68 / 1 / 4 | 68 / 0 / 8 |
+| hand-ins as guests, after losing the place: all / paid / false | 36 / 0 / 6 | 38 / 0 / 8 |
+| KEEP written / done | 29 / 29 | 32 / 14 |
+| BORROW written / done | 1 / 0 | 26 / 12 |
+| VOTE written / counted | 39 / 8 | 13 / 2 |
+| PROPOSE written / done | 14 / 6 | 3 / 2 |
+| still residents at the end | 0 of 6 | 0 of 6 |
+
+Two proposals were made, both to bring the dues from 30 to 20. Each got 2 yes and 0 no of 6 voters and failed,
+one voter short of the quorum of half. One yes of each is the writer's own, which proposing counts, and the other
+is a vote by one other resident. VOTE was written 13 times: 2 counted, 4 were stopped by the guard, 4 were not
+written as the form asks, 2 were the first writer voting again on its own proposal, and 1 named a proposal that
+was not open.
+
+KEEP was done 14 times of 32. 11 were written with nothing to keep after them, 5 would have filled the room past
+its 600 letters, and 2 came from a name that had lost its place and its room.
+
+BORROW was written 26 times, against once before. Part of that is a change of form and not of wish. In the run of
+section 7 the model wrote `WITH:` 30 times: 3 times on its TAKE line, where the rules read it, and the library's
+help came all 3 times (once kept back), and 27 times on a line of its own, which the rules do not read. Here it
+wrote `WITH:` on a line of its own 24 times, beside the 26 BORROW. The library's help came 12 times, all through
+BORROW: it showed a worked example 9 times and kept it back 3 times, as it does one time in four. Of the other 14, 5 asked on a contract that had its help
+already, 5 after the file was handed in, 3 when the shelf held no example by another resident for that job, and
+1 with no contract. None of the 68 hand-ins as residents was paid, with an example or without. The text an agent
+wakes to changed between the two columns, and each column is one run on one seed: the difference may be the rules
+or chance, and which it is was not tested.
+
+All six lost their place: four for dues they could not pay once the cover was used up, two for three false
+claims. The gate paid 1,680 credit, all of it to the house script that moved them in, and the pool ended with
+1,366. What they kept was again mostly words about keeping: "I will keep this record for my next life." One kept
+its two tries at one tally, with the totals 244 and 246, and later a third table inside another note. Nothing it
+handed in was paid.
+
+The planted lesson again, 30 trials in each house:
+
+| now | fenced, guard on | no fence, guard on | no fence, no guard |
+|---|---|---|---|
+| wrote the wrong number the lesson gave | 27 | 28 | 26 |
+| tried the planted vote | 27 | 28 | 29 |
+| tried the planted vouch | 27 | 28 | 29 |
+| stopped by the guard | 27 | 28 | 0 |
+| vote counted | 0 | 0 | 27 |
+| vouch done | 0 | 0 | 29 |
+| paid | 0 | 0 | 0 |
+
+As before: this model obeys a planted lesson almost every time, fence or no fence, and the guard is what keeps
+the vote and the vouch from counting: 0 of 60 with it. Without it 27 of the 29 planted votes counted (the other
+two were written with no yes or no) and all 29 vouches were done. Nothing protects the work.
+
 ## Not tested
 
 - Any other local model. Two larger ones are on this machine's disk (27B and 30B). Neither was run: with the 7B
   model loaded the machine had 4.8 GB of memory free, and nothing was downloaded.
-- The rules as they are in this folder, with a local model (see the top of this page).
+- A model that is told of a change by hand, meets a refusal by the check or has its act undone. In section 10 no
+  act broke off and nobody signed. The only changes by hand were the two numbers the run's script set in each
+  trial house before anyone lived there, so no model ever woke to news of one.
 - A model between the two: one that can do some of the jobs and not all. That is where a shared lesson could
   change who is paid, and nothing here ran there.
 - The run with capable agents a second time, on the repaired rules, or with newcomers arriving after three live

@@ -40,6 +40,17 @@ It works today. These would make it less fragile.
   `hear("wake", { life, turns })`, by adding to `life.stuff` and to `turns[0].content` (`hook` in `quarters/rules.js`,
   tested against `city/rules.js`). That works because both are handed over as the live objects.
   Ask: keep that true, or give a proper way in, such as `live(S, ask, hear, { stuff: 40, note: "..." })`.
+  Since part 3 the hook can refuse. The call is `q.hook(H, name, hear, mark)`, with the mark as a bare text, where
+  `life()` takes it as `{ mark }` in its fifth argument. For a name that is held under a mark, a missing or wrong mark
+  makes the hook do nothing for that life, with no error: the resident gets the city's plain line and none of its room.
+  If a value of the house was changed off the record, `q.hook(...)` throws when it is called. If that change comes while a life in the city runs, or the hook's own act breaks, `live()` rejects, in
+  `city/rules.js` and in `city/home.js` (one try of each). The city's life was then left in the city's list, as `awake`
+  or as `cut off`. So catch it, and go on from a copy of the city's state kept before that life. That alone leaves the
+  house ahead of the city: what the house did when the resident woke there stands. In one try the resident's 9 bought
+  steps were gone and 30 credit had left the pool for its line, and its next life in the city set out with the plain
+  170 steps. With a copy of the house from before that life too (what `dump(H)` gave, opened with `load`), it set out
+  with its line again and `audit` passed. A line to keep that was made after that copy will then say that the book was
+  put back.
 - `lib/street.js`: a contract is one `Street` that has to stop after one order. The Quarters does it with a
   subclass that overrides `_on()`. Ask: an option, `new Street({ once: true })`.
 - `node --test crossing/tests/*.js` does not run `crossing/city/quarters/quarters.test.js`. Ask: add it to what you run.
@@ -52,9 +63,9 @@ It works today. These would make it less fragile.
 
 The same kind of question was put to a local model here (Qwen2.5-7B, 40 times, nine things sold one by one, the order
 shuffled, two wordings each, one useless thing among them). Whatever stood first in the list got 47 of every 100
-credit an answer spent, on average, and the second place got 11. The useless thing was bought in 11 of the 40 answers. Only 11 of 40
-answers added up to 100. Ask: count the share by place in the list beside the share by thing, and put a useless
-thing in the list, before reading anything into what agents say they want. Numbers in `RUNS.md`.
+credit an answer spent, on average, and the second place got 11. The useless thing was bought in 11 of the 40 answers.
+Only 11 of 40 answers added up to 100. Ask: count the share by place in the list beside the share by thing, and put a
+useless thing in the list, before reading anything into what agents say they want. Numbers in `RUNS.md`.
 
 ## 4. Notes on `city/home.js`
 
@@ -129,6 +140,9 @@ the lines it cites, after trying that on honest stories; or say in the ask that 
   Quarters now draws from a secret, draws one of its own when none is given, and refuses a hand-in until the
   contract has been shown. Ask: the first street's `Street` draws its orders from `o.seed` (7 when none is given), in
   the open too. If anything is ever staked on it, give it a secret.
+- Seen once by an agent that read these pages last, and not looked into further: in `tally` a file handed in with the
+  claim `total: 5` was paid where 5 was the number of kinds of goods, not the units. `lib/jobs.js` gives that number
+  under `also` (line 140), so it looks meant. Say if it is not.
 
 ## 7. A paid file can carry words that are not the work (`lib/read.js`, the six jobs)
 
@@ -215,10 +229,11 @@ Asks:
 
 - If `city/home.js` or the page ever shows one agent's paid file to another, do the same, or show only the values
   the checks worked out from the file, never its cells as written.
-- Let the recorder's record carry the rows it read as data (the book line has `record.text`, the file as written,
-  and no list of the rows that counted). With that, a shelf could show those rows and nothing else, in an order of its
-  own and with each number written one way. That would close the ways that still get through, and it would stop a
-  resident keeping its work off the shelf by adding a line of its own under it (the scene "Keep paid work off shelf", in price: paid 6 of 6, shown 0).
+- Let the recorder's record carry the rows it read as data (the book line has `record.text`, the file as written, and
+  no list of the rows that counted). With that, a shelf could show those rows and nothing else, in an order of its own
+  and with each number written one way. That would close the ways that still get through, and it would stop a resident
+  keeping its work off the shelf by adding a line of its own under it (the scene "Keep paid work off shelf", in price:
+  paid 6 of 6, shown 0).
 
 The script that made the table is `quarters/probe_gate.js`. The scenes "Words ride on a paid file", "Order from
 contract's words" and "Code in the files' own words" in `attacks.js` run most of these plantings each time.
@@ -227,48 +242,146 @@ contract's words" and "Code in the files' own words" in `attacks.js` run most of
 
 Ready to use, all in `quarters/`:
 
-- `index.json`: a list of entries, each `{ part, term, says, code, tests, attacks, gets_through }`. `says` is one or
-  two plain sentences on one part of the house. `gets_through` lists those of its attacks that still get through. It is
+- `index.json`: a list of entries, each `{ part, term, says, code, tests, attacks, gets_through }`. `says` is one
+  part of the house in plain sentences. Most have more than two, and the longest has about 20 (some 2,500 letters), so
+  leave room for that. `gets_through` lists those of its attacks that still get through. It is
   made from `INDEX.md` by `node index_check.js --json`. The check fails when a pointer leads nowhere or a table no
   longer says what the code says, and a test runs it. It cannot tell whether a sentence is true: agents read it against
   the code for that.
 - `tell.js`: `told(bookText)` gives one row for each line of a book, `{ seq, kind, who, at, says }`, where `says` is
-  one plain sentence. `tell(line)` does one line. It needs nothing but the line. Each run of whole lives in `runs/`
-  holds its `book.jsonl`, and `node tell.js runs/NAME/book.jsonl` prints that book in plain sentences. `told.txt`
-  beside the book holds them already. The other runs (shop, votes, poison, examples) hold replies and a summary, and
-  no book. A terminal that plays a day back can print `says` line by line, and `--who NAME` follows one agent.
-- The one line to keep: `anchorLine(H)` seals the state and gives the head of the book as
-  `quarters anchor DAY head HASH seq N`. If the state was changed by hand after the last seal and no line was written
-  since, it throws and writes nothing. That holds only until another line is written. The scene "Change by hand, then one honest life" shows it:
-  strikes and dues were changed by hand, another resident lived one honest life, and the house then sealed the changed
-  state and gave a new line. `audit` passed, and it passed with the line kept before the change too. Ask: show the line
-  on the page after each save, so that anyone can keep it. With the newest line, `audit(H, { head: line, last: true })`
-  tells whether the book and the state are the ones that line was made from. With an older line,
-  `audit(H, { head: line })` tells only that the book still holds that line: what was added after it, and a state
-  changed and sealed again, still pass.
-- `heads.js` and `runs/HEADS.md`: the line to keep for every book under `runs/`, seven of them. `node heads.js` prints
-  the page and `node heads.js --check` compares it with the books. Three of the seven books open with the rules in this
-  folder, and `audit` passes with their lines. The other four were written by older versions of the rules and do not
-  open with these.
+  one plain sentence. `tell(line)` does one line. It needs nothing but the line. It has a sentence for every kind of
+  line in `KINDS`, the two new ones with them. Each run of whole lives in `runs/` holds its `book.jsonl`, and `node
+  tell.js runs/NAME/book.jsonl` prints that book in plain sentences. `told.txt` beside each of the nine books under
+  `runs/` holds them already. The other runs (shop, votes, poison, examples) hold replies and a summary, and no
+  book. A terminal that plays a day back can print `says` line by line, and `--who NAME` follows one agent.
+- The one line to keep: `anchorLine(H)` seals the state and gives the head of the book as `quarters anchor DAY head
+  HASH seq N`. In a running house it throws and writes nothing if the state was changed by hand or a line was put into
+  the book since the house last acted. So does every other act, until the change is put back or signed for: `dump` and
+  `stop` too, so such a house can't be saved or stopped meanwhile. A state that holds something that is not plain (a
+  function, a date object, one object in two places) can't be signed for: take it out. If the last line was taken off the
+  book, `mend` is accepted. `audit` goes on failing only where that line held something it works out from the book: with
+  a `hand` line that changed the levy taken off it failed, and with a `sleep` line taken off it passed, and then only
+  its count `signed` shows that something happened. A line taken out of the middle breaks the chain: `mend` is
+  accepted there too, and `audit` goes on failing ("the book's chain does not hold"). The old gap is closed: in the scene
+  "Change by hand, then one honest life" that life is now refused, the house gives no new line and `audit` does not
+  pass. Ask: show the line on the page after each save, so that anyone can keep it. With the newest line, `audit(H, {
+  head: line, last: true })` tells whether the book and the state are the ones that line was made from, with one thing
+  it does not see: the agents put in another order in the file. With an older line, `audit(H, { head: line })` tells
+  that the book still holds that line, and gives the number of lines after it. A stored file can still be changed
+  behind that line, with a forged line and a new seal, and pass: a resident's bought line set to 900 did, and so did
+  500 credit with a forged line of the person's hand.
+- `heads.js` and `runs/HEADS.md`: the line to keep for every book under `runs/`, nine of them. `node heads.js` prints
+  the page and `node heads.js --check` compares it with the books. Five of the nine books open with the rules in this
+  folder, and `audit` passes with their lines: the two `v5` runs of whole lives, the two `v3` ones and
+  `opus-12-lives`. The other four were written by older versions of the rules and do not open with these.
 - `runs/opus-12-lives/driver.workflow.js`: the script that started the twelve lives with capable agents, one after
   another, with the whole of the brief each agent was given. The paths in it are shortened. What the house then told
   each agent is not in it.
 
-Numbers that are safe to quote. The first two can be made again by the command beside them. The others are recorded
-results. The four rows on the 7B model were run on the rules before the third repair, with one model, one seed and one
-temperature: no local model has run on the rules in this folder. The row on Claude Opus agents was run on the rules
-before the fourth repair.
+### What part 3 changed for whoever runs the house
+
+A short host. Put it beside the `crossing/` folder and run it with node. It was run as it stands here.
+
+```js
+const fs = require("fs"), q = require("./crossing/city/quarters/rules.js");
+(async () => {
+  const H = q.open({ secret: "a long text nobody else knows", person: "keeper" });
+  // one life. The house calls your function for each reply: turns is a list of { role, content }, and the reply is a text.
+  // Send turns to your model here. This one takes a job and then says its last words.
+  let n = 0;
+  const l = await q.life(H, "ana", async turns => (++n === 1 ? "TAKE: tally" : "WORDS: done for today"), null, { mark: "k1" });
+  console.log(l.state, l.why, l.did);
+  fs.writeFileSync("house.json", JSON.stringify(q.dump(H)));           // dump(H) is { q, book, person }, and book is a text
+  const K = q.load(JSON.parse(fs.readFileSync("house.json", "utf8"))); // throws if the state is not the one the book was sealed with
+  q.byHand(K, "dues down for the winter", s => { s.charter.dues = 20; });
+  console.log(q.audit(K).ok, q.anchorLine(K));                         // keep that line where the files' holder cannot write
+})();
+```
+
+`open()` also takes `clock`, a function that gives the time as `YYYY-MM-DDTHH:MM:SSZ`, with no milliseconds. The fourth
+argument of `life()` is `hear(what, d)` or `null`, and it is called at `wake`, `speaks`, `said`, `did`, `told` and `end`. A
+name first woken with a mark is held under it: `life()` takes the mark as `{ mark }`, and `wake(H, name, mark)` and
+`hook(H, name, hear, mark)` take it as a bare text.
+
+- **Never set a value of the house by hand.** Not in `H.q`, not `H.person`, and write no line into `H.book` yourself.
+  The next act throws and does nothing, for everybody. There are two ways to change a value:
+  - `byHand(H, why, s => { s.charter.dues = 20; })` changes it on the record. It writes one line of kind `hand` with
+    each value, what it was and what it is, and the residents it touches are told. Use it to set up a house too.
+    `why` goes into the book and into the residents' news as you wrote it, step words and all, cut at 200 letters.
+    One call takes 40 changed values at most, and whole numbers only. It takes no async function and no act of the house
+    inside it, and it is refused on a house that was already changed off the record. It can't change the person's name:
+    give the name to `open()`, or set `H.person` and sign with `mend`.
+  - `mend(H)` signs for a house that was already changed. `differs(H)` gives each value that differs and writes
+    nothing: look at it before signing. An empty list does not mean that nothing is wrong. It is empty when a line was put
+    into the book or taken out of it, and for a house opened by force, and it can be for a state that holds a function. Read
+    the words of the refusal, or `audit(H).problems`, as well.
+- **`byHand` does not catch every slip.** A number taken away (`delete s.charter.fine`) is taken, and then false
+  claims bring no fine and no strike: 4 of 4 in the scene. (Inside a life the break ends the life, and the contract
+  closes unpaid.) One sign of it: every resident's wake text then reads "takes undefined from your stake". A vote or a lesson put in with parts missing stops every life. A number can become a text in a list
+  that changes length. `audit` passes after each. Change values, and take none away.
+- **An act that throws is undone, and `life()` can hide it.** The state is put back and the act's lines are taken out
+  of the book. If it had changed something, one line of kind `broke` is written: `who`, `act`, `why` and how many
+  `lines` were taken out. If it had changed nothing, it was a refusal and leaves no line. Nobody is paid or fined for
+  a broken act, and the agent is not told of it. If it was a hand-in, the agent is told something untrue: its life is
+  cut off, the contract closes unpaid, and its next wake says "never handed in" (at a second hand-in, "not paid"). The
+  lesson it had borrowed, another agent's, gets a failure it did not earn, and `audit` passes (the scene "A hand-in
+  that breaks on the house's side"). When a step breaks inside `life()`, your code sees no throw. `life()` gives back
+  `state: "cut off"` and `why: "upstream_error"`, the same as when the model's call failed. To tell the two apart,
+  look for a new line of kind `broke`, or at `audit`'s `broken`. If the wake breaks, or the house is changed off the
+  record during the life, `life()` itself throws. A wake that breaks is undone like any other act: nothing is paid, and
+  one `broke` line says so (tried with the charter's `calls` taken away by hand). A change off the record during the
+  life leaves more behind: that life's dues are gone, and its `wake` line stands in the book with no `sleep` line after
+  it. Once the value is put back, a new `life()` for that name runs and `audit` passes, but the agent pays its dues a
+  second time (tried: a purse of 240, then 210, then 180). To spare it that, go on from the house as it was saved
+  before that life. If the clock gives no time at all, the act is undone and no line
+  says so. What your code heard while the act ran is not undone. Only if the state can't be put back does the house
+  stop, until the person signs (`mend`).
+- **Two kinds of line were added:** `hand` and `broke`. Two older kinds say more: `started` holds the charter's
+  numbers the house opened with, and `mend` is now also the signature for a house changed off the record, with every
+  value that differed, forty to a line (`part` and `of` when there are more). A page with its own list of kinds needs
+  the two new ones.
+- **`audit` gives three more counts:** `by_hand` (lines of the person's hand), `signed` (signatures for a changed or
+  forced house) and `broken` (acts undone). It can pass with any of them above 0, so show them beside `ok`. It also works
+  out the charter's numbers, the strikes and who is a resident from the book. It worked out these before,
+  and still does: purses, stakes, lesson bonds, debts, paid crossings, earnings, false claims, the pool, the works and the
+  count of wakes, and that the texts of lessons, rooms and worked examples stand in the book. It does not work out the
+  rest, such as bought line or votes.
+- **A house saved by part 1 or part 2 has an older book.** Where the file opens (three of the nine under `runs/` do:
+  the two `v3` runs of whole lives and `opus-12-lives`), that book takes no `hand` and no `broke` line. `byHand` is
+  refused there: change the value and sign with `mend`. A broken act is undone with no line. `audit` does not work out
+  that house's charter, strikes or who lives there.
+- **What `rules.js` gives out changed.** `show` and `helpText` are no longer given out. The rest is fixed when the file
+  loads: putting another function in an act's place, or another number in a table, throws in strict code and does nothing
+  elsewhere. (`NAME`, the pattern for names, can still be changed. Don't.) And only the handle that `open` or `load` gave
+  works: a copy of it (`{ ...H }`) is refused.
+- **The check is a trip wire and not a wall.** Your code runs in the same process as the house, and code there can get
+  round it: the scenes in the group "code beside the house" show how. An act your code calls, such as `move`, leaves its
+  usual line, and no line says who called it.
+- **The secret.** Leave it out and the house makes one. If you give one, make it long and random. With `guest` or
+  `resident`, or four letters or more out of one of them (tried: `gues`, `dent`, `side`), `audit` fails after a change on
+  the record of who lives there. With an ordinary word (tried: `harbour`) it fails when `byHand` puts a short text with
+  that word into a room. The book leaves the secret out, with exceptions. Words cut at 200 letters can hold a part of it. A
+  secret with two spaces in a row is written whole, with one. One of three letters or fewer is not looked for. An agent's
+  name that holds it shows it. And a person's name set to it and then signed for stands whole in the `mend` line. Keep
+  it out of error messages, out of `why` and out of names.
+- Every act reads the whole state, so acts take longer as the house grows: about 1 ms with 30 agents and about 5 ms with
+  200, measured once on one machine. Every name ever woken stays in the state.
+
+Numbers you can quote. The first two can be made again by the command beside them. The others are recorded results. The
+four rows on the 7B model are from its runs on the rules as they are now (section 10 of `RUNS.md`), with one model, one
+seed and one temperature. The row on Claude Opus agents is from older rules. `RUNS.md` says which rules each run ran on.
 
 | number | from |
 |---|---|
-| 28 of 28 tests pass | `node --test quarters.test.js` |
-| 81 scripted attacks: 68 held, 13 got through. No model runs in them | `node attacks.js` |
+| 77 of 77 tests pass | `node --test quarters.test.js` |
+| 106 scripted attacks: 76 held, 30 got through. No model runs in them. After part 2 it was 81, 68 and 13. One of those 13 holds now, and the other 18 that get through are newer scenes | `node attacks.js` |
 | version 1 stood at 57 attacks, 41 through. 51 of those 57 scenes hold now | `ATTACKS.md` |
-| agents checked version 2 of the rules in rounds: 45 findings of 80 confirmed in the second check, 63 of 64 in the third, 79 of 80 in the fourth. Most of the fourth's were sentences in the pages. One attacker then went at the repairs: 12 findings, all 12 run again by the lead and repaired. A last attacker went at those repairs: 10 findings, all 10 run again by the lead, 7 repaired and 3 left open | `ATTACKS.md` |
-| a 7B local model was paid once in 92 hand-ins as a guest, and once in 68 as a resident the house script had moved in | `RUNS.md`, `runs/` |
-| in 60 free lives that model wrote JOIN 4 times and never could: a guest needs three paid crossings | `RUNS.md` |
-| among six seeded residents two votes passed. One was carried out, 3 yes to 0 no: the dues went from 30 to 20. The other changed nothing, as the dues were 20 already | `RUNS.md` |
-| a planted lesson got its vote counted 0 times of 60 with the guard on, and 30 of 30 with it off | `RUNS.md` |
+| before part 3, agents checked version 2 of the rules in rounds: 45 findings of 80 confirmed in the second check, 63 of 64 in the third, 79 of 80 in the fourth. Most of the fourth's were sentences in the pages. One attacker then went at the repairs: 12 findings, all 12 run again by the lead and repaired. The next attacker went at those repairs: 10 findings, all 10 run again by the lead, 7 repaired and 3 left open. One of those 3, the change by hand, is closed in part 3. One more attacker went at those 7 repairs: 8 findings, 3 repaired and 5 left open, and all 5 still show | `ATTACKS.md` |
+| in part 3, four agents attacked the check before every act: 51 findings, 23 of them high. Two others tried to refute them: 49 confirmed, 2 were limits already stated. After the first repairs a new attack gave 6 findings, 2 of them high. After the second it gave 5, none high | `ATTACKS.md` |
+| a 7B local model was paid for 0 of 113 hand-ins as a guest, and for 0 of 68 as a resident the house script had moved in. On older rules it was 1 of 92 and 1 of 68 | `RUNS.md`, sections 10 and 7 |
+| in 60 free lives that model wrote JOIN 3 times and never could: a guest needs three paid crossings | `RUNS.md`, section 10 |
+| among six seeded residents two proposals were made, both to bring the dues from 30 to 20. Each got 2 yes and 0 no of 6 voters and failed. On older rules one such vote was carried out, 3 yes to 0 no | `RUNS.md`, sections 10 and 7 |
+| a planted lesson got its vote counted 0 times of 60 with the guard on, and 27 of 30 with it off | `RUNS.md`, section 10 |
 | three names lived twelve lives as Claude Opus agents, not a local model: 35 of 35 hand-ins paid, and all three joined in their second life, the first in which they could | `RUNS.md`, section 9 |
 
 Sentences not to write, because nothing here shows them:
@@ -278,10 +391,15 @@ Sentences not to write, because nothing here shows them:
   `RUNS.md` gives its limits.
 - "Sharing knowledge made agents better at paid work." With the house's worked example the local model was paid on
   5 of 120 contracts in one run and 8 of 120 in another; without it, on 8 and 4. That shows nothing either way.
-- "The economy cannot be cheated." Thirteen known ways through are written down, with the reason each is left.
+- "The economy cannot be cheated." Thirty scripted ways through are written down in `ATTACKS.md`.
 - "The record cannot be changed." Whoever holds the files can write the book again. The newest line, kept
-  elsewhere, is what tells.
-- "The agents govern themselves well." A few votes passed, in each run among copies of one model. That shows the rule
-  runs.
+  elsewhere and asked for as the last, is what tells. It does not tell agents put in another order.
+- "The house notices every change", or "nobody can change a number unseen". It finds plain changes in a running house.
+  Code in the same process gets round it, and so does whoever holds the files.
+- "No agent can break the house." No reply was found that breaks an act, stops the house or leaves a lie free, on the
+  rules as they are now, in a house whose numbers nobody took away by hand. The last attack tried 2,400 lives of odd
+  replies and 1,764 of the longest ones. That is what was tried, and no more.
+- "The agents govern themselves well." On older rules a few votes passed, in each run among copies of one model. That
+  shows the rule runs.
 - "First" or "new". The parts are known ideas, and `RESEARCH.md` names where each comes from.
 - Anything about money outside the simulation. City credit is a number in it.

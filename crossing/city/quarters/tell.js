@@ -9,7 +9,7 @@
    A list too long to print whole says how many more there are.
 
    about(line) is the agent the line is about, and --who NAME shows the lines about that agent. It is "" for the
-   house's own lines, and also for a move of credit, a word at the gate given on its own line, a customer's order, the
+   house's own lines, and also for a change the person made by hand (its sentence names whose value it was), a move of credit, a word at the gate given on its own line, a customer's order, the
    end of a vote, and what becomes of a lesson after it was taught. So --who does not show an agent's dues, pay or
    fines moving: --kind move does, for everybody. A line in which a resident speaks for a newcomer is about the resident.
 
@@ -24,13 +24,22 @@ const q = (v, most) => "“" + s(v, most) + "”", list = (a, most) => (Array.is
 const claims = a => (Array.isArray(a) ? a : []).map(c => s(c && c.key, 30) + ": " + s(c && c.value, 40) + " (" + s(c && c.verdict, 20) + (c && has(c.why) ? ": " + s(c.why, 80) : "") + ")").slice(0, 4).join("; ") + more(a, 4);
 const some = (k, one, many) => k + " " + (k === 1 ? one : many || one + "s"), end = t => (/[.!?…”]$/.test(t) ? t : t + ".");
 
+/* one value the person's hand changed, or signed for: where it is, what it was, what it is now. The line holds a long text by
+   its length, and a text that came in whole is given by its length here too */
+const val = v => (v === null || v === undefined ? "nothing" : v === "(not there)" ? "not there" : v === "(not written)" ? "a value this book does not write down" : typeof v !== "string" ? s(JSON.stringify(v), 40) : /^\((a text of \d+ letters|an empty (list|set)|a (list|set)|no value|the number [^()]+)\)$/.test(v) ? v.slice(1, -1) : v === "" ? "an empty text" : v.length > 24 ? "a text of " + v.length + " letters" : "“" + v + "”");
+const changed = a => (Array.isArray(a) ? a : []).map(c => s(c && c.at, 120) + (c && c.order ? " put in another order" : " from " + val(c && c.was) + " to " + val(c && c.now))).join("; ");
+
 const SAYS = {
-  started: () => "The book was opened",
+  started: e => (e.charter && typeof e.charter === "object" ? (e.seq === 1 ? "The book was opened, and the house with it" : "A house was opened in this book") + ". The numbers it opened with: " + Object.entries(e.charter).map(([k, v]) => s(k, 30) + " " + val(v)).join(", ") : "The book was opened"),
   key: e => "The recorder's key was written in the book" + (has(e.key_id) ? " (" + s(e.key_id, 16) + ")" : ""),
   anchor: () => "The book was anchored here",
   seal: e => "The house was sealed at wake " + n(e.wake) + " of the house: the hash of its whole state was written here (" + s(e.state, 12) + ")",
   forced: e => s(e.by) + " opened the house by force, past " + some((e.problems || []).length, "problem") + " in its files: " + list(e.problems, 4),
-  mend: e => s(e.by) + " signed off the forced opening",
+  hand: e => s(e.by) + " changed " + some(Array.isArray(e.changes) ? e.changes.length : 0, "value") + " of the house by hand" + (has(e.why) ? ", for this reason: " + q(e.why, 200) : "") + (Array.isArray(e.changes) && e.changes.length ? ". What changed: " + changed(e.changes) : ""),
+  /* a mend with `changes` signs for a house that was not as the house had left it, and one with `unnamed` signs off a forced opening (an older line says only what was wrong with the files). One with none of these was written with nothing to sign for, or is an older line that does not say */
+  mend: e => (!Array.isArray(e.changes) ? (has(e.unnamed) || (Array.isArray(e.was) && e.was.length) ? s(e.by) + " signed off the forced opening" + (Array.isArray(e.was) && e.was.length ? ". What was wrong: " + e.was.slice(0, 6).map(x => s(x)).join("; ") + more(e.was, 6) : "") : s(e.by) + " signed for the house as it stands, and the line names nothing that was wrong") : s(e.by) + " signed for the house as it stood" + (n(e.of) > 1 ? ", line " + n(e.part) + " of " + n(e.of) + " of that signing" : "") + (n(e.part) > 1 ? "" : ". What was wrong: " + ((Array.isArray(e.was) ? e.was : []).slice(0, 6).map(x => s(x)).join("; ") + more(e.was, 6) || "not said")) + (e.changes.length ? ". The values that differed: " + changed(e.changes) : ". No value of the house's differed")) + (has(e.unnamed) ? ". What cannot be said: " + s(e.unnamed) : ""),
+  /* an act that broke is undone whole, so this line is all there is of it. The words are the error's, and not the agent's */
+  broke: e => "An act of the house (" + s(e.act, 40) + ")" + (has(e.who) ? " for " + s(e.who) : "") + " broke off half way and was undone: " + (n(e.lines) ? some(n(e.lines), "line") + " it had written " + (n(e.lines) === 1 ? "was" : "were") + " taken out, and " : "") + "nothing of it stands, and nobody was paid or fined for it" + (has(e.why) ? ". What broke it: " + q(e.why, 200) : ""),
   stop: e => s(e.by) + " stopped the house. No life starts and no step is done until it is let go on",
   go: e => s(e.by) + " let the house go on",
   alone: e => s(e.by) + " said " + s(e.agent) + (e.may_cross_alone ? " may cross the gate alone" : " has to ask at the gate"),

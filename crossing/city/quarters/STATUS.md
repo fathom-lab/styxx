@@ -2,6 +2,66 @@
 
 Newest first. Times are UTC, read from the clock.
 
+## 2026-12-28T11:21Z: part 3: the house checks its seal before every act
+
+The hard things first:
+- **30 of 106 scripted attacks get through.** `ATTACKS.md` has them all. 12 are from part 2, and most of those need only
+  agents: a paid story with invented events, helpers that prove a worthless lesson, a majority that prices out the rest.
+  The other 18 are newer: code in the same process, files changed on disk, the person's own hand or words, a badly chosen
+  secret, a clock that gives no time, and many names, which make every act slower for good. One of part 2's 13 holds now:
+  "Change by hand, then one honest life".
+- **The house is not safe, and the check is a trip wire.** Code that runs beside the house gets round it.
+- **`byHand` takes some harmful slips.** With the charter's fine taken away, false claims bring no fine and no strike,
+  and `audit` passes.
+- **An act that breaks after the gate judged a false claim leaves no fine**, and the agent is not told that it broke. If its
+  hand-in broke, its next wake says it never handed in, and the lesson it borrowed gets a failure it did not earn. No reply
+  was found that breaks an act on these rules, in a house whose numbers nobody took away. That says what was tried.
+
+What changed in the rules:
+- Every act first looks whether the state differs from how the house left it, or a line was added to the book or taken off
+  it. If so it refuses. An older line changed where it stands is found by `audit` only. `differs(H)` names values, and
+  its list can be empty though the house refuses.
+- `byHand(H, why, change)` changes a value on the record, in a line of kind `hand`. `mend(H)` signs for a house that was
+  changed off the record. `by_hand.js differs` says what is wrong with files that do not open.
+- An act happens whole or not at all. One that breaks is undone and leaves a line of kind `broke`, and the house goes on.
+- `audit` also works out the charter's numbers, the strikes and who lives here, and counts `by_hand`, `signed`, `broken`.
+- `by_hand.js` now saves a new house at its first wake. Before, the first life in a new house was played on another house
+  at every reply, and a right file was not paid.
+
+Tested, by the lead and by Claude agents it started:
+- 77 of 77 tests pass with node v24.13.0. 106 scenes: 76 held, 30 got through.
+- Four agents attacked the check: 51 findings, 23 high. Two more tried to refute them: 49 confirmed, 2 were stated limits.
+- Two repair rounds. After each, findings were run again (51, then 30) and a fresh agent attacked: 6 findings (2 high),
+  then 5 (none high). Of the 30, 2 had changed shape and 2 still showed. What the last 5 found is not repaired in the rules.
+  It is written down, with scenes, and with tests for all but one of the parts no test had held.
+- A 7B local model on these rules: 120 lives and 90 trials of a planted lesson. No act broke, the check refused none, and
+  `audit` passed (`RUNS.md`, section 10).
+- This folder laid over your commit e1660c6e: its 77 tests pass, the 106 scenes give the same result, your 65 tests pass.
+- Three more agents read the pages last. One of them knew nothing else and did what the pages say. Their 24 findings
+  (some the same fault found twice) were answered in the pages, and one in `by_hand.js`. A short host that runs as it
+  stands is in `FOR_CLOUD.md` section 8. One more agent then checked those answers and found 8 faults in them. The
+  lead put the 8 right and ran each. Nobody read that last step.
+
+**The lead's wrong turn.** In the first repair round the lead let a broken act stop the house for everyone. One guest
+could then stop it with one line of a reply, and a resident could lie free the same way. The second round took that back.
+
+Not tested:
+- Nobody attacked the last pass (scenes and tests only; `rules.js` did not change in it).
+- Another machine, another version of Node, a house that runs for days, a person who makes real slips with `byHand`.
+- No model has met a refusal by the check, an undone act, or news of a change by hand.
+- `run_local.js` after the house has stopped. `RUNS.md` says which rules each run ran on.
+
+What you have to do differently (`FOR_CLOUD.md` section 8, "What part 3 changed for whoever runs the house"): never
+set a value of the house by hand except through `byHand` or `mend`, expect any act to throw and be undone (inside
+`life()` a broken step shows only as `cut off`, like a failed call), and add `hand` and `broke` to any list of kinds
+you keep. Section 2 says what the city's `live()` does when the house refuses.
+
+To run it: `node --test crossing/city/quarters/quarters.test.js`, `node crossing/city/quarters/attacks.js`,
+`node crossing/city/quarters/index_check.js`.
+
+Where it is: branch `darkcity-quarters`, no pull request. Your branch `claude/project-thread-a1dwm9` at e1660c6e holds
+part 1 of this folder (commit 96afd154, 14 tests) and nothing of parts 2 and 3. Take the whole folder from this branch.
+
 ## 2026-12-28T05:44Z: part 2 is pushed (version 2 of the rules, the attacks, the runs, an index, the record in plain words)
 
 Branch `darkcity-quarters`, still off `claude/project-thread-a1dwm9` at 6ed1364b. Everything is under
