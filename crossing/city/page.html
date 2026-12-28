@@ -25,12 +25,18 @@ h1{font-weight:500;font-size:20px;line-height:1.2;letter-spacing:-.01em;margin:0
 #foot{position:absolute;left:var(--side);right:var(--side);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;pointer-events:none}
 #foot>*{pointer-events:auto}#say{pointer-events:none!important}
 #who{margin:0 0 4px;font-weight:300;font-size:clamp(28px,7.6vw,44px);line-height:1.08;letter-spacing:-.022em;text-wrap:balance}#by{margin:0 0 6px;font:400 14px/1.4 var(--mono);color:var(--c)}
-#what{margin:0;font-size:17px;line-height:1.42;max-width:44ch;color:#e6dfdc;text-wrap:pretty}.waking #what{height:7.1em;overflow:hidden}
+#what{margin:0;font-size:17px;line-height:1.42;max-width:44ch;color:#e6dfdc;text-wrap:pretty}
 #meter{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:14px;color:var(--dim)}#meter i{flex:0 1 150px;height:3px;background:linear-gradient(var(--c),var(--c)) 0/var(--left,100%) 100% no-repeat,#ffffff24}
-#time{display:flex;align-items:center;gap:10px;margin:12px 0 6px}#time button{width:44px;flex:none;padding:0;display:grid;place-items:center;margin-left:-13px}#time svg{width:17px;height:17px;fill:currentColor}
+#time{display:flex;align-items:center;gap:10px;margin:4px 0 4px}#time #fast{font-size:15px;color:var(--dim);padding:0 0 0 6px}#fast[aria-pressed=true]{color:var(--cool)!important}#time #play{width:44px;flex:none;padding:0;display:grid;place-items:center;margin-left:-13px}#time svg{width:17px;height:17px;fill:currentColor}
 #roll{flex:1;-webkit-appearance:none;appearance:none;height:44px;margin:0;background:linear-gradient(90deg,var(--ink) var(--at,100%),#ffffff33 var(--at,100%)) 0 50%/100% 2px no-repeat;cursor:pointer}
 #roll::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);border:0}#roll::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ink);border:0}
-#deck{display:flex;gap:8px;flex-wrap:wrap}#deck button{height:48px;border-radius:24px;padding:0 17px;background:#120d18cc;border:1px solid var(--line)}#deck #wake{background:var(--ink);color:#0a070d;border-color:var(--ink)}#deck #wake.stop{background:#120d18cc;color:var(--ink);border-color:var(--hot)}button:disabled{opacity:.5;cursor:default}
+#term{background:#07050be6;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+#bar{display:flex;align-items:center;gap:9px;padding:0 4px 0 13px;border-bottom:1px solid #2a2232;font-size:15px}#bar i{flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--dim)}#bar.on i{border:0;background:var(--c);box-shadow:0 0 10px var(--c)}#state{flex:1;margin:0;line-height:1.25}#bar button{padding:0 10px;font-size:15px;color:var(--cool)}
+#log{height:clamp(128px,29vh,300px);overflow-y:auto;overscroll-behavior:contain;padding:9px 13px 11px;font:400 14px/1.45 var(--mono);color:#cbc2d0;user-select:text;-webkit-user-select:text}
+.ln{display:block;width:100%;min-height:0;margin:0 0 5px;padding:0;font:inherit;color:inherit;text-align:left;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}.ln b{font-weight:500;color:var(--c)}.ln.said,.ln.sleep,.ln.ask{color:var(--ink)}.ln.pay{color:#9fe8c9}.ln.day{display:flex;align-items:center;gap:10px;color:var(--dim);margin:8px 0}.ln.day::before,.ln.day::after{content:"";height:1px;background:var(--line);flex:0 0 18px}.ln.day::after{flex:1}button.ln:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#ffffff55}
+.cur{display:inline-block;width:.58em;height:1.05em;vertical-align:-.18em;background:var(--cool);animation:cur 1.1s steps(2,jump-none) infinite}@keyframes cur{from{opacity:1}to{opacity:0}}@media(prefers-reduced-motion:reduce){.cur{animation:none}}
+#term.big{position:fixed;inset:0;z-index:6;border:0;border-radius:0;background:#07050b;padding:env(safe-area-inset-top,0px) max(0px,calc(50vw - 380px)) env(safe-area-inset-bottom,0px)}#term.big #log{flex:1;height:auto;font-size:15px}#term.big #bar{padding:6px 8px 6px 13px}
+#deck{display:flex;gap:8px;flex-wrap:wrap}#deck button{height:48px;border-radius:24px;padding:0 15px;background:#120d18cc;border:1px solid var(--line)}#deck #wake{background:var(--ink);color:#0a070d;border-color:var(--ink)}#deck #wake.stop{background:#120d18cc;color:var(--ink);border-color:var(--hot)}button:disabled{opacity:.5;cursor:default}
 .sheet{position:absolute;left:var(--side);right:var(--side);bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:520px;z-index:5;background:#120c18f7;border:1px solid var(--line);border-radius:16px;padding:18px}.sheet h2,.reply{border-left:2px solid var(--c);padding:0 0 0 14px;margin:14px 0}.reply h4{margin:0 0 4px;font:500 15px/1.3 var(--sans);color:var(--c)}.reply p{white-space:pre-line}.talk{margin:0 0 14px;max-width:62ch}.talk b{display:block;font:500 15px/1.4 var(--sans);color:var(--c)}.talk span{line-height:1.5}#safe{padding-left:20px;max-width:62ch}#safe li{margin:0 0 8px;line-height:1.45}
 #book h2{margin:0 0 8px;font-weight:500;font-size:20px;line-height:1.25}.sheet p{margin:0 0 14px}.sheet .row{display:flex;gap:8px}.sheet .row button{height:48px;border-radius:24px;padding:0 20px;border:1px solid var(--line)}#yes{background:var(--ink);color:#0a070d}
 #book{position:absolute;inset:0;z-index:6;background:#070509;overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) var(--side) 60px;user-select:text;-webkit-user-select:text}#book>div{max-width:640px;margin:0 auto}#shut{position:sticky;top:0;float:right;background:#120d18;border:1px solid var(--line);border-radius:22px;padding:0 18px}
@@ -39,7 +45,7 @@ textarea{width:100%;font:400 17px/1.4 var(--sans);color:var(--ink);background:#1
 details{border-top:1px solid #221a2a}summary{padding:14px 0;cursor:pointer;font-weight:500}pre{margin:0 0 20px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 14px/1.5 var(--mono);color:#cfc7d3}
 #flat{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
 @media(min-width:820px){#foot{max-width:560px}.sheet{right:auto;width:520px}}
-@media(max-height:480px) and (min-width:600px){#foot{max-width:44vw}#who{font-size:24px}#what{font-size:15px;max-height:4.2em}#deck{flex-direction:row;flex-wrap:wrap}#deck button{flex:1 1 auto;width:auto;min-height:44px;height:44px}#veil{inset:0;height:auto;background:linear-gradient(90deg,#050307d9,#05030700 60%)}}
+@media(max-height:480px) and (min-width:600px){#foot{max-width:44vw}#who{font-size:24px}#what{font-size:15px;max-height:4.2em}#log{height:max(96px,calc(100vh - 250px))}#deck button{flex:1 1 auto;width:auto;min-height:44px;height:44px}#veil{inset:0;height:auto;background:linear-gradient(90deg,#050307d9,#05030700 60%)}}
 @media(max-height:560px){#what{-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}}
 </style>
 </head>
@@ -51,9 +57,10 @@ details{border-top:1px solid #221a2a}summary{padding:14px 0;cursor:pointer;font-
   <div id="head"><h1>DarkCity</h1><p id="sums"></p></div>
   <div id="foot">
     <div id="say" aria-live="polite"><p id="who"></p><p id="by"></p><p id="what"></p></div>
+    <section id="term" aria-label="What is happening"><div id="bar"><i></i><p id="state" role="status"></p><button id="more" aria-expanded="false">Full log</button></div><div id="log" tabindex="0"></div></section>
     <div id="meter" hidden><span id="turn"></span><i></i><span id="left"></span></div>
-    <div id="time"><button id="play" aria-label="Watch it being built again"><svg viewBox="0 0 20 20"><path id="icon" d="M5 3v14l12-7z"/></svg></button><input id="roll" type="range" min="0" max="1" step="0.01" aria-label="How far the city had come"></div>
-    <div id="deck"><button id="wake" hidden></button><button id="all" aria-pressed="false">Whole city</button><button id="list">Inside</button></div>
+    <div id="time"><button id="play" aria-label="Watch it being built again"><svg viewBox="0 0 20 20"><path id="icon" d="M5 3v14l12-7z"/></svg></button><input id="roll" type="range" min="0" max="1" step="0.01" aria-label="How far the city had come"><button id="fast" aria-pressed="false">Faster</button></div>
+    <div id="deck"><button id="wake" hidden></button><button id="all">Look around</button><button id="list">Inside</button></div>
   </div>
   <div class="sheet" id="ask" role="dialog" aria-labelledby="askhead" hidden><h2 id="askhead"></h2><p id="asktext"></p><div class="row"><button id="yes"></button><button id="no">Not now</button></div></div>
   <div id="book" role="dialog" aria-label="Inside" hidden><div><button id="shut">Close</button>

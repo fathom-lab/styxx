@@ -59,6 +59,16 @@ test("a person's question gets two answers apart, and a third who weighs them", 
 test("a mistake in somebody's own pages is pointed out, and the pages stay as they are", () => {
   const S = house(3), me = S.residents[1]; S.day = 5; me.kept = 3; me.pages = "drum = the door. zutin means the star."; S.answers.push({ life: 4, i: 1, heard: "tem drum hil shu", said: { what: "the door" }, right: [] }, { life: 4, i: 2, heard: "lir zutin hil shu", said: { what: "the star" }, right: ["what"] }); assert.deepEqual(h.stale(S, me), ["“drum” as the door broke on day 4"]); assert.match(h.wakeText(S, me, { turns: 4, stuff: 60 }), /Since you wrote that[^\n]*drum/); assert.match(me.pages, /drum = the door/);
 });
+test("the terminal's lines come from the record, in order, and miss nothing", () => {
+  const S = h.unpack(JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "../city/city.json"), "utf8"))), L = h.lines(S);
+  for (let i = 1; i < L.length; i++) assert.ok(L[i].f >= L[i - 1].f, "line " + i + " is out of order");
+  assert.deepEqual(L.filter(x => Number.isInteger(x.f)).map(x => x.f), S.events.map((_, i) => i)); assert.equal(L.filter(x => x.k === "day").length, S.day);
+  assert.ok(L.every(x => typeof x.t === "string" && x.t && !/undefined|null|NaN|to somebody\b/.test(x.t.replace(/“[^”]*”/g, "")))); for (const l of S.lives.filter(l => l.by)) assert.ok(L.some(x => x.by === l.by && x.day === l.day && x.k === "said"), l.name + " says nothing on day " + l.day);
+});
+test("a day lived now writes its own lines: words, votes and gifts, in the order they came", async () => {
+  const S = house(2); S.ideas.push({ id: 1, what: "room", by: 1, day: 1, yes: [1], no: [], state: "open" }); const say = ["Hello all.\nVOTE: 1 no\nGIVE: 2 to the fund", "Second.\nKEEP:\nmine\nEND", "Third.", "WORDS: good night"]; let n = 0; await h.live(S, async () => say[n++], () => {}, S.residents[0]);
+  const T2 = h.lines(S).filter(x => x.day === S.day).map(x => x.t); const at = t => T2.findIndex(x => x.startsWith(t)); assert.ok(at("wakes") < at("“Hello all.”") && at("“Hello all.”") < at("votes no on more room") && at("votes no") < at("gives 2 credits to the fund") && at("gives") < at("“Second.”") && at("“Second.”") < at("writes in its own pages") && at("“Third.”") < at("sleeps. “good night”"), T2.join(" / "));
+});
 test("the ground grows by a vote, with wells further out, and all of it stays in the picture", () => {
   const S = house(3); S.fund = 500; for (let i = 0; i < 4; i++) { turn(S, 0, "PROPOSE: WIDER"); turn(S, 1, "VOTE: " + S.ideas.length + " yes"); } assert.equal(r.reach(S), r.EDGE); assert.ok(r.wells(S).length > 14); assert.ok(turn(S, 0, "BUILD: far out AT 20, 0\nring 9 3\nEND")[0].ok); const B = plan.BOX; for (const q of plan.draw(S, D, [], null)) ["x", "y", "z"].forEach((k, i) => assert.ok(q[k] >= B.min[i] && q[k] <= B.min[i] + B.size[i]));
 });
