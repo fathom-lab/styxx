@@ -66,7 +66,8 @@ Verbs heard right on all lists, after a round among some of the six, every choic
 |---|---|---|---|---|
 | 0.791 | 0.903 | 0.957 | 0.971 | 0.984 |
 
-**Two are not enough.** Between two there is no telling who has misunderstood, and a round does a little harm. It takes a third.
+**Two are not enough.** Between two there is no telling who has misunderstood, and a round does not help. It takes a third. The first two of these
+figures hang on rounding (see section 3): for two they lie between 0.791 and 0.805 on six kinds of processor arithmetic, and for three between 0.902 and 0.905.
 
 ## 3. checks after the run (`checks_after_room.py`, not gated)
 
@@ -107,6 +108,9 @@ Verbs heard right on all lists, after a round among some of the six, every choic
 | bloom-560m, gpt2-medium, deal 2 | joined | matched | 24 of 24 | 20 of 20 |
 | bloom-560m, gpt2-medium, deal 2 | carried | joined | 24 of 24 | 20 of 20 |
 | bloom-560m, gpt2-medium, deal 2 | matched | pushed | 24 of 24 | 20 of 20 |
+- **Does it hang on the machine?** Where the ties speak for two readings as often, rounding decides. The run was made again with six kinds of processor
+  arithmetic (`OPENBLAS_CORETYPE`: Prescott, Nehalem, Sandybridge, Haswell, Zen, SkylakeX). All 1,200 tables of the room of six come out the same
+  each time, and so does every gated figure. Only the small rooms of section 2 move.
 
 ## 4. the author's prior, scored
 
@@ -123,7 +127,9 @@ Verbs heard right on all lists, after a round among some of the six, every choic
 
 - It shows that models which say back to each other what they heard can find out, with no label and by listening alone, which verbs of the
   others they had misunderstood, and take them right from then on: with small models and simple sentences.
-- **What everybody has wrong in the same way is not found.** The room agrees on it. A test on made-up models shows this.
+- **What is misunderstood the same way on both sides is not found**: if everybody takes one member's "passed" for "reached", and that one takes
+  theirs so too, every answer fits. If everybody has it wrong and that one has them right, the answers speak for both as often, and chance
+  decides. Tests on made-up models show both.
 - The listener knows which sentence an answer belongs to, and that an answer is meant to have the same verb. That is agreed beforehand. So is
   that everybody has the same 16 verbs, and each model knows its own apart.
 - The answers are picked by the program from sentences that each model has read. No model makes up what to say, and the hearings come from
@@ -138,4 +144,8 @@ Verbs heard right on all lists, after a round among some of the six, every choic
 
 ## 6. deviations
 
-- None. The run went from beginning to end once.
+- None from the plan. The run went from beginning to end once.
+- **One known limit in the sealed plan was too simple.** It says that what everybody has wrong in the same way is not found. That holds if it is so on
+  both sides; otherwise it is left to chance, as section 5 says. A test that took the plan at its word passed on the machine the study
+  was written on and failed on another. The test and this write-up were put right after the run. The plan, the method, the
+  receipt and the bars are as they were.

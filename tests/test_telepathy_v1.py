@@ -3168,15 +3168,28 @@ def test_room_mends_what_each_had_misunderstood_and_dealt_answers_do_not():
     assert _after(own, names, heard) == 1.0
 
 
-def test_room_does_not_find_what_everybody_has_wrong_in_the_same_way():
-    own, names, heard = _room(wrong=0)
+def _swapped(own, names, heard, who):
+    """What `who(a, b)` says is heard with two verbs taken for one another; what every one but the first makes of the first."""
+    import telepathy_room as tm
     to = np.arange(16)
     to[[3, 4]] = [4, 3]
-    heard = {(a, b): (to[h] if a == "a" else h) for (a, b), h in heard.items()}
-    import telepathy_room as tm
+    heard = {(a, b): (to[h] if who(a, b) else h) for (a, b), h in heard.items()}
     said, back = tm.round_of(heard, own, names, 16, np.random.default_rng(0))
-    got = tm.work_out("b", heard, own, names, said, back, 16)
-    assert (got["a"] == np.arange(16)).all()                # b keeps what it had wrong: all the others have it wrong too
+    return [tm.work_out(m, heard, own, names, said, back, 16) for m in names[1:]]
+
+
+def test_room_does_not_find_what_is_misunderstood_the_same_way_on_both_sides():
+    own, names, heard = _room(wrong=0)
+    for got in _swapped(own, names, heard, lambda a, b: "a" in (a, b)):     # everybody has a wrong, and a everybody
+        assert (got["a"] == np.arange(16)).all()                            # every answer fits, so all of them keep it
+
+
+def test_room_what_all_have_wrong_of_one_who_has_them_right_is_left_to_chance():
+    own, names, heard = _room(wrong=0)
+    for got in _swapped(own, names, heard, lambda a, b: a == "a"):
+        # what a says speaks for the one, what a answers for the other, as often: which of the two wins hangs on rounding
+        assert sorted(got["a"][[3, 4]]) == [3, 4] and all(got["a"][v] == v for v in range(16) if v not in (3, 4))
+        assert all((got[m] == np.arange(16)).all() for m in got if m != "a")
 
 
 def test_room_a_listener_uses_only_what_it_heard():
@@ -3197,7 +3210,7 @@ def test_room_write_up_says_what_was_mended_how_many_it_takes_and_what_is_not_fo
     for x in (*r["verbs"]["claimed"].values(), *r["verbs"]["all"].values(), *r["whole"].values(), *c["by_votes"].values(),
               *(x["after"] for x in r["by_size_of_the_room"].values())):
         assert f"{x:.3f}" in text, x
-    assert r["by_size_of_the_room"]["2"]["after"] < r["by_size_of_the_room"]["2"]["before"] and "**Two are not enough.**" in text
+    assert r["by_size_of_the_room"]["2"]["after"] <= r["by_size_of_the_room"]["2"]["before"] and "**Two are not enough.**" in text
     assert all("| " + " | ".join(x) + " |" in text for x in c["misunderstood"]) and len(c["misunderstood"]) == 28
     assert c["heard_as_the_same_wrong_verb"]["every_time"] == 26 and k["tables_not_one_to_one"] == 0
-    assert "What everybody has wrong in the same way is not found" in text and "Outside reruns: 0" in text
+    assert "What is misunderstood the same way on both sides is not found" in text and "was too simple" in text and "Outside reruns: 0" in text
