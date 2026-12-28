@@ -23,6 +23,8 @@ function at(b, l, u, open, t) {
 }
 /* the notes: one thread, knotted, in the middle of it all */
 function knot(b, u, t) { const k = 0.075 + 0.075 * b.notes, a = u * 6.28319, q = 2 + 0.9 * Math.cos(3 * a), g = a * 2 + 0.25 * t; return [k * 0.42 * q * Math.cos(g), k * 0.5 * Math.sin(3 * a), k * 0.42 * q * Math.sin(g)]; }
+/* one of its coins, on a slow ring over its head */
+function coin(i, n, u, t) { const a = i / Math.max(6, n) * 6.28319 + t * 0.15, r = 0.2 + 0.4 * Math.min(1, n / 28), b = u * 6.28319, q = 0.036; return [Math.cos(a) * r + Math.cos(b) * q * -Math.sin(a), 0.8 + Math.sin(b) * q + 0.12 * Math.sin(a), Math.sin(a) * r + Math.cos(b) * q * Math.cos(a)]; }
 /* the furthest point of a day, for its name to hang by */
 const tip = (b, day, open, t) => { const l = b.loops.filter(x => x.day === day).sort((x, y) => y.size - x.size)[0]; return l ? at(b, l, 0.5, open, t).map(v => v * 1.08) : [0, 0, 0]; };
-module.exports = { body, at, knot, tip };
+module.exports = { coin, body, at, knot, tip };
