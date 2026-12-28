@@ -37,6 +37,9 @@ function lines(S) {
     else if (e.k === "mend") put(f, l, "mends " + road(e.id), S.roads[e.id] && place(S.roads[e.id].b));
     else if (e.k === "wear") put(f, null, cap(road(e.id)) + " wears out", S.roads[e.id] && place(S.roads[e.id].b));
     else if (e.k === "learned") put(f, l, "writes in the library they share, on " + quote(e.title));
+    else if (e.k === "unshelved") put(f, l, "takes its page " + quote(e.title) + " out of the library");
+    else if (e.k === "rest") put(f, l, "goes to rest, " + (e.n ? "for " + n1(e.n, "day") : "until somebody writes to it"), roof(e.life), "sleep");
+    else if (e.k === "called back") put(f, l, "is called back from its rest by a letter from " + res(e.by), roof(e.life));
     else if (e.k === "give") put(f, l, "gives " + n1(e.n, "credit") + (e.to === undefined ? " away" : " to " + (e.to === "fund" ? "the fund" : res(e.to))));
     else if (e.k === "letter") put(f, l, e.whole ? "reads the last line of the long letter. It pays " + e.pay + ", all to the fund" : "writes a letter to " + res(e.to), null, e.whole ? "pay" : "");
     else if (e.k === "line") put(f, l, "reads one line of the long letter");
