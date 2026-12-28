@@ -1,11 +1,11 @@
 "use strict";
 /* plan.js: turns the city's record into points of light. Nothing is added for looks: every point is on a line some agent
    wrote, on a road it made, on a well, or on the tower the recorded agents left. A place that gets no light is drawn faint. */
-const { line, FOREVER, hash, mix, HUE, tower, BASE } = require("../life/deep/world"), R = require("./rules");
+const { line, FOREVER, hash, mix, HUE, tower, BASE } = require("../life/deep/world"), R = require("./rules"), B = require("./body");
 /* one step in the space of the picture. It gets smaller as the edge moves out, so the whole city always fits */
 let U = 0.13; const fit = S => { U = 1.95 / (R.reach(S) + 3); };
 const BOX = { min: [-2.05, -0.24, -2.05], size: [4.1, 1.9, 4.1] }, SHADE = [0.3, 0.26, 0.5], WELL = [0.2, 0.42, 1], EDGE = [0.4, 0.33, 0.7];
-const PAL = [[0.16, 0.9, 0.5], [1, 0.46, 0.06], [0.24, 0.5, 1], [1, 0.3, 0.42], [1, 0.8, 0.36], [0.7, 0.5, 1], [0.2, 0.85, 0.85], [1, 0.2, 0.05]], HOMES = [[1, 0.55, 0.12], [0.16, 0.8, 0.95], [0.95, 0.28, 0.62], [0.55, 0.95, 0.3], [0.62, 0.45, 1], [1, 0.82, 0.3], [0.3, 0.95, 0.7], [1, 0.36, 0.2]], hue0 = n => (n ? PAL[(n - 1) % PAL.length] : HUE[2]);
+const PAL = [[0.16, 0.9, 0.5], [1, 0.46, 0.06], [0.24, 0.5, 1], [1, 0.3, 0.42], [1, 0.8, 0.36], [0.7, 0.5, 1], [0.2, 0.85, 0.85], [1, 0.2, 0.05]], HOMES = [[1, 0.55, 0.12], [0.16, 0.8, 0.95], [0.95, 0.28, 0.62], [0.55, 0.95, 0.3], [0.62, 0.45, 1], [1, 0.82, 0.3], [0.3, 0.95, 0.7], [1, 0.36, 0.2], [0.8, 0.88, 1]], hue0 = n => (n ? PAL[(n - 1) % PAL.length] : HUE[2]);
 const spot = (p, u) => [p.x * U, (u || 0) * U, -p.z * U], put = (p, q) => [(p.x + q[0]) * U, q[1] * U, -(p.z + q[2]) * U];
 const top = p => (p.first ? 11.08 : p.parts.reduce((a, q) => Math.max(a, ...R.drawn(q).map(l => Math.max(...l.map(v => v[1])))), 0.5));
 /* points along a line an agent wrote, close enough together that the light follows it exactly */
@@ -18,7 +18,9 @@ let kept = null, keptU = 0;
 function first(DATA) { if (kept && keptU === U) return kept; keptU = U; const T = tower(DATA), k = 1.44 * U / 0.13 / (T.F1 + 0.2 - BASE); return (kept = T.out.filter((q, i) => i % 3 === 0 && q.dies === FOREVER).map(q => ({ ...q, x: q.x * k, y: (q.y - BASE) * k + 0.01, z: q.z * k, born: -9, w: q.w * 0.8 }))); }
 /* the whole city, and `now` for the one that is being written at this moment: [{ x, z, parts, by }]. `seen` is the place
    being looked at: it gets most of the light on the screen, and the rest steps back */
-function draw(S, DATA, now, seen, more) {
+/* where a resident floats: over its own roof, or by the first tower until it has one */
+const SIZE = 0.23, over = (S, r) => { const p = r.home !== null && S.places[r.home], q = p && p.gone === undefined ? p : S.places[0], c = spot(q); return q.first ? [0.5 * Math.cos(r.id * 2.4), 0.5, 0.5 * Math.sin(r.id * 2.4)] : [c[0], Math.min(1.3, top(q) * U + 0.17), c[2]]; };
+function draw(S, DATA, now, seen, more, day) {
   fit(S); apart = Math.max(1, [...S.places, ...(S.works || [])].reduce((a, p) => a + p.parts.reduce((b, q) => b + q.cost, 0) * Math.min(3, p.lit.length), 0) * U / 0.0115 / LOTS); const going = [], hue = n => (n >= 100 ? HOMES[(n - 100) % HOMES.length] : hue0(n));
   const much = p => (!seen ? 1 : p === seen ? 1.9 : 0.15), F = first(DATA), m0 = 0.55 * much(S.places[0]), out = F.map(q => ({ ...q, w: q.w * m0 })), N = S.events.length, W = R.wells(S), L = R.light(S);
   for (let i = 0; i < 260; i++) { const a = i / 260 * 2 * Math.PI; if (i % 4 < 2) out.push({ x: Math.cos(a) * R.reach(S) * U * 1.17, y: 0.004, z: Math.sin(a) * R.reach(S) * U * 1.17, born: -9, dies: FOREVER, w: 0.16, c: EDGE, s: i / 260 * 9.3 }); }
@@ -47,10 +49,13 @@ function draw(S, DATA, now, seen, more) {
   (now || []).forEach((g, i) => g.parts.forEach((q, k) => R.drawn(q).forEach(l => trace(out, g, l, { born: N - 0.6, takes: 0.4, dies: FOREVER, w: 1.2, c: mix(hue(g.by), [1, 1, 1], 0.3), gap: 0.0115, s0: k * 0.1 }))));
   /* the ways a slime mould is trying, while somebody travels (travel.js) */
   for (const q of more || []) out.push(q);
+  /* the residents themselves (body.js) */
+  (S.residents || []).forEach(r => { const b = B.body(S, r), c = hue(100 + r.id), pale = mix(c, [1, 1, 1], 0.6), p = over(S, r), mine = seen && seen.home === r.id, w = mine ? 0.85 : seen ? 0.3 : 0.5, add = (o, u, k, col, n) => going.push({ x: p[0], y: p[1], z: p[2], born: -9, dies: FOREVER, w: w * k, c: col, s: u * 0.6, at: { ...o, b, u, p, m: { k: "body" } } }); if (r.home !== null && S.places[r.home] && !S.places[r.home].first) line(out, spot(S.places[r.home], top(S.places[r.home])), [p[0], p[1] - 0.02, p[2]], { seed: b.seed, born: -9, w: w * 0.5, c, wob: 0.01, gap: 0.012 });
+    const n = mine ? 150 : 54, last = Math.max(0, ...b.loops.map(l => l.day)); b.loops.forEach(l => { const on = day === undefined || !mine ? (l.day === last ? 1.15 : 0.72) : l.day === day ? 1.7 : 0.3; for (let i = 0; i < n; i++) add({ l }, (i + 0.5) / n, on, l.called ? pale : mix(c, [1, 1, 1], l.day === day && mine ? 0.35 : 0.06), n); }); const k = 60 + Math.round(b.notes * 80); for (let i = 0; i < k; i++) add({}, i / k, 1.1, [1, 0.9, 0.72], k); });
   /* what moves comes last, from the start of a row, so that only its places have to be sent again */
   while (out.length % 256) out.push({ x: 0, y: 0, z: 0, born: FOREVER, dies: FOREVER, w: 0, c: SHADE, s: 0 }); out.going = going.length ? out.length : 0; for (const q of going) out.push(q); return out;
 }
 /* where the moving points are at time t, in seconds */
-function moved(out, t) { const n = out.length - out.going, A = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const q = out[out.going + i], { p, m, h } = q.at, k = t / m.s * 2 * Math.PI, cx = p.x * U, cz = -p.z * U; let x = q.x, y = q.y, z = q.z; if (m.k === "turn") { const c = Math.cos(k), s = Math.sin(k), a = x - cx, b = z - cz; x = cx + a * c - b * s; z = cz + a * s + b * c; } else if (m.k === "breathe") { const e = 1 + 0.022 * Math.sin(k); x = cx + (x - cx) * e; z = cz + (z - cz) * e; y *= 1 + 0.03 * Math.sin(k); } else if (m.k === "rise") y += 0.35 * U * (1 + Math.sin(k)); else { const e = m.k === "swing" ? Math.max(0, h * U - y) : y, s = Math.sin(k) * (m.k === "swing" ? 0.42 : 0.16); x += e * s; if (m.k === "swing") y += e * s * s * 0.45; } A[i * 3] = Math.max(BOX.min[0], Math.min(-BOX.min[0], x)); A[i * 3 + 1] = Math.min(y, BOX.min[1] + BOX.size[1]); A[i * 3 + 2] = Math.max(BOX.min[2], Math.min(-BOX.min[2], z)); } return A; }
+function moved(out, t, open) { const n = out.length - out.going, A = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const q = out[out.going + i], { p, m, h } = q.at; if (m.k === "body") { const o = open ? open[q.at.b.id] || 0 : 0, v = q.at.l ? B.at(q.at.b, q.at.l, q.at.u, o, t) : B.knot(q.at.b, q.at.u, t); A[i * 3] = p[0] + v[0] * SIZE; A[i * 3 + 1] = Math.max(0.01, Math.min(1.64, p[1] + v[1] * SIZE)); A[i * 3 + 2] = p[2] + v[2] * SIZE; continue; } const k = t / m.s * 2 * Math.PI, cx = p.x * U, cz = -p.z * U; let x = q.x, y = q.y, z = q.z; if (m.k === "turn") { const c = Math.cos(k), s = Math.sin(k), a = x - cx, b = z - cz; x = cx + a * c - b * s; z = cz + a * s + b * c; } else if (m.k === "breathe") { const e = 1 + 0.022 * Math.sin(k); x = cx + (x - cx) * e; z = cz + (z - cz) * e; y *= 1 + 0.03 * Math.sin(k); } else if (m.k === "rise") y += 0.35 * U * (1 + Math.sin(k)); else { const e = m.k === "swing" ? Math.max(0, h * U - y) : y, s = Math.sin(k) * (m.k === "swing" ? 0.42 : 0.16); x += e * s; if (m.k === "swing") y += e * s * s * 0.45; } A[i * 3] = Math.max(BOX.min[0], Math.min(-BOX.min[0], x)); A[i * 3 + 1] = Math.min(y, BOX.min[1] + BOX.size[1]); A[i * 3 + 2] = Math.max(BOX.min[2], Math.min(-BOX.min[2], z)); } return A; }
 const hue = n => (n >= 100 ? HOMES[(n - 100) % HOMES.length] : hue0(n));
-module.exports = { moved, fit, get U() { return U; }, BOX, hue, spot, top, draw };
+module.exports = { over, SIZE, moved, fit, get U() { return U; }, BOX, hue, spot, top, draw };

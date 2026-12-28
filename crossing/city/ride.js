@@ -3,7 +3,7 @@ let trip = null; const GROW = 3.4, OVERALL = 1.05;
 function pickPage() { // where to
   if (living) return; playing = false; now = end(); icon(); if (mode !== "log" && mode !== "all") go("log"); $("go").hidden = false; foot(); const C = corpus();
   $("seeds").replaceChildren(...travel.common(C, S, 5, S.day + Math.floor(life / 20)).map(w => { const b = el("button", "pill", w); b.onclick = () => follow(w); return b; }));
-  $("faces").replaceChildren(...(S.residents || []).map(r => { const q = C.of(100 + r.id), b = el("button", "face", r.name); b.style.setProperty("--c", css(hue(100 + r.id))); b.prepend(el("i")); b.onclick = () => rideTo(q); b.disabled = !q; return b; })); $("nowhere").textContent = "";
+  $("faces").replaceChildren(...(S.residents || []).map(r => { const q = C.of(100 + r.id), b = el("button", "face", r.name); b.style.setProperty("--c", css(hue(100 + r.id))); b.prepend(el("i")); b.onclick = () => meet(r); return b; })); $("nowhere").textContent = "";
 }
 const shutPick = () => { $("go").hidden = true; foot(); };
 /* everywhere somebody said it */
@@ -15,7 +15,7 @@ function follow(t) {
 const rideTo = q => { if (q && !living) depart([{ p: q }], ""); };
 function depart(stops, word) { // the mould gets its meals, and the picture goes up to watch it grow
   shutBook(); $("go").hidden = true; const from = trip && trip.phase === "go" && trip.leg ? nearest(eased.look) : visit && !visit.shared && visit.gone === undefined ? visit : S.places[0], T = travel.trip(S, home.reach(S), from, stops); playing = false; icon(); ghosts = [];
-  trip = { word, from, stops: T.order, legs: T.legs, G: T.G, i: -1, phase: "grow", t: 0, leg: null, first: T.order[0] }; visit = null; mode = "ride"; since = life; drag.want = 1; drag.az = drag.el = drag.vaz = 0; now = end(); trip.pts = T.legs.length ? mould(trip) : null; grow(); if (still || !T.legs.length) stopAt(0); tellRide(); foot(); rest();
+  trip = { word, from, stops: T.order, legs: T.legs, G: T.G, i: -1, phase: "grow", t: 0, leg: null, first: T.order[0] }; visit = null; mode = "ride"; since = life; zoom.want = 2; self = null; drag.az = drag.el = drag.vaz = 0; now = end(); trip.pts = T.legs.length ? mould(trip) : null; grow(); if (still || !T.legs.length) stopAt(0); tellRide(); foot(); rest();
 }
 const nearest = q => open().filter(p => !p.shared).sort((a, b) => Math.hypot(spot(a)[0] - q[0], spot(a)[2] - q[2]) - Math.hypot(spot(b)[0] - q[0], spot(b)[2] - q[2]))[0];
 /* every way the mould tried, as points of light: each comes when the growth gets there, and goes when it dies back */
@@ -38,7 +38,7 @@ function rideView() {
 const rideLamps = () => { const T = trip, out = []; if (T.phase === "go") { const u = world.smooth(Math.min(1, T.t / T.leg.takes)), q = along(T.leg, Math.min(1, u + 0.5 / T.leg.long)); out.push({ p: [q[0], 0.11, q[1]], c: [1, 0.86, 0.55], a: 0.2 }); } T.stops.slice(T.phase === "stop" ? T.i + 1 : Math.max(0, T.i + 1)).slice(0, 3).forEach(s => out.push({ p: spot(s.p, top(s.p) + 0.5), c: hue(s.s ? s.s.by : s.p.by), a: T.phase === "grow" ? Math.min(1, T.t) * (0.8 + 0.2 * Math.sin(life * 3)) : 0.6 })); return out; };
 /* what it says while you're on the way, and what was said there when you arrive */
 function tellRide() {
-  const T = trip, n = T.stops.length, C = corpus(); $("near").replaceChildren(); const s = T.stops[T.phase === "stop" ? T.i : T.phase === "go" ? T.leg.k : 0], who = s.s ? s.s.who : nameOf(s.p.by);
+  const T = trip, n = T.stops.length, C = corpus(); const s = T.stops[T.phase === "stop" ? T.i : T.phase === "go" ? T.leg.k : 0], who = s.s ? s.s.who : nameOf(s.p.by);
   if (T.phase !== "stop") { const k = [...new Set(T.stops.map(x => (x.s ? x.s.who : nameOf(x.p.by))))]; stage.style.setProperty("--c", "var(--cool)"); $("whole").hidden = true; if (T.phase === "grow") write(T.word ? "“" + T.word + "”" : cap(s.p.name), "", T.word ? things(k) + (k.length > 1 ? " have" : " has") + " said something near it. A slime mould is finding the way there." : "A slime mould is finding the way there."); else write(cap(s.p.name), "", (s.p.home !== undefined ? "where " + nameOf(s.p.by) + " lives" : "made by " + nameOf(s.p.by)) + (T.word ? ". On the way for “" + T.word + "”" : "")); $("what").className = ""; }
   else if (s.s) { const all = log.sentences(s.s.all); let t = s.s.t, i = s.s.i; while (all[i + 1] && t.length + all[i + 1].length < 150) t += " " + all[++i]; const x = { f: "r" + T.i, by: s.s.by, who, how: s.s.how, day: s.s.day, say: s.s.all, p: s.p }; voice(x, { t: t.length > 260 ? log.gist(t, 250).t : t, marks: s.marks, day: !!s.s.day }); }
   else { const q = s.p, x = { f: "p" + T.i + q.name, by: q.by, who, how: "", say: q.note || q.purpose || q.name, day: 0 }; if (q.first) { write(cap(q.name), "left by the recorded agents", "Everything they did, floor by floor. The city grew up around it."); $("what").className = ""; } else { voice(x); $("by").replaceChildren(el("i"), el("b", "", who), (q.home !== undefined ? " lives here, at " : " made ") + q.name); $("whole").hidden = !log.gist(x.say).cut; } }

@@ -94,6 +94,17 @@ test("a thought finds the people who said it, and the mould joins them up and le
   for (const i of [8, 20, 35, 48]) { const p = KEPT.places[i]; if (p.gone !== undefined) continue; const t = V.trip(KEPT, h.reach(KEPT), from, [{ p }]), long = t.legs[0].over.reduce((a, e) => a + e.L, 0), g = V.ground(KEPT, h.reach(KEPT)), best = V.way(g, g.at.get(from), g.at.get(p)).far; assert.ok(long <= best * 1.15 + 0.01, p.name + ": " + long.toFixed(2) + " against " + best.toFixed(2)); }
 });
 
+test("what an agent looks like comes out of its record, and out of nothing else", () => {
+  const B = require("../city/body"), plan = require("../city/plan"), S = KEPT, all = S.residents.map(r => B.body(S, r)); S.residents.forEach((r, i) => { const days = S.lives.filter(l => l.by === 100 + r.id), b = all[i]; assert.equal(b.days, days.length); assert.deepEqual([...new Set(b.loops.filter(l => !l.called).map(l => l.day))], days.map(l => l.day), "a loop or more for each day it lived"); assert.equal(b.loops.filter(l => l.called).length, (r.called || []).length); for (const l of b.loops) for (const o of [0, 1]) for (const u of [0, 0.3, 0.5, 1]) { const v = B.at(b, l, u, o, 7); assert.ok(v.every(Number.isFinite) && Math.hypot(...v) < 1.4); if (u === 0) assert.ok(Math.hypot(...v) < 1e-6, "every loop starts from the notes"); } });
+  const more = copy(S); more.residents[0].pages = ""; assert.ok(B.body(more, more.residents[0]).notes < all[0].notes, "no notes, a small knot"); const out = plan.draw(S, require("../life/deep/data")(), [], S.places[S.residents[0].home], null, 18), a = plan.moved(out, 0, []), b = plan.moved(out, 0, [1]); assert.equal(a.length, b.length); assert.ok(a.some((v, i) => v !== b[i]), "it opens"); for (let i = 0; i < b.length; i++) assert.ok(Number.isFinite(b[i]));
+});
+
+test("the one who builds the city lives by the same rules, and everyone is told who it is", () => {
+  const S = KEPT, me = S.residents.find(r => r.builds), l = S.lives.find(x => x.by === 100 + me.id); assert.equal(S.residents.filter(r => r.builds).length, 1); assert.equal(l.turns, h.TURNS); assert.equal(me.room, h.PAGES); assert.ok(S.ideas.every(i => i.yes.concat(i.no).filter(v => v === me.id).length <= 1)); assert.match(S.news.text, /who writes this city's code/);
+  const t = copy(S); t.day++; const w = h.wakeText(t, t.residents[1], { stuff: 60, turns: 4 }); assert.match(w, new RegExp(me.name + ", who writes this city's code")); assert.match(w, new RegExp("TELL " + me.name)); assert.match(w, /LOOK reads you the notes/); assert.match(h.act(t, t.residents[1], { n: 101, stuff: 60, turns: 4 }, { k: "look", arg: "the willow" }).say, /Note, from eleven/); assert.match(h.act(t, t.residents[1], { n: 101, stuff: 60, turns: 4 }, { k: "look", arg: "the moths" }).say, /Bodkin: line/);
+  const F = h.begin(r.fresh()), n = h.invited(F, true); assert.equal(n.credits, h.START); assert.equal(F.rooms >= 1, true);
+});
+
 test("the ground grows by a vote, with wells further out, and all of it stays in the picture", () => {
   const S = house(3); S.fund = 500; for (let i = 0; i < 4; i++) { turn(S, 0, "PROPOSE: WIDER"); turn(S, 1, "VOTE: " + S.ideas.length + " yes"); } assert.equal(r.reach(S), r.EDGE); assert.ok(r.wells(S).length > 14); assert.ok(turn(S, 0, "BUILD: far out AT 20, 0\nring 9 3\nEND")[0].ok); const B = plan.BOX; for (const q of plan.draw(S, D, [], null)) ["x", "y", "z"].forEach((k, i) => assert.ok(q[k] >= B.min[i] && q[k] <= B.min[i] + B.size[i]));
 });
