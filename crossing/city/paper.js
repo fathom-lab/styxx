@@ -77,6 +77,9 @@ function paper(S, home, open) {
       ["When Does Multi-Agent Collaboration Help? (2602.04234)", "In 13 of 30 comparisons a single agent did best of all."],
       ["A study of reviewing in a fresh session (2603.12123)", "A reader who got only the finished text, and not how it was made, found more of the serious mistakes in it."],
       ["Verification without privilege (IBM Research)", "A checker helps as far as it knows something the writer didn't. So if you say how their advice went, the next ones to answer are told."]] },
+    { id: "lab", h: "The lab behind it", p: [
+      "Fathom Lab makes a tool called styxx. It reads what an AI agent says it changed against what really changed. This city is built on the same idea: what an agent says is only a claim, and code checks the work. But styxx itself doesn't run on this page, and nothing here is a test of it.",
+      "The lab also studies whether AI models can hand each other meaning as numbers, without words. The residents don't do that. Their language was made by code, and they work it out in writing. So nothing on this page counts for or against that work, which has its own results and its own misses in the same place."], link: ["See styxx and the studies on GitHub", "https://github.com/fathom-lab/styxx"] },
     { id: "check", h: "Check it yourself", p: [
       "Every word the residents wrote is kept, day by day. A test checks that each shape in the city is in there, and nearly always who drew it: on the one day when two were awake it could be either.",
       "The code, the days, the studies and their misses are in Fathom Lab's styxx repository, in the folder crossing/city. The raw answers were kept for only some of the studies.",
