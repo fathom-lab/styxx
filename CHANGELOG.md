@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased] — the diff gate port's `why` strings escape what `repr()` escapes (#183, 2026-12-28)
+
+- **`web/gate/diffgate.js`:** `pyRepr` printed non-printable non-ASCII characters raw (U+00A0, U+00AD, U+200B, U+2007, U+3000 among them), where CPython's `repr()` writes `\x`, `\u` or `\U` escapes. The verdicts agreed and the `why` text did not. It now escapes general categories C and Z, the space excepted. The bookmarklet is rebuilt.
+- **Pins.** `main`'s port, the PATH-2a block cut, moves `58769604…` → `4d921daf…` (`MAIN_JS_SHA` in `tests/_p2a_ref.py`, the README's port line). The reader did not move.
+- **Limit:** the categories come from each runtime's Unicode version, so a code point that one side has assigned and the other has not can still print differently.
+
 ## [Unreleased] — the README's site row links the published site (2026-12-25 UTC)
 
 - **`README.md`:** the `site` row of the links table said that the project site was offline and that the repository was the front door. Run 51713693436 of the `site` workflow published the page under `web/site` at https://fathom-lab.github.io/styxx/ on 2026-12-25 in UTC, which is the evening of 2026-12-24 in UTC-5, so the row now links it. Until that run the address opened on the exhibit branch's own index, which the build keeps as `exhibit.html`; the row says so and links it. The row also says what the page does, that a run of the `site` workflow started by hand on `main` publishes it, and that the project's earlier site address, `styxx-org.netlify.app`, is still offline: it answered 404 again when read at 03:58 UTC on 2026-12-25. One line is replaced by one line, so the README line numbers that `zenodo/MANIFEST.json` cites do not move.

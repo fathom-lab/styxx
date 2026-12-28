@@ -68,8 +68,9 @@ Python's, in the same change: the port with the block cut hashed to
 hashed to `e32bb9ddb2e52118576c3512330e2f16bf76e7f8ae9a932adc07bc9df3bb60f3`; #169 moved it with the Python's, in the same change. With
 #180 it hashed to `89df91965f6a8c3a1c05e6ec01d9d8ec0c662b79e8390462b8c9f7db6726fc6a`, with the name table to
 `85bdebc12f3265febcd9fc0c5eecee9bbaa7c2cd0affc3999fd53d0b95cea503`, and with the trailing dot rule to
-`d892b7fcb9cc8b42392cccc22eff2e4321ca41a922c159bef80a75d06dd0e53c`; #168 moved it with the Python's, in the same change, and it hashes to
-`587696042e52726b46b14ce6fa4ef0145861a0a04b3044600bf02a7dadf0f14a`.
+`d892b7fcb9cc8b42392cccc22eff2e4321ca41a922c159bef80a75d06dd0e53c`; #168 moved it with the Python's, in the same change, to
+`587696042e52726b46b14ce6fa4ef0145861a0a04b3044600bf02a7dadf0f14a`, and with #183, in the port alone, it hashes to
+`4d921dafb28a0e7af416d32561771f03d71d76394548c95d398b476f0c7b0d6e`.
 
 The port was first cut from the 7.47.0 wheel (`fb2d9b3e…`) and re-cut on 2026-09-16 for issue
 #110: the 7.47.0 templates count Python `def` lines and accuse a TypeScript commit that says
@@ -86,7 +87,8 @@ via Pyodide, with the two module files hashed in the browser against the wheel. 
 `parseUnifiedDiffSides(text)`, the same closed template set (eleven templates, `compat_claim`
 included), the same verdict strings, the same `why` text, the same `detail` — including the
 `removed` list the compatibility reading attaches, and Python's `repr()` quoting where the
-Python builds a reason with `!r`. Two deliberate gaps, both
+Python builds a reason with `!r` (a code point that only one runtime's Unicode version has assigned can
+still escape differently). Two deliberate gaps, both
 stated in the file: the structural "unparsed claims" observer (`styxx.claimdetect`) is not
 ported, and `--run` / `--evidence` do not exist, so "tests pass" is always UNCHECKABLE, exactly
 as the CLI without `--run`.
@@ -100,10 +102,10 @@ and the never-read count to the page.
 `terser -c -m --format ascii_only`, writes `bookmarklet.min.js` and `bookmarklet.href.txt`.
 `--check` rebuilds and compares against the committed files. The shipped bookmarklet is
 
-    bookmarklet.min.js    sha256 26bf6954a4abee8c3eaa2fcde621085a149fb33e3e4fae553fe892d4521e54e6   70,305 chars
-    bookmarklet.href.txt  sha256 90ef5841adf971b7bb93b83145654e6ccfd98c9f2d2f1347d83077004a11fd91   70,316 chars
+    bookmarklet.min.js    sha256 a5e9dacbd6e0e0e9d34817ef2a11c1052e0755f6d16651cffc3cfe3436f38615   70,456 chars
+    bookmarklet.href.txt  sha256 d6ec50ff91b6c841d2e3494deb835d243628fa4249d1c87cf3cd44d0ecfa6bb4   70,467 chars
 
-(Earlier builds: `b04d14dc…`, 11,437 chars, from the 7.47.0 file — accuses outside Python;
+(Earlier builds: `26bf6954…`, 70,305 chars, before #183; `b04d14dc…`, 11,437 chars, from the 7.47.0 file — accuses outside Python;
 `9ea8f572…`, 17,686 chars, the BC-2 + COMPAT-1 re-cut — cannot see a binary file;
 `1be19a65…`, 24,335 chars, `main` at `1cde8b82` before PATH-2a, whose README still named an older
 `54dca73a…`, 21,632 chars; `c457cca3…`, 34,285 chars, PATH-2a's pass 1; `bfe8c047…`, 36,933 chars, its pass 2;

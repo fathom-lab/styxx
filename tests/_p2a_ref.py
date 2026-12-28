@@ -86,7 +86,10 @@ FIXTURE = ROOT / "tests" / "fixtures" / "path2a_repros.json"
 # readers also read a `+++ /dev/null` with no `---` line before it as parse_unified_diff_sides already did, where each
 # raised before (a GNU date after that header's tab had hidden the raise).
 MAIN_PY_SHA = "2684aeaf93e805a539033e998e9aaca1b2ea5a7fde730b65166aaec4af19d16e"
-MAIN_JS_SHA = "587696042e52726b46b14ce6fa4ef0145861a0a04b3044600bf02a7dadf0f14a"
+# #183 then changed main's port outside the block (58769604... was the port): `pyRepr` escapes what CPython's `repr()`
+# escapes. The reader and the block did not move. Only the port's `why` text changes, and only where a printed value
+# holds a non-printable character from U+0080 up.
+MAIN_JS_SHA = "4d921dafb28a0e7af416d32561771f03d71d76394548c95d398b476f0c7b0d6e"
 FUZZ_SHA = "2e80cd1d5a42e867d2a2581619976580a1f492820cbfc6d446618cbb8202b91f"      # corpus_fuzz.json, never committed
 
 _MARK = "=== PATH-2a abstain-only overlay: "
