@@ -58,8 +58,9 @@ with the line of 8, 139. The others went wrong and came right again by luck.
 
 ## 2. how much of this is words that were asked for
 
-Most of the nouns. With the line of 8 a listener asked for 75.7% of the nouns of known messages and got each as a plain word, with the line of 16 for
-92.0%. Of the nouns it did not ask for it had 0.705 and 0.864 right. **What it cannot ask for is the verb, and who did it to whom.** The verb was right in 0.981
+Most of the nouns. With the line of 8 a listener asked for 75.7% of the nouns of known messages, with the line of 16 for
+92.0%. It gets each by itself, as the place that this word has among the speaker's own words, and turns it into a word of its own with the
+dictionary it had worked out. No spelled word is passed, but one word at a time is far easier than a sentence. Of the nouns it did not ask for it had 0.705 and 0.864 right. **What it cannot ask for is the verb, and who did it to whom.** The verb was right in 0.981
 and 0.982 of the hearings. Before it asked anything, a listener had 0.089 and 0.084 of the known messages whole.
 
 So the higher share home of the careful way is bought with words. The way that asks less is the one that says more about understanding, and there a little
@@ -128,7 +129,7 @@ About half of them drift to something near in meaning (guitarist, musician). The
   come back as it was, and that one that comes back can be taken as understood by all of them.
 - It is no copy. The six models read 5,859 sentences for the game, and the pairs of known nouns that set out had never been in a sentence before.
 - The program puts what was understood in one fixed form of sentence, active or passive. **No model makes up a wording, and none chooses what to talk about.**
-- Asked-for nouns cross as words, not as states. The questions do not cross as thoughts either, and which sentence answers which is agreed beforehand.
+- A noun that is asked for crosses by itself, as said above, and not out of the sentence. The questions do not cross as thoughts, and which sentence answers which is agreed beforehand.
 - What a listener knows of its neighbour was worked out in earlier studies, in a room of six. Here nothing is learned.
 - The circles share models and listeners, so the messages are not independent tries. By circle and seat between 2 and 11 of 16 known messages came home with
   the line of 8, and between 8 and 16 with the line of 16.
