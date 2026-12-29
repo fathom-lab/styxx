@@ -11,13 +11,13 @@ ratio is visible without reading 158 cycle entries.
 | | |
 |---|---|
 | cycles logged | **163** |
-| preregistrations frozen | **469** (90 carrying a machine-scored gates block) |
+| preregistrations frozen | **470** (91 carrying a machine-scored gates block) |
 | OATH certificates | **208** |
 | trust-stack seals | **34** |
 | cycles ending in a refusal, null, retraction or INVALID | **62** of 163 |
 | verdicts that were literally `INVALID__*` — the machinery refusing its own run | **9** |
-| gates declaring a power basis | 58 of 90 gated preregs |
-| — of those frozen *since* the field existed | **57 of 58** |
+| gates declaring a power basis | 59 of 91 gated preregs |
+| — of those frozen *since* the field existed | **58 of 59** |
 
 **The negatives row is not yet a measurement, and is published anyway.** The
 62 is produced by matching a keyword list against each cycle's free-prose
