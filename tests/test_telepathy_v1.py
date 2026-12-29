@@ -51,6 +51,7 @@ PREREG_WHAT = TV1 / "PREREG_telepathy_v1_what_2026_12_28.md"
 PREREG_ROOM = TV1 / "PREREG_telepathy_v1_room_2026_12_28.md"
 PREREG_TELEPHONE = TV1 / "PREREG_telepathy_v1_telephone_2026_12_28.md"
 PREREG_TELEPHONE_AMENDED = TV1 / "PREREG_telepathy_v1_telephone_amended_2026_12_28.md"
+PREREG_NOD = TV1 / "PREREG_telepathy_v1_nod_2026_12_29.md"
 
 
 def _load(name: str, path: Path):
@@ -3370,3 +3371,117 @@ def test_telephone_write_up_says_the_slip_first_and_how_much_was_asked_for():
         assert f"{1 - h['nouns'] / h['of_nouns']:.1%}" in text and f"{h['right']:.3f}" in text and f"{h['verbs_right']:.3f}" in text
         assert all(f"| {t['from'][0]} | {t['began']} | {t['heard'][-1]} |" in text for t in c[w]["ten_that_went_wrong"])
     assert "No model makes up a wording" in text and "Outside reruns: 0" in text
+
+
+# ---- nod: the listener says it back, and what does not get through goes round ----------------------------------------
+
+def test_nod_plan_locks_every_file_the_game_needs_and_its_table_reads_the_receipt():
+    import run_nod as rn
+    from styxx.prereg_ci import rescore
+    got = _locked(PREREG_NOD)
+    assert set(got) == {*rn.LOCKED, "nod_listeners.npz"} and len(got) > 48
+    for f, h in got.items():
+        assert hashlib.sha256((TV1 / f).read_bytes()).hexdigest() == h, f
+    old = json.loads((TV1 / "practice_nod.json").read_text(encoding="utf-8"))
+    assert old["group"] == "set_aside" and "not a receipt" in old["note"] and "prereg" not in old
+    assert old["locked_sha256"] == rn._locked() == {f: got[f] for f in rn.LOCKED}
+    res = {**old["result"], "control": {"ok": 1}, "nods_to_another_message": 0.0}
+    sc = rescore(PREREG_NOD.read_text(encoding="utf-8"), {"smoke": False, "result": res})
+    assert sc["code"] is None and set(sc["gates"]) == set(_table(PREREG_NOD)["gates"]) == {
+        "G_ctrl", "G_home", "G_gain", "G_nodded", "G_known", "G_nod"}
+
+
+def test_nod_on_every_road_everybody_speaks_once_to_everybody_else():
+    import run_nod as rn
+    names = [f[0] for f in rn.rp.xs.FRESH]
+    G = rn.roads(names)
+    assert len(G) == 24 and sum(len(g["events"]) for g in G) == 384 and {g["way"][0] for g in G} == set(names)
+    told = {tuple(sorted(e[:2])) for g in rn.rp.games(names) for e in g["events"].tolist()} | {tuple(sorted(p)) for p in rn.rp.known()[1]}
+    for g in G:
+        steps = list(zip(g["way"], g["way"][1:]))
+        assert g["way"][0] == g["way"][-1] and sorted(steps) == sorted((x, y) for x in names for y in names if x != y)
+        assert all(sorted([*f, *s]) == sorted(names) for f, s in zip(g["friends"], steps))
+        assert not [e for e in g["events"].tolist() if tuple(sorted(e[:2])) in told] and sorted(g["events"][:, 2]) == list(range(16))
+        assert g["voices"].shape == (16, 30, 2)
+
+
+def test_nod_a_listener_hears_what_the_one_of_the_telephone_game_hears():
+    import run_nod as rn
+    rp = rn.rp
+    with np.load(rn.LISTENERS) as z:
+        z = dict(z)
+    about = json.loads(str(z.pop("about")))
+    assert about["sure_sha256"] == hashlib.sha256((TV1 / "receipt_sure.json").read_bytes()).hexdigest()
+    names = rp.world("fresh", about["seeds"])
+    a, b = "gemma-3-1b", "mamba-1.4b"
+    ear, old = rn.Table._ear(z, 1, a, b), rp.listener(z, 1, a, b)
+    rows = np.arange(0, 384, 32)
+    t, X = rp._W["test"][rows], rp._W["state"][a]["new"][rows]
+    for line in (8.0, 16.0):
+        end, _, asked = old.hear(X, t[:, :2], [line] * len(t))
+        for x, m, e, q in zip(X, t.tolist(), end.tolist(), asked):
+            got, which = ear.hear([x], m[:2], line)
+            assert list(got) == e[:3] and sorted(which) == np.flatnonzero(q).tolist()
+    assert set(names) == {k.split("|")[1] for k in z if k.endswith("|verbs")}
+
+
+def _toy_table(monkeypatch, takes, names):
+    """Everybody hears right, but for `takes[(speaker, listener)]`: {verb said: verb heard}."""
+    import run_nod as rn
+    table = object.__new__(rn.Table)
+    table.said, table.memo = {m: {} for m in names}, {}
+    table.ears = {(k, a, b): None for k in range(2) for a in names for b in names if a != b}
+
+    def hearing(k):
+        def hear(b, a, tells, line):
+            lost = [(a, t) for t in tells if t not in table.said[a]]
+            if lost:
+                raise rn.tn.Missing(lost)
+            who, whom, verb, _ = tells[0]
+            return (who, whom, takes.get((a, b), {}).get(verb, verb)), [0, 1]
+        return hear
+    table.hearing = hearing
+    return rn, table
+
+
+def _toy_nods(monkeypatch, takes):
+    import run_nod as rn
+    names = [f[0] for f in rn.rp.xs.FRESH]
+    G = rn.roads(names)[::2]
+    rn, table = _toy_table(monkeypatch, takes, names)
+    box = rn.log_of(G, rn.play(names, table, lambda m, want, turn: {t: 1 for t in want}, G))
+    return rn, G, table, box, rn.tally(G, box)["known"]
+
+
+def test_nod_what_does_not_get_through_goes_round_and_comes_home(monkeypatch):
+    a, b = "bloom-560m", "Qwen3-0.6B"
+    rn, G, table, box, x = _toy_nods(monkeypatch, {(a, b): {3: 4, 4: 3}})
+    assert x["asks"]["home"] == x["twice"]["home"] == x["nod"]["home"] == 0.875 and x["round"]["home"] == 1.0
+    assert x["nod"]["nodded_all_the_way"] == 0.875 and x["nod"]["home_if_not"] == 0.0 and x["round"]["nodded_all_the_way"] == 1.0
+    assert x["round"]["told_a_step"] == round(1 + 2 * 2 * 2 / 16 / 30, 4) and x["round_over_twice"] == 0.125
+    assert rn.again(G, box, table) == 1.0
+
+
+def test_nod_two_who_take_each_other_wrong_in_the_same_way_nod_to_a_mistake(monkeypatch):
+    a, b = "bloom-560m", "Qwen3-0.6B"
+    *_, x = _toy_nods(monkeypatch, {(a, b): {3: 4, 4: 3}, (b, a): {3: 4, 4: 3}})
+    assert x["round"]["nodded_all_the_way"] == 1.0 and x["round"]["right_when_nodded"] < 1.0
+
+
+def test_nod_no_nod_when_nobody_gets_through_and_the_message_goes_on(monkeypatch):
+    names = ["gpt2-medium", "pythia-1.4b", "Qwen3-0.6B", "bloom-560m", "gemma-3-1b", "mamba-1.4b"]
+    *_, x = _toy_nods(monkeypatch, {(a, "gemma-3-1b"): {v: 0 for v in range(16)} for a in names})
+    assert x["round"]["home"] == 0.0625 and x["round"]["nodded_all_the_way"] == 0.0625 and x["round"]["right_when_not"] < 1.0
+
+
+def test_nod_tells_again_in_the_other_voice_and_no_more(monkeypatch):
+    import telepathy_nod as tn
+    calls = []
+
+    def hear(b, a, tells, line):
+        calls.append((a, b, tells, line))
+        return ((1, 2, 5) if a == "x" and len(tells) == 1 else tells[0][:3]), [0] if line == tn.LINE else [0, 1]
+    got, nod, words, turns = tn.hand_over(hear, "x", "y", (1, 2, 3), (0, 1))
+    assert (got, nod, words) == ((1, 2, 3), True, 6) and turns == [((1, 2, 5), (1, 2, 5)), ((1, 2, 3), (1, 2, 3))]
+    assert [c[2] for c in calls] == [[(1, 2, 3, 0)], [(1, 2, 5, 1)], [(1, 2, 3, 0), (1, 2, 3, 1)], [(1, 2, 3, 1)]]
+    assert [c[3] for c in calls] == [tn.LINE, np.inf, np.inf, np.inf]

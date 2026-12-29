@@ -144,6 +144,10 @@ dictionary found without labels.
 | `telephone_told.npz`, `telephone_meta.json` | the game as the laptop played it: what was said and heard at every step, and every state |
 | `receipt_telephone.json`, `RESULT_telepathy_v1_telephone_2026_12_28.md` | its receipt and the write-up: **every gate holds, under that amendment**. After six steps 0.365 of the messages of known nouns are as they began, 0.708 when the listeners ask for more words, and of those that come home 0.974 were right with everyone on the way. Of any nouns 0.198 and 0.438. Most nouns are asked for and cross one by one |
 | `checks_after_telephone.py`, `checks_after_telephone.json` | checks after the game, not gated: everything counted again as text, what goes wrong first, and what became of the first ten that did |
+| `PREREG_telepathy_v1_nod_2026_12_29.md` | sealed plan, not run yet: a message goes from every stranger to every other one, 30 times in all. The listener says back what it understood, the speaker nods or tells it again, and what gets no nod goes round by way of somebody else. Does it come home, and do they know? |
+| `telepathy_nod.py`, `run_nod.py` | the nod, going round, and the roads; and the game, played on a machine that has the models, with its scorer (numpy only) |
+| `nod_listeners.npz` | what each listener knows of every speaker, both ways, as the sealed runs of `sure` and `room` had found it |
+| `practice_nod.json` | its rehearsal on the older six models, from stored states with stand-ins. It gates nothing |
 | `checks_after_scenes.py`, `checks_after_scenes.json` | checks run after that receipt, not gated: separate code counts both halves again, and what was said in place of a missed noun |
 | `RERUN.md`, `rerun.py` | how to rerun these studies yourself: one command, no GPU, every number compared with its receipt. Outside reruns: 0 |
 | `dropped_arms.py`, `dropped_arms_made_up_data.txt` | two other dictionary finders tried on made-up data only and dropped before the seal, and every made-up-data number the plan names |
