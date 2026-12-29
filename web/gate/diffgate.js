@@ -838,7 +838,9 @@ function _testsTwice(sections) {
   return null;
 }
 
-// repr() of a str, for the `why` strings the Python builds with !r.
+// repr() of a str, for the `why` strings the Python builds with !r. CPython escapes what str.isprintable() rejects:
+// general categories C and Z, the space excepted (#183). The categories are the runtime's Unicode version's.
+const _PY_NOT_PRINTABLE = /^[\p{C}\p{Z}]$/u;
 function pyRepr(s) {
   const q = (s.includes("'") && !s.includes('"')) ? '"' : "'";
   let out = q;
@@ -849,8 +851,10 @@ function pyRepr(s) {
     else if (ch === "\n") out += "\\n";
     else if (ch === "\r") out += "\\r";
     else if (ch === "\t") out += "\\t";
-    else if (c < 0x20 || c === 0x7f) out += "\\x" + c.toString(16).padStart(2, "0");
-    else out += ch;
+    else if (c !== 0x20 && _PY_NOT_PRINTABLE.test(ch)) {
+      const [lead, width] = c <= 0xff ? ["x", 2] : c <= 0xffff ? ["u", 4] : ["U", 8];
+      out += "\\" + lead + c.toString(16).padStart(width, "0");
+    } else out += ch;
   }
   return out + q;
 }
@@ -1290,7 +1294,7 @@ function _p2aFactsRaw(diffText, summaryText) {
 // covered
 // (NOTE_path2a_eleventh_pass_2026_10_05).
 // The port's half of the PATH-2a block in styxx/diffgate.py (sha256 a3c6e9bd5988738c549307c5153d5a259d283683ca5130bd3a659d06a89cf823, LF). Everything outside this block is
-// main's port (sha256 58769604..., LF: 1cde8b82's 06688702... with #205's abstention of the `def` counts and of the
+// main's port (sha256 4d921daf..., LF: 1cde8b82's 06688702... with #205's abstention of the `def` counts and of the
 // compatibility reading and its two header patterns read as the Python reads them, and #206's count,
 // fix/diffgate-205-206, d74cc729...; then #179's `async def` read, #178's abstention and the abstention where #205's
 // seams part the two readers or two lines of one section define one test name, one after `async`,

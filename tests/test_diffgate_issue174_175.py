@@ -8,8 +8,8 @@ beside the status keys, in `only_touches` only, and where every status key lies 
 does not, the claim abstains (UNCHECKABLE, #174). No CONTRADICTED is added: prose `only_touches` accusations measured
 2/11 and 2/8 precision on BENCH-2, and a C-quoted old path read outside a prefix that holds it until #169. The count,
 the status letters and the path claims read as before. The abstention's reason is one fixed string that names neither
-the prefixes nor the old paths: printed, they part the two ports where `repr` and `pyRepr` escape a code point apart
-(U+0085) and where `lower()` and `toLowerCase()` fold one apart (U+A7CB on CPython 3.12), which main's own VERIFIED
+the prefixes nor the old paths: printed, they could part the two ports where `repr` and `pyRepr` escape a code point apart
+(U+0085, until #183) and where `lower()` and `toLowerCase()` fold one apart (U+A7CB on CPython 3.12), which main's own VERIFIED
 reason, naming no path, never did.
 
 #175. The prefix was compared as text after `_norm` and `rstrip("/.")`: a `.` or `..` segment inside it was kept and
@@ -199,7 +199,7 @@ def _rn(old: str, new: str) -> str:
 
 
 def test_174_the_reason_names_no_path_so_the_two_ports_print_it_alike(tmp_path):
-    """An old path holding U+0085 (`repr` escapes it, `pyRepr` does not) or U+A7CB (CPython 3.12's `lower()` leaves it,
+    """An old path holding U+0085 (`repr` escapes it, and `pyRepr` did not before #183) or U+A7CB (CPython 3.12's `lower()` leaves it,
     Node's `toLowerCase()` folds it): the reason is the same string in both ports, at main's level and in the final
     record, so the abstention parts the two readers on neither."""
     cases = [{"id": "174-u0085", "summary": "Only touches docs/.", "diff": _rn("src/x\u0085y.py", "docs/y.md")},
