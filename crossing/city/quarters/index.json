@@ -1394,7 +1394,7 @@
  {
   "part": "A house on a fixed supply",
   "term": "a fixed supply",
-  "says": "A house can be opened with `open({ supply, rate })`. Its credit is then units of a fixed supply, a whole number that is given once and never changed. They are test units: numbers in the state of the house and in a stand-in for what is outside it. None is made inside, and none is ended there. The gate pays only out of what customers outside have paid in, and what the pool spends on works stays in the house as its keep. Units come in by `bring`, `fund` and `stay`. They leave by `send`, the step `SEND`, `refund`, `unstay` and `draw`, when a stay ends, and when dues a stay paid are given back for an agent that no longer lives here. Each time is one line in the book. Units that left can come in again, so what came in can be more than the supply in all, but what is inside can not, but by a change by hand: more than is outside is refused, and `audit` holds this at every line. A house opened without a supply has none of this and works as the other parts say. In a house on a supply they hold too, but where this part says otherwise. The public `move` moves nothing in such a house. The person can still change by hand what an agent has, what is in the pool or the keep, what a customer has in the till and what is left of a stay, with a line in the book. The supply, the rate, the counts of what came in and went out, and what is set apart are refused. A hand can put in units from nowhere. As long as the house then holds no more than the supply, `audit` passes, because the line is there, and only `reserves` says that too little is held outside. If a hand puts in more than the supply, the change is taken, and `audit` fails until the units are taken out again. A signature (`mend`) can cover the other changes made off the record, but after a changed supply `audit` fails for good. Two scenes still get through: with nearly the largest supply there can be, a large holder can move units in and out until the house can count no further, and then no more units can come in.",
+  "says": "A house can be opened with `open({ supply, rate })`. Its credit is then units of a fixed supply, a whole number that is given once and never changed. They are test units: numbers in the state of the house and in a stand-in for what is outside it. None is made inside, and none is ended there. The gate pays only out of what customers outside have paid in, and what the pool spends on works stays in the house as its keep. Units come in by `bring`, `fund` and `stay`. They leave by `send`, the step `SEND`, `refund`, `unstay` and `draw`, when a stay ends, and when dues a stay paid are given back for an agent that no longer lives here. Each time is one line in the book. Units that left can come in again, so what came in can be more than the supply in all, but what is inside can not, but by a change by hand: more than is outside is refused, and `audit` holds this at every line. A house opened without a supply has none of this and works as the other parts say. In a house on a supply they hold too, but where this part says otherwise. The public `move` moves nothing in such a house, and `act` does nothing in a name without the key of its open life. `out` and `sleep` are public too and ask for no key, so code beside the house can put a resident out or end its life: see \"what a move of the rate may not do\" and \"when SEND is closed\". That is why the checkers call \"The public move\" narrowed. The person can still change by hand what an agent has, what is in the pool or the keep, what a customer has in the till and what is left of a stay, with a line in the book. The supply, the rate, the counts of what came in and went out, and what is set apart are refused. A hand can put in units from nowhere. As long as the house then holds no more than the supply, `audit` passes, because the line is there, and only `reserves` says that too little is held outside. If a hand puts in more than the supply, the change is taken, and `audit` fails until the units are taken out again. A signature (`mend`) can cover the other changes made off the record, but after a changed supply `audit` fails for good. Two scenes still get through: with nearly the largest supply there can be, a large holder can move units in and out until the house can count no further, and then no more units can come in.",
   "code": [
    "open",
    "move",
@@ -1415,7 +1415,8 @@
    "byHand still moves",
    "an act beside the house that breaks",
    "a scripted life goes through",
-   "the long run"
+   "the long run",
+   "a longer clock"
   ],
   "attacks": [
    "The public move, and then draw, take every purse, stake and the pool with no change by hand",
@@ -1431,7 +1432,7 @@
  {
   "part": "A house on a fixed supply",
   "term": "the rate",
-  "says": "How many units one credit of the house's first numbers stands for: 1 if nothing is given at `open`, and 9,000,000,000,000 at most. It is a measurement of what is outside, and the person sets it with `remeasure`, with a reason. No vote moves it. What a job pays, what a work costs and what a step of line costs are the numbers of this page times the rate. So are six numbers of the charter, with their limits: When the rate moves, these six move with it, and so does the number in a proposal on one of them that is not carried out yet. Each is worked out from the value it was set at and the rate of that day, so a round trip of the rate gives every number back. If rounding would leave the stake smaller than the cover it stands behind, the dues give way. Nobody's units change, nor what is set apart for an open contract. A higher rate can take orders off the board, when the till no longer covers them. Orders that went off the board do not come back when the rate comes down again, nor when a customer pays again: only a new delivery brings orders. With customers on the default limit, one rise can take off all of them. Every resident is told at its next wake, and the line is of kind `rate`.",
+  "says": "How many units one credit of the house's first numbers stands for: 1 if nothing is given at `open`, and 9,000,000,000,000 at most. It is a measurement of what is outside, and the person sets it with `remeasure`, with a reason. No vote moves it. What a job pays, what a work costs and what a step of line costs are the numbers of this page times the rate. So are six numbers of the charter, with their limits: When the rate moves, these six move with it, and so does the number in a proposal on one of them that is not carried out yet. Each is worked out from the value it was set at and the rate of that day, so a round trip of the rate gives every number back. If rounding would leave the stake smaller than the cover it stands behind, the dues give way. Nobody's units change, nor what is set apart for an open contract, and a move takes no order off the board. An order the till can't pay for at the new rate, or whose customer's limit the rate has passed, is closed for now and opens again when the rate comes back. Taking a job at a high rate spends more of the till, so some orders on the board may never be paid for: they are closed then, and stay. Every resident is told at its next wake, and the line is of kind `rate`. One scene gets through: a passed vote for dues at the very edge of what the stake allows lapses, by rounding, if the rate is low on the day it falls due (dues 595 beside a bond of 1,190, at rate 3). And the board can still lose orders in another way. One unit paid in by a customer with a way of its own took half of the paid orders off at the next delivery, and taking the unit back did not restore them. That is why the checkers call \"The rate up and back\" narrowed.",
   "code": [
    "remeasure",
    "MONEY",
@@ -1445,46 +1446,60 @@
    "remeasure moves the money numbers",
    "an open proposal on a money number",
    "rounding never leaves",
-   "a higher rate cuts",
+   "a higher rate closes orders",
+   "R9-3:",
    "no vote moves the rate",
    "R1f: a round trip",
    "R1f: a vote that only rounding"
   ],
   "attacks": [
-   "A round trip of the rate rewrites small voted numbers and cancels a passed vote"
+   "A round trip of the rate rewrites small voted numbers and cancels a passed vote",
+   "The rate up and back in one sitting takes every paid order off the board"
   ],
-  "gets_through": []
+  "gets_through": [
+   "A round trip of the rate rewrites small voted numbers and cancels a passed vote"
+  ]
  },
  {
   "part": "A house on a fixed supply",
   "term": "what a move of the rate may not do",
-  "says": "It can go to four times the lowest rate of the last 12 wakes of the house at the most, and to a quarter of the highest at the least, in one step or in many. It does not move while the house is stopped, while any life goes on, or while a contract is open, so the dues and the pay of one life are at one rate. One life that never answers, also a guest's with no contract, keeps the rate from moving until the runner ends that life or puts the house away and opens it again. A resident that slept through a rise still pays the old dues once. A work is voted at the cost it had when it was proposed: if it costs more when the vote closes, the proposal lapses, so the person can make a voted work lapse by a dearer rate. But the pool can still pay more than the voters read. The highest cost a work may take is the one at the rate of the day it was proposed, and while the rate is lower the voters are shown only the lower cost of that day. In the checkers' proof two residents read 1,000 and voted yes, the rate went up again, and 4,000 was taken. The 12 wakes count every wake, and a guest's wake costs nothing, so whoever can wake names is not held up for long. What protects a customer is its own limit, if the customer names it. One scene still gets through: the person can hold the rate at one height for one agent's lives and at another for another's. With a lower rate the first is paid less for the same work. With a higher one, and customers on the limit they get by default, every job is closed to it while its dues are up to four times as high, and it can be put out.",
+  "says": "**The keeper of the house can still squeeze out a resident of its choice with the rate.** The rule is: once in a round of residents' wakes, or after seven days. It was the lead's order, and it did not stop this. Three ways are proved. - By unequal wakes: whoever wakes the residents wakes one of them often while the rate is high and another often while it is low, each once in every round. In the scene ana goes down 2,190 and out, and bo goes up 4,920. - By time: with equal wakes, one move each seven days did the same. ana lost 1,500 and was put out, bo gained 1,530. - By three allowed moves, one a round, to 640: with customers whose limit is under the rate all jobs are closed, the dues are 64 times as high, and all three honest residents were put out. The keeper's own residents then voted the pool into the keep, and 57,000 units were drawn out. The rule itself. One move goes to four times the rate at the most, or to a quarter of it. With residents in the house it moves once in a round: again when every name that is a resident now has woken since the last move, or seven days of the book after it. A life that never spoke is no wake here. Guests count for nothing: their wakes bring the next move no nearer, and no guest's life or contract holds the rate. So a guest can meet two rates in one life, and a contract is paid as it was taken. With no resident, or before the first move, there is no wait for a round, only the four times at each move. The rate does not move while the house is stopped. An older rule held it to four times the lowest of the last 12 wakes, and that band is gone. A resident's life or open contract holds the rate until it ends, and for seven days after the last move at the most. If the rate has never moved, that end is counted from the wake of whoever holds it, so two residents of one holder, one of them always awake, kept it still: 90 of 90 daily tries were refused. In another proof a resident made each of four moves wait the seven days, and that is why the checkers call \"One silent guest\" narrowed. Four more things go round the rule. Lives with an empty reply count as wakes, so whoever runs the lives can finish a round with them: the rate went from 10 to 2,560 that way. `out` asks for no key: with the residents put out by it, the rate went from 11 to 2,560 with no wake between, and the book says each of them chose to leave. Residents who never woke since the last move can be put out the same way. And the clock of the book is the runner's: with another clock seven days pass at once, and one wrong date in 2036 blocked the seven days on day 3,000 too. A resident that slept through a rise still pays the old dues once. A work is voted at the cost it had when it was proposed, and a voter reads that number, the most it can take, beside what it would take today. If it costs more when the vote closes, the proposal lapses, so the person can make a voted work lapse by a dearer rate. The checkers call that attack stopped now. While the house is stopped a customer can't take its units back; a rate raised before the stop counts for it.",
   "code": [
    "rateOff",
    "ratesLately",
    "SPAN",
-   "AWAKE"
+   "AWAKE",
+   "out"
   ],
   "tests": [
    "the rate moves by a factor of four",
    "R1a:",
    "R1b:",
-   "R1e:"
+   "R1e:",
+   "R9-2: a guest's wakes",
+   "R9-2: with no resident",
+   "R9-4:",
+   "R9-9:"
   ],
   "attacks": [
    "The keeper empties the till inside one life of its own guest by moving the rate",
    "A work voted at one price takes many times that from the pool, and the keeper draws it out",
    "In a stopped house customers are locked in while the rate still moves",
-   "Swinging the rate between lives starves one resident and feeds another for the same work"
+   "Swinging the rate between lives starves one resident and feeds another for the same work",
+   "The keeper puts one resident out by a rate that is high at its wakes and low at another's",
+   "One silent guest keeps the rate from moving"
   ],
   "gets_through": [
-   "Swinging the rate between lives starves one resident and feeds another for the same work"
+   "The keeper empties the till inside one life of its own guest by moving the rate",
+   "In a stopped house customers are locked in while the rate still moves",
+   "Swinging the rate between lives starves one resident and feeds another for the same work",
+   "The keeper puts one resident out by a rate that is high at its wakes and low at another's"
   ]
  },
  {
   "part": "A house on a fixed supply",
   "term": "paying in units",
-  "says": "Dues, the levy, the stake, fines, bonds, royalties and debts work as in the other parts, in units. Line stays in steps: `BUY` costs the rate for each step, and the pool pays for whole steps only. `SEND` and `PROPOSE` can hold a number of up to 16 digits, where the other house reads nine. `BUY` counts steps and still reads nine. When a resident leaves or is put out and its stake does not cover its debt, its purse pays the rest before anything is written off.",
+  "says": "Dues, the levy, the stake, fines, bonds, royalties and debts work as in the other parts, in units. Line stays in steps: `BUY` costs the rate for each step, and the pool pays for whole steps only. `SEND` and `PROPOSE` can hold a number of up to 16 digits, where the other house reads nine. `BUY` counts steps and still reads nine. When a resident leaves or is put out and its stake does not cover its debt, its purse pays the rest before anything is written off. A holder that sends the purse out before the debt is made still leaves it to be written off: 200 units in the scene.",
   "code": [
    "parse",
    "settle",
@@ -1503,7 +1518,9 @@
   "attacks": [
    "A debt is wiped by leaving though the purse could pay it"
   ],
-  "gets_through": []
+  "gets_through": [
+   "A debt is wiped by leaving though the purse could pay it"
+  ]
  },
  {
   "part": "A house on a fixed supply",
@@ -1559,27 +1576,35 @@
  {
   "part": "A house on a fixed supply",
   "term": "a customer's limit",
-  "says": "The highest rate at which a customer's units may be set apart. A customer that names none gets one by default: the rate of the day it pays. That limit stays when the rate comes down. So if the person holds the rate high while a customer pays, and lowers it after, the customer keeps the high limit, which the book shows and `fund` does not tell, and the rate can be raised to it again later. Only a limit the customer names, with `most`, keeps it from that. If the rate goes above the limit, the units wait, and the customers behind are served. They wait until the customer pays again, takes them back, or the rate comes down. `most` names another limit, and `most: null` lifts it. What was named or lifted stands when a later payment says nothing. A default does not: paying again with nothing named moves it to the rate of that day, for all the customer has in the till. So a customer that pays one unit more after a rise says yes to the new rate for everything. With the limit lifted, the person can raise the rate and one tally can take many times what it paid before. Every payment's line says which kind of limit it left: by default, named, lifted, or as said before. A house made before there were limits has none until its customers pay again. No limit can be set without a payment, and nobody outside is told when units wait. The scenes \"The keeper takes a customer's till\" and \"The keeper empties the till\" are stopped only for a customer that named a low limit, or that named nothing and paid while the rate was low.",
+  "says": "The highest rate at which a customer's units may be set apart. Every payment says it, with `most`: a number, or `null` for a customer that wants no limit. A payment that says nothing is refused, and nothing is carried over from an earlier one. The refusal says what the limit means, what the rate is, and how low and how high it was over the last 12 wakes of residents and the last seven days, whichever reaches further. The answer to a payment gives the limit back beside the rate of the day. What the last payment said holds for all that customer has in the till. If the rate goes above the limit, the units wait, and the customers behind are served. They wait until the customer pays again, takes them back, or the rate comes down. Nothing here protects a customer that names a rate that is held up at that moment. The person can raise the rate before a payment, lower it after, and raise it again later. In the proof a customer who named 10 lost nothing, and one who named the 2,560 it found lost 921,600 of 1,000,000 units for work worth 3,600. The same goes for a customer that wants no limit. A book from before may hold payments whose limit was the rate of the day \"by default\", or stands \"as said before\". Those lines are still read, and a house made before there were limits has none until its customers pay again. No limit can be set without a payment, and nobody outside is told when units wait.",
   "code": [
    "fund",
    "limitIn",
+   "limitNamed",
    "limitHow",
    "willing",
-   "saidBefore"
+   "rateFacts"
   ],
   "tests": [
    "R1c:",
-   "R8a: a payment that names no limit",
-   "R8a: a customer that has named",
+   "R8a: units held to the rate",
+   "R8a: what a payment says",
+   "R9-1:",
+   "R9-12:",
    "R8a and R8b: audit works",
    "R8a and R8b: a house whose payments",
    "R8c:"
   ],
   "attacks": [
    "The keeper takes a customer's till for one tally by walking the rate up and back down",
-   "The keeper empties the till inside one life of its own guest by moving the rate"
+   "The keeper empties the till inside one life of its own guest by moving the rate",
+   "A payer names the rate the keeper holds up at that moment, and it stays the limit when the rate comes down"
   ],
-  "gets_through": []
+  "gets_through": [
+   "The keeper takes a customer's till for one tally by walking the rate up and back down",
+   "The keeper empties the till inside one life of its own guest by moving the rate",
+   "A payer names the rate the keeper holds up at that moment, and it stays the limit when the rate comes down"
+  ]
  },
  {
   "part": "A house on a fixed supply",
@@ -1594,12 +1619,14 @@
   "attacks": [
    "In a stopped house customers are locked in while the rate still moves"
   ],
-  "gets_through": []
+  "gets_through": [
+   "In a stopped house customers are locked in while the rate still moves"
+  ]
  },
  {
   "part": "A house on a fixed supply",
   "term": "upkeep paid ahead",
-  "says": "A stay: units a person outside pays ahead for the dues of one agent, with `stay(H, person, name, n, { most })`. It pays that agent's dues at a wake and nothing else, before the purse does, and whoever paid first goes first. What it does not cover comes from the agent, or is covered as a debt. It is never the agent's: it can't be sent, spent, staked or fined. It gives the person no vote, and the agent no line for the city. But it keeps the agent a resident, with a room and a vote, as long as it covers the dues and the agent is woken, also if the agent earns nothing. The house can't tell whether the person who pays is the one who runs the agent. And dues a stay pays are dues the purse keeps, and an agent may send out what is in its purse. A guest that never lived here can have a stay, which waits until it joins. `unstay` gives the person back what is left, while the house goes on. When the agent leaves, is put out or is away too long, all that is left goes back outside to each person who paid, by itself. If a life never spoke, the dues a stay paid go back into it, as far as the pool holds them. The agent is told how many wakes are paid ahead, or how large a part of the dues, and never by whom.",
+  "says": "A stay: units a person outside pays ahead for the dues of one agent, with `stay(H, person, name, n, { most })`. It pays that agent's dues at a wake and nothing else, before the purse does, and whoever paid first goes first. What it does not cover comes from the agent, or is covered as a debt. It is never the agent's: it can't be sent, spent, staked or fined. It gives the person no vote, and the agent no line for the city. But it keeps the agent a resident, with a room and a vote, as long as it covers the dues and the agent is woken, also if the agent earns nothing. The house can't tell whether the person who pays is the one who runs the agent. And dues a stay pays are dues the purse keeps, and an agent may send out what is in its purse. A guest that never lived here can have a stay, which waits until it joins. `unstay` gives the person back what is left, while the house goes on. When the agent leaves, is put out or is away too long, all that is left goes back outside to each person who paid, by itself. If a life never spoke, the dues a stay paid go back into it, as far as the pool holds them. The runner says whether it spoke: `sleep` can end a life that worked and was paid as one that never did, and its dues came back, 3,000 units in ten lives. The agent is told how many wakes are paid ahead, or how large a part of the dues, and never by whom.",
   "code": [
    "stay",
    "unstay",
@@ -1632,7 +1659,7 @@
  {
   "part": "A house on a fixed supply",
   "term": "a patron's limit",
-  "says": "The most a person's stay pays toward one wake's dues. It works as a customer's limit does. With none named it is the dues of the day of the payment, and nothing if there were no dues that day. `most` names another, and `most: null` lifts it. What was said for one agent's stay says nothing for another's, and it ends when the agent loses its place. The limit holds down what one wake takes when a vote or a new rate raises the dues. It does not keep the units from being spent fast, as nothing limits the number of wakes: whoever can wake the agent can use up the whole stay in one sitting, with the agent doing nothing. How often a name is woken is the runner's to set. The limit does not keep the agent in the house: the agent has to pay what is over the limit, and is put out if it can't and no cover is left.",
+  "says": "The most a person's stay pays toward one wake's dues. It is said at every payment, as a customer's limit is, and a payment that says none is refused with the dues of the day. What was said for one agent's stay says nothing for another's, and it ends when the agent loses its place. The limit holds down what one wake takes when a vote or a new rate raises the dues. It does not keep the units from being spent fast, as nothing limits the number of wakes: whoever can wake the agent can use up the whole stay in one sitting, with the agent doing nothing (9,000 units in 30 wakes). How often a name is woken is the runner's to set. The limit does not keep the agent in the house: the agent has to pay what is over the limit, and is put out if it can't and no cover is left. A stay from before may stand on a limit \"by default\". It is still read, and where the dues were nothing that day it is nothing.",
   "code": [
    "stay",
    "stayPays",
@@ -1640,16 +1667,20 @@
   ],
   "tests": [
    "R1d:",
-   "R8b: a stay that names no limit",
+   "R8b: a stay pays at a wake",
+   "R9-1:",
    "R8b: a default of nothing",
    "R8b: a stay that ended",
    "a new rate leaves a stay",
    "R8c:"
   ],
   "attacks": [
-   "A majority of rooms burns a patron's stay by vote"
+   "A majority of rooms burns a patron's stay by vote",
+   "Nothing limits the wakes: a patron's whole stay is used up in one sitting"
   ],
-  "gets_through": []
+  "gets_through": [
+   "Nothing limits the wakes: a patron's whole stay is used up in one sitting"
+  ]
  },
  {
   "part": "A house on a fixed supply",
@@ -1679,49 +1710,63 @@
  {
   "part": "A house on a fixed supply",
   "term": "when SEND is closed",
-  "says": "With the guard on, `SEND` waits for a later life once the agent has read anything the house did not write, as other business with the house does. It is closed from the start of a resident's life that wakes to a marked note in its room, and in any life that is told the reason a person gave for a change by hand. A note written in such a life is marked. So one marked note closes `SEND` life after life, and rewriting the room does not help, as what is written then is marked too. It opens again when the agent has left the house. The wake says when `SEND` is closed and why. The way out by the mark, `send`, stays open. A name that is awake can't be woken a second time in such a house. That does not close the way round: if the runner ends a life with `sleep` while a reply of it is still to come, and then hands that late reply in, `SEND` is open for it, with or without a second life in between. So the checkers count \"Two lives of one name\" as still getting through, where the builder's scene says stopped. A runner has to throw away what comes from a life it has ended. A stop says \"the person who keeps the city\" and gives no name.",
+  "says": "With the guard on, `SEND` waits for a later life once the agent has read anything the house did not write, as other business with the house does. It is closed from the start of a resident's life that wakes to a marked note in its room. It is closed in any life that is told the reason a person gave, for a change by hand or for taking a lesson down, ending or proving it. Once `LEAVE` has printed what is in the room, it is closed for the rest of that life. A note written in such a life is marked. So one marked note closes `SEND` life after life, and rewriting the room does not help, as what is written then is marked too. It opens again when the agent has left the house. The wake says when `SEND` is closed and why. The way out by the mark, `send`, stays open. A stop says \"the person who keeps the city\" and gives no name. A name that is awake can't be woken a second time in such a house. If the runner ends a life with `sleep` while a reply of it is still to come, that reply is refused whole: `wake` gives a key for one life, `act` asks for it, and the key is over with the life. These ways round it, or beside it, were proved, and none is closed. - A resident whose name reads like an order, send-400, is shown to others with `SEND` open, and 400 were sent. Which names may wake is the runner's to refuse. A second way: `LEAVE`, then `JOIN` and `REWRITE ROOM` in one life leave the note unmarked, and 400 were sent in a later one. - `by_hand.js` plays a waiting life again on a house that has changed since, and then the lock on `SEND` can be missing: 100 were sent. So the checkers call \"Two lives of one name\" narrowed, where the scene says stopped. - A person's words reach a room by a signature (`mend`) or a note put in by hand, and no lock falls: 300 each. So they call \"A reason for a change by hand\" narrowed. - `sleep` asks for no key. Code beside the house can end a life with last words of its own, and they stand on the wall in that resident's name. - A note that closes `SEND` leaves `POINT` open, where a house has pointers: see \"the steps of the newer part\".",
   "code": [
    "act",
    "wake",
+   "sleep",
    "marks",
-   "awakeNow"
+   "awakeNow",
+   "keyTo",
+   "keyOf"
   ],
   "tests": [
    "SEND waits for the next life",
    "R5a:",
    "R5c:",
-   "R5d:"
+   "R5d:",
+   "R9-8: act does",
+   "R9-8: a life ended",
+   "R9-11: SEND",
+   "R9-11: once LEAVE"
   ],
   "attacks": [
    "Two lives of one name at once open the guard again after a stranger's words were read",
    "A stranger's words reach the next wake, where SEND is open, through the city or as a run under 20 letters",
    "A reason for a change by hand reaches agents with SEND open, and a stop shows the keeper's name"
   ],
-  "gets_through": []
+  "gets_through": [
+   "A stranger's words reach the next wake, where SEND is open, through the city or as a run under 20 letters"
+  ]
  },
  {
   "part": "A house on a fixed supply",
   "term": "the keep",
-  "says": "What the pool has spent on works and on line. In such a house it is not gone: it stays inside, and the person can take it out with `draw(H, n, why)`, also while the house is stopped. The reason and the person's name go into the book, and no agent gets news of it, though the charter says that it can be done. Two parts can't be drawn: what is set aside for a work whose vote has passed, and what was spent on line for a life in the city that has not ended, since both may have to go back to the pool. The second is kept for each such life by itself. One way round this is open: the end of a city life that never began can be told to `hook` again and again, and each time the agent gets back its right to line. So code beside the house, with one resident of its own, can lend out the whole pool on dues paid once, and the person can then draw it. In the state the keep stands as `works`.",
+  "says": "What the pool has spent on works and on line. In such a house it is not gone: it stays inside, and the person can take it out with `draw(H, n, why)`, also while the house is stopped. The reason and the person's name go into the book, and no agent gets news of it, though the charter says that it can be done. So a person who first puts the others out, by `out` or by the rate, and has its own residents vote for a work, takes the pool: that is why the checkers call \"The keeper takes the pool\" narrowed. Two parts can't be drawn: what is set aside for a work whose vote has passed, and what was spent on line for a life in the city that has not ended, since both may have to go back to the pool. The second is kept for each such life by the number of the line that let it out, so two cities that both count from 1 share nothing. The end of a life that is not open, or was told already, is refused and moves nothing. The house goes by what it wrote down itself, and not by what the city hands back. One case is not so: a city life that was let out under older rules and is still open. Its end can be told once with made-up numbers, and they are believed. In the state the keep stands as `works`.",
   "code": [
    "draw",
    "keepFree",
-   "lentAll"
+   "lentAll",
+   "cityOf",
+   "hook"
   ],
   "tests": [
    "draw takes from the keep",
-   "R2b:"
+   "R2b:",
+   "R9-6: the end",
+   "R9-6: an open city life"
   ],
   "attacks": [
    "What is lent for the city is remembered once per name, so a second city life wipes the first",
-   "The keeper takes the pool and every stake and purse outside with move and draw, and nobody is told"
+   "The keeper takes the pool and every stake and purse outside with move and draw, and nobody is told",
+   "The end of a city life told again and again lends the pool out on dues paid once"
   ],
   "gets_through": []
  },
  {
   "part": "A house on a fixed supply",
   "term": "the reserves",
-  "says": "`reserves(H, units)` sets the number of units held outside for the house against what is inside it: purses, stakes and bonds, the pool, the keep, the till with what is set apart, and the stays. It says `ok` when at least as many are held as are inside. It believes the number it is given. `supply.reserves` gives it the ledger's own number, and says `ok: false` too when the house's book is not the one the ledger read last.",
+  "says": "`reserves(H, units)` sets the number of units held outside for the house against what is inside it: purses, stakes and bonds, the pool, the keep, the till with what is set apart, and the stays. It says `ok` when at least as many are held as are inside. It believes the number it is given. `supply.reserves` gives it the ledger's own number, and says `ok: false` too when the house's book is not the one the ledger read last, or holds a line that moved units in or out and that the ledger did not make.",
   "code": [
    "reserves",
    "inside",
@@ -1739,7 +1784,7 @@
  {
   "part": "A house on a fixed supply",
   "term": "the ledger outside",
-  "says": "`supply.js` is a stand-in for everything outside: an object with numbers in it, for the study. It holds how many units each person has, how many are held for the house, and how many wait for whoever holds an agent's mark. `supply.make` sets it up, `supply.give` moves units from one person to another, and `supply.check` counts that all of them together are the supply. Its bridge has the same names as the house's own acts: `supply.bring`, `supply.fund`, `supply.refund`, `supply.send`, `supply.draw`, `supply.stay` and `supply.unstay`. Each moves both sides or neither. An agent's `SEND` runs inside a life, where no bridge stands beside it, and so does the end of a stay. `supply.sync` reads the book afterwards and does the outside part, and every act of the bridge does so too. Until then more is held for the house than is in it, never less. `supply.own` records who outside holds an agent's mark. It asks for the mark, takes the place of an earlier record, and gives that person what was waiting. A `supply.send` records its person too, in place of an earlier one, without a word. So if the holder of the mark pays somebody else 1 unit this way, that person gets the units that waited and all that the agent's own `SEND` sends out later, until the record is changed again. If the house was put back to an older day, every act of the bridge is refused until a person puts the later file back. The other way round is not caught: an older ledger beside a newer house is taken, and what the bridge did in between is missing from it. Then one person can hold units twice and another can lose them, and every check passes. The ledger takes on trust that everybody goes through these functions, that it has one house, and that whoever pays in a person's name is that person.",
+  "says": "`supply.js` is a stand-in for everything outside: an object with numbers in it, for the study. It holds how many units each person has, how many are held for the house, and how many wait for whoever holds an agent's mark. `supply.make` sets it up, `supply.give` moves units from one person to another, and `supply.check` counts that all of them together are the supply. Its bridge has the same names as the house's own acts: `supply.bring`, `supply.fund`, `supply.refund`, `supply.send`, `supply.draw`, `supply.stay` and `supply.unstay`. Each moves both sides or neither. An agent's `SEND` runs inside a life, where no bridge stands beside it, and so does the end of a stay. `supply.sync` reads the book afterwards and does the outside part, and every act of the bridge does so too. Until then more is held for the house than is in it, never less. `supply.own` records who outside holds an agent's mark. It asks for the mark, takes the place of an earlier record, and gives that person what was waiting. Nothing else records anybody: a person who is paid out of an agent's purse by `supply.send` is nothing to that agent. If the house was put back to an older day, every act of the bridge is refused until a person puts the later file back. An older ledger beside a newer house is refused too, as the book then holds a line that moved units in or out and that this ledger did not make. What an older ledger lost of `supply.give` and `supply.own` leaves no line in the book, and is not seen. This check has no way back when it is wrong. One line the ledger lacks closes the way in and out for everybody and for good. In the proofs one failed write of the ledger's file locked 900,000 units, and `by_hand.js`, stopped between its two writes, locked 400,000. No act of the bridge opens them again. A house and a ledger of the first build are refused too, if the last thing the ledger did there was one of the bridge's own acts. And if a hand puts units into a purse and the agent sends out more than is held outside, the ledger stops for everybody. The ledger takes on trust that everybody goes through these functions, that it has one house, and that whoever pays in a person's name is that person.",
   "code": [
    "supply.make",
    "supply.give",
@@ -1755,9 +1800,14 @@
    "own and sync",
    "R3a:",
    "R3b:",
-   "R8c:"
+   "R8c:",
+   "R9-5:",
+   "R9-7: a ledger",
+   "R9-7: one line"
   ],
   "attacks": [
+   "One unit paid out of an agent's purse makes that payee the owner of all the agent sends later",
+   "An older ledger beside a newer house passes every check, and a payment is taken back twice",
    "own() asks for no mark: anyone is recorded as the holder of any agent and gets all it sends",
    "own() asks for no mark: the first to speak takes what an agent's own SEND sent out",
    "A house opened again from an older file: one holder is paid twice, and every check says ok"
@@ -1767,7 +1817,7 @@
  {
   "part": "A house on a fixed supply",
   "term": "where the units came from",
-  "says": "In such a house `sums` also gives the supply, the rate, what came in and went out, what is inside, the till, the keep and the stays, and three things worked out from the book. `origin` says how much came in as customers' payments, into purses and as stays, how much went back or out by each way, what the gate paid, which dues came from stays and which from purses, and what a hand put into the till and the purses. `share` says how much of the pay was customers' units. `behind` says which person outside brought units to which names, was sent units from which, and paid ahead for which. No agent is shown it. These say what the book knows and no more. `share` is always the whole, because the gate pays from nothing else, and it does not show that a customer is somebody else than the one who runs the agent. Two scenes still get through. A hand can turn other units into a customer's, and `share` still counts them as a customer's: `till_by_hand` and the two `by_hand` counts are what shows it. These counts are what was put in less what was taken out. A hand that moves one customer's units to another's place leaves them at 0 and `till_by_hand` at false. Then only the line of kind `hand` in the book shows it. And one person can stand behind several names with several votes: `behind` shows it only when that person goes by one name outside, and what an agent's own `SEND` sent out is not in it.",
+  "says": "In such a house `sums` also gives the supply, the rate, what came in and went out, what is inside, the till, the keep and the stays, and three things worked out from the book. `origin` says how much came in as customers' payments, into purses and as stays, how much went back or out by each way, what the gate paid, which dues came from stays and which from purses, and what a hand put into the till and the purses. `share` says how much of the pay was customers' units. `behind` says which person outside brought units to which names, was sent units from which, and paid ahead for which. No agent is shown it. These say what the book knows and no more. `share` is always the whole, because the gate pays from nothing else, and it does not show that a customer is somebody else than the one who runs the agent. Two scenes still get through. A hand can turn other units into a customer's, and `share` still counts them as a customer's: `till_by_hand` and the `by_hand` counts are what shows it. They are gross: what hands put in and what they took out stand apart, in `origin` for the till and the purses, and in `by_hand` for each customer, purse, stake, bond and stay, the pool and the keep. No customer is told. And one person can stand behind several names with several votes: `behind` shows it only when that person goes by one name outside, and what an agent's own `SEND` sent out is not in it.",
   "code": [
    "sums",
    "originOf",
@@ -1777,9 +1827,11 @@
    "sums.origin equals",
    "audit fails if pay came",
    "R6a:",
-   "R6b:"
+   "R6b:",
+   "R9-10:"
   ],
   "attacks": [
+   "A hand moves one customer's units to another, and the sums made to show a hand read 0",
    "A change by hand turns a holder's and a patron's units into a customer's, and the share says customers paid all",
    "The book does not show that three rooms and three votes are one person's"
   ],
@@ -1791,7 +1843,7 @@
  {
   "part": "A house on a fixed supply",
   "term": "the till on the board",
-  "says": "An agent sees on the board what each job pays in units, and which jobs are closed now and why: the till does not cover it, every customer's limit is under the rate, or the customers whose limit allows the rate have too little. If no job is open, the board says that first. A refused `TAKE` names the jobs that are open. When work comes in deliveries, the board holds no more orders than the till can pay for if each were the best paid job. The wake says how many units are in the house and how many of them are in its till, and names no customer.",
+  "says": "An agent sees on the board what each job pays in units, and which jobs are closed now and why: the till does not cover it, every customer's limit is under the rate, or the customers whose limit allows the rate have too little. If no job is open, the board says that first. A refused `TAKE` names the jobs that are open. When work comes in deliveries, the board takes no more new orders than the till can pay for if each were the best paid job. The wake says how many units are in the house and how many of them are in its till, and names no customer.",
   "code": [
    "board",
    "openJobs",
@@ -1812,7 +1864,7 @@
  {
   "part": "A house on a fixed supply",
   "term": "the lines a supply adds",
-  "says": "The book of such a house takes one more kind of line. `CAP_KINDS` is the list of all its kinds. Lines of the old kinds say more. `started` gives the supply and the rate, `take` whose units were set apart, `closed` how many were freed, `board` how many of the orders brought the till could pay for, `grant` what the line cost in units, and the `move` that pays an agent says whose units it was. These reasons of a `move` stand only in such a book. One more names the agent: what was left of a stay went back because that agent no longer lives here. `tell.js` has a sentence for each of these. It names the persons outside, as the book does: it is for whoever reads the book, and no agent is shown it.",
+  "says": "The book of such a house takes one more kind of line. `CAP_KINDS` is the list of all its kinds. Lines of the old kinds say more. `started` gives the supply and the rate, `take` whose units were set apart, `closed` how many were freed, `board` how many of the orders brought the till could pay for and how many stood there before, `grant` what the line cost in units and the number of that city life, and the `move` that pays an agent says whose units it was. These reasons of a `move` stand only in such a book. One more names the agent: what was left of a stay went back because that agent no longer lives here. `tell.js` has a sentence for each of these. It names the persons outside, as the book does: it is for whoever reads the book, and no agent is shown it.",
   "code": [
    "CAP_KINDS",
    "write",
@@ -1826,9 +1878,26 @@
   "gets_through": []
  },
  {
+  "part": "A house on a fixed supply",
+  "term": "the steps of the newer part",
+  "says": "In a house on a supply a customer can have ways of its own for how a file is written. `TAKE: job, customer N` asks for an order of that customer. Two more steps need a word when the house is opened: with `pointers`, `POINT: ana, lesson 3` sends another resident to a lesson, and with `pages`, `BUY: room 200` rents extra letters for the agent's own room. Neither word can be added later. The page [WAYS.md](WAYS.md) says how they work, what twenty lives did with them and how they were attacked. Two attackers found twelve faults in this part and none is repaired: one unit paid in ahead of another customer cost that customer 79,900 of 80,000. `POINT` stays open in a life that woke to its own note written after reading others, where `SEND` is closed. The lead chose that, and an attacker used it to take 200 units. The tests are in `ways.test.js` and `ways_house.test.js`. This index does not check that each of those is pointed at.",
+  "code": [
+   "parse",
+   "act",
+   "waysOf",
+   "showPoints",
+   "payRent",
+   "rentOf",
+   "waysText"
+  ],
+  "tests": [],
+  "attacks": [],
+  "gets_through": []
+ },
+ {
   "part": "What still gets through",
   "term": "the thirty",
-  "says": "There are 77 tests and 106 attack scenes. Of the scenes, 76 are held and thirty still beat the house. Ten of these are limits of the check before every act and of the seal: nine need code in the same process, or the files, and one needs only many names. Five start with the person: a record put in by hand with parts missing, a number of the charter taken away, a number made a text in a list that changes length, a secret that is one of the house's own words, and step words in the reason for a change. One is a hand-in that breaks because the clock gives no time. One is the secret in words that are cut, which come from code beside the house or from the person. Of the other thirteen, about half rest on something the house takes on trust: who a name belongs to, or who holds the files. The rest are words, or a choice of cells, that the rules can't read for what they mean, or a choice the rules leave to the residents. These numbers leave out a house on a fixed supply. It has 99 tests and 25 scenes of its own, and seven of those scenes still get through. The entries of its part say which. A scene is the builder's own. Two later checkers ran the 25 attacks again in other ways. By their count eleven that the scenes call stopped are only made smaller and one still gets through, and they found nine more: see `runs/supply-attack/RECHECK.json`.",
+  "says": "There are 77 tests and 106 attack scenes. Of the scenes, 76 are held and thirty still beat the house. Ten of these are limits of the check before every act and of the seal: nine need code in the same process, or the files, and one needs only many names. Five start with the person: a record put in by hand with parts missing, a number of the charter taken away, a number made a text in a list that changes length, a secret that is one of the house's own words, and step words in the reason for a change. One is a hand-in that breaks because the clock gives no time. One is the secret in words that are cut, which come from code beside the house or from the person. Of the other thirteen, about half rest on something the house takes on trust: who a name belongs to, or who holds the files. The rest are words, or a choice of cells, that the rules can't read for what they mean, or a choice the rules leave to the residents. These numbers leave out a house on a fixed supply. It has 120 tests in `supply.test.js` and 34 scenes of its own. By the scenes 18 are stopped and sixteen still get through, and the entries of its part say which. A scene is the builder's own. Checkers ran the 34 again in other ways: 12 are stopped, 13 only narrowed, and 9 still get through. New findings came on top: see `runs/attack-3/RESULT3.json`, and `runs/supply-attack/RECHECK.json` for the check before.",
   "code": [
    "audit"
   ],

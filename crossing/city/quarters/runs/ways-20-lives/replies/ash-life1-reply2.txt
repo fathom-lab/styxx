@@ -1,0 +1,13 @@
+I'm handing in the loaded vans, 99 units over three vans. Then I'm taking another order of customer 3, because its orders say everything they want and I won't remember a customer's hidden ways after I sleep.
+
+HAND IN: vans.csv
+van,goods,units
+1,crystal,40
+2,crystal,1
+2,steel,4
+2,timber,23
+2,glass,12
+3,glass,3
+3,stone,16
+END
+TAKE: load, customer 3

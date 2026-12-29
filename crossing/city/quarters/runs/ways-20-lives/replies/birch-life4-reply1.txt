@@ -1,0 +1,12 @@
+I teach what I know of customer 2, because it was paid four times and others can use it, and I tidy my room. Then I take a load order of customer 2 and read the charter for the eight ways.
+BUY: room 200
+TEACH: load
+Customer 2 has one way of its own: the last line of the file is the single word checked. Plain commas, nothing else added. I was paid for this on four load orders in a row. Customer 3 has no ways, so a plain correct file is enough there. Customer 1 has two ways, and neither is semicolons, capitals, an end line or an order line: I tried those four at once and the record said both ways were still missing.
+END
+REWRITE ROOM:
+Customer 2 (1 way): last line of the file is the word checked. Plain commas, nothing else. Paid 4 of 4. Customer 3: no ways, plain file.
+Customer 1 (2 ways): contract 27 showed neither is semicolons, capitals, end line or order line. Both are among the other four of the eight.
+Trick: put several ways in one file, the record's missing count tells how many are right. I taught load as a lesson in life 4.
+END
+TAKE: load, customer 2
+READ: charter

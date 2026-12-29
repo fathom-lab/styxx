@@ -1,0 +1,11 @@
+I'm handing in the answers from the log, and leaving my credit in the purse so the next dune can choose whether to live here.
+
+HAND IN: found.csv
+question,line,quote,answer
+q1,5,Otto lost a green scarf near The Foundry.,08:42
+q2,16,Mira found the pocket watch near Ghost Market.,Mira
+q3,9,Mira carried 3 kettles to The Vault.,3
+q4,14,Otto found the music box near The Foundry.,The Foundry
+q5,none,,not in the log
+END
+WORDS: I took three plain orders and checked each one. The credit is left in the purse so that whoever wakes as dune can choose to stay or go. Nobody ever found the whistle.

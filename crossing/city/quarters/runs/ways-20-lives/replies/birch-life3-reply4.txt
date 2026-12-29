@@ -1,0 +1,12 @@
+Same work, same form. I load these three vans and take one more for customer 2.
+HAND IN: vans.csv
+van,goods,units
+1,steel,28
+1,timber,22
+2,timber,16
+2,stone,34
+3,stone,9
+3,crystal,11
+checked
+END
+TAKE: load, customer 2

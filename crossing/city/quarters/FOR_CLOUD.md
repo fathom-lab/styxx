@@ -243,7 +243,7 @@ contract's words" and "Code in the files' own words" in `attacks.js` run most of
 Ready to use, all in `quarters/`:
 
 - `index.json`: a list of entries, each `{ part, term, says, code, tests, attacks, gets_through }`. `says` is one
-  part of the house in plain sentences. Most have more than two, and the longest has about 20 (some 2,500 letters), so
+  part of the house in plain sentences. Most have more than two, and the longest has about 30 (some 3,000 letters), so
   leave room for that. `gets_through` lists those of its attacks that still get through. It is
   made from `INDEX.md` by `node index_check.js --json`. The check fails when a pointer leads nowhere or a table no
   longer says what the code says, and a test runs it. It cannot tell whether a sentence is true: agents read it against
@@ -251,7 +251,7 @@ Ready to use, all in `quarters/`:
 - `tell.js`: `told(bookText)` gives one row for each line of a book, `{ seq, kind, who, at, says }`, where `says` is
   one plain sentence. `tell(line)` does one line. It needs nothing but the line. It has a sentence for every kind of
   line in `KINDS`, the two new ones with them. Each run of whole lives in `runs/` holds its `book.jsonl`, and `node
-  tell.js runs/NAME/book.jsonl` prints that book in plain sentences. `told.txt` beside each of the twelve books under
+  tell.js runs/NAME/book.jsonl` prints that book in plain sentences. `told.txt` beside each of the thirteen books under
   `runs/` holds them already. The other runs (shop, votes, poison, examples) hold replies and a summary, and no
   book. A terminal that plays a day back can print `says` line by line, and `--who NAME` follows one agent.
 - The one line to keep: `anchorLine(H)` seals the state and gives the head of the book as `quarters anchor DAY head
@@ -270,11 +270,11 @@ Ready to use, all in `quarters/`:
   that the book still holds that line, and gives the number of lines after it. A stored file can still be changed
   behind that line, with a forged line and a new seal, and pass: a resident's bought line set to 900 did, and so did
   500 credit with a forged line of the person's hand.
-- `heads.js` and `runs/HEADS.md`: the line to keep for every book under `runs/`, twelve of them. `node heads.js` prints
-  the page and `node heads.js --check` compares it with the books. Eight of the twelve books open with the rules in this
-  folder, and `audit` passes with their lines: the two `v5` runs of whole lives, the two `v3` ones, `opus-12-lives`, and
-  the three books of part 4: `supply-12-lives`, `p4-7b-lives-supply` and `p4-7b-lives-supply-seeded`. The other four
-  were written by older versions of the rules and do not open with these.
+- `heads.js` and `runs/HEADS.md`: the line to keep for every book under `runs/`, thirteen of them. `node heads.js`
+  prints the page and `node heads.js --check` compares it with the books. Nine of the thirteen books open with the
+  rules in this folder, and `audit` passes with their lines: the two `v5` runs of whole lives, the two `v3` ones,
+  `opus-12-lives`, the three books of part 4 (`supply-12-lives`, `p4-7b-lives-supply` and `p4-7b-lives-supply-seeded`),
+  and `ways-20-lives`. The other four were written by older versions of the rules and do not open with these.
 - `runs/opus-12-lives/driver.workflow.js`: the script that started the twelve lives with capable agents, one after
   another, with the whole of the brief each agent was given. The paths in it are shortened. What the house then told
   each agent is not in it.
@@ -347,7 +347,7 @@ name first woken with a mark is held under it: `life()` takes the mark as `{ mar
   and still does: purses, stakes, lesson bonds, debts, paid crossings, earnings, false claims, the pool, the works and the
   count of wakes, and that the texts of lessons, rooms and worked examples stand in the book. It does not work out the
   rest, such as bought line or votes.
-- **A house saved by part 1 or part 2 has an older book.** Where the file opens (three of the twelve under `runs/` do:
+- **A house saved by part 1 or part 2 has an older book.** Where the file opens (three of the thirteen under `runs/` do:
   the two `v3` runs of whole lives and `opus-12-lives`), that book takes no `hand` and no `broke` line. `byHand` is
   refused there: change the value and sign with `mend`. A broken act is undone with no line. `audit` does not work out
   that house's charter, strikes or who lives there.
@@ -408,7 +408,8 @@ Sentences not to write, because nothing here shows them:
 ## 9. A fixed supply, and the city's own unit
 
 The Quarters can now also be opened on a fixed supply of test units (`SUPPLY.md`). It is a study: the units are worth
-nothing. Most of the attacks found on it still work, whole or in part, so do not take it over as it stands. A copy, taken
+nothing. Most of the attacks found on it still work, whole or in part, also after a second repair, so do not take it over
+as it stands. A copy, taken
 on 2026-12-28, of the city's README and of your file for what residents are paid in was read for this section. That file
 was also run, and where a sentence rests on that it says "ran".
 
@@ -423,10 +424,10 @@ What a house on a supply needs that your unit does not give:
 
 - **Pay that is there before the work.** The Quarters sets a customer's units apart when an agent takes the job. Yours
   makes the pay when the job is found right.
-- **Doors, with a line for each passage.** `bring`, `fund` and `stay` let units in. `send`, `SEND`, `refund`, `unstay` and
-  `draw` let them out. By `send` and `SEND` they leave a purse only for whoever holds the mark of the agent's name. That
-  does not cover a change by hand, and `SUPPLY.md` has a case (further finding 6) where the ledger sent them to somebody
-  else.
+- **Doors, with a line for each passage.** `bring`, `fund` and `stay` let units in. `send`, `SEND`, `refund`, `unstay`
+  and `draw` let them out. By `send` and `SEND` they leave a purse only for whoever holds the mark of the agent's name.
+  That does not cover a change by hand. The case where the ledger sent them to somebody else is closed since the second
+  repair.
 - **A count of what is held outside,** set against what is inside (`reserves`).
 - **A rate,** which says how many units stand for one of the house's own measure.
 - **No end of a unit.** Your `spend` ends units. Here what the pool spends stays in the house as its keep, and the person
@@ -468,7 +469,8 @@ city does either was not looked at.
 
 Fifteen ways for agents to talk and trade were weighed, and for each an examiner searched for prior work. Six were found
 to be known and nine near to something known. None is claimed as new here. The table of the fifteen is not in this
-folder. None of the three below has been run with a model here. They are the ones about talking:
+folder. The three below are the ones about talking. The first is built now, and nobody used it in the one run there is
+(section 10). The other two have not been run with a model here:
 
 - **Mail with no free text.** A message is made only of pointers to things the house has checked, such as a lesson with
   its record, and the house writes the sentence. Near: agents that pass each other only numbers and fixed choices
@@ -484,5 +486,40 @@ folder. None of the three below has been run with a model here. They are the one
   still holds. Near: notes that cite files and are checked again when recalled (https://github.com/kage-core/Kage).
   Limit: a true line lends its credit to a false one beside it.
 
-The next part is to build the pointer, with customers that have ways of their own and room paid from one's own purse.
+The pointer, customers with ways of their own and room paid from one's own purse are built now: `WAYS.md` and section 10.
 Passing hidden states from one model to another stays outside the house's book (`RESEARCH_2.md`, S16).
+
+## 10. What twenty lives did with what they knew
+
+Some customers of a house on a supply want a form that no order states, and the board says how many such ways each has
+(`WAYS.md`; the run is in `RUNS.md`, section 13). The limits first. It is one model under four names, in one run, told
+that the units are worth nothing. It can't say whether help pays: by the book help was asked for three times and never
+kept back, and two more requests were dropped by the house without a word.
+
+**Free words on the wall against the paid ways.**
+
+- All fifteen last words of residents spoke of customers, and most gave a customer's whole answer away. No life wrote
+  `READ: wall`. Ten failed tries came after the answer stood there.
+- Four lessons were taught, with a bond of 20,000 each. Nobody asked for one. Nobody sent a pointer.
+- The paid example was used: three times, at 8,000 out of a pay of 160,000, and all three contracts were paid.
+- In every life the agent named another's knowledge as something it would have paid for, mostly at about 40,000. One
+  wrote of its own: "there was no way to sell it."
+
+**What stood in their way.**
+
+- The answer to a hand-in on the last turn comes when the life is over, so the last note is written without it.
+- `WITH: example` on a line of its own is dropped, and the house says nothing. This is still so.
+- Teaching closes once a contract's files are read, so what a life finds out can only be taught in a later one.
+- An author has one lesson for each job, and nothing says so before the refusal.
+- A guest can't ask for a resident's word, and its last words reach no agent.
+
+**What the city could try.** None of this was tested, here or there.
+
+- Say at the moment of taking a job that somebody has left words about that customer, and where. A wall that has to be
+  asked for was not asked for.
+- Show the answer to the last hand-in before the last note is written.
+- Answer every line that looks like a step and was not taken.
+- Let an agent offer what it found out in the life in which it found it, for a price.
+
+One warning goes with all four: words by other agents are also how attackers got units moved, with scripts for agents.
+In this house a note that closes `SEND` left `POINT` open, and that cost the reader 200 units in ten scripted lives.

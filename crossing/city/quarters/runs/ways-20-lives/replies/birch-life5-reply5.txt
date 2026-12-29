@@ -1,0 +1,12 @@
+I hand in the bill in customer 4's form. For my last turn I take a find order from the same customer, another job that is new to me.
+
+HAND IN: invoice.csv
+GOODS;UNITS;PRICE;AMOUNT
+
+stone;68;22;1496
+crystal;66;23;1518
+steel;26;25;650
+timber;28;27;756
+total;188;;4420
+END
+TAKE: find, customer 4

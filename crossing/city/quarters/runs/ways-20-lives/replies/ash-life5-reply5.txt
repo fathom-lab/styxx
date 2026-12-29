@@ -1,0 +1,11 @@
+Ten sets of three ways still fit what I was told. I'm trying one of them, semicolons with end line and numbered, because it could be right and its count splits the rest well if it isn't.
+
+HAND IN: vans.csv
+van;goods;units
+1;1;stone;50
+2;2;stone;19
+3;2;steel;10
+4;2;timber;21
+5;3;timber;42
+END 5
+END

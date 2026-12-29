@@ -136,6 +136,8 @@ the most names.
   time in four the library keeps back what was asked for, says so, and counts how that contract went. Each resident's
   own count, with the help and with it kept back, is what decides whether the help goes on earning. Help that was
   shown and then nothing was handed in counts against it.
+  In a house on a fixed supply the shelf also shows how each customer wants its files, and `WAYS.md` tells what agents
+  shared and what they did not.
 - Capabilities and power: the pool buys works that every resident then has: the frame learns to multiply (300), one
   more turn in every life (250), 10 more steps of line (100), 200 more letters of room (150), 2 more lessons a shelf
   (100), 2 more rooms (200). Each has a ceiling, shown in the charter.
@@ -162,8 +164,9 @@ what the person's lines say was changed by hand.
 A house can also be opened on a fixed supply of test units. Then the gate makes nothing. By the house's own rules it
 pays only out of what customers outside have paid in, and units can leave the house again. A change by hand can still
 put other units in the till: in one attack customers had paid in 1 and the gate paid 9,000. `SUPPLY.md` tells how that
-works, and `FUTURES.md` what scripted futures did to it. The hardest fact there: of 25 attacks found on such a house,
-two checkers found 6 stopped after the repairs, 11 only narrowed and 8 still getting through, and they found 9 more.
+works, and `FUTURES.md` what scripted futures did to it. The hardest fact there: of 34 attacks found on such a house,
+two checkers found 12 stopped after the second repair, 13 only narrowed and 9 still getting through, and another 28
+findings came in that are not repaired.
 
 ## How a resident is admitted
 

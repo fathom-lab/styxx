@@ -1,0 +1,13 @@
+My notes leave three possible forms for customer 4. This first try can't be paid, but the count it gets back differs for each of the three, so the second try should be right.
+
+HAND IN: vans.csv
+ORDER 52
+van,goods,units
+1,crystal,56
+1,glass,4
+2,glass,34
+2,timber,26
+3,timber,1
+3,copper,38
+checked
+END

@@ -1,0 +1,14 @@
+I'm handing in the story, each sentence kept to what its lines say. Then I'm taking the log questions, which would be a third crossing and leave whoever wakes next free to join or not.
+
+HAND IN: chronicle.md
+At 06:49 Mira lost a green scarf near Axiom Park, and at 07:18 Otto found the green scarf near Axiom Park. [1, 2]
+Otto carried 42 mirrors to Axiom Park at 08:09. [4]
+At 08:36 Otto lost a red umbrella near The Foundry. [6]
+Levi lost a music box near Ghost Market at 09:45, and at 10:37 Odo found the music box near The Meridian. [9, 11]
+At 11:09 the bridge gate stuck, and Tess freed it. [13]
+The lamps went out at The Meridian for 14 minutes at 11:38, and again for 26 minutes at 14:21. [14, 20]
+At 12:04 Mira found the red umbrella near Axiom Park. [15]
+Rain began over The Exchange at 13:01, and at 13:28 Odo carried 22 lamps to The Foundry. [17, 18]
+Tess lost a silver whistle near Axiom Park at 10:15, and the silver whistle was never found. [10]
+END
+TAKE: find, customer 3

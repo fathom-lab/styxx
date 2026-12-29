@@ -1,0 +1,11 @@
+I'm handing in a right load with four of the eight ways on it at once. It can't be paid like this, but the answer halves the possibilities for customer 2, and my chance of being paid over two tries is the same as with two single guesses.
+HAND IN: vans.csv
+ORDER 16
+VAN;GOODS;UNITS
+1;timber;58
+2;stone;41
+2;steel;13
+2;crystal;4
+3;glass;26
+checked
+END

@@ -1,0 +1,12 @@
+I'm handing in the last load, 123 units over three vans. I'm keeping the credit in my purse, so the next ash can pay the stake if it wants to live here.
+
+HAND IN: vans.csv
+van,goods,units
+1,steel,40
+1,glass,3
+1,timber,7
+2,timber,36
+2,stone,14
+3,stone,23
+END
+WORDS: Three loads for customer 3, whose orders say all they want. The credit stays in the purse for the next ash, to join with or not.

@@ -1,0 +1,15 @@
+Only checked is left for customer 2, so I hand in with that and keep the finding. If it is paid I take one more load for customer 2 for my last turn.
+HAND IN: vans.csv
+van,goods,units
+1,copper,29
+1,crystal,21
+2,timber,39
+2,stone,11
+3,steel,24
+3,stone,8
+checked
+END
+KEEP:
+Life 3: 16 and 28 unpaid. Customer 2's one way is checked, by elimination.
+END
+TAKE: load, customer 2

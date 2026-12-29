@@ -1,0 +1,10 @@
+What I know leaves six possible forms for customer 4. I'm handing in one of them, semicolons + capitals + order line, because the answer also splits the rest if it is wrong.
+
+HAND IN: vans.csv
+ORDER 47
+VAN;GOODS;UNITS
+1;crystal;9
+1;copper;41
+2;copper;5
+2;timber;40
+END

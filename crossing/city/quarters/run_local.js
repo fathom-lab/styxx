@@ -47,7 +47,7 @@ function settle(H, name, by, job) {
 // ------------------------------------------------------------------------------------------- free lives in one house
 async function lives() {
   const n = num("agents", 6), rounds = num("lives", 8), H = house({ seed: SEED, person: "the person in charge", ...(arg("supply") ? { supply: num("supply"), rate: num("rate", 1) } : {}) }), names = NAMES.slice(0, n), log = [], seeded = process.argv.includes("--seeded");
-  if (H.q.cap && num("fund", 0)) q.fund(H, "shop", num("fund", 0));
+  if (H.q.cap && num("fund", 0)) q.fund(H, "shop", num("fund", 0), { most: H.q.cap.rate });      // every payment names its limit: this stand-in names the rate of the day, as a careless payer does
   if (seeded) names.forEach((x, i) => settle(H, x, i < 3 ? null : names[i % 3], "tally"));
   for (let r = 0; r < rounds; r++) for (const name of names) {
     const said = [], l = await q.life(H, name, t => chat(t, SEED * 1000 + log.length), (k, d) => { if (k === "end") said.push(...d.turns); });

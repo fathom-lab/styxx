@@ -27,8 +27,13 @@ Each future ran with 5 seeds. Ranges are of those 5 runs. The supply was 10,000,
   sha256 `189bd079…`, by the builder's report).
 - **Round two:** the same 18 and 7 more, 125 runs, on the rules after the repairs (`cdced1a6…`). Numbers here are from
   round two unless they say otherwise.
-- The `rules.js` in this folder (`19e88d1f…`) differs from that only in a comment and in which names show in a list. No
-  future was run on it for this page.
+- **Round three:** 3 of the 25 again, one seed, on the rules after the second repair (`22f3e167…`). That is the
+  `rules.js` in this folder, and the one `futures.js` runs on. They have a part of their own below. The other 22 were
+  not run in full on these rules.
+
+**So every number on this page outside that part, and every number in `runs/futures/RESULTS.json`, belongs to the rules
+before the second repair.** Where the page says "limits by default", it speaks of those rules. A payment without a
+limit is refused now.
 
 The full `audit`, `reserves` and the stand-in ledger outside held on every day of all 125 runs, and every unit of pay
 came from a customer. That includes the runs in which the house died.
@@ -82,14 +87,51 @@ Items 1 to 9 are what the scripts did in these runs, and no more.
    others 0.57 to 0.58.
 10. **One hole of round one is closed, but not the power behind it.** On the old rules, code beside the house could
     empty the pool with `q.move` and then `draw`, and `audit` passed (SUPPLY.md, finding 8, run again by a referee). Now
-    `q.move` refuses all seven such calls the tests try. The checkers still call the finding narrowed: by acts written
-    in the names of sleeping residents, 5,000 units were drawn out with no change by hand. A change by hand and then
-    `draw` takes any purse or stake, and the pool can be emptied with no hand line in the book (further finding 7).
+    `q.move` refuses all seven such calls the tests try. On the rules of round two the checkers still drew out 5,000 units
+    by acts written in the names of sleeping residents, and could empty the pool by a city life ended again and again.
+    Both are refused since the second repair. A change by hand and then `draw` still takes any purse or stake. And the
+    pool can still be drawn out with no hand line in the book, once the residents who vote no are put out (SUPPLY.md).
+
+## On the rules after the second repair
+
+**The greedy keeper went faster than before.** In 11a it now raises the rate fourfold on every day from day 30 to
+day 45. On day 35 the rate was 4,096,000, against 64,000 on the older rules. On day 46 it stood at 9,000,000,000,000, the
+most it can be. Before, it had come to 67,108,864,000 by day 112, and no further. The older rule held the rate to four
+times the lowest of the last 12 wakes. The second repair dropped that and asks for one round of residents' wakes, and
+here every resident wakes once a day. In the empty house there is no wait at all. The lead ordered it so, and that was
+wrong for this keeper.
+
+What it changed for the house in this one run: little. One work fewer was built (9 and not 10), so the pool ended
+600,000 units higher and the keeper drew 2.1 million units and not 2.7. No order was paid from day 30 on, the house
+stood empty from day 32, and the last sponsor left on day 43, as before. 644 orders were paid and sponsors made 204.1,
+both as before. The keeper's guest got 0, as customers name the rate of the day as their limit.
+
+|seed 1, 120 days|1a steady|11a keeper against till|13 two named limits|
+|---|---|---|---|
+|orders paid|2,675, same|644, same|1,637, same|
+|sponsors' result|962.6, same|204.1, same|395.5, same|
+|pool at the end, units|41,010,000, same|9,775,000 (before 9,175,000)|107,885,406, same|
+|moves of the rate|0, same|17 (before 13)|7, on the same days|
+|moves refused|0, same|75 (before 78)|0, same|
+|payments that name a limit|480 of 480 (before 0)|120 of 120 (before 0)|294 of 294 (before 2)|
+
+In 1a and 13 every daily number is the same as before. Only the lines of the book say another thing about the limits.
+The scripts now name what they used to get by default: the rate, or the dues, of the day. So these payers are careless,
+and their limit helps them no more than the default did.
+
+`audit`, `reserves`, the ledger outside and the share of customers' units held on every day of the three runs.
+
+Not shown: other seeds, the other 22 futures in full, and whether waiting for the round ever stops a keeper. It never
+did here. All 25 futures passed `--check` on these rules, which is 30 days and one seed.
+
+The three runs are the builder's. For this page their daily numbers were set beside those of round two. The runs
+themselves were not made again.
 
 ## Every future
 
-Means of 5 seeds, [lowest..highest]. *Put out* counts residents who lost their room. *Sponsors' result* is money taken
-out, less money put in, less running costs, without what agents still hold on day 120.
+Round two, on the rules before the second repair. Means of 5 seeds, [lowest..highest]. *Put out* counts residents who
+lost their room. *Sponsors' result* is money taken out, less money put in, less running costs, without what agents
+still hold on day 120.
 
 |Future|Residents, day 120|Orders paid|Put out|Sponsors' result|A right order cost|Pool, million units|Since round one|
 |---|---|---|---|---|---|---|---|
@@ -219,21 +261,27 @@ rooms, one life a day each, in shuffled order.
 
     node futures.js --table            prints the table of the kept results
     node futures.js --check            every future, one seed, 30 days; writes no results
-    node --test futures.test.js        23 tests
-    node futures.js --jobs 8           all 125 runs; WRITES OVER runs/futures/RESULTS.json
-    node futures.js --full FILE        the same, and every day of every run into FILE
+    node --test futures.test.js        25 tests
+    node futures.js --full FILE        all 125 runs, and every day of every run into FILE. Leaves RESULTS.json alone
+    node futures.js --over-results     all 125 runs; WRITES OVER runs/futures/RESULTS.json
 
-All of this was run on the kept copy with `cdced1a6…`. Neither the tests nor `--check` were run with the `rules.js` in
-this folder for this page.
+With neither `--full` nor `--over-results`, and without `--check` or `--table`, `node futures.js` runs nothing and ends
+with 1. `--over-results` goes only with all futures, seeds and days. A few futures alone go with `--full FILE --only
+"1a steady" --seeds 1`.
+
+`futures.js` runs on the `rules.js` beside it, which is `22f3e167…`. The kept results were made on `cdced1a6…`, so a
+new run does not give them again. The tests and `--check` were run for this page on a copy of this folder: 25 of 25
+tests passed, and `--check` held for all 25 futures.
 
 The full run took 50 minutes, by the builder's word. The results lie in `runs/futures/RESULTS.json`: every summary, every
 fifth day, and the days on which something turns.
 
-**What was checked for this page,** on a kept copy of round two's code. The numbers were counted again from
+**What was checked for round two,** on a kept copy of its code. The numbers were counted again from
 `RESULTS.json`. Spans of days, and the comparison with round one, came from two larger files that are not in this folder.
 Eight of the 125 runs were made again in full (1a seed 1, 2b seed 3, 8b seed 2, 11a seed 1, 11b seed 1, 11c seed 3, 12
-seed 4, 13 seed 2), and each gave the same book and the same numbers. The tests passed, 23 of 23, and `--check` held for
-all 25 futures. The other 117 full runs are the builder's word.
+seed 4, 13 seed 2), and each gave the same book and the same numbers. The tests passed, 23 of 23 at that time, and
+`--check` held for all 25 futures. The other 117 full runs are the builder's word.
 
-The full tables of round two can be made again with `--full`. Round one's results and its `rules.js` are not in this
-folder, so the column "Since round one" cannot be checked from here.
+The full tables of round two can be made again with `--full` only on the older `rules.js`, which is not in this folder.
+Round one's results and its `rules.js` are not in this folder, so the column "Since round one" cannot be checked from
+here.

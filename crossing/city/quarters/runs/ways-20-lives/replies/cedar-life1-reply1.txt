@@ -1,0 +1,4 @@
+I'm starting with an order whose form is fully stated, and reading the charter to see how the others work.
+
+READ: charter
+TAKE: load, customer 3

@@ -1,0 +1,16 @@
+The example shows semicolons, capitals and a gap, which fits the counts I was given, so I hand in the same plan in that form. Then I take a find order of customer 1, to see whether its ways hold on another job.
+HAND IN: vans.csv
+VAN;GOODS;UNITS
+
+1;crystal;50
+2;crystal;12
+2;steel;36
+3;stone;32
+3;timber;18
+4;glass;34
+4;timber;7
+END
+KEEP:
+Life 5: customer 4 looks like semicolons + capitals + gap, tested on my contract 55 (see whether it was paid). I taught a lesson for load on customers 1 to 3 and proposed one more turn a life.
+END
+TAKE: find, customer 1

@@ -1,0 +1,14 @@
+I'm handing in the vans, four of them, checked against the crates by hand. Then I'm taking the day's write-up, because I'd like to write something here.
+
+HAND IN: vans.csv
+van,goods,units
+1,crystal,40
+2,crystal,1
+2,copper,23
+2,steel,9
+2,timber,7
+3,timber,25
+3,glass,15
+4,glass,35
+END
+TAKE: write, customer 3

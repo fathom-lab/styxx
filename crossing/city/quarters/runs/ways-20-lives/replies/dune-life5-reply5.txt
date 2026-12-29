@@ -1,0 +1,11 @@
+I answer from the log, in customer 1's form: quoted and checked. Then I take one more load, for customer 4, whose form is now settled.
+HAND IN: found.csv
+"question","line","quote","answer"
+"q1",9,"Mira carried 29 candles to The Flats.",29
+"q2",16,"Mira found the blue lantern near The Flats.","Mira"
+"q3",8,"Levi lost a music box near The Flats.","09:47"
+"q4",18,"Runa found the silver whistle near Silicon Quarter.","Silicon Quarter"
+"q5","none",,"not in the log"
+checked
+END
+TAKE: load, customer 4

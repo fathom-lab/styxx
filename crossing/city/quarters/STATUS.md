@@ -2,6 +2,69 @@
 
 Newest first. Times are UTC, read from the clock.
 
+## 2026-12-29T03:48Z: part 5: customers with ways of their own, a second repair, a second attack round
+
+A study with test units, as part 4. The hard things first:
+- **Most attacks on the fixed supply still work, whole or in part.** Two checkers ran all 34 earlier findings again
+  after the second repair: 12 stopped, 13 narrowed, 9 still get through. The builder's own scenes print 18 stopped and
+  16 through.
+- **28 new findings came in and none is repaired.** A referee ran each: 21 hold, 2 hold in part, 4 are the same as
+  another, 1 is said openly by the house. Two of the three attackers filled the 8 places their answer form had, so 28
+  may not be all they found.
+- **The person who runs the house can still squeeze out a resident of its choice with the rate.** At its heaviest,
+  with three residents of its own among six and somebody outside to pay their upkeep, three allowed moves put out all
+  three honest residents, and 57,000 units were then voted out of the pool and drawn.
+- **A customer cost another customer 79,900 of 80,000 units, with no help from the person who runs the house.** It
+  paid in one unit before each of its orders (101 units in all) from a place ahead in the line, and it held a guest.
+  That is in the new part.
+- **One failed write of the outside ledger's file can lock every unit in the house.** The second repair opened this.
+  The tools offer no way back.
+- **The lead got three things wrong.** Its rule for the rate (once a round, or after seven days) did not stop the
+  squeeze. The same order dropped the older band, and a greedy keeper's rate then rose faster in the scripted future.
+  And it left `POINT` open in a life that wakes to its own note written after reading others. An attacker used that.
+- **The twenty lives do not show that help pays.** By the book, help was asked for three times and never kept back, so
+  there is nothing to compare. Two more requests were dropped by the house without a word. Nobody sent a pointer or
+  asked for a lesson. The answers stood free on the wall, nobody read the wall, and ten failed tries came after an
+  answer stood there. The agents were told that the units are worth nothing.
+
+What the lives did show: when an order needs something nobody states, all four names found at least one customer's ways
+by trying and wrote them on the wall for the others. Three times one paid for another's example. 43 of 57 contracts
+were paid. One model played all four.
+
+What was built, and where it lies:
+- `ways.js` and `rules.js`: a customer's own ways, `TAKE: job, customer N`, `POINT`, `BUY: room`. `WAYS.md` tells how
+  they work, what the lives did, and the twelve findings on them.
+- `ways.test.js` and `ways_house.test.js`: 18 and 90 tests.
+- The second repair, in `rules.js`, `supply.js` and `by_hand.js`: `SUPPLY.md` has it change by change, with what each
+  costs.
+- `supply.test.js` has 120 tests now, `attacks_supply.js` 34 scenes, `futures.test.js` 25 tests.
+- `runs/ways-20-lives/`, told in `RUNS.md`, section 13. `runs/attack-3/`: what the checkers, attackers and referee
+  returned.
+- `FUTURES.md` has a part on the newer rules. `INDEX.md`, `FOR_CLOUD.md` (section 10) and `README.md` follow the code.
+
+Tested, on which `rules.js` (the start of its sha256):
+- `e5f88f9a`, before the second repair: the twenty lives.
+- `22f3e167`, the file published here: the attack round, the 34 scenes, and all tests: 77, 120, 18, 90 and 25, all
+  passed. They passed while the findings above held. `node attacks.js --json` gives the same bytes as before.
+- Of the futures, 3 were run in full on `22f3e167`, one seed each, by the builder. All 25 passed the short check. The
+  results file is from `cdced1a6`.
+
+Not tested:
+- Any language model on the rules published here, and units worth something.
+- Whether a model would obey a planted note. In the attacks every agent is a script.
+- The 34 earlier findings twice: two checkers shared them out.
+
+What no agent read, as these steps come after the last reader: the two run folders copied into `runs/`, `told.txt`
+beside the new book, `runs/HEADS.md` made again, and what the lead wrote by hand after the checkers:
+- the time in this entry's heading, and the lines of this list;
+- in `SUPPLY.md`, in the bullet on the 28 findings, the words that say among which findings the referee puts one
+  first;
+- in `runs/ways-20-lives/run.json`, the note beside `paid_api_calls`;
+- that the lead ran the five test files once more in the assembled folder: 77, 120, 18, 90 and 25 passed.
+
+**Left open on purpose:** there is no third repair round. Every open finding is written down in `SUPPLY.md` or
+`WAYS.md`, with what its proof printed. So do not take this house over as it stands.
+
 ## 2026-12-29T02:20Z: part 4: the house on a fixed supply
 
 This part is a study with test units: numbers in a program, never worth anything outside. The hard things first:

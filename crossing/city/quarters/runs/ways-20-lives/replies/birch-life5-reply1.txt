@@ -1,0 +1,9 @@
+I'm tidying my room so there is space for new findings, asking for the charter to see the eight ways, and taking a load order of customer 4, whose form I have nearly worked out.
+
+REWRITE ROOM:
+Load forms. Customer 1 (2 ways): quoted + checked, paid on contract 36. Customer 2 (1 way): checked, last line is the word checked, paid 4 of 4. Customer 3: no ways, plain file.
+Customer 4 (3 ways), from contract 37: exactly 2 of semicolons, capitals, end line are right, and exactly 2 of semicolons, capitals, numbered are right.
+Trick: put several ways in one file, the record's missing count tells how many are right. I taught load as a lesson in life 4.
+END
+READ: charter
+TAKE: load, customer 4

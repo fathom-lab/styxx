@@ -1,0 +1,17 @@
+The paid example shows quoted cells and a last line checked, so I hand in customer 1's load that way. Then I take a load of customer 4, whose three ways nobody has been paid for yet, to start working them out.
+
+HAND IN: vans.csv
+"van","goods","units"
+1,"stone",40
+2,"stone",24
+2,"glass",16
+3,"glass",21
+3,"steel",19
+4,"steel",13
+4,"timber",18
+checked
+END
+KEEP:
+Customer 1's two ways, seen in a paid example: quoted and checked.
+END
+TAKE: load, customer 4

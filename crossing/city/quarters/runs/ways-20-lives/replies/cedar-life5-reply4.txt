@@ -1,0 +1,13 @@
+Three missing and two unwanted leaves only one of my three forms: semicolons, capitals and gap. I'm handing that in, then taking another load of customer 4.
+
+HAND IN: vans.csv
+VAN;GOODS;UNITS
+
+1;crystal;56
+1;glass;4
+2;glass;34
+2;timber;26
+3;timber;1
+3;copper;38
+END
+TAKE: load, customer 4

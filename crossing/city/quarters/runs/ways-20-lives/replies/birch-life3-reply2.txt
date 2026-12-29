@@ -1,0 +1,13 @@
+I load the vans in order and end the file with the word checked, the one way left for customer 2. If it is paid I take another load of the same customer.
+HAND IN: vans.csv
+van,goods,units
+1,crystal,40
+2,crystal,11
+2,timber,29
+3,timber,22
+3,glass,18
+4,glass,12
+4,stone,14
+checked
+END
+TAKE: load, customer 2

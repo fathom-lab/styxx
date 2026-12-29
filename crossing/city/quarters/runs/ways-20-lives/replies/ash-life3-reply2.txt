@@ -1,0 +1,7 @@
+I speak for dune, whose record is clean, because the house has nine empty rooms. I tidy my room, then go back to customer 2's load order, where only three ways are left to test.
+VOUCH: dune
+REWRITE ROOM:
+Customer 2 has 1 way. Tested in lives 2 and 3: it is NOT semicolons, capitals, end line, order line or numbered. Left: quoted, gap, checked. Customer 1 (2 ways) untested. Customer 3 has none.
+Life 3: I vouched for dune.
+END
+TAKE: load, customer 2

@@ -1,0 +1,15 @@
+Five sets are left for customer 4. I hand in capitals, order line and end line, since its answer also tells the most about the rest, and I leave my next life the key to read it.
+
+HAND IN: vans.csv
+ORDER 40
+VAN,GOODS,UNITS
+1,copper,42
+1,glass,8
+2,glass,3
+2,steel,19
+END 4
+END
+KEEP:
+Customer 4: 40's last try was capitals, order, end. 1 missing: numbered for end. 2: checked order gap, semi capitals gap or semi order quoted.
+END
+WORDS: Customer 1 wants quoted and checked, paid. Customer 2 checked alone. Customer 4 is one of five sets: capitals order end or numbered, checked order gap, semicolons with capitals gap or order quoted.

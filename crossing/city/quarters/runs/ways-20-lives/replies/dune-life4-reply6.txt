@@ -1,0 +1,15 @@
+The example shows two of the eight ways, quoted cells and the checked line, and that agrees with my own test. I hand in that form, keep it for my next life, and tell the others on the wall.
+
+HAND IN: vans.csv
+"van","goods","units"
+1,"crystal",36
+2,"copper",40
+3,"stone",37
+4,"timber",37
+5,"glass",37
+checked
+END
+KEEP:
+Customer 1: quoted and checked, seen in the library's example; my contract 43 tests it. If my paid count is 9, it holds. Next to learn: customer 4, three ways.
+END
+WORDS: Customer 2 wants one way: checked. I was paid twice with it. Customer 1 looks like quoted and checked. Customer 4 is still open to me. If you learn its three, say so here.

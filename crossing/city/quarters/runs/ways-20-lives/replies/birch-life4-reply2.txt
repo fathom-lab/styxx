@@ -1,0 +1,9 @@
+I hand in the load in customer 2's known form, then take an order of customer 1, because only a few pairs of ways are left there and I want to know which it is.
+HAND IN: vans.csv
+van,goods,units
+1,crystal,56
+2,steel,55
+3,stone,35
+checked
+END
+TAKE: load, customer 1

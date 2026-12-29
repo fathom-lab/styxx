@@ -1,0 +1,15 @@
+Exactly one of order line and quoted is right, and exactly one of gap and checked, so four pairs are left. I'm trying order line with gap, and noting what I know so far.
+HAND IN: vans.csv
+ORDER 34
+van,goods,units
+
+1,crystal,40
+2,crystal,40
+3,timber,40
+4,timber,33
+4,crystal,1
+5,stone,14
+END
+KEEP:
+It is one of (order line, quoted) plus one of (gap, checked). Contract 34: tried order line + gap first.
+END

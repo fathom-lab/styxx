@@ -1,0 +1,14 @@
+Two of the four I put in are wanted, and one of the four I left out. 24 sets are left, so I use this second try to split them as evenly as I can rather than to hope for pay, and take another order of customer 4 to go on.
+
+HAND IN: vans.csv
+van;goods;units
+1;1;timber;15
+2;1;copper;25
+3;2;copper;40
+4;3;copper;12
+5;3;glass;28
+6;4;glass;13
+END 6
+checked
+END
+TAKE: load, customer 4

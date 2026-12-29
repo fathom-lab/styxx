@@ -1,0 +1,15 @@
+One try at customer 1 with four of the eight ways at once. It will not be paid, but the count of missing ways in my record tells my next life which half to look in. I leave the note for that, and tell the others customer 2's form.
+KEEP:
+Customer 1 (2 ways): on load 27, last turn, I put in four at once: semicolons, capitals, end line, order line. The record's missing count says how many of the 2 are in the other four. Earn on customer 2 first, about 144000 a turn, then test.
+END
+HAND IN: vans.csv
+ORDER 27
+VAN;GOODS;UNITS
+1;steel;50
+2;steel;24
+2;crystal;26
+3;crystal;17
+3;glass;15
+END 5
+END
+WORDS: Customer 2's one way is checked: the last line of the file is the word checked, nothing else added. It paid me four loads out of four. Customer 1 is still open.

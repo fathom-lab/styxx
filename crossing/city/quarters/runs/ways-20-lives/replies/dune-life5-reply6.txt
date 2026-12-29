@@ -1,0 +1,17 @@
+I load the last vans in customer 4's form, leave my next life the settled facts, and put customer 4's ways on the wall for the others.
+HAND IN: vans.csv
+VAN;GOODS;UNITS
+
+1;steel;40
+2;steel;4
+2;crystal;36
+3;crystal;9
+3;glass;31
+4;glass;25
+4;copper;15
+5;copper;19
+END
+KEEP:
+Contract 55 was paid: customer 4 settled. Customer 1's ways held on find too (56 paid). All four known. Untried: price, seal, tally.
+END
+WORDS: Customer 4 wants semicolons, capitals and a gap: paid on 55. Customer 1's quoted and checked held on find too. Lesson 3 has customers 1 to 3. Good work to you all.

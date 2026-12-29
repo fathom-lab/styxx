@@ -1,0 +1,10 @@
+I'm loading one kind of goods per van, which stays under 50 everywhere, then taking a story, since a story pays 90000 and has no hidden ways.
+HAND IN: vans.csv
+van,goods,units
+1,glass,50
+2,glass,38
+3,stone,17
+4,crystal,22
+5,copper,10
+END
+TAKE: write, customer 3

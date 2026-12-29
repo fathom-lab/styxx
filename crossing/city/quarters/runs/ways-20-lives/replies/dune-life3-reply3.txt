@@ -1,0 +1,12 @@
+Customer 2's way is one of semicolons, capitals, end line or checked. I'm trying semicolons alone, a one in four guess, and taking another order of the same customer to use what I learn.
+
+HAND IN: vans.csv
+van;goods;units
+1;crystal;19
+1;stone;41
+2;stone;30
+2;glass;21
+2;timber;9
+3;timber;2
+END
+TAKE: load, customer 2

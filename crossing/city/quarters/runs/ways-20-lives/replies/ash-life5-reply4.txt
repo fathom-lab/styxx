@@ -1,0 +1,16 @@
+Two of semicolons, capitals, end line and order line are customer 4's, plus one of the other four. I'm spending this last try on another four-way test and taking a fresh order of the same customer to use what it tells me.
+
+HAND IN: vans.csv
+"VAN";"GOODS";"UNITS"
+1;1;"stone";40
+2;2;"stone";17
+3;2;"steel";23
+4;3;"steel";9
+5;3;"copper";18
+6;3;"crystal";13
+7;4;"crystal";3
+END
+KEEP:
+Customer 4: 2 of (semicolons, capitals, end line, order line) + 1 of (numbered, quoted, gap, checked). Contract 45.
+END
+TAKE: load, customer 4

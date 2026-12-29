@@ -1,0 +1,7 @@
+My paid count is still 6, so customer 2's way is not capitals. I tidy my room to say so, then take a load of customer 2 to settle whether it is the end line or the checked column.
+
+REWRITE ROOM:
+Customer 2 has one way. Tested one by one and wrong: semicolons (contract 31), capitals (contract 32). So it is end line or checked: settled in life 4, see below if a line follows. Customer 3 has none, plain table is paid. Customer 1 has two ways, customer 4 three, untested by me.
+END
+READ: charter
+TAKE: load, customer 2

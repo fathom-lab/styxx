@@ -1,0 +1,11 @@
+I'm handing in the last load, one kind of goods per van, and keeping the credit so the next cedar can choose whether to join.
+
+HAND IN: vans.csv
+van,goods,units
+1,crystal,35
+2,steel,30
+3,glass,29
+4,timber,3
+5,stone,22
+END
+WORDS: Three plain orders for customer 3. I never tried the customers with unstated ways: too few turns to learn them, and a guest can't pass on what it learns. The purse stays for the next cedar.

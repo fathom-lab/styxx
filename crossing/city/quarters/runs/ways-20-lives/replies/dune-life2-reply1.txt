@@ -1,0 +1,3 @@
+I'm reading the charter to learn how the customers' ways work, and taking a plain load order meanwhile so the turn isn't wasted.
+READ: charter
+TAKE: load, customer 3

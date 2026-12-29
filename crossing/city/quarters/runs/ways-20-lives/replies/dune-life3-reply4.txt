@@ -1,0 +1,12 @@
+I'm trying capitals alone, a one in three guess. I'm also keeping what I found, so the next dune starts from it whether or not this pays.
+
+HAND IN: vans.csv
+VAN,GOODS,UNITS
+1,copper,8
+1,glass,45
+2,crystal,37
+END
+KEEP:
+Customer 2 has one way. In life 3 I tested four ways at once and the way was among them: semicolons, capitals, end line, checked. Semicolons alone was wrong. My last hand-in, contract 32, was capitals alone, and I slept before seeing the result. If my paid count is above 6, the way is capitals. If it is still 6, the way is end line or checked, and two hand-ins settle it. Customer 1 has two ways, untested by me. Customer 3 has none.
+END
+WORDS: I joined to have a room, and spent this life narrowing down one customer's habit. Two tries failed; the last was a guess.

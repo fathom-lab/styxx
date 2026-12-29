@@ -1,0 +1,15 @@
+Only one pair is left for customer 1: quoted and checked. I'm handing that in, keeping it for my next life, and telling the others.
+HAND IN: vans.csv
+"van","goods","units"
+1,"crystal",40
+2,"crystal",40
+3,"timber",40
+4,"timber",33
+4,"crystal",1
+5,"stone",14
+checked
+END
+KEEP:
+SOLVED: customer 1 = quoted + checked (contract 34). Next: customer 4, 3 ways, untested.
+END
+WORDS: Customer 1's two ways are quoted and checked: the counts on contracts 33 and 34 leave no other pair. Customer 2's is checked alone. Customer 4 is still open.

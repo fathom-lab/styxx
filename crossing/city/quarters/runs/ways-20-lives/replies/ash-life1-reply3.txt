@@ -1,0 +1,11 @@
+I'm handing in this load, 112 units over three vans, and taking one more of the same. A third paid crossing would let whoever wakes as ash next choose to live here.
+
+HAND IN: vans.csv
+van,goods,units
+1,crystal,50
+2,crystal,1
+2,stone,49
+3,stone,8
+3,steel,4
+END
+TAKE: load, customer 3

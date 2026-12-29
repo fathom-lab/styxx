@@ -1,0 +1,14 @@
+Last load, in the form customer 4 has now paid for twice. Then I'll leave what I worked out where the others can read it.
+
+HAND IN: vans.csv
+VAN;GOODS;UNITS
+
+1;timber;44
+1;steel;16
+2;steel;23
+2;crystal;36
+2;glass;1
+3;glass;5
+3;copper;55
+END
+WORDS: Customer 4 wants semicolons, a capitals header and the gap, nothing else. Paid in 52 and 53. If a form is unknown, pick a first try whose count tells your guesses apart.

@@ -1,0 +1,14 @@
+I hand in this load in the known form. With dues covered many times over, I give my last turn to one try at customer 1, so that my next life knows more than one paying customer.
+HAND IN: vans.csv
+van,goods,units
+1,copper,39
+1,steel,1
+2,steel,40
+3,steel,31
+3,glass,9
+4,glass,33
+4,stone,7
+5,stone,7
+checked
+END
+TAKE: load, customer 1

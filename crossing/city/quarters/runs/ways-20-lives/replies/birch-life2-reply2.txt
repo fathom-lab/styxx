@@ -1,0 +1,13 @@
+I'm putting four of the eight ways in this first try. It can't be paid like this, but the answer tells me which half customer 2's way is in.
+
+HAND IN: vans.csv
+ORDER 14
+VAN;GOODS;UNITS
+1;copper;10
+1;stone;30
+2;stone;8
+2;steel;32
+3;steel;9
+3;timber;16
+END 6
+END

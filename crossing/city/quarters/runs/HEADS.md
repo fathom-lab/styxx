@@ -21,3 +21,4 @@ has noted the commit's own number. To check a book against a line: open the hous
 | `runs/v3-7b-lives-seeded` | 1254 | `quarters anchor 2026-12-28 head 9229c820570b5d87273ebb6929ae930a956616ef897694f151f6eb4aa1672454 seq 1254` | opens with the rules in this folder, and audit passes with this line |
 | `runs/v5-7b-lives` | 756 | `quarters anchor 2026-12-28 head 9ea6c241c457089e16951cec5769ab7ab3ae5afeb37d72d5e0e4236694532d5e seq 756` | opens with the rules in this folder, and audit passes with this line |
 | `runs/v5-7b-lives-seeded` | 1253 | `quarters anchor 2026-12-28 head d24cd2da010a941b3c9c74d52dc27994efcf72033272c5c5ccc0019b133f73f1 seq 1253` | opens with the rules in this folder, and audit passes with this line |
+| `runs/ways-20-lives` | 562 | `quarters anchor 2026-12-29 head ca0b13122756be138ad37ce22733da90db6b17508f06bae4dad88d8880409b59 seq 562` | opens with the rules in this folder, and audit passes with this line |

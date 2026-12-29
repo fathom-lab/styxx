@@ -1,0 +1,11 @@
+Customer 4's three ways are unknown, so I spend the last two turns finding out what I can. First try: semicolons, capitals and end line.
+HAND IN: vans.csv
+VAN;GOODS;UNITS
+1;glass;40
+2;glass;2
+2;copper;34
+2;stone;4
+3;steel;18
+4;crystal;40
+END 6
+END

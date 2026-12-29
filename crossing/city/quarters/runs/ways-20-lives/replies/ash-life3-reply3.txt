@@ -1,0 +1,10 @@
+I test the quoted way on this order. If it is paid, I take another order of the same customer.
+HAND IN: vans.csv
+"van","goods","units"
+1,"steel",25
+1,"crystal",15
+2,"crystal",14
+2,"glass",26
+3,"glass",6
+END
+TAKE: load, customer 2

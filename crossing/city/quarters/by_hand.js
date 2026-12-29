@@ -20,19 +20,26 @@
      node by_hand.js give FROM TO N         units from one person outside to another
      node by_hand.js own NAME PERSON        with NAME's MARK in the environment: what NAME sends out by its own step goes to PERSON
      node by_hand.js bring PERSON NAME N    a person's units into the purse of an agent that has woken here
-     node by_hand.js fund PERSON N [RATE]   a customer's units into the till: the gate pays for checked work only out of it. RATE is
-                                            the highest rate at which they may be used. With none named, a limit named or lifted before
-                                            stands. If there was none, it is the rate of the day, for everything that customer has in
-                                            the till ("none" takes the limit away)
+     node by_hand.js fund PERSON N RATE|none   a customer's units into the till: the gate pays for checked work only out of it. RATE is the
+                                            highest rate at which they may be used, for everything that customer has in the till, and
+                                            none says that it wants no limit. It is said at every payment: without it nothing is paid,
+                                            and what the limit means and where the rate has been is shown instead
+     node by_hand.js fund PERSON N RATE|none ways K   at a customer's first payment only: it has K ways of its own (1, 2 or 3)
+                                            that a file handed in for its orders must also keep. The house never says which
+                                            they are. house.json holds what they are drawn from: never show it to an agent
      node by_hand.js refund PERSON N        a customer takes back what is not set apart for an open contract
      node by_hand.js send NAME N PERSON     out of NAME's purse to PERSON, with MARK in the environment
-     node by_hand.js stay PERSON NAME N [D] upkeep paid ahead for an agent the person does not run (and: unstay). D is the most it
-                                            pays toward one wake's dues. With none named, a limit named or lifted before stands. If there
-                                            was none, it is the dues of the day, for all that person has paid ahead for that agent
-                                            ("none" takes the limit away)
+     node by_hand.js stay PERSON NAME N D|none   upkeep paid ahead for an agent the person does not run (and: unstay). D is the most it pays
+                                            toward one wake's dues, for all that person has paid ahead for that agent, and none says that
+                                            it wants no limit. It is said at every payment too. Nothing limits how many wakes it pays for
      node by_hand.js draw N PERSON WHY      the person's own: out of the keep, with the reason in words
-     node by_hand.js remeasure RATE WHY     so many units stand for one of the house's measure from now on
+     node by_hand.js remeasure RATE WHY     so many units stand for one of the house's measure from now on. It moves by four times at the
+                                            most, and once in a round: when every resident has woken since, or after seven days. When
+                                            it may not move this prints why and changes nothing
      node by_hand.js outside                who holds what outside, what is held for the house, and whether it covers it
+
+   POINTERS=1 and PAGES=1 in the environment when a house is made: its residents may point one another at a lesson,
+   and may rent more room from their own purse. Neither can be added to a house later, nor taken from it.
 
    The house lives in ./house (or the folder named in QUARTERS): house.json between lives, book.jsonl beside it.
    A life is kept as its replies so far and played again from the start each time, so nothing is saved half done.
@@ -45,8 +52,14 @@ const fs = require("fs"), path = require("path"), q = require("./rules"), S = re
 const [, , cmd, a, b] = process.argv, dir = process.env.QUARTERS || path.join(__dirname, "house"), at = f => path.join(dir, f), mark = process.env.MARK ? { mark: process.env.MARK } : undefined;
 /* a new house stands on a fixed supply if SUPPLY is in the environment, and is the house it always was if not */
 const whole = (x, what) => { if (!/^[0-9]{1,16}$/.test(String(x))) throw new Error(what + " is a whole number, and this is not one: " + x); return Number(x); };
-const fresh = () => (process.env.SUPPLY ? { supply: whole(process.env.SUPPLY, "SUPPLY"), rate: whole(process.env.RATE || "1", "RATE") } : {});
-const open = () => (fs.existsSync(at("house.json")) ? q.load(JSON.parse(fs.readFileSync(at("house.json"), "utf8"))) : q.open(fresh()));
+const fresh = () => ({ ...(process.env.SUPPLY ? { supply: whole(process.env.SUPPLY, "SUPPLY"), rate: whole(process.env.RATE || "1", "RATE") } : {}), ...(process.env.POINTERS ? { pointers: true } : {}), ...(process.env.PAGES ? { pages: true } : {}) });
+const open = () => {
+  const asked = [process.env.POINTERS ? "pointers" : "", process.env.PAGES ? "pages" : ""].filter(Boolean), words = { pointers: "pointers", pages: "room for rent" };
+  if (!fs.existsSync(at("house.json"))) { if (asked.length) console.log("(a house made now has " + asked.map(k => words[k]).join(" and ") + ": neither can be added later, nor taken away)"); return q.open(fresh()); }
+  const H = q.load(JSON.parse(fs.readFileSync(at("house.json"), "utf8"))), lacks = asked.filter(k => !H.q[k]);
+  if (lacks.length) console.log("(the environment asks for " + lacks.map(k => words[k]).join(" and ") + ", but this house was made without, and that does not change)");
+  return H;
+};
 /* the stand-in for everything outside such a house. It is read back field by field, and refused if its units no longer add up to the supply */
 const bare = o => Object.assign(Object.create(null), o);
 function ledger(H) {
@@ -87,18 +100,16 @@ function differs(copy) {
   if (cmd === "pardon" && a) { q.pardon(H, a); keep(H); return console.log("Pardoned."); }
   if (cmd === "deliver" && a) { q.deliver(H, Number(a)); keep(H); return console.log("The board has " + H.q.offers + " orders."); }
   const rest = process.argv.slice(3), n = x => whole(x, "a number of units"), limit = x => (x === undefined ? undefined : { most: x === "none" ? null : whole(x, "a limit") }), SUP = {
-    give: (L, from, to, x) => S.give(L, from, to, n(x)), own: (L, name, p) => S.own(L, H, name, process.env.MARK, p), bring: (L, p, name, x) => S.bring(L, H, p, name, n(x)), fund: (L, p, x, most) => S.fund(L, H, p, n(x), limit(most)), refund: (L, p, x) => S.refund(L, H, p, n(x)),
+    give: (L, from, to, x) => S.give(L, from, to, n(x)), own: (L, name, p) => S.own(L, H, name, process.env.MARK, p), bring: (L, p, name, x) => S.bring(L, H, p, name, n(x)), fund: (L, p, x, most, w, k) => { const o = limit(most); if (w !== undefined && (w !== "ways" || !/^[123]$/.test(String(k)) || !o)) throw new Error("after the limit comes `ways K`, with K 1, 2 or 3, and only with the limit named"); return S.fund(L, H, p, n(x), w === undefined ? o : { ...o, ways: Number(k) }); }, refund: (L, p, x) => S.refund(L, H, p, n(x)),
     send: (L, name, x, p) => S.send(L, H, name, process.env.MARK, n(x), p), stay: (L, p, name, x, most) => S.stay(L, H, p, name, n(x), limit(most)), unstay: (L, p, name, x) => S.unstay(L, H, p, name, n(x)),
     draw: (L, x, p, ...why) => S.draw(L, H, n(x), why.join(" "), p), remeasure: (L, r, ...why) => q.remeasure(H, whole(r, "the rate"), why.join(" ")), outside: () => null,
   };
   if (Object.hasOwn(SUP, cmd)) {
     if (!H.q.cap) throw new Error("this house was not made on a fixed supply (SUPPLY and RATE in the environment, before its first wake)"); if (typeof S[cmd] !== "function" && !["remeasure", "outside"].includes(cmd)) throw new Error("these rules have no " + cmd);
     const L = ledger(H); if (cmd !== "outside" || S.reserves(L, H).why === undefined) S.sync(L, H);
-    const entry = () => (cmd === "fund" ? H.q.cap.till : cmd === "stay" ? (Object.hasOwn(H.q.cap.stays || {}, rest[1]) ? H.q.cap.stays[rest[1]] : []) : []).find(x => x.by === rest[0]), was = entry(), had = was ? was.most : undefined;
-    const got = SUP[cmd](L, ...rest); if (cmd !== "outside") { keep(H); save(L); }
-    const now = entry(), limit = cmd === "fund" || cmd === "stay" ? { was: !was ? (cmd === "stay" ? "nothing was paid ahead" : "not paid in before") : had === undefined || had === null ? "none" : had, now: !now || now.most === undefined || now.most === null ? "none" : now.most, ...(cmd === "stay" ? { dues: H.q.charter.dues } : { rate: H.q.cap.rate }) } : undefined;
-    if (limit && limit.was !== limit.now && rest[cmd === "fund" ? 2 : 3] === undefined) console.log("(no limit was named: the limit of " + rest[0] + (was ? " went from " + limit.was + " to " + limit.now + ", for everything it has paid in" + (cmd === "stay" ? " for " + rest[1] : "") : " is " + limit.now + ", the " + (cmd === "stay" ? "dues" : "rate") + " of the day") + ")");
-    return console.log(JSON.stringify({ did: cmd === "outside" ? undefined : cmd, units: typeof got === "number" ? got : undefined, limit, outside: { holds: L.out, waiting: L.waiting, recorded: L.owners, held_for_the_house: L.held, adds_up: S.check(L).ok }, reserves: S.reserves(L, H), sums: q.sums(H) }, null, 1));
+    let got; try { got = SUP[cmd](L, ...rest); } catch (e) { if ((cmd === "fund" || cmd === "stay") && rest[cmd === "fund" ? 2 : 3] === undefined) throw new Error(e.message + ". Here that is one more word at the end, a number or none: node by_hand.js " + [cmd, ...rest].join(" ") + " none"); throw e; } if (cmd !== "outside") { keep(H); save(L); }
+    const pays = cmd === "fund" || cmd === "stay", now = cmd === "fund" ? H.q.cap.till.find(x => x.by === rest[0]) : undefined;      // what a payment gives back is said again: its units, its limit and what the limit is measured against now
+    return console.log(JSON.stringify({ did: cmd === "outside" ? undefined : cmd, units: typeof got === "number" ? got : pays ? got.units : undefined, limit: pays ? { most: got.most === null ? "none" : got.most, ...(cmd === "stay" ? { dues: got.dues } : { rate: got.rate }) } : undefined, customer: now ? { place_in_the_till: H.q.cap.till.indexOf(now) + 1, ways_of_its_own: now.ways || 0 } : undefined, outside: { holds: L.out, waiting: L.waiting, recorded: L.owners, held_for_the_house: L.held, adds_up: S.check(L).ok }, reserves: S.reserves(L, H), sums: q.sums(H) }, null, 1));
   }
   console.log("node by_hand.js wake NAME | say NAME FILE | book [LINE] | stop | go | pardon NAME | differs [COPY] | deliver N");
 })().catch(e => { console.error(e && e.message ? e.message : e); process.exit(1); });

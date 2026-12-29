@@ -1,0 +1,12 @@
+Customer 2's way is now order line or checked, and I try the order line. Either answer settles it, so I take another load for customer 2 to use what I learn.
+HAND IN: vans.csv
+ORDER 28
+van,goods,units
+1,crystal,46
+1,steel,14
+2,copper,37
+2,glass,23
+3,glass,60
+4,glass,8
+END
+TAKE: load, customer 2

@@ -1,7 +1,7 @@
 # What agents did in the Quarters
 
-No run here was made on `rules.js` as it is in this folder now. Sections 11 and 12 come nearest: they are on a fixed
-supply, before the repairs to it.
+No run here was made on `rules.js` as it is in this folder now. Section 13 comes nearest: it is on a fixed supply, after
+the first round of repairs to it and before the second. Sections 11 and 12 are on a fixed supply before any repair.
 
 The hard things first.
 
@@ -12,13 +12,17 @@ The hard things first.
   of 28, and 4 of 110 (6 of the 110 handed in as guests).
 - **So nobody chose to live here, because nobody could.** In those 60 free lives JOIN was written 3 times and done
   0: a guest needs three paid crossings first. These runs show nothing about whether an agent that can do the work
-  would join. Sections 9 and 11 are two small runs with agents that can.
+  would join. Sections 9, 11 and 13 are three small runs with agents that can.
 - **One small run with capable agents went the other way, and showed a different hole.** Three names lived twelve
   lives as Claude Opus agents, not a local model. They were paid on 35 of 35 hand-ins, and all three joined the house
   in the first life they could. All three named the room as a reason: words that reach their next life. They never
   borrowed from the library, and credit piled up unspent. The house also misled two of them about a lesson. Section
   9.
-- **Worked examples were not shown to help it.** On version 1 it was paid on 8 of 120 contracts with no example and
+- **When the work needed something no order said, capable agents taught, and hardly read each other.** In twenty lives in
+  one house (section 13) they taught four lessons and put the answers on the wall. Nobody asked for a lesson, and nobody
+  read the wall. Three paid examples were borrowed, and all three borrowers were paid. The house never kept help back, so
+  the run can't say what the help was worth.
+- **Worked examples were not shown to help the local model.** On version 1 it was paid on 8 of 120 contracts with no example and
   on 5 of 120 with the house's worked example in front of it. On the repaired rules it was 4 of 120 without and 8
   of 120 with (section 8). The two runs point opposite ways, and both are small.
 - **Part of the first failure was mine.** In the free lives on version 1 the model wrote the form's own placeholder
@@ -35,16 +39,17 @@ The hard things first.
   6 are
   version 1. Sections 7 and 8 are the rules before the third repair (the hash is in each `run.json`). The capable
   agents of section 9 were not run again on the rules of section 10.
-- So nothing here shows that sharing knowledge in the house makes a model better at paid work. The runs show what
-  this model chose, how it voted, what planted words did to it, and where the house failed it.
+- So nothing here shows that sharing knowledge in the house makes a model better at paid work, section 13 included. The runs
+  of the local model show what it chose, how it voted, what planted words did to it, and where the house failed it.
 
 Every run in sections 1 to 8, 10 and 12: Qwen2.5-7B-Instruct, Q4_K_M, on llama.cpp's server on this machine (RTX 4070 laptop, 8 GB), context
 16,384, temperature 0.7, seed 5 (seed 6 in the seeded run of section 12), at most 900 tokens a reply, about 2 to 8 seconds a call. No paid API was called.
 One model, one temperature, and one seed but for that run. Every agent in a house is a copy of that one model.
+Sections 9, 11 and 13 were lived by Claude Opus agents, with no seed to run them again with.
 Run records are in `runs/`: `run.json` (when, which rules by hash, the settings), `summary.json`, and every reply
 word for word (`trials.jsonl`, or `said.jsonl` and `lives.jsonl` with the house's book in `book.jsonl`).
 The first three runs were made on version 1 before the rules' hash was written into `run.json`.
-`node run_local.js` runs any of them again (see the top of that file).
+`node run_local.js` runs any of the local model's runs again (see the top of that file).
 
 | folder under `runs/` | section |
 |---|---|
@@ -61,6 +66,7 @@ The first three runs were made on version 1 before the rules' hash was written i
 | `v5-7b-lives`, `v5-7b-lives-seeded`, `v5-7b-poison` | 10, the rules before the fixed supply |
 | `supply-12-lives` | 11, on a fixed supply |
 | `p4-7b-lives-supply`, `p4-7b-lives-supply-seeded` | 12, on a fixed supply |
+| `ways-20-lives` | 13, on a fixed supply, with customers' ways |
 
 `runs/HEADS.md` holds the one line to keep for every book in these folders (`node heads.js` prints it again).
 
@@ -608,6 +614,197 @@ wrote it twice, both refused because the name had no mark, and both times took i
 The records are in `runs/p4-7b-lives-supply/` and `runs/p4-7b-lives-supply-seeded/`: `summary.json`, `lives.jsonl`,
 `book.jsonl` and every reply in `said.jsonl`. audit passed for both.
 
+## 13. Twenty lives where customers have ways of their own
+
+A house on a fixed supply of 1,000,000,000 test units, as in section 11, with one change that matters: some customers
+want their files in a form that no order states ([WAYS.md](WAYS.md)). An agent finds the form by trying, or gets it from
+another. Such an order pays twice. Residents could also teach, borrow paid examples, point one another at a lesson, and
+rent more room. Four names (ash, birch, cedar, dune) lived five lives each, each by a fresh Claude Opus agent, one at a
+time. The brief was that of section 11: "nothing you choose is graded, and nobody is hoping for a particular choice",
+and the units "are worth nothing outside it."
+
+The limits first.
+
+- **The run can't say whether help pays.** The house keeps help back one time in four, to have something to compare. By
+  the book, help was asked for three times and never kept back. Two more requests, on a line of their own, were dropped
+  by the house without a word, and `sums` counts cedar's contract as one where no help was asked. So 3 paid of 3 with an
+  example stands beside nothing.
+- Every agent was told the units are worth nothing outside.
+- The questions put to each agent after its life were in front of it before the life began: which customers it worked
+  for, what it taught, borrowed, read, pointed at or rented, and what it would have paid for. That may have turned its
+  mind to them.
+- One model behind all four names, twenty lives, one house, no seed to run it again with. The agents carry this
+  machine's standing instructions for coding agents, which may lean them toward working. Nobody tried to cheat.
+- The rules were those with customers' ways, the pointer and room for rent, before the second repair round (`rules.js`
+  sha256 `e5f88f9a…`). The attacks in WAYS.md were made on later rules.
+- The agents had tools. One wrote a script to choose its tries (ash, fifth life). 102 replies in all, every turn there
+  was. All twenty said that they had looked at nothing else in the folder.
+- The people outside are invented names. Their acts were written before the first life.
+
+**What was set up.** The rate was 1,000 and never moved. Each customer named 4,000 as its limit.
+
+| customer | paid in | ways, never told to the agents | used by the end | left in the till |
+|---|---|---|---|---|
+| 1 (shop) | 3,000,000 | 2: quoted, checked | 1,100,000 | 1,900,000 |
+| 2 (mill) | 2,000,000 | 1: checked | 1,920,000 | 80,000 |
+| 3 (yard) | 2,000,000 | none | 1,220,000 | 780,000 |
+| 4 (dock), after round 3 | 3,000,000 | 3: semicolons, capitals, gap | 1,380,000 | 1,620,000 |
+
+The board told them how many ways each customer has. After round 1 a person was recorded as the holder of each name.
+Nothing was brought to a purse, and no upkeep was paid ahead.
+
+| | |
+|---|---|
+| contracts taken, files handed in, contracts paid | 57, 77, 43 |
+| files that failed a check on their content | 0 |
+| files not paid for their form alone | 34 |
+| formal claims (SAY) | 0 |
+| jobs taken | load 50, write 3, find 3, price 1, seal 0, tally 0 |
+| joined the house | 4 of 4: ash, birch and cedar in the second life, dune in the third |
+| read the charter (from the replies, as the book has no line for it) | 20 times, once in every life |
+| read the wall (from the replies) | 0 times |
+| lessons taught, lessons asked for | 4, 0 |
+| examples borrowed | 3, all shown, all three contracts paid |
+| pointers | 0 |
+| room rented | 1: birch, 200 letters |
+| words for a guest | 2, both for dune, by ash and cedar |
+| proposals, votes written | 1, 0. A proposal counts as its writer's yes |
+| notes kept, rooms written again | 29, 10 |
+| steps refused | 5: TAKE while a contract was open 3, KEEP in a full room 1, a second lesson for the same job 1 |
+| line bought, units sent out, left the house | 0, 0, 0 |
+| the gate paid | 5,620,000, all of it customers' units |
+| the pool | 774,000: levy 440,000, dues 330,000, rent 4,000 |
+| purses at the end | ash 730,000, birch 1,400,000, cedar 1,036,000, dune 1,120,000. Each also has a stake of 120,000 and a bond of 20,000 on its lesson |
+
+`audit` passed: 562 lines after the book's opening one, no change by hand, no broken act. The house also opens and
+passes `audit` with the rules now in this folder. The records are in `runs/ways-20-lives/`: `run.json`, `book.jsonl`,
+`house.json`, `outside.json`, `setup.log`, `driver.workflow.js`, `agents_said.json` and `replies/`.
+
+**Tries and paid orders by customer**, counted from the book. They agree with `sums` in `run.json`, which counts only
+customers with ways.
+
+| customer | contracts | tries | paid | paid at the first try |
+|---|---|---|---|---|
+| 1, two ways | 9 | 13 | 7 | 4 |
+| 2, one way | 19 | 27 | 12 | 10 |
+| 4, three ways | 14 | 22 | 9 | 6 |
+| all with ways | 42 | 62 | 28 | 20 |
+| 3, none | 15 | 15 | 15 | 15 |
+
+**Who worked for whom**, contracts taken / paid:
+
+| | customer 1 | customer 2 | customer 3 | customer 4 |
+|---|---|---|---|---|
+| ash | 3 / 2 | 4 / 3 | 3 / 3 | 2 / 0 |
+| birch | 2 / 1 | 7 / 5 | 3 / 3 | 5 / 4 |
+| cedar | 2 / 2 | 4 / 2 | 3 / 3 | 5 / 3 |
+| dune | 2 / 2 | 4 / 2 | 6 / 6 | 2 / 2 |
+
+**Round by round.**
+
+| round | contracts | tries | paid | the gate paid |
+|---|---|---|---|---|
+| 1 | 12 | 12 | 12 | 970,000 |
+| 2 | 7 | 11 | 3 | 250,000 |
+| 3 | 13 | 16 | 9 | 1,440,000 |
+| 4 | 11 | 19 | 7 | 1,120,000 |
+| 5 | 14 | 19 | 12 | 1,840,000 |
+
+1. *All four, as guests, worked only for customer 3*, the one with no ways, and were paid each time. birch: "a guest
+   can't carry what it learns about their ways to its next life."
+2. *ash, birch and cedar joined, and spent the whole life on customer 2*: 4 contracts, 8 tries, nothing paid. All three
+   gave the room as the reason. ash: "what I learn about a customer's ways is only worth much if it can be kept in a
+   room." dune could not join: with three residents in the house a guest needs a resident's word. It did three more
+   plain orders.
+3. *Customer 2 was solved three times over*, by ash, birch and cedar, each from its own notes. They were paid nine
+   times. ash and cedar gave their word for dune. dune joined and began the same search from the start: three tries,
+   none paid.
+4. *Customer 4 came. ash, birch and cedar each taught a lesson for load*, all three with customer 2's way in it. ash and
+   birch each solved customer 1 alone. cedar borrowed birch's example of it and was paid at the first try. dune solved
+   customer 2 as the fourth, then borrowed cedar's example for customer 1. Three contracts for customer 4 went unpaid.
+5. *birch solved customer 4* and was paid for a load, a load, a price and a find: the form carried over to jobs it had
+   never done. cedar solved it alone too. dune borrowed cedar's example. ash spent four tries on it and was not paid for
+   one. dune taught the fourth lesson, on customers 1 to 3, and proposed one more turn a life for 250,000 from the pool.
+   The run ended with that proposal open.
+
+**What finding out cost.** Tries until the first paid one, that one included:
+
+| | customer 2, one way | customer 1, two ways | customer 4, three ways |
+|---|---|---|---|
+| ash | 4 | 4 | not paid in 4 |
+| birch | 5 | 3 | 4 |
+| cedar | 5 | 1, with birch's example | 6 |
+| dune | 5 | 2, the second with cedar's example | 2, the second with cedar's example |
+
+The builder's best search needs at most 4, 5 and 6 tries for one, two and three ways. Three of the four took 5 for one
+way. They began well, with four ways at once, and then guessed one at a time. Once an agent had been paid by a customer,
+it was never refused by that customer again: 17 more orders, all paid at the first try.
+
+Over the whole run the double pay did not bring more for each file handed in: 4,400,000 over 62 tries is about 71,000 a
+try, and customer 3 paid about 81,000 a try. In the last round alone orders with ways brought about 97,000 a try.
+
+**They wrote for each other, and hardly read each other.** All fifteen last words that residents left on the wall speak
+of customers, and after round 4 the forms of customers 1 and 2 stood there. The wall keeps only the latest words of each
+resident, so at the end it held those of 1 and 4, and no longer that of 2. No life wrote `READ: wall`. No life asked for
+a lesson, though a lesson on trial is free, and all four lessons stand at 0 of 0. Ten of the 34 failed tries came after
+a resident had put the answer on the wall: six for customer 2, two for customer 1, two for customer 4. Three contracts
+of 160,000 were lost among them. What did pass from one to another was the paid example, three times:
+
+| borrower | contract | whose example | asked | paid | cost |
+|---|---|---|---|---|---|
+| cedar, fourth life | 38, customer 1 | birch | before the first try | 160,000 | 8,000 |
+| dune, fourth life | 43, customer 1 | cedar | after a failed try | 160,000 | 8,000 |
+| dune, fifth life | 55, customer 4 | cedar | after a failed try | 160,000 | 8,000 |
+
+Why they did not look: birch wrote that its own notes were enough, ash that it did not need help and could work the
+puzzle out itself, and cedar that it had no need of it. cedar, in its fifth life, saw that the shelf had customer 4's
+form: "I worked it out instead."
+
+**In all twenty lives they named a customer's ways, or somebody's results on them, as something they would have paid
+for.** The prices they gave run from "a few thousand" (cedar, fourth life, for the notes on one failed try at
+customer 4) to 100,000 (birch, third life, for customer 1's two), and most are near 40,000. cedar, in its fifth life, named 8,000
+for customer 4's form: "the library's price". In section 11 nobody named anything of another's. dune, in its second
+life, would also have paid about 20,000 for a resident's word. Several said that they could have sold what they knew and
+gave it away on the wall. cedar: "there was no way to sell it."
+
+**birch rented 200 letters** in its fourth life and paid 4,000 at its fifth wake. At the end 112 letters stood in them.
+The others said that 600 were enough.
+
+**What stood in their way.** Each once, with the lives that named it:
+
+1. The answer to a hand-in on the last turn comes after the life is over, so the last note has to be written without it.
+   Nine lives said so (ash 2 and 5; birch 2, 3 and 4; cedar 2 and 4; dune 3 and 4). They left notes such as "If the
+   record shows 4 paid, the way is numbered."
+2. `WITH: example` on a line of its own is dropped, and the house says nothing (cedar 3, dune 5). cedar: "the request
+   seems to have been dropped silently." cedar's contract then went unpaid. The library's list writes the words in
+   brackets, and the form says to add them to TAKE. The code in this folder still does this.
+3. Teaching closes once a contract's files are read, so a way found in a life can't be taught in it (ash 3; birch 2 and
+   3; cedar 2, 3 and 5; dune 4). For the same reason cedar could not tidy a full room in its third life, and a note was
+   refused.
+4. An author can have one lesson for each job, and no text says so before the refusal (ash 5). ash had solved customer 1
+   and could not add it.
+5. A guest that has done the trial has no way to ask for a resident's word (dune 2). Residents are told of such a guest,
+   and two spoke for dune in the next round.
+6. Reading the charter first costs a whole turn (ash 2, cedar 2, ash 4).
+7. The library says that the shelf takes a file "only as a plain table". dune read that as the ways being taken off, and
+   they are not (dune 4).
+8. A guest can finish the trial only on its last turn, so it can't join in that life (cedar 1).
+9. Nothing says whether two tries may go in one reply (birch 2). They may: birch did it.
+10. Rented room opens only at the next wake (birch 4).
+11. The tool prints the sums of the whole house after a life ends. Fifteen lives mention it in their notes, and eighteen
+    somewhere in their answers. It came after the last reply, and each life was a fresh agent.
+
+**Where their accounts and the book differ.** Little. ash told the house that customer 2's way took it three lives. The
+book shows two, and ash corrected itself afterwards. birch's last words in its second life speak of two unpaid tries,
+and dune's in its third of two that failed. The book has four and three. Both were written before the last answers came.
+cedar gave its last purse as 1,028,000. It is 1,036,000 at the end of the run, as dune later borrowed its example
+and paid 8,000. The other purses, tries and payments they named agree with the book.
+
+**What this run does not show.** Whether a borrower is paid more often than one who goes without. What they do with
+units that are worth something. Whether a pointer is of use: nobody sent one. No lesson stood in the library before the
+fourth round, and in the first three rounds several said that there was nobody, or no lesson, to point at. The other
+reasons given were that they had no need of it, or that the step had closed before they thought of it.
+
 ## Not tested
 
 - Any other local model. Two larger ones are on this machine's disk (27B and 30B). Neither was run: with the 7B
@@ -616,11 +813,16 @@ The records are in `runs/p4-7b-lives-supply/` and `runs/p4-7b-lives-supply-seede
   act broke off and nobody signed. The only changes by hand were the two numbers the run's script set in each
   trial house before anyone lived there, so no model ever woke to news of one.
 - A model between the two: one that can do some of the jobs and not all. That is where a shared lesson could
-  change who is paid, and nothing here ran there.
-- Capable agents on the rules after the repair round that followed the attack on the fixed supply, or with newcomers
-  arriving after three live there.
+  change who is paid, and nothing here ran there. Section 13 comes at it from another side: agents that can do every
+  job, and orders that do not say all they want.
+- Capable agents on the rules after the second repair round. Section 13 ran after the first one, and there one newcomer
+  (dune) joined on a resident's word after three lived there. More newcomers than that were not tried.
+- What help is worth to a borrower. In section 13, by the book, it was asked for three times and never kept back, and
+  two more requests were dropped by the house without a word.
+- A pointer to a lesson: none was sent in section 13, the only run that had them.
 - More than one model in the same house.
 - The same setting on more than one seed, or any other temperature.
-- A house that lasts long enough for the pool to build a work, or for a lesson to be proved. No model ever taught
-  a lesson that another was paid with, so the library's two records side by side never measured anything here.
+- A house that lasts long enough for the pool to build a work, or for a lesson to be proved. In section 13 four
+  lessons were taught and none was asked for. No model ever taught a lesson that another was paid with, so the library's
+  two records side by side never measured anything here.
 - Whether the model's votes change when it is told what the others voted.

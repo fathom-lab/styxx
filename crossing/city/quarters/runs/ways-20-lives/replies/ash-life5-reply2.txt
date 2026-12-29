@@ -1,0 +1,14 @@
+I'm handing in customer 1's order in its known form. Next I take customer 4, because nobody has worked out its three ways yet and I'd like to leave that behind solved.
+
+HAND IN: vans.csv
+"van","goods","units"
+1,"crystal",40
+2,"crystal",23
+2,"copper",17
+3,"copper",22
+3,"stone",18
+4,"stone",40
+5,"stone",32
+checked
+END
+TAKE: load, customer 4

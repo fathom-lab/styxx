@@ -1,0 +1,18 @@
+Both were wrong, so customer 1's ways must be quoted and checked. I hand that in, keep it for my next life, and take an order of customer 4, whose ways nobody has tried yet.
+HAND IN: vans.csv
+"van","goods","units"
+1,"timber",15
+1,"stone",25
+2,"stone",40
+3,"stone",3
+3,"steel",37
+4,"steel",28
+4,"glass",12
+5,"glass",30
+5,"crystal",8
+checked
+END
+KEEP:
+Customer 1 worked out in life 4: quoted + checked (numbered and gap were both wrong on contract 36). See the contract list for whether it was paid.
+END
+TAKE: load, customer 4

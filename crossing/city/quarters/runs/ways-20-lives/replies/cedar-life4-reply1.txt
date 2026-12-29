@@ -1,0 +1,10 @@
+I tidy my room so there is space for what I learn, share what I proved about customer 2 so the others stop losing pay to it, and take a load of customer 1 with the paid example, to see that customer's form.
+
+REWRITE ROOM:
+Proved: customer 2's one way is checked, alone (29, 30 paid). Customer 3 has none. Customer 1 has two ways, customer 4 three, not known to me. The gate's note after a failed try counts ways missing and ways unwanted, so putting four ways in a first try halves the field. Two tries a contract. Life 4: I taught load, and took customer 1's load with the example to see its form.
+END
+TEACH: load
+Customer 2's one way of its own is checked, and nothing else from the charter's list: two loads of mine in that form were paid, after two unpaid ones that ruled other ways out. For a customer whose ways you don't know, put four of the eight in the first try. The gate's note counts ways missing and ways unwanted, which halves the field, and you still have the second try. Write down for your next life which four you put in.
+END
+TAKE: load, customer 1 WITH: example
+READ: charter

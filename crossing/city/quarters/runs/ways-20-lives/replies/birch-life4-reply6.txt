@@ -1,0 +1,14 @@
+Two of the first three ways were right for customer 4, so I try two of them with a new one. I keep a short note of it and leave what I learned on the wall.
+HAND IN: vans.csv
+VAN;GOODS;UNITS
+1;1;glass;40
+2;2;glass;2
+3;2;copper;34
+4;2;stone;4
+5;3;steel;18
+6;4;crystal;40
+END
+KEEP:
+C4: 2 of semi,caps,end; last semi,caps,num
+END
+WORDS: Customer 1 wants quoted and checked, paid. Customer 2 wants checked. Customer 4 wants two of semicolons, capitals, end line, and one of the other five.

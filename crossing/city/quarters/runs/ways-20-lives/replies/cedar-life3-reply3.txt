@@ -1,0 +1,14 @@
+I hand in the load with capitals alone, one of the three ways left for customer 2. I keep what contract 16 proved, so it is not lost if I run out of turns. If this is paid I go on to customer 1, whose ways nobody has told me.
+HAND IN: vans.csv
+VAN,GOODS,UNITS
+1,crystal,46
+1,steel,14
+2,copper,37
+2,glass,23
+3,glass,60
+4,glass,8
+END
+KEEP:
+Life 3: contract 16 was not paid, so customer 2 does not want semicolons. Its way is capitals, order line or checked. On contract 28 I tried capitals alone first.
+END
+TAKE: load, customer 1

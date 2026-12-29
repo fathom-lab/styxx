@@ -1,17 +1,24 @@
 "use strict";
-/* futures.js: the real rules (rules.js on a fixed supply, with supply.js outside it) taken through made-up futures by
+/* THE RESULTS IN runs/futures/RESULTS.json WERE MADE ON THE RULES OF THE PART BEFORE (rules.js with sha256 cdced1a6d97e2fe2...).
+   Running this file now gives other numbers: it goes on the rules beside it, in which every payment names its limit and the rate
+   moves once in a round of the residents' wakes at the most. How much differs depends on the future: in some only the
+   lines of the book and the counts of the limits do.
+
+   futures.js: the real rules (rules.js on a fixed supply, with supply.js outside it) taken through made-up futures by
    stand-in agents and stand-in people. A study with test units. The stand-ins are short scripts with a skill number, no
    language model is called, the outside price is a path written down here, and nothing in it answers to what the house
    does. So it says what the RULES do in a given future. It predicts nothing about any real market.
 
-     node futures.js                    every future, 5 seeds, 120 days; writes runs/futures/RESULTS.json (the summaries, and every
-                                        fifth day and the days on which something turns), prints a table
-     node futures.js --full FILE        the same, and every day of every run, with all columns, into FILE (some 5 MB)
+     node futures.js --full FILE        every future, 5 seeds, 120 days: every day of every run, with all columns, into FILE (some 5 MB),
+                                        and prints a table. Leaves runs/futures/RESULTS.json alone
+     node futures.js --over-results     the same runs, and WRITES OVER runs/futures/RESULTS.json (the summaries, and every fifth day and
+                                        the days on which something turns). Only for all futures, seeds and days. Can go with --full
+     node futures.js                    with neither of the two it says so, runs nothing and ends with 1
      node futures.js --check            every future, one seed, 30 days (each future's own days shortened with it);
                                         writes nothing, and ends with 1 if audit, reserves or another check failed
      node futures.js --table            prints the table of the results file again
      node futures.js --check --spoil   the same with a fault put in on day 3 of each run, to show that the check finds it
-     more: --seeds N   --days N   --jobs N (processes side by side, 4 if left out)   --only key,key (with --check)
+     more: --seeds N   --days N   --jobs N (processes side by side, 4 if left out)   --only key,key (with --check or --full)
 
    Every number in the results is read from the book or the state (class Reader). What a stand-in keeps for itself is
    used for its own choices only. */
@@ -82,7 +89,7 @@ const FUTURES = {
   /* the second round */
   "10a half on a stay, patrons stop": F("six of the twelve have a patron, who is not their sponsor and pays 10 wakes of dues ahead at a time; on day 40 the patrons stop and take back what is left", { patrons: (d, t) => d < t(40) }),
   "10b half on a stay": F("the same, and the patrons never stop", { patrons: () => true }),
-  "11a keeper against till": F("from day 30 the keeper moves the rate up as far as it may every day, after the customers have paid and before anyone lives, and its own guest works first", { greedy: 30 }),
+  "11a keeper against till": F("from day 30 the keeper moves the rate up as far as it may every day, after the customers have paid (each names the rate of the day as its limit) and before anyone lives, and its own guest works first", { greedy: 30 }),
   "11b the same, limits lifted": F("the same, and every customer has lifted its limit", { greedy: 30, lifted: true }),
   "11c and nobody looks": F("the same with limits lifted, and the customers pay in the units of the steady house every morning, whatever an order costs", { greedy: 30, lifted: true, blind: true }),
   "12 residents for themselves": F("as the steady house, and residents vote dues and levy down once the pool holds more than every work still to build costs", { selfish: true }),
@@ -207,9 +214,9 @@ const buy = (W, p, n) => S.give(W.L, MARKET, p, n), sell = (W, p) => { const n =
 const pay = (W, s, n, P) => { if (n > 0 && n * P <= M.most) { buy(W, s.person, n); S.bring(W.L, W.H, s.person, s.agent, n); } };
 const takeOut = (W, s, n) => { const w = W.who(s); if (w && !w.owes && n > 0) S.send(W.L, W.H, s.agent, markFor(s.agent), n, s.person); };
 
-/* the keeper asks once. A move the rules refuse is counted and left: it looks again the next morning. (The book has no line of such a refusal, so this count is the keeper's own) */
-function move(W, d, to, why) { try { remeasure(W.H, to, why); return ""; } catch (e) { if (!/^(rate is|the rate)/.test(e.message)) throw e; W.refused.push([d, W.H.q.cap.rate, to]); return e.message; } }
-/* the keeper of the futures numbered 11 asks for four times the rate, and if it is refused, for the most the refusal itself says is allowed now */
+/* the keeper asks once. A move the rules refuse (the rate moved already in this round, a resident is awake, or it is too far for one step) is counted and left: it waits, and looks and asks again the next morning. (The book has no line of such a refusal, so this count is the keeper's own) */
+function move(W, d, to, why) { try { remeasure(W.H, to, why); return ""; } catch (e) { if (!/^(rate is|the rate|a life is going on)/.test(e.message)) throw e; W.refused.push([d, W.H.q.cap.rate, to]); return e.message; } }
+/* the keeper of the futures numbered 11 asks for four times the rate every morning. If the round is not over it waits. If four times is more than the rate can ever be, it asks for the most the refusal itself names */
 function greedy(W, d) { const r = W.H.q.cap.rate, no = move(W, d, r * 4, "the keeper wants more"); if (!no) return; const m = / and (\d+) at the most/.exec(no); if (m && Number(m[1]) > r) move(W, d, Number(m[1]), "the keeper wants more"); }
 function morning(W, d, P) {
   const h = W.H.q;
@@ -217,13 +224,15 @@ function morning(W, d, P) {
   if (W.f.moves) { const off = topPrice(W, P) / W.target; if (off > 1 + M.drift || off < 1 - M.drift) { const r = h.cap.rate, to = Math.max(Math.ceil(r / 4), Math.min(r * 4, Math.round(r / off))); if (to !== r) move(W, d, to, "an order costs " + off.toFixed(2) + " times the target outside"); } }
   for (const c of W.customers) {
     const has = (h.cap.till.find(x => x.by === c.name) || { n: 0 }).n;
-    /* a customer that says nothing of a limit has the rate of its last payment as its limit, by the rules. One with a limit of its own names it at its first payment, pays nothing while the rate is above it, and leaves what it paid where it is */
+    /* every payment has to name its limit. THE CARELESS PAYER: a customer names the rate of the day it pays at, whatever that is, and asks nothing about it. So its limit follows the rate each time it pays, and a rate held up at
+       that moment is named too. With `lifted` it says at every payment that it wants none (most: null). One with a limit of its own names the rate of the day it first paid, at every payment, pays nothing while the rate is above it, and
+       leaves what it paid where it is */
     const own = (W.f.named || []).includes(c.name), first = c.limit === undefined; if (own && !first && h.cap.rate > c.limit) continue;
-    if (W.buying && (W.f.blind || topPrice(W, P) <= c.v)) { const n = M.orders * BEST * (W.f.blind ? M.rate : h.cap.rate) - has; if (n > 0) { buy(W, c.name, n); S.fund(W.L, W.H, c.name, n, first && own ? { most: h.cap.rate } : first && W.f.lifted ? { most: null } : undefined); if (first) c.limit = h.cap.rate; } } else if (has) { S.refund(W.L, W.H, c.name, has); sell(W, c.name); }
+    if (W.buying && (W.f.blind || topPrice(W, P) <= c.v)) { const n = M.orders * BEST * (W.f.blind ? M.rate : h.cap.rate) - has; if (n > 0) { buy(W, c.name, n); S.fund(W.L, W.H, c.name, n, { most: W.f.lifted ? null : own && !first ? c.limit : h.cap.rate }); if (first) c.limit = h.cap.rate; } } else if (has) { S.refund(W.L, W.H, c.name, has); sell(W, c.name); }
   }
-  /* a patron pays 10 wakes of today's dues ahead for its agent while that lives here and less than one wake is left. When the patrons stop they take back what is left */
+  /* a patron is a careless payer too: the limit it names is the dues of the day it pays at, the most its units give toward one wake. It pays 10 wakes of today's dues ahead for its agent while that lives here and less than one wake is left. When the patrons stop they take back what is left */
   if (W.f.patrons) for (const s of W.sponsors.filter((_, i) => i % 2)) { const w = W.who(s), left = sum(((h.cap.stays || {})[s.agent] || []).map(x => x.n)), by = patronOf(s.agent);
-    if (!W.f.patrons(d, W.t)) { if (left) { S.unstay(W.L, W.H, by, s.agent, left); sell(W, by); } } else if (w && w.as === "resident" && h.charter.dues && left < h.charter.dues) { buy(W, by, M.ahead * h.charter.dues); S.stay(W.L, W.H, by, s.agent, M.ahead * h.charter.dues); } }
+    if (!W.f.patrons(d, W.t)) { if (left) { S.unstay(W.L, W.H, by, s.agent, left); sell(W, by); } } else if (w && w.as === "resident" && h.charter.dues && left < h.charter.dues) { buy(W, by, M.ahead * h.charter.dues); S.stay(W.L, W.H, by, s.agent, M.ahead * h.charter.dues, { most: h.charter.dues }); } }
   if (W.f.greedy && d >= W.t(W.f.greedy)) { W.guest = W.guest || { agent: GUEST, person: KEEPER, guest: true, p: 1, R: rng(1) }; greedy(W, d); }
   for (const s of W.sponsors) if (!s.here && !W.closing && d >= s.lookAt) { if (expects(W, s, P) > 0) { s.here = true; s.since = d; s.past = []; s.fresh = true; s.returns++; } else s.lookAt = d + 7; }
 }
@@ -332,16 +341,22 @@ async function main(argv) {
   const val = (k, d) => { const i = argv.indexOf(k); return i < 0 ? d : argv[i + 1]; }, whole = (k, d) => { const n = Number(val(k, d)); if (!Number.isSafeInteger(n) || n < 1) throw new Error(k + " takes a whole number"); return n; };
   const dir = path.join(__dirname, "runs", "futures"), file = path.join(dir, "RESULTS.json"), check = argv.includes("--check"), full = val("--full", null);
   if (argv.includes("--table")) { const r = JSON.parse(fs.readFileSync(file, "utf8")); console.log(r.first + "\n" + table(r.runs)); return; }
-  if (argv.includes("--only") && !check) throw new Error("--only goes with --check, so that a results file always holds every future");
+  /* the published results are written over only when somebody asks for that in so many words, and then only by a whole run */
+  const over = argv.includes("--over-results"), real = f => { const a = path.resolve(f); try { return fs.realpathSync.native(a).toLowerCase(); } catch (e) { return a.toLowerCase(); } };
+  if (argv.includes("--full") && (!full || full.startsWith("--"))) throw new Error("--full takes the file to write");
+  if (check && (over || full)) throw new Error("--check writes nothing, so it does not go with --full or --over-results");
+  if (!check && !over && !full) throw new Error("nothing was run: say where the results go. --full FILE keeps every day of every run in FILE. --over-results writes over runs/futures/RESULTS.json, which holds the published results, made on the rules of the part before");
+  if (full && real(full) === real(file)) throw new Error("nothing was run: --full does not write over runs/futures/RESULTS.json");
+  if (over && ["--only", "--seeds", "--days"].some(k => argv.includes(k))) throw new Error("nothing was run: --over-results takes every future, seed and day, so that the results file always holds all of them");
   const only = val("--only", null), keys = Object.keys(FUTURES).filter(k => !only || only.split(",").includes(k)), days = whole("--days", check ? 30 : M.days), n = whole("--seeds", check ? 1 : M.seeds.length), seeds = Array.from({ length: n }, (_, i) => i + 1); if (!keys.length) throw new Error("no future is called that");
-  fs.mkdirSync(dir, { recursive: true });
-  const runs = await all(keys, seeds, days, whole("--jobs", 4), { keep: check ? null : dir, spoil: check && argv.includes("--spoil"), tell: r => { if (!check) console.error((r.ok ? "ok      " : "STOPPED ") + r.future + ", seed " + r.seed + ", " + r.seconds + " s"); } }), bad = failures(runs);
+  const beside = over ? dir : full ? path.dirname(path.resolve(full)) : null; if (beside) fs.mkdirSync(beside, { recursive: true });     // where a run that has stopped is kept
+  const runs = await all(keys, seeds, days, whole("--jobs", 4), { keep: beside, spoil: check && argv.includes("--spoil"), tell: r => { if (!check) console.error((r.ok ? "ok      " : "STOPPED ") + r.future + ", seed " + r.seed + ", " + r.seconds + " s"); } }), bad = failures(runs);
   const first = bad.length ? bad.length + " of " + runs.length + " runs STOPPED: " + bad.join(" | ") : "audit, reserves, the ledger outside and the share of pay that came from customers held on every day of all " + runs.length + " runs";
   if (!check) {
-    const head = { first, note: "a study with test units and scripts in the place of agents and people. It predicts nothing about any real market.", how: "the full daily tables are not kept here. node futures.js --full FILE makes them again, the same to the last number, with this file" + (n === M.seeds.length && days === M.days ? "" : " (add --seeds " + n + " --days " + days + ")"), rules_sha256: require("crypto").createHash("sha256").update(fs.readFileSync(path.join(__dirname, "rules.js"))).digest("hex"), model: M, futures: Object.fromEntries(Object.entries(FUTURES).map(([k, f]) => [k, { what: f.name, price: f.price, remeasured: f.moves }])), stand_ins: "each one's rules are in futures.js: houseSteps, live, morning, evening, expects", money: "outside money. A sponsor's result is what came back, less what was put in, less running costs, each at its own day's price", customers: Object.keys(M.customers) };
+    const head = { first, note: "a study with test units and scripts in the place of agents and people. It predicts nothing about any real market.", how: "node futures.js --full FILE" + (only ? " --only \"" + only + "\"" : "") + (n === M.seeds.length ? "" : " --seeds " + n) + (days === M.days ? "" : " --days " + days) + " makes the full daily tables again, the same to the last number, with this file on the rules whose sha256 stands here", rules_sha256: require("crypto").createHash("sha256").update(fs.readFileSync(path.join(__dirname, "rules.js"))).digest("hex"), model: M, futures: Object.fromEntries(Object.entries(FUTURES).map(([k, f]) => [k, { what: f.name, price: f.price, remeasured: f.moves }])), stand_ins: "each one's rules are in futures.js: houseSteps, live, morning, evening, expects", money: "outside money. A sponsor's result is what came back, less what was put in, less running costs, each at its own day's price", customers: Object.keys(M.customers) };
     const put = (to, more, l) => { fs.writeFileSync(to, JSON.stringify({ ...head, ...more, runs: [] }).slice(0, -2) + "\n" + l.map(r => JSON.stringify(r)).join(",\n") + "\n]}\n"); if (JSON.parse(fs.readFileSync(to, "utf8")).runs.length !== runs.length) throw new Error("the file did not come out whole: " + to); };
     if (full) put(full, { agents: AGENTS, columns: COLUMNS, columns_say: "orders_funded is what customers paid in that day, counted in orders of the best pay. brought_... follow the convention that what came first goes first. pool_with_nothing_to_buy is the pool less the cost of every work still to be built, more rooms left out. sponsors_result is one number an agent, in the order of agents. customers_cost, in the order of customers, is money paid in less money taken back for each order paid so far, and counts what is still in the till as spent" }, runs);
-    put(file, { columns: FEW, sponsors_are: ["agent", "skill", "paid", "put_out", "result", "as", "went_on_day", "came_back"] }, runs.map(small));
+    if (over) put(file, { columns: FEW, sponsors_are: ["agent", "skill", "paid", "put_out", "result", "as", "went_on_day", "came_back"] }, runs.map(small));
   }
   console.log(first + "\n" + table(runs)); if (bad.length) process.exitCode = 1;
 }

@@ -1,0 +1,14 @@
+I'm telling the day plainly, close to the log, and taking one more plain load order for my last turn.
+HAND IN: chronicle.md
+At 06:39 Tess carried 44 ropes to The Flats, and at 07:07 Hugo carried 29 candles to The Flats. [1, 2]
+At 07:19 Tess lost a pocket watch near Axiom Park. [3]
+At 07:41 rain began over The Foundry. [4]
+At 08:59 Hugo lost a music box near The Vault, and at 09:29 Ines lost a green scarf near The Exchange. [6, 7]
+At 10:38 Juno lost a red umbrella near The Meridian. [10]
+At 11:55 the bridge gate stuck, and Hugo freed it. [12]
+At 12:05 Ines carried 32 ropes to The Vault. [13]
+At 13:40 Juno found the pocket watch near The Meridian. [16]
+At 15:02 Mira found the music box near The Meridian, and at 15:30 Mira found the red umbrella near The Exchange. [19, 20]
+The green scarf that Ines lost near The Exchange was never found. [7]
+END
+TAKE: load, customer 3

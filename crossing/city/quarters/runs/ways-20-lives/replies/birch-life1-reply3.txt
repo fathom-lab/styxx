@@ -1,0 +1,11 @@
+I'm handing in the second load and taking a third, which would finish the trial and let whoever wakes as birch next choose whether to join.
+
+HAND IN: vans.csv
+van,goods,units
+1,timber,53
+2,stone,38
+2,copper,18
+3,glass,26
+3,crystal,24
+END
+TAKE: load, customer 3

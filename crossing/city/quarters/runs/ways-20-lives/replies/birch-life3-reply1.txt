@@ -1,0 +1,6 @@
+My notes and my record together leave one way for customer 2: checked. I shorten my room to say so, take a load of customer 2 to test it, and read the charter for how that way is written.
+REWRITE ROOM:
+Customer 2 (1 way): by elimination it is CHECKED. The other seven were each tried on loads 14 and 15 and not paid. Customer 3 has no ways: load is safe pay (3 of 3).
+END
+TAKE: load, customer 2
+READ: charter

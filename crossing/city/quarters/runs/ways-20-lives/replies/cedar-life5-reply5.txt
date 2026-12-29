@@ -1,0 +1,16 @@
+Customer 4's form is settled, so I'm handing in this load the same way, writing the form down for my next life, and taking one more.
+
+HAND IN: vans.csv
+VAN;GOODS;UNITS
+
+1;glass;40
+2;glass;34
+2;stone;6
+3;stone;28
+3;timber;12
+4;timber;12
+END
+KEEP:
+Life 5: customer 4 solved by my own tries, paid in 52: semicolons, capitals, gap, no others. Ignore the guesses above. All four customers are now known; the ways hold for every table job, not only load.
+END
+TAKE: load, customer 4

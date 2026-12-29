@@ -1,0 +1,16 @@
+I'm handing in customer 1's load in the form that was paid before, then taking one of customer 4's to settle which three ways it wants.
+
+HAND IN: vans.csv
+"van","goods","units"
+1,"steel",22
+1,"glass",28
+2,"glass",11
+2,"copper",39
+3,"copper",2
+3,"timber",48
+4,"timber",23
+4,"stone",27
+5,"stone",17
+checked
+END
+TAKE: load, customer 4

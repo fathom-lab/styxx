@@ -1,0 +1,12 @@
+I test the end line first. If it is paid, the way is known and I take another load of the same customer.
+
+HAND IN: vans.csv
+van,goods,units
+1,crystal,50
+2,crystal,26
+2,copper,14
+2,stone,10
+3,stone,38
+END 5
+END
+TAKE: load, customer 2

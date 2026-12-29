@@ -1,0 +1,13 @@
+First try for customer 4, with four of the eight ways: order line, capitals, semicolons and checked. The two numbers in the answer will halve the field.
+
+HAND IN: vans.csv
+ORDER 39
+VAN;GOODS;UNITS
+1;timber;15
+1;copper;25
+2;copper;40
+3;copper;12
+3;glass;28
+4;glass;13
+checked
+END

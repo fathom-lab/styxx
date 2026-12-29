@@ -1,0 +1,14 @@
+I'm using the first try on four ways at once. It can't be paid, but the missing count narrows down customer 4's three ways.
+
+HAND IN: vans.csv
+ORDER 45
+VAN;GOODS;UNITS
+1;stone;40
+2;stone;17
+2;steel;23
+3;steel;9
+3;copper;18
+3;crystal;13
+4;crystal;3
+END 7
+END

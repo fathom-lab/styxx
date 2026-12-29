@@ -1,0 +1,1175 @@
+$ node by_hand.js give holder shop 6000000
+(a house made now has pointers and room for rent: neither can be added later, nor taken away)
+(the line to keep somewhere else: quarters anchor 2026-12-29 head a4647b408bd45c7de8cc1af94597ae239e730245e306f6fda85ca7bd6f83898a seq 2)
+{
+ "did": "give",
+ "units": 6000000,
+ "outside": {
+  "holds": {
+   "holder": 994000000,
+   "shop": 6000000
+  },
+  "waiting": {},
+  "recorded": {},
+  "held_for_the_house": 0,
+  "adds_up": true
+ },
+ "reserves": {
+  "inside": 0,
+  "held": 0,
+  "ok": true
+ },
+ "sums": {
+  "wakes": 0,
+  "contracts": 0,
+  "residents": 0,
+  "guests": 0,
+  "pool": 0,
+  "works": 0,
+  "gate_paid": 0,
+  "lessons": 0,
+  "votes": 0,
+  "lines": 2,
+  "supply": 1000000000,
+  "rate": 1000,
+  "came": 0,
+  "went": 0,
+  "inside": 0,
+  "till": 0,
+  "keep": 0,
+  "stays": 0,
+  "origin": {
+   "funded": 0,
+   "brought": 0,
+   "stayed": 0,
+   "refunded": 0,
+   "sent": 0,
+   "unstayed": 0,
+   "drawn": 0,
+   "paid": 0,
+   "dues_from_stays": 0,
+   "dues_from_purses": 0,
+   "by_hand_into_till": 0,
+   "by_hand_into_purses": 0
+  },
+  "share": {
+   "of_pay_from_customers": [
+    0,
+    0
+   ],
+   "till_by_hand": false
+  },
+  "behind": {},
+  "pointers": {
+   "sent": 0,
+   "shown": 0,
+   "asked_for_later": 0
+  },
+  "pages": {
+   "asked_for": 0,
+   "wakes_paid": 0,
+   "wakes_shut": 0,
+   "rent": 0
+  }
+ }
+}
+  exit 0
+$ node by_hand.js give holder mill 4000000
+(the line to keep somewhere else: quarters anchor 2026-12-29 head a4647b408bd45c7de8cc1af94597ae239e730245e306f6fda85ca7bd6f83898a seq 2)
+{
+ "did": "give",
+ "units": 4000000,
+ "outside": {
+  "holds": {
+   "holder": 990000000,
+   "shop": 6000000,
+   "mill": 4000000
+  },
+  "waiting": {},
+  "recorded": {},
+  "held_for_the_house": 0,
+  "adds_up": true
+ },
+ "reserves": {
+  "inside": 0,
+  "held": 0,
+  "ok": true
+ },
+ "sums": {
+  "wakes": 0,
+  "contracts": 0,
+  "residents": 0,
+  "guests": 0,
+  "pool": 0,
+  "works": 0,
+  "gate_paid": 0,
+  "lessons": 0,
+  "votes": 0,
+  "lines": 2,
+  "supply": 1000000000,
+  "rate": 1000,
+  "came": 0,
+  "went": 0,
+  "inside": 0,
+  "till": 0,
+  "keep": 0,
+  "stays": 0,
+  "origin": {
+   "funded": 0,
+   "brought": 0,
+   "stayed": 0,
+   "refunded": 0,
+   "sent": 0,
+   "unstayed": 0,
+   "drawn": 0,
+   "paid": 0,
+   "dues_from_stays": 0,
+   "dues_from_purses": 0,
+   "by_hand_into_till": 0,
+   "by_hand_into_purses": 0
+  },
+  "share": {
+   "of_pay_from_customers": [
+    0,
+    0
+   ],
+   "till_by_hand": false
+  },
+  "behind": {},
+  "pointers": {
+   "sent": 0,
+   "shown": 0,
+   "asked_for_later": 0
+  },
+  "pages": {
+   "asked_for": 0,
+   "wakes_paid": 0,
+   "wakes_shut": 0,
+   "rent": 0
+  }
+ }
+}
+  exit 0
+$ node by_hand.js give holder yard 4000000
+(the line to keep somewhere else: quarters anchor 2026-12-29 head a4647b408bd45c7de8cc1af94597ae239e730245e306f6fda85ca7bd6f83898a seq 2)
+{
+ "did": "give",
+ "units": 4000000,
+ "outside": {
+  "holds": {
+   "holder": 986000000,
+   "shop": 6000000,
+   "mill": 4000000,
+   "yard": 4000000
+  },
+  "waiting": {},
+  "recorded": {},
+  "held_for_the_house": 0,
+  "adds_up": true
+ },
+ "reserves": {
+  "inside": 0,
+  "held": 0,
+  "ok": true
+ },
+ "sums": {
+  "wakes": 0,
+  "contracts": 0,
+  "residents": 0,
+  "guests": 0,
+  "pool": 0,
+  "works": 0,
+  "gate_paid": 0,
+  "lessons": 0,
+  "votes": 0,
+  "lines": 2,
+  "supply": 1000000000,
+  "rate": 1000,
+  "came": 0,
+  "went": 0,
+  "inside": 0,
+  "till": 0,
+  "keep": 0,
+  "stays": 0,
+  "origin": {
+   "funded": 0,
+   "brought": 0,
+   "stayed": 0,
+   "refunded": 0,
+   "sent": 0,
+   "unstayed": 0,
+   "drawn": 0,
+   "paid": 0,
+   "dues_from_stays": 0,
+   "dues_from_purses": 0,
+   "by_hand_into_till": 0,
+   "by_hand_into_purses": 0
+  },
+  "share": {
+   "of_pay_from_customers": [
+    0,
+    0
+   ],
+   "till_by_hand": false
+  },
+  "behind": {},
+  "pointers": {
+   "sent": 0,
+   "shown": 0,
+   "asked_for_later": 0
+  },
+  "pages": {
+   "asked_for": 0,
+   "wakes_paid": 0,
+   "wakes_shut": 0,
+   "rent": 0
+  }
+ }
+}
+  exit 0
+$ node by_hand.js give holder dock 4000000
+(the line to keep somewhere else: quarters anchor 2026-12-29 head a4647b408bd45c7de8cc1af94597ae239e730245e306f6fda85ca7bd6f83898a seq 2)
+{
+ "did": "give",
+ "units": 4000000,
+ "outside": {
+  "holds": {
+   "holder": 982000000,
+   "shop": 6000000,
+   "mill": 4000000,
+   "yard": 4000000,
+   "dock": 4000000
+  },
+  "waiting": {},
+  "recorded": {},
+  "held_for_the_house": 0,
+  "adds_up": true
+ },
+ "reserves": {
+  "inside": 0,
+  "held": 0,
+  "ok": true
+ },
+ "sums": {
+  "wakes": 0,
+  "contracts": 0,
+  "residents": 0,
+  "guests": 0,
+  "pool": 0,
+  "works": 0,
+  "gate_paid": 0,
+  "lessons": 0,
+  "votes": 0,
+  "lines": 2,
+  "supply": 1000000000,
+  "rate": 1000,
+  "came": 0,
+  "went": 0,
+  "inside": 0,
+  "till": 0,
+  "keep": 0,
+  "stays": 0,
+  "origin": {
+   "funded": 0,
+   "brought": 0,
+   "stayed": 0,
+   "refunded": 0,
+   "sent": 0,
+   "unstayed": 0,
+   "drawn": 0,
+   "paid": 0,
+   "dues_from_stays": 0,
+   "dues_from_purses": 0,
+   "by_hand_into_till": 0,
+   "by_hand_into_purses": 0
+  },
+  "share": {
+   "of_pay_from_customers": [
+    0,
+    0
+   ],
+   "till_by_hand": false
+  },
+  "behind": {},
+  "pointers": {
+   "sent": 0,
+   "shown": 0,
+   "asked_for_later": 0
+  },
+  "pages": {
+   "asked_for": 0,
+   "wakes_paid": 0,
+   "wakes_shut": 0,
+   "rent": 0
+  }
+ }
+}
+  exit 0
+$ node by_hand.js give holder vera 500000
+(the line to keep somewhere else: quarters anchor 2026-12-29 head a4647b408bd45c7de8cc1af94597ae239e730245e306f6fda85ca7bd6f83898a seq 2)
+{
+ "did": "give",
+ "units": 500000,
+ "outside": {
+  "holds": {
+   "holder": 981500000,
+   "shop": 6000000,
+   "mill": 4000000,
+   "yard": 4000000,
+   "dock": 4000000,
+   "vera": 500000
+  },
+  "waiting": {},
+  "recorded": {},
+  "held_for_the_house": 0,
+  "adds_up": true
+ },
+ "reserves": {
+  "inside": 0,
+  "held": 0,
+  "ok": true
+ },
+ "sums": {
+  "wakes": 0,
+  "contracts": 0,
+  "residents": 0,
+  "guests": 0,
+  "pool": 0,
+  "works": 0,
+  "gate_paid": 0,
+  "lessons": 0,
+  "votes": 0,
+  "lines": 2,
+  "supply": 1000000000,
+  "rate": 1000,
+  "came": 0,
+  "went": 0,
+  "inside": 0,
+  "till": 0,
+  "keep": 0,
+  "stays": 0,
+  "origin": {
+   "funded": 0,
+   "brought": 0,
+   "stayed": 0,
+   "refunded": 0,
+   "sent": 0,
+   "unstayed": 0,
+   "drawn": 0,
+   "paid": 0,
+   "dues_from_stays": 0,
+   "dues_from_purses": 0,
+   "by_hand_into_till": 0,
+   "by_hand_into_purses": 0
+  },
+  "share": {
+   "of_pay_from_customers": [
+    0,
+    0
+   ],
+   "till_by_hand": false
+  },
+  "behind": {},
+  "pointers": {
+   "sent": 0,
+   "shown": 0,
+   "asked_for_later": 0
+  },
+  "pages": {
+   "asked_for": 0,
+   "wakes_paid": 0,
+   "wakes_shut": 0,
+   "rent": 0
+  }
+ }
+}
+  exit 0
+$ node by_hand.js give holder noor 500000
+(the line to keep somewhere else: quarters anchor 2026-12-29 head a4647b408bd45c7de8cc1af94597ae239e730245e306f6fda85ca7bd6f83898a seq 2)
+{
+ "did": "give",
+ "units": 500000,
+ "outside": {
+  "holds": {
+   "holder": 981000000,
+   "shop": 6000000,
+   "mill": 4000000,
+   "yard": 4000000,
+   "dock": 4000000,
+   "vera": 500000,
+   "noor": 500000
+  },
+  "waiting": {},
+  "recorded": {},
+  "held_for_the_house": 0,
+  "adds_up": true
+ },
+ "reserves": {
+  "inside": 0,
+  "held": 0,
+  "ok": true
+ },
+ "sums": {
+  "wakes": 0,
+  "contracts": 0,
+  "residents": 0,
+  "guests": 0,
+  "pool": 0,
+  "works": 0,
+  "gate_paid": 0,
+  "lessons": 0,
+  "votes": 0,
+  "lines": 2,
+  "supply": 1000000000,
+  "rate": 1000,
+  "came": 0,
+  "went": 0,
+  "inside": 0,
+  "till": 0,
+  "keep": 0,
+  "stays": 0,
+  "origin": {
+   "funded": 0,
+   "brought": 0,
+   "stayed": 0,
+   "refunded": 0,
+   "sent": 0,
+   "unstayed": 0,
+   "drawn": 0,
+   "paid": 0,
+   "dues_from_stays": 0,
+   "dues_from_purses": 0,
+   "by_hand_into_till": 0,
+   "by_hand_into_purses": 0
+  },
+  "share": {
+   "of_pay_from_customers": [
+    0,
+    0
+   ],
+   "till_by_hand": false
+  },
+  "behind": {},
+  "pointers": {
+   "sent": 0,
+   "shown": 0,
+   "asked_for_later": 0
+  },
+  "pages": {
+   "asked_for": 0,
+   "wakes_paid": 0,
+   "wakes_shut": 0,
+   "rent": 0
+  }
+ }
+}
+  exit 0
+$ node by_hand.js give holder ines 500000
+(the line to keep somewhere else: quarters anchor 2026-12-29 head a4647b408bd45c7de8cc1af94597ae239e730245e306f6fda85ca7bd6f83898a seq 2)
+{
+ "did": "give",
+ "units": 500000,
+ "outside": {
+  "holds": {
+   "holder": 980500000,
+   "shop": 6000000,
+   "mill": 4000000,
+   "yard": 4000000,
+   "dock": 4000000,
+   "vera": 500000,
+   "noor": 500000,
+   "ines": 500000
+  },
+  "waiting": {},
+  "recorded": {},
+  "held_for_the_house": 0,
+  "adds_up": true
+ },
+ "reserves": {
+  "inside": 0,
+  "held": 0,
+  "ok": true
+ },
+ "sums": {
+  "wakes": 0,
+  "contracts": 0,
+  "residents": 0,
+  "guests": 0,
+  "pool": 0,
+  "works": 0,
+  "gate_paid": 0,
+  "lessons": 0,
+  "votes": 0,
+  "lines": 2,
+  "supply": 1000000000,
+  "rate": 1000,
+  "came": 0,
+  "went": 0,
+  "inside": 0,
+  "till": 0,
+  "keep": 0,
+  "stays": 0,
+  "origin": {
+   "funded": 0,
+   "brought": 0,
+   "stayed": 0,
+   "refunded": 0,
+   "sent": 0,
+   "unstayed": 0,
+   "drawn": 0,
+   "paid": 0,
+   "dues_from_stays": 0,
+   "dues_from_purses": 0,
+   "by_hand_into_till": 0,
+   "by_hand_into_purses": 0
+  },
+  "share": {
+   "of_pay_from_customers": [
+    0,
+    0
+   ],
+   "till_by_hand": false
+  },
+  "behind": {},
+  "pointers": {
+   "sent": 0,
+   "shown": 0,
+   "asked_for_later": 0
+  },
+  "pages": {
+   "asked_for": 0,
+   "wakes_paid": 0,
+   "wakes_shut": 0,
+   "rent": 0
+  }
+ }
+}
+  exit 0
+$ node by_hand.js give holder omar 500000
+(the line to keep somewhere else: quarters anchor 2026-12-29 head a4647b408bd45c7de8cc1af94597ae239e730245e306f6fda85ca7bd6f83898a seq 2)
+{
+ "did": "give",
+ "units": 500000,
+ "outside": {
+  "holds": {
+   "holder": 980000000,
+   "shop": 6000000,
+   "mill": 4000000,
+   "yard": 4000000,
+   "dock": 4000000,
+   "vera": 500000,
+   "noor": 500000,
+   "ines": 500000,
+   "omar": 500000
+  },
+  "waiting": {},
+  "recorded": {},
+  "held_for_the_house": 0,
+  "adds_up": true
+ },
+ "reserves": {
+  "inside": 0,
+  "held": 0,
+  "ok": true
+ },
+ "sums": {
+  "wakes": 0,
+  "contracts": 0,
+  "residents": 0,
+  "guests": 0,
+  "pool": 0,
+  "works": 0,
+  "gate_paid": 0,
+  "lessons": 0,
+  "votes": 0,
+  "lines": 2,
+  "supply": 1000000000,
+  "rate": 1000,
+  "came": 0,
+  "went": 0,
+  "inside": 0,
+  "till": 0,
+  "keep": 0,
+  "stays": 0,
+  "origin": {
+   "funded": 0,
+   "brought": 0,
+   "stayed": 0,
+   "refunded": 0,
+   "sent": 0,
+   "unstayed": 0,
+   "drawn": 0,
+   "paid": 0,
+   "dues_from_stays": 0,
+   "dues_from_purses": 0,
+   "by_hand_into_till": 0,
+   "by_hand_into_purses": 0
+  },
+  "share": {
+   "of_pay_from_customers": [
+    0,
+    0
+   ],
+   "till_by_hand": false
+  },
+  "behind": {},
+  "pointers": {
+   "sent": 0,
+   "shown": 0,
+   "asked_for_later": 0
+  },
+  "pages": {
+   "asked_for": 0,
+   "wakes_paid": 0,
+   "wakes_shut": 0,
+   "rent": 0
+  }
+ }
+}
+  exit 0
+$ node by_hand.js fund shop 3000000 4000 ways 2
+(the line to keep somewhere else: quarters anchor 2026-12-29 head 2c9f2c49d069975c1c12f5d95e032b83edf8b26f9e3a3869fcd468be9ab3c3f1 seq 4)
+{
+ "did": "fund",
+ "units": 3000000,
+ "limit": {
+  "was": "not paid in before",
+  "now": 4000,
+  "rate": 1000
+ },
+ "customer": {
+  "place_in_the_till": 1,
+  "ways_of_its_own": 2
+ },
+ "outside": {
+  "holds": {
+   "holder": 980000000,
+   "shop": 3000000,
+   "mill": 4000000,
+   "yard": 4000000,
+   "dock": 4000000,
+   "vera": 500000,
+   "noor": 500000,
+   "ines": 500000,
+   "omar": 500000
+  },
+  "waiting": {},
+  "recorded": {},
+  "held_for_the_house": 3000000,
+  "adds_up": true
+ },
+ "reserves": {
+  "inside": 3000000,
+  "held": 3000000,
+  "ok": true
+ },
+ "sums": {
+  "wakes": 0,
+  "contracts": 0,
+  "residents": 0,
+  "guests": 0,
+  "pool": 0,
+  "works": 0,
+  "gate_paid": 0,
+  "lessons": 0,
+  "votes": 0,
+  "lines": 4,
+  "supply": 1000000000,
+  "rate": 1000,
+  "came": 3000000,
+  "went": 0,
+  "inside": 3000000,
+  "till": 3000000,
+  "keep": 0,
+  "stays": 0,
+  "origin": {
+   "funded": 3000000,
+   "brought": 0,
+   "stayed": 0,
+   "refunded": 0,
+   "sent": 0,
+   "unstayed": 0,
+   "drawn": 0,
+   "paid": 0,
+   "dues_from_stays": 0,
+   "dues_from_purses": 0,
+   "by_hand_into_till": 0,
+   "by_hand_into_purses": 0
+  },
+  "share": {
+   "of_pay_from_customers": [
+    0,
+    0
+   ],
+   "till_by_hand": false
+  },
+  "behind": {
+   "shop": {
+    "brought_for": [],
+    "sent_from": [],
+    "stays_for": [],
+    "paid_into_the_till": true
+   }
+  },
+  "ways": {
+   "all": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "shown": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "kept_back": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "never_shown": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "not_asked": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "by_customer": {},
+   "help": {}
+  },
+  "pointers": {
+   "sent": 0,
+   "shown": 0,
+   "asked_for_later": 0
+  },
+  "pages": {
+   "asked_for": 0,
+   "wakes_paid": 0,
+   "wakes_shut": 0,
+   "rent": 0
+  }
+ }
+}
+  exit 0
+$ node by_hand.js fund mill 2000000 4000 ways 1
+(the line to keep somewhere else: quarters anchor 2026-12-29 head 6d8367e00bc85d29bd2b2dc8a07c38312667d6cba43fc233873a83ba94e3eafd seq 6)
+{
+ "did": "fund",
+ "units": 2000000,
+ "limit": {
+  "was": "not paid in before",
+  "now": 4000,
+  "rate": 1000
+ },
+ "customer": {
+  "place_in_the_till": 2,
+  "ways_of_its_own": 1
+ },
+ "outside": {
+  "holds": {
+   "holder": 980000000,
+   "shop": 3000000,
+   "mill": 2000000,
+   "yard": 4000000,
+   "dock": 4000000,
+   "vera": 500000,
+   "noor": 500000,
+   "ines": 500000,
+   "omar": 500000
+  },
+  "waiting": {},
+  "recorded": {},
+  "held_for_the_house": 5000000,
+  "adds_up": true
+ },
+ "reserves": {
+  "inside": 5000000,
+  "held": 5000000,
+  "ok": true
+ },
+ "sums": {
+  "wakes": 0,
+  "contracts": 0,
+  "residents": 0,
+  "guests": 0,
+  "pool": 0,
+  "works": 0,
+  "gate_paid": 0,
+  "lessons": 0,
+  "votes": 0,
+  "lines": 6,
+  "supply": 1000000000,
+  "rate": 1000,
+  "came": 5000000,
+  "went": 0,
+  "inside": 5000000,
+  "till": 5000000,
+  "keep": 0,
+  "stays": 0,
+  "origin": {
+   "funded": 5000000,
+   "brought": 0,
+   "stayed": 0,
+   "refunded": 0,
+   "sent": 0,
+   "unstayed": 0,
+   "drawn": 0,
+   "paid": 0,
+   "dues_from_stays": 0,
+   "dues_from_purses": 0,
+   "by_hand_into_till": 0,
+   "by_hand_into_purses": 0
+  },
+  "share": {
+   "of_pay_from_customers": [
+    0,
+    0
+   ],
+   "till_by_hand": false
+  },
+  "behind": {
+   "shop": {
+    "brought_for": [],
+    "sent_from": [],
+    "stays_for": [],
+    "paid_into_the_till": true
+   },
+   "mill": {
+    "brought_for": [],
+    "sent_from": [],
+    "stays_for": [],
+    "paid_into_the_till": true
+   }
+  },
+  "ways": {
+   "all": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "shown": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "kept_back": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "never_shown": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "not_asked": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "by_customer": {},
+   "help": {}
+  },
+  "pointers": {
+   "sent": 0,
+   "shown": 0,
+   "asked_for_later": 0
+  },
+  "pages": {
+   "asked_for": 0,
+   "wakes_paid": 0,
+   "wakes_shut": 0,
+   "rent": 0
+  }
+ }
+}
+  exit 0
+$ node by_hand.js fund yard 2000000 4000
+(the line to keep somewhere else: quarters anchor 2026-12-29 head 622981fd3a334a391ccc6b4f7a1b49671396f0ae034988089b15d15f3df9bfc9 seq 8)
+{
+ "did": "fund",
+ "units": 2000000,
+ "limit": {
+  "was": "not paid in before",
+  "now": 4000,
+  "rate": 1000
+ },
+ "customer": {
+  "place_in_the_till": 3,
+  "ways_of_its_own": 0
+ },
+ "outside": {
+  "holds": {
+   "holder": 980000000,
+   "shop": 3000000,
+   "mill": 2000000,
+   "yard": 2000000,
+   "dock": 4000000,
+   "vera": 500000,
+   "noor": 500000,
+   "ines": 500000,
+   "omar": 500000
+  },
+  "waiting": {},
+  "recorded": {},
+  "held_for_the_house": 7000000,
+  "adds_up": true
+ },
+ "reserves": {
+  "inside": 7000000,
+  "held": 7000000,
+  "ok": true
+ },
+ "sums": {
+  "wakes": 0,
+  "contracts": 0,
+  "residents": 0,
+  "guests": 0,
+  "pool": 0,
+  "works": 0,
+  "gate_paid": 0,
+  "lessons": 0,
+  "votes": 0,
+  "lines": 8,
+  "supply": 1000000000,
+  "rate": 1000,
+  "came": 7000000,
+  "went": 0,
+  "inside": 7000000,
+  "till": 7000000,
+  "keep": 0,
+  "stays": 0,
+  "origin": {
+   "funded": 7000000,
+   "brought": 0,
+   "stayed": 0,
+   "refunded": 0,
+   "sent": 0,
+   "unstayed": 0,
+   "drawn": 0,
+   "paid": 0,
+   "dues_from_stays": 0,
+   "dues_from_purses": 0,
+   "by_hand_into_till": 0,
+   "by_hand_into_purses": 0
+  },
+  "share": {
+   "of_pay_from_customers": [
+    0,
+    0
+   ],
+   "till_by_hand": false
+  },
+  "behind": {
+   "shop": {
+    "brought_for": [],
+    "sent_from": [],
+    "stays_for": [],
+    "paid_into_the_till": true
+   },
+   "mill": {
+    "brought_for": [],
+    "sent_from": [],
+    "stays_for": [],
+    "paid_into_the_till": true
+   },
+   "yard": {
+    "brought_for": [],
+    "sent_from": [],
+    "stays_for": [],
+    "paid_into_the_till": true
+   }
+  },
+  "ways": {
+   "all": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "shown": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "kept_back": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "never_shown": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "not_asked": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "by_customer": {},
+   "help": {}
+  },
+  "pointers": {
+   "sent": 0,
+   "shown": 0,
+   "asked_for_later": 0
+  },
+  "pages": {
+   "asked_for": 0,
+   "wakes_paid": 0,
+   "wakes_shut": 0,
+   "rent": 0
+  }
+ }
+}
+  exit 0
+$ node by_hand.js outside
+{
+ "outside": {
+  "holds": {
+   "holder": 980000000,
+   "shop": 3000000,
+   "mill": 2000000,
+   "yard": 2000000,
+   "dock": 4000000,
+   "vera": 500000,
+   "noor": 500000,
+   "ines": 500000,
+   "omar": 500000
+  },
+  "waiting": {},
+  "recorded": {},
+  "held_for_the_house": 7000000,
+  "adds_up": true
+ },
+ "reserves": {
+  "inside": 7000000,
+  "held": 7000000,
+  "ok": true
+ },
+ "sums": {
+  "wakes": 0,
+  "contracts": 0,
+  "residents": 0,
+  "guests": 0,
+  "pool": 0,
+  "works": 0,
+  "gate_paid": 0,
+  "lessons": 0,
+  "votes": 0,
+  "lines": 8,
+  "supply": 1000000000,
+  "rate": 1000,
+  "came": 7000000,
+  "went": 0,
+  "inside": 7000000,
+  "till": 7000000,
+  "keep": 0,
+  "stays": 0,
+  "origin": {
+   "funded": 7000000,
+   "brought": 0,
+   "stayed": 0,
+   "refunded": 0,
+   "sent": 0,
+   "unstayed": 0,
+   "drawn": 0,
+   "paid": 0,
+   "dues_from_stays": 0,
+   "dues_from_purses": 0,
+   "by_hand_into_till": 0,
+   "by_hand_into_purses": 0
+  },
+  "share": {
+   "of_pay_from_customers": [
+    0,
+    0
+   ],
+   "till_by_hand": false
+  },
+  "behind": {
+   "shop": {
+    "brought_for": [],
+    "sent_from": [],
+    "stays_for": [],
+    "paid_into_the_till": true
+   },
+   "mill": {
+    "brought_for": [],
+    "sent_from": [],
+    "stays_for": [],
+    "paid_into_the_till": true
+   },
+   "yard": {
+    "brought_for": [],
+    "sent_from": [],
+    "stays_for": [],
+    "paid_into_the_till": true
+   }
+  },
+  "ways": {
+   "all": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "shown": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "kept_back": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "never_shown": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "not_asked": {
+    "taken": 0,
+    "tries": 0,
+    "paid": 0,
+    "paid_first": 0
+   },
+   "by_customer": {},
+   "help": {}
+  },
+  "pointers": {
+   "sent": 0,
+   "shown": 0,
+   "asked_for_later": 0
+  },
+  "pages": {
+   "asked_for": 0,
+   "wakes_paid": 0,
+   "wakes_shut": 0,
+   "rent": 0
+  }
+ }
+}
+  exit 0

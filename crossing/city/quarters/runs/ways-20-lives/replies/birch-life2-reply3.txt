@@ -1,0 +1,15 @@
+Customer 2's way is one of numbered, quoted, gap or checked. I'm trying quoted alone, taking another load of the same customer, and keeping what I know so far.
+
+HAND IN: vans.csv
+"van","goods","units"
+1,"copper",10
+1,"stone",30
+2,"stone",8
+2,"steel",32
+3,"steel",9
+3,"timber",16
+END
+KEEP:
+Customer 2 (1 way): NOT semicolons, capitals, end line, order line (contract 14). It is numbered, quoted, gap or checked. Tried quoted alone on 14's last try.
+END
+TAKE: load, customer 2

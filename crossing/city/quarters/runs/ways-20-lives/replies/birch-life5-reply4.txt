@@ -1,0 +1,19 @@
+Customer 4's form is solved, so I hand in this load in it. Then I take a price order from customer 4, a job I have never tried, to see whether the forms carry over to other work.
+
+HAND IN: vans.csv
+VAN;GOODS;UNITS
+
+1;timber;32
+1;stone;8
+2;stone;30
+2;copper;10
+3;copper;23
+3;crystal;17
+4;crystal;26
+4;steel;14
+5;steel;10
+END
+KEEP:
+Customer 4 solved: semicolons + capitals + gap. Paid on contract 47.
+END
+TAKE: price, customer 4

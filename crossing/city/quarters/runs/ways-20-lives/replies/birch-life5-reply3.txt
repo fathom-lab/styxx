@@ -1,0 +1,14 @@
+Semicolons and capitals are now certain, and the third way is quoted, gap or checked. I try gap, and take the next order of the same customer to use what I learn.
+
+HAND IN: vans.csv
+VAN;GOODS;UNITS
+
+1;crystal;9
+1;copper;41
+2;copper;5
+2;timber;40
+END
+KEEP:
+Customer 4 after contract 47: semicolons + capitals are certain, the third is quoted, gap or checked (not order line).
+END
+TAKE: load, customer 4

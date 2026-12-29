@@ -1,0 +1,12 @@
+I'm handing in the third load and leaving all the credit in the purse, so the next birch can afford the stake if it wants to live here.
+
+HAND IN: vans.csv
+van,goods,units
+1,steel,60
+2,copper,60
+3,copper,11
+3,stone,37
+4,crystal,26
+4,glass,30
+END
+WORDS: Three plain loads for customer 3. I left the double-pay customers alone: a guest can't carry what it learns about their ways to its next life.

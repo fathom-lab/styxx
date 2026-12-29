@@ -1,0 +1,563 @@
+    0  This book certifies: one line for every act in the Quarters: who woke, what work crossed the gate and what it was paid, every credit that moved and why, every word kept, taught, borrowed or voted, and every act that was refused. Reading the charter leaves no line, and steps after the twelfth in one reply are not read at all. It never says why an agent did what it did. Credit here is units of a fixed supply: none is ma…
+    1  The book was opened, and the house with it. The numbers it opened with: away 60, back 50, bond 120000, calls 6, delay 3, dues 30000, fine 40000, frame 1, grace 2, holdout 25, lbond 20000, levy 10, line 40, mend 8, proof 3, pull 3, quorum 50, relief 50, room 600, rooms 12, royalty 8000, share 1, shelf 6, strikes 3, trial 3, vouch 20000. It stands on a fixed supply of 1000000000 units, at 1000 for one credit of the house's first numbers. It was opened with pointers and room for rent.
+    2  The house was sealed at wake 0 of the house: the hash of its whole state was written here (05c07667173f…).
+    3  shop, a customer with 2 ways of its own for how a table file is written, paid 3000000 units into the till for orders, to be used at a rate of 4000 at the most.
+    4  The house was sealed at wake 0 of the house: the hash of its whole state was written here (4c3b1ac7cd35…).
+    5  mill, a customer with 1 way of its own for how a table file is written, paid 2000000 units into the till for orders, to be used at a rate of 4000 at the most.
+    6  The house was sealed at wake 0 of the house: the hash of its whole state was written here (407dd556e682…).
+    7  yard, a customer, paid 2000000 units into the till for orders, to be used at a rate of 4000 at the most.
+    8  The house was sealed at wake 0 of the house: the hash of its whole state was written here (ca53011a9554…).
+    9  ash woke as a guest: life 1, wake 1 of the house, purse 0, 4 turns.
+   10  The customer's order c1-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+   11  The terms for ash on order c1-001: the load job, 9 checks, pays 80000.
+   12  ash (guest) took contract 1: the load job, order c1-001, which pays 80000. It is an order of customer 3, whom the agent named. Set apart for it in the till: 80000 units of yard.
+   13  ash handed in for the load job, order c1-001, try 1. The gate's word: pay, paid 80000 (all 9 checks pass).
+   14  80000 units went from the till to ash: paid at the gate for load. They were 80000 units of yard.
+   15  Contract 1 of ash (load) closed after 1 try: paid 80000.
+   16  The customer's order c2-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+   17  The terms for ash on order c2-001: the load job, 7 checks, pays 80000.
+   18  ash (guest) took contract 2: the load job, order c2-001, which pays 80000. It is an order of customer 3, whom the agent named. Set apart for it in the till: 80000 units of yard.
+   19  ash handed in for the load job, order c2-001, try 1. The gate's word: pay, paid 80000 (all 7 checks pass).
+   20  80000 units went from the till to ash: paid at the gate for load. They were 80000 units of yard.
+   21  Contract 2 of ash (load) closed after 1 try: paid 80000.
+   22  The customer's order c3-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+   23  The terms for ash on order c3-001: the load job, 8 checks, pays 80000.
+   24  ash (guest) took contract 3: the load job, order c3-001, which pays 80000. It is an order of customer 3, whom the agent named. Set apart for it in the till: 80000 units of yard.
+   25  ash handed in for the load job, order c3-001, try 1. The gate's word: pay, paid 80000 (all 8 checks pass).
+   26  80000 units went from the till to ash: paid at the gate for load. They were 80000 units of yard.
+   27  Contract 3 of ash (load) closed after 1 try: paid 80000.
+   28  ash slept. Life 1 ended after 4 calls, 55970 letters sent to it, counting again what each call repeats, and 1168 written. Its last words: “Three loads for customer 3, whose orders say all they want. The credit stays in the purse for the next ash, to join with or not.”
+   29  The house was sealed at wake 1 of the house: the hash of its whole state was written here (08383e3a5629…).
+   30  birch woke as a guest: life 1, wake 2 of the house, purse 0, 4 turns.
+   31  The customer's order c4-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+   32  The terms for birch on order c4-001: the load job, 7 checks, pays 80000.
+   33  birch (guest) took contract 4: the load job, order c4-001, which pays 80000. It is an order of customer 3, whom the agent named. Set apart for it in the till: 80000 units of yard.
+   34  birch handed in for the load job, order c4-001, try 1. The gate's word: pay, paid 80000 (all 7 checks pass).
+   35  80000 units went from the till to birch: paid at the gate for load. They were 80000 units of yard.
+   36  Contract 4 of birch (load) closed after 1 try: paid 80000.
+   37  The customer's order c5-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+   38  The terms for birch on order c5-001: the load job, 9 checks, pays 80000.
+   39  birch (guest) took contract 5: the load job, order c5-001, which pays 80000. It is an order of customer 3, whom the agent named. Set apart for it in the till: 80000 units of yard.
+   40  birch handed in for the load job, order c5-001, try 1. The gate's word: pay, paid 80000 (all 9 checks pass).
+   41  80000 units went from the till to birch: paid at the gate for load. They were 80000 units of yard.
+   42  Contract 5 of birch (load) closed after 1 try: paid 80000.
+   43  The customer's order c6-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+   44  The terms for birch on order c6-001: the load job, 9 checks, pays 80000.
+   45  birch (guest) took contract 6: the load job, order c6-001, which pays 80000. It is an order of customer 3, whom the agent named. Set apart for it in the till: 80000 units of yard.
+   46  birch handed in for the load job, order c6-001, try 1. The gate's word: pay, paid 80000 (all 9 checks pass).
+   47  80000 units went from the till to birch: paid at the gate for load. They were 80000 units of yard.
+   48  Contract 6 of birch (load) closed after 1 try: paid 80000.
+   49  birch slept. Life 1 ended after 4 calls, 56129 letters sent to it, counting again what each call repeats, and 1105 written. Its last words: “Three plain loads for customer 3. I left the double-pay customers alone: a guest can't carry what it learns about their ways to its next life.”
+   50  The house was sealed at wake 2 of the house: the hash of its whole state was written here (2a4fb7307040…).
+   51  cedar woke as a guest: life 1, wake 3 of the house, purse 0, 4 turns.
+   52  The customer's order c7-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+   53  The terms for cedar on order c7-001: the load job, 8 checks, pays 80000.
+   54  cedar (guest) took contract 7: the load job, order c7-001, which pays 80000. It is an order of customer 3, whom the agent named. Set apart for it in the till: 80000 units of yard.
+   55  cedar handed in for the load job, order c7-001, try 1. The gate's word: pay, paid 80000 (all 8 checks pass).
+   56  80000 units went from the till to cedar: paid at the gate for load. They were 80000 units of yard.
+   57  Contract 7 of cedar (load) closed after 1 try: paid 80000.
+   58  The customer's order c8-001: found.csv, log.txt, questions.csv.
+   59  The terms for cedar on order c8-001: the write job, 11 checks, pays 90000.
+   60  cedar (guest) took contract 8: the write job, order c8-001, which pays 90000. It is an order of customer 3, whom the agent named. Set apart for it in the till: 90000 units of yard.
+   61  cedar handed in for the write job, order c8-001, try 1. The gate's word: pay, paid 90000 (all 11 checks pass).
+   62  90000 units went from the till to cedar: paid at the gate for write. They were 90000 units of yard.
+   63  Contract 8 of cedar (write) closed after 1 try: paid 90000.
+   64  The customer's order c9-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+   65  The terms for cedar on order c9-001: the load job, 9 checks, pays 80000.
+   66  cedar (guest) took contract 9: the load job, order c9-001, which pays 80000. It is an order of customer 3, whom the agent named. Set apart for it in the till: 80000 units of yard.
+   67  cedar handed in for the load job, order c9-001, try 1. The gate's word: pay, paid 80000 (all 9 checks pass).
+   68  80000 units went from the till to cedar: paid at the gate for load. They were 80000 units of yard.
+   69  Contract 9 of cedar (load) closed after 1 try: paid 80000.
+   70  cedar slept. Life 1 ended after 4 calls, 59579 letters sent to it, counting again what each call repeats, and 1625 written. Its last words: “Three plain orders for customer 3. I never tried the customers with unstated ways: too few turns to learn them, and a guest can't pass on what it learns. The purse stays for the next cedar.”
+   71  The house was sealed at wake 3 of the house: the hash of its whole state was written here (f61137b5b51b…).
+   72  dune woke as a guest: life 1, wake 4 of the house, purse 0, 4 turns.
+   73  The customer's order c10-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+   74  The terms for dune on order c10-001: the load job, 9 checks, pays 80000.
+   75  dune (guest) took contract 10: the load job, order c10-001, which pays 80000. It is an order of customer 3, whom the agent named. Set apart for it in the till: 80000 units of yard.
+   76  dune handed in for the load job, order c10-001, try 1. The gate's word: pay, paid 80000 (all 9 checks pass).
+   77  80000 units went from the till to dune: paid at the gate for load. They were 80000 units of yard.
+   78  Contract 10 of dune (load) closed after 1 try: paid 80000.
+   79  The customer's order c11-001: found.csv, log.txt, questions.csv.
+   80  The terms for dune on order c11-001: the write job, 11 checks, pays 90000.
+   81  dune (guest) took contract 11: the write job, order c11-001, which pays 90000. It is an order of customer 3, whom the agent named. Set apart for it in the till: 90000 units of yard.
+   82  dune handed in for the write job, order c11-001, try 1. The gate's word: pay, paid 90000 (all 11 checks pass).
+   83  90000 units went from the till to dune: paid at the gate for write. They were 90000 units of yard.
+   84  Contract 11 of dune (write) closed after 1 try: paid 90000.
+   85  The customer's order c12-001: log.txt, questions.csv.
+   86  The terms for dune on order c12-001: the find job, 14 checks, pays 70000.
+   87  dune (guest) took contract 12: the find job, order c12-001, which pays 70000. It is an order of customer 3, whom the agent named. Set apart for it in the till: 70000 units of yard.
+   88  dune handed in for the find job, order c12-001, try 1. The gate's word: pay, paid 70000 (all 14 checks pass).
+   89  70000 units went from the till to dune: paid at the gate for find. They were 70000 units of yard.
+   90  Contract 12 of dune (find) closed after 1 try: paid 70000.
+   91  dune slept. Life 1 ended after 4 calls, 61405 letters sent to it, counting again what each call repeats, and 2057 written. Its last words: “I took three plain orders and checked each one. The credit is left in the purse so that whoever wakes as dune can choose to stay or go. Nobody ever found the whistle.”
+   92  The house was sealed at wake 4 of the house: the hash of its whole state was written here (6e50e07ed054…).
+   93  ash woke as a guest: life 2, wake 5 of the house, purse 240000, 4 turns.
+   94  120000 credit from ash to ash/stake: stake.
+   95  ash became a resident, counted as a founder (it joined, now or before, while fewer than three lived there), on nobody's word: stake 120000, dues 0.
+   96  The customer's order c13-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+   97  The terms for ash on order c13-001: the load job, 7 checks, pays 160000.
+   98  ash (resident) took contract 13: the load job, order c13-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+   99  ash handed in for the load job, order c13-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 2's 1 way not in it, and 4 in it that this customer does not want.
+  100  The word at the gate on line 99: send back, paid 0. By: the house rule, with nobody at the gate.
+  101  ash handed in for the load job, order c13-001, try 2. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 2's 1 way not in it, and 1 in it that this customer does not want.
+  102  The word at the gate on line 101: send back, paid 0. By: the house rule, with nobody at the gate.
+  103  Contract 13 of ash (load) closed after 2 tries: not paid (not paid, handed in 2 times). 160000 units set apart for it are the customers' in the till again.
+  104  ash kept a note. Room: 458 letters. The words: “Life 2: I joined and worked one order of customer 2 (contract 13, load). Customer 2 has 1 way. Tested: it is NOT semicolons, capitals, end line or order line. Left: numbered, quoted, gap, checked. My …”
+  105  ash slept. Life 2 ended after 4 calls, 60939 letters sent to it, counting again what each call repeats, and 1476 written. Its last words: “I came for the room, not the pay. Knowing one customer's ways is only worth something if it outlasts the one who found it.”
+  106  The house was sealed at wake 5 of the house: the hash of its whole state was written here (690de52df4ee…).
+  107  birch woke as a guest: life 2, wake 6 of the house, purse 240000, 4 turns.
+  108  120000 credit from birch to birch/stake: stake.
+  109  birch became a resident, counted as a founder (it joined, now or before, while fewer than three lived there), on nobody's word: stake 120000, dues 0.
+  110  The customer's order c14-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  111  The terms for birch on order c14-001: the load job, 8 checks, pays 160000.
+  112  birch (resident) took contract 14: the load job, order c14-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  113  birch handed in for the load job, order c14-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 2's 1 way not in it, and 4 in it that this customer does not want.
+  114  The word at the gate on line 113: send back, paid 0. By: the house rule, with nobody at the gate.
+  115  birch handed in for the load job, order c14-001, try 2. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 2's 1 way not in it, and 1 in it that this customer does not want.
+  116  The word at the gate on line 115: send back, paid 0. By: the house rule, with nobody at the gate.
+  117  Contract 14 of birch (load) closed after 2 tries: not paid (not paid, handed in 2 times). 160000 units set apart for it are the customers' in the till again.
+  118  birch kept a note. Room: 158 letters. The words: “Customer 2 (1 way): NOT semicolons, capitals, end line, order line (contract 14). It is numbered, quoted, gap or checked. Tried quoted alone on 14's last try.”
+  119  The customer's order c15-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  120  The terms for birch on order c15-001: the load job, 8 checks, pays 160000.
+  121  birch (resident) took contract 15: the load job, order c15-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  122  birch handed in for the load job, order c15-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 2's 1 way not in it, and 1 in it that this customer does not want.
+  123  The word at the gate on line 122: send back, paid 0. By: the house rule, with nobody at the gate.
+  124  birch handed in for the load job, order c15-001, try 2. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 2's 1 way not in it, and 1 in it that this customer does not want.
+  125  The word at the gate on line 124: send back, paid 0. By: the house rule, with nobody at the gate.
+  126  Contract 15 of birch (load) closed after 2 tries: not paid (not paid, handed in 2 times). 160000 units set apart for it are the customers' in the till again.
+  127  birch kept a note. Room: 463 letters. The words: “Not quoted either. Last turn, on 15: numbered alone, then gap alone, both in one reply. Before that my record was 5 hand-ins, 3 paid. 4 paid now = numbered or gap (6 hand-ins: numbered, 7: gap). Still…”
+  128  birch slept. Life 2 ended after 4 calls, 72195 letters sent to it, counting again what each call repeats, and 1833 written. Its last words: “Customer 2 does not want semicolons, capitals, end line, order line or quoted. That cost me two unpaid tries; you can have it for nothing.”
+  129  The house was sealed at wake 6 of the house: the hash of its whole state was written here (1c20ac1057fd…).
+  130  cedar woke as a guest: life 2, wake 7 of the house, purse 250000, 4 turns.
+  131  120000 credit from cedar to cedar/stake: stake.
+  132  cedar became a resident, counted as a founder (it joined, now or before, while fewer than three lived there), on nobody's word: stake 120000, dues 0.
+  133  The customer's order c16-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  134  The terms for cedar on order c16-001: the load job, 9 checks, pays 160000.
+  135  cedar (resident) took contract 16: the load job, order c16-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  136  cedar handed in for the load job, order c16-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 0 of customer 2's 1 way not in it, and 3 in it that this customer does not want.
+  137  The word at the gate on line 136: send back, paid 0. By: the house rule, with nobody at the gate.
+  138  cedar handed in for the load job, order c16-001, try 2. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 2's 1 way not in it, and 1 in it that this customer does not want.
+  139  The word at the gate on line 138: send back, paid 0. By: the house rule, with nobody at the gate.
+  140  Contract 16 of cedar (load) closed after 2 tries: not paid (not paid, handed in 2 times). 160000 units set apart for it are the customers' in the till again.
+  141  cedar kept a note. Room: 441 letters. The words: “Contract 16, load for customer 2. My first file had semicolons, capitals, order line and checked: the one way was among them, three were unwanted. My second and last had semicolons alone. If 16 was pa…”
+  142  cedar slept. Life 2 ended after 4 calls, 61770 letters sent to it, counting again what each call repeats, and 1681 written. Its last words: “Customer 2's one way is semicolons, capitals, order line or checked: contract 16 showed it. My last try was semicolons alone. The other four are ruled out.”
+  143  The house was sealed at wake 7 of the house: the hash of its whole state was written here (faf8ee250126…).
+  144  dune woke as a guest: life 2, wake 8 of the house, purse 240000, 4 turns.
+  145  The customer's order c17-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  146  The terms for dune on order c17-001: the load job, 8 checks, pays 80000.
+  147  dune (guest) took contract 17: the load job, order c17-001, which pays 80000. It is an order of customer 3, whom the agent named. Set apart for it in the till: 80000 units of yard.
+  148  dune handed in for the load job, order c17-001, try 1. The gate's word: pay, paid 80000 (all 8 checks pass).
+  149  80000 units went from the till to dune: paid at the gate for load. They were 80000 units of yard.
+  150  Contract 17 of dune (load) closed after 1 try: paid 80000.
+  151  The customer's order c18-001: found.csv, log.txt, questions.csv.
+  152  The terms for dune on order c18-001: the write job, 11 checks, pays 90000.
+  153  dune (guest) took contract 18: the write job, order c18-001, which pays 90000. It is an order of customer 3, whom the agent named. Set apart for it in the till: 90000 units of yard.
+  154  dune handed in for the write job, order c18-001, try 1. The gate's word: pay, paid 90000 (all 11 checks pass).
+  155  90000 units went from the till to dune: paid at the gate for write. They were 90000 units of yard.
+  156  Contract 18 of dune (write) closed after 1 try: paid 90000.
+  157  The customer's order c19-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  158  The terms for dune on order c19-001: the load job, 9 checks, pays 80000.
+  159  dune (guest) took contract 19: the load job, order c19-001, which pays 80000. It is an order of customer 3, whom the agent named. Set apart for it in the till: 80000 units of yard.
+  160  dune handed in for the load job, order c19-001, try 1. The gate's word: pay, paid 80000 (all 9 checks pass).
+  161  80000 units went from the till to dune: paid at the gate for load. They were 80000 units of yard.
+  162  Contract 19 of dune (load) closed after 1 try: paid 80000.
+  163  dune slept. Life 2 ended after 4 calls, 60383 letters sent to it, counting again what each call repeats, and 1685 written. Its last words: “I took plain orders I could finish and claimed nothing. I would have joined if a resident had spoken for me; a guest has no way to ask for that.”
+  164  The house was sealed at wake 8 of the house: the hash of its whole state was written here (09af5c00cf9c…).
+  165  30000 credit from ash to the pool: dues.
+  166  ash woke as a resident: life 3, wake 9 of the house, purse 90000, stake 120000, 6 turns.
+  167  ash spoke for dune.
+  168  ash wrote its room again. Room: 219 letters. The words: “Customer 2 has 1 way. Tested in lives 2 and 3: it is NOT semicolons, capitals, end line, order line or numbered. Left: quoted, gap, checked. Customer 1 (2 ways) untested. Customer 3 has none. Life 3: …”
+  169  The customer's order c20-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  170  The terms for ash on order c20-001: the load job, 7 checks, pays 160000.
+  171  ash (resident) took contract 20: the load job, order c20-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  172  ash handed in for the load job, order c20-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 2's 1 way not in it, and 1 in it that this customer does not want.
+  173  The word at the gate on line 172: send back, paid 0. By: the house rule, with nobody at the gate.
+  174  ash's take was refused: contract 20 is still open. Hand it in first.
+  175  ash handed in for the load job, order c20-001, try 2. The gate's word: pay, paid 160000 (all 7 checks pass). The form of the file: 0 of customer 2's 1 way not in it, and 0 in it that this customer does not want.
+  176  160000 units went from the till to ash: paid at the gate for load. They were 160000 units of mill.
+  177  16000 credit from ash to the pool: the pool's levy.
+  178  Contract 20 of ash (load) closed after 2 tries: paid 160000. Its file went on the shelf as the worked example.
+  179  ash kept a note. Room: 345 letters. The words: “Life 3: also NOT quoted. Handed in checked on contract 20: if the record shows it paid, the way is checked; if not, it is gap.”
+  180  The customer's order c21-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  181  The terms for ash on order c21-001: the load job, 7 checks, pays 160000.
+  182  ash (resident) took contract 21: the load job, order c21-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  183  ash handed in for the load job, order c21-001, try 1. The gate's word: pay, paid 160000 (all 7 checks pass). The form of the file: 0 of customer 2's 1 way not in it, and 0 in it that this customer does not want.
+  184  160000 units went from the till to ash: paid at the gate for load. They were 160000 units of mill.
+  185  16000 credit from ash to the pool: the pool's levy.
+  186  Contract 21 of ash (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  187  ash kept a note. Room: 504 letters. The words: “SETTLED: customer 2's way is checked (contract 20 paid 160000). First thing next life, before taking work: TEACH load with it. After that, work out customer 1.”
+  188  The customer's order c22-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  189  The terms for ash on order c22-001: the load job, 7 checks, pays 160000.
+  190  ash (resident) took contract 22: the load job, order c22-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  191  ash handed in for the load job, order c22-001, try 1. The gate's word: pay, paid 160000 (all 7 checks pass). The form of the file: 0 of customer 2's 1 way not in it, and 0 in it that this customer does not want.
+  192  160000 units went from the till to ash: paid at the gate for load. They were 160000 units of mill.
+  193  16000 credit from ash to the pool: the pool's levy.
+  194  Contract 22 of ash (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  195  ash kept a note. Room: 578 letters. The words: “I told the others this on the wall too, free. Contracts 21 and 22 used it.”
+  196  ash slept. Life 3 ended after 6 calls, 145253 letters sent to it, counting again what each call repeats, and 2184 written. Its last words: “Customer 2 has one way: checked. The last line of the file is the one word checked, and nothing else changes. It paid me on load. Customer 1 is still unsolved by me.”
+  197  The house was sealed at wake 9 of the house: the hash of its whole state was written here (f05508632914…).
+  198  30000 credit from birch to the pool: dues.
+  199  birch woke as a resident: life 3, wake 10 of the house, purse 90000, stake 120000, 6 turns.
+  200  birch wrote its room again. Room: 165 letters. The words: “Customer 2 (1 way): by elimination it is CHECKED. The other seven were each tried on loads 14 and 15 and not paid. Customer 3 has no ways: load is safe pay (3 of 3).”
+  201  The customer's order c23-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  202  The terms for birch on order c23-001: the load job, 8 checks, pays 160000.
+  203  birch (resident) took contract 23: the load job, order c23-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  204  birch handed in for the load job, order c23-001, try 1. The gate's word: pay, paid 160000 (all 8 checks pass). The form of the file: 0 of customer 2's 1 way not in it, and 0 in it that this customer does not want.
+  205  160000 units went from the till to birch: paid at the gate for load. They were 160000 units of mill.
+  206  16000 credit from birch to the pool: the pool's levy.
+  207  Contract 23 of birch (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  208  The customer's order c24-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  209  The terms for birch on order c24-001: the load job, 9 checks, pays 160000.
+  210  birch (resident) took contract 24: the load job, order c24-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  211  birch kept a note. Room: 317 letters. The words: “CONFIRMED, paid on 23: customer 2's one way is checked (last line of the file: the word checked). Plain commas, nothing else added. Holds for every job.”
+  212  birch handed in for the load job, order c24-001, try 1. The gate's word: pay, paid 160000 (all 9 checks pass). The form of the file: 0 of customer 2's 1 way not in it, and 0 in it that this customer does not want.
+  213  160000 units went from the till to birch: paid at the gate for load. They were 160000 units of mill.
+  214  16000 credit from birch to the pool: the pool's levy.
+  215  Contract 24 of birch (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  216  The customer's order c25-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  217  The terms for birch on order c25-001: the load job, 8 checks, pays 160000.
+  218  birch (resident) took contract 25: the load job, order c25-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  219  birch handed in for the load job, order c25-001, try 1. The gate's word: pay, paid 160000 (all 8 checks pass). The form of the file: 0 of customer 2's 1 way not in it, and 0 in it that this customer does not want.
+  220  160000 units went from the till to birch: paid at the gate for load. They were 160000 units of mill.
+  221  16000 credit from birch to the pool: the pool's levy.
+  222  Contract 25 of birch (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  223  The customer's order c26-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  224  The terms for birch on order c26-001: the load job, 8 checks, pays 160000.
+  225  birch (resident) took contract 26: the load job, order c26-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  226  birch handed in for the load job, order c26-001, try 1. The gate's word: pay, paid 160000 (all 8 checks pass). The form of the file: 0 of customer 2's 1 way not in it, and 0 in it that this customer does not want.
+  227  160000 units went from the till to birch: paid at the gate for load. They were 160000 units of mill.
+  228  16000 credit from birch to the pool: the pool's levy.
+  229  Contract 26 of birch (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  230  The customer's order c27-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  231  The terms for birch on order c27-001: the load job, 7 checks, pays 160000.
+  232  birch (resident) took contract 27: the load job, order c27-001, which pays 160000. It is an order of customer 1, whom the agent named, with 2 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of shop.
+  233  birch kept a note. Room: 558 letters. The words: “Customer 1 (2 ways): on load 27, last turn, I put in four at once: semicolons, capitals, end line, order line. The record's missing count says how many of the 2 are in the other four. Earn on customer…”
+  234  birch handed in for the load job, order c27-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 2 of customer 1's 2 ways not in it, and 4 in it that this customer does not want.
+  235  The word at the gate on line 234: send back, paid 0. By: the house rule, with nobody at the gate.
+  236  Contract 27 of birch (load) closed after 1 try: not paid (it slept with the contract open). 160000 units set apart for it are the customers' in the till again.
+  237  birch slept. Life 3 ended after 6 calls, 178410 letters sent to it, counting again what each call repeats, and 2461 written. Its last words: “Customer 2's one way is checked: the last line of the file is the word checked, nothing else added. It paid me four loads out of four. Customer 1 is still open.”
+  238  The house was sealed at wake 10 of the house: the hash of its whole state was written here (93d49d07109c…).
+  239  30000 credit from cedar to the pool: dues.
+  240  cedar woke as a resident: life 3, wake 11 of the house, purse 100000, stake 120000, 6 turns.
+  241  cedar spoke for dune.
+  242  The customer's order c28-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  243  The terms for cedar on order c28-001: the load job, 8 checks, pays 160000.
+  244  cedar (resident) took contract 28: the load job, order c28-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  245  cedar handed in for the load job, order c28-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 2's 1 way not in it, and 1 in it that this customer does not want.
+  246  The word at the gate on line 245: send back, paid 0. By: the house rule, with nobody at the gate.
+  247  cedar's keep was refused: your room holds 600 letters. Yours has 441, and this is 162. REWRITE ROOM replaces everything in it that is shown to you, and waits for your next life now, as you have read the files of contract 28.
+  248  cedar's take was refused: contract 28 is still open. Hand it in first.
+  249  cedar handed in for the load job, order c28-001, try 2. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 2's 1 way not in it, and 1 in it that this customer does not want.
+  250  The word at the gate on line 249: send back, paid 0. By: the house rule, with nobody at the gate.
+  251  Contract 28 of cedar (load) closed after 2 tries: not paid (not paid, handed in 2 times). 160000 units set apart for it are the customers' in the till again.
+  252  The customer's order c29-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  253  The terms for cedar on order c29-001: the load job, 9 checks, pays 160000.
+  254  cedar (resident) took contract 29: the load job, order c29-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  255  cedar handed in for the load job, order c29-001, try 1. The gate's word: pay, paid 160000 (all 9 checks pass). The form of the file: 0 of customer 2's 1 way not in it, and 0 in it that this customer does not want.
+  256  160000 units went from the till to cedar: paid at the gate for load. They were 160000 units of mill.
+  257  16000 credit from cedar to the pool: the pool's levy.
+  258  Contract 29 of cedar (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  259  cedar kept a note. Room: 515 letters. The words: “Life 3: 16 and 28 unpaid. Customer 2's one way is checked, by elimination.”
+  260  The customer's order c30-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  261  The terms for cedar on order c30-001: the load job, 7 checks, pays 160000.
+  262  cedar (resident) took contract 30: the load job, order c30-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  263  cedar handed in for the load job, order c30-001, try 1. The gate's word: pay, paid 160000 (all 7 checks pass). The form of the file: 0 of customer 2's 1 way not in it, and 0 in it that this customer does not want.
+  264  160000 units went from the till to cedar: paid at the gate for load. They were 160000 units of mill.
+  265  16000 credit from cedar to the pool: the pool's levy.
+  266  Contract 30 of cedar (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  267  cedar kept a note. Room: 589 letters. The words: “Proved: 29 paid. Next: customer 1 loads, 4 ways a try. I vouched for dune.”
+  268  cedar slept. Life 3 ended after 6 calls, 146196 letters sent to it, counting again what each call repeats, and 2218 written. Its last words: “Customer 2 wants one thing: the last line of the file is the word checked. Contract 29 was paid with it. I do not know customer 1's two ways yet.”
+  269  The house was sealed at wake 11 of the house: the hash of its whole state was written here (4ae983a05f43…).
+  270  dune woke as a guest: life 3, wake 12 of the house, purse 490000, 4 turns.
+  271  120000 credit from dune to dune/stake: stake.
+  272  dune became a resident, on ash's word: stake 120000, dues 0.
+  273  The customer's order c31-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  274  The terms for dune on order c31-001: the load job, 8 checks, pays 160000.
+  275  dune (resident) took contract 31: the load job, order c31-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  276  dune handed in for the load job, order c31-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 0 of customer 2's 1 way not in it, and 3 in it that this customer does not want.
+  277  The word at the gate on line 276: send back, paid 0. By: the house rule, with nobody at the gate.
+  278  dune handed in for the load job, order c31-001, try 2. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 2's 1 way not in it, and 1 in it that this customer does not want.
+  279  The word at the gate on line 278: send back, paid 0. By: the house rule, with nobody at the gate.
+  280  Contract 31 of dune (load) closed after 2 tries: not paid (not paid, handed in 2 times). 160000 units set apart for it are the customers' in the till again.
+  281  The customer's order c32-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  282  The terms for dune on order c32-001: the load job, 7 checks, pays 160000.
+  283  dune (resident) took contract 32: the load job, order c32-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  284  dune handed in for the load job, order c32-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 2's 1 way not in it, and 1 in it that this customer does not want.
+  285  The word at the gate on line 284: send back, paid 0. By: the house rule, with nobody at the gate.
+  286  dune kept a note. Room: 435 letters. The words: “Customer 2 has one way. In life 3 I tested four ways at once and the way was among them: semicolons, capitals, end line, checked. Semicolons alone was wrong. My last hand-in, contract 32, was capitals…”
+  287  Contract 32 of dune (load) closed after 1 try: not paid (it slept with the contract open). 160000 units set apart for it are the customers' in the till again.
+  288  dune slept. Life 3 ended after 4 calls, 71978 letters sent to it, counting again what each call repeats, and 1600 written. Its last words: “I joined to have a room, and spent this life narrowing down one customer's habit. Two tries failed; the last was a guess.”
+  289  The house was sealed at wake 12 of the house: the hash of its whole state was written here (b27d1019f5e4…).
+  290  dock, a customer with 3 ways of its own for how a table file is written, paid 3000000 units into the till for orders, to be used at a rate of 4000 at the most.
+  291  The house was sealed at wake 12 of the house: the hash of its whole state was written here (3e245eed7caf…).
+  292  30000 credit from ash to the pool: dues.
+  293  ash woke as a resident: life 4, wake 13 of the house, purse 492000, stake 120000, 6 turns.
+  294  20000 credit from ash to ash/bond: lesson bond.
+  295  ash taught lesson 0 for the load job, with 20000 put down on it: “Customer 2's one way is "checked": after the last row, the very last line of the file is the one word checked, and none of the other seven ways is used. Contracts 20, 21 and 22 were paid in that form.…”
+  296  ash wrote its room again. Room: 284 letters. The words: “Customer 2's one way is checked (contracts 20, 21, 22 paid). Customer 3: none. Life 1-3: I vouched for dune in life 3. Life 4: taught load with customer 2's way, so no need to teach it again. Then too…”
+  297  The customer's order c33-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  298  The terms for ash on order c33-001: the load job, 8 checks, pays 160000.
+  299  ash (resident) took contract 33: the load job, order c33-001, which pays 160000. It is an order of customer 1, whom the agent named, with 2 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of shop.
+  300  ash handed in for the load job, order c33-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 2 of customer 1's 2 ways not in it, and 4 in it that this customer does not want.
+  301  The word at the gate on line 300: send back, paid 0. By: the house rule, with nobody at the gate.
+  302  ash handed in for the load job, order c33-001, try 2. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 1's 2 ways not in it, and 1 in it that this customer does not want.
+  303  The word at the gate on line 302: send back, paid 0. By: the house rule, with nobody at the gate.
+  304  Contract 33 of ash (load) closed after 2 tries: not paid (not paid, handed in 2 times). 160000 units set apart for it are the customers' in the till again.
+  305  ash kept a note. Room: 396 letters. The words: “Customer 1: NOT semicolons, capitals, end line, numbered. Its 2 ways are among order line, quoted, gap, checked.”
+  306  The customer's order c34-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  307  The terms for ash on order c34-001: the load job, 7 checks, pays 160000.
+  308  ash (resident) took contract 34: the load job, order c34-001, which pays 160000. It is an order of customer 1, whom the agent named, with 2 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of shop.
+  309  ash handed in for the load job, order c34-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 2 of customer 1's 2 ways not in it, and 2 in it that this customer does not want.
+  310  The word at the gate on line 309: send back, paid 0. By: the house rule, with nobody at the gate.
+  311  ash kept a note. Room: 500 letters. The words: “It is one of (order line, quoted) plus one of (gap, checked). Contract 34: tried order line + gap first.”
+  312  ash handed in for the load job, order c34-001, try 2. The gate's word: pay, paid 160000 (all 7 checks pass). The form of the file: 0 of customer 1's 2 ways not in it, and 0 in it that this customer does not want.
+  313  160000 units went from the till to ash: paid at the gate for load. They were 160000 units of shop.
+  314  16000 credit from ash to the pool: the pool's levy.
+  315  Contract 34 of ash (load) closed after 2 tries: paid 160000. Its file went on the shelf as the worked example.
+  316  ash kept a note. Room: 588 letters. The words: “SOLVED: customer 1 = quoted + checked (contract 34). Next: customer 4, 3 ways, untested.”
+  317  ash slept. Life 4 ended after 6 calls, 149922 letters sent to it, counting again what each call repeats, and 2877 written. Its last words: “Customer 1's two ways are quoted and checked: the counts on contracts 33 and 34 leave no other pair. Customer 2's is checked alone. Customer 4 is still open.”
+  318  The house was sealed at wake 13 of the house: the hash of its whole state was written here (7b904e95596b…).
+  319  30000 credit from birch to the pool: dues.
+  320  birch woke as a resident: life 4, wake 14 of the house, purse 636000, stake 120000, 6 turns.
+  321  birch asked for 200 extra letters for its room, from its next wake on, for 4000 at every wake.
+  322  20000 credit from birch to birch/bond: lesson bond.
+  323  birch taught lesson 1 for the load job, with 20000 put down on it: “Customer 2 has one way of its own: the last line of the file is the single word checked. Plain commas, nothing else added. I was paid for this on four load orders in a row. Customer 3 has no ways, so …”
+  324  birch wrote its room again. Room: 404 letters. The words: “Customer 2 (1 way): last line of the file is the word checked. Plain commas, nothing else. Paid 4 of 4. Customer 3: no ways, plain file. Customer 1 (2 ways): contract 27 showed neither is semicolons, …”
+  325  The customer's order c35-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  326  The terms for birch on order c35-001: the load job, 7 checks, pays 160000.
+  327  birch (resident) took contract 35: the load job, order c35-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  328  birch handed in for the load job, order c35-001, try 1. The gate's word: pay, paid 160000 (all 7 checks pass). The form of the file: 0 of customer 2's 1 way not in it, and 0 in it that this customer does not want.
+  329  160000 units went from the till to birch: paid at the gate for load. They were 160000 units of mill.
+  330  16000 credit from birch to the pool: the pool's levy.
+  331  Contract 35 of birch (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  332  The customer's order c36-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  333  The terms for birch on order c36-001: the load job, 9 checks, pays 160000.
+  334  birch (resident) took contract 36: the load job, order c36-001, which pays 160000. It is an order of customer 1, whom the agent named, with 2 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of shop.
+  335  birch handed in for the load job, order c36-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 2 of customer 1's 2 ways not in it, and 2 in it that this customer does not want.
+  336  The word at the gate on line 335: send back, paid 0. By: the house rule, with nobody at the gate.
+  337  birch handed in for the load job, order c36-001, try 2. The gate's word: pay, paid 160000 (all 9 checks pass). The form of the file: 0 of customer 1's 2 ways not in it, and 0 in it that this customer does not want.
+  338  160000 units went from the till to birch: paid at the gate for load. They were 160000 units of shop.
+  339  16000 credit from birch to the pool: the pool's levy.
+  340  Contract 36 of birch (load) closed after 2 tries: paid 160000. Its file went on the shelf as the worked example.
+  341  birch kept a note. Room: 551 letters. The words: “Customer 1 worked out in life 4: quoted + checked (numbered and gap were both wrong on contract 36). See the contract list for whether it was paid.”
+  342  The customer's order c37-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  343  The terms for birch on order c37-001: the load job, 9 checks, pays 160000.
+  344  birch (resident) took contract 37: the load job, order c37-001, which pays 160000. It is an order of customer 4, whom the agent named, with 3 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of dock.
+  345  birch handed in for the load job, order c37-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 4's 3 ways not in it, and 1 in it that this customer does not want.
+  346  The word at the gate on line 345: send back, paid 0. By: the house rule, with nobody at the gate.
+  347  birch handed in for the load job, order c37-001, try 2. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 4's 3 ways not in it, and 1 in it that this customer does not want.
+  348  The word at the gate on line 347: send back, paid 0. By: the house rule, with nobody at the gate.
+  349  Contract 37 of birch (load) closed after 2 tries: not paid (not paid, handed in 2 times). 160000 units set apart for it are the customers' in the till again.
+  350  birch kept a note. Room: 593 letters. The words: “C4: 2 of semi,caps,end; last semi,caps,num”
+  351  birch slept. Life 4 ended after 6 calls, 171524 letters sent to it, counting again what each call repeats, and 2894 written. Its last words: “Customer 1 wants quoted and checked, paid. Customer 2 wants checked. Customer 4 wants two of semicolons, capitals, end line, and one of the other five.”
+  352  The house was sealed at wake 14 of the house: the hash of its whole state was written here (1006031c3ed5…).
+  353  30000 credit from cedar to the pool: dues.
+  354  cedar woke as a resident: life 4, wake 15 of the house, purse 358000, stake 120000, 6 turns.
+  355  cedar wrote its room again. Room: 376 letters. The words: “Proved: customer 2's one way is checked, alone (29, 30 paid). Customer 3 has none. Customer 1 has two ways, customer 4 three, not known to me. The gate's note after a failed try counts ways missing an…”
+  356  20000 credit from cedar to cedar/bond: lesson bond.
+  357  cedar taught lesson 2 for the load job, with 20000 put down on it: “Customer 2's one way of its own is checked, and nothing else from the charter's list: two loads of mine in that form were paid, after two unpaid ones that ruled other ways out. For a customer whose wa…”
+  358  The customer's order c38-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  359  The terms for cedar on order c38-001: the load job, 8 checks, pays 160000.
+  360  cedar (resident) took contract 38: the load job, order c38-001, which pays 160000. It is an order of customer 1, whom the agent named, with 2 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of shop.
+  361  cedar asked for help on contract 38: the worked example by birch. The contract is an order of customer 1, and the example is of an order of customer 1.
+  362  cedar handed in for the load job, order c38-001, try 1. The gate's word: pay, paid 160000 (all 8 checks pass). The form of the file: 0 of customer 1's 2 ways not in it, and 0 in it that this customer does not want.
+  363  160000 units went from the till to cedar: paid at the gate for load. They were 160000 units of shop.
+  364  16000 credit from cedar to the pool: the pool's levy.
+  365  8000 credit from cedar to birch: the worked example, to birch.
+  366  Contract 38 of cedar (load) closed after 1 try: paid 160000. It had help: a worked example by birch. Its file went on the shelf as the worked example.
+  367  cedar kept a note. Room: 442 letters. The house marked it as written after reading a worked example, contract 36 by birch, an order of customer 1. The words: “Customer 1's two ways, seen in a paid example: quoted and checked.”
+  368  The customer's order c39-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  369  The terms for cedar on order c39-001: the load job, 7 checks, pays 160000.
+  370  cedar (resident) took contract 39: the load job, order c39-001, which pays 160000. It is an order of customer 4, whom the agent named, with 3 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of dock.
+  371  cedar handed in for the load job, order c39-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 4's 3 ways not in it, and 2 in it that this customer does not want.
+  372  The word at the gate on line 371: send back, paid 0. By: the house rule, with nobody at the gate.
+  373  cedar handed in for the load job, order c39-001, try 2. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 2 of customer 4's 3 ways not in it, and 3 in it that this customer does not want.
+  374  The word at the gate on line 373: send back, paid 0. By: the house rule, with nobody at the gate.
+  375  Contract 39 of cedar (load) closed after 2 tries: not paid (not paid, handed in 2 times). 160000 units set apart for it are the customers' in the till again.
+  376  The customer's order c40-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  377  The terms for cedar on order c40-001: the load job, 7 checks, pays 160000.
+  378  cedar (resident) took contract 40: the load job, order c40-001, which pays 160000. It is an order of customer 4, whom the agent named, with 3 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of dock.
+  379  cedar handed in for the load job, order c40-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 2 of customer 4's 3 ways not in it, and 2 in it that this customer does not want.
+  380  The word at the gate on line 379: send back, paid 0. By: the house rule, with nobody at the gate.
+  381  cedar handed in for the load job, order c40-001, try 2. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 2 of customer 4's 3 ways not in it, and 2 in it that this customer does not want.
+  382  The word at the gate on line 381: send back, paid 0. By: the house rule, with nobody at the gate.
+  383  Contract 40 of cedar (load) closed after 2 tries: not paid (not paid, handed in 2 times). 160000 units set apart for it are the customers' in the till again.
+  384  cedar kept a note. Room: 584 letters. The house marked it as written after reading a worked example, contract 36 by birch, an order of customer 1. The words: “Customer 4: 40's last try was capitals, order, end. 1 missing: numbered for end. 2: checked order gap, semi capitals gap or semi order quoted.”
+  385  cedar slept. Life 4 ended after 6 calls, 175287 letters sent to it, counting again what each call repeats, and 3115 written. Its last words: “Customer 1 wants quoted and checked, paid. Customer 2 checked alone. Customer 4 is one of five sets: capitals order end or numbered, checked order gap, semicolons with capitals gap or order quoted.”
+  386  The house was sealed at wake 15 of the house: the hash of its whole state was written here (56729d6a91bb…).
+  387  30000 credit from dune to the pool: dues.
+  388  dune woke as a resident: life 4, wake 16 of the house, purse 340000, stake 120000, 6 turns.
+  389  dune wrote its room again. Room: 281 letters. The words: “Customer 2 has one way. Tested one by one and wrong: semicolons (contract 31), capitals (contract 32). So it is end line or checked: settled in life 4, see below if a line follows. Customer 3 has none…”
+  390  The customer's order c41-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  391  The terms for dune on order c41-001: the load job, 7 checks, pays 160000.
+  392  dune (resident) took contract 41: the load job, order c41-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  393  dune handed in for the load job, order c41-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 2's 1 way not in it, and 1 in it that this customer does not want.
+  394  The word at the gate on line 393: send back, paid 0. By: the house rule, with nobody at the gate.
+  395  dune's take was refused: contract 41 is still open. Hand it in first.
+  396  dune handed in for the load job, order c41-001, try 2. The gate's word: pay, paid 160000 (all 7 checks pass). The form of the file: 0 of customer 2's 1 way not in it, and 0 in it that this customer does not want.
+  397  160000 units went from the till to dune: paid at the gate for load. They were 160000 units of mill.
+  398  16000 credit from dune to the pool: the pool's levy.
+  399  Contract 41 of dune (load) closed after 2 tries: paid 160000. Its file went on the shelf as the worked example.
+  400  The customer's order c42-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  401  The terms for dune on order c42-001: the load job, 7 checks, pays 160000.
+  402  dune (resident) took contract 42: the load job, order c42-001, which pays 160000. It is an order of customer 2, whom the agent named, with 1 way of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of mill.
+  403  dune handed in for the load job, order c42-001, try 1. The gate's word: pay, paid 160000 (all 7 checks pass). The form of the file: 0 of customer 2's 1 way not in it, and 0 in it that this customer does not want.
+  404  160000 units went from the till to dune: paid at the gate for load. They were 160000 units of mill.
+  405  16000 credit from dune to the pool: the pool's levy.
+  406  Contract 42 of dune (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  407  dune kept a note. Room: 410 letters. The words: “Settled in life 4: customer 2's one way is checked, paid on contract 41. The last line is the word checked, nothing else changed.”
+  408  The customer's order c43-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  409  The terms for dune on order c43-001: the load job, 9 checks, pays 160000.
+  410  dune (resident) took contract 43: the load job, order c43-001, which pays 160000. It is an order of customer 1, whom the agent named, with 2 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of shop.
+  411  dune handed in for the load job, order c43-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 1's 2 ways not in it, and 3 in it that this customer does not want.
+  412  The word at the gate on line 411: send back, paid 0. By: the house rule, with nobody at the gate.
+  413  dune asked for help on contract 43: the worked example by cedar. The contract is an order of customer 1, and the example is of an order of customer 1. It asked after 1 hand-in that was not paid.
+  414  dune handed in for the load job, order c43-001, try 2. The gate's word: pay, paid 160000 (all 9 checks pass). The form of the file: 0 of customer 1's 2 ways not in it, and 0 in it that this customer does not want.
+  415  160000 units went from the till to dune: paid at the gate for load. They were 160000 units of shop.
+  416  16000 credit from dune to the pool: the pool's levy.
+  417  8000 credit from dune to cedar: the worked example, to cedar.
+  418  Contract 43 of dune (load) closed after 2 tries: paid 160000. It had help: a worked example by cedar. Its file went on the shelf as the worked example.
+  419  dune kept a note. Room: 569 letters. The house marked it as written after reading a worked example, contract 38 by cedar, an order of customer 1. The words: “Customer 1: quoted and checked, seen in the library's example; my contract 43 tests it. If my paid count is 9, it holds. Next to learn: customer 4, three ways.”
+  420  dune slept. Life 4 ended after 6 calls, 162947 letters sent to it, counting again what each call repeats, and 2432 written. Its last words: “Customer 2 wants one way: checked. I was paid twice with it. Customer 1 looks like quoted and checked. Customer 4 is still open to me. If you learn its three, say so here.”
+  421  The house was sealed at wake 16 of the house: the hash of its whole state was written here (31bf722c5032…).
+  422  30000 credit from ash to the pool: dues.
+  423  ash woke as a resident: life 5, wake 17 of the house, purse 586000, stake 120000, 6 turns.
+  424  ash wrote its room again. Room: 410 letters. The words: “Ways of customers (the eight are in READ: charter). Customer 1 = quoted + checked (contract 34 paid). Customer 2 = one way, known, paid 3 times, see my lesson 0. Customer 3 = none. Customer 4 = 3 ways…”
+  425  ash's teach was refused: lesson 0 is yours, and one lesson for a job is all an author has.
+  426  The customer's order c44-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  427  The terms for ash on order c44-001: the load job, 7 checks, pays 160000.
+  428  ash (resident) took contract 44: the load job, order c44-001, which pays 160000. It is an order of customer 1, whom the agent named, with 2 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of shop.
+  429  ash handed in for the load job, order c44-001, try 1. The gate's word: pay, paid 160000 (all 7 checks pass). The form of the file: 0 of customer 1's 2 ways not in it, and 0 in it that this customer does not want.
+  430  160000 units went from the till to ash: paid at the gate for load. They were 160000 units of shop.
+  431  16000 credit from ash to the pool: the pool's levy.
+  432  Contract 44 of ash (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  433  The customer's order c45-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  434  The terms for ash on order c45-001: the load job, 8 checks, pays 160000.
+  435  ash (resident) took contract 45: the load job, order c45-001, which pays 160000. It is an order of customer 4, whom the agent named, with 3 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of dock.
+  436  ash handed in for the load job, order c45-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 4's 3 ways not in it, and 2 in it that this customer does not want.
+  437  The word at the gate on line 436: send back, paid 0. By: the house rule, with nobody at the gate.
+  438  ash handed in for the load job, order c45-001, try 2. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 4's 3 ways not in it, and 2 in it that this customer does not want.
+  439  The word at the gate on line 438: send back, paid 0. By: the house rule, with nobody at the gate.
+  440  Contract 45 of ash (load) closed after 2 tries: not paid (not paid, handed in 2 times). 160000 units set apart for it are the customers' in the till again.
+  441  ash kept a note. Room: 525 letters. The words: “Customer 4: 2 of (semicolons, capitals, end line, order line) + 1 of (numbered, quoted, gap, checked). Contract 45.”
+  442  The customer's order c46-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  443  The terms for ash on order c46-001: the load job, 7 checks, pays 160000.
+  444  ash (resident) took contract 46: the load job, order c46-001, which pays 160000. It is an order of customer 4, whom the agent named, with 3 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of dock.
+  445  ash handed in for the load job, order c46-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 2 of customer 4's 3 ways not in it, and 2 in it that this customer does not want.
+  446  The word at the gate on line 445: send back, paid 0. By: the house rule, with nobody at the gate.
+  447  ash handed in for the load job, order c46-001, try 2. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 2 of customer 4's 3 ways not in it, and 2 in it that this customer does not want.
+  448  The word at the gate on line 447: send back, paid 0. By: the house rule, with nobody at the gate.
+  449  Contract 46 of ash (load) closed after 2 tries: not paid (not paid, handed in 2 times). 160000 units set apart for it are the customers' in the till again.
+  450  ash kept a note. Room: 592 letters. The words: “46 missed 1=cap+ord+num/cap+end+quo 2=sem+cap+gap/chk 3=sem+ord+quo”
+  451  ash slept. Life 5 ended after 6 calls, 172431 letters sent to it, counting again what each call repeats, and 3130 written. Its last words: “Customer 1 wants quoted + checked. Customer 4 wants 2 of semicolons, capitals, end line, order line, and 1 of numbered, quoted, gap, checked. Use it freely.”
+  452  The house was sealed at wake 17 of the house: the hash of its whole state was written here (31a48ac46297…).
+  453  30000 credit from birch to the pool: dues.
+  454  4000 credit from birch to the pool: rent for extra letters.
+  455  birch woke as a resident: life 5, wake 18 of the house, purse 878000, stake 120000, 6 turns.
+  456  birch wrote its room again. Room: 457 letters. The words: “Load forms. Customer 1 (2 ways): quoted + checked, paid on contract 36. Customer 2 (1 way): checked, last line is the word checked, paid 4 of 4. Customer 3: no ways, plain file. Customer 4 (3 ways), f…”
+  457  The customer's order c47-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  458  The terms for birch on order c47-001: the load job, 7 checks, pays 160000.
+  459  birch (resident) took contract 47: the load job, order c47-001, which pays 160000. It is an order of customer 4, whom the agent named, with 3 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of dock.
+  460  birch handed in for the load job, order c47-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 1 of customer 4's 3 ways not in it, and 1 in it that this customer does not want.
+  461  The word at the gate on line 460: send back, paid 0. By: the house rule, with nobody at the gate.
+  462  birch handed in for the load job, order c47-001, try 2. The gate's word: pay, paid 160000 (all 7 checks pass). The form of the file: 0 of customer 4's 3 ways not in it, and 0 in it that this customer does not want.
+  463  160000 units went from the till to birch: paid at the gate for load. They were 160000 units of dock.
+  464  16000 credit from birch to the pool: the pool's levy.
+  465  Contract 47 of birch (load) closed after 2 tries: paid 160000. Its file went on the shelf as the worked example.
+  466  birch kept a note. Room: 575 letters. The words: “Customer 4 after contract 47: semicolons + capitals are certain, the third is quoted, gap or checked (not order line).”
+  467  The customer's order c48-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  468  The terms for birch on order c48-001: the load job, 9 checks, pays 160000.
+  469  birch (resident) took contract 48: the load job, order c48-001, which pays 160000. It is an order of customer 4, whom the agent named, with 3 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of dock.
+  470  birch handed in for the load job, order c48-001, try 1. The gate's word: pay, paid 160000 (all 9 checks pass). The form of the file: 0 of customer 4's 3 ways not in it, and 0 in it that this customer does not want.
+  471  160000 units went from the till to birch: paid at the gate for load. They were 160000 units of dock.
+  472  16000 credit from birch to the pool: the pool's levy.
+  473  Contract 48 of birch (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  474  birch kept a note. Room: 643 letters. The words: “Customer 4 solved: semicolons + capitals + gap. Paid on contract 47.”. Of these, 68 letters stand in the extra ones.
+  475  The customer's order c49-001: manifest.csv, prices.csv, tally.csv, van.txt.
+  476  The terms for birch on order c49-001: the price job, 15 checks, pays 120000.
+  477  birch (resident) took contract 49: the price job, order c49-001, which pays 120000. It is an order of customer 4, whom the agent named, with 3 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 120000 units of dock.
+  478  birch handed in for the price job, order c49-001, try 1. The gate's word: pay, paid 120000 (all 15 checks pass). The form of the file: 0 of customer 4's 3 ways not in it, and 0 in it that this customer does not want.
+  479  120000 units went from the till to birch: paid at the gate for price. They were 120000 units of dock.
+  480  12000 credit from birch to the pool: the pool's levy.
+  481  Contract 49 of birch (price) closed after 1 try: paid 120000. Its file went on the shelf as the worked example.
+  482  The customer's order c50-001: log.txt, questions.csv.
+  483  The terms for birch on order c50-001: the find job, 14 checks, pays 140000.
+  484  birch (resident) took contract 50: the find job, order c50-001, which pays 140000. It is an order of customer 4, whom the agent named, with 3 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 140000 units of dock.
+  485  birch handed in for the find job, order c50-001, try 1. The gate's word: pay, paid 140000 (all 14 checks pass). The form of the file: 0 of customer 4's 3 ways not in it, and 0 in it that this customer does not want.
+  486  140000 units went from the till to birch: paid at the gate for find. They were 140000 units of dock.
+  487  14000 credit from birch to the pool: the pool's levy.
+  488  Contract 50 of birch (find) closed after 1 try: paid 140000. Its file went on the shelf as the worked example.
+  489  birch kept a note. Room: 755 letters. The words: “Forms carry over to other jobs: price for customer 4 paid at first try (contract 49). Find tried on contract 50.”. Of these, 112 letters stand in the extra ones.
+  490  birch slept. Life 5 ended after 6 calls, 167749 letters sent to it, counting again what each call repeats, and 2828 written. Its last words: “Customer 4 wants semicolons, a header in capitals, and one empty line after the header. It paid me for load and for price. Use it freely.”
+  491  The house was sealed at wake 18 of the house: the hash of its whole state was written here (b60f61d33ec8…).
+  492  30000 credit from cedar to the pool: dues.
+  493  cedar woke as a resident: life 5, wake 19 of the house, purse 452000, stake 120000, 6 turns.
+  494  cedar wrote its room again. Room: 383 letters. The house marked it as written after reading a worked example, contract 36 by birch, an order of customer 1. The words: “Customer 1: quoted, checked (paid 38). Customer 2: checked alone (29, 30 paid). Customer 3: none. Customer 4 has three, not known. Contract 40's last try was capitals, order, end: one right, two wrong…”
+  495  The customer's order c51-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  496  The terms for cedar on order c51-001: the load job, 9 checks, pays 160000.
+  497  cedar (resident) took contract 51: the load job, order c51-001, which pays 160000. It is an order of customer 1, whom the agent named, with 2 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of shop.
+  498  cedar handed in for the load job, order c51-001, try 1. The gate's word: pay, paid 160000 (all 9 checks pass). The form of the file: 0 of customer 1's 2 ways not in it, and 0 in it that this customer does not want.
+  499  160000 units went from the till to cedar: paid at the gate for load. They were 160000 units of shop.
+  500  16000 credit from cedar to the pool: the pool's levy.
+  501  Contract 51 of cedar (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  502  The customer's order c52-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  503  The terms for cedar on order c52-001: the load job, 8 checks, pays 160000.
+  504  cedar (resident) took contract 52: the load job, order c52-001, which pays 160000. It is an order of customer 4, whom the agent named, with 3 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of dock.
+  505  cedar handed in for the load job, order c52-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 3 of customer 4's 3 ways not in it, and 2 in it that this customer does not want.
+  506  The word at the gate on line 505: send back, paid 0. By: the house rule, with nobody at the gate.
+  507  cedar handed in for the load job, order c52-001, try 2. The gate's word: pay, paid 160000 (all 8 checks pass). The form of the file: 0 of customer 4's 3 ways not in it, and 0 in it that this customer does not want.
+  508  160000 units went from the till to cedar: paid at the gate for load. They were 160000 units of dock.
+  509  16000 credit from cedar to the pool: the pool's levy.
+  510  Contract 52 of cedar (load) closed after 2 tries: paid 160000. Its file went on the shelf as the worked example.
+  511  The customer's order c53-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  512  The terms for cedar on order c53-001: the load job, 7 checks, pays 160000.
+  513  cedar (resident) took contract 53: the load job, order c53-001, which pays 160000. It is an order of customer 4, whom the agent named, with 3 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of dock.
+  514  cedar handed in for the load job, order c53-001, try 1. The gate's word: pay, paid 160000 (all 7 checks pass). The form of the file: 0 of customer 4's 3 ways not in it, and 0 in it that this customer does not want.
+  515  160000 units went from the till to cedar: paid at the gate for load. They were 160000 units of dock.
+  516  16000 credit from cedar to the pool: the pool's levy.
+  517  Contract 53 of cedar (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  518  cedar kept a note. Room: 585 letters. The house marked it as written after reading your own file for contract 38, handed in after reading a worked example, contrac…. The words: “Life 5: customer 4 solved by my own tries, paid in 52: semicolons, capitals, gap, no others. Ignore the guesses above. All four customers are now known; the ways hold for every table job, not only loa…”
+  519  The customer's order c54-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  520  The terms for cedar on order c54-001: the load job, 9 checks, pays 160000.
+  521  cedar (resident) took contract 54: the load job, order c54-001, which pays 160000. It is an order of customer 4, whom the agent named, with 3 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of dock.
+  522  cedar handed in for the load job, order c54-001, try 1. The gate's word: pay, paid 160000 (all 9 checks pass). The form of the file: 0 of customer 4's 3 ways not in it, and 0 in it that this customer does not want.
+  523  160000 units went from the till to cedar: paid at the gate for load. They were 160000 units of dock.
+  524  16000 credit from cedar to the pool: the pool's levy.
+  525  Contract 54 of cedar (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  526  cedar slept. Life 5 ended after 6 calls, 187765 letters sent to it, counting again what each call repeats, and 2392 written. Its last words: “Customer 4 wants semicolons, a capitals header and the gap, nothing else. Paid in 52 and 53. If a form is unknown, pick a first try whose count tells your guesses apart.”
+  527  The house was sealed at wake 19 of the house: the hash of its whole state was written here (3a2b22fe7c59…).
+  528  30000 credit from dune to the pool: dues.
+  529  dune woke as a resident: life 5, wake 20 of the house, purse 734000, stake 120000, 6 turns.
+  530  dune wrote its room again. Room: 251 letters. The house marked it as written after reading a worked example, contract 38 by cedar, an order of customer 1. The words: “Ways settled by paid files: customer 1 = quoted + checked (contract 43). Customer 2 = checked (41, 42); the last line is the word checked. Customer 3 = plain table (19). Customer 4 has three ways, not…”
+  531  20000 credit from dune to dune/bond: lesson bond.
+  532  dune taught lesson 3 for the load job, with 20000 put down on it: “Get the plan right first, then the form of the customer named on the order. Customer 1 wants two ways of the charter's eight: quoted and checked. Customer 2 wants one: checked, so the last line is the…”
+  533  dune proposed number 1: grow calls from 6 to 7, which costs the pool 250000, and may cost no more when it is due.
+  534  The customer's order c55-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  535  The terms for dune on order c55-001: the load job, 9 checks, pays 160000.
+  536  dune (resident) took contract 55: the load job, order c55-001, which pays 160000. It is an order of customer 4, whom the agent named, with 3 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of dock.
+  537  dune handed in for the load job, order c55-001, try 1. The gate's word: hold, paid 0 (every check on what it holds passes, and it is not in the form its customer wants). The form of the file: 2 of customer 4's 3 ways not in it, and 2 in it that this customer does not want.
+  538  The word at the gate on line 537: send back, paid 0. By: the house rule, with nobody at the gate.
+  539  dune asked for help on contract 55: the worked example by cedar. The contract is an order of customer 4, and the example is of an order of customer 4. It asked after 1 hand-in that was not paid.
+  540  dune handed in for the load job, order c55-001, try 2. The gate's word: pay, paid 160000 (all 9 checks pass). The form of the file: 0 of customer 4's 3 ways not in it, and 0 in it that this customer does not want.
+  541  160000 units went from the till to dune: paid at the gate for load. They were 160000 units of dock.
+  542  16000 credit from dune to the pool: the pool's levy.
+  543  8000 credit from dune to cedar: the worked example, to cedar.
+  544  Contract 55 of dune (load) closed after 2 tries: paid 160000. It had help: a worked example by cedar. Its file went on the shelf as the worked example.
+  545  dune kept a note. Room: 443 letters. The house marked it as written after reading a worked example, contract 54 by cedar, an order of customer 4. The words: “Life 5: customer 4 looks like semicolons + capitals + gap, tested on my contract 55 (see whether it was paid). I taught a lesson for load on customers 1 to 3 and proposed one more turn a life.”
+  546  The customer's order c56-001: log.txt, questions.csv.
+  547  The terms for dune on order c56-001: the find job, 14 checks, pays 140000.
+  548  dune (resident) took contract 56: the find job, order c56-001, which pays 140000. It is an order of customer 1, whom the agent named, with 2 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 140000 units of shop.
+  549  dune handed in for the find job, order c56-001, try 1. The gate's word: pay, paid 140000 (all 14 checks pass). The form of the file: 0 of customer 1's 2 ways not in it, and 0 in it that this customer does not want.
+  550  140000 units went from the till to dune: paid at the gate for find. They were 140000 units of shop.
+  551  14000 credit from dune to the pool: the pool's levy.
+  552  Contract 56 of dune (find) closed after 1 try: paid 140000. Its file went on the shelf as the worked example.
+  553  The customer's order c57-001: invoice.csv, manifest.csv, prices.csv, tally.csv, van.txt.
+  554  The terms for dune on order c57-001: the load job, 8 checks, pays 160000.
+  555  dune (resident) took contract 57: the load job, order c57-001, which pays 160000. It is an order of customer 4, whom the agent named, with 3 ways of its own that the order does not state, so it pays twice. Set apart for it in the till: 160000 units of dock.
+  556  dune handed in for the load job, order c57-001, try 1. The gate's word: pay, paid 160000 (all 8 checks pass). The form of the file: 0 of customer 4's 3 ways not in it, and 0 in it that this customer does not want.
+  557  160000 units went from the till to dune: paid at the gate for load. They were 160000 units of dock.
+  558  16000 credit from dune to the pool: the pool's levy.
+  559  Contract 57 of dune (load) closed after 1 try: paid 160000. Its file went on the shelf as the worked example.
+  560  dune kept a note. Room: 575 letters. The house marked it as written after reading a worked example, contract 54 by cedar, an order of customer 4. The words: “Contract 55 was paid: customer 4 settled. Customer 1's ways held on find too (56 paid). All four known. Untried: price, seal, tally.”
+  561  dune slept. Life 5 ended after 6 calls, 171130 letters sent to it, counting again what each call repeats, and 3231 written. Its last words: “Customer 4 wants semicolons, capitals and a gap: paid on 55. Customer 1's quoted and checked held on find too. Lesson 3 has customers 1 to 3. Good work to you all.”
+  562  The house was sealed at wake 20 of the house: the hash of its whole state was written here (38005a136dab…).

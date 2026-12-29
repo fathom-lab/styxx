@@ -8,5 +8,6 @@ changed a proof where a function now takes other arguments, and looked for what 
 each of the 25, and nine new findings.
 
 The proof scripts these files name were run in a private folder (`<work tree>`) and are not in this repository.
-`attacks_supply.js` in the folder above holds the builder's own scene for each of the 25. Where a scene and a
-checker differ, the checker ran the attack later and against the builder: `SUPPLY.md` says which those are.
+`attacks_supply.js` in the folder above holds the builder's own scene for each of the 25 and for the nine further
+ones. All 34 were checked again after the second repair: see `runs/attack-3/`. Where a scene and a checker differ,
+the checker ran the attack later and against the builder: `SUPPLY.md` says which those are.

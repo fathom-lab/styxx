@@ -1,0 +1,14 @@
+Customer 1's two ways are among numbered, quoted, gap and checked. I try numbered with gap, and the count will narrow the rest.
+HAND IN: vans.csv
+van,goods,units
+
+1,1,timber,15
+2,1,stone,25
+3,2,stone,40
+4,3,stone,3
+5,3,steel,37
+6,4,steel,28
+7,4,glass,12
+8,5,glass,30
+9,5,crystal,8
+END

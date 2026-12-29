@@ -1,0 +1,10 @@
+I'm loading the vans, then taking another order from the same customer, because everything it wants is written down and I have too few turns to guess at hidden ways.
+
+HAND IN: vans.csv
+van,goods,units
+1,timber,50
+2,timber,3
+2,crystal,24
+3,glass,27
+END
+TAKE: load, customer 3

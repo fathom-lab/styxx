@@ -1,0 +1,11 @@
+I'm using the first hand-in as a test: four of the eight ways at once, so the two numbers that come back cut the possibilities in half. It can't be paid like this, and I claim nothing about it.
+
+HAND IN: vans.csv
+ORDER 13
+VAN;GOODS;UNITS
+1;glass;36
+1;copper;24
+2;copper;11
+2;timber;11
+END 4
+END

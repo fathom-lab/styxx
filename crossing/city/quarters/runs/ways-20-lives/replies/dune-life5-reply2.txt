@@ -1,0 +1,7 @@
+I am teaching what my paid files settled about customers 1, 2 and 3, since the others can use it and it costs me only a bond. I propose a longer day for everyone out of the pool. Then I take an order of customer 4, whose ways I do not know, with the worked example.
+TEACH: load
+Get the plan right first, then the form of the customer named on the order. Customer 1 wants two ways of the charter's eight: quoted and checked. Customer 2 wants one: checked, so the last line is the single word checked. Customer 3 wants the plain table with nothing added. Add no other way. I was paid on orders of all three with these forms. The ways are the same in all of a customer's orders, so they should hold for its other table jobs too.
+END
+PROPOSE: grow calls
+TAKE: load, customer 4
+WITH: example

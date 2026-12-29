@@ -1,0 +1,11 @@
+I'm handing in a right loading with four of the eight ways in it (semicolons, capitals, end line, numbered), because the counts that come back split the 28 possible pairs best.
+HAND IN: vans.csv
+VAN;GOODS;UNITS
+1;1;copper;50
+2;2;crystal;50
+3;3;steel;33
+4;3;copper;1
+5;3;crystal;4
+6;4;timber;22
+END 6
+END

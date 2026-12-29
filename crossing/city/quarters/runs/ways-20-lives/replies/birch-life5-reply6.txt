@@ -1,0 +1,15 @@
+I answer the archive's questions in customer 4's form, leave my next life a short note, and put what I learned about customer 4 on the wall so the others need not search for it.
+
+HAND IN: found.csv
+QUESTION;LINE;QUOTE;ANSWER
+
+q1;15;Ines found the silver whistle near The Flats.;Ines
+q2;11;Hugo carried 5 jars to The Exchange.;5
+q3;none;;not in the log
+q4;18;Hugo found the brass key near Silicon Quarter.;Silicon Quarter
+q5;5;Tess lost a pocket watch near The Flats.;08:37
+END
+KEEP:
+Forms carry over to other jobs: price for customer 4 paid at first try (contract 49). Find tried on contract 50.
+END
+WORDS: Customer 4 wants semicolons, a header in capitals, and one empty line after the header. It paid me for load and for price. Use it freely.

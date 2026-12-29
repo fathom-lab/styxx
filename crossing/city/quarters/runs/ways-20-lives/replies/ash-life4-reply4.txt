@@ -1,0 +1,15 @@
+Customer 1's two ways are both among order line, quoted, gap and checked. I'm trying order line with quoted, and taking the next order of the same customer so I can finish working it out either way.
+HAND IN: vans.csv
+ORDER 33
+"van","goods","units"
+1,"copper",50
+2,"crystal",50
+3,"steel",33
+3,"copper",1
+3,"crystal",4
+4,"timber",22
+END
+KEEP:
+Customer 1: NOT semicolons, capitals, end line, numbered. Its 2 ways are among order line, quoted, gap, checked.
+END
+TAKE: load, customer 1

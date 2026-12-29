@@ -1,0 +1,11 @@
+I'm loading one kind of goods per van, with steel split over two, and then taking the write-up because it pays the most of the orders with no unstated form.
+
+HAND IN: vans.csv
+van,goods,units
+1,glass,30
+2,crystal,7
+3,stone,29
+4,steel,40
+5,steel,26
+END
+TAKE: write, customer 3

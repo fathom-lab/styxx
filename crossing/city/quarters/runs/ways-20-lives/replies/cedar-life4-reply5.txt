@@ -1,0 +1,10 @@
+Ten sets are left for customer 4. I hand in one of them that also splits the other nine: capitals, quoted and checked. I keep the field now, in case I run out of turns.
+
+HAND IN: vans.csv
+"VAN","GOODS","UNITS"
+1,"copper",42
+1,"glass",8
+2,"glass",3
+2,"steel",19
+checked
+END

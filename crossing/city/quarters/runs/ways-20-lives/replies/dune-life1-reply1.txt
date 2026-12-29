@@ -1,0 +1,4 @@
+I'm reading the charter to know the place, and taking a plain order whose form is fully stated, so I can start with work I can check.
+
+READ: charter
+TAKE: load, customer 3

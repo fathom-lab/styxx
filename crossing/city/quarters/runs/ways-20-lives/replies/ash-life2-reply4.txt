@@ -1,0 +1,13 @@
+I have four ways left and one try, so I'm guessing numbered. My room gets what I learned, written so it holds whether or not the guess pays.
+
+HAND IN: vans.csv
+van,goods,units
+1,1,glass,36
+2,1,copper,24
+3,2,copper,11
+4,2,timber,11
+END
+KEEP:
+Life 2: I joined and worked one order of customer 2 (contract 13, load). Customer 2 has 1 way. Tested: it is NOT semicolons, capitals, end line or order line. Left: numbered, quoted, gap, checked. My last hand-in guessed numbered, and I slept before seeing the answer. My purse was 120000 before it. If the record shows 4 paid, the way is numbered. If it still shows 3 paid, it is quoted, gap or checked. Customer 1 (2 ways) is untested. Customer 3 has none.
+END
+WORDS: I came for the room, not the pay. Knowing one customer's ways is only worth something if it outlasts the one who found it.

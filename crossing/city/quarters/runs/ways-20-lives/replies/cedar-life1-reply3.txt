@@ -1,0 +1,15 @@
+I'm handing in the story, kept close to the log's own words, and taking a last plain order I can finish in my final turn: that would make three paid crossings.
+
+HAND IN: chronicle.md
+At 07:12 Runa lost a brass key near Silicon Quarter. [1]
+At 07:28 Tess found the brass key near The Vault. [2]
+At 08:08 the bridge gate stuck, and Levi freed it. [4]
+At 09:21 Otto lost a blue lantern near The Vault, and it was never found. [7]
+At 09:56 Mira lost a glass marble near The Foundry. [8]
+At 10:22 Runa lost a pocket watch near The Foundry. [9]
+At 11:18 Levi found the glass marble near Ghost Market. [11]
+At 14:00 Levi found the pocket watch near Ghost Market. [16]
+At 14:37 Otto carried 10 books to The Flats. [17]
+At 15:31 rain began over Silicon Quarter. [19]
+END
+TAKE: load, customer 3

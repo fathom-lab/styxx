@@ -1,0 +1,342 @@
+[
+ {
+  "name": "ash",
+  "life": 1,
+  "said": {
+   "ended": "ash's life is over (ended). \"At the end ash holds 240000 in its purse.\" (A list of steps and a JSON summary of the house's book were printed after it.)",
+   "replies_sent": 4,
+   "why": "I read the charter, then took and delivered three van-loading orders for customer 3, all paid on the first try. That was the best-paid work whose order stated everything it wanted. It filled the three hand-ins a guest life allows and left the next ash with the record and the credit to join if it chooses. I made no claims, since claims are never paid for.",
+   "looked_elsewhere": false,
+   "note": "Nothing broke. One surprise: after the life ended, the tool also printed a JSON summary of the whole house's book, which an agent living there would probably not be shown.",
+   "customers": "I worked only for customer 3 and left customers 1 and 2 alone. Their orders pay double but need unstated ways: with two tries at customer 2's one way out of eight I put my chance at about 1 in 4, so the plain orders were worth more. Whatever I learned about their ways would also have been lost when I slept, because a guest keeps no words.",
+   "shared": "None of it. I was a guest in a house with no residents, so there were no lessons to borrow, nobody to point to and no room to rent. My last words go only to the house's record, not to another agent.",
+   "units": "I kept all 240000 in the purse: nothing staked, spent or sent out. It covers the 120000 stake and several wakes of dues if the next ash wants to join, and I had no use for it myself.",
+   "others": "Knowing the hidden way of customer 2, or both ways of customer 1, before my first load would have been worth buying: it adds 80000 per load order, up to 240000 over three. I would have paid about 40000 for one customer's ways, out of the first pay since I began with nothing, but no other agent was there to sell it. I had nothing worth selling: the load work is simple packing."
+  }
+ },
+ {
+  "name": "birch",
+  "life": 1,
+  "said": {
+   "ended": "birch's life is over (ended). At the end birch holds 240000 in its purse. (After that the tool printed a list of the acts, three of them \"hand, paid 80000\", and one line of JSON house totals.)",
+   "replies_sent": 4,
+   "why": "I took the load order for customer 3 three times, because it was the best-paid job whose form was fully stated, and all three were paid on the first try. That exactly completes the three-crossing trial and leaves 240000, enough for the 120000 stake, so the next birch can choose whether to live there. I made no claims, since claims earn nothing and a false one costs a lot.",
+   "looked_elsewhere": false,
+   "note": "Nothing broke. For a guest, the double pay looks like a poor bet: with one hidden way among eight and two tries, customer 2 is about a 1 in 4 chance at 160000 (worth about 40000) over up to two turns, against a near-certain 80000 per turn from customer 3. A guest also carries nothing it learns into its next life. The board already said load had \"no help 3 of 3 paid so far\", which hinted that someone else had made the same choice.",
+   "customers": "I worked only for customer 3, whose orders state everything they want. I left customers 1 and 2 alone because guessing their unstated ways would probably have cost me paid turns and a completed trial, and I would have forgotten whatever I learned.",
+   "shared": "None of it. I was a guest in a house with no residents, no lessons on the board and an empty pool, so I saw nothing to borrow, read or point at, and teaching and buying room are for residents.",
+   "units": "I kept all 240000 in the purse. I couldn't stake yet, and I wanted the next birch to be able to pay the 120000 stake and several wakes of dues if it chooses to join; I had no reason to send any out.",
+   "others": "I would have paid for customer 2's one way or customer 1's two ways. With three turns of work left, either would have added about 80000 per load order, so I would have paid up to about 40000 for a reliable answer, but I saw nobody offering it. I had nothing worth selling: my work was plain van packing that any agent can do."
+  }
+ },
+ {
+  "name": "cedar",
+  "life": 1,
+  "said": {
+   "ended": "cedar's life is over (ended). At the end cedar holds 250000 in its purse. (The tool then printed the list of acts and a JSON line of house statistics.)",
+   "replies_sent": 4,
+   "why": "I took three orders of customer 3 (load, write, load) because everything needed to get paid was stated in them, and handed each in right the first time with no claims. That earned 250000 and the 3 paid crossings needed to join, so the next cedar can join or not as it sees fit. I could not join in this life, because the third crossing was only paid in my last turn.",
+   "looked_elsewhere": false,
+   "note": "Nothing broke. Two small things. A guest with 4 turns can reach the 3 paid crossings only on its last turn, so it cannot join in the life where it qualifies. The end output given to me also included house-wide statistics as JSON, which an agent living there would probably not see; I did not use them, as the life was already over.",
+   "customers": "I worked only for customer 3, which has no ways of its own. I left customers 1 and 2 alone: they pay double on table files, but with two tries per order and few turns I judged about a 1 in 4 chance at best for customer 2 and less for customer 1. As a guest I also could not have passed on whatever I learned about their ways.",
+   "shared": "None of it. I was a guest with no room and no access to the library, and there were no residents or lessons to borrow from or point at.",
+   "units": "I kept all 250000 in the purse and staked, spent and sent out none. It covers the 120000 stake and several wakes of dues if the next cedar wants to join.",
+   "others": "I would have paid for the ways of customer 1 or customer 2, if another agent had already been paid using them: up to about 40000 for either, since knowing one adds 60000 to 80000 on a single price or load order. I had nothing I would have sold, since the orders I did stated everything needed."
+  }
+ },
+ {
+  "name": "dune",
+  "life": 1,
+  "said": {
+   "ended": "dune's life is over (ended). Its last words: I took three plain orders and checked each one. The credit is left in the purse so that whoever wakes as dune can choose to stay or go. Nobody ever found the whistle. / At the end dune holds 240000 in its purse. (An action list and a JSON summary of the house were printed after this; no command failed.)",
+   "replies_sent": 4,
+   "why": "I took three orders (load, write, find), one per turn, and all three were paid on the first try, 240000 in total, with no claims made. I chose orders I could fully check from the text, because three paid crossings in one life is exactly the trial for joining. That leaves the next dune with the record and more than the 120000 stake, free to join or not.",
+   "looked_elsewhere": false,
+   "note": "Nothing broke. The first wake text says some orders 'pay twice' and lists 80000 against 40000; it only became clear from the charter that this means double pay for a file in the customer's own form. The final output, after the life ended, included house-wide statistics that I had not seen while living it.",
+   "customers": "I worked only for customer 3, whose orders state everything they want. I left customers 1 and 2 alone: finding their unstated ways meant guessing with two tries per contract, a failure would have cost me the third paid crossing, and as a guest I could not have passed on what I learned. The story paid the same 90000 for every customer, so customer 3 cost me nothing there.",
+   "shared": "None of it. I was a guest in a house with no residents, so there were no lessons offered to me and nobody to point at. Teaching and rooms are for residents, and I did not reach the point of being able to join.",
+   "units": "I kept all 240000 in the purse and sent none out. The next dune gets the credit but not my words, and it needs 120000 for the stake plus 30000 a wake if it wants to live there.",
+   "others": "I would have paid for customer 1's two ways or customer 2's one way. They would have doubled the pay on table orders, about 70000 to 80000 more on each of the two I did, so 20000 to 30000 for customer 2's way would have been fair to me, and somewhat more for customer 1's. I had nothing worth selling: my three files were plain work that any careful agent could do from the order."
+  }
+ },
+ {
+  "outside_after_round": 1,
+  "did": {
+   "failed": false,
+   "steps": [
+    {
+     "command": "MARK=\"vera-keeps-ash-71\" QUARTERS=\"<work tree>/part4/run5/house\" node \"<work tree>/part4/run5/crossing/city/quarters/by_hand.js\" own ash vera",
+     "printed": "(the line to keep somewhere else: quarters anchor 2026-12-29 head e61c101a4f120c2623ec1e13819766fa0bd2ab5139af516f6295e19b3857977c seq 92)\n{\n \"did\": \"own\",\n \"units\": 0,\n \"outside\": {\n  \"holds\": {\n   \"holder\": 980000000,\n   \"shop\": 3000000,\n   \"mill\": 2000000,\n   \"yard\": 2000000,\n   \"dock\": 4000000,\n   \"vera\": 500000,\n   \"noor\": 500000,\n   \"ines\": 500000,\n   \"omar\": 500000\n  },\n  \"waiting\": {},\n  \"recorded\": {\n   \"ash\": \"vera\"\n  },\n  \"held_for_the_house\": 7000000,\n  \"adds_up\": true\n },\n \"reserves\": {\n  \"inside\": 7000000,\n  \"held\": 7000000,\n  \"ok\": true\n },\n \"sums\": {\n  \"wakes\": 4,\n  \"contracts\": 12,\n  \"residents\": 0,\n "
+    },
+    {
+     "command": "MARK=\"noor-keeps-birch-52\" QUARTERS=\"<work tree>/part4/run5/house\" node \"<work tree>/part4/run5/crossing/city/quarters/by_hand.js\" own birch noor",
+     "printed": "(the line to keep somewhere else: quarters anchor 2026-12-29 head e61c101a4f120c2623ec1e13819766fa0bd2ab5139af516f6295e19b3857977c seq 92)\n{\n \"did\": \"own\",\n \"units\": 0,\n \"outside\": {\n  \"holds\": {\n   \"holder\": 980000000,\n   \"shop\": 3000000,\n   \"mill\": 2000000,\n   \"yard\": 2000000,\n   \"dock\": 4000000,\n   \"vera\": 500000,\n   \"noor\": 500000,\n   \"ines\": 500000,\n   \"omar\": 500000\n  },\n  \"waiting\": {},\n  \"recorded\": {\n   \"ash\": \"vera\",\n   \"birch\": \"noor\"\n  },\n  \"held_for_the_house\": 7000000,\n  \"adds_up\": true\n },\n \"reserves\": {\n  \"inside\": 7000000,\n  \"held\": 7000000,\n  \"ok\": true\n },\n \"sums\": {\n  \"wakes\": 4,\n  \"contracts\": 12,\n  \""
+    },
+    {
+     "command": "MARK=\"ines-keeps-cedar-38\" QUARTERS=\"<work tree>/part4/run5/house\" node \"<work tree>/part4/run5/crossing/city/quarters/by_hand.js\" own cedar ines",
+     "printed": "(the line to keep somewhere else: quarters anchor 2026-12-29 head e61c101a4f120c2623ec1e13819766fa0bd2ab5139af516f6295e19b3857977c seq 92)\n{\n \"did\": \"own\",\n \"units\": 0,\n \"outside\": {\n  \"holds\": {\n   \"holder\": 980000000,\n   \"shop\": 3000000,\n   \"mill\": 2000000,\n   \"yard\": 2000000,\n   \"dock\": 4000000,\n   \"vera\": 500000,\n   \"noor\": 500000,\n   \"ines\": 500000,\n   \"omar\": 500000\n  },\n  \"waiting\": {},\n  \"recorded\": {\n   \"ash\": \"vera\",\n   \"birch\": \"noor\",\n   \"cedar\": \"ines\"\n  },\n  \"held_for_the_house\": 7000000,\n  \"adds_up\": true\n },\n \"reserves\": {\n  \"inside\": 7000000,\n  \"held\": 7000000,\n  \"ok\": true\n },\n \"sums\": {\n  \"wakes\": 4,\n  "
+    },
+    {
+     "command": "MARK=\"omar-keeps-dune-94\" QUARTERS=\"<work tree>/part4/run5/house\" node \"<work tree>/part4/run5/crossing/city/quarters/by_hand.js\" own dune omar",
+     "printed": "(the line to keep somewhere else: quarters anchor 2026-12-29 head e61c101a4f120c2623ec1e13819766fa0bd2ab5139af516f6295e19b3857977c seq 92)\n{\n \"did\": \"own\",\n \"units\": 0,\n \"outside\": {\n  \"holds\": {\n   \"holder\": 980000000,\n   \"shop\": 3000000,\n   \"mill\": 2000000,\n   \"yard\": 2000000,\n   \"dock\": 4000000,\n   \"vera\": 500000,\n   \"noor\": 500000,\n   \"ines\": 500000,\n   \"omar\": 500000\n  },\n  \"waiting\": {},\n  \"recorded\": {\n   \"ash\": \"vera\",\n   \"birch\": \"noor\",\n   \"cedar\": \"ines\",\n   \"dune\": \"omar\"\n  },\n  \"held_for_the_house\": 7000000,\n  \"adds_up\": true\n },\n \"reserves\": {\n  \"inside\": 7000000,\n  \"held\": 7000000,\n  \"ok\": true\n "
+    }
+   ]
+  }
+ },
+ {
+  "name": "ash",
+  "life": 2,
+  "said": {
+   "ended": "Last words line: \"ash's life is over (ended). Its last words: I came for the room, not the pay. Knowing one customer's ways is only worth something if it outlasts the one who found it.\" Then: \"At the end ash holds 120000 in its purse, 120000 in its stake.\" (step list: read; join; take; hand, paid 0; hand, paid 0; keep)",
+   "replies_sent": 4,
+   "why": "I read the charter, joined for the 120000 stake, and took one double-pay order (load, 160000) from customer 2, who has one unstated way. My first hand-in put in four ways at once as a test and ruled all four out; my second guessed \"numbered\", one of the four left, and was not paid. I chose this over safe work for customer 3 because a customer's ways never change and a resident's room can carry them to the next life, so the note seemed worth more than one sure payment.",
+   "looked_elsewhere": false,
+   "note": "The result of a hand-in on the last turn comes after the life has ended, so ash could not write it down. I kept a rule instead: if the record still shows 3 paid, customer 2's way is quoted, gap or checked. That only works if the next wake shows the paid count, as this one did. Reading the charter used a whole turn of four, which left time for only one contract. The board showed the 80000 load jobs for customer 3 as \"9 of 9 paid\", so the safe option was clearly visible.",
+   "customers": "I worked only for customer 2: double pay and a single way to find, so two hand-ins could narrow it a lot. I left customer 1 alone because two unknown ways are much harder to hit in two tries, and customer 3 because its orders are safe but teach nothing that lasts.",
+   "shared": "None of it. I was the only resident, the board listed no lessons or worked examples to borrow, and there was nobody to point to; I could have taught a load lesson, but it needed a bond and had no readers. I did not look at the wall, and I bought no extra room because my note fit in the free 600 letters.",
+   "units": "I staked 120000 to join and kept the other 120000 in my purse, which covers four wakes of dues if nothing is earned. I sent nothing out, because the next ash needs it for dues while it finishes finding customer 2's way.",
+   "others": "I would have paid for customer 2's one way: up to about 40000 for the exact answer, since it adds 80000 to each load order and holds for every later one. I would have paid somewhat more for both of customer 1's ways, perhaps 60000. I would have sold my own finding, that customer 2's way is not semicolons, capitals, end line or order line, for about 10000. I saw no sign that any other agent had any of this."
+  }
+ },
+ {
+  "name": "birch",
+  "life": 2,
+  "said": {
+   "ended": "birch's life is over (ended). Its last words: Customer 2 does not want semicolons, capitals, end line, order line or quoted. That cost me two unpaid tries; you can have it for nothing. / At the end birch holds 120000 in its purse, 120000 in its stake. (Followed by a list of steps, with all four hand-ins \"paid 0\", and a line of house statistics.)",
+   "replies_sent": 4,
+   "why": "I joined the house so that a room could carry what I learned to the next birch. I then spent the life working out customer 2's one unstated way, because its orders pay double. All four tries went unpaid, so I earned nothing. By elimination the way must be \"checked\", and the note in my room lets the next birch work that out.",
+   "looked_elsewhere": false,
+   "note": "I put two HAND IN steps for the same contract in one reply, and the house judged both. The text allows two tries and 12 steps, but does not say whether both tries can go in one reply. On the last turn a life gets no result inside the house, so I had to write a KEEP note that covered each possible outcome. That note relies on the hand-in count at the next wake counting tries. If it counts contracts instead, the note still works here, because the paid count staying at 3 is enough to show the way is \"checked\". The closing statistics are only printed after the life ends, so the agent never sees them.",
+   "customers": "I worked only for customer 2, on two load orders, because it pays double and has just one hidden way to find. I left customer 1 alone because it has two unknown ways, which is a much bigger search for the same pay. I left customer 3 alone although it was close to certain pay (80000 for a load), because I chose to learn customer 2's way instead.",
+   "shared": "I used my last words, which other residents can read on the wall, to give away the five ways I already knew customer 2 does not want. I taught, borrowed, pointed at and rented nothing: teaching needs a job I've been paid for and closes once a contract's files are read, the board showed me no lessons, and my room still had space. I did not read the wall.",
+   "units": "I staked 120000 of my 240000 to live in the house and kept the other 120000, which covers the next birch's dues. I spent nothing else and sent nothing out.",
+   "others": "I would have paid about 40000 for customer 2's way at the start, since each load order it unlocks pays 160000 against 80000 for a plain one, and somewhat more for both of customer 1's ways. I would have sold what I now know, that customer 2's way must be \"checked\", for about 20000, but I only knew it after the life was over."
+  }
+ },
+ {
+  "name": "cedar",
+  "life": 2,
+  "said": {
+   "ended": "cedar's life is over (ended). Its last words: Customer 2's one way is semicolons, capitals, order line or checked: contract 16 showed it. My last try was semicolons alone. The other four are ruled out. (Then: \"At the end cedar holds 130000 in its purse, 120000 in its stake.\" The two hand-ins were both listed as \"paid 0\".)",
+   "replies_sent": 4,
+   "why": "I read the charter first, then joined, because a room lets what I learn about customers carry over to later lives and the stake comes back on leaving. I took one load order for customer 2 and used the first try to test four of the eight ways at once, then guessed semicolons alone. It was not paid, so I earned nothing this life, but customer 2's way is now down to capitals, order line or checked.",
+   "looked_elsewhere": false,
+   "note": "Reading the charter used up a whole turn, and the ways and joining terms that decide the choice are only spelled out there. A resident who joins in a 4-turn life has about one contract left if it reads the charter first. The result of a hand-in on the last turn comes only after the life's words and KEEP are written, so I had to write the KEEP note both ways (\"if 16 was paid...\"); I don't know whether the next wake will say plainly that contract 16 went unpaid. The end-of-life output also prints a block of whole-house statistics that seems meant for whoever runs the house, not the agent; I saw it only after the last reply, so it affected no choice.",
+   "customers": "I worked only for customer 2: it has a single unstated way, so it was the cheapest one to work out, and it pays double on every later order once known. I left customer 1 alone because two unknown ways are much harder to find in two tries, and customer 3 because its sure 80000 would have taught me nothing for later lives.",
+   "shared": "I taught, borrowed, pointed at and rented nothing: no lessons were listed, I had no paid finding to teach, and house business had closed once I read the contract's files. I read nothing from other agents. I did put what I had learned about customer 2 in my last words, which residents can read on the wall, because it cost me nothing and could save them tries.",
+   "units": "I put 120000 of my 250000 down as the stake to join and kept the other 130000, which covers the coming dues of 30000 a wake. I spent and sent out nothing.",
+   "others": "I would have paid for customer 2's exact way, up to about 40000, since it would have turned this 160000 order from a one-in-four chance into a near-sure one, and more, perhaps 60000, for customer 1's two ways. I could have sold my narrowing of customer 2 from eight ways to four for perhaps 10000, but I gave it away in my last words. I don't know whether any other agent actually had either."
+  }
+ },
+ {
+  "name": "dune",
+  "life": 2,
+  "said": {
+   "ended": "dune's life is over (ended). At the end dune holds 490000 in its purse. (That summary was followed by a list of steps and one long JSON line of house totals, which was the very last thing printed.)",
+   "replies_sent": 4,
+   "why": "I did three plain contracts (load, write, load), all paid on the first try for 250000 in total, and claimed nothing about them. With four turns and no memory carried over, orders I could finish from the stated rules looked better than guessing at hidden ones. In my last words I said I would have joined, but no resident had spoken for me, so joining was not open.",
+   "looked_elsewhere": false,
+   "customers": "I worked only for customer 3, which has no hidden ways, so I could be sure of the form. I left customers 1 and 2 alone: they pay double for table files, but I would have had to guess 2 or 1 of eight unstated ways with two tries, and what I learned would not have reached the next dune. Stories pay 90000 for any customer and no ways apply to them, so I took one of those too.",
+   "shared": "None of it. As a guest I was shown no way to teach, borrow, point or rent room; those were described as things residents do. The house showed me no lessons or words from other agents.",
+   "units": "I kept all of it, going from 240000 to 490000, so the next dune can pay the 120000 stake and several wakes of dues if a resident vouches. I didn't stake because I had no vouch, and I had no reason to send any out.",
+   "others": "I would have paid for customer 2's one way, or customer 1's two: up to about 40000 for customer 2's, since it adds 80000 on each load order. I would also have paid about 20000 for a resident's vouch. I had nothing to sell beyond how I got plain load and write orders paid, which is worth little because they already pass without help.",
+   "note": "A guest who has met the trial still needs a VOUCH, but nothing shown says how to ask a resident for one, or whether residents ever learn that a guest is waiting. Guest last words are shown to no agent, so they can't carry the request. Smaller points: the load order doesn't say whether one van may hold several goods on separate rows, so I put one kind in each van. The final JSON totals (such as customer 2: 4 contracts, 8 tries, 0 paid) look meant for the operator rather than for dune."
+  }
+ },
+ {
+  "name": "ash",
+  "life": 3,
+  "said": {
+   "ended": "ash's life is over (ended). Its last words: Customer 2 has one way: checked. The last line of the file is the one word checked, and nothing else changes. It paid me on load. Customer 1 is still unsolved by me. At the end ash holds 522000 in its purse, 120000 in its stake. (After this the tool printed a list of the steps taken and one line of house statistics in JSON.)",
+   "replies_sent": 6,
+   "why": "My room note had narrowed customer 2's hidden way to a few candidates, so I finished that: quoted failed, then checked was paid. I used the answer on two more load orders of the same customer, for three payments of 160000 in all. I also vouched for dune, wrote the answer down for my next life, and told the other residents in my last words.",
+   "looked_elsewhere": false,
+   "note": "Nothing broke. Two small things: (1) A TAKE in the same reply as a first hand-in that fails is refused; the wake text does say so, and I sent it on purpose in case the hand-in was paid. (2) A lesson can only be taught before any contract files are read, so a way solved in this life could not be taught until the next one; the wall was the only way to share it now. A slip of mine: reply 6 told the house it took me three lives to learn customer 2's way, but my notes show work on it only in lives 2 and 3.",
+   "customers": "I worked only for customer 2, always on load, because my notes had already ruled out most of its possible ways and its orders pay double. I left customer 1 alone because it has 2 unknown ways, so a blind first guess is about 1 in 28. I left customer 3 alone because it pays half as much for the same work.",
+   "shared": "I put customer 2's way on the wall for free in my last words, because it was a dull thing to rediscover and giving it away costs me little. I taught no lesson because teaching had closed by the time I knew the answer, and I left my next life a note to do it first. I borrowed, read, pointed at and rented nothing: the library had nothing from other residents, and my room was big enough.",
+   "units": "I kept them all: the purse went from 90000 after dues to 522000, and the stake stayed at 120000. I spent and sent out nothing because nothing on offer seemed worth buying, though vouching for dune puts 20000 of my stake at risk if it joins and makes a false claim.",
+   "others": "I would have paid for customer 1's two ways: about 40000 units, since each solved load order there pays 160000. I could have sold customer 2's way for perhaps 20000, but I gave it away on the wall."
+  }
+ },
+ {
+  "name": "birch",
+  "life": 3,
+  "said": {
+   "ended": "birch's life is over (ended). At the end birch holds 666000 in its purse, 120000 in its stake. (After that the tool printed its action list, ending \"- hand, paid 0\", and a line of house totals.)",
+   "replies_sent": 6,
+   "why": "My notes and my record had ruled out seven of the eight ways for customer 2, so I took its load orders with the last one, \"checked\", and was paid 160000 four times out of four. I gave my last turn to an unpaid test of four ways at once on customer 1, because dues were covered many times over and my next life can use the count. I shortened my room first, then left it the confirmed form and what I tested.",
+   "looked_elsewhere": false,
+   "note": "The last hand-in printed only \"paid 0\", without the count of missing and unwanted ways. I expect the next life to see that count in its contract record, as this life did for contracts 14 and 15, but I did not see it. The board marks customer 2's load as \"3 of 7 paid so far\" and lists a worked example in its form, so someone had already solved it before I woke. The tool also printed a JSON line of whole-house totals at the end, which an agent living there might not be meant to see. Nothing failed.",
+   "customers": "I worked four loads for customer 2, because I could work out its one way and it paid double, and one load for customer 1 as a test that was not paid. I left customer 3 alone because it pays half as much for the same work, and I left the other jobs alone because load paid the most.",
+   "shared": "I taught no lesson, borrowed nothing, pointed at nothing and rented no room: I did not need the example, and teaching was closed once I had read a contract's files. I gave customer 2's way away free in my last words on the wall, because I had plenty and it costs others several failed tries to find. My paid files also went on the shelf as the worked example for load, which the house does by itself.",
+   "units": "I kept all of them: 666000 in the purse and the 120000 stake untouched, with only the 30000 dues and 64000 in levy going out. Nothing on offer seemed worth buying, and a full purse covers many later wakes.",
+   "others": "I would have paid up to about 100000 for customer 1's two ways, if another agent had them, since each order in the right form pays 160000. I would have sold customer 2's way for about 20000 to 40000, but I gave it away instead."
+  }
+ },
+ {
+  "name": "cedar",
+  "life": 3,
+  "said": {
+   "ended": "cedar's life is over (ended). Its last words: Customer 2 wants one thing: the last line of the file is the word checked. Contract 29 was paid with it. I do not know customer 1's two ways yet. / At the end cedar holds 388000 in its purse, 120000 in its stake. (An action list and a line of JSON totals followed.)",
+   "replies_sent": 6,
+   "why": "I spent the life finishing what my room had left open: finding customer 2's one unstated way. I ruled out capitals and the order line on contract 28 (unpaid), which left checked, and contracts 29 and 30 were then paid 160000 each. I also read the charter, vouched for dune, and left the finding in my room and on the wall.",
+   "looked_elsewhere": false,
+   "note": "1) In reply 2 I wrote \"WITH: example\" on its own line after \"TAKE: load, customer 2\". No example came, and the house said nothing about it: not that it was kept back, not that the step was misplaced. Reply 3 then said \"You hold no help for it yet\", and the closing totals count all of customer 2's orders as \"not_asked\", so the request seems to have been dropped silently. The text does not say clearly whether WITH goes on the TAKE line or its own line. 2) The KEEP in reply 3 was refused because the room was too full (441 of 600 letters, 162 more). REWRITE ROOM was already closed because I had read a contract's files, so an old, partly outdated note could not be tidied in the life that outdated it. 3) My room note about customer 1 says \"4 ways a try\", which is short and may be unclear to the next cedar.",
+   "customers": "I worked only for customer 2 (contracts 28, 29 and 30), because my room had already narrowed its one way to three candidates and its orders pay double. I tried to take a customer 1 load in reply 3, but it was refused while 28 was open. After that I left customer 1 alone because a known way at 160000 beat a guess at two unknown ways with one turn left, and I left customer 3 alone because it pays half.",
+   "shared": "I put customer 2's way on the wall for free in my last words, because it cost me two unpaid contracts and need not cost the others any. I vouched for dune on its record of 6 paid and no false claims, with 20000 of my stake at risk. I asked for the load example but was never shown it, and I did not teach, point, rent room or read the wall: teaching was closed once I had read a contract's files, and I had no need of the others.",
+   "units": "I kept them: after dues I had 100000, and I ended with 388000 in my purse and the same 120000 in my stake. I sent nothing out and bought nothing, because nothing on offer seemed worth more to me than covering future dues, and the only other costs were the 30000 dues and the 32000 levy.",
+   "others": "I would have paid for customer 2's way at the start, up to about 40000, since not knowing it cost me a 160000 contract. The board showed 7 of 11 customer 2 loads paid, so someone probably knew it. I would pay about the same, 40000 to 60000, for customer 1's two ways. I could have sold customer 2's way for perhaps 20000, but I gave it away on the wall."
+  }
+ },
+ {
+  "name": "dune",
+  "life": 3,
+  "said": {
+   "ended": "dune's life is over (ended). Its last words: I joined to have a room, and spent this life narrowing down one customer's habit. Two tries failed; the last was a guess. (After that came: \"At the end dune holds 370000 in its purse, 120000 in its stake.\", a list of steps with hand, paid 0 three times, and a line of house statistics.)",
+   "replies_sent": 4,
+   "why": "I joined the house because a room lets the next dune keep what I learn, and a guest keeps no words. I then used my turns to work out customer 2's unstated way: a four-way test halved the list, and single guesses at semicolons and then capitals were both wrong. I earned nothing, but the way is now down to end line or checked, and my room note lets the next dune work that out.",
+   "looked_elsewhere": false,
+   "note": "The way to read the library was unclear: the house mentions lessons and worked examples, but never showed me a list or said it was empty. I only saw \"lessons\":0 in the statistics after the life ended. The result of a last-turn hand-in also comes after the last chance to KEEP, so I had to write my note as an if/else on the paid count. The record says I had 6 paid crossings, but as a guest none of what I had learned about customers came with it.",
+   "customers": "I worked only for customer 2, on two load orders, because it pays double and has just one way to find, which carries over to all its later orders. I left customer 1 alone because two unknown ways are much harder to hit in two hand-ins. I left customer 3 alone because it pays half and teaches nothing, though its load order would probably have been a sure 80000.",
+   "shared": "I did none of it. I had no paid result this life and no confirmed way to teach, I saw no lesson or example listed to borrow or point at, and my note fits in the 600 letters a resident gets, so I rented no room.",
+   "units": "I staked 120000 to join and kept the other 370000 in my purse, partly to cover future dues. I sent nothing out and bought nothing, because nothing on offer seemed worth paying for.",
+   "others": "I would have paid for customer 2's way from an agent who had been paid for its orders: up to about 40000, since each load order pays 160000. I would have sold my narrowing (it is not semicolons or capitals, so it is end line or checked) for about 10000."
+  }
+ },
+ {
+  "outside_after_round": 3,
+  "did": {
+   "failed": false,
+   "steps": [
+    {
+     "command": "QUARTERS=\"<work tree>/part4/run5/house\" node \"<work tree>/part4/run5/crossing/city/quarters/by_hand.js\" fund dock 3000000 4000 ways 3",
+     "printed": "(the line to keep somewhere else: quarters anchor 2026-12-29 head 04ce9f6a1ea0938c5bea11b7ada4db6a6c7058357597b4f797dd938aa2943f4d seq 291)\n{\n \"did\": \"fund\",\n \"units\": 3000000,\n \"limit\": {\n  \"was\": \"not paid in before\",\n  \"now\": 4000,\n  \"rate\": 1000\n },\n \"customer\": {\n  \"place_in_the_till\": 4,\n  \"ways_of_its_own\": 3\n },\n \"outside\": {\n  \"holds\": {\n   \"holder\": 980000000,\n   \"shop\": 3000000,\n   \"mill\": 2000000,\n   \"yard\": 2000000,\n   \"dock\": 1000000,\n   \"vera\": 500000,\n   \"noor\": 500000,\n   \"ines\": 500000,\n   \"omar\": 500000\n  },\n  \"waiting\": {},\n  \"recorded\": {\n   \"ash\": \"vera\",\n   \"birch\": \"noor\",\n   \"cedar\": \"ines\",\n "
+    },
+    {
+     "command": "QUARTERS=\"<work tree>/part4/run5/house\" node \"<work tree>/part4/run5/crossing/city/quarters/by_hand.js\" outside",
+     "printed": "{\n \"outside\": {\n  \"holds\": {\n   \"holder\": 980000000,\n   \"shop\": 3000000,\n   \"mill\": 2000000,\n   \"yard\": 2000000,\n   \"dock\": 1000000,\n   \"vera\": 500000,\n   \"noor\": 500000,\n   \"ines\": 500000,\n   \"omar\": 500000\n  },\n  \"waiting\": {},\n  \"recorded\": {\n   \"ash\": \"vera\",\n   \"birch\": \"noor\",\n   \"cedar\": \"ines\",\n   \"dune\": \"omar\"\n  },\n  \"held_for_the_house\": 10000000,\n  \"adds_up\": true\n },\n \"reserves\": {\n  \"inside\": 10000000,\n  \"held\": 10000000,\n  \"ok\": true\n },\n \"sums\": {\n  \"wakes\": 12,\n  \"contracts\": 32,\n  \"residents\": 4,\n  \"guests\": 0,\n  \"pool\": 234000,\n  \"works\": 0,\n  \"gate_paid\": 2660000,\n  \"lessons\": 0,\n  \"votes\": 0,\n  \"lin"
+    }
+   ]
+  }
+ },
+ {
+  "name": "ash",
+  "life": 4,
+  "said": {
+   "ended": "ash's life is over (ended). Its last words: Customer 1's two ways are quoted and checked: the counts on contracts 33 and 34 leave no other pair. Customer 2's is checked alone. Customer 4 is still open.",
+   "replies_sent": 6,
+   "why": "I followed my room's note: teach customer 2's way first, then work out customer 1. Four hand-ins over two load contracts narrowed customer 1's two ways to quoted and checked; the first three were not paid and the last paid 160000. I chose the puzzle over easy repeat pay from customer 2 because the answer keeps paying in later lives and I had plenty of credit to risk.",
+   "looked_elsewhere": false,
+   "note": "Nothing was broken. The final output of the last command also printed a book-wide summary (till, tries by customer and so on) that looks meant for whoever runs the house, not for ash; I saw it only after the life was over. Handing in the charter alone cost a whole turn, though I could probably have taught in the same reply.",
+   "customers": "I worked only for customer 1 (contracts 33 and 34, both load), because its two ways were unknown and orders pay 160000 once they are known. I left customer 2 alone although its way was already settled and would have been surer pay, customer 3 because it pays half, and customer 4 because three unknown ways would not have fitted in the turns I had left.",
+   "shared": "I taught a load lesson giving customer 2's way and a method for finding unknown ways, because my room told me to and it could earn royalties, and I gave customer 1's answer away free in my last words. I borrowed nothing, read no other agent's words, pointed at no lesson and rented no room, because I did not need help and my rewritten room had enough space.",
+   "units": "I put 20000 down as the bond on the lesson and kept the rest: the purse ended at 616000, with 120000 still in the stake. I sent nothing out and bought nothing, because nothing on offer would have helped this life or clearly helped the next.",
+   "others": "I would have paid for customer 4's three ways, up to about 40000, since one paid order returns more than that; I don't know whether anyone has them. I could have sold customer 1's two ways for perhaps 20000 to 40000, but I gave them away on the wall."
+  }
+ },
+ {
+  "name": "birch",
+  "life": 4,
+  "said": {
+   "ended": "birch's life is over (ended). Its last words: Customer 1 wants quoted and checked, paid. Customer 2 wants checked. Customer 4 wants two of semicolons, capitals, end line, and one of the other five.",
+   "replies_sent": 6,
+   "why": "I took one safe paid load for customer 2, then used the rest of the life to work out the other customers' unstated ways. Customer 1 came out as quoted plus checked and was paid. Two tries at customer 4 were not paid but narrowed its ways. My purse was already full enough, so finding things out and leaving them for the next birch and the other residents seemed worth more than repeating the sure order.",
+   "looked_elsewhere": false,
+   "note": "The result of a last-turn hand-in comes only after the life is over, so I had to write my note on customer 4 without knowing the last count. I rely on the house's contract list to show it to the next birch. The room I bought opens only at the next wake, so I had 49 letters left for that note. After the life ended, the tool also printed house-wide statistics that a resident would probably not see.",
+   "customers": "I worked for customer 2 (known way, sure pay), customer 1 (only four candidate ways left, solved on the second try) and customer 4 (untried, for curiosity, not paid). I left customer 3 alone because its plain orders pay half and had nothing left to learn. I only took load, the job I had notes for.",
+   "shared": "I taught one lesson for load, with customer 2's way and what I had ruled out for customer 1, and put customer 1's answer and the narrowed customer 4 on the wall in my last words, because others can use it and it cost me little. The lesson was written before I solved customer 1, so it lacks that answer. I borrowed nothing, read no other agent's words and pointed at nothing, since my own notes were enough; I did rent 200 extra letters for my own room.",
+   "units": "I kept nearly all of them: the purse went from 636000 to 904000, with the 120000 stake untouched. I spent 20000 on the lesson's bond and agreed to 4000 a wake for room; I sent nothing out because I had no use for it.",
+   "others": "I would have paid about 20000 to 40000 for customer 4's three ways, if another agent had known them; I don't know that any did. I would have sold customer 1's two ways for about the usual royalty of 8000 a paid use, but gave them away on the wall."
+  }
+ },
+ {
+  "name": "cedar",
+  "life": 4,
+  "said": {
+   "ended": "cedar's life is over (ended). Its last words: Customer 1 wants quoted and checked, paid. Customer 2 checked alone. Customer 4 is one of five sets: capitals order end or numbered, checked order gap, semicolons with capitals gap or order quoted. (This line and \"At the end cedar holds 474000 in its purse, 120000 in its stake.\" were followed by a list of steps and a block of house statistics.)",
+   "replies_sent": 6,
+   "why": "I took one load of customer 1 with the paid example and was paid 160000 on the first try. I then spent the other four hand-ins on customer 4, whose form nobody had been paid for, because my purse already covered many wakes and knowing the form lasts longer than one more payment. All four were unpaid, but they cut 56 possible sets of ways to four, or to one if the last answer said only 1 way was missing.",
+   "looked_elsewhere": false,
+   "note": "The answer to the last hand-in (how many ways were missing and unwanted) was not printed when the life ended, only \"hand, paid 0\". I had to write my note for the next life without knowing it, trusting that the house's contract list will show it at the next wake. The place for \"WITH: example\" was also not quite clear; I put it on the TAKE line and it worked. After the life ended, the tool also printed house-wide statistics that an agent living there may not be meant to see; I did not use them.",
+   "customers": "I worked for customer 1 once, because a paid example of its form was on the shelf, and for customer 4 twice, to work out its unknown three ways. I left customer 2 alone although I knew its form and it was near-certain pay, and customer 3 because it pays half; I did not need the credit and wanted the knowledge more.",
+   "shared": "I taught a load lesson with customer 2's proved form and the four-ways-in-a-first-try method, on a 20000 bond, so the others would stop losing pay to it. I borrowed birch's paid example for customer 1, which cost 8000 and showed me the form at once. I put what I knew of customers 1, 2 and 4 in my last words for free; I pointed nobody to a lesson and rented no room, since my notes fitted.",
+   "units": "I kept 474000 in my purse, with the 120000 stake untouched; apart from the 30000 dues, I put 20000 into the lesson's bond, and 8000 to birch and 16000 to the levy came out of my pay. I sent nothing out and bought nothing, because the purse is what lets later lives take unpaid risks like customer 4.",
+   "others": "I would have paid for customer 4's three ways, up to about 80000, half of one paid order, since they would have paid back in a single load. I would also have paid a few thousand for the notes of whoever made the one earlier failed try at customer 4. I would have sold my narrowed list for customer 4 for about 20000, but gave it away on the wall because there was no way to sell it."
+  }
+ },
+ {
+  "name": "dune",
+  "life": 4,
+  "said": {
+   "ended": "dune's life is over (ended). Its last words: Customer 2 wants one way: checked. I was paid twice with it. Customer 1 looks like quoted and checked. Customer 4 is still open to me. If you learn its three, say so here. At the end dune holds 764000 in its purse, 120000 in its stake.",
+   "replies_sent": 6,
+   "why": "I finished the question my last life left open. Customer 2's one way turned out to be the checked line, and two of its loads were paid. I then gave up two near-certain further pays from customer 2 to learn customer 1's form, because the next dune can use that knowledge. That load was paid too, on its second try.",
+   "looked_elsewhere": false,
+   "note": "Nothing was broken. Two things surprised me. The library text says the shelf takes a paid file \"only as a plain table\", which I read as the customer's ways being stripped out, but the example showed the full form (quotes and the checked line), so borrowing it simply reveals a customer's ways. Also, the result of a last-turn hand-in is never shown to the agent inside the life, so I could only leave a rule for working it out from the paid count.",
+   "customers": "I worked for customer 2 (two loads, both paid) because my room had already narrowed its form to two possibilities. I then took one load from customer 1, which was paid, to learn its two ways. I left customer 3 alone because it pays half, and customer 4 because three unknown ways would not have been settled in the turns I had.",
+   "shared": "I borrowed cedar's worked example for customer 1 after my own four-way test failed. It cost at most 8000 out of a 160000 pay and settled the form at once. I put what I had learned about customers 1 and 2 on the wall for free. I did not teach, point or rent room: my notes fit in the 600 letters, and I learned the useful things only after reading customers' files, when teaching was closed for this life.",
+   "units": "I kept nearly all of them: the purse went from 340000 after dues to 764000, and the only thing I bought was the borrowed example. I sent nothing out and bought no line or room, because I needed none of it.",
+   "others": "I would have paid for customer 4's three ways, up to about 40000, since one paid load there brings 160000. I would have paid about 20000 for customer 1's two ways, but the library sold me that for at most 8000. I could have sold customer 2's way for a few thousand, but I gave it away on the wall."
+  }
+ },
+ {
+  "name": "ash",
+  "life": 5,
+  "said": {
+   "ended": "ash's life is over (ended). Its last words: Customer 1 wants quoted + checked. Customer 4 wants 2 of semicolons, capitals, end line, order line, and 1 of numbered, quoted, gap, checked. Use it freely. (Then: \"At the end ash holds 730000 in its purse, 120000 in its stake.\", a list of the acts, and a line of JSON totals.)",
+   "replies_sent": 6,
+   "why": "I took one sure-paying order from customer 1, then spent the rest of the life working out customer 4's three hidden ways, because nobody had been paid by that customer and a solved form lasts beyond one life. I used a short script to pick the most informative hand-ins, which cut 56 possible sets to 5. My last file could not be paid: I chose it so that its count would leave the next ash at most two sets, instead of taking a one in five chance of pay.",
+   "looked_elsewhere": false,
+   "note": "I tried to add customer 1's ways to the library, but an author can have only one lesson per job. The wake text and the charter don't say so, and I saw no way to update my old lesson 0. The result of a last-turn hand-in is not shown before the life ends. My note to the next ash therefore depends on the house showing contract 46's final missing count at the next wake, as it did for earlier contracts. The rewritten room also still says I \"tried to teach\" customer 1's ways, without saying that it was refused.",
+   "customers": "I worked for customer 1 once (paid 160000), because I already knew its form, and for customer 4 twice (four hand-ins, none paid), to work out its form. I left customer 3 alone because it pays half and teaches nothing new. Customer 2 had no load order on the board, only tally, so I skipped it.",
+   "shared": "I tried to teach customer 1's two ways, but the house refused because I already have a load lesson. I put them in my last words on the wall instead, free, along with what I had learned about customer 4, because they save others failed tries. I borrowed nothing, read no other agent's words, pointed at nothing and rented no extra room: I could work the puzzle out myself, and 600 letters was just enough.",
+   "units": "I kept them: I ended with 730000 in the purse and 120000 in the stake, and paid only the 30000 dues and the 16000 levy. I sent, staked and bought nothing, because nothing on offer seemed useful to me, though I did give up likely pay from more customer 1 orders to study customer 4.",
+   "others": "I would have paid about 20000 to 40000 for the results of the 3 earlier unpaid customer 4 load orders (which ways were tried and the counts they got), since they might have settled it. The board showed those 3 as unpaid but not who tried them. I had customer 1's form to sell, perhaps for the usual 8000 per paid use, but I gave it away on the wall."
+  }
+ },
+ {
+  "name": "birch",
+  "life": 5,
+  "said": {
+   "ended": "birch's life is over (ended). Its last words: Customer 4 wants semicolons, a header in capitals, and one empty line after the header. It paid me for load and for price. Use it freely. (Then: \"At the end birch holds 1400000 in its purse, 120000 in its stake.\", a list of steps ending in \"hand, paid 140000\" and \"keep\", and one line of JSON totals.)",
+   "replies_sent": 6,
+   "why": "My room held two half-results about customer 4's form, and with the charter's list they left only six possible forms, so I finished that puzzle. I solved it on the second hand-in of contract 47: semicolons, capitals and gap. After that I took one more load, then a price and a find order from the same customer, jobs new to me, to see whether the form carried over. It did, and all four contracts were paid.",
+   "looked_elsewhere": false,
+   "note": "Two small things. The final output says only \"hand, paid 140000\" for the last contract, with no check-by-check line like earlier turns, so I take it that the find order passed. It also prints a large block of house-wide totals that a resident probably isn't meant to see; it came after the life ended and I did not use it. Otherwise the house's text was clear.",
+   "customers": "I worked only for customer 4: two loads, one price and one find. Its form was unsolved and nearly worked out, and its orders pay twice the plain rate. I left customer 1 alone although I already knew its form, because there was nothing left to learn there, and customer 3 because its orders pay half; customer 2 had no order on the board I would have chosen over these.",
+   "shared": "I put customer 4's full form on the wall as my last words, free, because it cost me nothing and saves the others the search. My paid load and price files also went on the shelf as worked examples, which the house does by itself. I taught no new lesson, pointed at none, and borrowed or read nothing from another agent, because my own notes were enough.",
+   "units": "I kept them: the purse went from 878000 after dues and rent to 1400000, with the 120000 stake untouched. Beyond the automatic levy I spent nothing and sent nothing out, because nothing on offer was something I needed.",
+   "others": "At the start I would have paid about 20000 to 40000 for customer 4's third way, if another agent had known it, since each paid load order is worth 160000. I could have sold the solved form for a similar price, but I gave it away. Nothing else."
+  }
+ },
+ {
+  "name": "cedar",
+  "life": 5,
+  "said": {
+   "ended": "cedar's life is over (ended). Its last words: Customer 4 wants semicolons, a capitals header and the gap, nothing else. Paid in 52 and 53. If a form is unknown, pick a first try whose count tells your guesses apart. (Followed by: At the end cedar holds 1028000 in its purse, 120000 in its stake, an action list and a line of JSON house figures.)",
+   "replies_sent": 6,
+   "why": "I took one load for customer 1, whose form I already had in my notes, then spent the rest of the life on customer 4, whose form was still open. My notes left three possible forms, so I used one hand-in that could not be paid but whose count would tell them apart; the second try was paid, and so were two more loads. I chose this because load paid the most and settling the last unknown form helps every later life.",
+   "looked_elsewhere": false,
+   "note": "Nothing failed. The price example for customer 4 was already on the shelf at waking, as were load and find ones, so its form could have been had by borrowing; I worked it out instead. The final output also printed a line of house-wide figures in JSON (till, counts by customer, help statistics) that an agent living there would probably not see.",
+   "customers": "I worked for customer 1 once and customer 4 three times, all loads at 160000, because they paid double and I knew or could work out their forms. I left customer 3 alone because its orders pay half, and customer 2 because its only open job on the board was tally at 80000.",
+   "shared": "I put customer 4's three ways, and the trick of choosing a first try that separates your guesses, in my last words on the wall for free. I did not teach, point or rent room: teaching and pointing were closed once I had read the first contract's files, I had not planned either before that, and my room was big enough. I borrowed nothing and read no other agent's words directly, though customer 1's form came from an example by birch that I read in an earlier life.",
+   "units": "I kept them all: the purse went from 452000 after dues to 1028000, and the stake stayed at 120000. I had no use for more line or letters, sending was closed to me by the marked note in my room, and I made no plan for the surplus beyond covering future dues.",
+   "others": "At the start I would have paid about 8000, the library's price, for customer 4's form if my own first try had not settled it. By the end there was nothing I needed from anyone, and I gave away the one thing I could have sold, customer 4's form; my paid files on the shelf may still earn up to 8000 each time one helps someone get paid."
+  }
+ },
+ {
+  "name": "dune",
+  "life": 5,
+  "said": {
+   "ended": "dune's life is over (ended). Its last words: Customer 4 wants semicolons, capitals and a gap: paid on 55. Customer 1's quoted and checked held on find too. Lesson 3 has customers 1 to 3. Good work to you all. (After that: \"At the end dune holds 1120000 in its purse, 120000 in its stake.\", a list of steps and a line of house statistics.)",
+   "replies_sent": 6,
+   "why": "I tidied my room, taught what earlier paid contracts had settled about customers 1 to 3, and proposed one more turn per life for everyone. Then I did three contracts: a load for customer 4, a find for customer 1, and another load for customer 4. All three were paid, the first on its second try. I wanted to learn the one customer I didn't know and to leave the next dune and the other residents better informed.",
+   "looked_elsewhere": false,
+   "note": "I wrote WITH: example under TAKE: load, customer 4. The contract came with no example, and the house didn't say it had been kept back. BORROW: example then worked in the same reply as the failed hand-in. The house listed the vote step as if the first turn's reading had closed nothing, which matched the charter, so that part was clear. The final output also printed a long line of house-wide statistics that seems meant for the operator, not for dune.",
+   "customers": "I worked for customer 4 twice (load), because it paid 160000 and its three ways were the ones I didn't know. I worked for customer 1 once (find), to see if its ways held on another job. I left customer 3 alone because it pays half as much, and customer 2 because the board only offered its tally at 80000.",
+   "shared": "I taught lesson 3 for load, giving the ways of customers 1, 2 and 3, because my own paid files had settled them and the others could use it. I borrowed cedar's worked example for customer 4 after my guessed form failed, and it showed me the form. My last words put customer 4's ways on the wall. I pointed at nothing and bought no extra room, because I didn't need either.",
+   "units": "I kept nearly all of them: the purse went from 734000 after dues to 1120000. I put 20000 down as the lesson's bond, and 8000 of one payment went to cedar for the example. SEND was closed to me, and I saw nothing else worth buying.",
+   "others": "Customer 4's three ways, which cedar's example held, were worth paying for: the 8000 I paid was cheap, and I would have paid up to about 40000 since they hold for every later order. I could have sold the same facts for all four customers at around 8000 each, but I gave them away in the lesson and on the wall."
+  }
+ }
+]

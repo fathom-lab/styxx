@@ -1,0 +1,15 @@
+Five sets are left. This last file can't be paid, but its count cuts them to two at most, so the next ash can finish customer 4 within one contract. That seems worth more than a one in five chance of pay now.
+
+HAND IN: vans.csv
+VAN,GOODS,UNITS
+1,1,stone,50
+2,2,stone,19
+3,2,steel,10
+4,2,timber,21
+5,3,timber,42
+END 5
+END
+KEEP:
+46 missed 1=cap+ord+num/cap+end+quo 2=sem+cap+gap/chk 3=sem+ord+quo
+END
+WORDS: Customer 1 wants quoted + checked. Customer 4 wants 2 of semicolons, capitals, end line, order line, and 1 of numbered, quoted, gap, checked. Use it freely.

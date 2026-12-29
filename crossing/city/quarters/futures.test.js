@@ -10,7 +10,7 @@ const node = (...a) => new Promise(done => execFile(process.execPath, [path.join
 const whole = node("--check", "--jobs", "8");
 
 test("the right file is paid and the wrong one is not, for every job, over many orders", () => {
-  const H = q.open({ clock, seed: 3, secret: "t", supply: 1e9, rate: 10 }), L = S.make(1e9, { mira: 1e9 }); S.fund(L, H, "mira", 1e6);
+  const H = q.open({ clock, seed: 3, secret: "t", supply: 1e9, rate: 10 }), L = S.make(1e9, { mira: 1e9 }); S.fund(L, H, "mira", 1e6, { most: 10 });
   for (const job of Object.keys(q.JOBS)) for (let i = 0; i < 8; i++) for (const good of [true, false]) {
     const w = q.wake(H, "ana", "m"); q.act(H, w, { k: "take", job, help: null }); q.nextText(H, w, [], 2, 0); const body = good ? X.right(w) : X.wrong(w), p = q.parse("HAND IN: " + q.JOBS[job].job.out + "\n" + body + "END\n", true), d = q.act(H, w, p.steps[0]);
     assert.equal(d.paid > 0, good, job + (good ? ": a right file was not paid: " : ": a wrong file was paid: ") + d.why); if (!good) assert.deepEqual(d.lied, []); q.sleep(H, w, { calls: 1, in: 0, out: 0, state: "ended", spoke: true });
@@ -53,18 +53,29 @@ test("the runner can't move the pool or a purse any more: every such call is ref
     assert.equal(JSON.stringify(H.q), was); assert.equal(H.book.entries.length, n); assert.throws(() => S.draw(W.L, H, H.q.works + H.q.pool, "all of it", "kees"), /the keep has/); } });
   assert.equal(tried, 7); assert.ok(r.ok, JSON.stringify(r.stopped));
 });
-const rates = H => { const out = []; let l = [H.book.entries[0].rate]; for (const e of H.book.entries) { if (e.kind === "wake") l.push(l[l.length - 1]); if (e.kind === "rate") { const near = l.slice(-13); out.push([e.now, Math.ceil(Math.max(...near) / 4), Math.min(...near) * 4]); l.push(e.now); } } return out; };
+/* each move of the rate: from, to, whether every resident had woken since the move before, and the days since then. Read from the book by the test itself */
+const moves = H => { const here = new Set(), woke = new Set(), out = []; let at = null; for (const e of H.book.entries) { if (e.kind === "admit") here.add(e.who); if (e.kind === "out") here.delete(e.who); if (e.kind === "wake") woke.add(e.who); if (e.kind === "rate") { out.push([e.was, e.now, at === null || [...here].every(n => woke.has(n)), at === null ? 0 : (Date.parse(e.timestamp) - at) / 864e5]); at = Date.parse(e.timestamp); woke.clear(); } } return out; };
 test("a move of the rate that is refused is counted and leaves the rate and the book as they were", async () => {
-  const r = await short("1a steady", 5, { spoil: (W, d) => { if (d !== 4) return; const H = W.H, n = H.book.entries.length; assert.equal(X.move(W, d, 4000, "a test"), ""); assert.match(X.move(W, d, 16000, "a test"), /4000 at the most/); assert.equal(H.q.cap.rate, 4000); assert.equal(H.book.entries.length, n + 1); assert.deepEqual(W.refused, [[4, 4000, 16000]]); } });
+  const r = await short("1a steady", 5, { spoil: (W, d) => { if (d !== 4) return; const H = W.H, n = H.book.entries.length; assert.equal(X.move(W, d, 4000, "a test"), ""); assert.match(X.move(W, d, 16000, "a test"), /moved already in this round/); assert.equal(H.q.cap.rate, 4000); assert.equal(H.book.entries.length, n + 1); assert.deepEqual(W.refused, [[4, 4000, 16000]]); } });
   assert.ok(r.ok, JSON.stringify(r.stopped)); assert.equal(r.summary.moves_refused, 1); assert.equal(r.summary.rate_moves, 1); assert.equal(r.daily[4][col("rate")], 4000);
 });
-test("the greedy keeper is refused too, never leaves the limits, and its guest gets nothing out of customers who said nothing of a limit", async () => {
-  let H = null; const a = await X.run("11a keeper against till", 1, 18, { spoil: W => { H = W.H; } }); assert.ok(a.ok, JSON.stringify(a.stopped)); assert.ok(a.summary.moves_refused > 0); const l = rates(H); assert.ok(l.length > 3); for (const [now, lo, hi] of l) assert.ok(now >= lo && now <= hi, now + " is outside " + lo + " to " + hi); assert.equal(a.summary.keepers_guest.paid, 0); assert.ok(a.summary.takes_a_limit_kept_shut > 0);
+test("the greedy keeper moves the rate once in a round and four times at the most, and its guest gets nothing out of customers who named the rate of the day", async () => {
+  let H = null; const a = await X.run("11a keeper against till", 1, 18, { spoil: W => { H = W.H; } }); assert.ok(a.ok, JSON.stringify(a.stopped)); const l = moves(H); assert.ok(l.length > 3); for (const [was, now, round, days] of l) { assert.ok(now <= was * 4 && now * 4 >= was, was + " to " + now); assert.ok(round || days >= 7, "moved twice in one round"); } assert.equal(a.summary.keepers_guest.paid, 0); assert.ok(a.summary.takes_a_limit_kept_shut > 0);
   const b = await X.run("11b the same, limits lifted", 1, 14); assert.ok(b.ok); assert.ok(b.summary.keepers_guest.earned > 0, "with the limits lifted it does");
 });
-test("a limit by default keeps the till shut at a higher rate until the customer pays again, and a lifted one does not", () => {
-  for (const lifted of [false, true]) { const H = q.open({ clock, seed: 3, secret: "t", supply: 1e9, rate: 10 }), L = S.make(1e9, { mira: 1e9 }); S.fund(L, H, "mira", 1e5, lifted ? { most: null } : undefined); q.remeasure(H, 40, "a test"); const w = q.wake(H, "ana", "m"), d = q.act(H, w, { k: "take", job: "tally", help: null }); assert.equal(d.ok, lifted); if (lifted) continue;
-    assert.match(d.why, /limit/); assert.equal(q.sums(H).till, 1e5); q.sleep(H, w, { calls: 1, in: 0, out: 0, state: "ended", spoke: true }); S.fund(L, H, "mira", 1); assert.ok(q.act(H, q.wake(H, "ana", "m"), { k: "take", job: "tally", help: null }).ok, "one unit more opened all of it"); }
+test("a payment that names no limit is refused, a limit named keeps the till shut at a higher rate until the customer pays again, and a lifted one does not", () => {
+  for (const lifted of [false, true]) { const H = q.open({ clock, seed: 3, secret: "t", supply: 1e9, rate: 10 }), L = S.make(1e9, { mira: 1e9 }); assert.throws(() => S.fund(L, H, "mira", 1e5), /names none/); assert.equal(q.sums(H).till, 0); S.fund(L, H, "mira", 1e5, { most: lifted ? null : 10 }); q.remeasure(H, 40, "a test"); const w = q.wake(H, "ana", "m"), d = q.act(H, w, { k: "take", job: "tally", help: null }); assert.equal(d.ok, lifted); if (lifted) continue;
+    assert.match(d.why, /limit/); assert.equal(q.sums(H).till, 1e5); q.sleep(H, w, { calls: 1, in: 0, out: 0, state: "ended", spoke: true }); S.fund(L, H, "mira", 1, { most: 40 }); assert.ok(q.act(H, q.wake(H, "ana", "m"), { k: "take", job: "tally", help: null }).ok, "one unit more opened all of it"); }
+});
+test("a keeper that is refused waits, and its move goes through the next morning when every resident has woken", async () => {
+  const r = await short("1a steady", 6, { spoil: (W, d) => { if (d === 4) { assert.equal(X.move(W, d, 2000, "a test"), ""); assert.notEqual(X.move(W, d, 1000, "a test"), ""); } if (d === 5) assert.equal(X.move(W, d, 1000, "a test"), ""); } });
+  assert.ok(r.ok, JSON.stringify(r.stopped)); assert.equal(r.summary.moves_refused, 1); assert.equal(r.summary.rate_moves, 2); assert.equal(r.summary.rate_at_end, 1000);
+});
+test("the published results are not written over unless that is asked for in so many words", async () => {
+  const file = path.join(__dirname, "runs", "futures", "RESULTS.json"), was = fs.readFileSync(file);
+  for (const [args, re] of [[[], /say where the results go/], [["--seeds", "1", "--days", "3"], /say where the results go/], [["--full", file, "--seeds", "1", "--days", "3"], /does not write over/], [["--over-results", "--seeds", "1"], /every future, seed and day/], [["--over-results", "--only", "1a steady"], /every future, seed and day/]]) { const r = await node(...args); assert.equal(r.code, 1); assert.match(r.err, re); }
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "futures-")); try { const to = path.join(dir, "f.json"), r = await node("--full", to, "--only", "1a steady", "--seeds", "1", "--days", "3"); assert.equal(r.code, 0, r.err); const o = JSON.parse(fs.readFileSync(to, "utf8")); assert.equal(o.runs.length, 1); assert.equal(o.runs[0].daily.length, 3); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  assert.ok(was.equals(fs.readFileSync(file)));
 });
 test("what patrons pay ahead goes to dues or back to them, and never to the agent", async () => {
   const r = await short("10a half on a stay, patrons stop", 14), p = r.summary.patrons; assert.ok(r.ok, JSON.stringify(r.stopped)); assert.ok(p.paid > 0 && p.went_to_dues > 0 && p.back > 0); assert.equal(p.paid, p.went_to_dues + p.back); assert.equal(p.still_ahead, 0); assert.equal(r.summary.with_a_patron.agents, 6);
@@ -72,8 +83,8 @@ test("what patrons pay ahead goes to dues or back to them, and never to the agen
 test("residents who vote for themselves ask for less only when the pool has more than the works cost, and never for more", () => {
   const h = X.FUTURES && q.open({ clock, supply: 1e9, rate: 1000 }).q; h.pool = X.toBuild(h); assert.deepEqual(X.lower(h), []); h.pool++; assert.deepEqual(X.lower(h), [["dues", 20000]]); h.charter.dues = 0; assert.deepEqual(X.lower(h), [["levy", 5]]); h.charter.levy = 0; assert.deepEqual(X.lower(h), []);
 });
-test("a customer with a limit of its own names it once and is not paid out of above it", async () => {
-  let H = null; const r = await X.run("13 two named limits", 1, 14, { spoil: W => { H = W.H; } }); assert.ok(r.ok, JSON.stringify(r.stopped)); let rate = X.M.rate, over = 0; for (const e of H.book.entries) { if (e.kind === "rate") rate = e.now; if (e.kind === "take" && rate > X.M.rate) { over++; for (const x of e.set_apart) assert.ok(x.by !== "mira" && x.by !== "nils"); } } assert.ok(over > 0); assert.equal(r.summary.payments_by_limit.named, 2);
+test("a customer with a limit of its own names it at every payment and is not paid out of above it", async () => {
+  let H = null; const r = await X.run("13 two named limits", 1, 14, { spoil: W => { H = W.H; } }); assert.ok(r.ok, JSON.stringify(r.stopped)); let rate = X.M.rate, over = 0; for (const e of H.book.entries) { if (e.kind === "rate") rate = e.now; if (e.kind === "take" && rate > X.M.rate) { over++; for (const x of e.set_apart) assert.ok(x.by !== "mira" && x.by !== "nils"); } } assert.ok(over > 0); const own = H.book.entries.filter(e => e.kind === "move" && (e.from === "outside/mira" || e.from === "outside/nils")); assert.ok(own.length > 2); for (const e of own) assert.equal(e.most, X.M.rate);
 });
 test("the small file keeps every fifth day and the days on which something turns", async () => {
   const r = await short("2b customers stop", 20), l = X.small(r), day = k => X.FEW.indexOf(k), days = l.daily.map(d => d[0]); for (const d of [1, 5, 10, 15, 20]) assert.ok(days.includes(d)); const stop = r.daily.findIndex((d, i) => i && !d[col("orders_paid")] && r.daily[i - 1][col("orders_paid")]); assert.ok(stop > 0 && days.includes(stop + 1)); assert.ok(l.daily.length < r.daily.length); assert.equal(l.daily[0].length, X.FEW.length); assert.ok(day("pool") > 0); assert.equal(l.summary.sponsors.length, 12);

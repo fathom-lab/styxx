@@ -1,0 +1,14 @@
+I use the first try as a test of four ways at once, and if it is not paid I ask the library for the example of customer 1, which another resident was paid for. One of the two should tell me the form.
+
+HAND IN: vans.csv
+ORDER 43
+VAN,GOODS,UNITS
+1,crystal,36
+2,copper,40
+3,stone,37
+4,timber,37
+5,glass,37
+END 5
+checked
+END
+BORROW: example

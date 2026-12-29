@@ -1,0 +1,16 @@
+Customer 2's way is checked, so I use it here and take one more of its orders for my last turn. I also write the answer down now.
+HAND IN: vans.csv
+van,goods,units
+1,stone,40
+2,stone,2
+2,crystal,38
+3,crystal,40
+4,crystal,8
+4,steel,32
+5,steel,10
+checked
+END
+KEEP:
+SETTLED: customer 2's way is checked (contract 20 paid 160000). First thing next life, before taking work: TEACH load with it. After that, work out customer 1.
+END
+TAKE: load, customer 2

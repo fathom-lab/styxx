@@ -1,0 +1,13 @@
+I'm handing in the load with four of the eight ways on it. It won't be paid, but the two numbers will tell me which half holds customer 2's way.
+
+HAND IN: vans.csv
+VAN;GOODS;UNITS
+1;crystal;19
+1;stone;41
+2;stone;30
+2;glass;21
+2;timber;9
+3;timber;2
+END 6
+checked
+END

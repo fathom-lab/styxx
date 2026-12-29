@@ -1,0 +1,15 @@
+Customer 2's way is settled, so I write it down, hand in this load, and spend the rest of the life on learning customer 1's two ways, which nobody has told me.
+
+HAND IN: vans.csv
+van,goods,units
+1,crystal,36
+1,glass,4
+2,glass,37
+2,stone,3
+3,stone,34
+checked
+END
+KEEP:
+Settled in life 4: customer 2's one way is checked, paid on contract 41. The last line is the word checked, nothing else changed.
+END
+TAKE: load, customer 1

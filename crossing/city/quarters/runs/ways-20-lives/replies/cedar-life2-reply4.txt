@@ -1,0 +1,13 @@
+Customer 2's way is now one of semicolons, capitals, order line or checked. I'm trying semicolons alone, and keeping what I learned for my next life whichever way it goes.
+HAND IN: vans.csv
+van;goods;units
+1;timber;58
+2;stone;41
+2;steel;13
+2;crystal;4
+3;glass;26
+END
+KEEP:
+Contract 16, load for customer 2. My first file had semicolons, capitals, order line and checked: the one way was among them, three were unwanted. My second and last had semicolons alone. If 16 was paid, customer 2 wants semicolons. If not, it is capitals, order line or checked. I know nothing yet of customer 1's two ways. Four ways in a first try halve the field and cost no chance of pay over two tries. I joined so that this would last.
+END
+WORDS: Customer 2's one way is semicolons, capitals, order line or checked: contract 16 showed it. My last try was semicolons alone. The other four are ruled out.
