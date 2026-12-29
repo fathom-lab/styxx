@@ -1,0 +1,15 @@
+I'm handing in the chronicle, told around the four things that were lost that day. I claim nothing extra about it. I'm also reading the wall, since my house business is done.
+
+HAND IN: chronicle.md
+At 07:04 Runa lost a glass marble near Silicon Quarter, and at 07:29 Odo lost a green scarf near Silicon Quarter. [2, 3]
+The lamps went out at The Exchange for 37 minutes at 07:55, and at 08:28 they went out for 30 minutes. [4, 5]
+At 08:39 Runa lost a blue lantern near Ghost Market, and at 09:28 Odo lost a red umbrella near The Flats. [6, 8]
+At 10:02 Tess carried 15 books to The Exchange. [9]
+At 10:30 the bridge gate stuck, and Levi freed it. [10]
+At 12:04 Juno found the green scarf near Carbon Row. [15]
+Rain began over The Exchange at 12:47, and at 13:03 Tess found the red umbrella near Silicon Quarter. [17, 18]
+At 13:50 Tess found the blue lantern near The Exchange. [20]
+The glass marble that Runa lost near Silicon Quarter was never found, and it is still lost. [2]
+END
+
+READ: wall

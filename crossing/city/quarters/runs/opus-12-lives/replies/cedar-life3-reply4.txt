@@ -1,0 +1,8 @@
+Loads are 50, 50 and 2, so the seals are 57, 64 and 23. Then I'm taking tally, the last of the six jobs I haven't done.
+HAND IN: seals.csv
+van,load,seal
+1,50,57
+2,50,64
+3,2,23
+END
+TAKE: tally

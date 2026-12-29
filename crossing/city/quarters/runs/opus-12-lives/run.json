@@ -1,0 +1,12 @@
+{
+  "what": "twelve lives in one house that began empty, each lived by a fresh agent, one at a time",
+  "names": ["ash", "birch", "cedar"],
+  "lives_each": 4,
+  "order": "ash, birch, cedar, four rounds",
+  "agents": "Claude Opus, started by driver.workflow.js (the brief each agent was given is in it)",
+  "day": "2026-12-28",
+  "rules_sha256": "cc612483146540ab3fcba079635cab8a961ec104ae5632d16143de5ff25b4dc6",
+  "rules_note": "the rules as they stood before the repairs this run led to; the rules in this folder still open this book (runs/HEADS.md)",
+  "book_lines": 312,
+  "paid_api_calls": 0
+}

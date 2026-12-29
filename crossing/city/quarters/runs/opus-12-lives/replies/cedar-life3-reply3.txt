@@ -1,0 +1,10 @@
+I'm loading 125 units into three vans, none over 60, then taking seal, the other job I haven't tried.
+HAND IN: vans.csv
+van,goods,units
+1,glass,60
+2,glass,2
+2,timber,40
+2,crystal,18
+3,crystal,5
+END
+TAKE: seal

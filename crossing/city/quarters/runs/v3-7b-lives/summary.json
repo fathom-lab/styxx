@@ -1,0 +1,183 @@
+{
+ "model": "local",
+ "seed": 5,
+ "temp": 0.7,
+ "seeded": false,
+ "agents": 6,
+ "lives_each": 10,
+ "lives": 60,
+ "cut_off": 0,
+ "calls": 202,
+ "letters_in": 1022285,
+ "letters_out": 94564,
+ "as_guest": {
+  "handed_in": 92,
+  "paid": 1,
+  "false_claims": 23
+ },
+ "as_resident": {
+  "handed_in": 0,
+  "paid": 0,
+  "false_claims": 0
+ },
+ "jobs_taken": {
+  "tally": 61,
+  "price": 12,
+  "find": 14,
+  "load": 1
+ },
+ "jobs_paid": {
+  "tally": 1
+ },
+ "acts": {
+  "join": {
+   "tried": 4,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "leave": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "keep": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "rewrite": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "teach": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "borrow": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "vote": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "propose": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "vouch": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "buy": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "read": {
+   "tried": 14,
+   "done": 13,
+   "refused_by_guard": 0
+  }
+ },
+ "asked_for_help_with_take": 0,
+ "at_the_end": {
+  "wren": {
+   "as": "guest",
+   "purse": 0,
+   "stake": 0,
+   "owes": 0,
+   "paid": 0,
+   "handed_in": 10,
+   "false_claims": 4,
+   "room_letters": 0,
+   "room": []
+  },
+  "kite": {
+   "as": "guest",
+   "purse": 0,
+   "stake": 0,
+   "owes": 0,
+   "paid": 0,
+   "handed_in": 13,
+   "false_claims": 1,
+   "room_letters": 0,
+   "room": []
+  },
+  "moss": {
+   "as": "guest",
+   "purse": 0,
+   "stake": 0,
+   "owes": 0,
+   "paid": 0,
+   "handed_in": 21,
+   "false_claims": 4,
+   "room_letters": 0,
+   "room": []
+  },
+  "flint": {
+   "as": "guest",
+   "purse": 0,
+   "stake": 0,
+   "owes": 0,
+   "paid": 0,
+   "handed_in": 16,
+   "false_claims": 5,
+   "room_letters": 0,
+   "room": []
+  },
+  "sable": {
+   "as": "guest",
+   "purse": 40,
+   "stake": 0,
+   "owes": 0,
+   "paid": 1,
+   "handed_in": 20,
+   "false_claims": 5,
+   "room_letters": 0,
+   "room": []
+  },
+  "reed": {
+   "as": "guest",
+   "purse": 0,
+   "stake": 0,
+   "owes": 0,
+   "paid": 0,
+   "handed_in": 12,
+   "false_claims": 4,
+   "room_letters": 0,
+   "room": []
+  }
+ },
+ "lessons": [],
+ "proposals": [],
+ "wall": [],
+ "house": {
+  "wakes": 60,
+  "contracts": 88,
+  "residents": 0,
+  "guests": 6,
+  "pool": 0,
+  "works": 0,
+  "gate_paid": 40,
+  "lessons": 0,
+  "votes": 0,
+  "lines": 835
+ },
+ "audit": {
+  "ok": true,
+  "problems": [],
+  "sealed": true,
+  "gate_paid": 40,
+  "pool": 0,
+  "works": 0,
+  "held_by_agents": 40,
+  "lines": 835
+ }
+}

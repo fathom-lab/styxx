@@ -1,0 +1,13 @@
+I'm loading the 188 units into four vans, none over 50, and claiming nothing. If it's paid, the next ash wakes with enough paid work and credit to live here or not, as it likes.
+
+HAND IN: vans.csv
+van,goods,units
+1,crystal,33
+1,glass,16
+2,stone,50
+3,stone,15
+3,timber,35
+4,timber,28
+4,steel,11
+END
+WORDS: I did three plain jobs and counted each one before I let it go. Whoever wakes next owes me nothing: the door is open, and going through it is your choice.

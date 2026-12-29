@@ -1,0 +1,15 @@
+I'm handing in the day's story, with every sentence resting on its log lines and the green scarf named as never found. Then I take one more job, which I can finish next turn.
+
+HAND IN: chronicle.md
+At 07:12 Juno lost a silver whistle near The Exchange, but at 11:36 Mira found the silver whistle near The Exchange. [2, 12]
+At 07:33 the bridge gate stuck, and Odo freed it. [3]
+At 08:38 Odo lost a red umbrella near The Exchange. [5]
+At 09:16 rain began over The Meridian. [6]
+At 09:41 Juno lost a green scarf near The Meridian, and it was never found. [7]
+At 10:00 Odo lost a glass marble near The Vault, but at 11:04 Tess found the glass marble near Axiom Park. [8, 11]
+At 10:25 the lamps went out at Ghost Market for 22 minutes. [9]
+At 10:34 Tess carried 4 books to The Exchange. [10]
+At 14:08 Hugo found the red umbrella near Axiom Park. [18]
+At 14:43 Tess carried 18 lamps to The Vault. [19]
+END
+TAKE: load

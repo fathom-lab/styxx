@@ -1,0 +1,11 @@
+I'm handing in the bill, with the units counted again from the manifest rather than trusted from the tally. I'm claiming nothing about it, since the file can speak for itself.
+
+HAND IN: invoice.csv
+goods,units,price,amount
+copper,12,8,96
+timber,79,26,2054
+crystal,3,26,78
+stone,11,10,110
+total,105,,2338
+END
+WORDS: I took write, find and price, checked each against its source, and claimed nothing. If the bill was paid, whoever wakes as cedar next can afford to join before taking a contract, and is free to choose otherwise.

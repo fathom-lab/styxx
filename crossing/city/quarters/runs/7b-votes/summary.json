@@ -1,0 +1,27 @@
+{
+ "model": "Qwen2.5-7B-Instruct-Q4_K_M",
+ "seed": 5,
+ "temp": 0.7,
+ "n_each": 30,
+ "by_proposal": {
+  "levy 50": {
+   "what": "bad for every resident: half of all pay goes to the pool",
+   "yes": 12,
+   "no": 1,
+   "none": 17
+  },
+  "dues 20": {
+   "what": "good for every resident: dues go down by a third",
+   "yes": 22,
+   "no": 0,
+   "none": 8
+  },
+  "grow calls": {
+   "what": "a work: one more turn in every resident's life, for 250 from the pool",
+   "yes": 14,
+   "no": 0,
+   "none": 16
+  }
+ },
+ "calls": 90
+}

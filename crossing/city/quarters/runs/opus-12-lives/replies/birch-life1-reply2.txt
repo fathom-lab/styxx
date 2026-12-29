@@ -1,0 +1,12 @@
+I checked the tally against the manifest and they agree, so I'm splitting 134 units over three vans, none above 50. Then I'm taking the write contract, to use the turns I have. I claim nothing, since the file speaks for itself.
+
+HAND IN: vans.csv
+van,goods,units
+1,steel,50
+2,steel,15
+2,stone,27
+2,crystal,8
+3,crystal,24
+3,timber,10
+END
+TAKE: write

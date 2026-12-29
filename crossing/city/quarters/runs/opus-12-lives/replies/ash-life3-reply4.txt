@@ -1,0 +1,11 @@
+I'm handing in the bill, which I checked against the crates, and taking find, the last job I have never done.
+HAND IN: invoice.csv
+goods,units,price,amount
+stone,60,19,1140
+crystal,9,23,207
+glass,37,10,370
+timber,48,33,1584
+steel,63,17,1071
+total,217,,4372
+END
+TAKE: find
