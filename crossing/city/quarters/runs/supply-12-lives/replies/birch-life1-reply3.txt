@@ -1,0 +1,12 @@
+I'm loading the 122 units into three vans, none over 60. Then I'm taking find, which would be my third paid crossing and leave the next birch free to choose whether to live here.
+
+HAND IN: vans.csv
+van,goods,units
+1,stone,60
+2,stone,10
+2,steel,8
+2,copper,11
+2,timber,31
+3,timber,2
+END
+TAKE: find

@@ -1,0 +1,32 @@
+{
+ "what": "lives",
+ "started": "2026-12-28T23:51:07Z",
+ "ended": "2026-12-29T00:04:53Z",
+ "rules_sha256": "68a2e0e6314772ccacba92913727bd7c9f1269c8d93c19682dba788785ece0c8",
+ "url": "http://127.0.0.1:8611",
+ "model": "local",
+ "seed": 6,
+ "temp": 0.7,
+ "max_tokens": 900,
+ "argv": [
+  "lives",
+  "--agents",
+  "6",
+  "--lives",
+  "4",
+  "--seeded",
+  "--supply",
+  "1000000000",
+  "--rate",
+  "1000",
+  "--fund",
+  "6000000",
+  "--seed",
+  "6",
+  "--out",
+  "p4-7b-lives-supply-seeded"
+ ],
+ "calls": 120,
+ "letters_in": 1470960,
+ "letters_out": 99017
+}

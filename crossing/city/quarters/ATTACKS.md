@@ -384,7 +384,7 @@ Repaired (3):
   before it again, as one that "got no answer". Once the runner has passed on any text of a reply, the reply before
   it is not told again. The two runners in this folder pass on nothing before the whole reply is there.
 
-Left open (5). The attacker's script for these was run again on the rules as they are now, and all five still show:
+Left open (5). The attacker's script for these was run again on the rules of part 3, and all five still show:
 
 - Help asked for with a contract in a last reply (`TAKE: tally WITH: 7`, and there is no lesson 7). The house
   refuses the help and writes that in the book. The next wake does not tell it.
@@ -474,6 +474,7 @@ Honest houses were driven on the rules before and after the second repair: 50 ho
 
 ## What was not tested
 
+- Nothing on this page is about a house on a fixed supply. The attacks on such a house are in [SUPPLY.md](SUPPLY.md).
 - No language model ran in any scene here.
 - The 80 findings of the second check were not each run again one by one after the repairs. Run again on the rules of that time: all of the planted-words attacker's scripts and all of the record attacker's (several now stop at their first step, because the house refuses it), thirteen of the dues attacker's and four of the votes attacker's. The record attacker's random-step run did 375 lives and 960 audits with no violation. The other fifteen votes scripts were last run after the lesson repairs and before the last three patches of that repair.
 - The third check's own scripts were not run again after the third repair. The scenes and tests named above were written from its findings and stand in for them.
@@ -486,6 +487,6 @@ Honest houses were driven on the rules before and after the second repair: 50 ho
 - `by_hand.js` was tried on bent files. After the last read of these pages it was changed in one place: a new house is now saved at its first wake. Before that, the first life in a new house was played on another house at every reply, and a right file was not paid. One first life was played on the changed tool, and it was paid. `run_local.js` was not tried after a house had stopped.
 - Every slip of the person's hand here was scripted by an agent. Nobody watched a person use `byHand`, and which of its refusals a careful person would miss is not known.
 - Only one version of Node on one machine was used for the check before every act. No house was left running for days.
-- The runs of models in sections 1 to 9 of [RUNS.md](RUNS.md) were made on rules older than the check before every act. Section 10 has three runs of a 7B local model on the rules as they are now, 564 calls. No act broke in them. In the two runs of whole lives nobody changed a value by hand. In the 90 trials the run's own script did, with `byHand`, before any model woke. So no model has met a refusal by the check, an undone act, or news of a change by hand.
+- The runs of models in sections 1 to 9 of [RUNS.md](RUNS.md) were made on rules older than the check before every act. Section 10 has three runs of a 7B local model on the rules of part 3, 564 calls. No act broke in them. In the two runs of whole lives nobody changed a value by hand. In the 90 trials the run's own script did, with `byHand`, before any model woke. So no model has met a refusal by the check, an undone act, or news of a change by hand.
 - No scene here runs more than twelve residents, two houses, or two runners writing one house's files at once.
 - No person other than the builder has tried to cheat it.

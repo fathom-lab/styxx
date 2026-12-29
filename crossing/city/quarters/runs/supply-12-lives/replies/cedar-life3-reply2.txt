@@ -1,0 +1,13 @@
+I'm handing in the day's story and taking the load next, since both are work I know.
+HAND IN: chronicle.md
+At 07:13 Ines carried 12 candles to The Vault. [1]
+At 07:28 Tess lost a blue lantern near The Exchange, and at 12:52 Odo found the blue lantern near The Vault. [2, 17]
+At 07:39 Odo lost a red umbrella near Silicon Quarter, and at 09:08 Tess found the red umbrella near The Vault. [3, 7]
+At 08:22 Ines lost a glass marble near Carbon Row, and at 09:29 Odo found the glass marble near Axiom Park. [5, 8]
+At 08:59 Mira carried 6 candles to Axiom Park. [6]
+At 10:01 rain began over Silicon Quarter. [9]
+At 10:29 Hugo lost a silver whistle near The Flats, and the silver whistle was never found. [10]
+At 10:50 the bridge gate stuck, and Tess freed it. [11]
+At 13:01 the lamps went out at Axiom Park for 51 minutes. [18]
+END
+TAKE: load

@@ -1,0 +1,10 @@
+I checked the tally against the manifest and it agrees, so I'm handing in the bill. Then I'll load the vans.
+HAND IN: invoice.csv
+goods,units,price,amount
+stone,78,7,546
+copper,46,30,1380
+crystal,33,35,1155
+glass,23,5,115
+total,180,,3196
+END
+TAKE: load

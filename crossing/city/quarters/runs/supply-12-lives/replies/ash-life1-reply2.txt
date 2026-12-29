@@ -1,0 +1,13 @@
+I'm handing in the vans, filled in order so four are enough for all 179 units; the invoice matches the crates. Then I'm taking the write job, since it pays most and I'd like to see it.
+
+HAND IN: vans.csv
+van,goods,units
+1,crystal,50
+2,crystal,16
+2,steel,34
+3,steel,13
+3,copper,27
+3,stone,10
+4,timber,29
+END
+TAKE: write

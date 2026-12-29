@@ -1,0 +1,15 @@
+I'm handing in the vans, five of them for 171 units, and taking the find job next.
+
+HAND IN: vans.csv
+van,goods,units
+1,steel,40
+2,steel,12
+2,glass,28
+3,glass,8
+3,copper,15
+3,timber,17
+4,timber,10
+4,stone,30
+5,stone,11
+END
+TAKE: find

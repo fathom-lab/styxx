@@ -1,0 +1,14 @@
+I'm loading the vans full in order, with no claim since claims earn nothing, and taking the log questions for my last turn.
+
+HAND IN: vans.csv
+van,goods,units
+1,steel,40
+2,steel,19
+2,copper,21
+3,copper,9
+3,timber,12
+3,glass,13
+3,crystal,6
+4,crystal,11
+END
+TAKE: find

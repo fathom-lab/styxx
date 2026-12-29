@@ -1,0 +1,10 @@
+I'm handing in the answers. For the last job I'll take seal, though it pays less than write, because I have never done it and would like to know what it asks.
+HAND IN: found.csv
+question,line,quote,answer
+q1,14,Odo carried 44 books to Carbon Row.,44
+q2,8,Tess lost a silver whistle near Silicon Quarter.,09:28
+q3,13,Ines found the brass key near The Exchange.,The Exchange
+q4,5,Odo found the blue lantern near The Vault.,Odo
+q5,none,,not in the log
+END
+TAKE: seal

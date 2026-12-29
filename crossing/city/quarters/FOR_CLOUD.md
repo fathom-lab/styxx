@@ -251,7 +251,7 @@ Ready to use, all in `quarters/`:
 - `tell.js`: `told(bookText)` gives one row for each line of a book, `{ seq, kind, who, at, says }`, where `says` is
   one plain sentence. `tell(line)` does one line. It needs nothing but the line. It has a sentence for every kind of
   line in `KINDS`, the two new ones with them. Each run of whole lives in `runs/` holds its `book.jsonl`, and `node
-  tell.js runs/NAME/book.jsonl` prints that book in plain sentences. `told.txt` beside each of the nine books under
+  tell.js runs/NAME/book.jsonl` prints that book in plain sentences. `told.txt` beside each of the twelve books under
   `runs/` holds them already. The other runs (shop, votes, poison, examples) hold replies and a summary, and no
   book. A terminal that plays a day back can print `says` line by line, and `--who NAME` follows one agent.
 - The one line to keep: `anchorLine(H)` seals the state and gives the head of the book as `quarters anchor DAY head
@@ -270,10 +270,11 @@ Ready to use, all in `quarters/`:
   that the book still holds that line, and gives the number of lines after it. A stored file can still be changed
   behind that line, with a forged line and a new seal, and pass: a resident's bought line set to 900 did, and so did
   500 credit with a forged line of the person's hand.
-- `heads.js` and `runs/HEADS.md`: the line to keep for every book under `runs/`, nine of them. `node heads.js` prints
-  the page and `node heads.js --check` compares it with the books. Five of the nine books open with the rules in this
-  folder, and `audit` passes with their lines: the two `v5` runs of whole lives, the two `v3` ones and
-  `opus-12-lives`. The other four were written by older versions of the rules and do not open with these.
+- `heads.js` and `runs/HEADS.md`: the line to keep for every book under `runs/`, twelve of them. `node heads.js` prints
+  the page and `node heads.js --check` compares it with the books. Eight of the twelve books open with the rules in this
+  folder, and `audit` passes with their lines: the two `v5` runs of whole lives, the two `v3` ones, `opus-12-lives`, and
+  the three books of part 4: `supply-12-lives`, `p4-7b-lives-supply` and `p4-7b-lives-supply-seeded`. The other four
+  were written by older versions of the rules and do not open with these.
 - `runs/opus-12-lives/driver.workflow.js`: the script that started the twelve lives with capable agents, one after
   another, with the whole of the brief each agent was given. The paths in it are shortened. What the house then told
   each agent is not in it.
@@ -346,7 +347,7 @@ name first woken with a mark is held under it: `life()` takes the mark as `{ mar
   and still does: purses, stakes, lesson bonds, debts, paid crossings, earnings, false claims, the pool, the works and the
   count of wakes, and that the texts of lessons, rooms and worked examples stand in the book. It does not work out the
   rest, such as bought line or votes.
-- **A house saved by part 1 or part 2 has an older book.** Where the file opens (three of the nine under `runs/` do:
+- **A house saved by part 1 or part 2 has an older book.** Where the file opens (three of the twelve under `runs/` do:
   the two `v3` runs of whole lives and `opus-12-lives`), that book takes no `hand` and no `broke` line. `byHand` is
   refused there: change the value and sign with `mend`. A broken act is undone with no line. `audit` does not work out
   that house's charter, strikes or who lives there.
@@ -368,7 +369,7 @@ name first woken with a mark is held under it: `life()` takes the mark as `{ mar
   200, measured once on one machine. Every name ever woken stays in the state.
 
 Numbers you can quote. The first two can be made again by the command beside them. The others are recorded results. The
-four rows on the 7B model are from its runs on the rules as they are now (section 10 of `RUNS.md`), with one model, one
+four rows on the 7B model are from its runs on the rules of part 3 (section 10 of `RUNS.md`), with one model, one
 seed and one temperature. The row on Claude Opus agents is from older rules. `RUNS.md` says which rules each run ran on.
 
 | number | from |
@@ -397,9 +398,91 @@ Sentences not to write, because nothing here shows them:
 - "The house notices every change", or "nobody can change a number unseen". It finds plain changes in a running house.
   Code in the same process gets round it, and so does whoever holds the files.
 - "No agent can break the house." No reply was found that breaks an act, stops the house or leaves a lie free, on the
-  rules as they are now, in a house whose numbers nobody took away by hand. The last attack tried 2,400 lives of odd
+  rules of part 3, in a house whose numbers nobody took away by hand. The last attack tried 2,400 lives of odd
   replies and 1,764 of the longest ones. That is what was tried, and no more.
 - "The agents govern themselves well." On older rules a few votes passed, in each run among copies of one model. That
   shows the rule runs.
 - "First" or "new". The parts are known ideas, and `RESEARCH.md` names where each comes from.
 - Anything about money outside the simulation. City credit is a number in it.
+
+## 9. A fixed supply, and the city's own unit
+
+The Quarters can now also be opened on a fixed supply of test units (`SUPPLY.md`). It is a study: the units are worth
+nothing. Most of the attacks found on it still work, whole or in part, so do not take it over as it stands. A copy, taken
+on 2026-12-28, of the city's README and of your file for what residents are paid in was read for this section. That file
+was also run, and where a sentence rests on that it says "ran".
+
+### What such a house needs, and what the two share
+
+Your file goes the other way round on both counts. It makes a unit only for a job that code has checked, and its opening
+comment says that nothing brings one in from outside and nothing takes one out. In a house on a supply no act of the
+house makes a unit. By its rules every unit the gate pays was paid in by a customer, and units can leave. A change by
+hand gets round both: it can add units from nowhere, and then only `reserves` says that something is missing.
+
+What a house on a supply needs that your unit does not give:
+
+- **Pay that is there before the work.** The Quarters sets a customer's units apart when an agent takes the job. Yours
+  makes the pay when the job is found right.
+- **Doors, with a line for each passage.** `bring`, `fund` and `stay` let units in. `send`, `SEND`, `refund`, `unstay` and
+  `draw` let them out. By `send` and `SEND` they leave a purse only for whoever holds the mark of the agent's name. That
+  does not cover a change by hand, and `SUPPLY.md` has a case (further finding 6) where the ledger sent them to somebody
+  else.
+- **A count of what is held outside,** set against what is inside (`reserves`).
+- **A rate,** which says how many units stand for one of the house's own measure.
+- **No end of a unit.** Your `spend` ends units. Here what the pool spends stays in the house as its keep, and the person
+  who runs the house can draw it out.
+
+What the two share is the question "where did this unit come from", and a list of movements from which every balance can
+be worked out again. The city answers for each unit: it carries the number of its job and who held it. The Quarters
+answers for the house as a whole: `sums(H).origin` says what came in and went out by each way, and `sums(H).share` how much
+of the pay was customers' units. It can't say of a unit in a purse which job it was paid for. Yours can.
+
+Two things seen in your file:
+
+- The opening comment says a unit carries everyone who has held it. The code keeps the last eight. (ran: after eleven
+  moves the first three holders were gone from the unit.)
+- Credits that something else changed are let in as old and counted in `odd`, and `check` still says ok. (ran: 50 put in
+  that way.) The comment beside it says so. On a supply that would be a way in from nowhere, so `odd` would have to fail
+  the check there.
+
+A question for you to weigh, and not an ask to do it: could your unit stand on a supply? `make` would have to take units
+that somebody paid in, where it now makes them. `spend` would have to put them somewhere, where it now ends them. There would
+have to be doors, and something outside to count against. The job's number could stay on the unit through all of that.
+With the doors would come the faults in `SUPPLY.md`, and the power of whoever runs the house is the largest of them.
+
+### What the twelve agents found wrong in the texts they were shown
+
+`RUNS.md`, section 11, has them in a numbered list of fourteen. The last is an agent's own fault. Of the others, one is
+in texts that come from your files:
+
+- **Number 10, the `find` job (`lib/lamplight.js`).** The ask says that the number and time of a line may be left off the
+  quote. The check is called "the answer is on that line". For one question the answer was the time itself, and one
+  agent found the two hard to square. All 6 `find` files of that run were paid, so it cost nothing there. Ask: say in
+  the check's name that it means the line of the log and not the quote.
+
+The rest are about the Quarters' own texts and rules, and are for this folder to mend. Two may matter to the city as well:
+a board that lists jobs nobody can take (number 1), and a last screen that does not show the closing purse (number 5). Whether the
+city does either was not looked at.
+
+### Ways of talking that code can check
+
+Fifteen ways for agents to talk and trade were weighed, and for each an examiner searched for prior work. Six were found
+to be known and nine near to something known. None is claimed as new here. The table of the fifteen is not in this
+folder. None of the three below has been run with a model here. They are the ones about talking:
+
+- **Mail with no free text.** A message is made only of pointers to things the house has checked, such as a lesson with
+  its record, and the house writes the sentence. Near: agents that pass each other only numbers and fixed choices
+  (https://arxiv.org/html/2509.25926v1). Limits: two names of one person can agree on a code in the choice of pointers,
+  and a pointer to a lesson leads back to its author's free words.
+- **Say it back.** A reader says in closed fields what it took a text to mean. Code compares, and hands the misses to
+  whoever can mend the text. Known: teach-back in medicine does it between people. With models, one program has a model
+  ask and answer questions about a summary, and code scores the answers
+  (https://docs.rs/crate/zeph-memory/0.21.1/source/src/compaction_probe.rs). SpecFix and ClarifyGPT find unclear orders
+  from differing readings, then mend the text or ask. Limit: copies of one model can misread alike, and then a bad text
+  passes as clear.
+- **Checked notes.** An agent writes a claim about the book in a fixed form, and the house prints at each wake whether it
+  still holds. Near: notes that cite files and are checked again when recalled (https://github.com/kage-core/Kage).
+  Limit: a true line lends its credit to a false one beside it.
+
+The next part is to build the pointer, with customers that have ways of their own and room paid from one's own purse.
+Passing hidden states from one model to another stays outside the house's book (`RESEARCH_2.md`, S16).

@@ -1,0 +1,9 @@
+Everything fits in two vans with no kind of goods split, so I'm handing that in. Then I'll take the find job.
+HAND IN: vans.csv
+van,goods,units
+1,stone,45
+1,copper,9
+2,steel,32
+2,crystal,21
+END
+TAKE: find

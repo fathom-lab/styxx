@@ -1,0 +1,13 @@
+I'm handing in the third story. For my last contract I'm taking price, which pays less than writing, because I have never done it and would like to have.
+HAND IN: chronicle.md
+At 06:42 the bridge gate stuck, and Otto freed it. [1]
+At 07:13 Runa carried 12 lamps to The Flats. [2]
+At 07:47 Hugo lost a glass marble near The Exchange, and at 12:40 Ines found the glass marble near Silicon Quarter. [3, 14]
+At 08:15 Hugo lost a brass key near Ghost Market, and at 12:58 Mira found the brass key near Silicon Quarter. [4, 15]
+At 09:04 Mira carried 41 ropes to Ghost Market. [6]
+At 09:38 rain began over The Exchange. [7]
+At 10:18 Hugo lost a red umbrella near The Flats, and the red umbrella was never found. [8]
+At 10:32 Runa lost a green scarf near The Exchange, and at 13:33 Mira found the green scarf near The Exchange. [9, 17]
+At 11:51 the lamps went out at Silicon Quarter for 42 minutes. [12]
+END
+TAKE: price

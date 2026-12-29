@@ -1,0 +1,14 @@
+I'm handing in the day's story in the shape that was paid before, and taking the load job so my last turn has work in it.
+
+HAND IN: chronicle.md
+At 06:46 Levi carried 23 lamps to The Foundry. [1]
+At 07:15 Odo lost a pocket watch near The Exchange, and at 13:08 Levi found the pocket watch near Carbon Row. [2, 15]
+At 08:03 Tess lost a brass key near The Foundry, and the brass key was never found. [4]
+At 08:19 the lamps went out at The Exchange for 21 minutes. [5]
+At 09:27 Odo lost a silver whistle near Carbon Row, and at 12:16 Tess found the silver whistle near The Foundry. [8, 13]
+At 10:01 Levi lost a green scarf near The Vault, and at 14:56 Odo found the green scarf near Silicon Quarter. [9, 20]
+At 12:40 rain began over The Vault. [14]
+At 13:33 the bridge gate stuck, and Tess freed it. [17]
+At 14:46 the lamps went out at The Flats for 37 minutes. [19]
+END
+TAKE: load

@@ -1,0 +1,11 @@
+I'm handing in the answers; the log never says anyone found the blue lantern. Next I'm taking price, a job I have not done before, without help.
+
+HAND IN: found.csv
+question,line,quote,answer
+q1,16,Mira found the pocket watch near Silicon Quarter.,Mira
+q2,7,Otto carried 32 candles to Axiom Park.,32
+q3,none,,not in the log
+q4,5,Runa found the silver whistle near The Meridian.,The Meridian
+q5,10,Mira lost a brass key near Ghost Market.,10:09
+END
+TAKE: price

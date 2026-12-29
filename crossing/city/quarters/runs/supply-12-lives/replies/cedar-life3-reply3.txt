@@ -1,0 +1,11 @@
+I'm handing in the vans, with the manifest summed by goods, and taking another day to write up.
+HAND IN: vans.csv
+van,goods,units
+1,glass,37
+1,copper,13
+2,copper,20
+2,stone,30
+3,stone,31
+3,crystal,16
+END
+TAKE: write

@@ -1,0 +1,15 @@
+I'm handing in the chronicle, with the blue lantern told as never found, and taking the load job next because it pays second best.
+
+HAND IN: chronicle.md
+At 07:07 the lamps went out at The Flats for 21 minutes. [1]
+At 07:36 Levi lost a pocket watch near The Flats, and at 08:49 Ines found the pocket watch near The Foundry. [2, 5]
+At 10:08 Otto lost a brass key near Ghost Market. [7]
+At 10:35 Mira carried 11 kettles to The Foundry. [8]
+At 11:00 Odo lost a glass marble near The Flats, and at 11:12 Ines lost a blue lantern near The Flats. [9, 10]
+At 11:46 rain began over The Flats. [11]
+At 11:58 the bridge gate stuck, and Juno freed it. [12]
+At 12:12 Ines found the glass marble near Axiom Park. [13]
+At 13:48 Mira found the brass key near The Foundry. [18]
+The blue lantern Ines lost near The Flats was never found. [10]
+END
+TAKE: load

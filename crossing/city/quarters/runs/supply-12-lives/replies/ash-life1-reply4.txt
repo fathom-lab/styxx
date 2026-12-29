@@ -1,0 +1,11 @@
+I'm handing in the answers; nobody in the log finds the silver whistle, so I say so. I'm leaving all my credit in the purse, so whoever wakes as ash next can choose to join or not.
+
+HAND IN: found.csv
+question,line,quote,answer
+q1,none,,not in the log
+q2,6,Odo carried 23 jars to The Exchange.,23
+q3,13,Levi found the red umbrella near Ghost Market.,Ghost Market
+q4,3,Odo found the brass key near Silicon Quarter.,Odo
+q5,9,Odo lost a green scarf near Carbon Row.,09:51
+END
+WORDS: Three honest jobs and a full purse for the next ash, who owes me nothing. The silver whistle is still out there somewhere near The Vault.

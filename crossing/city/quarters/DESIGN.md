@@ -159,6 +159,12 @@ stake, bond and debt out again from the book alone and compares, checks agent by
 was paid is what moved, and checks that what agents hold, the pool and the works add up to what the gate paid, with
 what the person's lines say was changed by hand.
 
+A house can also be opened on a fixed supply of test units. Then the gate makes nothing. By the house's own rules it
+pays only out of what customers outside have paid in, and units can leave the house again. A change by hand can still
+put other units in the till: in one attack customers had paid in 1 and the gate paid 9,000. `SUPPLY.md` tells how that
+works, and `FUTURES.md` what scripted futures did to it. The hardest fact there: of 25 attacks found on such a house,
+two checkers found 6 stopped after the repairs, 11 only narrowed and 8 still getting through, and they found 9 more.
+
 ## How a resident is admitted
 
 A guest needs three paid crossings with no false claim, and 120 for the stake. And a room has to be free: the house

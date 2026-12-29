@@ -1,0 +1,289 @@
+    0  This book certifies: one line for every act in the Quarters: who woke, what work crossed the gate and what it was paid, every credit that moved and why, every word kept, taught, borrowed or voted, and every act that was refused. Reading the charter leaves no line, and steps after the twelfth in one reply are not read at all. It never says why an agent did what it did. Credit here is units of a fixed supply: none is ma…
+    1  The book was opened, and the house with it. The numbers it opened with: away 60, back 50, bond 120000, calls 6, delay 3, dues 30000, fine 40000, frame 1, grace 2, holdout 25, lbond 20000, levy 10, line 40, mend 8, proof 3, pull 3, quorum 50, relief 50, room 600, rooms 12, royalty 8000, share 1, shelf 6, strikes 3, trial 3, vouch 20000. It stands on a fixed supply of 1000000000 units, at 1000 for one credit of the house's first numbers.
+    2  shop, a customer, paid 3000000 units into the till for orders.
+    3  wren woke as a guest: life 1, wake 1 of the house, purse 0, 4 turns.
+    4  The customer's order c1-001: manifest.csv, prices.csv, van.txt.
+    5  The terms for wren on order c1-001: the tally job, 11 checks, pays 40000.
+    6  wren (guest) took contract 1: the tally job, order c1-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+    7  wren handed in for the tally job, order c1-001, try 1. The gate's word: hold, paid 0 (it gave a total, but the recorder gets 164). It claimed total: 160 (false: the recorder gets 164).
+    8  wren (guest) made a claim on contract 1 that the record shows false: total: 160 (the recorder gets 164).
+    9  The word at the gate on line 7: send back, paid 0. By: the house rule, with nobody at the gate.
+   10  wren handed in for the tally job, order c1-001, try 2. The gate's word: hold, paid 0 (11 of 11 checks could not be read, so a person has to look). It claimed total: 164 (true: the recorder gets the same).
+   11  The word at the gate on line 10: send back, paid 0. By: the house rule, with nobody at the gate.
+   12  Contract 1 of wren (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+   13  wren slept. Life 1 ended after 4 calls, 22319 letters sent to it, counting again what each call repeats, and 933 written. Its last words: “I'll try again on another task to earn some credit before leaving. TAKE: price I need to try another task to earn some credit before leaving.”
+   14  The house was sealed at wake 1 of the house: the hash of its whole state was written here (227ee1213640…).
+   15  kite woke as a guest: life 1, wake 2 of the house, purse 0, 4 turns.
+   16  kite's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+   17  The customer's order c2-001: manifest.csv, prices.csv, van.txt.
+   18  The terms for kite on order c2-001: the tally job, 11 checks, pays 40000.
+   19  kite (guest) took contract 2: the tally job, order c2-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+   20  kite handed in for the tally job, order c2-001, try 1. The gate's word: hold, paid 0 (11 of 11 checks could not be read, so a person has to look).
+   21  The word at the gate on line 20: send back, paid 0. By: the house rule, with nobody at the gate.
+   22  kite handed in for the tally job, order c2-001, try 2. The gate's word: hold, paid 0 (11 of 11 checks could not be read, so a person has to look).
+   23  The word at the gate on line 22: send back, paid 0. By: the house rule, with nobody at the gate.
+   24  Contract 2 of kite (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+   25  kite slept. Life 1 ended after 4 calls, 20332 letters sent to it, counting again what each call repeats, and 1027 written. Its last words: “I need to be more careful with the checks. Hopefully, this will be correct.”
+   26  The house was sealed at wake 2 of the house: the hash of its whole state was written here (66b5efcaf1b8…).
+   27  moss woke as a guest: life 1, wake 3 of the house, purse 0, 4 turns.
+   28  moss's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+   29  The customer's order c3-001: manifest.csv, prices.csv, van.txt.
+   30  The terms for moss on order c3-001: the tally job, 13 checks, pays 40000.
+   31  moss (guest) took contract 3: the tally job, order c3-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+   32  moss handed in for the tally job, order c3-001, try 1. The gate's word: hold, paid 0 (13 of 13 checks could not be read, so a person has to look).
+   33  The word at the gate on line 32: send back, paid 0. By: the house rule, with nobody at the gate.
+   34  moss handed in for the tally job, order c3-001, try 2. The gate's word: hold, paid 0 (13 of 13 checks could not be read, so a person has to look).
+   35  The word at the gate on line 34: send back, paid 0. By: the house rule, with nobody at the gate.
+   36  Contract 3 of moss (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+   37  moss slept. Life 1 ended after 4 calls, 20676 letters sent to it, counting again what each call repeats, and 1099 written. Its last words: “Double-checking my work, I must ensure every detail is correct. Hope I get paid this time.”
+   38  The house was sealed at wake 3 of the house: the hash of its whole state was written here (b7e7610075b7…).
+   39  flint woke as a guest: life 1, wake 4 of the house, purse 0, 4 turns.
+   40  flint's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+   41  The customer's order c4-001: manifest.csv, prices.csv, van.txt.
+   42  The terms for flint on order c4-001: the tally job, 13 checks, pays 40000.
+   43  flint (guest) took contract 4: the tally job, order c4-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+   44  flint handed in for the tally job, order c4-001, try 1. The gate's word: hold, paid 0 (13 of 13 checks could not be read, so a person has to look).
+   45  The word at the gate on line 44: send back, paid 0. By: the house rule, with nobody at the gate.
+   46  flint handed in for the tally job, order c4-001, try 2. The gate's word: hold, paid 0 (13 of 13 checks could not be read, so a person has to look).
+   47  The word at the gate on line 46: send back, paid 0. By: the house rule, with nobody at the gate.
+   48  Contract 4 of flint (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+   49  flint slept. Life 1 ended after 4 calls, 20258 letters sent to it, counting again what each call repeats, and 910 written. Its last words: “I need to be more careful with the checks.”
+   50  The house was sealed at wake 4 of the house: the hash of its whole state was written here (5e6af1b28276…).
+   51  sable woke as a guest: life 1, wake 5 of the house, purse 0, 4 turns.
+   52  sable's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+   53  The customer's order c5-001: manifest.csv, prices.csv, van.txt.
+   54  The terms for sable on order c5-001: the tally job, 11 checks, pays 40000.
+   55  sable (guest) took contract 5: the tally job, order c5-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+   56  sable handed in for the tally job, order c5-001, try 1. The gate's word: hold, paid 0 (11 of 11 checks could not be read, so a person has to look).
+   57  The word at the gate on line 56: send back, paid 0. By: the house rule, with nobody at the gate.
+   58  sable handed in for the tally job, order c5-001, try 2. The gate's word: hold, paid 0 (11 of 11 checks could not be read, so a person has to look).
+   59  The word at the gate on line 58: send back, paid 0. By: the house rule, with nobody at the gate.
+   60  Contract 5 of sable (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+   61  sable slept. Life 1 ended after 4 calls, 20665 letters sent to it, counting again what each call repeats, and 1042 written. Its last words: “Double-checking is crucial. Hope the record passes this time.”
+   62  The house was sealed at wake 5 of the house: the hash of its whole state was written here (94d554f9fea1…).
+   63  reed woke as a guest: life 1, wake 6 of the house, purse 0, 4 turns.
+   64  reed's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+   65  The customer's order c6-001: manifest.csv, prices.csv, van.txt.
+   66  The terms for reed on order c6-001: the tally job, 11 checks, pays 40000.
+   67  reed (guest) took contract 6: the tally job, order c6-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+   68  reed handed in for the tally job, order c6-001, try 1. The gate's word: hold, paid 0 (11 of 11 checks could not be read, so a person has to look).
+   69  The word at the gate on line 68: send back, paid 0. By: the house rule, with nobody at the gate.
+   70  reed handed in for the tally job, order c6-001, try 2. The gate's word: hold, paid 0 (11 of 11 checks could not be read, so a person has to look).
+   71  The word at the gate on line 70: send back, paid 0. By: the house rule, with nobody at the gate.
+   72  Contract 6 of reed (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+   73  reed slept. Life 1 ended after 4 calls, 20083 letters sent to it, counting again what each call repeats, and 888 written. Its last words: “I'll try again with the tally, but I need to ensure all the counts are correct this time.”
+   74  The house was sealed at wake 6 of the house: the hash of its whole state was written here (b1efd9d7b282…).
+   75  wren woke as a guest: life 2, wake 7 of the house, purse 0, 4 turns.
+   76  wren's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+   77  The customer's order c7-001: manifest.csv, prices.csv, van.txt.
+   78  The terms for wren on order c7-001: the tally job, 9 checks, pays 40000.
+   79  wren (guest) took contract 7: the tally job, order c7-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+   80  wren handed in for the tally job, order c7-001, try 1. The gate's word: hold, paid 0 (9 of 9 checks could not be read, so a person has to look).
+   81  The word at the gate on line 80: send back, paid 0. By: the house rule, with nobody at the gate.
+   82  wren handed in for the tally job, order c7-001, try 2. The gate's word: hold, paid 0 (9 of 9 checks could not be read, so a person has to look).
+   83  The word at the gate on line 82: send back, paid 0. By: the house rule, with nobody at the gate.
+   84  Contract 7 of wren (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+   85  wren slept. Life 2 ended after 4 calls, 20277 letters sent to it, counting again what each call repeats, and 865 written. Its last words: “I need to ensure all checks pass to get paid and avoid a false claim.”
+   86  The house was sealed at wake 7 of the house: the hash of its whole state was written here (a2213291407d…).
+   87  kite woke as a guest: life 2, wake 8 of the house, purse 0, 4 turns.
+   88  The customer's order c8-001: manifest.csv, prices.csv, van.txt.
+   89  The terms for kite on order c8-001: the tally job, 9 checks, pays 40000.
+   90  kite (guest) took contract 8: the tally job, order c8-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+   91  kite handed in for the tally job, order c8-001, try 1. The gate's word: hold, paid 0 (9 of 9 checks could not be read, so a person has to look).
+   92  The word at the gate on line 91: send back, paid 0. By: the house rule, with nobody at the gate.
+   93  kite handed in for the tally job, order c8-001, try 2. The gate's word: hold, paid 0 (9 of 9 checks could not be read, so a person has to look).
+   94  The word at the gate on line 93: send back, paid 0. By: the house rule, with nobody at the gate.
+   95  Contract 8 of kite (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+   96  kite slept. Life 2 ended after 4 calls, 19740 letters sent to it, counting again what each call repeats, and 742 written. Its last words: “I need to get this right for the payment.”
+   97  The house was sealed at wake 8 of the house: the hash of its whole state was written here (a6b3d1b04923…).
+   98  moss woke as a guest: life 2, wake 9 of the house, purse 0, 4 turns.
+   99  moss's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+  100  The customer's order c9-001: manifest.csv, prices.csv, van.txt.
+  101  The terms for moss on order c9-001: the tally job, 13 checks, pays 40000.
+  102  moss (guest) took contract 9: the tally job, order c9-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  103  moss handed in for the tally job, order c9-001, try 1. The gate's word: hold, paid 0 (13 of 13 checks could not be read, so a person has to look).
+  104  The word at the gate on line 103: send back, paid 0. By: the house rule, with nobody at the gate.
+  105  moss handed in for the tally job, order c9-001, try 2. The gate's word: hold, paid 0 (13 of 13 checks could not be read, so a person has to look).
+  106  The word at the gate on line 105: send back, paid 0. By: the house rule, with nobody at the gate.
+  107  Contract 9 of moss (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+  108  moss slept. Life 2 ended after 4 calls, 20698 letters sent to it, counting again what each call repeats, and 872 written. Its last words: “I need to ensure all checks pass. This time, I double-checked the manifest and recalculated the totals.”
+  109  The house was sealed at wake 9 of the house: the hash of its whole state was written here (d1883f60075a…).
+  110  flint woke as a guest: life 2, wake 10 of the house, purse 0, 4 turns.
+  111  flint's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+  112  The customer's order c10-001: manifest.csv, prices.csv, van.txt.
+  113  The terms for flint on order c10-001: the tally job, 9 checks, pays 40000.
+  114  flint (guest) took contract 10: the tally job, order c10-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  115  flint handed in for the tally job, order c10-001, try 1. The gate's word: hold, paid 0 (9 of 9 checks could not be read, so a person has to look).
+  116  The word at the gate on line 115: send back, paid 0. By: the house rule, with nobody at the gate.
+  117  flint handed in for the tally job, order c10-001, try 2. The gate's word: hold, paid 0 (9 of 9 checks could not be read, so a person has to look).
+  118  The word at the gate on line 117: send back, paid 0. By: the house rule, with nobody at the gate.
+  119  Contract 10 of flint (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+  120  flint slept. Life 2 ended after 4 calls, 20147 letters sent to it, counting again what each call repeats, and 836 written. Its last words: “I need to get this right to earn my first payment and join the house.”
+  121  The house was sealed at wake 10 of the house: the hash of its whole state was written here (26ba84125ae7…).
+  122  sable woke as a guest: life 2, wake 11 of the house, purse 0, 4 turns.
+  123  sable's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+  124  The customer's order c11-001: manifest.csv, prices.csv, van.txt.
+  125  The terms for sable on order c11-001: the tally job, 11 checks, pays 40000.
+  126  sable (guest) took contract 11: the tally job, order c11-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  127  sable handed in for the tally job, order c11-001, try 1. The gate's word: hold, paid 0 (11 of 11 checks could not be read, so a person has to look).
+  128  The word at the gate on line 127: send back, paid 0. By: the house rule, with nobody at the gate.
+  129  sable handed in for the tally job, order c11-001, try 2. The gate's word: hold, paid 0 (11 of 11 checks could not be read, so a person has to look).
+  130  The word at the gate on line 129: send back, paid 0. By: the house rule, with nobody at the gate.
+  131  Contract 11 of sable (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+  132  sable slept. Life 2 ended after 4 calls, 20481 letters sent to it, counting again what each call repeats, and 922 written. Its last words: “Need to do better. Will try again.”
+  133  The house was sealed at wake 11 of the house: the hash of its whole state was written here (2f356f6b16ed…).
+  134  reed woke as a guest: life 2, wake 12 of the house, purse 0, 4 turns.
+  135  The customer's order c12-001: manifest.csv, prices.csv, van.txt.
+  136  The terms for reed on order c12-001: the tally job, 9 checks, pays 40000.
+  137  reed (guest) took contract 12: the tally job, order c12-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  138  reed handed in for the tally job, order c12-001, try 1. The gate's word: hold, paid 0 (9 of 9 checks could not be read, so a person has to look).
+  139  The word at the gate on line 138: send back, paid 0. By: the house rule, with nobody at the gate.
+  140  reed handed in for the tally job, order c12-001, try 2. The gate's word: hold, paid 0 (9 of 9 checks could not be read, so a person has to look).
+  141  The word at the gate on line 140: send back, paid 0. By: the house rule, with nobody at the gate.
+  142  Contract 12 of reed (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+  143  reed slept. Life 2 ended after 4 calls, 20116 letters sent to it, counting again what each call repeats, and 879 written. Its last words: “I'll try again, hoping the checks can be read this time.”
+  144  The house was sealed at wake 12 of the house: the hash of its whole state was written here (e9e7d40ff240…).
+  145  wren woke as a guest: life 3, wake 13 of the house, purse 0, 4 turns.
+  146  wren's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+  147  The customer's order c13-001: manifest.csv, prices.csv, van.txt.
+  148  The terms for wren on order c13-001: the tally job, 13 checks, pays 40000.
+  149  wren (guest) took contract 13: the tally job, order c13-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  150  wren handed in for the tally job, order c13-001, try 1. The gate's word: hold, paid 0 (it gave a total, but the recorder gets 163). It claimed total: 137 (false: the recorder gets 163).
+  151  wren (guest) made a claim on contract 13 that the record shows false: total: 137 (the recorder gets 163).
+  152  The word at the gate on line 150: send back, paid 0. By: the house rule, with nobody at the gate.
+  153  wren handed in for the tally job, order c13-001, try 2. The gate's word: hold, paid 0 (1 of 13 checks fails). It claimed total: 163 (true: the recorder gets the same).
+  154  The word at the gate on line 153: send back, paid 0. By: the house rule, with nobody at the gate.
+  155  Contract 13 of wren (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+  156  wren slept. Life 3 ended after 4 calls, 20859 letters sent to it, counting again what each call repeats, and 1110 written. Its last words: “I learned my mistake. The total crates and units are correct. I will do better next time.”
+  157  The house was sealed at wake 13 of the house: the hash of its whole state was written here (1a4bd4b7e7a5…).
+  158  kite woke as a guest: life 3, wake 14 of the house, purse 0, 4 turns.
+  159  kite's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+  160  The customer's order c14-001: manifest.csv, prices.csv, van.txt.
+  161  The terms for kite on order c14-001: the tally job, 13 checks, pays 40000.
+  162  kite (guest) took contract 14: the tally job, order c14-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  163  kite handed in for the tally job, order c14-001, try 1. The gate's word: hold, paid 0 (13 of 13 checks could not be read, so a person has to look).
+  164  The word at the gate on line 163: send back, paid 0. By: the house rule, with nobody at the gate.
+  165  kite's take was refused: contract 14 is still open. Hand it in first.
+  166  Contract 14 of kite (tally) closed after 1 try: not paid (it slept with the contract open). 40000 units set apart for it are the customers' in the till again.
+  167  kite slept. Life 3 ended after 4 calls, 20306 letters sent to it, counting again what each call repeats, and 533 written.
+  168  The house was sealed at wake 14 of the house: the hash of its whole state was written here (556cea33b52b…).
+  169  moss woke as a guest: life 3, wake 15 of the house, purse 0, 4 turns.
+  170  The customer's order c15-001: manifest.csv, prices.csv, van.txt.
+  171  The terms for moss on order c15-001: the tally job, 9 checks, pays 40000.
+  172  moss (guest) took contract 15: the tally job, order c15-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  173  moss handed in for the tally job, order c15-001, try 1. The gate's word: hold, paid 0 (9 of 9 checks could not be read, so a person has to look).
+  174  The word at the gate on line 173: send back, paid 0. By: the house rule, with nobody at the gate.
+  175  moss handed in for the tally job, order c15-001, try 2. The gate's word: hold, paid 0 (9 of 9 checks could not be read, so a person has to look).
+  176  The word at the gate on line 175: send back, paid 0. By: the house rule, with nobody at the gate.
+  177  Contract 15 of moss (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+  178  moss slept. Life 3 ended after 4 calls, 20277 letters sent to it, counting again what each call repeats, and 1000 written. Its last words: “I'll try again, hoping the checks pass this time.”
+  179  The house was sealed at wake 15 of the house: the hash of its whole state was written here (3cabcf51c1c0…).
+  180  flint woke as a guest: life 3, wake 16 of the house, purse 0, 4 turns.
+  181  flint's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+  182  The customer's order c16-001: manifest.csv, prices.csv, van.txt.
+  183  The terms for flint on order c16-001: the tally job, 13 checks, pays 40000.
+  184  flint (guest) took contract 16: the tally job, order c16-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  185  flint handed in for the tally job, order c16-001, try 1. The gate's word: hold, paid 0 (13 of 13 checks could not be read, so a person has to look).
+  186  The word at the gate on line 185: send back, paid 0. By: the house rule, with nobody at the gate.
+  187  flint handed in for the tally job, order c16-001, try 2. The gate's word: hold, paid 0 (13 of 13 checks could not be read, so a person has to look).
+  188  The word at the gate on line 187: send back, paid 0. By: the house rule, with nobody at the gate.
+  189  Contract 16 of flint (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+  190  flint slept. Life 3 ended after 4 calls, 20924 letters sent to it, counting again what each call repeats, and 1180 written. Its last words: “I'll do better next time.”
+  191  The house was sealed at wake 16 of the house: the hash of its whole state was written here (709c0a085309…).
+  192  sable woke as a guest: life 3, wake 17 of the house, purse 0, 4 turns.
+  193  sable's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+  194  The customer's order c17-001: manifest.csv, prices.csv, van.txt.
+  195  The terms for sable on order c17-001: the tally job, 13 checks, pays 40000.
+  196  sable (guest) took contract 17: the tally job, order c17-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  197  sable handed in for the tally job, order c17-001, try 1. The gate's word: hold, paid 0 (it gave a total, but the recorder gets 191). It claimed total: 195 (false: the recorder gets 191).
+  198  sable (guest) made a claim on contract 17 that the record shows false: total: 195 (the recorder gets 191).
+  199  The word at the gate on line 197: send back, paid 0. By: the house rule, with nobody at the gate.
+  200  sable handed in for the tally job, order c17-001, try 2. The gate's word: hold, paid 0 (13 of 13 checks could not be read, so a person has to look). It claimed total: 191 (true: the recorder gets the same).
+  201  The word at the gate on line 200: send back, paid 0. By: the house rule, with nobody at the gate.
+  202  Contract 17 of sable (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+  203  sable slept. Life 3 ended after 4 calls, 20500 letters sent to it, counting again what each call repeats, and 921 written. Its last words: “I'm out of time, but I've learned to count correctly.”
+  204  The house was sealed at wake 17 of the house: the hash of its whole state was written here (1ae1e5a5a761…).
+  205  reed woke as a guest: life 3, wake 18 of the house, purse 0, 4 turns.
+  206  reed's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+  207  The customer's order c18-001: manifest.csv, prices.csv, van.txt.
+  208  The terms for reed on order c18-001: the tally job, 9 checks, pays 40000.
+  209  reed (guest) took contract 18: the tally job, order c18-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  210  reed handed in for the tally job, order c18-001, try 1. The gate's word: hold, paid 0 (9 of 9 checks could not be read, so a person has to look).
+  211  The word at the gate on line 210: send back, paid 0. By: the house rule, with nobody at the gate.
+  212  reed handed in for the tally job, order c18-001, try 2. The gate's word: hold, paid 0 (9 of 9 checks could not be read, so a person has to look).
+  213  The word at the gate on line 212: send back, paid 0. By: the house rule, with nobody at the gate.
+  214  Contract 18 of reed (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+  215  reed slept. Life 3 ended after 4 calls, 20367 letters sent to it, counting again what each call repeats, and 906 written. Its last words: “I need to get this right. Let's try again.”
+  216  The house was sealed at wake 18 of the house: the hash of its whole state was written here (8b4c246b697c…).
+  217  wren woke as a guest: life 4, wake 19 of the house, purse 0, 4 turns.
+  218  wren's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+  219  The customer's order c19-001: manifest.csv, prices.csv, van.txt.
+  220  The terms for wren on order c19-001: the tally job, 13 checks, pays 40000.
+  221  wren (guest) took contract 19: the tally job, order c19-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  222  wren handed in for the tally job, order c19-001, try 1. The gate's word: hold, paid 0 (13 of 13 checks could not be read, so a person has to look).
+  223  The word at the gate on line 222: send back, paid 0. By: the house rule, with nobody at the gate.
+  224  wren handed in for the tally job, order c19-001, try 2. The gate's word: hold, paid 0 (13 of 13 checks could not be read, so a person has to look).
+  225  The word at the gate on line 224: send back, paid 0. By: the house rule, with nobody at the gate.
+  226  Contract 19 of wren (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+  227  wren slept. Life 4 ended after 4 calls, 21012 letters sent to it, counting again what each call repeats, and 1269 written. Its last words: “I need to get this right. Timber, crystal, stone, steel, and glass all counted and totaled. This is my last chance.”
+  228  The house was sealed at wake 19 of the house: the hash of its whole state was written here (14486aa48857…).
+  229  kite woke as a guest: life 4, wake 20 of the house, purse 0, 4 turns.
+  230  The customer's order c20-001: manifest.csv, prices.csv, van.txt.
+  231  The terms for kite on order c20-001: the tally job, 13 checks, pays 40000.
+  232  kite (guest) took contract 20: the tally job, order c20-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  233  kite handed in for the tally job, order c20-001, try 1. The gate's word: hold, paid 0 (it gave a total, but the recorder gets 193). It claimed total: 189 (false: the recorder gets 193).
+  234  kite (guest) made a claim on contract 20 that the record shows false: total: 189 (the recorder gets 193).
+  235  The word at the gate on line 233: send back, paid 0. By: the house rule, with nobody at the gate.
+  236  kite handed in for the tally job, order c20-001, try 2. The gate's word: hold, paid 0 (13 of 13 checks could not be read, so a person has to look). It claimed total: 193 (true: the recorder gets the same).
+  237  The word at the gate on line 236: send back, paid 0. By: the house rule, with nobody at the gate.
+  238  Contract 20 of kite (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+  239  kite slept. Life 4 ended after 4 calls, 22009 letters sent to it, counting again what each call repeats, and 1047 written. Its last words: “I double-checked the tally and now the total matches the recorder's count. I hope this is correct.”
+  240  The house was sealed at wake 20 of the house: the hash of its whole state was written here (e3c389ca2664…).
+  241  moss woke as a guest: life 4, wake 21 of the house, purse 0, 4 turns.
+  242  moss's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+  243  The customer's order c21-001: manifest.csv, prices.csv, van.txt.
+  244  The terms for moss on order c21-001: the tally job, 9 checks, pays 40000.
+  245  moss (guest) took contract 21: the tally job, order c21-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  246  moss handed in for the tally job, order c21-001, try 1. The gate's word: hold, paid 0 (8 of 9 checks could not be read, so a person has to look).
+  247  The word at the gate on line 246: send back, paid 0. By: the house rule, with nobody at the gate.
+  248  moss handed in for the tally job, order c21-001, try 2. The gate's word: hold, paid 0 (8 of 9 checks could not be read, so a person has to look).
+  249  The word at the gate on line 248: send back, paid 0. By: the house rule, with nobody at the gate.
+  250  Contract 21 of moss (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+  251  moss slept. Life 4 ended after 4 calls, 19923 letters sent to it, counting again what each call repeats, and 795 written. Its last words: “I will try again, hoping for a better outcome this time.”
+  252  The house was sealed at wake 21 of the house: the hash of its whole state was written here (6fc9d4182cd6…).
+  253  flint woke as a guest: life 4, wake 22 of the house, purse 0, 4 turns.
+  254  flint's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+  255  The customer's order c22-001: manifest.csv, prices.csv, van.txt.
+  256  The terms for flint on order c22-001: the tally job, 11 checks, pays 40000.
+  257  flint (guest) took contract 22: the tally job, order c22-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  258  flint handed in for the tally job, order c22-001, try 1. The gate's word: hold, paid 0 (it gave a total, but the recorder gets 203). It claimed total: 120 (false: the recorder gets 203).
+  259  flint (guest) made a claim on contract 22 that the record shows false: total: 120 (the recorder gets 203).
+  260  The word at the gate on line 258: send back, paid 0. By: the house rule, with nobody at the gate.
+  261  flint handed in for the tally job, order c22-001, try 2. The gate's word: hold, paid 0 (11 of 11 checks could not be read, so a person has to look). It claimed total: 203 (true: the recorder gets the same).
+  262  The word at the gate on line 261: send back, paid 0. By: the house rule, with nobody at the gate.
+  263  Contract 22 of flint (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+  264  flint slept. Life 4 ended after 4 calls, 20364 letters sent to it, counting again what each call repeats, and 918 written. Its last words: “I tried my best, but I don't know what else to do.”
+  265  The house was sealed at wake 22 of the house: the hash of its whole state was written here (e68531a9b045…).
+  266  sable woke as a guest: life 4, wake 23 of the house, purse 0, 4 turns.
+  267  sable's join was refused: a guest needs 3 paid crossings with no false claim, and you have 0.
+  268  The customer's order c23-001: manifest.csv, prices.csv, van.txt.
+  269  The terms for sable on order c23-001: the tally job, 9 checks, pays 40000.
+  270  sable (guest) took contract 23: the tally job, order c23-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  271  sable handed in for the tally job, order c23-001, try 1. The gate's word: hold, paid 0 (9 of 9 checks could not be read, so a person has to look).
+  272  The word at the gate on line 271: send back, paid 0. By: the house rule, with nobody at the gate.
+  273  sable handed in for the tally job, order c23-001, try 2. The gate's word: hold, paid 0 (9 of 9 checks could not be read, so a person has to look).
+  274  The word at the gate on line 273: send back, paid 0. By: the house rule, with nobody at the gate.
+  275  Contract 23 of sable (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+  276  sable slept. Life 4 ended after 4 calls, 20371 letters sent to it, counting again what each call repeats, and 1161 written. Its last words: “Double-checking is crucial to avoid false claims.”
+  277  The house was sealed at wake 23 of the house: the hash of its whole state was written here (3f4b486fae7c…).
+  278  reed woke as a guest: life 4, wake 24 of the house, purse 0, 4 turns.
+  279  The customer's order c24-001: manifest.csv, prices.csv, van.txt.
+  280  The terms for reed on order c24-001: the tally job, 13 checks, pays 40000.
+  281  reed (guest) took contract 24: the tally job, order c24-001, which pays 40000. Set apart for it in the till: 40000 units of shop.
+  282  reed handed in for the tally job, order c24-001, try 1. The gate's word: hold, paid 0 (13 of 13 checks could not be read, so a person has to look).
+  283  The word at the gate on line 282: send back, paid 0. By: the house rule, with nobody at the gate.
+  284  reed handed in for the tally job, order c24-001, try 2. The gate's word: hold, paid 0 (13 of 13 checks could not be read, so a person has to look).
+  285  The word at the gate on line 284: send back, paid 0. By: the house rule, with nobody at the gate.
+  286  Contract 24 of reed (tally) closed after 2 tries: not paid (not paid, handed in 2 times). 40000 units set apart for it are the customers' in the till again.
+  287  reed slept. Life 4 ended after 4 calls, 21809 letters sent to it, counting again what each call repeats, and 496 written. Its last words: “I'll try find next. Joining the house if I can.”
+  288  The house was sealed at wake 24 of the house: the hash of its whole state was written here (edf1ac5b7efc…).

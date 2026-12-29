@@ -1,0 +1,11 @@
+Everything fits in two vans, 57 units and 59. After this I'll take the log questions, which would be my third paid job.
+
+HAND IN: vans.csv
+van,goods,units
+1,timber,35
+1,copper,14
+1,glass,8
+2,crystal,43
+2,steel,16
+END
+TAKE: find

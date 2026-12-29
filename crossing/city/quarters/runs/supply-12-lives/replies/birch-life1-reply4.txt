@@ -1,0 +1,11 @@
+I'm handing in the answers from the log, with the music box marked as not in the log because nobody is said to have found it. I'm leaving my credit in the purse so the next birch can stake it or not, as they choose.
+
+HAND IN: found.csv
+question,line,quote,answer
+q1,8,Ines found the glass marble near The Exchange.,The Exchange
+q2,10,Juno found the blue lantern near Silicon Quarter.,Juno
+q3,6,Ines lost a silver whistle near Carbon Row.,09:11
+q4,20,Otto carried 32 kettles to The Flats.,32
+q5,none,,not in the log
+END
+WORDS: Three plain jobs, done with care. The purse is for the next birch, to stay or go as they like.

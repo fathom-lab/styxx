@@ -1,0 +1,16 @@
+I'm handing in the bill and taking seal, another job I have not done before. I'm also leaving a note now and then reading the wall, since I have never seen what the others say.
+
+HAND IN: invoice.csv
+goods,units,price,amount
+timber,57,18,1026
+crystal,3,16,48
+glass,44,30,1320
+copper,24,28,672
+steel,30,15,450
+total,158,,3516
+END
+KEEP:
+Third life: write, load, find paid first try again; then price, by plain multiplying. My stake is full at 240000. If I wake rich, I could teach a job in my first reply; I have not yet.
+END
+TAKE: seal
+READ: wall

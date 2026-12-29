@@ -1,0 +1,13 @@
+I'm handing in the day's story, kept close to the log. Next I'd like to try price, which I have no record of ever doing, to learn what it is.
+HAND IN: chronicle.md
+At 06:55 Juno lost a music box near The Flats, and at 13:16 Ines found the music box near The Meridian. [1, 15]
+At 08:00 Odo carried 43 lamps to The Exchange. [3]
+At 08:37 the bridge gate stuck, and Odo freed it. [4]
+At 10:56 Ines lost a green scarf near Axiom Park, and at 14:30 Hugo found the green scarf near The Meridian. [8, 18]
+At 11:18 Odo lost a red umbrella near Axiom Park, and it was never found. [9]
+At 11:48 Otto lost a silver whistle near The Flats, and at 12:11 Hugo found the silver whistle near The Meridian. [10, 12]
+At 11:58 rain began over The Vault. [11]
+At 13:53 the lamps went out at The Exchange for 18 minutes. [16]
+At 15:26 Odo carried 33 ropes to The Vault. [20]
+END
+TAKE: price

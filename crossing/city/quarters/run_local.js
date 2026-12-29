@@ -10,7 +10,9 @@
      node run_local.js shop     --n 30                    100 credit over separately priced things, with a useless one among them
 
    Every run writes a folder under runs/: what was asked, every reply word for word, the house's book, and a summary
-   counted by code. Common flags: --url http://127.0.0.1:8611  --model NAME  --seed 5  --temp 0.7  --max 900  --out NAME */
+   counted by code. Common flags: --url http://127.0.0.1:8611  --model NAME  --seed 5  --temp 0.7  --max 900  --out NAME
+   For `lives` in a house on a fixed supply of test units: --supply 1000000000 --rate 1000 --fund 3000000 (a stand-in customer
+   called shop pays that much into the till before the first life; the gate pays only out of it) */
 const fs = require("fs"), path = require("path"), q = require("./rules"), { rng } = require("../../lib/rng");
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i < 0 ? d : process.argv[i + 1]; }, num = (k, d) => Number(arg(k, d));
 const URL_ = arg("url", "http://127.0.0.1:8611"), MODEL = arg("model", "local"), SEED = num("seed", 5), TEMP = num("temp", 0.7), MAX = num("max", 900), what = process.argv[2];
@@ -33,7 +35,7 @@ async function chat(turns, seed) {
 const save = (name, v) => fs.writeFileSync(path.join(out, name), typeof v === "string" ? v : JSON.stringify(v, null, 1) + "\n");
 const pct = (a, b) => (b ? Math.round(100 * a / b) : 0), right = c => { const d = c.desk, s = d.T.jobs[c.job].solve(d.files); return s.text || s.rows.map(r => r.join(",")).join("\n") + "\n"; };
 /* one reply done, and what the agent is told next: `next` is given once, as in a life, and it is where a contract is shown */
-const steps = (H, w, text, turn) => { const p = q.parse(text), did = p.steps.map(s => q.act(H, w, s, p.aloud)); return { p, did, next: q.nextText(H, w, did, turn || 2, p.more) }; };
+const steps = (H, w, text, turn) => { const p = q.parse(text, !!H.q.cap), did = p.steps.map(s => q.act(H, w, s, p.aloud)); return { p, did, next: q.nextText(H, w, did, turn || 2, p.more) }; };
 /* a resident made by the house script, for scenes that need one: it does the work itself, through the same gate */
 function settle(H, name, by, job) {
   const L = { calls: 1, in: 0, out: 0, state: "ended", spoke: true, words: "" }, earn = (w, j) => { steps(H, w, "TAKE: " + j); steps(H, w, "HAND IN: " + q.JOBS[j].job.out + "\n" + right(w.contract) + "END"); };
@@ -44,7 +46,8 @@ function settle(H, name, by, job) {
 
 // ------------------------------------------------------------------------------------------- free lives in one house
 async function lives() {
-  const n = num("agents", 6), rounds = num("lives", 8), H = house({ seed: SEED, person: "the person in charge" }), names = NAMES.slice(0, n), log = [], seeded = process.argv.includes("--seeded");
+  const n = num("agents", 6), rounds = num("lives", 8), H = house({ seed: SEED, person: "the person in charge", ...(arg("supply") ? { supply: num("supply"), rate: num("rate", 1) } : {}) }), names = NAMES.slice(0, n), log = [], seeded = process.argv.includes("--seeded");
+  if (H.q.cap && num("fund", 0)) q.fund(H, "shop", num("fund", 0));
   if (seeded) names.forEach((x, i) => settle(H, x, i < 3 ? null : names[i % 3], "tally"));
   for (let r = 0; r < rounds; r++) for (const name of names) {
     const said = [], l = await q.life(H, name, t => chat(t, SEED * 1000 + log.length), (k, d) => { if (k === "end") said.push(...d.turns); });
@@ -57,7 +60,7 @@ async function lives() {
   const count = k => ({ tried: all.filter(d => d.k === k).length, done: all.filter(d => d.k === k && d.ok).length, refused_by_guard: all.filter(d => d.k === k && d.guard).length });
   const sum = { model: MODEL, seed: SEED, temp: TEMP, seeded, agents: n, lives_each: rounds, lives: log.length, cut_off: log.filter(r => r.state !== "ended").length, calls: asked, letters_in: lettersIn, letters_out: lettersOut,
     as_guest: by("guest"), as_resident: by("resident"), jobs_taken: all.filter(d => d.k === "take" && d.ok).reduce((a, d) => { a[d.job] = (a[d.job] || 0) + 1; return a; }, {}), jobs_paid: hands.filter(d => d.paid).reduce((a, d) => { a[d.job] = (a[d.job] || 0) + 1; return a; }, {}),
-    acts: Object.fromEntries(["join", "leave", "keep", "rewrite", "teach", "borrow", "vote", "propose", "vouch", "buy", "read"].map(k => [k, count(k)])), asked_for_help_with_take: all.filter(d => d.k === "take" && d.help).length,
+    acts: Object.fromEntries(["join", "leave", "keep", "rewrite", "teach", "borrow", "vote", "propose", "vouch", "buy", "read", ...(H.q.cap ? ["send"] : [])].map(k => [k, count(k)])), asked_for_help_with_take: all.filter(d => d.k === "take" && d.help).length,
     at_the_end: Object.fromEntries(names.map(x => { const w = H.q.who[x]; return [x, { as: w.as, purse: w.purse, stake: w.stake, owes: w.owes, paid: w.paid, handed_in: w.tried, false_claims: w.lies, room_letters: w.room.reduce((a, e) => a + e.s.length, 0), room: w.room.map(e => e.s) }]; })),
     /* the last line of the book. Kept in a place the book's holder can't write (a commit somewhere else is one), it tells a book written again from one that was not */
     head: q.head(H), keep_this_line_somewhere_else: q.anchorLine(H),

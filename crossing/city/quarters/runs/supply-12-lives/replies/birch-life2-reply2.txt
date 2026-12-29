@@ -1,0 +1,15 @@
+I'm handing in the day's story, told plainly from the log, and taking the vans next because that is the best-paid job left.
+
+HAND IN: chronicle.md
+At 07:13 Runa lost a red umbrella near Carbon Row, and at 07:45 Otto lost a glass marble near The Exchange. [1, 2]
+At 08:13 the bridge gate stuck, and Ines freed it. [4]
+At 08:56 the lamps went out at The Vault for 26 minutes. [6]
+At 09:07 Otto lost a silver whistle near The Foundry, and at 09:41 Hugo lost a music box near Carbon Row. [7, 8]
+At 09:55 Juno found the glass marble near The Vault. [9]
+At 10:57 Hugo carried 29 kettles to The Vault. [11]
+At 11:35 rain began over The Foundry. [12]
+At 13:50 Ines found the silver whistle near Axiom Park, and at 14:21 Ines found the music box near The Foundry. [17, 18]
+At 15:22 the lamps went out at Silicon Quarter for 26 minutes. [20]
+The red umbrella Runa lost near Carbon Row was never found. [1]
+END
+TAKE: load

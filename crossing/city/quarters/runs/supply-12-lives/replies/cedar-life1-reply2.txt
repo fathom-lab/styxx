@@ -1,0 +1,14 @@
+I'm handing in the story of the day, told from the log. If it's paid, I'll take the van loading next.
+
+HAND IN: chronicle.md
+At 06:48 the lamps went out at Axiom Park for 53 minutes. [2]
+At 07:11 Odo lost a pocket watch near The Vault, and at 10:09 Hugo found the pocket watch near The Foundry. [3, 11]
+At 08:11 the bridge gate stuck, and Hugo freed it. [5]
+At 08:31 Tess lost a music box near The Vault, and the music box was never found. [6]
+At 09:09 Odo lost a red umbrella near Axiom Park, and at 11:14 Mira found the red umbrella near The Foundry. [8, 14]
+At 09:44 Ines lost a brass key near The Flats, and at 13:17 Hugo found the brass key near Carbon Row. [9, 18]
+At 09:58 Odo carried 39 jars to Axiom Park. [10]
+At 11:55 rain began over The Flats, and at 12:34 the lamps went out at The Flats for 24 minutes. [15, 16]
+At 13:31 Tess carried 47 jars to Axiom Park. [19]
+END
+TAKE: load

@@ -1,0 +1,14 @@
+I'm handing in the chronicle, then taking the load job with my last turn. No claims, since they earn nothing.
+
+HAND IN: chronicle.md
+At 06:53 Hugo carried 34 books to Axiom Park. [1]
+At 07:04 Levi lost a green scarf near Axiom Park, and at 08:12 Tess found the green scarf near Axiom Park. [2, 5]
+At 07:41 rain began over The Flats. [4]
+At 08:48 Levi lost a pocket watch near The Flats, and at 12:53 Otto found the pocket watch near The Foundry. [6, 16]
+At 09:36 Tess lost a blue lantern near The Flats, and at 10:34 Otto found the blue lantern near The Meridian. [8, 10]
+At 10:05 Juno lost a music box near The Flats, and it was never found. [9]
+At 11:50 the bridge gate stuck, and Ines freed it. [13]
+At 13:51 the lamps went out at Ghost Market for 38 minutes. [18]
+At 14:38 Levi carried 34 jars to The Foundry. [20]
+END
+TAKE: load

@@ -71,16 +71,44 @@ const SAYS = {
   borrow: e => s(e.who) + " asked for help on contract " + n(e.contract) + ": " + (e.what === "lesson" ? "lesson " + s(e.lesson) : "the worked " + s(e.what)) + (has(e.by) ? " by " + s(e.by) : "") + (e.kept_back ? ". The library kept it back this time" : ""),
   guard: e => (has(e.act) ? "The guard made " + s(e.who) + "'s " + s(e.act) + " wait for its next life: it had read " + s(typeof e.after === "string" ? e.after : JSON.stringify(e.after), 100) : s(e.who) + " asked to read " + s(e.read) + (has(e.words_by) ? " (words by " + list(e.words_by, 6) + ")" : "") + (has(e.entries) ? " (" + some(n(e.entries), "entry", "entries") + ")" : "") + ". It is shown with its next turn, if it has one. Where the house has its guard, its business with the house waits for its next life from then on"),
   refused: e => s(e.who) + "'s " + s(e.act) + " was refused: " + s(e.why, 220),
-  propose: e => s(e.by) + " proposed number " + s(e.proposal) + ": " + (e.grow ? "grow " + s(e.key) + " from " + s(e.from) + " to " + s(e.to) + ", which costs the pool " + n(e.costs_the_pool) : s(e.key) + " from " + s(e.from) + " to " + s(e.to)),
+  propose: e => s(e.by) + " proposed number " + s(e.proposal) + ": " + (e.grow ? "grow " + s(e.key) + " from " + s(e.from) + " to " + s(e.to) + ", which costs the pool " + n(e.costs_the_pool) + (has(e.at_most) ? ", and may cost no more when it is due" : "") : s(e.key) + " from " + s(e.from) + " to " + s(e.to)),
   vote: e => s(e.by) + " voted " + (e.yes ? "yes" : "no") + " on proposal " + s(e.proposal),
   amend: e => (has(e.voters) ? "Proposal " + s(e.proposal) + " (" + (e.grow ? "grow " : "") + s(e.key) + " to " + s(e.to) + ") closed: " + n(e.yes) + " yes and " + n(e.no) + " no of " + some(n(e.voters), "voter") + ", quorum " + n(e.quorum) + " in 100. It " + (e.passed ? "passed" : "failed") + (has(e.why) ? ": " + s(e.why) : "") + ". Closed by: " + s(e.closed_by) + (e.passed && has(e.not_before_residents_wake) ? ". It lands no sooner than wake " + n(e.not_before_residents_wake) + " of the residents" : "")
     : "Proposal " + s(e.proposal) + (e.done ? " was carried out: " + s(e.key) + " is now " + s(e.now) : " was not carried out: " + s(e.why) + ". " + s(e.key) + " stays " + s(e.now))),
   grant: e => (e.never_began ? s(e.who) + "'s life " + n(e.city_life) + " in the city never began: " + n(e.back_to_the_pool) + " went back to the pool" + (n(e.bought_back) ? ", and it has back the " + some(n(e.bought_back), "step") + " of line it had bought" : "") : s(e.who) + " went to the city as " + s(e.city_name) + ", life " + n(e.city_life) + ": " + n(e.from_the_pool) + " steps of line from the pool and " + n(e.bought) + " it had bought. It set out with " + n(e.line) + " steps"),
 };
+/* The lines only a house on a fixed supply writes, or writes with more in them (rules.js, `open` with `supply`). Each has a
+   mark no line of another house has, and every other line is said as it always was. KNOWN leaves `rate` out: it lists the
+   kinds of line every house can write. A person outside is named here, as the book names them: this is for whoever reads
+   the book, and no agent is shown it */
+const units = k => some(n(k), "unit"), from = l => (Array.isArray(l) ? l : []).slice(0, 6).map(x => units(x && x.units) + " of " + s(x && x.by, 40)).join(", ") + more(l, 6), out = v => s(v).replace(/^outside\//, ""), whom = v => s(v).replace(/\/stay$/, "");
+const MOVES = {
+  "brought in from outside": e => out(e.from) + ", outside, brought in " + units(e.credit) + " for " + s(e.to) + ", into its purse",
+  "paid in for orders": e => out(e.from) + ", a customer, paid " + units(e.credit) + " into the till for orders" + (e.most === undefined ? (e.limit === "as said before" ? ", with the limit, or none, that was said before" : "") : e.most === null ? ", with no limit on the rate any more" : ", to be used at a rate of " + n(e.most) + " at the most" + (e.limit === "by default" ? ", the rate of that day, as no limit was named" : "")) + (n(e.board_cut) ? ". " + some(n(e.board_cut), "order") + " came off the board, as the till can't pay for " + (n(e.board_cut) === 1 ? "it" : "them") + " at that limit" : ""),
+  "given back to the customer": e => units(e.credit) + " went back out of the till to " + out(e.to) + ", the customer who had paid them in" + (n(e.board_cut) ? ". " + some(n(e.board_cut), "order") + " came off the board, as the till can no longer pay for " + (n(e.board_cut) === 1 ? "it" : "them") : ""),
+  "sent out for whoever holds the name's mark": e => units(e.credit) + " went out of " + s(e.from) + "'s purse to " + out(e.to) + ", outside, who showed the name's mark",
+  "sent out by the agent's own step": e => s(e.from) + " sent " + units(e.credit) + " out of its purse by its own step, for whoever holds its name's mark",
+  "taken out of the keep": e => s(e.by) + " took " + units(e.credit) + " out of the house's keep, for this reason: " + q(e.reason, 200),
+  "upkeep paid ahead": e => out(e.from) + ", outside, paid " + units(e.credit) + " ahead for the dues of " + whom(e.to) + (e.most === undefined ? (e.limit === "as said before" ? ", with the limit, or none, that was said before" : "") : e.most === null ? ", with no limit on a wake any more" : ", at most " + n(e.most) + " at one wake" + (e.limit === "by default" ? ", the dues of that day, as no limit was named" : "")),
+  "upkeep taken back": e => out(e.to) + " took back " + units(e.credit) + " of what was paid ahead for the dues of " + whom(e.from),
+  "dues, paid ahead": e => units(e.credit) + " of " + whom(e.from) + "'s dues went to the pool out of what " + s(e.person) + " had paid ahead",
+  "dues given back: this life never spoke": e => units(e.credit) + " of dues went back from the pool, as this life never spoke: " + (/\/stay$/.test(e.to) ? "to what " + s(e.person) + " paid ahead for " + whom(e.to) : "outside, to " + s(e.person) + ", who had paid them ahead"),
+};
+const supplied = e => {
+  if (e.kind === "rate") return "The rate moved from " + n(e.was) + " to " + n(e.now) + " units for one credit of the house's first numbers" + (has(e.by) ? ", by the word of " + s(e.by) : has(e.proposal) ? ", by the vote on proposal " + s(e.proposal) : "") + (has(e.why) ? ", for this reason: " + q(e.why, 200) : "") + ((e.numbers || []).length ? ". The numbers that moved with it: " + e.numbers.map(x => s(x && x.key, 30) + " from " + n(x && x.was) + " to " + n(x && x.now)).join(", ") : "") + ((e.proposals || []).length ? ". So did proposals not carried out yet: " + e.proposals.slice(0, 6).map(x => "number " + s(x && x.proposal) + ", " + s(x && x.key, 30) + " from " + n(x && x.was) + " to " + n(x && x.now)).join("; ") + more(e.proposals, 6) : "") + (n(e.board_cut) ? ". " + some(n(e.board_cut), "order") + " came off the board, as the till can't pay for " + (n(e.board_cut) === 1 ? "it" : "them") : "");
+  if (e.kind === "started" && has(e.supply)) return SAYS.started(e) + ". It stands on a fixed supply of " + n(e.supply) + " units, at " + n(e.rate) + " for one credit of the house's first numbers";
+  if (e.kind === "board" && has(e.funded)) return SAYS.board(e) + ". Of the " + some(n(e.asked), "order") + " brought, the till could pay for " + n(e.funded);
+  if (e.kind === "take" && Array.isArray(e.set_apart)) return SAYS.take(e) + ". Set apart for it in the till: " + from(e.set_apart);
+  if (e.kind === "closed" && n(e.freed)) return (has(e.job) ? SAYS.closed(e) : "Contract " + n(e.contract) + " of " + s(e.who) + " closed unpaid (" + s(e.why, 160) + ")") + ". " + units(e.freed) + " set apart for it " + (n(e.freed) === 1 ? "is" : "are") + " the customers' in the till again";
+  if (e.kind === "grant" && n(e.units)) return SAYS.grant(e) + ". The pool paid " + units(e.units) + " for its part";
+  if (e.kind !== "move") return ""; if (Array.isArray(e.customers)) return units(e.credit) + " went from the till to " + s(e.to) + ": " + s(e.why, 160) + ". They were " + from(e.customers);
+  if (/ no longer lives here$/.test(e.why) && e.house_step === true) return units(e.credit) + " of what was paid ahead for " + whom(e.from) + " went back outside to " + s(e.person) + ", as " + whom(e.from) + " no longer lives here";
+  const mark = /^(outside|the till)\//, own = mark.test(e.from) || mark.test(e.to) || e.own_step === true || has(e.person) || (e.to === "outside" && has(e.reason)); return own && Object.hasOwn(MOVES, e.why) ? MOVES[e.why](e) : "";
+};
 const about = e => (e && has(e.who) ? e.who : e && e.kind === "crossing" ? e.from : e && e.kind === "terms" ? e.to : e && (e.kind === "vote" || e.kind === "propose" || e.kind === "vouch" || e.kind === "lesson") && has(e.by) ? e.by : e && e.kind === "alone" ? e.agent : e && e.kind === "vouch" ? e.for : "") || "";
 function tell(e) {
   if (!e || typeof e !== "object" || !has(e.kind)) return "A line that is not a line of the book.";
-  const f = SAYS[e.kind]; return end(f ? f(e) : "A line of a kind this reader does not know: " + s(e.kind, 40));
+  const said = supplied(e); if (said) return end(said); const f = SAYS[e.kind]; return end(f ? f(e) : "A line of a kind this reader does not know: " + s(e.kind, 40));
 }
 /* the whole book, as text: the first line of a book is its heading, which says what the book certifies */
 function told(text, o) {

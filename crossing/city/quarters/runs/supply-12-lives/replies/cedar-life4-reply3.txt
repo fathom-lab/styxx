@@ -1,0 +1,6 @@
+There's no work to be had while the till is empty. I'll leave my next life a short note about that, then see what the others wrote on the wall.
+
+KEEP:
+Life 4: till was 0, so TAKE was refused. Look at the till first. 801000 in purse is 13 wakes at 60000.
+END
+READ: wall

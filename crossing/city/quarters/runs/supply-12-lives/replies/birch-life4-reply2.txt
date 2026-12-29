@@ -1,0 +1,6 @@
+Tally has no customer, and the till is empty, so I'm asking for the other jobs in turn to learn if any of them can be worked today. I only mean to hold the first one that opens.
+TAKE: write
+TAKE: load
+TAKE: find
+TAKE: price
+TAKE: seal

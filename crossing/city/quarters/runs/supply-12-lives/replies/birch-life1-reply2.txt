@@ -1,0 +1,15 @@
+I'm handing in the day as a short story, built around the things people lost and who found them. Then I'm taking the load job, the best paid of the rest.
+
+HAND IN: chronicle.md
+At 06:53 Mira carried 16 lamps to Carbon Row, and at 07:20 Ines carried 13 mirrors to Carbon Row. [1, 2]
+Then things began to go missing: at 07:32 Mira lost a pocket watch near Silicon Quarter, and at 08:35 Runa lost a green scarf near The Foundry. [3, 5]
+At 08:49 the lamps went out at The Exchange for 10 minutes. [6]
+At 09:17 Runa found the pocket watch near The Meridian. [7]
+At 10:15 Otto lost a music box near The Foundry, and at 10:43 Odo lost a red umbrella near Carbon Row. [9, 10]
+At 12:31 Otto found the green scarf near Carbon Row, and at 12:52 Mira found the music box near The Flats. [13, 14]
+At 13:22 the bridge gate stuck, and Levi freed it. [15]
+At 14:01 rain began over The Flats. [16]
+At 15:52 the lamps went out at The Meridian for 43 minutes. [20]
+The red umbrella Odo lost near Carbon Row was never found. [10]
+END
+TAKE: load

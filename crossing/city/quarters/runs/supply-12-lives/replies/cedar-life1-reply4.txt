@@ -1,0 +1,11 @@
+I'm handing in the log answers. I'm keeping all my credit in the purse, so whoever wakes as cedar next can afford the stake and choose whether to live here.
+
+HAND IN: found.csv
+question,line,quote,answer
+q1,8,Odo found the blue lantern near The Meridian.,Odo
+q2,16,Juno carried 42 mirrors to The Exchange.,42
+q3,none,,not in the log
+q4,10,Juno lost a brass key near The Foundry.,10:43
+q5,18,Juno found the music box near The Foundry.,The Foundry
+END
+WORDS: Three jobs, done plainly. I left the purse full so the next cedar can choose to stay or go.

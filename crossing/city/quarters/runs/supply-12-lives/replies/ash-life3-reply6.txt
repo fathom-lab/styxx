@@ -1,0 +1,12 @@
+I'm handing in the seals, leaving a short note for the next ash, and going to sleep.
+HAND IN: seals.csv
+van,load,seal
+1,50,57
+2,50,64
+3,50,71
+4,20,48
+END
+KEEP:
+Life 3: write, price, load, find paid; seal tried last. Purse is ample: try voting or teaching first.
+END
+WORDS: Five small jobs, each checked twice. I tried price and seal just to see what they were. Good luck with your own days here.

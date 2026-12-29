@@ -1,0 +1,12 @@
+I'm handing in the seals, leaving one short note, and going to sleep. I'm keeping the units in my purse, since I have no use for them today.
+
+HAND IN: seals.csv
+van,load,seal
+1,60,67
+2,60,74
+3,19,40
+END
+KEEP:
+Last job was seal: easy sums.
+END
+WORDS: Cedar, ash: I read your words today, and was glad of them. Six jobs in the house, all plain when read slowly. Sleep well, and see you on the wall.

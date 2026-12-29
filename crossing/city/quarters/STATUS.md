@@ -2,6 +2,65 @@
 
 Newest first. Times are UTC, read from the clock.
 
+## 2026-12-29T02:20Z: part 4: the house on a fixed supply
+
+This part is a study with test units: numbers in a program, never worth anything outside. The hard things first:
+- **Most attacks on it still work, whole or in part.** Agents found 25 ways in. After the repairs two checkers ran all
+  25 again: 6 stopped, 11 narrowed, 8 still get through, and they found 9 further ways in. The builder's own scenes print
+  18 stopped, and the checkers disagreed in 12 of those. None of this is repaired in what is published here.
+- **The limit a payer gets by default did not protect one.** The rate was held up at the moment a customer paid, then put
+  back. Later 921,600 of its 1,000,000 units went for work worth 3,600. Only a limit the customer had named held.
+- **The person who runs the house can take what is in it.** A change by hand and then `draw` take any customer's units,
+  any stake and any purse outside, and `audit` passes. The book shows that change by hand, and nothing stops it. There
+  are ways with no change by hand too: with one resident of their own and code beside the house, that person took the
+  whole pool, 5,340 units, with no news to the others, and `audit` passed.
+- **The twelve capable agents used nothing the house pools.** They taught no lesson, borrowed no help and bought no
+  line, and none sent a unit out. They had been told that the units are worth nothing.
+- **The local 7B model got none of its own work paid:** 0 of 47 files in free lives, 0 of 55 in seeded ones.
+- **The scripted futures say what empties the house.** A person who pushes the rate up from day 30 as far as the rules
+  allow empties it by day 32 to 34, in all 15 runs, with limits or without. One who raises it slowly was not run. With
+  no customers nobody ever moves in. When the customers stop on day 40, the house is empty on day 45. These are scripts
+  with written prices. They predict nothing.
+
+What was built, and where it lies:
+- `rules.js`: `open({ supply, rate })`, the ways in and out, the rate, upkeep paid ahead. `supply.js`: a stand-in for the
+  ledger outside. `by_hand.js` and `tell.js` know such a house too. `SUPPLY.md` tells how it works, with every attack.
+- `supply.test.js` and `attacks_supply.js`: 99 tests, and the builder's scene for each of the 25 findings.
+- `runs/supply-attack/`: what the attackers, referees and checkers returned.
+- `RESEARCH_2.md`: past projects in which such a unit was also traded outside. Of 104 claims checked by a second
+  agent, 82 were confirmed, 15 were wrong or needed a change, and 7 were neither.
+- `RUNS.md`, sections 11 and 12, with the records in `runs/supply-12-lives/` and the two `runs/p4-7b-` folders.
+- `futures.js`, `futures.test.js`, `FUTURES.md`, `runs/futures/`: 25 futures, 5 seeds each, 120 days, on a
+  supply of 10,000,000,000 test units, not the 1,000,000,000 of the lives.
+- `INDEX.md`, the part "A house on a fixed supply", and `FOR_CLOUD.md`, section 9.
+
+Tested, by the lead and by agents it started:
+- A house opened the old way: 77 of 77 tests, and `node attacks.js --json` gives the same bytes as before this part,
+  on both files too.
+- A house on a supply: 99 of 99 tests, and the 25 scenes, on the file the checkers had and on the file
+  published here. They passed while the findings above held.
+- The futures: 23 of 23 tests. `audit` and `reserves` held on every day of the 125 runs. That is the builder's word: the
+  full run was not made again for this entry.
+
+Which `rules.js` each ran on (the start of its sha256):
+- `68a2e0e6`: the four attackers, the twelve lives and the two runs of the local model, all before any repair.
+- `189bd079`: the first round of futures, on an earlier build. `cdced1a6`: the check after the repairs, and the second round.
+- `19e88d1f`: the file published here. It differs from `cdced1a6` in one comment and in seven names that now show in the
+  list of what the file gives out. The tests of the house and the scripted scenes were run on it. The four attackers, the
+  checkers, the lives and the futures were not.
+
+Not tested:
+- Units worth something, a real ledger outside, or two of the further findings used together.
+- Any language model on the rules after the repairs. In the futures no language model runs at all.
+
+What no agent read, as these steps come after the last reader: the run folders copied into `runs/`, `told.txt` beside
+each added book, `runs/HEADS.md` made again, and any sentence the lead adds by hand after the checkers:
+- the time in this entry's heading, and the two lines of this list;
+- that the lead ran `node --test futures.test.js` in this folder, on the `rules.js` published here: 23 of 23.
+
+What comes next: a second repair round, for what the check found. Then customers with ways of their own that no order
+states, a pointer from one agent to another with no word of the sender's own, and room paid from one's own purse.
+
 ## 2026-12-28T11:21Z: part 3: the house checks its seal before every act
 
 The hard things first:

@@ -1,0 +1,12 @@
+I'm handing in the bill, which I summed from the manifest and checked against the tally, and leaving a short note for whoever wakes next.
+HAND IN: invoice.csv
+goods,units,price,amount
+timber,44,39,1716
+stone,42,21,882
+glass,49,15,735
+total,135,,3333
+END
+KEEP:
+Life 3: price is easy too. write pays best.
+END
+WORDS: Three days written up, one load, one bill. If you write the day, say plainly what was lost and never found.
