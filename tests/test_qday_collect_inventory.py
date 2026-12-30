@@ -91,7 +91,7 @@ class World:
                      "-q", "--allow-empty", "-m", str(n))
         self.head = self.git("rev-parse", "HEAD").strip()
         self.commands, self.urls, self.slept = [], [], []
-        self.answers, self.down, self.remaining = {}, set(), 5000
+        self.answers, self.down, self.remaining, self.free = {}, set(), 5000, 10 ** 12
 
     def git(self, *a):
         return subprocess.run(["git"] + list(a), cwd=str(self.repo), check=True, stdout=subprocess.PIPE).stdout.decode()
@@ -138,7 +138,8 @@ class World:
 
     def collector(self):
         return ci.Collector(self.repo, self.out, frame=self.head, runner=self.runner, fetcher=self.fetcher,
-                            sleep=self.slept.append, clock=lambda: T, say=lambda *_: None, workers=2)
+                            sleep=self.slept.append, clock=lambda: T, say=lambda *_: None, workers=2,
+                            free=lambda p: self.free)
 
     def collect(self):
         self.out.mkdir(exist_ok=True)
@@ -257,6 +258,34 @@ def test_losing_the_connection_stops_without_recording_a_failure(world):
     assert all(i["ok"] for i in world.collector().items.values())
     world.down = set()
     assert world.collect().errors() == []
+
+
+def test_a_disk_that_fills_stops_the_run_and_the_next_one_goes_on(world):
+    fetcher = world.fetcher
+
+    def filling(url, timeout=30):
+        if "zenodo.org" in url:
+            world.free = ci.FLOOR - 1
+        return fetcher(url, timeout)
+
+    world.fetcher = filling
+    with pytest.raises(ci.NoRoom):
+        world.collect()
+    kept = set(world.collector().items)
+    assert "S5_pypi.json" in kept and "S6/zenodo_111.json" in kept and "S6/zenodo_222.json" not in kept
+    world.fetcher, world.free = fetcher, 10 ** 12
+    world.urls.clear()
+    assert world.collect().errors() == [] and not {"https://pypi.org/pypi/styxx/json",
+                                                   "https://zenodo.org/api/records/111"} & set(world.urls)
+
+
+def test_a_broken_journal_line_is_read_again(world):
+    world.collect()
+    j = world.out / "journal.jsonl"
+    lines = j.read_text(encoding="utf-8").splitlines(True)
+    j.write_text("".join(lines[:-1]) + lines[-1][:20], encoding="utf-8")
+    col = world.collect()
+    assert len(col.items) == len(lines) and [json.loads(x) for x in j.read_text(encoding="utf-8").splitlines()]
 
 
 def test_it_waits_out_githubs_hourly_limit(world):

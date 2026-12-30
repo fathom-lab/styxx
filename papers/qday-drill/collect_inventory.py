@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import datetime as dt
+import errno
 import hashlib
 import json
 import re
@@ -49,6 +50,8 @@ DOI = re.compile(r"\b10\.\d{4,9}/[^\s\"'<>`\\{}|^\[\]]+")
 
 TIMEOUT = 30
 TRIES = 3
+NEEDED = 500 * 2 ** 20  # to start; by the sizes of what it reads, the whole inventory should stay under 100 MB
+FLOOR = 300 * 2 ** 20  # to go on
 SOURCES = ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8")
 HOSTS = {  # one address per outside host, none of them about styxx, for ``check`` alone
     "PyPI": "https://pypi.org/pypi/sampleproject/json",
@@ -136,19 +139,31 @@ def trim_doi(s):
 class Offline(Exception):
     """This machine lost its own connection, so an unanswered read says nothing about its source."""
 
+    said = "this machine is offline"
+
+
+class NoRoom(Exception):
+    """The disk is nearly full. Other work on this machine may be filling it, so stop before it is."""
+
+    said = "under %d MB of disk is free" % (FLOOR // 2 ** 20)
+
 
 class Collector:
     def __init__(self, repo, out, frame=FRAME, runner=run, fetcher=fetch, sleep=time.sleep, clock=now, say=print,
-                 workers=4):
+                 workers=4, free=lambda p: shutil.disk_usage(p).free):
         self.repo, self.out, self.frame = Path(repo), Path(out), frame
         self.runner, self.fetcher, self.sleep, self.clock, self.say = runner, fetcher, sleep, clock, say
-        self.workers = workers
+        self.workers, self.free = workers, free
         self.journal = self.out / "journal.jsonl"
         self.items = {}
         if self.journal.exists():
             for line in self.journal.read_text(encoding="utf-8").splitlines():
-                item = json.loads(line)
+                try:
+                    item = json.loads(line)
+                except ValueError:  # the line a cut-off or a full disk broke: its file is read again
+                    continue
                 self.items[item["name"]] = item
+            self.journal.write_bytes("".join(self.line(i) for i in self.items.values()).encode("utf-8"))
 
     # ---- reading ----
 
@@ -183,6 +198,14 @@ class Collector:
 
     # ---- saving ----
 
+    @staticmethod
+    def line(item):
+        return json.dumps(item, sort_keys=True, ensure_ascii=False) + "\n"
+
+    def room(self):
+        if self.free(str(self.out)) < FLOOR:
+            raise NoRoom()
+
     def path(self, name):
         return self.out / name
 
@@ -195,12 +218,13 @@ class Collector:
                 "bytes": len(data), "read_at": stamp(self.clock())}
         item.update(facts)
         with open(self.journal, "a", encoding="utf-8", newline="\n") as f:
-            f.write(json.dumps(item, sort_keys=True, ensure_ascii=False) + "\n")
+            f.write(self.line(item))
         self.items[name] = item
         return item
 
     def save_command(self, source, name, args):
         if name not in self.items:
+            self.room()
             facts, out = self.command(args)
             self.save(source, name, " ".join(args), out, facts["exit"] == 0, **facts)
         return self.path(name).read_bytes()
@@ -208,6 +232,7 @@ class Collector:
     def save_address(self, source, name, url, absent_ok=False):
         """``absent_ok``: a 404 says the server holds no such thing, which the plan allows for."""
         if name not in self.items:
+            self.room()
             facts, body, link = self.address(url)
             ok = facts["status"] == 200 or (absent_ok and facts["status"] == 404)
             self.save(source, name, url, body, ok, link=link, **facts)
@@ -255,6 +280,7 @@ class Collector:
 
         with concurrent.futures.ThreadPoolExecutor(self.workers) as pool:
             for at in range(0, len(todo), batch):
+                self.room()
                 if github:
                     self.wait_for_github(batch * TRIES)
                 got = list(pool.map(one, todo[at:at + batch]))
@@ -428,7 +454,7 @@ def ready(repo, runner=run, fetcher=fetch, need_hosts=True):
     code, data, _ = runner(["gh", "api", "rate_limit"], cwd=repo)
     add(code == 0, "GitHub answers", "GitHub does not answer: gh is absent or not signed in")
     free = shutil.disk_usage(repo).free
-    add(free > 500 * 2 ** 20, "there is disk room", "under 500 MB of disk is free")
+    add(free > NEEDED, "there is disk room (%.1f GB free)" % (free / 2 ** 30), "under 500 MB of disk is free")
     if need_hosts:
         for who, url in HOSTS.items():
             status, _, _, err = fetcher(url)
@@ -501,8 +527,13 @@ def main(argv=None):
     col = Collector(repo, out)
     try:
         col.collect(start["d"])
-    except Offline:
-        print("Stopped: this machine is offline. What was read is kept, and the same command goes on from here.")
+    except (Offline, NoRoom) as e:
+        print("Stopped: %s. What was read is kept, and the same command goes on from here." % e.said)
+        return 3
+    except OSError as e:
+        if e.errno != errno.ENOSPC:
+            raise
+        print("Stopped: the disk is full. What was read is kept, and the same command goes on from here.")
         return 3
     done = finish(col, start)
     print("Collected: %d files, %d reads that failed (listed in MANIFEST.json)." % (len(done["files"]),
