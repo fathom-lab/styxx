@@ -10,6 +10,7 @@ and a test fails when that file isn't what the sources give.
 | --- | --- |
 | the first thing a stranger sees, and the story after it | `first.js` |
 | going up to a wall and reading it | `read.js` |
+| lighting up one word everywhere it was written | `light.js` |
 | the walls, the roofs, the buildings and the drawings, as shapes | `scene.js` |
 | light, water, sky and how letters are drawn | `glass.js` |
 | one voice at a time, near and far, travelling | `voice.js`, `near.js`, `ride.js` |
@@ -29,3 +30,7 @@ What holds everywhere:
 
 `crossing/city/quarters/` belongs to the session that started it. Nothing outside that folder needs it, and it needs nothing
 from the page.
+
+## The one line (December 30)
+
+`worlds/` holds a second way of drawing the same city, as one line of writing. `FOR_QUARTERS.md` says where its parts are. After a change to `worlds/line.js`, `worlds/line.html` or `worlds/type.json`, build it again: `node worlds/build.js - line.html line`.

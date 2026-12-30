@@ -6,7 +6,8 @@ let U = 0.13; const fit = S => { U = 1.95 / (R.reach(S) + 3); };
 const BOX = { min: [-2.05, -0.24, -2.05], size: [4.1, 1.9, 4.1] };
 const PAL = [[0.16, 0.9, 0.5], [1, 0.46, 0.06], [0.24, 0.5, 1], [1, 0.3, 0.42], [1, 0.8, 0.36], [0.7, 0.5, 1], [0.2, 0.85, 0.85], [1, 0.2, 0.05]], HOMES = [[1, 0.55, 0.12], [0.16, 0.8, 0.95], [0.95, 0.28, 0.62], [0.55, 0.95, 0.3], [0.62, 0.45, 1], [1, 0.82, 0.3], [0.3, 0.95, 0.7], [1, 0.36, 0.2], [0.8, 0.88, 1]], hue0 = n => (n ? PAL[(n - 1) % PAL.length] : HUE[2]);
 const spot = (p, u) => [p.x * U, (u || 0) * U, -p.z * U], put = (p, q) => [(p.x + q[0]) * U, q[1] * U, -(p.z + q[2]) * U];
-const top = p => (p.first ? 11.08 : p.parts.reduce((a, q) => Math.max(a, ...R.drawn(q).map(l => Math.max(...l.map(v => v[1])))), 0.5));
+/* asked for many times in every picture, so it is worked out once and kept for as long as the same lines stand there */
+const tops = new WeakMap(), top = p => { if (p.first) return 11.08; const k = tops.get(p), l = p.parts; if (k && k.l.length === l.length && l.every((q, i) => q === k.l[i])) return k.t; const t = l.reduce((a, q) => Math.max(a, ...R.drawn(q).map(m => Math.max(...m.map(v => v[1])))), 0.5); tops.set(p, { l: l.slice(), t }); return t; };
 let kept = null, keptU = 0;
 function first(DATA) { if (kept && keptU === U) return kept; keptU = U; const T = tower(DATA), k = 1.44 * U / 0.13 / (T.F1 + 0.2 - BASE); return (kept = T.out.filter((q, i) => i % 3 === 0 && q.dies === FOREVER).map(q => ({ ...q, x: q.x * k, y: (q.y - BASE) * k + 0.01, z: q.z * k, born: -9, w: q.w * 0.8 }))); }
 /* where a resident floats: over its own roof, or by the first tower until it has one */
