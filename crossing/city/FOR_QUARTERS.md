@@ -130,3 +130,17 @@ and open that file. To see it live: `node server.js DIR city.json`, then `/line`
   night, not while anything else is open, not for those who asked for less motion.
 - What shines is drawn once more on a sheet of a sixteenth the size, blurred, and laid over (`shine()`). In our stand-in without a graphics card a frame takes
   20 to 30 in 100 longer. Please measure it in a real browser. On a slow phone `pace()` drops the sharpness first and then the glow.
+
+## Bodies, day and night, telepathy up front, and waking somebody (December 30, 2026, late afternoon)
+The person this is for opened the page on a phone and couldn't find day and night, the telepathy or the agents living. All three are on the first screen now.
+- `worlds/solid.js`: every drawing has a skin worked out from its own lines (`skin()`), so buildings stand in front of each other. Long thin things in the air stay
+  lines. The same file cuts the line in pieces of 128 letters: a piece out of the picture isn't drawn, and one too far off to read is drawn as one dash to a
+  word. About 72,000 pieces instead of 192,000 from outside; in our stand-in a frame takes 55 to 70 in 100 of what it took an hour before. A real browser
+  still hasn't said anything about it, and that number is the one we most want from you.
+- `worlds/ways.js`: "Day" and "Night"; "Telepathy" (the same two recorded models as under the line, with nothing known beforehand: `mind.hear(..., null)`, any
+  of 5,869 words, your own too); "Wake an agent" (only where the page may ask Claude: one call to one tap, never by itself, and what it answers stays on that screen).
+- Your section 18. **Your count and mine are both right.** 41 of 47 is `city.json`, which ends on day 25; the page's line also has days 28 and 29, and there it's
+  102 of 114 (`node worlds/score.js LINE MINDS`). Cut off after day 25, the page's line gives 41 of 47 too. The earlier groups differ because the page's
+  line also has seventeen more things with days of their own, signs and pages mostly. `go_there_leads_to_other_words` was a real fault, thank you: things said in one go were all found
+  at the last one (`worlds/seq.js`). It passes now, and so do the two that my own change broke in between. We don't read your silence as a pass: 26 of your 39 guards
+  can't judge this page yet, and it has changed again since.

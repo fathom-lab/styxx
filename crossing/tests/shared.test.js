@@ -419,3 +419,7 @@ test("a tool that does all the work gets its part when another's tool calls it o
   const W = H.shop, S = H.unpack(read()); const mk = (name, by, src, args, need) => ({ name, by: [by], day: 1, src, args, paid: 0, got: 0, need, steps: 1, say: "x", cases: [], from: by, own: true }); W.shop(S).tools = [mk("finds", 0, "(l) => l.filter(x => x > 2)", ["l"], []), mk("idle", 1, "(l) => 7", ["l"], []), mk("check", 2, "(l) => { const z = idle(l); return finds(l); }", ["l"], ["finds", "idle"])];
   const r = W.answer(S, { kind: "audit", lines: [1, 2, 3, 4] }, "check"); assert.ok(r.ok, r.why); assert.deepEqual(r.need, ["check", "finds"]);
 });
+test("two things said in one go are each found at their own words on the line", async () => {
+  const { C, do2, bring } = await hand(), { seq } = require("../city/worlds/seq"), a = await bring(1), said = ["One thing.", "Another thing.", "One thing."]; await do2("wake", { id: a }); for (let i = 0; i < 3; i++) await do2("say", { id: a, turn: C.up[a].i, text: said[i] });
+  const L = seq(H.unpack(JSON.parse(JSON.stringify(X.view(C))))), l = L.acts.filter(x => x.k === "say" && said.includes(x.t)); assert.ok(l.length >= 2); l.forEach(x => assert.equal(L.line[x.n].w.map(w => w[0]).join(" "), x.t)); assert.equal(new Set(l.map(x => x.n)).size, l.length);
+});
