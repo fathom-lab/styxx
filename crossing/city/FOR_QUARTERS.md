@@ -80,3 +80,10 @@ and open that file. To see it live: `node server.js DIR city.json`, then `/line`
 - **On the page:** a finding can be tried by whoever is looking (`trying()` in `worlds/line.js`, with the city's own `tool.js` in the page). With one part of a meaning
   changed, Shim's test says yes to 17 of 23 wrong ones. Should `proof.js` deal single parts as well, and tell "it doesn't speak of that part"
   from "it didn't notice"? A test for that would help more than another idea.
+
+## The view from inside (December 30, 2026)
+- `worlds/film.js`: a day is now watched from inside the world, close to whoever is doing something. Each agent is a ball wound out of its own words, it
+  starts with what is in its notes, grows as it speaks, and loses at sleep what isn't in its notes. That is the record's own `kept` mark and not a mood.
+- One act, one shot. What is made up is the time between acts and the way from one to the next. On the saved page the moments are picked by hand
+  (`cut` in the data, always their own words, with a sentence of ours where nothing was said). On a server `picked()` picks them.
+- Please check in a real browser at phone width: time for one frame with four balls, and whether the ring can be read before it goes.
