@@ -14,7 +14,11 @@ const PIECE = 128; let FAR = null, pieces = [], drawn = 0; function cut1(A) {
 /* what of it is in this picture: a few runs of letters and a few of dashes */
 function seen1(M, e, slack, plain) {
   const row = i => [M[i], M[4 + i], M[8 + i], M[12 + i]], w = row(3), P = [0, 1].flatMap(i => [1, -1].map(s => row(i).map((v, k) => w[k] + s * v))).concat([w]).map(q => { const l = len(q.slice(0, 3)) || 1; return q.map(v => v / l); }), sc = len(row(1).slice(0, 3)) * H / 2, near = [], far = []; drawn = 0;
-  for (const p of pieces) { const r = p.r + slack; if (P.some(q => q[0] * p.c[0] + q[1] * p.c[1] + q[2] * p.c[2] + q[3] < -r)) continue; const d = Math.max(0.1, len(sub(p.c, e)) - p.r), f = plain && !p.tip && p.big * sc / d < (dot(p.c, sub(e, p.c)) < 0 ? 8 : 3.4), l = f ? far : near, a = f ? p.f0 : p.i0, n = f ? p.fn : p.n, q = l[l.length - 1]; drawn += n; if (q && q[0] + q[1] === a) q[1] += n; else l.push([a, n]); }
+  /* a real browser said that asking 300 times for a little takes longer than asking a few times for more. So a short stretch of dashes
+     between letters is drawn as letters, and a short stretch out of the picture is drawn along with what's on both sides of it */
+  const st = pieces.map(p => { const r = p.r + slack; if (P.some(q => q[0] * p.c[0] + q[1] * p.c[1] + q[2] * p.c[2] + q[3] < -r)) return 0; const d = Math.max(0.1, len(sub(p.c, e)) - p.r); return plain && !p.tip && p.big * sc / d < (dot(p.c, sub(e, p.c)) < 0 ? 8 : 3.4) ? 2 : 1; });
+  const fill = (is, most) => { for (let i = 0; i < st.length;) { let j = i; while (j < st.length && st[j] === st[i]) j++; if (st[i] === is && i > 0 && j < st.length && j - i <= most && st[i - 1] === st[j]) for (let k = i; k < j; k++) st[k] = st[j]; i = j; } }; fill(0, 6); fill(2, 5); fill(0, 6);
+  pieces.forEach((p, i) => { if (!st[i]) return; const f = st[i] === 2, l = f ? far : near, a = f ? p.f0 : p.i0, n = f ? p.fn : p.n, q = l[l.length - 1]; drawn += n; if (q && q[0] + q[1] === a) q[1] += n; else l.push([a, n]); });
   return { near, far };
 }
 const runs = l => l.forEach(([a, n]) => { for (let k = 0; k < 4; k++) gl.vertexAttribPointer(k, 4, gl.FLOAT, false, 64, a * 64 + k * 16); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); });

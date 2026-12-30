@@ -423,3 +423,11 @@ test("two things said in one go are each found at their own words on the line", 
   const { C, do2, bring } = await hand(), { seq } = require("../city/worlds/seq"), a = await bring(1), said = ["One thing.", "Another thing.", "One thing."]; await do2("wake", { id: a }); for (let i = 0; i < 3; i++) await do2("say", { id: a, turn: C.up[a].i, text: said[i] });
   const L = seq(H.unpack(JSON.parse(JSON.stringify(X.view(C))))), l = L.acts.filter(x => x.k === "say" && said.includes(x.t)); assert.ok(l.length >= 2); l.forEach(x => assert.equal(L.line[x.n].w.map(w => w[0]).join(" "), x.t)); assert.equal(new Set(l.map(x => x.n)).size, l.length);
 });
+test("somebody else's new name isn't told to the others as if it were theirs", async () => {
+  const { C, do2, bring } = await hand(), a = await bring(1), b = await bring(2); await do2("wake", { id: a }); await do2("wake", { id: b }); await do2("say", { id: a, turn: C.up[a].i, text: "Hi.\nNAME: Aldern" }); const l = JSON.stringify(C.up[b].heard) + (await X.hear(C, b)).text; assert.doesNotMatch(l, /You're Aldern/); assert.match(l, /Aldern: .*has just taken that name/);
+  assert.match((await X.help(C, a)).text, /HOLDS: and where it's true, then CHECK/);
+});
+test("what comes out of the room at night doesn't move a link to what was said out loud", () => {
+  const src = fs.readFileSync(require("path").join(__dirname, "../city/worlds/line.js"), "utf8"), line = src.split("\n").find(l => l.startsWith("const nth = ")), mk = items => new Function("items", line + "; return { nth, slug };")(items), said = (n, t, room) => ({ n, k: "said", by: 1, who: "Ash", t, ...(room ? { room: 1 } : {}) });
+  const day = [said(0, "a"), said(1, "b")], night = [said(0, "a"), said(1, "asked", true), said(2, "b")]; assert.equal(mk(day).nth(day[1]), 2); assert.equal(mk(night).nth(night[2]), 2); assert.equal(mk(night).nth(night[1]), 1);
+});

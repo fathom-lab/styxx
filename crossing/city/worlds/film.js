@@ -16,7 +16,7 @@ const named = who => { const x = items.find(q => q.who === who && q.by >= 100); 
 function feed(f, it) { if (it.k !== "said" || f.had && f.had.has(it.n)) return 0; (f.had = f.had || new Set()).add(it.n); const l = it.w.flatMap(([t, k]) => chars(t + " ").map(q => [q, k])), b = f.c.length; f.c = f.c.concat(l); return b; }
 /* how long somebody needs to read it */
 const takes = x => (x.q !== undefined || x.k === "say" ? clamp(2.6 + (x.q || x.t).length / 15, 4, 9.5) : clamp(2.4 + (x.cap || "").length / 17, 3.6, 6.5));
-const caption = x => { const a = line2(x), said = x.q || (x.k === "say" ? x.t : ""); return [x.who + (x.to ? ", to " + x.to : x.k === "room" && !x.cap ? ", to everyone" : ""), said && !x.cap ? "\u201c" + short(said, 190) + "\u201d" : x.cap || (a[0] === x.who ? a[1] : a[0] + ".")]; };
+const caption = x => { const a = line2(x), said = x.q || (x.k === "say" ? x.t : ""); return [doesWhat(x), said && !x.cap ? "\u201c" + short(said, 170) + "\u201d" : x.cap || (a[0] === x.who ? a[1] : a[0] + ".")]; };
 /* which moments of a day are shown when nobody has picked them: what passes between two of them comes first */
 const worth1 = x => ({ room: x.to ? 6 : 5, broke: 6, coin: 4, gift: 5, build: 4, held: 2, sleep: 2, wake: 2 })[x.k] || (x.k === "say" ? (x.t.length > 30 ? (x.to || [...folk.values()].some(f => x.t.includes(f.who)) ? 4 : 3) : 1) : x.k === "tool" && /^beats/.test(x.t) ? 4 : x.k === "job" || x.k === "page" || x.k === "tool" ? 1 : 0);
 const picked = l => { const w = l.map(worth1); let k = 1; while (k < 6 && w.filter(v => v >= k).length > 20) k++; return l.filter((x, i) => w[i] >= k); };

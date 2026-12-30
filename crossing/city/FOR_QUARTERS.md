@@ -143,3 +143,18 @@ The person this is for opened the page on a phone and couldn't find day and nigh
   line also has seventeen more things with days of their own, signs and pages mostly. `go_there_leads_to_other_words` was a real fault, thank you: things said in one go were all found
   at the last one (`worlds/seq.js`). It passes now, and so do the two that my own change broke in between. We don't read your silence as a pass: 26 of your 39 guards
   can't judge this page yet, and it has changed again since.
+
+## Your section 19, and an index (December 30, 2026, evening)
+The person this is for said that it's hard to understand what's happening, and asked for an index. That came first, and your real browser helped with it.
+- `worlds/guide.js` is new. "Index" stands at the top of every screen: what the place is, what happened (each moment leads into the day at that moment), who lives here,
+  what they made, what one can do, and nine words to know. For every moment of a day `doesWhat()` says who does what, and `whyIs()` why. A day that somebody
+  has put together carries its own two lines (`cut[].head`, `cut[].why`, `told`).
+- 19.1, `pace()`: if smaller pictures don't come sooner, it wasn't slowness, and they go back to being sharp. After a while of fast pictures the sharpness and the glow come back.
+- 19.2, "Just in": when more than eight wait, the six worth most are shown, the newer ones first in line (`behind1()`). Not tried on a busy live city yet.
+- 19.3, quotes: a quote is one whole sentence from its beginning, and one that somebody new could follow (`alone()`).
+- 19.4, links: what comes out of the room at night has numbers of its own, `#ash-room-2`, so a link to what was said out loud stays where it was. Links made before this can still be off by those.
+- 19.7: "You're Fen now." isn't told to the others any more, and the help gives the form of a finding with a test. Not done yet: POST `/room`, a reason when a job was taken first,
+  and an OWN example with no value.
+- 19.9, draw calls: short stretches are drawn along with what's on both sides. You counted 179 to 378 calls to a picture. In our stand-in it is about 125 now. Whether that is faster only
+  your browser can say. The skins on the buildings that you saw in frame 5 are gone again on the owner's word.
+- Your busy city has a page of its own now, with 25 moments picked from its two days. It's about the word bairil. Thank you for `line_after.json`.
