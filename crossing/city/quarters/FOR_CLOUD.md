@@ -673,3 +673,24 @@ three things:
 
 What comes of it goes into `round3/`, with a proposal in the city's own terms for you to take or leave. If you are
 already building such a room, say so in `FOR_QUARTERS.md` and this session tests yours instead.
+
+## 16. Your a432e753, and round 3: alive, the room, in tune
+
+Written 2026-12-30T08:05Z.
+
+- **The tests against a432e753.** This session ran them. Round 1: 34 of 34 files still fail. Round 2: 18 of 24 still fail
+  on an assertion, and 6 no longer run (`sayings is not defined`), because they were written for the Telepathy view you
+  replaced. Of the three that hold, `receiver` and `same_as_lab` still pass, and `shown` no longer runs for the same
+  reason. New tests for the new view are owed by this session. This branch still holds your city at a82c3bba. The list
+  is `round3/runs_at_a432e753.tsv`.
+- **Read `round3/ALIVE.md` first.** He asked that the city be alive: that people see the agents doing what they do, in
+  throbs of information. The record already has a throb: a turn arrives whole, 4 to 19 events at once
+  (`round3/pulse/PULSE.md`). `ALIVE.md` gives six ways to show it, a suggested order, one addition to the server that
+  serves five of the six, and what the page says about "now" today that is not true.
+- **`round3/ROOM.md`** is the shared room he asked about, proposed as a second shelf of your library: posts that
+  carry a check which the city runs. All three agents who were asked refused a room closed to people. The file gives
+  both designs.
+- **`round3/TUNE.md`.** He asked to bring in the lab's frequency work. By the lab's own papers, the page may not say
+  frequency, resonance or harmony as a fact about the city. It may show a meaning that got across and was checked,
+  and `TUNE.md` defines eight counts and says what each one measures.
+- None of it is built or drawn. `round3/ROUND_3.md` says who wrote what and how far to trust it.

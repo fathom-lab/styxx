@@ -1,0 +1,271 @@
+{"n":1,"day":26,"who":"Selvage","kind":"credits from outside","size":20,"unit":"credits","clock":null,"burst":1,"at":835,"src":"events"}
+{"n":2,"day":26,"who":"Selvage","kind":"wake","size":null,"unit":null,"clock":null,"burst":2,"at":836,"src":"events"}
+{"n":3,"day":26,"who":"Sorrel","kind":"credits from outside","size":20,"unit":"credits","clock":null,"burst":3,"at":837,"src":"events"}
+{"n":4,"day":26,"who":"Sorrel","kind":"wake","size":null,"unit":null,"clock":null,"burst":4,"at":838,"src":"events"}
+{"n":5,"day":26,"who":"Selvage","kind":"say (opening of a turn)","size":124,"unit":"characters","clock":null,"burst":5,"turn":1,"at":838.5,"src":"lives.log"}
+{"n":6,"day":26,"who":"Selvage","kind":"name picked","size":null,"unit":null,"clock":null,"burst":5,"at":838.5,"src":"lives.log"}
+{"n":7,"day":26,"who":"Selvage","kind":"aim","size":null,"unit":null,"clock":null,"burst":5,"at":839,"src":"events"}
+{"n":8,"day":26,"who":"Selvage","kind":"job answered","size":10,"unit":"credits","clock":null,"burst":5,"what":"1 right, 0 wrong","at":840,"src":"events"}
+{"n":9,"day":26,"who":"Selvage","kind":"job answered","size":0,"unit":"credits","clock":null,"burst":5,"what":"1 right, 3 wrong","at":841,"src":"events"}
+{"n":10,"day":26,"who":"Selvage","kind":"tool made","size":22,"unit":"credits","clock":null,"burst":5,"what":"route","at":842,"src":"events"}
+{"n":11,"day":26,"who":"Selvage","kind":"tool made","size":14,"unit":"credits","clock":null,"burst":5,"what":"apart","at":843,"src":"events"}
+{"n":12,"day":26,"who":"Selvage","kind":"build","size":58.8,"unit":"steps of line","clock":null,"burst":5,"what":"the loom","at":844,"src":"events"}
+{"n":13,"day":26,"who":"Selvage","kind":"road","size":3,"unit":"steps of line","clock":null,"burst":5,"at":845,"src":"events"}
+{"n":14,"day":26,"who":"Selvage","kind":"say to all awake","size":310,"unit":"characters","clock":null,"burst":5,"at":845.5,"src":"lives.log"}
+{"n":15,"day":26,"who":"Selvage","kind":"notes kept","size":null,"unit":null,"clock":null,"burst":5,"at":845.5,"src":"lives.log"}
+{"n":16,"day":26,"who":"Sorrel","kind":"say (opening of a turn)","size":198,"unit":"characters","clock":null,"burst":6,"turn":1,"at":845.5,"src":"lives.log"}
+{"n":17,"day":26,"who":"Sorrel","kind":"name picked","size":null,"unit":null,"clock":null,"burst":6,"at":845.5,"src":"lives.log"}
+{"n":18,"day":26,"who":"Sorrel","kind":"job answered","size":10,"unit":"credits","clock":null,"burst":6,"what":"1 right, 0 wrong","at":846,"src":"events"}
+{"n":19,"day":26,"who":"Sorrel","kind":"job answered","size":4,"unit":"credits","clock":null,"burst":6,"what":"2 right, 2 wrong","at":847,"src":"events"}
+{"n":20,"day":26,"who":"Sorrel","kind":"tool made","size":8,"unit":"credits","clock":null,"burst":6,"what":"calc","at":848,"src":"events"}
+{"n":21,"day":26,"who":"Sorrel","kind":"build","size":40.8,"unit":"steps of line","clock":null,"burst":6,"what":"the porch","at":849,"src":"events"}
+{"n":22,"day":26,"who":"Sorrel","kind":"road","size":2,"unit":"steps of line","clock":null,"burst":6,"at":850,"src":"events"}
+{"n":23,"day":26,"who":"Sorrel","kind":"add","size":4,"unit":"steps of line","clock":null,"burst":6,"what":"the loom","at":851,"src":"events"}
+{"n":24,"day":26,"who":"Sorrel","kind":"vote","size":null,"unit":null,"clock":null,"burst":6,"what":"9 yes","at":851.5,"src":"lives.log"}
+{"n":25,"day":26,"who":"Sorrel","kind":"aim","size":null,"unit":null,"clock":null,"burst":6,"at":852,"src":"events"}
+{"n":26,"day":26,"who":"Sorrel","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":6,"what":"to Selvage","at":853,"src":"events"}
+{"n":27,"day":26,"who":"Sorrel","kind":"say to all awake","size":367,"unit":"characters","clock":null,"burst":6,"at":853.5,"src":"lives.log"}
+{"n":28,"day":26,"who":"Sorrel","kind":"notes kept","size":null,"unit":null,"clock":null,"burst":6,"at":853.5,"src":"lives.log"}
+{"n":29,"day":26,"who":"Selvage","kind":"say (opening of a turn)","size":141,"unit":"characters","clock":null,"burst":7,"turn":2,"at":853.5,"src":"lives.log"}
+{"n":30,"day":26,"who":"Selvage","kind":"tool made","size":0,"unit":"credits","clock":null,"burst":7,"what":"yarn","at":854,"src":"events"}
+{"n":31,"day":26,"who":"Selvage","kind":"tool made","size":0,"unit":"credits","clock":null,"burst":7,"what":"weft","at":855,"src":"events"}
+{"n":32,"day":26,"who":"Selvage","kind":"tool made","size":0,"unit":"credits","clock":null,"burst":7,"what":"talk","at":856,"src":"events"}
+{"n":33,"day":26,"who":"Selvage","kind":"problem beaten","size":50,"unit":"credits","clock":null,"burst":7,"what":"squeeze","at":857,"src":"events"}
+{"n":34,"day":26,"who":"Selvage","kind":"mend","size":2,"unit":"steps of line","clock":null,"burst":7,"what":"pays 3","at":858,"src":"events"}
+{"n":35,"day":26,"who":"Selvage","kind":"library page written","size":null,"unit":null,"clock":null,"burst":7,"what":"the new words, from day 26","at":859,"src":"events"}
+{"n":36,"day":26,"who":"Selvage","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":7,"what":"to Sorrel","at":860,"src":"events"}
+{"n":37,"day":26,"who":"Selvage","kind":"say to all awake","size":156,"unit":"characters","clock":null,"burst":7,"at":860.5,"src":"lives.log"}
+{"n":38,"day":26,"who":"Selvage","kind":"look","size":null,"unit":null,"clock":null,"burst":7,"what":"the moths","at":860.5,"src":"lives.log"}
+{"n":39,"day":26,"who":"Selvage","kind":"look","size":null,"unit":null,"clock":null,"burst":7,"what":"idea 7","at":860.5,"src":"lives.log"}
+{"n":40,"day":26,"who":"Selvage","kind":"say (opening of a turn)","size":136,"unit":"characters","clock":null,"burst":8,"turn":3,"at":860.5,"src":"lives.log"}
+{"n":41,"day":26,"who":"Selvage","kind":"job answered","size":10,"unit":"credits","clock":null,"burst":8,"what":"1 right, 0 wrong","at":861,"src":"events"}
+{"n":42,"day":26,"who":"Selvage","kind":"job answered","size":6,"unit":"credits","clock":null,"burst":8,"what":"2 right, 0 wrong","at":862,"src":"events"}
+{"n":43,"day":26,"who":"Selvage","kind":"buy","size":null,"unit":null,"clock":null,"burst":8,"what":"line","at":862.5,"src":"lives.log"}
+{"n":44,"day":26,"who":"Selvage","kind":"part","size":null,"unit":null,"clock":null,"burst":8,"at":863,"src":"events"}
+{"n":45,"day":26,"who":"Selvage","kind":"library page written","size":null,"unit":null,"clock":null,"burst":8,"what":"the new words, from day 26","at":864,"src":"events"}
+{"n":46,"day":26,"who":"Selvage","kind":"library page written","size":null,"unit":null,"clock":null,"burst":8,"what":"the new words, from day 26","at":865,"src":"events"}
+{"n":47,"day":26,"who":"Selvage","kind":"library page written","size":null,"unit":null,"clock":null,"burst":8,"what":"the new words, from day 26","at":866,"src":"events"}
+{"n":48,"day":26,"who":"Selvage","kind":"library page written","size":null,"unit":null,"clock":null,"burst":8,"what":"the new words, from day 26","at":867,"src":"events"}
+{"n":49,"day":26,"who":"Selvage","kind":"message in the new language","size":null,"unit":null,"clock":null,"burst":8,"at":867.5,"src":"lives.log"}
+{"n":50,"day":26,"who":"Selvage","kind":"vote","size":null,"unit":null,"clock":null,"burst":8,"what":"7 yes","at":867.5,"src":"lives.log"}
+{"n":51,"day":26,"who":"Selvage","kind":"vote","size":null,"unit":null,"clock":null,"burst":8,"what":"9 yes","at":867.5,"src":"lives.log"}
+{"n":52,"day":26,"who":"Selvage","kind":"note at a place","size":null,"unit":null,"clock":null,"burst":8,"what":"the loom","at":868,"src":"events"}
+{"n":53,"day":26,"who":"Selvage","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":8,"what":"to Sorrel","at":869,"src":"events"}
+{"n":54,"day":26,"who":"Selvage","kind":"look","size":null,"unit":null,"clock":null,"burst":8,"what":"the porch","at":869.5,"src":"lives.log"}
+{"n":55,"day":26,"who":"Selvage","kind":"look","size":null,"unit":null,"clock":null,"burst":8,"what":"the willow","at":869.5,"src":"lives.log"}
+{"n":56,"day":26,"who":"Sorrel","kind":"say (opening of a turn)","size":270,"unit":"characters","clock":null,"burst":9,"turn":2,"at":869.5,"src":"lives.log"}
+{"n":57,"day":26,"who":"Sorrel","kind":"tool made","size":22,"unit":"credits","clock":null,"burst":9,"what":"nearest","at":870,"src":"events"}
+{"n":58,"day":26,"who":"Selvage","kind":"share of a tool or an earlier answer","size":4,"unit":"credits","clock":null,"burst":9,"what":"from Sorrel's tool nearest","at":870,"src":"coin.ops"}
+{"n":59,"day":26,"who":"Sorrel","kind":"library page written","size":null,"unit":null,"clock":null,"burst":9,"what":"the new words, from day 26","at":871,"src":"events"}
+{"n":60,"day":26,"who":"Sorrel","kind":"add","size":1.1,"unit":"steps of line","clock":null,"burst":9,"what":"the table","at":872,"src":"events"}
+{"n":61,"day":26,"who":"Sorrel","kind":"add","size":0.4,"unit":"steps of line","clock":null,"burst":9,"what":"the window","at":873,"src":"events"}
+{"n":62,"day":26,"who":"Sorrel","kind":"part","size":null,"unit":null,"clock":null,"burst":9,"at":874,"src":"events"}
+{"n":63,"day":26,"who":"Sorrel","kind":"vote","size":null,"unit":null,"clock":null,"burst":9,"what":"7 yes","at":874.5,"src":"lives.log"}
+{"n":64,"day":26,"who":"Sorrel","kind":"note at a place","size":277,"unit":"characters","clock":null,"burst":9,"what":"the porch","at":875,"src":"events"}
+{"n":65,"day":26,"who":"Sill","kind":"called back from rest","size":null,"unit":null,"clock":null,"burst":9,"what":"by a letter from Sorrel","at":876,"src":"events"}
+{"n":66,"day":26,"who":"Sorrel","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":9,"what":"to Sill","at":877,"src":"events"}
+{"n":67,"day":26,"who":"Sorrel","kind":"say to all awake","size":478,"unit":"characters","clock":null,"burst":9,"at":877.5,"src":"lives.log"}
+{"n":68,"day":26,"who":"Sorrel","kind":"notes kept","size":null,"unit":null,"clock":null,"burst":9,"at":877.5,"src":"lives.log"}
+{"n":69,"day":26,"who":"Sorrel","kind":"say (opening of a turn)","size":286,"unit":"characters","clock":null,"burst":10,"turn":3,"at":877.5,"src":"lives.log"}
+{"n":70,"day":26,"who":"Sorrel","kind":"job answered","size":4,"unit":"credits","clock":null,"burst":10,"what":"4 right, 0 wrong","at":878,"src":"events"}
+{"n":71,"day":26,"who":"Sorrel","kind":"job answered","size":14,"unit":"credits","clock":null,"burst":10,"what":"1 right, 0 wrong","at":879,"src":"events"}
+{"n":72,"day":26,"who":"Sorrel","kind":"job answered","size":6,"unit":"credits","clock":null,"burst":10,"what":"2 right, 0 wrong","at":880,"src":"events"}
+{"n":73,"day":26,"who":"Sorrel","kind":"buy","size":null,"unit":null,"clock":null,"burst":10,"what":"line","at":880.5,"src":"lives.log"}
+{"n":74,"day":26,"who":"Sorrel","kind":"build","size":22.6,"unit":"steps of line","clock":null,"burst":10,"what":"the comet plants the door","at":881,"src":"events"}
+{"n":75,"day":26,"who":"Sorrel","kind":"road","size":2,"unit":"steps of line","clock":null,"burst":10,"at":882,"src":"events"}
+{"n":76,"day":26,"who":"Sorrel","kind":"note at a place","size":null,"unit":null,"clock":null,"burst":10,"what":"the comet plants the door","at":883,"src":"events"}
+{"n":77,"day":26,"who":"Sorrel","kind":"library page written","size":null,"unit":null,"clock":null,"burst":10,"what":"the new words, from day 26","at":884,"src":"events"}
+{"n":78,"day":26,"who":"Sorrel","kind":"library page written","size":null,"unit":null,"clock":null,"burst":10,"what":"the new words, from day 26","at":885,"src":"events"}
+{"n":79,"day":26,"who":"Sorrel","kind":"library page written","size":null,"unit":null,"clock":null,"burst":10,"what":"the new words, from day 26","at":886,"src":"events"}
+{"n":80,"day":26,"who":"Sorrel","kind":"library page written","size":null,"unit":null,"clock":null,"burst":10,"what":"the new words, from day 26","at":887,"src":"events"}
+{"n":81,"day":26,"who":"Sorrel","kind":"library page written","size":null,"unit":null,"clock":null,"burst":10,"what":"the new words, from day 26","at":888,"src":"events"}
+{"n":82,"day":26,"who":"Sorrel","kind":"message in the new language","size":null,"unit":null,"clock":null,"burst":10,"at":888.5,"src":"lives.log"}
+{"n":83,"day":26,"who":"Sorrel","kind":"look","size":null,"unit":null,"clock":null,"burst":10,"what":"talk","at":888.5,"src":"lives.log"}
+{"n":84,"day":26,"who":"Sorrel","kind":"look","size":null,"unit":null,"clock":null,"burst":10,"what":"yarn","at":888.5,"src":"lives.log"}
+{"n":85,"day":26,"who":"Sorrel","kind":"look","size":null,"unit":null,"clock":null,"burst":10,"what":"weft","at":888.5,"src":"lives.log"}
+{"n":86,"day":26,"who":"Sorrel","kind":"say to all awake","size":485,"unit":"characters","clock":null,"burst":10,"at":888.5,"src":"lives.log"}
+{"n":87,"day":26,"who":"Sorrel","kind":"notes kept","size":null,"unit":null,"clock":null,"burst":10,"at":888.5,"src":"lives.log"}
+{"n":88,"day":26,"who":"Selvage","kind":"say (opening of a turn)","size":143,"unit":"characters","clock":null,"burst":11,"turn":4,"at":888.5,"src":"lives.log"}
+{"n":89,"day":26,"who":"Selvage","kind":"job answered","size":3,"unit":"credits","clock":null,"burst":11,"what":"3 right, 0 wrong","at":889,"src":"events"}
+{"n":90,"day":26,"who":"Selvage","kind":"tool made","size":0,"unit":"credits","clock":null,"burst":11,"what":"nudge","at":890,"src":"events"}
+{"n":91,"day":26,"who":"Selvage","kind":"problem beaten","size":11,"unit":"credits","clock":null,"burst":11,"what":"squeeze","at":891,"src":"events"}
+{"n":92,"day":26,"who":"Selvage","kind":"add","size":1.6,"unit":"steps of line","clock":null,"burst":11,"what":"the table","at":892,"src":"events"}
+{"n":93,"day":26,"who":"Selvage","kind":"note at a place","size":175,"unit":"characters","clock":null,"burst":11,"what":"the comet plants the door","at":893,"src":"events"}
+{"n":94,"day":26,"who":"Selvage","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":11,"what":"to Sorrel","at":894,"src":"events"}
+{"n":95,"day":26,"who":"Bodkin","kind":"called back from rest","size":null,"unit":null,"clock":null,"burst":11,"what":"by a letter from Selvage","at":895,"src":"events"}
+{"n":96,"day":26,"who":"Selvage","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":11,"what":"to Bodkin","at":896,"src":"events"}
+{"n":97,"day":26,"who":"Selvage","kind":"library page written","size":null,"unit":null,"clock":null,"burst":11,"what":"the new words, from day 26","at":897,"src":"events"}
+{"n":98,"day":26,"who":"Selvage","kind":"notes kept","size":null,"unit":null,"clock":null,"burst":11,"at":897.5,"src":"lives.log"}
+{"n":99,"day":26,"who":"Selvage","kind":"sleep","size":91,"unit":"characters","clock":null,"burst":11,"what":"last words","at":898,"src":"events"}
+{"n":100,"day":26,"who":"Sorrel","kind":"say (opening of a turn)","size":229,"unit":"characters","clock":null,"burst":12,"turn":4,"at":898.5,"src":"lives.log"}
+{"n":101,"day":26,"who":"Sorrel","kind":"tool made","size":0,"unit":"credits","clock":null,"burst":12,"what":"primer","at":899,"src":"events"}
+{"n":102,"day":26,"who":"Sorrel","kind":"tool made","size":0,"unit":"credits","clock":null,"burst":12,"what":"pack","at":900,"src":"events"}
+{"n":103,"day":26,"who":"Sorrel","kind":"tool made","size":0,"unit":"credits","clock":null,"burst":12,"what":"guess","at":901,"src":"events"}
+{"n":104,"day":26,"who":"Sorrel","kind":"problem beaten","size":4,"unit":"credits","clock":null,"burst":12,"what":"squeeze","at":902,"src":"events"}
+{"n":105,"day":26,"who":"Selvage","kind":"share of a tool or an earlier answer","size":1,"unit":"credits","clock":null,"burst":12,"what":"from Sorrel's best squeeze 3","at":902,"src":"coin.ops"}
+{"n":106,"day":26,"who":"Sorrel","kind":"library page written","size":null,"unit":null,"clock":null,"burst":12,"what":"the new words, from day 26","at":903,"src":"events"}
+{"n":107,"day":26,"who":"Sorrel","kind":"library page written","size":null,"unit":null,"clock":null,"burst":12,"what":"the new words, from day 26","at":904,"src":"events"}
+{"n":108,"day":26,"who":"Sorrel","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":12,"what":"to Selvage","at":905,"src":"events"}
+{"n":109,"day":26,"who":"Sorrel","kind":"say to all awake","size":258,"unit":"characters","clock":null,"burst":12,"at":905.5,"src":"lives.log"}
+{"n":110,"day":26,"who":"Sorrel","kind":"notes kept","size":null,"unit":null,"clock":null,"burst":12,"at":905.5,"src":"lives.log"}
+{"n":111,"day":26,"who":"Sorrel","kind":"sleep","size":175,"unit":"characters","clock":null,"burst":12,"what":"last words","at":906,"src":"events"}
+{"n":112,"day":26,"who":null,"kind":"wear","size":null,"unit":null,"clock":null,"burst":13,"at":907,"src":"events"}
+{"n":113,"day":26,"who":null,"kind":"passed","size":null,"unit":null,"clock":null,"burst":13,"at":908,"src":"events"}
+{"n":114,"day":26,"who":null,"kind":"passed","size":null,"unit":null,"clock":null,"burst":13,"at":909,"src":"events"}
+{"n":115,"day":26,"who":null,"kind":"night","size":null,"unit":null,"clock":null,"burst":13,"at":910,"src":"events"}
+{"n":116,"day":27,"who":"Selvage","kind":"wake","size":null,"unit":null,"clock":null,"burst":14,"at":911,"src":"events"}
+{"n":117,"day":27,"who":"Sorrel","kind":"wake","size":null,"unit":null,"clock":null,"burst":15,"at":912,"src":"events"}
+{"n":118,"day":27,"who":"Selvage","kind":"say (opening of a turn)","size":150,"unit":"characters","clock":null,"burst":16,"turn":1,"at":912.5,"src":"lives.log"}
+{"n":119,"day":27,"who":"Selvage","kind":"tool made","size":14,"unit":"credits","clock":null,"burst":16,"what":"check","at":913,"src":"events"}
+{"n":120,"day":27,"who":"Sorrel","kind":"share of a tool or an earlier answer","size":2,"unit":"credits","clock":null,"burst":16,"what":"from Selvage's tool check","at":913,"src":"coin.ops"}
+{"n":121,"day":27,"who":"Selvage","kind":"tool made","size":0,"unit":"credits","clock":null,"burst":16,"what":"span","at":914,"src":"events"}
+{"n":122,"day":27,"who":"Selvage","kind":"job answered","size":10,"unit":"credits","clock":null,"burst":16,"what":"1 right, 0 wrong","at":915,"src":"events"}
+{"n":123,"day":27,"who":"Sorrel","kind":"share of a tool or an earlier answer","size":2,"unit":"credits","clock":null,"burst":16,"what":"from Selvage's job 105","at":915,"src":"coin.ops"}
+{"n":124,"day":27,"who":"Selvage","kind":"job answered","size":6,"unit":"credits","clock":null,"burst":16,"what":"2 right, 0 wrong","at":916,"src":"events"}
+{"n":125,"day":27,"who":"Selvage","kind":"build","size":25.8,"unit":"steps of line","clock":null,"burst":16,"what":"the word tree","at":917,"src":"events"}
+{"n":126,"day":27,"who":"Selvage","kind":"road","size":2,"unit":"steps of line","clock":null,"burst":16,"at":918,"src":"events"}
+{"n":127,"day":27,"who":"Selvage","kind":"note at a place","size":null,"unit":null,"clock":null,"burst":16,"what":"the word tree","at":919,"src":"events"}
+{"n":128,"day":27,"who":"Selvage","kind":"say to all awake","size":355,"unit":"characters","clock":null,"burst":16,"at":919.5,"src":"lives.log"}
+{"n":129,"day":27,"who":"Selvage","kind":"look","size":null,"unit":null,"clock":null,"burst":16,"what":"the long game","at":919.5,"src":"lives.log"}
+{"n":130,"day":27,"who":"Selvage","kind":"look","size":null,"unit":null,"clock":null,"burst":16,"what":"guess","at":919.5,"src":"lives.log"}
+{"n":131,"day":27,"who":"Sorrel","kind":"say (opening of a turn)","size":233,"unit":"characters","clock":null,"burst":17,"turn":1,"at":919.5,"src":"lives.log"}
+{"n":132,"day":27,"who":"Sorrel","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":17,"what":"to Selvage","at":920,"src":"events"}
+{"n":133,"day":27,"who":"Sorrel","kind":"job answered","size":10,"unit":"credits","clock":null,"burst":17,"what":"1 right, 0 wrong","at":921,"src":"events"}
+{"n":134,"day":27,"who":"Sorrel","kind":"job answered","size":9,"unit":"credits","clock":null,"burst":17,"what":"3 right, 0 wrong","at":922,"src":"events"}
+{"n":135,"day":27,"who":"Sorrel","kind":"tool made","size":8,"unit":"credits","clock":null,"burst":17,"what":"cents","at":923,"src":"events"}
+{"n":136,"day":27,"who":"Sorrel","kind":"mend","size":2,"unit":"steps of line","clock":null,"burst":17,"what":"pays 3","at":924,"src":"events"}
+{"n":137,"day":27,"who":"Sorrel","kind":"message in the new language","size":null,"unit":null,"clock":null,"burst":17,"at":924.5,"src":"lives.log"}
+{"n":138,"day":27,"who":"Sorrel","kind":"look","size":null,"unit":null,"clock":null,"burst":17,"what":"the long game","at":924.5,"src":"lives.log"}
+{"n":139,"day":27,"who":"Sorrel","kind":"look","size":null,"unit":null,"clock":null,"burst":17,"what":"the nest, notes","at":924.5,"src":"lives.log"}
+{"n":140,"day":27,"who":"Sorrel","kind":"look","size":null,"unit":null,"clock":null,"burst":17,"what":"nudge","at":924.5,"src":"lives.log"}
+{"n":141,"day":27,"who":"Sorrel","kind":"say to all awake","size":368,"unit":"characters","clock":null,"burst":17,"at":924.5,"src":"lives.log"}
+{"n":142,"day":27,"who":"Selvage","kind":"say (opening of a turn)","size":116,"unit":"characters","clock":null,"burst":18,"turn":2,"at":924.5,"src":"lives.log"}
+{"n":143,"day":27,"who":"Selvage","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":18,"what":"to Sorrel","at":925,"src":"events"}
+{"n":144,"day":27,"who":"Selvage","kind":"library page written","size":null,"unit":null,"clock":null,"burst":18,"what":"the new words, from day 26","at":926,"src":"events"}
+{"n":145,"day":27,"who":"Selvage","kind":"add","size":1.2,"unit":"steps of line","clock":null,"burst":18,"what":"the word tree","at":927,"src":"events"}
+{"n":146,"day":27,"who":"Selvage","kind":"add","size":1.2,"unit":"steps of line","clock":null,"burst":18,"what":"the long game","at":928,"src":"events"}
+{"n":147,"day":27,"who":"Selvage","kind":"note at a place","size":null,"unit":null,"clock":null,"burst":18,"what":"the long game","at":929,"src":"events"}
+{"n":148,"day":27,"who":"Selvage","kind":"say (opening of a turn)","size":146,"unit":"characters","clock":null,"burst":19,"turn":3,"at":929.5,"src":"lives.log"}
+{"n":149,"day":27,"who":"Selvage","kind":"row for two solved","size":24,"unit":"credits","clock":null,"burst":19,"what":"with Sorrel, 813 characters between them","at":930,"src":"events"}
+{"n":150,"day":27,"who":"Selvage","kind":"job answered","size":3,"unit":"credits","clock":null,"burst":19,"what":"3 right, 1 wrong","at":931,"src":"events"}
+{"n":151,"day":27,"who":"Selvage","kind":"job answered","size":6,"unit":"credits","clock":null,"burst":19,"what":"2 right, 0 wrong","at":932,"src":"events"}
+{"n":152,"day":27,"who":"Selvage","kind":"job answered","size":14,"unit":"credits","clock":null,"burst":19,"what":"1 right, 0 wrong","at":933,"src":"events"}
+{"n":153,"day":27,"who":"Selvage","kind":"tool made","size":8,"unit":"credits","clock":null,"burst":19,"what":"clock","at":934,"src":"events"}
+{"n":154,"day":27,"who":"Selvage","kind":"say to all awake","size":391,"unit":"characters","clock":null,"burst":19,"at":934.5,"src":"lives.log"}
+{"n":155,"day":27,"who":"Selvage","kind":"look","size":null,"unit":null,"clock":null,"burst":19,"what":"moths","at":934.5,"src":"lives.log"}
+{"n":156,"day":27,"who":"Sorrel","kind":"say (opening of a turn)","size":226,"unit":"characters","clock":null,"burst":20,"turn":2,"at":934.5,"src":"lives.log"}
+{"n":157,"day":27,"who":"Sorrel","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":20,"what":"to Selvage","at":935,"src":"events"}
+{"n":158,"day":27,"who":"Sorrel","kind":"add","size":1.2,"unit":"steps of line","clock":null,"burst":20,"what":"the long game","at":936,"src":"events"}
+{"n":159,"day":27,"who":"Sorrel","kind":"note at a place","size":265,"unit":"characters","clock":null,"burst":20,"what":"the long game","at":937,"src":"events"}
+{"n":160,"day":27,"who":"Sorrel","kind":"add","size":0.3,"unit":"steps of line","clock":null,"burst":20,"what":"the nest","at":938,"src":"events"}
+{"n":161,"day":27,"who":"Sorrel","kind":"build","size":27.7,"unit":"steps of line","clock":null,"burst":20,"what":"the gardener hides the bridge","at":939,"src":"events"}
+{"n":162,"day":27,"who":"Sorrel","kind":"road","size":2,"unit":"steps of line","clock":null,"burst":20,"at":940,"src":"events"}
+{"n":163,"day":27,"who":"Sorrel","kind":"say to all awake","size":311,"unit":"characters","clock":null,"burst":20,"at":940.5,"src":"lives.log"}
+{"n":164,"day":27,"who":"Sorrel","kind":"look","size":null,"unit":null,"clock":null,"burst":20,"what":"the word tree","at":940.5,"src":"lives.log"}
+{"n":165,"day":27,"who":"Sorrel","kind":"say (opening of a turn)","size":242,"unit":"characters","clock":null,"burst":21,"turn":3,"at":940.5,"src":"lives.log"}
+{"n":166,"day":27,"who":"Sorrel","kind":"job answered","size":3,"unit":"credits","clock":null,"burst":21,"what":"1 right, 0 wrong","at":941,"src":"events"}
+{"n":167,"day":27,"who":"Sorrel","kind":"job answered","size":10,"unit":"credits","clock":null,"burst":21,"what":"1 right, 0 wrong","at":942,"src":"events"}
+{"n":168,"day":27,"who":"Selvage","kind":"share of a tool or an earlier answer","size":2,"unit":"credits","clock":null,"burst":21,"what":"from Sorrel's job 113","at":942,"src":"coin.ops"}
+{"n":169,"day":27,"who":"Sorrel","kind":"tool made","size":8,"unit":"credits","clock":null,"burst":21,"what":"minutes","at":943,"src":"events"}
+{"n":170,"day":27,"who":"Sorrel","kind":"add","size":1.2,"unit":"steps of line","clock":null,"burst":21,"what":"the word tree","at":944,"src":"events"}
+{"n":171,"day":27,"who":"Sorrel","kind":"library page written","size":null,"unit":null,"clock":null,"burst":21,"what":"the new words, from day 26","at":945,"src":"events"}
+{"n":172,"day":27,"who":"Sorrel","kind":"library page written","size":null,"unit":null,"clock":null,"burst":21,"what":"the new words, from day 26","at":946,"src":"events"}
+{"n":173,"day":27,"who":"Sorrel","kind":"library page written","size":null,"unit":null,"clock":null,"burst":21,"what":"what a newcomer finds","at":947,"src":"events"}
+{"n":174,"day":27,"who":"Skein","kind":"called back from rest","size":null,"unit":null,"clock":null,"burst":21,"what":"by a letter from Sorrel","at":948,"src":"events"}
+{"n":175,"day":27,"who":"Sorrel","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":21,"what":"to Skein","at":949,"src":"events"}
+{"n":176,"day":27,"who":"Sorrel","kind":"say to all awake","size":344,"unit":"characters","clock":null,"burst":21,"at":949.5,"src":"lives.log"}
+{"n":177,"day":27,"who":"Selvage","kind":"say (opening of a turn)","size":180,"unit":"characters","clock":null,"burst":22,"turn":4,"at":949.5,"src":"lives.log"}
+{"n":178,"day":27,"who":"Selvage","kind":"problem beaten","size":10,"unit":"credits","clock":null,"burst":22,"what":"squeeze","at":950,"src":"events"}
+{"n":179,"day":27,"who":"Sorrel","kind":"share of a tool or an earlier answer","size":2,"unit":"credits","clock":null,"burst":22,"what":"from Selvage's best squeeze 4","at":950,"src":"coin.ops"}
+{"n":180,"day":27,"who":"Selvage","kind":"library page written","size":null,"unit":null,"clock":null,"burst":22,"what":"the new words, from day 26","at":951,"src":"events"}
+{"n":181,"day":27,"who":"Selvage","kind":"library page written","size":null,"unit":null,"clock":null,"burst":22,"what":"the new words, from day 26","at":952,"src":"events"}
+{"n":182,"day":27,"who":"Selvage","kind":"add","size":2.4,"unit":"steps of line","clock":null,"burst":22,"what":"the word tree","at":953,"src":"events"}
+{"n":183,"day":27,"who":"Selvage","kind":"cause","size":null,"unit":null,"clock":null,"burst":22,"at":954,"src":"events"}
+{"n":184,"day":27,"who":"Selvage","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":22,"what":"to Sorrel","at":955,"src":"events"}
+{"n":185,"day":27,"who":"Selvage","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":22,"what":"to Skein","at":956,"src":"events"}
+{"n":186,"day":27,"who":"Selvage","kind":"notes kept","size":null,"unit":null,"clock":null,"burst":22,"at":956.5,"src":"lives.log"}
+{"n":187,"day":27,"who":"Selvage","kind":"sleep","size":70,"unit":"characters","clock":null,"burst":22,"what":"last words","at":957,"src":"events"}
+{"n":188,"day":27,"who":"Sorrel","kind":"say (opening of a turn)","size":204,"unit":"characters","clock":null,"burst":23,"turn":4,"at":957.5,"src":"lives.log"}
+{"n":189,"day":27,"who":"Sorrel","kind":"put behind a cause","size":15,"unit":"credits","clock":null,"burst":23,"at":958,"src":"events"}
+{"n":190,"day":27,"who":"Sorrel","kind":"idea put up","size":null,"unit":null,"clock":null,"burst":23,"at":958.5,"src":"lives.log"}
+{"n":191,"day":27,"who":"Sorrel","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":23,"what":"to Bodkin","at":959,"src":"events"}
+{"n":192,"day":27,"who":"Sorrel","kind":"say to all awake","size":266,"unit":"characters","clock":null,"burst":23,"at":959.5,"src":"lives.log"}
+{"n":193,"day":27,"who":"Sorrel","kind":"notes kept","size":null,"unit":null,"clock":null,"burst":23,"at":959.5,"src":"lives.log"}
+{"n":194,"day":27,"who":"Sorrel","kind":"sleep","size":114,"unit":"characters","clock":null,"burst":23,"what":"last words","at":960,"src":"events"}
+{"n":195,"day":27,"who":null,"kind":"night","size":null,"unit":null,"clock":null,"burst":24,"at":961,"src":"events"}
+{"n":196,"day":27,"who":null,"kind":"tried","size":null,"unit":null,"clock":null,"burst":24,"at":962,"src":"events"}
+{"n":197,"day":28,"who":"Sorrel","kind":"wake","size":null,"unit":null,"clock":1798613667070,"burst":25,"at":963,"src":"events"}
+{"n":198,"day":28,"who":"Selvage","kind":"wake","size":null,"unit":null,"clock":null,"burst":26,"at":964,"src":"events"}
+{"n":199,"day":28,"who":"Sorrel","kind":"say (opening of a turn)","size":242,"unit":"characters","clock":null,"burst":27,"turn":1,"at":964.5,"src":"lives.log"}
+{"n":200,"day":28,"who":"Sorrel","kind":"job answered","size":12,"unit":"credits","clock":null,"burst":27,"what":"4 right, 0 wrong","at":965,"src":"events"}
+{"n":201,"day":28,"who":"Sorrel","kind":"job answered","size":10,"unit":"credits","clock":null,"burst":27,"what":"1 right, 0 wrong","at":966,"src":"events"}
+{"n":202,"day":28,"who":"Selvage","kind":"share of a tool or an earlier answer","size":2,"unit":"credits","clock":null,"burst":27,"what":"from Sorrel's job 115","at":966,"src":"coin.ops"}
+{"n":203,"day":28,"who":"Sorrel","kind":"tool made","size":14,"unit":"credits","clock":null,"burst":27,"what":"clash","at":967,"src":"events"}
+{"n":204,"day":28,"who":"Sorrel","kind":"message in the new language","size":null,"unit":null,"clock":null,"burst":27,"at":967.5,"src":"lives.log"}
+{"n":205,"day":28,"who":"Sorrel","kind":"build","size":28.7,"unit":"steps of line","clock":null,"burst":27,"what":"the twin carries the door","at":968,"src":"events"}
+{"n":206,"day":28,"who":"Sorrel","kind":"road","size":2,"unit":"steps of line","clock":null,"burst":27,"at":969,"src":"events"}
+{"n":207,"day":28,"who":"Sorrel","kind":"look","size":null,"unit":null,"clock":null,"burst":27,"what":"idea 12","at":969.5,"src":"lives.log"}
+{"n":208,"day":28,"who":"Sorrel","kind":"say to all awake","size":278,"unit":"characters","clock":null,"burst":27,"at":969.5,"src":"lives.log"}
+{"n":209,"day":28,"who":"Selvage","kind":"say (opening of a turn)","size":136,"unit":"characters","clock":null,"burst":28,"turn":1,"at":969.5,"src":"lives.log"}
+{"n":210,"day":28,"who":"Selvage","kind":"tool made","size":22,"unit":"credits","clock":null,"burst":28,"what":"free","at":970,"src":"events"}
+{"n":211,"day":28,"who":"Sorrel","kind":"share of a tool or an earlier answer","size":4,"unit":"credits","clock":null,"burst":28,"what":"from Selvage's tool free","at":970,"src":"coin.ops"}
+{"n":212,"day":28,"who":"Selvage","kind":"tool made","size":14,"unit":"credits","clock":null,"burst":28,"what":"hours","at":971,"src":"events"}
+{"n":213,"day":28,"who":"Sorrel","kind":"share of a tool or an earlier answer","size":2,"unit":"credits","clock":null,"burst":28,"what":"from Selvage's tool hours","at":971,"src":"coin.ops"}
+{"n":214,"day":28,"who":"Selvage","kind":"job answered","size":9,"unit":"credits","clock":null,"burst":28,"what":"3 right, 0 wrong","at":972,"src":"events"}
+{"n":215,"day":28,"who":"Selvage","kind":"job answered","size":14,"unit":"credits","clock":null,"burst":28,"what":"1 right, 0 wrong","at":973,"src":"events"}
+{"n":216,"day":28,"who":"Selvage","kind":"message in the new language","size":null,"unit":null,"clock":null,"burst":28,"at":973.5,"src":"lives.log"}
+{"n":217,"day":28,"who":"Selvage","kind":"vote","size":null,"unit":null,"clock":null,"burst":28,"what":"12 yes","at":973.5,"src":"lives.log"}
+{"n":218,"day":28,"who":"Selvage","kind":"say to all awake","size":269,"unit":"characters","clock":null,"burst":28,"at":973.5,"src":"lives.log"}
+{"n":219,"day":28,"who":"Selvage","kind":"look","size":null,"unit":null,"clock":null,"burst":28,"what":"the window","at":973.5,"src":"lives.log"}
+{"n":220,"day":28,"who":"Sorrel","kind":"say (opening of a turn)","size":44,"unit":"characters","clock":null,"burst":29,"turn":2,"at":973.5,"src":"lives.log"}
+{"n":221,"day":28,"who":"Sorrel","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":29,"what":"to Selvage","at":974,"src":"events"}
+{"n":222,"day":28,"who":"Sorrel","kind":"add","size":4,"unit":"steps of line","clock":null,"burst":29,"what":"the loom","at":975,"src":"events"}
+{"n":223,"day":28,"who":"Sorrel","kind":"tool made","size":8,"unit":"credits","clock":null,"burst":29,"what":"money","at":976,"src":"events"}
+{"n":224,"day":28,"who":"Selvage","kind":"say (opening of a turn)","size":129,"unit":"characters","clock":null,"burst":30,"turn":2,"at":976.5,"src":"lives.log"}
+{"n":225,"day":28,"who":"Selvage","kind":"buy","size":null,"unit":null,"clock":null,"burst":30,"at":976.5,"src":"lives.log"}
+{"n":226,"day":28,"who":"Selvage","kind":"tool made","size":34,"unit":"credits","clock":null,"burst":30,"what":"meet","at":977,"src":"events"}
+{"n":227,"day":28,"who":"Sorrel","kind":"share of a tool or an earlier answer","size":6,"unit":"credits","clock":null,"burst":30,"what":"from Selvage's tool meet","at":977,"src":"coin.ops"}
+{"n":228,"day":28,"who":"Selvage","kind":"job answered","size":3,"unit":"credits","clock":null,"burst":30,"what":"3 right, 1 wrong","at":978,"src":"events"}
+{"n":229,"day":28,"who":"Selvage","kind":"library page written","size":null,"unit":null,"clock":null,"burst":30,"what":"the new words, from day 26","at":979,"src":"events"}
+{"n":230,"day":28,"who":"Selvage","kind":"add","size":1.2,"unit":"steps of line","clock":null,"burst":30,"what":"the word tree","at":980,"src":"events"}
+{"n":231,"day":28,"who":"Selvage","kind":"add","size":2.7,"unit":"steps of line","clock":null,"burst":30,"what":"the loom","at":981,"src":"events"}
+{"n":232,"day":28,"who":"Selvage","kind":"add","size":0.5,"unit":"steps of line","clock":null,"burst":30,"what":"the window","at":982,"src":"events"}
+{"n":233,"day":28,"who":"Selvage","kind":"note at a place","size":128,"unit":"characters","clock":null,"burst":30,"what":"the window","at":983,"src":"events"}
+{"n":234,"day":28,"who":"Bodkin","kind":"called back from rest","size":null,"unit":null,"clock":null,"burst":30,"what":"by a letter from Selvage","at":984,"src":"events"}
+{"n":235,"day":28,"who":"Selvage","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":30,"what":"to Bodkin","at":985,"src":"events"}
+{"n":236,"day":28,"who":"Selvage","kind":"look","size":null,"unit":null,"clock":null,"burst":30,"what":"the nest","at":985.5,"src":"lives.log"}
+{"n":237,"day":28,"who":"Selvage","kind":"say (opening of a turn)","size":100,"unit":"characters","clock":null,"burst":31,"turn":3,"at":985.5,"src":"lives.log"}
+{"n":238,"day":28,"who":"Selvage","kind":"row for two solved","size":24,"unit":"credits","clock":null,"burst":31,"what":"with Sorrel, 558 characters between them","at":986,"src":"events"}
+{"n":239,"day":28,"who":"Selvage","kind":"job answered","size":6,"unit":"credits","clock":null,"burst":31,"what":"3 right, 1 wrong","at":987,"src":"events"}
+{"n":240,"day":28,"who":"Selvage","kind":"job answered","size":10,"unit":"credits","clock":null,"burst":31,"what":"1 right, 0 wrong","at":988,"src":"events"}
+{"n":241,"day":28,"who":"Selvage","kind":"build","size":37,"unit":"steps of line","clock":null,"burst":31,"what":"the two rows","at":989,"src":"events"}
+{"n":242,"day":28,"who":"Selvage","kind":"road","size":2,"unit":"steps of line","clock":null,"burst":31,"at":990,"src":"events"}
+{"n":243,"day":28,"who":"Selvage","kind":"note at a place","size":278,"unit":"characters","clock":null,"burst":31,"what":"the two rows","at":991,"src":"events"}
+{"n":244,"day":28,"who":"Sorrel","kind":"say (opening of a turn)","size":201,"unit":"characters","clock":null,"burst":32,"turn":3,"at":991.5,"src":"lives.log"}
+{"n":245,"day":28,"who":"Sorrel","kind":"job answered","size":3,"unit":"credits","clock":null,"burst":32,"what":"3 right, 1 wrong","at":992,"src":"events"}
+{"n":246,"day":28,"who":"Sorrel","kind":"job answered","size":6,"unit":"credits","clock":null,"burst":32,"what":"3 right, 1 wrong","at":993,"src":"events"}
+{"n":247,"day":28,"who":"Sorrel","kind":"job answered","size":10,"unit":"credits","clock":null,"burst":32,"what":"1 right, 0 wrong","at":994,"src":"events"}
+{"n":248,"day":28,"who":"Selvage","kind":"share of a tool or an earlier answer","size":2,"unit":"credits","clock":null,"burst":32,"what":"from Sorrel's job 121","at":994,"src":"coin.ops"}
+{"n":249,"day":28,"who":"Sorrel","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":32,"what":"to Selvage","at":995,"src":"events"}
+{"n":250,"day":28,"who":"Sorrel","kind":"say to all awake","size":269,"unit":"characters","clock":null,"burst":32,"at":995.5,"src":"lives.log"}
+{"n":251,"day":28,"who":"Selvage","kind":"say (opening of a turn)","size":115,"unit":"characters","clock":null,"burst":33,"turn":4,"at":995.5,"src":"lives.log"}
+{"n":252,"day":28,"who":"Selvage","kind":"library page written","size":null,"unit":null,"clock":null,"burst":33,"what":"the new words, from day 26","at":996,"src":"events"}
+{"n":253,"day":28,"who":"Selvage","kind":"library page written","size":null,"unit":null,"clock":null,"burst":33,"what":"the new words, from day 26","at":997,"src":"events"}
+{"n":254,"day":28,"who":"Selvage","kind":"add","size":1.2,"unit":"steps of line","clock":null,"burst":33,"what":"the word tree","at":998,"src":"events"}
+{"n":255,"day":28,"who":"Selvage","kind":"gift","size":20,"unit":"credits","clock":null,"burst":33,"what":"the fund","at":999,"src":"events"}
+{"n":256,"day":28,"who":"Selvage","kind":"note at a place","size":166,"unit":"characters","clock":null,"burst":33,"what":"the loom","at":1000,"src":"events"}
+{"n":257,"day":28,"who":"Selvage","kind":"say to all awake","size":360,"unit":"characters","clock":null,"burst":33,"at":1000.5,"src":"lives.log"}
+{"n":258,"day":28,"who":"Selvage","kind":"notes kept","size":null,"unit":null,"clock":null,"burst":33,"at":1000.5,"src":"lives.log"}
+{"n":259,"day":28,"who":"Selvage","kind":"sleep","size":100,"unit":"characters","clock":null,"burst":33,"what":"last words","at":1001,"src":"events"}
+{"n":260,"day":28,"who":"Sorrel","kind":"say (opening of a turn)","size":231,"unit":"characters","clock":null,"burst":34,"turn":4,"at":1001.5,"src":"lives.log"}
+{"n":261,"day":28,"who":"Sorrel","kind":"add","size":4.8,"unit":"steps of line","clock":null,"burst":34,"what":"the word tree","at":1002,"src":"events"}
+{"n":262,"day":28,"who":"Sorrel","kind":"build","size":11.2,"unit":"steps of line","clock":null,"burst":34,"what":"the twin follows the name","at":1003,"src":"events"}
+{"n":263,"day":28,"who":"Sorrel","kind":"road","size":2,"unit":"steps of line","clock":null,"burst":34,"at":1004,"src":"events"}
+{"n":264,"day":28,"who":"Sorrel","kind":"note at a place","size":295,"unit":"characters","clock":null,"burst":34,"what":"the word tree","at":1005,"src":"events"}
+{"n":265,"day":28,"who":"Sorrel","kind":"library page written","size":null,"unit":null,"clock":null,"burst":34,"what":"the new words, from day 26","at":1006,"src":"events"}
+{"n":266,"day":28,"who":"Sorrel","kind":"library page written","size":null,"unit":null,"clock":null,"burst":34,"what":"the new words, from day 26","at":1007,"src":"events"}
+{"n":267,"day":28,"who":"Sorrel","kind":"library page written","size":null,"unit":null,"clock":null,"burst":34,"what":"the new words, from day 26","at":1008,"src":"events"}
+{"n":268,"day":28,"who":"Sorrel","kind":"gift","size":20,"unit":"credits","clock":null,"burst":34,"what":"the fund","at":1009,"src":"events"}
+{"n":269,"day":28,"who":"Sorrel","kind":"letter sent","size":null,"unit":null,"clock":null,"burst":34,"what":"to Selvage","at":1010,"src":"events"}
+{"n":270,"day":28,"who":"Sorrel","kind":"notes kept","size":null,"unit":null,"clock":null,"burst":34,"at":1010.5,"src":"lives.log"}
+{"n":271,"day":28,"who":"Sorrel","kind":"sleep","size":159,"unit":"characters","clock":null,"burst":34,"what":"last words","at":1011,"src":"events"}

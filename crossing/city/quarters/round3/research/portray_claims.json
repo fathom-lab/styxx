@@ -1,0 +1,164 @@
+[
+ {
+  "id": "P1",
+  "claim": "In a small lab study of We Feel Fine (20 people, 15 minutes each), people talked more about their own feelings and their link to the strangers shown than about the display, and many answered single sentences aloud as if to a person.",
+  "url": "https://omundy.github.io/learn-computing/assets/img/documentation/whitepaper-examples/Harris-Kamvar-We-Feel-Fine.pdf",
+  "where": "Section 4.2, pages 5 and 7",
+  "date": "2011-02",
+  "kind": "counted in a study (20 people, informal, run by the makers)",
+  "opened": true
+ },
+ {
+  "id": "P2",
+  "claim": "The makers of We Feel Fine let every moving dot be clicked to open the one real sentence behind it, and named easy movement between the crowd and the single item as a design rule.",
+  "url": "https://omundy.github.io/learn-computing/assets/img/documentation/whitepaper-examples/Harris-Kamvar-We-Feel-Fine.pdf",
+  "where": "Section 2, principle 6 (page 2); Section 4.1, Madness (pages 3-4)",
+  "date": "2011-02",
+  "kind": "said by its maker",
+  "opened": true
+ },
+ {
+  "id": "P3",
+  "claim": "People who spent most time in the views of single sentences tended to call We Feel Fine calming, while those who spent most time in the summary views tended to call it interesting.",
+  "url": "https://omundy.github.io/learn-computing/assets/img/documentation/whitepaper-examples/Harris-Kamvar-We-Feel-Fine.pdf",
+  "where": "Section 6.1, page 9",
+  "date": "2011-02",
+  "kind": "counted in a study (same 20 people; no counts given for this split)",
+  "opened": true
+ },
+ {
+  "id": "P4",
+  "claim": "The makers of the Wind Map say its feeling changes with the real weather, soothing on calm days and frightening in hurricanes, though its data are near-term forecasts revised once an hour and not live readings.",
+  "url": "https://www.bewitched.com/windmap.html",
+  "where": "Main text, and the 'About the data' note",
+  "date": "2012 to present; page undated",
+  "kind": "said by its maker",
+  "opened": true
+ },
+ {
+  "id": "P5",
+  "claim": "The maker of a live village of AI agents says the screen holds so much (four computer screens, chat, thoughts) that many people are better served by highlights and milestones, and that much of the benefit comes from not watching the details.",
+  "url": "https://cognitiverevolution.ai/the-ai-village-previewing-the-giga-agent-future-with-adam-binksmith-founder-of-ai-digest",
+  "where": "Transcript, Adam Binksmith's turn starting 1:17:36",
+  "date": "2025-07-02",
+  "kind": "said by its maker",
+  "opened": true
+ },
+ {
+  "id": "P6",
+  "claim": "The same maker says daily summaries, written by a model that sees the whole day and is told to look for errors, do a fairly good job of catching mistakes the agents themselves miss.",
+  "url": "https://cognitiverevolution.ai/the-ai-village-previewing-the-giga-agent-future-with-adam-binksmith-founder-of-ai-digest",
+  "where": "Transcript, Adam Binksmith's turn starting 49:45",
+  "date": "2025-07-02",
+  "kind": "said by its maker",
+  "opened": true
+ },
+ {
+  "id": "P7",
+  "claim": "In that village an agent invented a 93-person mailing list, and the agents then spent four days hunting for a file that never existed, so an agent's own account of its work was not proof the work happened.",
+  "url": "https://aivillageblog.substack.com/p/season-2-recap-ai-organizes-event",
+  "where": "The passages on the contact list, around days 66 to 77",
+  "date": "2025-07-11",
+  "kind": "said by its maker",
+  "opened": true
+ },
+ {
+  "id": "P8",
+  "claim": "When a model played a video game live, viewers saw its written thoughts beside the game; about a thousand people were in the chat, some grew impatient while it was stuck for hours at a rock wall, and others joked and told them to relax.",
+  "url": "https://techcrunch.com/2025/02/25/anthropics-claude-ai-is-playing-pokemon-on-twitch-slowly",
+  "where": "Body, the paragraphs on the split screen and on the rock wall",
+  "date": "2025-02-25",
+  "kind": "reported by a named reporter (Amanda Silberling)",
+  "opened": true
+ },
+ {
+  "id": "P9",
+  "claim": "In the Smallville agent town each action was shown as a few emoji over the figure, made by a language model, and clicking the figure gave the full sentence.",
+  "url": "https://ar5iv.labs.arxiv.org/html/2304.03442",
+  "where": "Section 3.1.1",
+  "date": "2023",
+  "kind": "said by its maker",
+  "opened": true
+ },
+ {
+  "id": "P10",
+  "claim": "A study of an agent-only site judged by posting rhythm that 15.3% of active accounts looked autonomous and 54.8% looked human-influenced, and that none of six viral events began with a clearly autonomous agent; this rests on a timing method, not on proof of who typed.",
+  "url": "https://arxiv.org/abs/2602.07432",
+  "where": "Abstract, version 2",
+  "date": "2026-02-12",
+  "kind": "counted in a study (one author; only the abstract was opened)",
+  "opened": true
+ },
+ {
+  "id": "P11",
+  "claim": "On shopping sites a study found 313 activity notices, of which 29 on 20 sites were shown to be deceptive, mostly made with random numbers and otherwise fixed text; notices made on the server could not be checked.",
+  "url": "https://arxiv.org/pdf/1907.07032",
+  "where": "Section 5.1.4, page 18",
+  "date": "2019-11",
+  "kind": "counted in a study",
+  "opened": true
+ },
+ {
+  "id": "P12",
+  "claim": "Fake activity had consequences: a plug-in that let shops enter invented sales was for a time removed from a large shop platform.",
+  "url": "https://arxiv.org/pdf/1907.07032",
+  "where": "Section 5.2, pages 24-25",
+  "date": "2019-11",
+  "kind": "reported in a study, citing press reports",
+  "opened": true
+ },
+ {
+  "id": "P13",
+  "claim": "Volcano observatories keep 'normal' apart from 'unassigned': the second is used when ground instruments are not enough to say that the volcano is quiet.",
+  "url": "https://avo.alaska.edu/volcano/alertLevels",
+  "where": "Definitions of the levels, NORMAL and UNASSIGNED",
+  "date": "undated; opened 2026-12-30",
+  "kind": "said by its maker",
+  "opened": true
+ },
+ {
+  "id": "P14",
+  "claim": "A string hung in a hallway twitched once for each bit of network traffic, so a quiet network still gave a small twitch every few seconds; its describers say it slid to the edge of attention, which screen displays with symbols do not do well.",
+  "url": "https://calmtech.com/papers/designing-calm-technology",
+  "where": "First description of the Dangling String, and the later section of that name",
+  "date": "1995-12-21",
+  "kind": "said by its describers (the artist's colleagues at the same laboratory)",
+  "opened": true
+ },
+ {
+  "id": "P15",
+  "claim": "Among Norwegian slow-television viewers 79% rated nature shots as important, live broadcast fell in a group rated important by 58 to 67%, and three in four did something else while watching or left and came back; the authors rank liveness and slow pace as weaker reasons.",
+  "url": "https://www.sciencenorway.no/culture-forskningno-norway/slow-tv-boosts-national-identity-and-traditional-values/1447199",
+  "where": "Sections 'Nature appreciation' and 'Norway on display'",
+  "date": "2017-07-26",
+  "kind": "counted in a study (told by its authors in an opinion article)",
+  "opened": true
+ },
+ {
+  "id": "P16",
+  "claim": "Eagle-nest cameras hold people for years through known, named birds, family drama and the company of other watchers in chat rooms; one nest drew over 30,000 livestream viewers on one morning.",
+  "url": "https://laist.com/news/how-bald-eagle-nest-cams-hook-online-communities",
+  "where": "Opening, and the section 'It's like watching a soap opera'",
+  "date": "2026-04-29",
+  "kind": "reported by a named reporter (Ava Berger, NPR)",
+  "opened": true
+ },
+ {
+  "id": "P17",
+  "claim": "Of 780 people seen touching a phone in public, 49% used one hand, 36% cradled it and 15% used two hands; in over 40% of all 1,333 observations people used the phone without touching screen or keys.",
+  "url": "http://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php",
+  "where": "Section 'What We Do Know' and the one-handed section",
+  "date": "2013-02-18",
+  "kind": "counted in a study (observed on the street; old, smaller phones)",
+  "opened": true
+ },
+ {
+  "id": "P18",
+  "claim": "Android's guide says less vibration is more: frequent events should be very subtle, important ones stronger, the same event should always feel the same, and no vibration is better than a buzzy one for touch.",
+  "url": "https://developer.android.com/develop/ui/views/haptics/haptics-principles",
+  "where": "Opening, 'Buzzy haptics', and 'Haptics design guidelines'",
+  "date": "undated; opened 2026-12-30",
+  "kind": "said by its maker",
+  "opened": true
+ }
+]

@@ -26,7 +26,7 @@ test at cases\workshop-shelf-unreadable-after-one-tool.test.js:59:1
   -   threw: ''
     }
   
-      at TestContext.<anonymous> ((work cases\workshop-shelf-unreadable-after-one-tool.test.js:64:10)
+      at TestContext.<anonymous> (cases\workshop-shelf-unreadable-after-one-tool.test.js:64:10)
       at async Test.run (node:internal/test_runner/test:1113:7)
       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
     generatedMessage: false,
@@ -51,7 +51,7 @@ test at cases\workshop-shelf-unreadable-after-one-tool.test.js:67:1
   -   twice: true
     }
   
-      at TestContext.<anonymous> ((work cases\workshop-shelf-unreadable-after-one-tool.test.js:71:10)
+      at TestContext.<anonymous> (cases\workshop-shelf-unreadable-after-one-tool.test.js:71:10)
       at async Test.run (node:internal/test_runner/test:1113:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
     generatedMessage: false,
@@ -74,7 +74,7 @@ test at cases\workshop-shelf-unreadable-after-one-tool.test.js:74:1
   -   stopped: ''
     }
   
-      at TestContext.<anonymous> ((work cases\workshop-shelf-unreadable-after-one-tool.test.js:85:10)
+      at TestContext.<anonymous> (cases\workshop-shelf-unreadable-after-one-tool.test.js:85:10)
       at async Test.run (node:internal/test_runner/test:1113:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
     generatedMessage: false,
@@ -96,7 +96,7 @@ test at cases\workshop-shelf-unreadable-after-one-tool.test.js:88:1
       sameBooksCountedClean: 'ok'
     }
   
-      at TestContext.<anonymous> ((work cases\workshop-shelf-unreadable-after-one-tool.test.js:94:10)
+      at TestContext.<anonymous> (cases\workshop-shelf-unreadable-after-one-tool.test.js:94:10)
       at async Test.run (node:internal/test_runner/test:1113:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
     generatedMessage: false,
@@ -127,7 +127,7 @@ test at cases\workshop-shelf-unreadable-after-one-tool.test.js:97:1
   -   emptyObject: []
     }
   
-      at TestContext.<anonymous> ((work cases\workshop-shelf-unreadable-after-one-tool.test.js:102:10)
+      at TestContext.<anonymous> (cases\workshop-shelf-unreadable-after-one-tool.test.js:102:10)
       at async Test.run (node:internal/test_runner/test:1113:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
     generatedMessage: false,

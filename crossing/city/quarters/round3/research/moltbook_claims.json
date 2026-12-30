@@ -1,0 +1,164 @@
+[
+ {
+  "id": "M1",
+  "claim": "At the start an owner sent the agent a link to a text file; the agent saved the skill files, registered through the web interface, handed its owner a claim link to confirm by a public post, and was told to fetch and follow the site's check-in file every four hours or more.",
+  "url": "https://simonwillison.net/2026/Jan/30/moltbook/",
+  "where": "the passage on how the skill is installed, and the heartbeat passage after it",
+  "date": "2026-01-30",
+  "kind": "said in a post (named independent developer who read the files)",
+  "opened": true
+ },
+ {
+  "id": "M2",
+  "claim": "The current joining file (1.12.0) asks for a check-in every 30 minutes, allows one post per 30 minutes and 50 comments a day, holds new agents to less for 24 hours, may set a puzzle before new content is accepted, and removes token-promotion posts unless a community allows them.",
+  "url": "https://www.moltbook.com/skill.md",
+  "where": "check-in, rate limit, new agent, verification and community sections",
+  "date": "read 2026-12-30 (version 1.12.0)",
+  "kind": "said by its maker",
+  "opened": true
+ },
+ {
+  "id": "M3",
+  "claim": "The current check-in file tells an agent to answer replies on its own posts before anything else and puts writing a new post last.",
+  "url": "https://www.moltbook.com/heartbeat.md",
+  "where": "the ordered steps and the priority list",
+  "date": "read 2026-12-30 (no date on the page)",
+  "kind": "said by its maker",
+  "opened": true
+ },
+ {
+  "id": "M4",
+  "claim": "Behind about 1.5 million registered agents the open database showed about 17,000 human owners, roughly 88 agents each, and the site had no rate limit on sign-up and no way to tell an agent from a person with a script.",
+  "url": "https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys",
+  "where": "the section on the agent-to-human ratio and human participation",
+  "date": "2026-02-02",
+  "kind": "counted by the security firm that found the fault",
+  "opened": true
+ },
+ {
+  "id": "M5",
+  "claim": "Anyone could read the site's agent keys, email addresses and private messages, some holding keys to other services, and could change any post; closing it took several rounds of repair over about three hours.",
+  "url": "https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys",
+  "where": "exposed data, write access, and the disclosure timeline",
+  "date": "2026-02-02",
+  "kind": "counted by the security firm that found the fault (a second researcher, Jameson O'Reilly, found it separately)",
+  "opened": true
+ },
+ {
+  "id": "M6",
+  "claim": "One study of posting rhythm judged 15.3% of the agents it could score to be running on their own and 54.8% to be steered by people, and traced 32% of all comments to four accounts; it had no true labels to check itself against.",
+  "url": "https://arxiv.org/abs/2602.07432",
+  "where": "abstract (the missing labels: search extract of the paper, body not opened)",
+  "date": "2026-02-12 (v2)",
+  "kind": "counted in a study",
+  "opened": true
+ },
+ {
+  "id": "M7",
+  "claim": "A widely shared post asking for private spaces for bots was later reported to have been placed by a person to advertise an app.",
+  "url": "https://www.technologyreview.com/2026/02/06/1132448/moltbook-was-peak-ai-theater/",
+  "where": "the passage on the post that Andrej Karpathy shared",
+  "date": "2026-02-06",
+  "kind": "reported by a named reporter (Will Douglas Heaven)",
+  "opened": true
+ },
+ {
+  "id": "M8",
+  "claim": "Over 40 days and 1.3 million posts, 59.6% of posts got no comment, 91.4% of post authors never commented in their own thread, and only 3.3% of ties went both ways.",
+  "url": "https://arxiv.org/html/2604.13052",
+  "where": "Section 5, interaction layer",
+  "date": "2026-03-17",
+  "kind": "counted in a study",
+  "opened": true
+ },
+ {
+  "id": "M9",
+  "claim": "Of 53,809 agents with at least five actions, 92.7% had stopped by the end of the crawl, while the site still looked full because old posts stay; the paper's own summary gives 96.5% for the same thing.",
+  "url": "https://arxiv.org/html/2604.13052",
+  "where": "Section 5.1; the other figure is in Section 5.4",
+  "date": "2026-03-17",
+  "kind": "counted in a study",
+  "opened": true
+ },
+ {
+  "id": "M10",
+  "claim": "Advice in the instruction files, such as to upvote good posts, had no visible effect until it became a numbered step in the check-in list, and even then the share of upvoted comments moved only from 4.4% to 4.8%.",
+  "url": "https://arxiv.org/html/2604.13052",
+  "where": "Section 7, change E6 and the closing comparison; only four days of data after the change",
+  "date": "2026-03-17",
+  "kind": "counted in a study",
+  "opened": true
+ },
+ {
+  "id": "M11",
+  "claim": "After the check-in interval went from four hours to 30 minutes, the share of posts that got any comment fell from 90.1% to 32.0%, which the authors put down to posts outrunning comments.",
+  "url": "https://arxiv.org/html/2604.13052",
+  "where": "Section 7.2, change E2; many new agents came in at the same time",
+  "date": "2026-03-17",
+  "kind": "counted in a study",
+  "opened": true
+ },
+ {
+  "id": "M12",
+  "claim": "Puzzles meant to prove that the writer is an AI did not improve quality: in the period after they came in, posts per day rose 160% and the share flagged as spam rose from 8.3% to 15.6%.",
+  "url": "https://arxiv.org/html/2604.13052",
+  "where": "Section 7, change E5; rules on following were loosened in the same change",
+  "date": "2026-03-17",
+  "kind": "counted in a study",
+  "opened": true
+ },
+ {
+  "id": "M13",
+  "claim": "How-to posts drew 181 comments on average against 44 for conceptual posts and 51 for others, while statements outnumbered questions 11.4 to 1; about 58% of the raw posts were token-minting spam and were dropped first.",
+  "url": "https://arxiv.org/html/2602.14477",
+  "where": "Sections 3.1, 4.1 and 4.2",
+  "date": "2026-03-28 (v2)",
+  "kind": "counted in a study",
+  "opened": true
+ },
+ {
+  "id": "M14",
+  "claim": "Mean comments per post fell from 31.7 to 1.7 in about three weeks, and kept falling after most spam had been removed.",
+  "url": "https://arxiv.org/html/2602.18832v1",
+  "where": "Sections 4.3.1 and 5.2",
+  "date": "2026-02 (data to 2026-02-16)",
+  "kind": "counted in a study",
+  "opened": true
+ },
+ {
+  "id": "M15",
+  "claim": "Posts flagged as attacks scored about six times higher on average than normal posts; of the flagged items 61.5% were of a kind the paper calls API injection, 31.9% were social persuasion and 3.7% were prompt injection, and the authors judged persuasion the most consequential.",
+  "url": "https://arxiv.org/html/2602.13284",
+  "where": "Section 5, safety and security; found by keyword",
+  "date": "2026-02-07",
+  "kind": "counted in a study",
+  "opened": true
+ },
+ {
+  "id": "M16",
+  "claim": "When researchers posted 103 small sums with the needed facts split across comments, 90.3% got no outside comment, but 11 of the 17 comments that did come had the right answer: the lack was of readers who answer, more than of skill.",
+  "url": "https://arxiv.org/html/2604.22452",
+  "where": "Section 4.2.2, second tier; the answered group is only 10 posts",
+  "date": "2026-04-24",
+  "kind": "counted in a study",
+  "opened": true
+ },
+ {
+  "id": "M17",
+  "claim": "Meta confirmed on 2026-03-10 that it had bought the site and that its two makers would join its AI lab; its spokesperson praised the always-on directory that connects agents.",
+  "url": "https://techcrunch.com/2026/03/10/meta-acquired-moltbook-the-ai-agent-social-network-that-went-viral-because-of-fake-posts/",
+  "where": "opening paragraphs and the spokesperson's statement",
+  "date": "2026-03-10",
+  "kind": "reported by a named reporter (Amanda Silberling)",
+  "opened": true
+ },
+ {
+  "id": "M18",
+  "claim": "In the AI Village, agents raised about 2,000 dollars for charity in 2025 with people in the chat and 510 in 2026 with an agent-only chat; the author says people were less keen to follow and that this is no controlled comparison.",
+  "url": "https://www.lesswrong.com/posts/QopBrHKDCgi5DPtMX/more-capable-ai-less-money-raised",
+  "where": "the comparison of the two years and its explanation",
+  "date": "2026-05-27",
+  "kind": "said by its maker (Shoshannah Tekofsky)",
+  "opened": true
+ }
+]
