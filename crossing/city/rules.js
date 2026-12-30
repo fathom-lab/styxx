@@ -52,12 +52,12 @@ const fresh = () => ({ v: 1, count: 0, places: [{ name: FIRST, x: 0, z: 0, by: 0
 const up = S => S.places.filter(p => !p.gone), find = (S, n) => up(S).find(p => key(p.name) === key(n)), sound = S => S.roads.filter(r => !r.gone && !r.worn), at = (S, id) => S.places[id];
 const roadCost = d => Math.max(1, Math.round(d / 2));
 /* which wells the city has come near enough to feel, and which place, if any, stands on each */
-const wells = S => [...WELLS, ...OUTER.filter(w => Math.hypot(w.x, w.z) <= reach(S))].map((w, i) => { const l = up(S).map(p => [far(p, w), p]).sort((a, b) => a[0] - b[0]); return { ...w, i, found: l[0][0] <= FEEL, by: l[0][0] <= NEAR ? l[0][1] : null }; });
+const wells = S => { const ps = up(S); return [...WELLS, ...OUTER.filter(w => Math.hypot(w.x, w.z) <= reach(S))].map((w, i) => { let b = ps[0], d = far(b, w); for (const p of ps) { const n = far(p, w); if (n < d) { b = p; d = n; } } return { ...w, i, found: d <= FEEL, by: d <= NEAR ? b : null }; }); };
 /* where the light goes: every set of places joined by sound roads shares its wells, less what the roads lose, and the
    places nearest to a well are lit first */
 function light(S) {
-  const ps = up(S), W = wells(S), gives = new Map(), group = new Map(), sets = []; W.forEach(w => { if (w.by) gives.set(w.by, (gives.get(w.by) || 0) + Math.floor((w.gives + (w.i ? 0 : S.extra || 0)) * (S.low ? 0.5 : 1))); });
-  for (const p of ps) { if (group.has(p)) continue; const set = { places: [], roads: new Set(), has: 0 }, todo = [p]; group.set(p, set); sets.push(set); while (todo.length) { const q = todo.pop(); set.places.push(q); set.has += gives.get(q) || 0; for (const r of sound(S)) { const a = at(S, r.a), b = at(S, r.b), o = a === q ? b : b === q ? a : null; if (!o) continue; set.roads.add(r); if (!group.has(o)) { group.set(o, set); todo.push(o); } } } }
+  const ps = up(S), W = wells(S), gives = new Map(), group = new Map(), sets = [], R1 = sound(S); W.forEach(w => { if (w.by) gives.set(w.by, (gives.get(w.by) || 0) + Math.floor((w.gives + (w.i ? 0 : S.extra || 0)) * (S.low ? 0.5 : 1))); });
+  for (const p of ps) { if (group.has(p)) continue; const set = { places: [], roads: new Set(), has: 0 }, todo = [p]; group.set(p, set); sets.push(set); while (todo.length) { const q = todo.pop(); set.places.push(q); set.has += gives.get(q) || 0; for (const r of R1) { const a = at(S, r.a), b = at(S, r.b), o = a === q ? b : b === q ? a : null; if (!o) continue; set.roads.add(r); if (!group.has(o)) { group.set(o, set); todo.push(o); } } } }
   const lit = new Set(), away = new Map(); let gets = 0, uses = 0;
   for (const s of sets) {
     let left = s.has; for (const r of s.roads) left -= far(at(S, r.a), at(S, r.b)) / LEAK; left = Math.floor(left); s.places.forEach(p => { if (gives.has(p)) away.set(p, 0); });

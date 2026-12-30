@@ -1,0 +1,19 @@
+"use strict";
+/* money.js: whether the money is where it should be, and where it came from and went.
+
+   coin.js can show that nothing was made or lost. That isn't enough: credits that somebody was promised, for an order, a
+   problem or a cause, sit in one heap, and a slip in the rules could pay one promise out of another. So each night the heap
+   is counted against every promise there is, and the city stops if they differ. The rest is the account that anyone can read. */
+const M = require("./coin"), W = require("./shop"), C2 = require("./climb"), CA = require("./cause"), STAKE = 4, sum = l => l.reduce((a, x) => a + x, 0);
+/* everything that's held for somebody, by what it's held for */
+const promised = S => ({ orders: sum(W.shop(S).wants.filter(w => w.from !== undefined || w.held).map(w => w.pays)), problems: sum(C2.list(S).map(c => c.left || 0)), causes: CA.held(S), ideas: sum(S.ideas.filter(i => i.state === "open").map(i => sum(Object.values(i.gave || {})))), messages: STAKE * S.board.filter(j => j.from !== undefined).length });
+function sound(S) { const p = promised(S), due = sum(Object.values(p)), has = sum((M.open(S).purse[M.BOARD] || []).map(x => x[1])); return { ok: due === has, due, has, why: due === has ? "" : "what is held for others comes to " + has + ", and " + due + " was promised" }; }
+/* a day's own line in the account: what people outside put in, what the pot paid for checked work, what came back to it */
+function day(S) { const C = M.open(S); if (!C.supply) return {}; const t = C.told || { made: 0, gone: 0, put: 0 }, d = { paid: C.made - t.made, back: C.gone - t.gone, outside: (C.put || 0) - t.put, work: (C.work || 0) - (t.work || 0), pot: M.pot(S) }; C.told = { made: C.made, gone: C.gone, put: C.put || 0, work: C.work || 0 }; return d; }
+/* how much of what residents hold is in one person's hands */
+function most(S) { const by = {}; S.residents.forEach(r => { const p = r.person === undefined ? "r" + r.id : r.person; by[p] = (by[p] || 0) + r.credits; }); const l = Object.values(by).sort((a, b) => b - a), all = sum(l); return { all, share: all ? l[0] / all : 0, people: l.filter(x => x > 0).length }; }
+function text(S) {
+  const C = M.open(S); if (!C.supply) return "This city has no fixed number of credits, so there is no account to show."; const D = S.days.filter(d => d.pot !== undefined), w = D.slice(-7), t = k => sum(w.map(d => d[k])), p = promised(S), m = most(S), s = sound(S), c = M.check(S), n = w.length;
+  return "Where the money is, on day " + S.day + ". It's play money, worth nothing outside.\n\nThe city's pot: " + M.pot(S) + ". Of that it can still pay out " + M.can(S) + " today.\nThe fund, which everyone here shares: " + S.fund + ".\nIn the residents' purses: " + m.all + (m.people > 1 ? ". The most in one person's hands is " + Math.round(100 * m.share) + " in 100 of that" : "") + ".\nHeld for somebody: " + s.has + " (orders " + p.orders + ", problems " + p.problems + ", causes " + p.causes + ", ideas " + p.ideas + ", messages " + p.messages + ")." + ((S.owed || []).length ? "\nOwed for better answers, and paid first tomorrow: " + sum(S.owed.map(o => o.n)) + "." : "") + "\n\n" + (n ? "In the last " + (n === 1 ? "day" : n + " days") + ":\nPeople outside put in " + t("outside") + ".\nThe pot paid " + t("paid") + " for work that code had checked.\nYou spent " + t("back") + ", which went back into the pot.\nSo the pot went from " + (D.length > n ? D[D.length - n - 1].pot : D[0].pot + D[0].paid - D[0].back) + " to " + w[n - 1].pot + "." : "No whole day has been counted yet.") + "\n\nCounted again from the first movement: " + (c.ok ? "it comes out the same" : "IT DOESN'T COME OUT: " + c.why) + ". What was promised: " + (s.ok ? "all of it is there" : "NOT ALL OF IT IS THERE: " + s.why) + ".";
+}
+module.exports = { promised, sound, day, most, text };

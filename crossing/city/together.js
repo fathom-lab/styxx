@@ -4,7 +4,7 @@
    Seven residents were asked what would go wrong here and what was missing. All seven said the ground was running out.
    Three asked to be awake on the same day as a neighbour, all seven could name one big thing that would need every one of
    them, and all seven wanted the same few things to be out of anybody's reach. This is that, with code behind each line. */
-const R = require("./rules"), born = require("../life/deep/born"), { rng } = require("../lib/rng"), { trim } = require("./log"), M = require("./coin");
+const R = require("./rules"), born = require("../life/deep/born"), { rng } = require("../lib/chance"), { trim } = require("./log"), M = require("./coin");
 const low = s => String(s).toLowerCase().replace(/^the /, "").replace(/["'“”‘’.]/g, "").trim(), cap = s => s.charAt(0).toUpperCase() + s.slice(1), OLD = 100, RIB = 30, OVER = 12, EACH = 10, CALM = 10;
 
 /* what no vote, no resident and no newcomer can change. A test stands behind every line (tests/city.test.js) */
@@ -44,7 +44,7 @@ function post(S) { if (S.letter && !S.letter.done || S.residents.length < 3 || S
 function read(S, me, i, judge) {
   const L = S.letter, no = why => ({ ok: false, why }); if (!L || L.done) return no("there is no letter to read now"); const l = L.lines[i - 1]; if (!l) return no("it has " + L.lines.length + " lines"); if (l.by !== null) return no("line " + i + " has been read"); if (L.lines.some(q => q.by === me.id)) return no("you've read your line, and the rest are for the others"); if (L.lines.some(q => q.tried[me.id] === S.day)) return no("one try a day is all there is"); const v = judge(l); if (!v.right && !v.wrong) return no("the answer couldn't be read");
   l.tried[me.id] = S.day; S.answers.push({ life: S.day, i: 0, heard: l.heard, said: v.said, right: v.good }); if (v.right < 4) return { ok: true, tell: v.tell + ". It has to be right all through, so the line is still open. You can try again on another day, and so can the others" };
-  l.by = me.id; S.events.push({ k: "line", life: OLD + me.id }); const rest = L.lines.filter(q => q.by === null).length; if (rest) return { ok: true, tell: "right. " + rest + (rest === 1 ? " line is" : " lines are") + " left for the others" }; L.done = S.day; const pay = 12 * L.lines.length; M.make(S, { id: "letter " + L.n, pay, by: me.id, kind: "letter" }, [[M.FUND, pay]]); S.events.push({ k: "letter", life: OLD + me.id, whole: true, pay }); return { ok: true, tell: "right, and it was the last line. The letter pays " + pay + ", all of it to the fund" };
+  l.by = me.id; S.events.push({ k: "line", life: OLD + me.id }); const rest = L.lines.filter(q => q.by === null).length; if (rest) return { ok: true, tell: "right. " + rest + (rest === 1 ? " line is" : " lines are") + " left for the others" }; L.done = S.day; const pay = Math.min(12 * L.lines.length, M.can(S)); if (pay > 0) M.make(S, { id: "letter " + L.n, pay, by: me.id, kind: "letter" }, [[M.FUND, pay]]); S.events.push({ k: "letter", life: OLD + me.id, whole: true, pay }); return { ok: true, tell: "right, and it was the last line. The letter pays " + pay + ", all of it to the fund" };
 }
 
 // ------------------------------------------------------------------------------------------- a question from a person
@@ -95,7 +95,7 @@ function answer(S, q, text) { const t = String(text).replace(/[\u0000-\u001f\u00
 const calls = (S, me) => (me.called || []).filter(c => c.day >= (me.last || 0) && !c.told).map(c => { const a = asks(S).find(x => x.id === c.ask); return a ? "- After day " + c.day + " you were called up to " + (c.w ? "weigh two answers for" : "answer") + " a person, who asked: " + a.q.slice(0, 200) + "\n  You wrote: " + (c.w ? a.weighed.t : a.replies.find(x => x.by === me.id).t).replace(/\n+/g, " ").slice(0, 400) : ""; }).filter(Boolean).join("\n");
 
 // ------------------------------------------------------------------------------------------- the record the city keeps
-const record = S => S.answers.slice(-24).map(a => "- day " + a.life + ": " + a.heard + (a.sent !== undefined ? "   (sent by " + S.residents[a.sent].name + ")" : "") + "   " + born.NAMES.filter(k => a.said[k]).map(k => k + " " + a.said[k] + (a.right.includes(k) ? " RIGHT" : " wrong")).join(", ")).join("\n") || "(none yet.)";
+const record = S => S.answers.slice(-24).map(a => "- day " + a.life + ": " + a.heard + (a.sent !== undefined ? "   (sent by " + S.residents[a.sent].name + ")" : "") + "   " + born.NAMES.filter(k => a.said[k]).map(k => k + " " + a.said[k] + (a.right.includes(k) ? " RIGHT" : " wrong")).join(", ") + (a.shown ? ". The city showed that " + a.shown[0] + " was " + a.shown[1] : "")).join("\n") || "(none yet.)";
 const meaning = m => born.NAMES.map(k => k + ": " + m[k]).join(" | ");
 /* both ways a message can be put, and what one that somebody wrote says, if it says anything */
 const SMALL = born.tongue().small, ORDER = born.tongue().order;

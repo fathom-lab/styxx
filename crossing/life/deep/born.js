@@ -7,7 +7,7 @@
    were right is worked out here, by code, and an agent's own word for it counts for nothing.
 
    A life is five signals and a last breath: six short calls to Claude, and never more. */
-const { rng } = require("../../lib/rng"), { hash, HUE, mix, line, BASE, FOREVER } = require("./world");
+const { rng } = require("../../lib/chance"), { hash, HUE, mix, line, BASE, FOREVER } = require("./world");
 const SLOTS = { who: ["the gardener", "the comet", "the pilot", "the echo"], does: ["plants", "mends", "sings to", "loses"], what: ["the door", "the star", "the thread", "the name"], where: ["below the ice", "above the clouds", "beside the fire", "inside the wall"] };
 /* what it can still learn to talk about */
 const MORE = { who: ["the twin", "the sailor", "the moth", "the lantern"], does: ["follows", "carries", "wakes", "hides"], what: ["the bridge", "the map", "the bell", "the shadow"], where: ["past the gate", "on the roof", "in the well", "at the crossing"] };
@@ -168,4 +168,4 @@ function shape(S, talk) {
 }
 /* how much of the language the last life alive could read, and how many of the ground's lines still hold */
 const reads = S => { const l = S.lives.filter(x => x.of).pop(); return l ? { right: l.right, of: l.of, name: l.name } : null; };
-module.exports = { SLOTS, ALL, NAMES, SIGNALS, CALLS, ROOM, SEED, tongue, first, meanings, move, turn, mend, signalFor, fresh, weigh, shown, wakeText, nextText, parse, aloud, judge, put, live, shape, reads, nameOf, hueOf, used };
+module.exports = { SLOTS, ALL, NAMES, SIGNALS, CALLS, ROOM, SEED, tongue, first, meanings, move, grow, turn, mend, signalFor, fresh, weigh, shown, wakeText, nextText, parse, aloud, judge, put, live, shape, reads, nameOf, hueOf, used };
