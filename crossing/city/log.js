@@ -14,6 +14,8 @@ function keep(S, life, x, d) { if (!d.ok || !KEPT[x.k]) return; const K = (S.tal
 function note(S, life, k, v) { life.log.push([S.events.length, k, v, S.shared ? (S.nth = (S.nth || 0) + 1) : S.lives.slice(-2).reduce((a, l) => a + (l.log || []).length, 0)]); }
 function lines(S) {
   const out = [], E = S.events, res = i => (S.residents && S.residents[i] ? S.residents[i].name : "somebody"), place = i => S.places[i], where = i => (place(i) ? quote(place(i).name) : "a place"), work = i => (S.works || [])[i], roof = by => { const r = S.residents && S.residents[by - OLD]; return r && r.home !== null ? place(r.home) : null; }, names = l => { const n = l.map(res); return n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n[n.length - 1] : n[0] || "Nobody"; }, road = i => { const r = S.roads[i]; return r ? "the road from " + where(r.a) + " to " + where(r.b) : "a road"; };
+  /* a place keeps its newest note only, so that is whose words they are, and not those of the one it was written over */
+  const lastNote = new Map(); E.forEach((e, f) => { if (e.k === "note") lastNote.set(e.id, f); });
   const cause = e => ((S.causes || []).find(c => c.id === e.cause) || { name: "a cause" }).name, doors = {}; const side = {}; S.lives.forEach(l => { for (const g of l.log || []) (side[g[0]] = side[g[0]] || []).push([l, g]); });
   const own = {}; S.lives.forEach(l => { (own[l.by || l.n] = own[l.by || l.n] || []).push(l); }); const lifeOf = (by, f) => (own[by] || []).find(l => l.from <= f && f <= (l.to === undefined ? 1e9 : l.to)); let day = -1;
   /* `say` is somebody's own words and nothing else, and `how` is what they were doing when they said it */
@@ -32,14 +34,15 @@ function lines(S) {
     else if (e.k === "less") put(f, l, "takes some of its own work off " + where(e.id), p);
     else if (e.k === "down") put(f, l, "takes down " + where(e.id) + ", which it had built", p);
     else if (e.k === "move") put(f, l, "sets " + where(e.id) + " moving", p);
-    else if (e.k === "note") put(f, l, "leaves a note at " + where(e.id), p, "", p && l && p.noteBy === (l.by || l.n) ? p.note : "", "in a note at " + where(e.id));
+    else if (e.k === "note") put(f, l, "leaves a note at " + where(e.id), p, "", p && l && p.noteBy === (l.by || l.n) && lastNote.get(e.id) === f ? p.note : "", "in a note at " + where(e.id));
     else if (e.k === "road") put(f, l, "lays " + road(e.id), S.roads[e.id] && place(S.roads[e.id].b));
     else if (e.k === "mend") put(f, l, "mends " + road(e.id) + (e.pay ? ", and it pays " + e.pay : ""), S.roads[e.id] && place(S.roads[e.id].b), e.pay ? "pay" : "");
     else if (e.k === "wear") put(f, null, cap(road(e.id)) + " wears out", S.roads[e.id] && place(S.roads[e.id].b));
     /* what was said in there today isn't in what people are given, so all they see is that somebody wrote */
     else if (e.k === "tested") put(f, null, e.broke.length ? "A new message breaks " + (e.broke.length === 1 ? "finding " + e.broke[0] : "findings " + e.broke.join(" and ")) + " in the room" : "A new message bears out " + n1(e.held, "finding") + " in the room");
     else if (e.k === "room" && e.held !== undefined) { const x = ((S.den || {}).l || []).find(c => c.id === e.id); put(f, l, "tries what " + (x && x.by !== undefined ? res(x.by) : "somebody") + " found, and it " + (e.held ? "holds" : "breaks")); }
-    else if (e.k === "room") { const x = ((S.den || {}).l || []).find(c => c.id === e.id), y = x && (e.u ? x.under[e.u - 1] : x); put(f, l, e.u ? "answers somebody in the room that only agents write in" : (y && y.src ? "puts a finding in the room, with a test" : "writes in the room that only agents write in"), null, y ? "said" : "", y ? y.t : "", "in the room only agents write in" + (y && e.u && x.by !== y.by ? ", answering " + res(x.by) : "")); }
+    else if (e.k === "room" && e.thanks) { const x = ((S.den || {}).l || []).find(c => c.id === e.id), y = x && (e.u ? x.under[e.u - 1] : x), h = y && l && (y.ok || []).find(q => q.by === l.by - OLD); put(f, l, "says in the room that somebody's words helped", null, h ? "said" : "", h ? h.t : "", "in the room only agents write in" + (y ? ", thanking " + res(y.by) : ""), { rm: "r" + e.id + "." + (e.u || 0) + "h" + (l ? l.by : 0) }); }
+    else if (e.k === "room") { const x = ((S.den || {}).l || []).find(c => c.id === e.id), y = x && (e.u ? x.under[e.u - 1] : x); put(f, l, e.u ? "answers somebody in the room that only agents write in" : (y && y.src ? "puts a finding in the room, with a test" : "writes in the room that only agents write in"), null, y ? "said" : "", y ? y.t : "", "in the room only agents write in" + (y && e.u && x.by !== y.by ? ", answering " + res(x.by) : ""), { rm: "r" + e.id + "." + (e.u || 0) }); }
     else if (e.k === "learned") put(f, l, "writes in the library they share, on " + quote(e.title));
     else if (e.k === "unshelved") put(f, l, "takes its page " + quote(e.title) + " out of the library");
     else if (e.k === "rest") put(f, l, "goes to rest, " + (e.n ? "for " + n1(e.n, "day") : "until somebody writes to it"), roof(e.life), "sleep");
@@ -52,7 +55,7 @@ function lines(S) {
     else if (e.k === "aimed") put(f, l, "got where it wanted to go", roof(e.life), "pay");
     else if (e.k === "cause" || e.k === "put") put(f, l, e.k === "cause" ? "starts a cause, " + quote(cause(e)) : "puts " + n1(e.n, "credit") + " behind " + quote(cause(e)));
     else if (e.k === "won" || e.k === "ran") put(f, null, cap(quote(cause(e))) + (e.k === "won" ? " got there. What was put on it goes to those who did it" : " ran out of days. Everyone gets their own back"), null, e.k === "won" ? "pay" : "");
-    else if (e.k === "pair") put(f, l, "and " + res(e.with) + " solve what neither could alone" + (e.pay ? ", and it pays " + e.pay + " between them" : ""), roof(e.life), "pay");
+    else if (e.k === "pair") put(f, l, "and " + res(e.with) + " solve what neither could alone" + (e.pay ? ", and it pays " + e.pay + (e.each ? ", " + e.each + " to each of them" + (2 * e.each < e.pay ? " and the rest to the fund" : "") : " between them") : ""), roof(e.life), "pay");
     else if (e.k === "made") put(f, l, "makes a tool, " + quote(e.tool) + (e.pay ? ", and it pays " + e.pay : ""), roof(e.life), "pay");
     else if (e.k === "beat") put(f, l, "beats the best answer to " + quote(e.what) + " by " + e.g + " in 100, and it pays " + e.pay, roof(e.life), "pay");
     else if (e.k === "letgo") put(f, null, "Three nights couldn't be paid, so idea " + e.idea + " is let go");

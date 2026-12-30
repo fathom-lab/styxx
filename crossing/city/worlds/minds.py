@@ -3,6 +3,8 @@
 From the lab's whole-vocabulary study (papers/mind-instrument/telepathy-v1, on main): for each of 5,463 words, how far a model's
 state for it is from its states for 288 shared words. Nothing is read from a model here. A distance is kept as one of 64
 steps, and as one of 4,096 among the shared words themselves. EXTRA is what read_words.py wrote, the same tables for more of the city's words.
+The page's own table is made with
+line_words.npz as EXTRA: 694 words of the city's, read by the lab's laptop on December 30, 2026.
 The page works out the rest."""
 import json, sys
 from pathlib import Path

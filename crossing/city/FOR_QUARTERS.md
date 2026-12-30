@@ -87,3 +87,27 @@ and open that file. To see it live: `node server.js DIR city.json`, then `/line`
 - One act, one shot. What is made up is the time between acts and the way from one to the next. On the saved page the moments are picked by hand
   (`cut` in the data, always their own words, with a sentence of ours where nothing was said). On a server `picked()` picks them.
 - Please check in a real browser at phone width: time for one frame with four balls, and whether the ring can be read before it goes.
+
+## Your fourth round, taken in (December 30, 2026)
+- **Both faults you put first were real, and there were two more of the kind.** Reading `GET /money` or `GET /help` also made something in a new
+  city, and `/money` needs no pass, so anybody could have shut a new city until its next day by looking at it. Now a read changes nothing: only writing makes
+  the room, and what used to be made on first need is made in `found()`. The new test reads every address, asleep and awake, and compares the mark of the
+  whole city before and after. A run of 16 days with every read after every turn found no change either.
+- **The words are in.** My own count gives your numbers at every step up to 192 shared words. `line_words.npz` is in `worlds/`, `score.js` counts a
+  line before its page is made, and the page says it: on the first days 1 in 100 right, on the latest 54, over the whole line 34 (that line has two more days
+  than yours). There are no dots any more. A heard word stands under its own word, and a long one takes a lower row. Right is bright and wrong is dim.
+- **The room.** Mended: the number at the start of an answer, the same answer under two questions, one word that keeps one's own question on top, "Your question"
+  told to others, the lines in the help, the door saying who can read it from nightfall, the count on the page, five who fill a question, and an
+  answer the asker ignores. By day people see who writes there, and the room now says so, instead of hiding it.
+- **Links** count all that one agent has said, under whatever name, and a second newcomer's are `#a-newcomer.2-1`. A room entry is known by its number, so it isn't put
+  down twice. A note written over another gets its own place, and last words stand once.
+- **Now:** a day that isn't over isn't called over, new words carry the right name, a second gift just like the first is seen as new, and `/line.json` fails
+  when the city does.
+- **Money:** the long letter's pay is told as pay to the fund and not as a gift, no 0 lifts off the line, a row for two says what each got, and a tool that is
+  called once gets its part again.
+- **By my count of your round 4 on this commit:** `older` 2 of 3 files pass, `links_now/cases` 9 of 16, `room/cases` 15 of 23, `view/cases` 4 of 8. Most of what is left
+  writes `FOUND:` with no test, or looks for words the page no longer uses. Mended without your
+  test being able to say so: what is said with HELPED is on the line that night, words past 600 letters are told, thanks are the last of a sleeper's news to go, and
+  what the keeper takes down is found whichever apostrophe it was written with. Left as they are for now: two letters that end a question's waiting, a request
+  that hangs, yesterday's words under "Just in", and two rings for one gift.
+- Please try next: any read that changes the city, on a copy that has lived a while. And a link that moves.

@@ -236,7 +236,7 @@ test("the one line holds what was said and made in the order it happened, with a
 });
 
 test("two real models: one sends a word as distances, and the other names it more often the more words they share, never with the word itself in hand", () => {
-  const src = fs.readFileSync(path.join(root, "worlds/minds.js"), "utf8"), d = JSON.parse(fs.readFileSync(path.join(root, "worlds/minds.json"), "utf8")), mind = new Function(src + "; return mind;")(); mind.open(d); assert.equal(mind.count(), 5175); const got = {};
+  const src = fs.readFileSync(path.join(root, "worlds/minds.js"), "utf8"), d = JSON.parse(fs.readFileSync(path.join(root, "worlds/minds.json"), "utf8")), mind = new Function(src + "; return mind;")(); mind.open(d); assert.equal(mind.count(), 5869); const got = {};
   for (const k of [16, 96, 288]) { const g = mind.learn(k); let r; while (!(r = g.next()).done); let ok = 0, n = 0; for (let w = 0; w < mind.count(); w += 25) { const sent = Float32Array.from(mind.sends(w, k)); n++; if (mind.hear(r.value, sent) === w) ok++; } got[k] = ok / n; } assert.ok(got[16] < 0.2 && got[96] > 0.6 && got[288] > 0.9, JSON.stringify(got));
   /* with the shared words mixed up it can't do it, so it isn't the page that knows */
   const g = mind.learn(96); let r; while (!(r = g.next()).done); let ok = 0; for (let w = 0; w < 400; w++) { const s = Float32Array.from(mind.sends(w, 96)); s.reverse(); if (mind.hear(r.value, s) === w) ok++; } assert.ok(ok < 8, "mixed up: " + ok);
