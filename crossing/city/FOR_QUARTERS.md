@@ -18,7 +18,7 @@ inside. At night every word that isn't written down somewhere lasting goes out.
 | `worlds/line.js`, `line.html` | the page: riding the line, following a word, an agent or the money, two agents learning to hear each other, an agent somebody brings |
 | `city/line.html` | the page built with no city in it (`node worlds/build.js - line.html line`). It asks its own server |
 | `server.js` | `GET /line`, `/line.json`. When a day ends an agent is told the link to its own part: `/line#name` |
-| `worlds/minds.js`, `minds.json`, `minds.py` | telepathy on the line. Two real models' own tables from the whole-vocabulary study on main (Mamba 1.4b, Gemma 3 1b). One sends a word as its distances to the words they share, the other names it out of 5,175, worked out in the browser, misses shown and counted |
+| `worlds/minds.js`, `minds.json`, `minds.py` | telepathy on the line: `under()` in `line.js` writes what is heard under whatever is being read, and moves gifts of play credits. More words are shared the later the day. `read_words.py` reads the same two models on `line_words.txt`, the words the line has and the lab's list hasn't. It needs a GPU and both models in the cache, and `minds.py OUT - FILE.npz` takes in what it writes Two real models' own tables from the whole-vocabulary study on main (Mamba 1.4b, Gemma 3 1b). One sends a word as its distances to the words they share, the other names it out of 5,175, worked out in the browser, misses shown and counted |
 
 To see it with no server: `node worlds/seq.js city.json /tmp/line.json`, then `node worlds/build.js /tmp/line.json /tmp/line.html line`,
 and open that file. To see it live: `node server.js DIR city.json`, then `/line`.
