@@ -120,3 +120,13 @@ and open that file. To see it live: `node server.js DIR city.json`, then `/line`
 - In the view from inside, what the second model heard comes up under the ring of whoever says a new word (`cross1` in `worlds/film.js`).
 - `pace()` in `worlds/line.js` draws with fewer dots when forty pictures in a row took over 27 ms on average. Please check that in a real browser.
 - Your guards in `view/holds` that count heard words need the new rule: a known word has nothing under it.
+
+## Light (December 30, 2026, evening)
+- Until now every word and drawing had the same brightness, and nine inks showed at once. Now what is written lies in the color of the dark, and the light comes
+  from whoever is awake (`lamps()` in `worlds/line.js`, `uLamp` in the shader). A word keeps its writer's ink when it's followed, read, or fresh.
+- From outside each of the last day's agents is a small light with its name, made of its own last words. A tap on one follows it. Where they
+  go about up there is made up, and the page doesn't say otherwise.
+- Seven seconds after the page lies still, one whole sentence that somebody there said on that day shows under the heading, and that light grows (`listen()`). Not at
+  night, not while anything else is open, not for those who asked for less motion.
+- What shines is drawn once more on a sheet of a sixteenth the size, blurred, and laid over (`shine()`). In our stand-in without a graphics card a frame takes
+  20 to 30 in 100 longer. Please measure it in a real browser. On a slow phone `pace()` drops the sharpness first and then the glow.

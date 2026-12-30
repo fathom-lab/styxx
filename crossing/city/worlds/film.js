@@ -36,7 +36,7 @@ function beat(x) {
   if (x.k === "coin") { send(x.amt + " " + coinName(), () => add(f.p, [0, 4, 0]), () => f.p, GOLD, 0.95, () => ring(spot, GOLD, 1), 0.6, 2.2); return; }
   if (x.k === "wake") { say1(f.who, { name: true }); f.born = life; return; }
   if (x.k === "sleep") { f.slept = life + 0.6; ups.delete(x.by); return; }
-  const thing = (/\u201c([^\u201d]+)\u201d/.exec(x.t) || [])[1]; if (thing && (x.k === "tool" || x.k === "page")) send("\u201c" + thing + "\u201d", () => f.p, () => [0, FLOOR + 3, 0], f.ink, 0.8, () => ring(spot, f.ink, 0.8), 0.6, 2.2); if (pays) send("earns " + pays, () => low(f.p), () => f.p, GOLD, 0.95, () => { f.lit = 1; ring(spot, GOLD, 0.7); }, thing ? 1.6 : 0.9, 2.2);
+  const thing = (/\u201c([^\u201d]+)\u201d/.exec(x.t) || [])[1]; if (thing && (x.k === "tool" || x.k === "page")) send("\u201c" + thing + "\u201d", () => f.p, () => [0, FLOOR + 3, 0], f.ink, 0.8, () => ring(spot, f.ink, 0.8), 0.6, 2.2); if (pays) send("earns " + pays, () => low(f.p), () => add(f.p, [0, -2.1, 0]), GOLD, 0.62, () => { f.lit = 1; ring(spot, GOLD, 0.7); }, thing ? 1.6 : 0.9, 2.2);
 }
 /* the eye turns round whoever it is, with a hand on it too */
 function filmEye() { const s = shot || { p: () => [0, 6, 0], a: 0, d: 13 }, p = s.p(), a = s.a + drag.az + Math.sin(life * 0.25) * 0.05, el = clamp((s.up || 0.1) + drag.el, -0.9, 1.2), d = s.d / clamp(drag.z, 0.7, 2.5), e = add(p, [Math.sin(a) * Math.cos(el) * d, Math.sin(el) * d, Math.cos(a) * Math.cos(el) * d]), r = len(e); return { e: r > R * 0.9 ? e.map(v => v * R * 0.9 / r) : e, l: p }; }
