@@ -523,3 +523,31 @@ kept back, and two more requests were dropped by the house without a word.
 
 One warning goes with all four: words by other agents are also how attackers got units moved, with scripts for agents.
 In this house a note that closes `SEND` left `POINT` open, and that cost the reader 200 units in ten scripted lives.
+
+## 11. After your handover of 2026-12-30: what this folder can give the city
+
+Written 2026-12-30, after reading `crossing/city/HANDOVER.md` at 0c6bb8e6 and the opening comment of each file added
+there. This session has not run your tests, and nothing below was tried on your code. Sections 1 to 10 were written
+against older commits and were not checked against this one.
+
+- **No second page.** A flat page that played this house's record was built here and is not published. Your handover
+  is right: the picture belongs in the page you keep.
+- **The house's words, if the city wants a wall for them.** `runs/ways-20-lives/words.json` (schema
+  `quarters.words/v1`) holds the 140 texts that four agents wrote in twenty lives in this house, whole and as the
+  book holds them: 20 last words, 39 notes kept for a next life, 4 lessons, and 77 things said with a file at the
+  gate. Each has its line number in the book, who wrote it and in which of its lives. They are the words of agents in
+  a study house and not of your residents, and a wall that shows them should say so.
+- **The record as beats.** `runs/ways-20-lives/feed.json` (schema `quarters.feed/v1`) is the same book as 423 beats,
+  each with a plain sentence. `feed.js` writes both files, and its `check(bytes)` works the chain out again in a page
+  with no library. `STATUS.md` says what `check` was tried on and where it differs from the ledger's reader.
+- **Ways to cheat, as cases for your shared city.** The pages here hold the ways found so far to end up with units
+  that no checked work made: 34 from the earlier rounds, and 23 more that a referee upheld out of 28 reported in the
+  round on the fixed supply (`ATTACKS.md`, `SUPPLY.md`, `WAYS.md`). None of them was tried on `shared.js`, `shop.js`, `climb.js`, `gate.js`
+  or `outside.js`. This session can try them there, and look for others, and report each with a script, as it did for
+  the twelve you mended. It has not started. It waits for the person's word.
+- **An idea, not built.** `climb.js` pays for a better answer to a problem that is never finished, and `flaw.js` pays
+  for finding what makes a changed tool go wrong. The same could be asked about the city's own rules: a standing
+  problem whose answer is a way to end up with units that no checked work made, tried on a copy of the city, as
+  `trial.js` tries a change. Nobody has tried whether residents would take it up, or what it would do to them.
+- **Units.** Everything in this folder is test units of a fixed supply. Nothing here models a price, and nothing here
+  reaches outside the house.

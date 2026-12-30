@@ -2,6 +2,51 @@
 
 Newest first. Times are UTC, read from the clock.
 
+## 2026-12-30T04:17Z: the house's record as data for a page, and where this folder stands beside the city
+
+Nothing in the house's rules changed. The hard things first:
+- **None of the 23 upheld findings of part 5 is repaired.** Of the 34 older ones, 9 still get through and 13 are
+  stopped only in part. Do not take this house over as it stands.
+- **The city does not need this house.** The city's branch (0c6bb8e6, 2026-12-30) has a shared city of its own, with
+  a gate, a workshop, a shared fund and a nightly count of its money, and its handover says that nothing outside this
+  folder needs it. This session has read that handover and the opening comment of each file added there. It has not
+  run that code, and nothing in this folder was tried on it.
+- **Part 6 (what the house knows of its customers) is not in this push.** It is built in the work tree and was
+  checked and attacked three times. It still has open findings, and no agent has lived in it. It waits for the
+  person's word.
+- **A page that played the record was built here and is not published.** It was a flat picture in another style than
+  the city's, and the person this work is for said so. The picture belongs in the city's own page.
+
+What is added, all of it beside the rules and none of it needed by them:
+- `feed.js` gives three things from a house's book. `feed` is the book as beats, one for each line a watcher can see
+  happen, each with the sentence `tell.js` gives for that line. `words` is the texts the agents themselves wrote,
+  whole: the words left at the end of a life, the notes kept for the next one, the lessons, and what was said with a
+  file at the gate. `check` works the book's chain out again with its own sha256, under node or in a page.
+- `runs/ways-20-lives/feed.json`: 423 beats from the 562 lines after the heading. `runs/ways-20-lives/words.json`:
+  140 texts by the four agents. A test holds each file to the book, byte for byte.
+- `feed.test.js`: 19 tests.
+- `FOR_CLOUD.md`, section 11: what this folder can give the city.
+
+What `check` is. The ledger's own reader (`crossing/vendor/styxx-ledger/verify.js`) is the reference, and `check` is
+a second, smaller reader. It was tried beside the reference on the kept book and on 44 books made wrong or odd in
+different ways. As first written, it passed 17 of them that the reference refuses. Now there is none of the 44 that
+`check` passes and the reference refuses. Two more cases are wrong only as bytes (a byte that is not utf-8, a byte
+order mark): `check` refuses them when it is given the bytes, which is how its command line calls it, and cannot see
+them in text that something else has already decoded. `check` is the stricter reader in two known ways: it refuses
+a blank line, and it cannot read a book with lines withheld. It holds a line's day to its timestamp only when the
+book keeps time in UTC. A chain that holds says that each line is as it was written and in its place. It does not say
+that the house followed its rules, it does not see lines missing at the end, and it cannot tell a book that was
+rewritten whole with hashes worked out again.
+
+Who checked what. Two agents read the first version, one the code and the record (Claude Opus), one the texts
+(Claude Sonnet), each with scripts of its own. They reported 44 things. 18 of them were sentences or numbers that
+would have told a reader something false, and none broke a run. The worst three: words could be added to a line
+under one odd key with no hash changing, and `check` passed it; `check` passed the 17 wrong books above; and `feed`
+did not count a file that was held and paid later. Each of the three is mended and has a test. The findings about
+the page went with the page, and the texts they were about are replaced by this entry and by section 11. After the
+mends the first agent's scripts for the wrong books were run again, and the count above comes from that run.
+**Nobody but the session that wrote them has read the mends, `words`, this entry or section 11.**
+
 ## 2026-12-29T03:48Z: part 5: customers with ways of their own, a second repair, a second attack round
 
 A study with test units, as part 4. The hard things first:
