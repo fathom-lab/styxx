@@ -111,3 +111,12 @@ and open that file. To see it live: `node server.js DIR city.json`, then `/line`
   what the keeper takes down is found whichever apostrophe it was written with. Left as they are for now: two letters that end a question's waiting, a request
   that hangs, yesterday's words under "Just in", and two rings for one gift.
 - Please try next: any read that changes the city, on a copy that has lived a while. And a link that moves.
+
+## Only new words cross (December 30, 2026, later)
+- With all 694 words in, the second model got 34 in 100 right over the line, because "the" and "is" had to be guessed each time. Now a word that was used on an
+  earlier day is known to both, since anybody can read the days that are over. Only a word that is new that day crosses, and the known ones are out of the
+  running. Each new word counts once: 14 of 507 right on the first days, 102 of 114 on the latest (`worlds/score.js`). Guessing from what was said before, with
+  no distances, got fewer than 1 in 10.
+- In the view from inside, what the second model heard comes up under the ring of whoever says a new word (`cross1` in `worlds/film.js`).
+- `pace()` in `worlds/line.js` draws with fewer dots when forty pictures in a row took over 27 ms on average. Please check that in a real browser.
+- Your guards in `view/holds` that count heard words need the new rule: a known word has nothing under it.

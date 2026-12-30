@@ -28,7 +28,7 @@ function beat(x) {
   const away = unit(sub(f.home, wall)), a = Math.atan2(away[0], away[2]) + 0.12; shot = { p: () => add(g ? mixv(f.p, g.p, 0.16) : f.p, [0, -0.45, 0]), a, d: tall ? (g ? 11.5 : 10) : 11.5, up: g ? 0.16 : 0.1 };
   /* the others stand back, to either side, so that nobody is in front of whoever it is about */
   let k1 = 0; const sideways = [Math.cos(a), 0, -Math.sin(a)], back1 = [-Math.sin(a), 0, -Math.cos(a)]; if (g) g.q = add(add(f.home, back1, 5), sideways, 2.6).map((v, i) => (i === 1 ? f.home[1] + 1.7 : v)); folk.forEach(o => { if (o === f || o === g) return; const n = k1++; o.q = add(add(f.home, back1, 11 + n * 1.5), sideways, (n % 2 ? 1 : -1) * (g ? -5.2 : 5) - (n > 1 ? 1.5 : 0)).map((v, i) => (i === 1 ? 5.2 + (n % 3) * 1.5 : v)); });
-  const say1 = (t, more) => { voice = { f, g, t: chars(t), at: life + 0.7, x, ...more }; voice.rate = clamp(voice.t.length / Math.max(1.6, takes(x) - 3), 16, 34); };
+  const say1 = (t, more) => { voice = { f, g, t: chars(t), says: t, at: life + 0.7, x, ...more }; voice.rate = clamp(voice.t.length / Math.max(1.6, takes(x) - 3), 16, 34); };
   if (text && !x.cap) { say1(short(text, 190)); voice.it = it; return; }
   const send = (t, from, to, ink, size, end, wait = 0.9, dur = 1.5) => parcels.push({ t: chars(t), from, to, ink, size, at: life + wait, dur, end }), low = p => add(p, [0, -7, 0]), pays = (/(?:pays|gives) (\d+)/.exec(x.t) || [])[1];
   if (x.k === "broke" || x.k === "held") { send(x.said || (x.k === "broke" ? "broken" : "it holds"), () => f.p, () => (g || f).p, x.k === "broke" ? 3 : f.ink, 1, () => { if (g) { g.hurt = x.k === "broke" ? 1 : 0; g.lit = 1; } ring(spot, x.k === "broke" ? 3 : f.ink, 1); if (x.k === "broke") day1 && day1.next.push([life + 0.4, spot, 3, 0.9]); }); return; }
@@ -60,6 +60,7 @@ function said1(A) {
   const v = voice, f = v.f, el = life - v.at, n = v.t.length, size = v.name ? 0.95 : 0.52, r0 = v.name ? 2.3 : 2.45, now = Math.min(n, el * v.rate), done = v.at + n / v.rate + (v.name ? 1.2 : 1.1), a0 = Math.atan2(eye.e[0] - f.p[0], eye.e[2] - f.p[2]), gap = 0; if (!v.s) { let s = 0; v.s = v.t.map(q => { const w = adv(q) * size, m = s + w / 2; s += w; return m; }); v.all = s; }
   if (v.base === undefined) v.base = v.it ? feed(f, v.it) || f.c.length : f.c.length; f.n = Math.max(f.n, lerp(v.base, f.c.length, Math.min(1, now / n)));
   const i0 = Math.floor(now), head = v.name ? v.all : i0 >= n ? v.all : (v.s[i0] || 0) - adv(v.t[i0]) * size / 2 + (now - i0) * adv(v.t[i0]) * size, lead = v.name ? v.all / r0 / 2 : 0.62, go1 = life - done, y0 = f.p[1] - (v.name ? -0.1 : 2.15);
+  cross1(A, v, now, head, lead, a0, r0, y0);
   if (go1 > 0 && !v.off) { v.off = true; const p = spotAt((items[v.x.n].s0 + items[v.x.n].s1) / 2); if (!v.name) day1.next.push([life + 1.25, v.g ? mir(unit(v.g.p)) : p, f.ink, 1]); if (v.g) setTimeout(() => { v.g.lit = 1; }, 1200); }
   for (let i = 0; i < Math.min(n, Math.ceil(now)); i++) {
     const back = head - v.s[i], lon = a0 + lead - back / r0, turn = back / (2 * Math.PI * r0), sl = Math.sin(lon), cl = Math.cos(lon), front = Math.cos(lon - a0), p = [f.p[0] + sl * r0, y0 + turn * gap, f.p[2] + cl * r0], d = [cl, 0, -sl]; let al = (front > 0.15 ? 1 : 0.16) * Math.min(1, (now - i) * 0.7) * (v.name ? 1 : clamp((0.72 - turn) * 6, 0, 1)), sz = size; if (go1 <= 0 && al <= 0.01) continue;
@@ -69,6 +70,19 @@ function said1(A) {
     push(A, p, sz, d, v.t[i], [0, 1, 0], f.ink, al);
   }
 }
+/* a word that is new here crosses to the other AI while it's said: its distances fall away from under it, and what the other one took it for comes up there */
+function crossing1(v) { const k = shareOf(v.it), day = dayOf(v.it), l = []; if (!gave || !heardAt.has(k)) return null; let i = 0; v.says.split(" ").forEach(t => { const n = chars(t).length, w = asSaid(t), x = w && isNew(w, day) ? mind.find(w) : -1; if (x >= 0) { const y = hears(x, k, day); l.push({ a: i, b: i + n, x, y, w, k, t: chars(mind.word(y)) }); } i += n + 1; }); return l; }
+function cross1(A, v, now, head, lead, a0, r0, y0) {
+  if (!v.it || v.name) return; if (!v.new1) { v.new1 = crossing1(v); if (!v.new1) return; /* room under the ring for it */ if (v.new1.length && shot) { const far = v.says.length > 90 ? 1 : 0.75, p = shot.p; shot.p = () => add(p(), [0, -far, 0]); shot.d += far; } }
+  /* it stays in front, where it can be read, while the ring goes on round */
+  const size = 0.46, l = v.new1.filter((u, i, a) => a.findIndex(q => q.w === u.w) === i).slice(0, 3), end = v.at + v.t.length / v.rate + 1.1, wide = l.map(u => u.t.reduce((s, q) => s + adv(q) * size, 0)), all = wide.reduce((a, w) => a + w + 0.5, -0.5); let x0 = -all / 2;
+  const put = (t, lon, y, sz, ink, al) => { const w = t.reduce((s, q) => s + adv(q) * sz, 0); let c = -w / 2; t.forEach(q => { c += adv(q) * sz / 2; const m = lon + c / r0; push(A, [v.f.p[0] + Math.sin(m) * r0, y, v.f.p[2] + Math.cos(m) * r0], sz, [Math.cos(m), 0, -Math.sin(m)], q, [0, 1, 0], ink, al); c += adv(q) * sz / 2; }); };
+  l.forEach((u, i) => { const to = a0 + (x0 + wide[i] / 2) / r0; x0 += wide[i] + 0.5; if (now < u.b) return; if (u.at === undefined) { u.at = life; setTimeout(again, 1300); } const from = a0 + lead - (head - (v.s[u.a] + v.s[u.b - 1]) / 2) / r0, e = (life - u.at) / 1.1, d = mind.sends(u.x, u.k), right = u.y === u.x, gone = clamp((end + 0.9 - life) * 2, 0, 1);
+    if (e < 1.2) for (let j = 0; j < 7; j++) { const f = e * 1.6 - j * 0.12; if (f > 0 && f < 1) put(chars(d[(j * 7) % u.k].toFixed(2)), lerp(from, to, f) + ((j % 3) - 1) * 0.13 * f, y0 - 0.12 - 0.5 * f, 0.19, 0, Math.sin(Math.PI * f)); }
+    const b = ease((e - 0.6) / 0.6) * gone; if (b > 0) put(u.t, to, y0 - 0.66, size, right ? v.f.ink : 0, (right ? 1 : 0.55) * b); });
+}
+/* what crossed, in words, for whoever looks */
+const crossed = () => { const l = (voice && voice.new1 || []).filter((u, i, a) => u.at !== undefined && life > u.at + 1.2 && a.findIndex(q => q.w === u.w) === i); if (!l.length) return ""; const w = l.slice(0, 2).map(u => "\u201c" + u.w + "\u201d").join(" and "), bad = l.slice(0, 2).filter(u => u.y !== u.x); return (l.length > 1 ? w + " are new here" : w + " is new here") + ". Another AI got only distances, and heard " + (bad.length ? bad.map(u => "\u201c" + mind.word(u.y) + "\u201d").join(" and ") : l.length > 1 ? "both right" : "it right") + "."; };
 /* somebody who looks tries it on the finding itself: it goes in, and either the ball takes it or it flies apart */
 function stage(x) { folk.clear(); parcels = []; voice = null; const f = one(x.by, x.who), wall = mir(spotAt((x.s0 + x.s1) / 2)), away = unit(sub(f.home, wall)); f.p = f.home.slice(); f.lit = 1; shot = { p: () => f.p, a: Math.atan2(away[0], away[2]) + 0.12, d: tall ? 9 : 8, up: 0.1 }; drag.az = drag.el = 0; }
 function tried(x, t, ok) { const f = folk.get(x.by), spot = spotAt((x.s0 + x.s1) / 2); if (!f) return; parcels = [{ t: chars(t), from: () => add(f.p, [0, -6, 0]), to: () => f.p, ink: ok === false ? 3 : f.ink, size: t.length > 12 ? 0.5 : 1.3, at: life + 0.05, dur: 1.2, end: () => { if (ok === false) f.hurt = 1; else if (ok) f.lit = 1.6; ring(spot, ok === false ? 3 : f.ink, ok === null ? 0.4 : 1); } }]; }
