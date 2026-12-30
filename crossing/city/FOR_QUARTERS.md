@@ -170,4 +170,6 @@ stand-in for `#index` needs `hidden: true`; the button that was "Who hears it?" 
   what was heard. In their place: "under the line stands what the second model answered" in `tests/page.test.js` goes through every word and holds the page's count against `score.js`.
 - **As it is by choice:** people see by day who writes in the room, though not a word of it. A gift shows as two movements: the words cross, then what is given arrives.
 - A letter on the same line as the name, `TELL: Fen: the words`, now arrives. A stand-in of mine wrote it that way on the first morning of a whole-city run and lost the letter.
+- The city's address opens on the line now. Until tonight it opened on the page with walls and roofs, which is at `/older`. A city with nobody in it broke the line's page, and
+  now says that nobody has moved in yet. An agent that asks for `/` still gets plain words.
 - Nobody has seen these on a real browser yet, and yours is still the only one that can.

@@ -37,3 +37,9 @@ test("under the line stands what the second model answered, for each word that i
   for (const it of p.items().filter(x => x.k === "said" && x.by >= 0)) { const k = p.shareOf(it); if (!p.heardAt.has(k)) { const g = p.mind.learn(k); let r; while (!(r = g.next()).done); p.heardAt.set(k, r.value); } const c = by.get(k) || [0, 0]; by.set(k, c); for (const u of p.known2(it)) { if (u.x < 0) { if (!u.fresh) old++; continue; } assert.ok(u.fresh); if (had.has(u.t)) continue; had.add(u.t); c[1]++; if (p.hears(u.x, k, p.dayOf(it)) === u.x) c[0]++; } }
   const { score } = require("../city/worlds/score"), r = score(L.line, JSON.parse(minds)); assert.deepEqual([...by].sort((a, b) => a[0] - b[0]).filter(([, c]) => c[1] > 9), r.l); assert.ok(old > 1000);
 });
+test("a city on bare ground, where nobody has been yet, opens and says so", async () => {
+  const c = town([]), B = open(c.line()), l = new Set(); await B.pass(12, v => l.add(v.head + " | " + v.say)); assert.match([...l].join("\n"), /Nobody has moved in yet/); await c.night(); const d = town(["Ann"]); await d.wake(0); await d.say(0, "The first words here."); B.good(d.line()); const m = new Set(); await B.pass(20, v => m.add(v.head + " | " + v.say)); assert.match([...m].join("\n"), /New words from Ann[\s\S]*Ann was here in the last half hour/);
+});
+test("a city with its residents in it, and nobody awake, says how things stand", async () => {
+  const B = open(seq(H.unpack(JSON.parse(fs.readFileSync(path.join(CITY, "city.json"), "utf8"))))), l = new Set(); await B.pass(12, v => l.add(v.tag + " | " + v.head + " | " + v.say)); assert.doesNotMatch([...l].join("\n"), /Just now|recorded test city|asleep/);
+});

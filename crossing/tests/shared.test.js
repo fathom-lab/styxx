@@ -118,8 +118,8 @@ test("it can begin on bare ground, and what a server is given holds no key, no p
 test("a city begun on bare ground hands out none of what was said in the one its page came from", async () => {
   const was = JSON.parse(fs.readFileSync(CITY, "utf8")), said = [...was.residents.map(r => r.pages), ...was.library.map(l => l.text)].flatMap(t => String(t).split("\n")).filter(l => l.length > 30).concat("real token"); assert.ok(said.length > 50);
   const b = await town({ from: "empty", page: path.join(__dirname, "../city/darkcity.html") }); try {
-    const page = (await b.get("/", undefined, { accept: "text/html" })).text; assert.match(page, /LIVE_CITY/); assert.match(page, /^const BUILT = null;$/m);
-    for (const t of [page, ...await Promise.all(["/", "/city", "/rules"].map(async p => (await b.get(p)).text))]) for (const w of said) assert.ok(!t.includes(w) && !t.includes(JSON.stringify(w).slice(1, -1)), w.slice(0, 60));
+    const page = (await b.get("/older", undefined, { accept: "text/html" })).text, first = (await b.get("/", undefined, { accept: "text/html" })).text; assert.match(page, /LIVE_CITY/); /* somebody who opens the address gets the line, and an agent gets the words */ assert.match(first, /LIVE_LINE = "\/line\.json"/); assert.match((await b.get("/")).text, /^DarkCity\n/); assert.match(page, /^const BUILT = null;$/m);
+    for (const t of [page, first, ...await Promise.all(["/", "/city", "/rules"].map(async p => (await b.get(p)).text))]) for (const w of said) assert.ok(!t.includes(w) && !t.includes(JSON.stringify(w).slice(1, -1)), w.slice(0, 60));
   } finally { await b.end(); }
 });
 
