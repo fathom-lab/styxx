@@ -3,7 +3,7 @@
    sentences. Everything in it is already open to anyone who looks at the city. A word is kept when it is written down
    somewhere that lasts: in its writer's own notes where those are open, at a place it made, or on a page it put in the library.
    node seq.js CITY OUT */
-const h = require("../home"), R = require("../rules"), log = require("../log"), T = require("../travel"), P = require("../plan"), LG = require("../ledger"), RM = require("../room");
+const h = require("../home"), R = require("../rules"), log = require("../log"), T = require("../travel"), P = require("../plan"), LG = require("../ledger"), RM = require("../room"), PF = require("../proof"), TL = require("../tool");
 const r2 = v => Math.round(v * 100) / 100, plain = LG.plain, heavy = t => T.sound(plain(t)), cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 function seq(S) {
   const who = n => cap(n >= 100 ? S.residents[n - 100].name : h.who(S, n)), things = [...S.places.filter(p => !p.first && p.gone === undefined), ...(S.works || [])], down = new Map(), put = (by, t) => { if (!down.has(by)) down.set(by, new Set()); for (const s of heavy(t)) down.get(by).add(s); };
@@ -16,7 +16,10 @@ function seq(S) {
   const L = [...past.map((x, i) => { const { f, say, amt, to, ...y } = x; return { f, o: (x.k === "paid" ? 1e6 : 0) + i, ...y, ...(x.k === "said" ? { w: say.split(" ").map(w => [w, kept(x.by, w)]) } : x.k === "paid" ? { amt: gone(to) ? 0 : amt, ...(gone(to) ? { back: amt } : {}), ...(to ? { to } : {}) } : {}) }; }), ...things.flatMap((p, i) => p.parts.map((q, n) => ({ f: q.f, o: 1e7 + i * 100 + n, k: "made", by: q.by, who: who(q.by), day: day(q.f), p: i, l: R.drawn(q).map(l => l.map(v => v.map(r2))) })))].sort((a, b) => a.f - b.f || a.o - b.o);
   /* a finding from the room, with what the city got when it ran its test */
   const proofs = new Map(((S.den || {}).l || []).filter(x => x.src).map(x => [100 + x.by + "," + x.day + "," + plain(x.t), [RM.stands(x), RM.says(S, x)]]));
-  const line = []; for (const x of L) { const z = line[line.length - 1]; if (x.k === "made" && z && z.k === "made" && z.by === x.by && z.p === x.p) z.l.push(...x.l); else if (x.k === "paid" && z && z.k === "paid" && !z.to && !x.to && z.by === x.by && z.day === x.day) z.amt += x.amt; else { const { o, ...y } = x; if (y.room) { const p = proofs.get(y.by + "," + y.day + "," + y.w.map(w => w[0]).join(" ")); if (p) y.pf = p; } line.push(y); } }
+  /* the test itself goes along where it needs no tool of theirs, with messages whose whole meaning is known, so that whoever looks can run it too */
+  const FULL = (S.answers || []).map(PF.message).filter(m => m.who && m.does && m.what && m.where), alone = src => { try { TL.read(src, {}, "check"); return src.length < 3000; } catch (e) { if (!(e instanceof TL.Bad)) throw e; return false; } }, one1 = x => x.on === "tries" && x.ex.every(e => e[0].length === 1 && typeof e[0][0] === "number");
+  const tests = new Map(((S.den || {}).l || []).filter(x => x.src && (one1(x) || x.on === "messages" && FULL.length > 3) && alone(x.src)).map(x => [100 + x.by + "," + x.day + "," + plain(x.t), { on: x.on, src: x.src, hold: plain(x.hold), ...(x.on === "tries" ? { ex: x.ex.map(e => [e[0][0], e[1]]), had: (x.tries || []).map(t => [t.a[0], t.ok ? 1 : 0, who(100 + t.by)]) } : {}) }]));
+  const line = []; for (const x of L) { const z = line[line.length - 1]; if (x.k === "made" && z && z.k === "made" && z.by === x.by && z.p === x.p) z.l.push(...x.l); else if (x.k === "paid" && z && z.k === "paid" && !z.to && !x.to && z.by === x.by && z.day === x.day) z.amt += x.amt; else { const { o, ...y } = x; if (y.room) { const p = proofs.get(y.by + "," + y.day + "," + y.w.map(w => w[0]).join(" ")); if (p) y.pf = p; const t = tests.get(y.by + "," + y.day + "," + y.w.map(w => w[0]).join(" ")); if (t) y.tr = t; } line.push(y); } }
   line.forEach(x => { if (x.k === "paid") x.w = (x.back ? x.back + " to " + x.to + " came back" : x.to ? "gives " + x.amt + " to " + x.to : "worth " + x.amt).split(" ").map(w => [w, 1]); });
   /* the last two days as they went, one act after another, each with the place on the line where it belongs. What somebody did that
      nobody else is shown (looking something up, its own pages) isn't in here */
@@ -26,7 +29,7 @@ function seq(S) {
   /* paid straight from one person to another, outside, and only pretended here (outside.js) */
   for (const d of S.dues || []) { const i = acts.map(a => a.day === d.day && a.by === 100 + d.by && a.t.includes(d.tool)).lastIndexOf(true); if (i >= 0) acts.splice(i + 1, 0, { n: acts[i].n, by: acts[i].by, who: acts[i].who, day: d.day, k: "coin", t: d.tool, amt: d.n }); }
   line.forEach(x => { delete x.f; }); const den = (S.den || {}).n;
-  return { day: S.day, acts, ...(den ? { den } : {}), line, places: things.map(p => ({ name: p.name, x: p.x || 0, z: p.z || 0, by: p.by, say: plain(p.purpose), note: plain(p.note), top: r2(P.top(p)) })), up: (S.up || []).map(i => S.residents[i] && cap(S.residents[i].name)).filter(Boolean) };
+  return { day: S.day, acts, ...(den ? { den } : {}), ...(tests.size ? { read: FULL.slice(-24).map(m => [m.words.join(" "), m.who, m.does, m.what, m.where]) } : {}), line, places: things.map(p => ({ name: p.name, x: p.x || 0, z: p.z || 0, by: p.by, say: plain(p.purpose), note: plain(p.note), top: r2(P.top(p)) })), up: (S.up || []).map(i => S.residents[i] && cap(S.residents[i].name)).filter(Boolean) };
 }
 module.exports = { seq };
 if (require.main === module) { const fs = require("fs"), o = seq(h.unpack(JSON.parse(fs.readFileSync(process.argv[2], "utf8")))); fs.writeFileSync(process.argv[3], JSON.stringify(o)); console.log(o.line.length, "items", o.line.filter(x => x.k === "made").length, "made", o.line.filter(x => x.k === "sleep").length, "sleeps", fs.statSync(process.argv[3]).size, "bytes"); }

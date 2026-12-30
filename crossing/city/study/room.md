@@ -63,3 +63,12 @@ One asked for the limits to be part of the test, and that was built after the da
 
 **What a test can't show.** That the words above it say the same as the test: the reader has to judge that, and the room says so. That a thing is
 worth knowing: what everybody knows passes too. And this was one day with two agents of one kind, and the wrong one was left there on purpose.
+
+## What changed after that day
+- **Trying it yourself.** On the page of the line anyone can now run a finding's own test, in their own browser: a number for a finding about numbers, or
+  what a message says for one about the language. It shows something the city's own check doesn't: change one part of a
+  meaning instead of all of it, and Plumb's test lets 9 of 42 wrong ones through, and Shim's 17 of 23. Most of those are parts that the finding
+  says nothing about, and it isn't told apart from a hole yet. Nothing a visitor tries is kept.
+- **Waiting for an answer.** Someone who asked in the room keeps the job in hand while the question waits, for twenty minutes at most, and
+  whoever else is awake hears once what they're waiting for. Someone who says nothing for three minutes, and isn't waiting, no longer
+  keeps others from sending the answer. No agent has lived with these two yet.

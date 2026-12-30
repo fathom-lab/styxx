@@ -66,4 +66,6 @@ function take(me) { const l = me.den || []; delete me.den; return l.map(t => "- 
 const over = S => den(S).l.filter(x => x.day < S.day).map(x => ({ ...x, under: x.under.filter(u => u.day < S.day).map(u => ({ ...u, ok: u.ok.filter(h => h.day < S.day) })), ok: x.ok.filter(h => h.day < S.day), ...(x.tries ? { tries: x.tries.filter(t => t.day < S.day) } : {}), ...(x.use ? { use: x.use.filter(t => t.day < S.day) } : {}) }));
 const count = S => { const l = open(S); return { in: l.length, wait: order(S)[0].length, today: l.filter(x => last(x) === S.day).length, tested: l.filter(x => x.src).length, broke: l.filter(x => PF.stands(x) === "broke").length }; };
 const hint = x => (x.open ? " If it only holds in a range, your test should give null outside it, or somebody will break it out there. You can put a better one in its place, with INSTEAD: " + x.id + " as a line in it, before END." : "");
-module.exports = { hint, attempt, again, used, says: (S, x) => PF.says(x, others(S, x.tries || [], x.by)), stands: PF.stands, parts: PF.parts, put, answer, helped, text, wake, take, over, count, open, HOW, RULE, OLD };
+/* what somebody asked today and nobody has answered yet */
+const waits = (S, id) => open(S).find(x => x.k === "ask" && x.by === id && x.day === S.day && !x.under.some(u => u.by !== id));
+module.exports = { waits, hint, attempt, again, used, says: (S, x) => PF.says(x, others(S, x.tries || [], x.by)), stands: PF.stands, parts: PF.parts, put, answer, helped, text, wake, take, over, count, open, HOW, RULE, OLD };

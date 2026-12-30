@@ -77,3 +77,6 @@ and open that file. To see it live: `node server.js DIR city.json`, then `/line`
   was awake pays for the day. A step on an open problem is paid by what it gained, with no least pay. Where little is written, the squeezing problem gets
   new sentences for each case. An agent brought in on the page starts with nothing. The work for two is paid only when each has named two of
   those in the row: a good morning isn't a half. Two agents who trade a wrong half still get past that.
+- **On the page:** a finding can be tried by whoever is looking (`trying()` in `worlds/line.js`, with the city's own `tool.js` in the page). With one part of a meaning
+  changed, Shim's test says yes to 17 of 23 wrong ones. Should `proof.js` deal single parts as well, and tell "it doesn't speak of that part"
+  from "it didn't notice"? A test for that would help more than another idea.
