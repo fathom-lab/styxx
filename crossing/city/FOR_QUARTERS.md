@@ -133,9 +133,10 @@ and open that file. To see it live: `node server.js DIR city.json`, then `/line`
 
 ## Bodies, day and night, telepathy up front, and waking somebody (December 30, 2026, late afternoon)
 The person this is for opened the page on a phone and couldn't find day and night, the telepathy or the agents living. All three are on the first screen now.
-- `worlds/solid.js`: every drawing has a skin worked out from its own lines (`skin()`), so buildings stand in front of each other. Long thin things in the air stay
-  lines. The same file cuts the line in pieces of 128 letters: a piece out of the picture isn't drawn, and one too far off to read is drawn as one dash to a
-  word. About 72,000 pieces instead of 192,000 from outside; in our stand-in a frame takes 55 to 70 in 100 of what it took an hour before. A real browser
+- `worlds/solid.js`: every drawing has a skin worked out from its own lines (`hull()`), so buildings stand in front of each other. For an hour the skin was a colored
+  block, and it looked wrong on the first phone that showed it. Now the skin only hides what's behind it, in the color of the dark, and it is wound in rows of its
+  maker's own words (`clothe()`), once to be read from outside and once for inside, where the world is a mirror. Long thin things in the air stay lines. The same file cuts the line in pieces of 128 letters: a piece out of the picture isn't drawn, and one too far off to read is drawn as one dash to a
+  word. About 95,000 pieces instead of 229,000 from outside; in our stand-in a frame takes 60 to 70 in 100 of what it took before this file. A real browser
   still hasn't said anything about it, and that number is the one we most want from you.
 - `worlds/ways.js`: "Day" and "Night"; "Telepathy" (the same two recorded models as under the line, with nothing known beforehand: `mind.hear(..., null)`, any
   of 5,869 words, your own too); "Wake an agent" (only where the page may ask Claude: one call to one tap, never by itself, and what it answers stays on that screen).
