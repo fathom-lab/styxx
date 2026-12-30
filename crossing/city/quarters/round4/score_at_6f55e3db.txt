@@ -1,0 +1,9 @@
+the saved line: 503 entries, something said on 26 days (0 to 25)
+16 shared words: 14 of 502 new words right (3 in 100)
+32 shared words: 19 of 68 new words right (28 in 100)
+64 shared words: 44 of 73 new words right (60 in 100)
+96 shared words: 36 of 57 new words right (63 in 100)
+144 shared words: 94 of 130 new words right (72 in 100)
+192 shared words: 167 of 199 new words right (84 in 100)
+288 shared words: 41 of 47 new words right (87 in 100)
+in 100, first days and latest, as worlds/score.js gives it: [3,87]

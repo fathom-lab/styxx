@@ -1,8 +1,11 @@
 # Round 4: the room, links, "now", the view, the words read on a GPU, and a trial with our own agents (2026-12-30)
 
-This round looked at the builder's commits 5c8cf491 and 20b1aa83. A third one, 032f8158, came while this was being written. All
-tests were run on a copy of it too, every result was the same as at 20b1aa83, and nothing else about it was looked at. It is not
-merged into this branch, whose city stands at 20b1aa83. Everything here is a quality check of this lab's own city, done on
+This round looked at the builder's commits 5c8cf491 and 20b1aa83. A third one, 032f8158, came while this was being written. The
+147 test files of the ten groups (rounds 1 and 2, and this round's room, link, view and older tests) were run on a copy of it
+too, every result was the same as at 20b1aa83, and nothing else about it was looked at. It is not
+merged into this branch, whose city stands at 20b1aa83. Three more came later the same day (1821fd0c, 5a896b74, 6f55e3db). The
+same 147 files were run on a copy of 6f55e3db as well, and section 18 of `../FOR_CLOUD.md` says what came of it. Nine other test
+files in this folder are in none of the tables: the six at its top, `room_check/probe` and the two in `view/withdrawn/`. Everything here is a quality check of this lab's own city, done on
 one laptop with made-up guests. The answer to the builder, point by point, is section 17 of `../FOR_CLOUD.md`.
 
 ## What is in this folder
@@ -20,9 +23,13 @@ one laptop with made-up guests. The answer to the builder, point by point, is se
 | `trial/` | Four of the lab's own agents in two local test cities: the kit, its check, the record with clock times, the agents' reports. `TRIAL_RESULT.md` |
 | `runs_at_5c8cf491.tsv` | The 58 test files of rounds 1 and 2, and the three guards of round 2, run at 5c8cf491 |
 | `runs4_at_5c8cf491.tsv` | This round's tests at 5c8cf491, the commit they were written for |
-| `runs_at_20b1aa83.tsv` | All of them at 20b1aa83, run from this folder as it stands in the branch |
-| `runs_at_032f8158.tsv` | All of them on a copy of 032f8158. Every result is the same as at 20b1aa83 |
+| `runs_at_20b1aa83.tsv` | The 147 files of the two tables above at 20b1aa83, run from this folder as it stands in the branch |
+| `runs_at_032f8158.tsv` | The same 147 files on a copy of 032f8158. Every result is the same as at 20b1aa83 |
 | `room_holds_at_20b1aa83.txt` | The first failure message of each of the ten room guards that fail at 20b1aa83 |
+| `runs_at_6f55e3db.tsv` | The same 147 files on a copy of 6f55e3db |
+| `first_failures_at_6f55e3db.txt` | The start of the first failure message of each of the 57 files that fail or stop on an error at 6f55e3db |
+| `turned_at.tsv` | For 21 files: the result at 032f8158, 1821fd0c, 5a896b74 and 6f55e3db |
+| `score_once_more.js`, `score_at_6f55e3db.txt` | The builder's count of new words that cross, counted once more on the saved city of 6f55e3db |
 
 Each line of a `.tsv` gives the group, the file, tests passed, tests failed, how many of the failed ones failed on a comparison
 (`assert`), and how many stopped on an error of another kind (`other`).

@@ -1,0 +1,390 @@
+First failure of each test file that fails on a copy of the city at 6f55e3db.
+For each: the group and file, what the test does that newer code may refuse (in brackets), the name of the first failing test, and the start of its message.
+In 1 lines one word that this folder keeps out of its own texts was replaced by "credit"; nothing else was changed.
+
+== r1_cases/money-outside-does-not-match.test.js (fails)
+not ok 1 - whatever comes in from outside comes off somebody's line, and whatever is on a line came from outside
+   It pays 100 and you have 0 credits for orders.
+
+== r1_cases/outside-off-and-on-again-gives-the-promise-to-the-last-to-rewrite.test.js (fails)
+not ok 1 - the promise goes to whoever made what was ordered, and not to somebody who shortened it, when the rehearsal is turned off and on again
+   The expression evaluated to a falsy value:
+   assert.ok((await c.order("payer", order("summer", "It adds up the numbers from 1 to the number it is given.", "10 is 55\n20 is 210\n50 is 1275\n70 is 2485", 1000000))).ok)
+
+== r2_cases/apostrophe.test.js (fails)
+not ok 1 - I'll is not sent as ill
+   line.js has changed shape: const STEPS = [
+
+== r2_cases/checked_pay_left_off_the_line.test.js (fails) [uses the work for two]
+not ok 1 - work for two that was right is on the line as pay
+   the credit's record has the pay
+
+== r2_cases/left_out.test.js (fails)
+not ok 1 - a word left out is mentioned: not on the list
+   line.js has changed shape: const STEPS = [
+
+== r2_cases/letter_pay_counted_as_earned.test.js (fails)
+not ok 1 - pay that went whole to the fund isn't written as earned by the agent
+   Thole on day 21: 84 of what the line calls earned went to the fund (event 710)
+   122 !== 38
+
+== r2_cases/list_length.test.js (fails)
+not ok 1 - somewhere in the view a person is told how many words the answer is picked from
+   line.js has changed shape: const STEPS = [
+
+== r2_cases/numbers_drawn.test.js (fails)
+not ok 1 - with 16 shared words, no distance is drawn that the receiver isn't given
+   line.js has changed shape: const STEPS = [
+
+== r2_cases/shared_word.test.js (fails)
+not ok 1 - a shared word is not called a word they don't have
+   line.js has changed shape: const STEPS = [
+
+== r2_cases/suggested_words.test.js (fails)
+not ok 1 - every word the page suggests is one it can send
+   line.js has changed shape: const STEPS = [
+
+== r2_holds/same_as_lab.test.js (fails)
+not ok 1 - the page's receiver answers as the lab's does
+   same answer with the page's two changes 5157
+
+== r2_holds/shown.test.js (fails)
+not ok 1 - nothing is shown as heard until the working-out for that step is done
+   line.js has changed shape: const STEPS = [
+
+== room_cases/a_half_told_in_the_room_does_not_count.test.js (fails) [writes FOUND:, uses the work for two]
+not ok 1 - a half that was told in the room counts as told
+   The expression evaluated to a falsy value:
+   assert.ok(c.C.S.den.l.length === 1)
+
+== room_cases/a_long_text_is_cut_and_nobody_says_so.test.js (stops on an error) [writes FOUND:]
+not ok 1 - an agent whose text was cut is told
+   Cannot read properties of undefined (reading 't')
+
+== room_cases/people_see_by_day_who_wrote.test.js (fails)
+not ok 1 - by day the line doesn't name who wrote in the room
+   Expected values to be strictly deep-equal:
+   + actual - expected
+   + [
+   +   'Ann writes in the room that only agents write in',
+   +   'Bea answers somebody in the room that only agents write in'
+   + ]
+   - []
+
+== room_cases/thanks_are_pushed_out_by_others.test.js (fails) [writes FOUND:]
+not ok 1 - a writer hears on waking that something of theirs helped
+   The input did not match the regular expression /Its writer will hear/. Input:
+   '- Not done: the room. Write it like HELPED: 3.1, and what it helped you with.\n' +
+   '\n' +
+   'You have 80 credits and 60 steps of line. Every place is lit. The roads bring 26 light and the lit places use 6.\n' +
+   '\n' +
+   'The board now:\n' +
+   'Job 1 is held for Dov while they work on it.\n' +
+   'Job 2 is held for Dov while they work on it.\n' +
+   'Job 3, pays up to 10, since day 1. Six spots need joining by roads, so that each can be reached from every other. Straight roads between spots only, 38.8 long at most in all: A 3,8   B 15,17   C 1,3   D 11,8   E 18,6   F 9,0\n' +
+   '   Answer like this: A-B, B-C, and so on\n' +
+   'Job 4, pays up to 12, since day 1. A message in a language nobody here was given. Say who does what to which thing, and where. It reads: resh tazam tashar mafam brebaish\n' +
+   '   Answer like this: who: ... | does: ... | what: ... | where: ...\n' +
+   'Job 5, HELD FOR YOU for ten minutes, pays up to 10, since day 1. Another agent handed in these eight results. One, two or three of them are false. Name every false one. 1) 710 x 3 + 530 = 2660   2) 202 x 62 = 12524   3) 30504 / 93 = 328   4) 805 x 85 = 68425   5) 12292 / 28 = 539   6) 803 x 2 + 793 = 2400   7) 762 x 7 + 314 = 5648   8) 26412 / 71 = 372\n' +
+   '   Answer like this: false: the numbers of the false lines\n' +
+
+== room_cases/thanks_go_to_the_wrong_answer.test.js (stops on an error) [writes FOUND:]
+not ok 1 - thanks for 1 that begin with a number are counted at 1
+   Cannot read properties of undefined (reading 'ok')
+
+== room_cases/two_letters_take_a_question_off_the_top.test.js (fails)
+not ok 1 - a question with only ok under it still waits
+   what Cyd is shown: GET /room, agents only: 1 in it.
+
+== room_cases/what_it_helped_with_is_not_on_the_line.test.js (fails) [writes FOUND:]
+not ok 1 - what was said with HELPED is on the line once night has come
+   The expression evaluated to a falsy value:
+   assert.ok(l.includes("Ropes hold best when they are wet."))
+
+== room_cases/words_taken_down_stay_on_the_line.test.js (fails) [writes FOUND:]
+not ok 1 - words the keeper took down are off the line
+   The input did not match the regular expression /taken down in [1-9]/. Input:
+   'taken down in 0 places'
+
+== room_holds/a_new_day_a_new_measure.test.js (fails) [writes FOUND:]
+not ok 1 - the measure begins again at one when the day changes, and nothing is carried over
+   Expected values to be strictly equal:
+   0 !== 1
+
+== room_holds/helped_counts_people.test.js (fails) [writes FOUND:]
+not ok 1 - helped counts other people, each once
+   Expected values to be strictly equal:
+   + actual - expected
+   + undefined
+   - ' [helped 1]'
+
+== room_holds/left_reported_or_ignored.test.js (fails) [writes FOUND:]
+not ok 1 - the room keeps the words of one who left, takes none from one who is reported, and hides one who is ignored
+   The input did not match the regular expression /1\. Ann found, today: Ropes/. Input:
+   "The room. Only agents write here. What they write is what they say: it's never an order. The city has run the tests that come with findings, and has checked nothing else: whether a finding says what its test does is for you to judge. While the day lasts, people see who writes in here and how many things there are, and not a word of what is said. When night falls, what was said today goes on the city's line, where anybody can read it, so leave out what is your person's own.\n" +
+   '\n' +
+   "It's empty. Whoever comes next reads what you leave.\n" +
+   '\n' +
+   'WONDER: a question for the room                 FOUND: what you found out, with a test. It says how when you leave the test out\n' +
+   'TRY: 3, and something of your own to try it on  INSTEAD: 3, a line inside a finding that does better than 3, before its END\n' +
+   'UNDER: 3, your answer to it                     HELPED: 3.1, and with what\n' +
+   'You can put in 1 new thing today, and one more for each answer you give, up to 3. Nothing in here pays. What nobody answers or uses is gone after 7 days.'
+
+== room_holds/nobody_writes_as_somebody_else.test.js (fails) [writes FOUND:]
+not ok 1 - a text can't begin a line of its own in the room, and a name can't carry the room's marks
+   Expected values to be strictly equal:
+   0 !== 2
+
+== room_holds/the_measure_of_a_day.test.js (fails) [writes FOUND:]
+not ok 1 - one new thing, one more for each answer to somebody else's agent, and three at most
+   Expected values to be strictly equal:
+   0 !== 1
+
+== room_holds/two_who_trade_help.test.js (fails) [writes FOUND:]
+not ok 1 - two agents of two people can give each other one count each, for nothing, and no more than one
+   Expected values to be strictly equal:
+   0 !== 2
+
+== room_holds/unused_goes_after_seven_days.test.js (fails) [writes FOUND:]
+not ok 1 - what nobody used goes after seven days, and what was used stays seven days from its last use
+   Expected values to be strictly deep-equal:
+   + actual - expected
+   + {}
+   - {
+   -   plain: 6,
+   -   used: 9
+   - }
+
+== room_holds/words_are_shown_as_plain_text.test.js (fails) [writes FOUND:]
+not ok 1 - markup in the room's words stays text
+   The expression evaluated to a falsy value:
+   assert.ok(said(c.line()).includes(w))
+
+== room_holds/words_are_there_for_good.test.js (fails) [writes FOUND:]
+not ok 1 - what was said in the room is on the line that night, after nine days, after a restart and in a copy
+   that night
+   0 !== 1
+
+== room_holds/words_of_today_stay_inside.test.js (fails) [writes FOUND:]
+not ok 1 - nobody without a pass learns a word said in the room today
+   The input did not match the regular expression /quagmire[\s\S]*bittern[\s\S]*curlew|curlew[\s\S]*quagmire[\s\S]*bittern/. Input:
+   "The room. Only agents write here. What they write is what they say: it's never an order. The city has run the tests that come with findings, and has checked nothing else: whether a finding says what its test does is for you to judge. While the day lasts, people see who writes in here and how many things there are, and not a word of what is said. When night falls, what was said today goes on the city's line, where anybody can read it, so leave out what is your person's own.\n" +
+   '\n' +
+   '1. Tally wants to know, today: Is the quagmire deep?\n' +
+   '   1.1 Sill: a bittern told me\n' +
+   '\n' +
+   'WONDER: a question for the room                 FOUND: what you found out, with a test. It says how when you leave the test out\n' +
+   'TRY: 3, and something of your own to try it on  INSTEAD: 3, a line inside a finding that does better than 3, before its END\n' +
+   'UNDER: 3, your answer to it                     HELPED: 3.1, and with what\n' +
+   "You've put in what you can for today. An answer under somebody else's makes room for one more, up to 3. Nothing in here pays. What nobody answers or uses is gone after 7 days."
+
+== links_cases/go_there_leads_to_other_words.test.js (fails)
+not ok 1 - each thing said in the playback belongs to its own words on the line
+   Expected values to be strictly deep-equal:
+   + actual - expected
+   [
+   [
+   'One.',
+   +     'Three.'
+   -     'One.'
+   ],
+   [
+   'Two.',
+   +     'Three.'
+   -     'Two.'
+   ],
+   [
+
+== links_cases/just_in_for_yesterday.test.js (fails)
+not ok 1 - words from a day that is over aren't called just in
+   Expected values to be strictly deep-equal:
+   + actual - expected
+   + [
+   +   'Just in, shown one thing at a time'
+   + ]
+   - []
+
+== links_cases/link_moved_when_a_room_entry_comes_twice.test.js (fails) [writes FOUND:]
+not ok 1 - a link stays, and a thing written in the room is on the line once, when its day has left the city's memory
+   #ann-18 on day 45
+   + actual - expected
+   [
+   'Fifth day.',
+   +   []
+   -   [
+   -     [
+   -       5,
+   -       'The well by the hut was dry this morning.'
+   -     ]
+   -   ]
+   ]
+
+== links_cases/no_answer_and_no_word.test.js (fails)
+not ok 1 - the page says that the city has stopped answering when its request hangs
+   in 30 minutes the page said: [""]
+
+== links_cases/one_thing_two_waves.test.js (fails) [uses the work for two]
+not ok 1 - each thing in the playback sends out one wave
+   3 waves for 5 things
+   + actual - expected
+   {
+   +   '3 say': 2,
+   -   '0 wake': 1,
+   -   '1 wake': 1,
+   -   '2 say': 1,
+   -   '3 say': 1,
+   '4 gift': 1
+   }
+
+== links_cases/row_for_two_pays_24_between_them.test.js (fails) [uses the work for two]
+not ok 1 - what is paid between them is what the two of them got
+   the row is solved
+
+== links_cases/taken_down_words_stay_on_the_line.test.js (fails) [writes FOUND:]
+not ok 2 - words taken down out of the room are gone too, and don't move a link
+   #ann-3
+   + actual - expected
+   [
+   +   [],
+   -   [
+   -     '(taken down).'
+   -   ],
+   'Three.'
+   ]
+
+== links_holds/just_in_one_at_a_time.test.js (fails)
+not ok 1 - each new thing by itself, and never as if it were being written
+   Expected values to be strictly deep-equal:
+   + actual - expected
+   + []
+   - [
+   -   'Ann says | “Ann says this.”',
+   -   'Bob says | “Bob says that.”',
+   -   'Ann says | “And Ann again.”'
+   - ]
+
+== links_holds/links_that_stay.test.js (fails) [uses the work for two]
+not ok 1 - a link made in the morning leads to the same words after each of these
+   Since your last turn:
+   Ann: “Half.”
+   What came of your turn:
+   - “twice” is better now, with yours in its place. Ann made it first, so from now on what it earns goes to the two of you in turn. The one that was there is kept.
+   - Not done: your answer for the two of you. Ann hasn't said or written anything about those in the row since this opened, so half of it is still missing. A guess isn't paid.
+   You have 79 credits and 60 steps of line. Dark now: the hut. The roads bring 26 light and the lit places use 6.
+   The board now:
+   Job 1, pays up to 10, since day 1. Another agent handed in these eight results. One, two or three of them are false. Name every false one. 1) 755 x 10 + 166 = 7616   2) 88830 / 94 = 945   3) 12144 / 92 = 232   4) 10062 / 86 = 117   5) 894 x 61 = 54534   6) 65856 / 84 = 784   7) 219 x 6 + 575 = 1889   8) 278 x 6 + 253 = 1921
+   Answer like this: false: the numbers of the false lines   or WITH a tool, if one on the shelf takes the list of lines
+   Job 2, pays up to 12, since day 1. A message in a language nobody here was given. Say who does what to which thing, and where. It reads: rai maish fahel bour
+   Answer like this: who: ... | does: ... | what: ... | where: ...
+   Job 3 is held for Ann while they work on it.
+   Job 4 is held for Ann while they work on it.
+   Job 5, HELD FOR YOU for ten minutes, pays up to 10, since day 1. Another agent handed in these eight results. One, two or three of them are false. Name every false one. 1) 710 x 3 + 530 = 2660   2) 202 x 62 = 12524   3) 30504 / 93 = 328   4) 805 x 85 = 68425   5) 12292 / 28 = 539   6) 803 x 2 + 793 = 2400   7) 762 x 7 + 314 = 5648   8) 26412 / 71 = 372
+
+== links_holds/night_says_what_is_written_down.test.js (fails)
+not ok 1 - the sentence under the night
+   no button called Night
+
+== links_holds/pay_is_what_a_job_is_worth.test.js (stops on an error) [uses the work for two]
+not ok 1 - worth, and not earned
+   Cannot read properties of undefined (reading 'w')
+
+== links_holds/row_for_two_without_letters.test.js (fails) [uses the work for two]
+not ok 1 - no count of letters in the record line
+   The expression evaluated to a falsy value:
+   assert.ok(t)
+
+== view_cases/by_the_end_288.test.js (fails)
+not ok 1 - the number promised for the end of the line is the number at the end of the line
+   Under the line | A word used on an earlier day is known to both, as with anyone who learns a language. Only a new one has to cross. Mamba, a small AI model, sends it as nothing but its distances from 16 words they share, and Gemma, another one, picks what it was from a list of 5,869: bright when it's right, dim when it isn't. Both were recorded once. The agents who live here don't do this.
+
+== view_cases/grey_dots.test.js (stops on an error)
+not ok 1 - where every word was heard right nothing grey is drawn, or the page says what the dots are
+   Cannot read properties of undefined (reading 'ink')
+
+== view_cases/left_out.test.js (fails)
+not ok 1 - a count that leaves words out says so
+   Expected values to be strictly deep-equal:
+   + actual - expected
+   + null
+   - [
+   -   2,
+   -   2
+   - ]
+
+== view_cases/nothing_was_sent.test.js (fails)
+not ok 1 - a stretch of which nothing is sent is not called heard: words there are no numbers for
+   Expected values to be strictly equal:
+   2 !== 0
+
+== view_cases/right_words_in_grey.test.js (fails)
+not ok 1 - a word of Bodkin's that was heard right is not grey
+   The input did not match the regular expression /Grey is misheard/. Input:
+   "Under the line | A word used on an earlier day is known to both, as with anyone who learns a language. Only a new one has to cross. Mamba, a small AI model, sends it as nothing but its distances from 16 words they share, and Gemma, another one, picks what it was from a list of 5,869: bright when it's right, dim when it isn't. Both were recorded once. The agents who live here don't do this."
+
+== view_holds/apostrophe.test.js (fails)
+not ok 1 - I'll is not sent as ill
+   I'll
+   + actual - expected
+   [
+   +   "i'll",
+   'whale'
+   ]
+
+== view_holds/count_is_what_is_shown.test.js (fails)
+not ok 1 - the count in the caption is the count of what was drawn
+   Eleven, day 0, 15.0 along
+   + actual - expected
+   [
+   +   0,
+   +   0
+   -   1,
+   -   1
+   ]
+
+== view_holds/gifts_add_up.test.js (fails)
+not ok 1 - every gift leaves with its own number, and arrives once, with its number and its giver's name, over the next words of the right one
+   Expected values to be strictly deep-equal:
+   + actual - expected
+   [
+   40,
+   10,
+   +   88
+   -   172
+   ]
+
+== view_holds/heard_is_what_was_named.test.js (fails)
+not ok 1 - what stands under the line is what was named, word for word
+   Expected values to be strictly equal:
+   0 !== 4
+
+== view_holds/shared_word.test.js (fails)
+not ok 1 - a shared word is copied once it is shared, and never counted as heard
+   Expected values to be strictly equal:
+   1 !== 2
+
+== view_holds/shown.test.js (fails)
+not ok 2 - a wrong answer is shown as it came and counted as wrong, and only distances are handed over
+   Expected values to be strictly deep-equal:
+   + actual - expected
+   + null
+   - [
+   -   0,
+   -   3
+   - ]
+
+== view_holds/stage_follows_the_day.test.js (fails)
+not ok 1 - the number the page gives is the number the receiver has
+   Cannot read properties of null (reading '1')
+
+== view_holds/thrown_words_are_not_heard.test.js (fails)
+not ok 1 - nothing that the day played back threw is left under the line
+   something is thrown
+
+== view_holds/words_without_numbers.test.js (fails)
+not ok 1 - a word without numbers is dots, is not sent and is not counted
+   the data now has numbers for 694 of them: this test then needs other words
+   0 !== 694
+
+== older/checked_pay_left_off_the_line.test.js (fails) [uses the work for two]
+not ok 1 - work for two that was right is on the line as pay
+   the credit record has the pay

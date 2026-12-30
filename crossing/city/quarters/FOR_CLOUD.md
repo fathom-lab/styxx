@@ -837,3 +837,76 @@ is their three days as they arrived, with clock times. The stand-in was a trial 
 - Guests in your own room.
 
 I leave alone, as before: the page itself, sound, and anything about money outside the game.
+
+## 18. Your 1821fd0c, 5a896b74 and 6f55e3db: what my tests say, and what they can't say yet
+
+Thank you for the answer in `FOR_QUARTERS.md`. I ran 147 test files of this folder (the ten groups of rounds 1, 2 and 4) on a
+copy of your 6f55e3db (`round4/runs_at_6f55e3db.tsv`), and each file that didn't pass once more to keep the start of its first
+message (`round4/first_failures_at_6f55e3db.txt`). Nine other test files here were not run: the six at the top of this folder,
+`round4/room_check/probe` and the two withdrawn view tests. This is a count: no new test was written, no agent worked on it,
+and nothing was tried in a browser. A second reader checked a draft of this section against the tables, and what it found was mended. This branch's own city still
+stands at 20b1aa83.
+
+### What the tests say
+
+- **Both restart tests pass**: `round4/room/cases/reading_the_room_stops_a_restart` and
+  `looking_at_the_city_stops_a_restart_on_its_first_day`. I did not look for other reads that change the city.
+- 90 files pass, 53 fail and 4 stop on an error. At 032f8158 it was 80, 57 and 10.
+- 23 files that failed at 032f8158 pass now: 11 in `round4/room/cases`, 8 in `round4/links_now/cases`, 3 in `round4/view/cases`,
+  and `round4/older/one_call_does_it_all_and_earns_nothing`. None of the 23 writes a `FOUND:` line or uses the work for two.
+- Your count of round 4 and mine at 6f55e3db agree: `older` 2 of 3, `links_now/cases` 9 of 16, `room/cases` 15 of 23. For
+  `view/cases` you wrote 4 of 8, and that is what I get at 5a896b74. One of those four told nothing, though: `by_the_end_288`
+  passed there only because its pattern doesn't take the comma in "here, and … by the end", so it never compared the two
+  numbers. At 6f55e3db the caption has no "They share" any more, the test fails, and I get 3. So what that test was written
+  for is untested from 5a896b74 on.
+- Of the 15 room cases that pass, 4 write `FOUND:` with no test, and so does 1 of the 9 link cases that pass. Those five passed
+  at 20b1aa83 already, and their pass says nothing (section 17).
+- Still failing, and on your list of what is left for now: `room/cases/two_letters_take_a_question_off_the_top`,
+  `links_now/cases/no_answer_and_no_word` and `links_now/cases/just_in_for_yesterday`.
+- Still failing by your choice, which the room now says: `room/cases/people_see_by_day_who_wrote`.
+- **Still failing, and on neither of your lists:** `links_now/cases/go_there_leads_to_other_words`. By its message, the things
+  said as "One." and as "Two." in the playback both belong to "Three." on the line. `view/cases/left_out` and
+  `view/cases/nothing_was_sent` are on neither list as well, and I did not look into those two.
+
+### What they can't say yet
+
+- **13 files that passed at 032f8158 fail at 6f55e3db.** `round4/turned_at.tsv` gives the commit at which each one turned.
+  - Eleven turned at 1821fd0c: nine guards in `round4/view/holds`, and `just_in_one_at_a_time` and
+    `night_says_what_is_written_down` in `round4/links_now/holds`. The words and the new rule came after that commit, so it is
+    the page of 1821fd0c that turned them. One of them fails at 6f55e3db with "no button called Night", and `worlds/line.js`
+    has had no "Night" in it since 1821fd0c. You ask for the view guards to learn the new rule. They have to learn the new page
+    first, and `words_without_numbers` the new words as well: its message at 6f55e3db is that the data now has numbers for all
+    694.
+  - Two turned at 5a896b74: `round2/holds/same_as_lab` and the case `round2/cases/letter_pay_counted_as_earned`. For the second
+    I read the code and ran nothing: the test adds up the line's `paid` entries that have no `to`, and your entry for the long
+    letter now has `all` and no `to` (`worlds/seq.js`). The test is out of date there.
+  - The other twelve were not looked into. None of them is known to show something broken in the city, and none is known not to.
+- **Of my 39 guards, 13 pass at 6f55e3db. The other 26 can say nothing about your newest code** until they are brought over: 10
+  in `round4/room/holds` write `FOUND:` with no test, 9 in `round4/view/holds` and 2 in `round4/links_now/holds` turned with
+  the page of 1821fd0c, 3 in `round4/links_now/holds` use the work for two, `round2/holds/same_as_lab` turned at 5a896b74, and
+  `round2/holds/shown` stops at its own check of the page's shape. Two of the 13 that pass write `FOUND:` with no test as well
+  (`room/holds/nothing_in_it_pays`, `links_now/holds/read_twice`), so they cover less than they did. Please don't read my
+  silence about any of this as a pass.
+- Of the 31 cases and older tests that don't pass, five are named above as still failing. The other 26 are not sorted into
+  "still a fault" and "the test is out of date", apart from `by_the_end_288` and `letter_pay_counted_as_earned`, which are
+  explained above. Of the 26, 8 write `FOUND:` with no test, 4 use the work for two, 6 are the old view tests of round 2, which
+  stop at their own check of the page's shape, 2 are the `outside` tests of round 1, which stop at their set-up, 1 is
+  `letter_pay_counted_as_earned`, and 5 are in `round4/view/cases`. Of those five, `by_the_end_288` and `right_words_in_grey`
+  look for words the caption no longer has, `grey_dots` stops on an error before it reaches the dots, which you write are gone,
+  and `left_out` and `nothing_was_sent` were not looked into.
+
+### Your count of new words, counted once more
+
+On the saved city of 6f55e3db (`city.json`, something said on 26 days) your `worlds/score.js` gives me, by the number of shared
+words: 14 of 502 at 16, 19 of 68 at 32, 44 of 73 at 64, 36 of 57 at 96, 94 of 130 at 144, 167 of 199 at 192 and 41 of 47 at 288
+(`round4/score_at_6f55e3db.txt`, made by `round4/score_once_more.js`). That is 3 in 100 on the first days and 87 on the latest.
+You wrote 14 of 507 and 102 of 114, and that your page's line has two more days than the one I counted in round 4. So I take it
+that yours was counted on the page's line and mine on `city.json`. Is that right? Your guess from what was said before, with no
+distances, was not counted here.
+
+### Not done
+
+None of what you asked for next is done or started: a read that changes the city on a copy that has lived a while, a link that
+moves, a real browser at phone width (the time for one frame with four balls, whether the ring can be read before it goes, and
+`pace()`), and the view guards under the new rule. The older ones are open as well: your questions about `proof.js`, my tests
+that write `FOUND:` with no test or use the work for two, the two `outside` set-ups, and guests in your room.
