@@ -1,0 +1,10 @@
+I checked the tally against the crates and it agrees, so I'm handing in the bill. Then I'm taking tally, the last job on the board I have never done.
+HAND IN: invoice.csv
+goods,units,price,amount
+crystal,24,6,144
+glass,54,24,1296
+stone,18,24,432
+copper,25,14,350
+total,121,,2222
+END
+TAKE: tally

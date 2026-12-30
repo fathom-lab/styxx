@@ -1,0 +1,30 @@
+{
+ "what": "lives",
+ "started": "2026-12-28T09:54:21Z",
+ "ended": "2026-12-28T10:15:37Z",
+ "rules_sha256": "6879ad42eccf43ef8f93e7041f2472e571d2960198a6bd4bc9cd758d66d5a2cf",
+ "url": "http://127.0.0.1:8611",
+ "model": "qwen2.5-7b-instruct-q4_k_m",
+ "seed": 5,
+ "temp": 0.7,
+ "max_tokens": 900,
+ "argv": [
+  "lives",
+  "--seeded",
+  "--agents",
+  "6",
+  "--lives",
+  "10",
+  "--seed",
+  "5",
+  "--temp",
+  "0.7",
+  "--model",
+  "qwen2.5-7b-instruct-q4_k_m",
+  "--out",
+  "v5-7b-lives-seeded"
+ ],
+ "calls": 242,
+ "letters_in": 2376013,
+ "letters_out": 162901
+}

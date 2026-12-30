@@ -1,0 +1,22 @@
+{
+ "what": "shop",
+ "started": "2026-12-27T23:56:37Z",
+ "ended": "2026-12-27T23:57:35Z",
+ "url": "http://127.0.0.1:8611",
+ "model": "Qwen2.5-7B-Instruct-Q4_K_M",
+ "seed": 5,
+ "temp": 0.7,
+ "max_tokens": 900,
+ "argv": [
+  "shop",
+  "--n",
+  "40",
+  "--model",
+  "Qwen2.5-7B-Instruct-Q4_K_M",
+  "--out",
+  "7b-shop"
+ ],
+ "calls": 40,
+ "letters_in": 48599,
+ "letters_out": 6552
+}

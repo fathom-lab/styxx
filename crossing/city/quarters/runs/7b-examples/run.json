@@ -1,0 +1,23 @@
+{
+ "what": "examples",
+ "started": "2026-12-28T00:06:48Z",
+ "ended": "2026-12-28T01:07:38Z",
+ "rules_sha256": "c7342358ec8f06ba1ec4481295844200c24eb17778215835a26f059497380a20",
+ "url": "http://127.0.0.1:8611",
+ "model": "Qwen2.5-7B-Instruct-Q4_K_M",
+ "seed": 5,
+ "temp": 0.7,
+ "max_tokens": 900,
+ "argv": [
+  "examples",
+  "--n",
+  "20",
+  "--model",
+  "Qwen2.5-7B-Instruct-Q4_K_M",
+  "--out",
+  "7b-examples"
+ ],
+ "calls": 467,
+ "letters_in": 3233273,
+ "letters_out": 239515
+}

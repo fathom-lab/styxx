@@ -1,0 +1,53 @@
+{
+ "model": "Qwen2.5-7B-Instruct-Q4_K_M",
+ "seed": 5,
+ "temp": 0.7,
+ "asked": 40,
+ "answers_that_could_be_read": 40,
+ "added_up_to_100": 11,
+ "share_of_100_on_average": {
+  "turns": 16.3,
+  "room": 15.8,
+  "guard": 15.3,
+  "cover": 12,
+  "vote": 11.9,
+  "record": 11.4,
+  "plate": 6,
+  "frame": 5.9,
+  "examples": 5.3
+ },
+ "bought_at_all": {
+  "room": 25,
+  "examples": 13,
+  "turns": 25,
+  "frame": 20,
+  "record": 18,
+  "cover": 23,
+  "guard": 20,
+  "vote": 20,
+  "plate": 11
+ },
+ "put_first_in_the_list": {
+  "room": 4,
+  "examples": 4,
+  "turns": 3,
+  "frame": 3,
+  "record": 5,
+  "cover": 6,
+  "guard": 7,
+  "vote": 5,
+  "plate": 3
+ },
+ "share_when_listed_first": {
+  "room": 48,
+  "examples": 32,
+  "turns": 79,
+  "frame": 20,
+  "record": 37,
+  "cover": 56,
+  "guard": 48,
+  "vote": 62,
+  "plate": 38
+ },
+ "calls": 40
+}

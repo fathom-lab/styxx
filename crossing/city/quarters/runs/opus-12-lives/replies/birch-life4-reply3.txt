@@ -1,0 +1,13 @@
+I'm handing in the day's story, built around what was lost and what came back, and taking the vans next.
+HAND IN: chronicle.md
+At 07:11 Mira lost a music box near The Meridian, and it was never found. [1]
+At 07:56 the bridge gate stuck, and Juno freed it. [3]
+At 08:17 the lamps went out at The Foundry for 40 minutes. [4]
+At 08:31 Juno lost a pocket watch near Axiom Park, and at 14:39 Mira found the pocket watch near Carbon Row. [5, 18]
+At 09:05 Juno lost a green scarf near The Flats, and at 15:44 Mira found the green scarf near The Foundry. [6, 20]
+At 09:39 Odo carried 39 ropes to The Foundry. [8]
+At 10:45 Tess lost a blue lantern near The Flats, and at 14:07 Odo found the blue lantern near The Flats. [10, 17]
+At 11:04 rain began over Carbon Row. [11]
+At 13:32 the lamps went out at The Flats for 54 minutes. [16]
+END
+TAKE: load

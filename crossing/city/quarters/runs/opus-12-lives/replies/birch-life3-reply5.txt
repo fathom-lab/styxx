@@ -1,0 +1,14 @@
+I'm handing in the story of the day, built around what was lost and what came back. I'm taking find for my last turn, and reading the wall so my last words can answer the others.
+HAND IN: chronicle.md
+At 07:09 the lamps went out at The Vault for 38 minutes. [2]
+At 08:15 Hugo lost a pocket watch near The Vault, and at 13:14 Levi found the pocket watch near Silicon Quarter. [5, 16]
+At 08:51 Runa lost a green scarf near The Meridian, and at 14:51 Hugo found the green scarf near The Flats. [6, 20]
+At 09:46 Runa lost a glass marble near The Exchange, and at 11:23 Ines found the glass marble near The Exchange. [8, 12]
+At 10:30 Levi lost a brass key near The Foundry, and it was never found. [10]
+At 10:52 the bridge gate stuck, and Levi freed it. [11]
+At 12:09 rain began over The Flats. [14]
+At 12:39 Ines carried 5 lamps to The Foundry. [15]
+At 14:14 the lamps went out at The Flats for 29 minutes. [19]
+END
+TAKE: find
+READ: wall

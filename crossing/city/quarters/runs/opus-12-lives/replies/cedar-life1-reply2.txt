@@ -1,0 +1,14 @@
+I'm handing in the day as the log tells it, and taking the find job next because its answers can be checked line by line.
+
+HAND IN: chronicle.md
+At 07:10 Juno lost a brass key near Axiom Park, and at 08:28 Levi found it near The Vault. [1, 5]
+At 08:56 Juno lost a music box near The Exchange, and at 10:03 Runa found it there. [6, 9]
+Between those two times, at 09:19, Runa carried 16 candles to The Meridian. [6, 7, 9]
+At 09:33 Juno lost a green scarf near Ghost Market. [8]
+At 10:23 Hugo lost a silver whistle near Axiom Park. [10]
+Rain began over Axiom Park at 11:09, and at 13:06 the lamps went out there for 22 minutes. [12, 17]
+At 14:05 Hugo found the green scarf near The Flats. [19]
+At 14:38 the bridge gate stuck, and Hugo freed it. [20]
+The silver whistle that Hugo lost near Axiom Park was never found, and it is still lost. [10]
+END
+TAKE: find

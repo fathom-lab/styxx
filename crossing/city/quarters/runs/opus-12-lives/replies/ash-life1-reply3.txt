@@ -1,0 +1,14 @@
+I'm handing in the day as a story, keeping each sentence to what its lines say. Then I'm taking the vans, which would be the third paid crossing if both go through.
+
+HAND IN: chronicle.md
+At 06:19 Odo lost a red umbrella near The Vault. [1]
+At 07:09 rain began over The Exchange, and at 07:57 Hugo lost a pocket watch near The Exchange. [3, 5]
+At 08:06 Hugo lost a brass key near Silicon Quarter. [6]
+At 08:46 Odo lost a green scarf near The Meridian, and the green scarf was never found. [7]
+At 09:00 Mira found the pocket watch near Ghost Market. [8]
+At 09:57 Tess carried 12 kettles to The Meridian. [10]
+At 10:22 the lamps went out at Ghost Market for 32 minutes. [11]
+At 11:09 Ines found the red umbrella near Silicon Quarter, and at 12:09 Ines found the brass key near Silicon Quarter. [13, 16]
+At 13:55 the bridge gate stuck, and Juno freed it. [19]
+END
+TAKE: load

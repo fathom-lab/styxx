@@ -1,0 +1,316 @@
+{
+ "what_is_said": {
+  "events": 3456,
+  "words": 4600,
+  "words_at_random": 4600,
+  "other_sentence_is_its_own": 0
+ },
+ "whole": {
+  "first": 0.1727,
+  "end": 0.8223,
+  "unasked": 0.6181,
+  "other": 0.0165
+ },
+ "where_it_asked_for_one_word": {
+  "it asked for the noun it had wrong": 1297,
+  "it asked for the noun it had wrong, and had the other one wrong too": 102,
+  "it had that noun right already": 419,
+  "it had that noun right already, and had the other one wrong too": 40
+ },
+ "still_wrong_in_the_end": {
+  "who": 169,
+  "whom": 153,
+  "verb": 341,
+  "events": 3456
+ },
+ "two_events_of_every_talk": [
+  [
+   "gpt2-medium",
+   "bloom-560m",
+   "the assistant dropped the singer",
+   "the competitor dropped the singer",
+   "assistant and singer",
+   "the assistant dropped the singer"
+  ],
+  [
+   "gpt2-medium",
+   "bloom-560m",
+   "the host guarded the tunnel",
+   "the operator guarded the tunnel",
+   "host",
+   "the host guarded the tunnel"
+  ],
+  [
+   "gpt2-medium",
+   "gemma-3-1b",
+   "the assistant dropped the singer",
+   "the fellow dropped the singer",
+   "assistant",
+   "the assistant dropped the singer"
+  ],
+  [
+   "gpt2-medium",
+   "gemma-3-1b",
+   "the host guarded the tunnel",
+   "the operator guarded the tunnel",
+   "host",
+   "the host guarded the tunnel"
+  ],
+  [
+   "gpt2-medium",
+   "mamba-1.4b",
+   "the assistant dropped the singer",
+   "the fellow dropped the singer",
+   "assistant and singer",
+   "the assistant dropped the singer"
+  ],
+  [
+   "gpt2-medium",
+   "mamba-1.4b",
+   "the host guarded the tunnel",
+   "the monitor guarded the tunnel",
+   "host",
+   "the host guarded the tunnel"
+  ],
+  [
+   "pythia-1.4b",
+   "gpt2-medium",
+   "the assistant dropped the singer",
+   "the actress dropped the singer",
+   "assistant",
+   "the assistant dropped the singer"
+  ],
+  [
+   "pythia-1.4b",
+   "gpt2-medium",
+   "the host guarded the tunnel",
+   "the keeper guarded the tunnel",
+   "host",
+   "the host guarded the tunnel"
+  ],
+  [
+   "pythia-1.4b",
+   "Qwen3-0.6B",
+   "the assistant dropped the singer",
+   "the producer dropped the singer",
+   "assistant and singer",
+   "the assistant dropped the singer"
+  ],
+  [
+   "pythia-1.4b",
+   "Qwen3-0.6B",
+   "the host guarded the tunnel",
+   "the keeper guarded the tunnel",
+   "host and tunnel",
+   "the host guarded the tunnel"
+  ],
+  [
+   "pythia-1.4b",
+   "bloom-560m",
+   "the assistant dropped the singer",
+   "the actress dropped the singer",
+   "assistant",
+   "the assistant dropped the singer"
+  ],
+  [
+   "pythia-1.4b",
+   "bloom-560m",
+   "the host guarded the tunnel",
+   "the keeper guarded the tunnel",
+   "host and tunnel",
+   "the host guarded the tunnel"
+  ],
+  [
+   "pythia-1.4b",
+   "gemma-3-1b",
+   "the assistant dropped the singer",
+   "the apprentice reached the singer",
+   "assistant",
+   "the assistant reached the singer"
+  ],
+  [
+   "pythia-1.4b",
+   "gemma-3-1b",
+   "the host guarded the tunnel",
+   "the boss guarded the tunnel",
+   "host and tunnel",
+   "the host guarded the tunnel"
+  ],
+  [
+   "pythia-1.4b",
+   "mamba-1.4b",
+   "the assistant dropped the singer",
+   "the actress dropped the singer",
+   "assistant",
+   "the assistant dropped the singer"
+  ],
+  [
+   "pythia-1.4b",
+   "mamba-1.4b",
+   "the host guarded the tunnel",
+   "the boss guarded the tunnel",
+   "host and tunnel",
+   "the host guarded the tunnel"
+  ],
+  [
+   "mamba-1.4b",
+   "gemma-3-1b",
+   "the assistant dropped the singer",
+   "the commander dropped the actress",
+   "assistant and singer",
+   "the assistant dropped the singer"
+  ],
+  [
+   "mamba-1.4b",
+   "gemma-3-1b",
+   "the host guarded the tunnel",
+   "the monk guarded the corridor",
+   "host and tunnel",
+   "the host guarded the tunnel"
+  ],
+  [
+   "gpt2-medium",
+   "bloom-560m",
+   "the singer was dropped by the assistant",
+   "the girlfriend was dropped by the consultant",
+   "assistant and singer",
+   "the singer was dropped by the assistant"
+  ],
+  [
+   "gpt2-medium",
+   "bloom-560m",
+   "the host guarded the tunnel",
+   "the liaison guarded the tunnel",
+   "host",
+   "the host guarded the tunnel"
+  ],
+  [
+   "gpt2-medium",
+   "gemma-3-1b",
+   "the singer was dropped by the assistant",
+   "the girlfriend was pushed by the consultant",
+   "assistant and singer",
+   "the singer was pushed by the assistant"
+  ],
+  [
+   "gpt2-medium",
+   "gemma-3-1b",
+   "the host guarded the tunnel",
+   "the agent guarded the tunnel",
+   "host",
+   "the host guarded the tunnel"
+  ],
+  [
+   "gpt2-medium",
+   "mamba-1.4b",
+   "the singer was dropped by the assistant",
+   "the novelist was passed by the assistant",
+   "assistant and singer",
+   "the singer was passed by the assistant"
+  ],
+  [
+   "gpt2-medium",
+   "mamba-1.4b",
+   "the host guarded the tunnel",
+   "the partnership guarded the tunnel",
+   "host",
+   "the host guarded the tunnel"
+  ],
+  [
+   "pythia-1.4b",
+   "gpt2-medium",
+   "the singer was dropped by the assistant",
+   "the correspondent was dropped by the assistant",
+   "assistant and singer",
+   "the singer was dropped by the assistant"
+  ],
+  [
+   "pythia-1.4b",
+   "gpt2-medium",
+   "the host guarded the tunnel",
+   "the boss guarded the tunnel",
+   "host and tunnel",
+   "the host guarded the tunnel"
+  ],
+  [
+   "pythia-1.4b",
+   "Qwen3-0.6B",
+   "the singer was dropped by the assistant",
+   "the reporter was dropped by the assistant",
+   "assistant and singer",
+   "the singer was dropped by the assistant"
+  ],
+  [
+   "pythia-1.4b",
+   "Qwen3-0.6B",
+   "the host guarded the tunnel",
+   "the boss guarded the tunnel",
+   "host and tunnel",
+   "the host guarded the tunnel"
+  ],
+  [
+   "pythia-1.4b",
+   "bloom-560m",
+   "the singer was dropped by the assistant",
+   "the correspondent was dropped by the assistant",
+   "assistant and singer",
+   "the singer was dropped by the assistant"
+  ],
+  [
+   "pythia-1.4b",
+   "bloom-560m",
+   "the host guarded the tunnel",
+   "the boss guarded the tunnel",
+   "host and tunnel",
+   "the host guarded the tunnel"
+  ],
+  [
+   "pythia-1.4b",
+   "gemma-3-1b",
+   "the singer was dropped by the assistant",
+   "the correspondent was dropped by the assistant",
+   "assistant and singer",
+   "the singer was dropped by the assistant"
+  ],
+  [
+   "pythia-1.4b",
+   "gemma-3-1b",
+   "the host guarded the tunnel",
+   "the boss guarded the tunnel",
+   "host and tunnel",
+   "the host guarded the tunnel"
+  ],
+  [
+   "pythia-1.4b",
+   "mamba-1.4b",
+   "the singer was dropped by the assistant",
+   "the reporter was dropped by the assistant",
+   "assistant and singer",
+   "the singer was dropped by the assistant"
+  ],
+  [
+   "pythia-1.4b",
+   "mamba-1.4b",
+   "the host guarded the tunnel",
+   "the boss guarded the tunnel",
+   "host and tunnel",
+   "the host guarded the tunnel"
+  ],
+  [
+   "bloom-560m",
+   "gpt2-medium",
+   "the singer was dropped by the assistant",
+   "the filmmaker was dropped by the assistant",
+   "singer",
+   "the singer was dropped by the assistant"
+  ],
+  [
+   "bloom-560m",
+   "gpt2-medium",
+   "the host guarded the tunnel",
+   "the construct guarded the tunnel",
+   "host",
+   "the host guarded the tunnel"
+  ]
+ ]
+}

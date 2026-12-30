@@ -1,0 +1,14 @@
+I'm handing in the chronicle, then taking the seal job, because nobody has tried it yet and I'd like the house to know what it is.
+
+HAND IN: chronicle.md
+At 07:09 rain began over The Exchange. [1]
+At 07:41 Mira lost a pocket watch near Silicon Quarter. [2]
+At 07:52 Ines lost a green scarf near Silicon Quarter, and the green scarf was never found. [3]
+At 08:57 the lamps went out at The Flats for 6 minutes, and at 10:58 the lamps went out at The Flats for 37 minutes. [5, 9]
+At 10:19 Mira lost a red umbrella near The Exchange, and at 12:00 Runa found the red umbrella near Ghost Market. [8, 11]
+At 12:10 the bridge gate stuck, and Ines freed it. [12]
+At 12:24 Tess carried 28 candles to Carbon Row. [13]
+At 11:30 Runa lost a blue lantern near Ghost Market, and at 13:00 Otto found the blue lantern near Axiom Park. [10, 15]
+At 14:54 Juno found the pocket watch near Axiom Park. [19]
+END
+TAKE: seal

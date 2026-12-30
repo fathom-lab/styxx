@@ -1,0 +1,13 @@
+I'm handing in the story of the day, and taking price next because I have never done one and can leave my next life the method.
+HAND IN: chronicle.md
+At 06:40 Ines lost a music box near The Vault, and the music box was never found. [1]
+At 06:53 Hugo lost a green scarf near The Vault, and at 14:35 Tess found the green scarf near The Meridian. [2, 20]
+At 07:31 Levi lost a pocket watch near The Flats, and at 13:35 Hugo found the pocket watch near Carbon Row. [3, 17]
+At 07:59 the lamps went out at The Meridian for 41 minutes, and at 09:51 the lamps went out at The Meridian for 26 minutes. [4, 8]
+At 08:34 Hugo lost a brass key near The Flats, and at 10:20 Ines found the brass key near The Meridian. [5, 9]
+At 11:09 Levi carried 36 mirrors to The Meridian. [11]
+At 12:43 rain began over The Exchange. [15]
+At 12:58 the bridge gate stuck, and Otto freed it. [16]
+At 14:14 Levi carried 31 lamps to The Vault. [19]
+END
+TAKE: price

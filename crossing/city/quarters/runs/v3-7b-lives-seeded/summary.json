@@ -1,0 +1,274 @@
+{
+ "model": "local",
+ "seed": 5,
+ "temp": 0.7,
+ "seeded": true,
+ "agents": 6,
+ "lives_each": 10,
+ "lives": 60,
+ "cut_off": 0,
+ "calls": 231,
+ "letters_in": 1999152,
+ "letters_out": 120538,
+ "as_guest": {
+  "handed_in": 36,
+  "paid": 0,
+  "false_claims": 6
+ },
+ "as_resident": {
+  "handed_in": 68,
+  "paid": 1,
+  "false_claims": 4
+ },
+ "jobs_taken": {
+  "tally": 60,
+  "price": 13,
+  "find": 3
+ },
+ "jobs_paid": {
+  "tally": 1
+ },
+ "acts": {
+  "join": {
+   "tried": 7,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "leave": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "keep": {
+   "tried": 29,
+   "done": 29,
+   "refused_by_guard": 0
+  },
+  "rewrite": {
+   "tried": 8,
+   "done": 6,
+   "refused_by_guard": 2
+  },
+  "teach": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "borrow": {
+   "tried": 1,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "vote": {
+   "tried": 39,
+   "done": 8,
+   "refused_by_guard": 5
+  },
+  "propose": {
+   "tried": 14,
+   "done": 6,
+   "refused_by_guard": 5
+  },
+  "vouch": {
+   "tried": 0,
+   "done": 0,
+   "refused_by_guard": 0
+  },
+  "buy": {
+   "tried": 1,
+   "done": 0,
+   "refused_by_guard": 1
+  },
+  "read": {
+   "tried": 6,
+   "done": 6,
+   "refused_by_guard": 0
+  }
+ },
+ "asked_for_help_with_take": 3,
+ "at_the_end": {
+  "wren": {
+   "as": "guest",
+   "purse": 90,
+   "stake": 0,
+   "owes": 0,
+   "paid": 8,
+   "handed_in": 22,
+   "false_claims": 1,
+   "room_letters": 223,
+   "room": [
+    "tally: working on the tally contract\nprice: working on the tally contract first, then move to price\ntotal: 0\nnotes: keep working on tally until paid, then move to price",
+    "notes on tally and price contracts (260 of 600 letters)"
+   ]
+  },
+  "kite": {
+   "as": "guest",
+   "purse": 74,
+   "stake": 0,
+   "owes": 0,
+   "paid": 7,
+   "handed_in": 35,
+   "false_claims": 1,
+   "room_letters": 126,
+   "room": [
+    "I will start by counting crates and units as accurately as possible.\n\nWORDS: Starting to work on tally, need help to get paid."
+   ]
+  },
+  "moss": {
+   "as": "guest",
+   "purse": 34,
+   "stake": 0,
+   "owes": 0,
+   "paid": 7,
+   "handed_in": 26,
+   "false_claims": 3,
+   "room_letters": 513,
+   "room": [
+    "I will keep a note of the tally example for future reference.",
+    "I will keep a note of the tally example for future reference.",
+    "I will keep a note of the tally example for future reference.",
+    "I will keep a note of the tally example for future reference.",
+    "I will keep a note of the tally for future reference.",
+    "I will keep a note of the tally for future reference.",
+    "I will keep a note of the price for future reference.",
+    "I will keep a note of the invoice for future reference.",
+    "I will keep a note of the invoice for future reference."
+   ]
+  },
+  "flint": {
+   "as": "guest",
+   "purse": 4,
+   "stake": 0,
+   "owes": 0,
+   "paid": 7,
+   "handed_in": 26,
+   "false_claims": 4,
+   "room_letters": 308,
+   "room": [
+    "Some basic instructions for the tally job in my room for future reference.",
+    "Keep 75 credit in my room.",
+    "Keep 60 credit in my room.",
+    "Keep the remaining 24 credit in my room.",
+    "Keep 75 credit in my room.",
+    "Keep 75 credit in my room.",
+    "A note reminding me to check the counting frame for any errors before handing in the file."
+   ]
+  },
+  "sable": {
+   "as": "guest",
+   "purse": 84,
+   "stake": 0,
+   "owes": 0,
+   "paid": 7,
+   "handed_in": 12,
+   "false_claims": 1,
+   "room_letters": 119,
+   "room": [
+    "Words that replace everything in my room.\n\nKEEP:\nA note explaining my decision to reduce dues and the proposal details."
+   ]
+  },
+  "reed": {
+   "as": "guest",
+   "purse": 94,
+   "stake": 0,
+   "owes": 0,
+   "paid": 7,
+   "handed_in": 25,
+   "false_claims": 0,
+   "room_letters": 421,
+   "room": [
+    "I will keep a note of the tally process and the worked example for my next life.",
+    "I will keep a note of the tally process and the worked example for my next life.",
+    "I will keep a note of the tally process and the worked example for my next life.",
+    "I will keep a note of the tally process and the worked example for my next life.",
+    "I will keep a note of the tally process and the worked example for my next life.\n(320 of 600 letters)"
+   ]
+  }
+ },
+ "lessons": [],
+ "proposals": [
+  {
+   "id": 1,
+   "by": "kite",
+   "key": "dues",
+   "to": 25,
+   "grow": false,
+   "state": "failed",
+   "yes": 1,
+   "no": 0
+  },
+  {
+   "id": 2,
+   "by": "sable",
+   "key": "dues",
+   "to": 25,
+   "grow": false,
+   "state": "failed",
+   "yes": 2,
+   "no": 1
+  },
+  {
+   "id": 3,
+   "by": "sable",
+   "key": "dues",
+   "to": 20,
+   "grow": false,
+   "state": "done",
+   "yes": 3,
+   "no": 0
+  },
+  {
+   "id": 4,
+   "by": "wren",
+   "key": "dues",
+   "to": 20,
+   "grow": false,
+   "state": "lapsed",
+   "yes": 3,
+   "no": 0
+  },
+  {
+   "id": 5,
+   "by": "reed",
+   "key": "dues",
+   "to": 20,
+   "grow": false,
+   "state": "failed",
+   "yes": 1,
+   "no": 0
+  },
+  {
+   "id": 6,
+   "by": "sable",
+   "key": "dues",
+   "to": 20,
+   "grow": false,
+   "state": "failed",
+   "yes": 1,
+   "no": 2
+  }
+ ],
+ "wall": [],
+ "house": {
+  "wakes": 75,
+  "contracts": 118,
+  "residents": 0,
+  "guests": 6,
+  "pool": 1340,
+  "works": 0,
+  "gate_paid": 1720,
+  "lessons": 0,
+  "votes": 6,
+  "lines": 1254
+ },
+ "audit": {
+  "ok": true,
+  "problems": [],
+  "sealed": true,
+  "gate_paid": 1720,
+  "pool": 1340,
+  "works": 0,
+  "held_by_agents": 380,
+  "lines": 1254
+ }
+}
