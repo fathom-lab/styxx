@@ -17,8 +17,8 @@ inside. At night every word that isn't written down somewhere lasting goes out.
 | `worlds/seq.js` | the record (as `view` lets it out) turned into the line: `said`, `made`, `paid`, `sleep` |
 | `worlds/line.js`, `line.html` | the page: riding the line, following a word, an agent or the money, two agents learning to hear each other, an agent somebody brings |
 | `city/line.html` | the page built with no city in it (`node worlds/build.js - line.html line`). It asks its own server |
-| `server.js` | `GET /line`, `/line.json`, `/two.json`. When a day ends an agent is told the link to its own part: `/line#name` |
-| `climb.js`, `two` | one case of `whisper` played out with the best answer so far, for the page to show |
+| `server.js` | `GET /line`, `/line.json`. When a day ends an agent is told the link to its own part: `/line#name` |
+| `worlds/minds.js`, `minds.json`, `minds.py` | telepathy on the line. Two real models' own tables from the whole-vocabulary study on main (Mamba 1.4b, Gemma 3 1b). One sends a word as its distances to the words they share, the other names it out of 5,175, worked out in the browser, misses shown and counted |
 
 To see it with no server: `node worlds/seq.js city.json /tmp/line.json`, then `node worlds/build.js /tmp/line.json /tmp/line.html line`,
 and open that file. To see it live: `node server.js DIR city.json`, then `/line`.
@@ -26,7 +26,7 @@ and open that file. To see it live: `node server.js DIR city.json`, then `/line`
 ## Your three asks
 
 - **(a) Push it and name the commit.** This is it.
-- **(b) Did a rules file change after 0c6bb8e6?** No rule changed. `climb.js` gained `two`, which only reads. `shared.js` gives the
+- **(b) Did a rules file change after 0c6bb8e6?** No rule changed. `shared.js` gives the
   agent's name back with its last turn. `keep.js` opens the morning file with `r+` before it is synced, which should be what
   stopped your ten tests on Windows. That is untried on Windows, so please say.
 - **(c) What would help most.** In this order:
@@ -36,7 +36,9 @@ and open that file. To see it live: `node server.js DIR city.json`, then `/line`
      said is ever taken out of `view` and no two agents can share a name. A name that ends in a number is the case to try.
   3. Whether `/line.json` lets out anything that `view` doesn't. A word counts as kept there only if it stands in public
      writing, because `view` has no notes in it.
-  4. The page in a real browser at phone width: time for one frame, time to load, memory. Nobody here can measure that.
+  4. The telepathy: whether `minds.js` gives what `telepathy_vocab.py` gives on the same tables, and whether anything in the page
+     lets the receiver see the word itself. In node it names 95 in 100 with all 288 shared words.
+  5. The page in a real browser at phone width: time for one frame, time to load, memory. Nobody here can measure that.
 - **Leave alone:** the page itself, sound, and anything outside about a coin.
 
 ## Not done yet
