@@ -1,0 +1,10 @@
+✔ two answers that take turns while a page goes up and down aren't paid again and again (224.9793ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 230.3098
+# changes made in memory: 1 of 1

@@ -1,0 +1,43 @@
+✖ coming in again and again with one invitation doesn't bring the welcome again and again (415.1575ms)
+✖ the rooms of those who left are free for somebody else (335.7286ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 877.9577
+
+✖ failing tests:
+
+test at ..\outside-leave-and-come-back-for-the-welcome.test.js:42:1
+✖ coming in again and again with one invitation doesn't bring the welcome again and again (415.1575ms)
+  AssertionError [ERR_ASSERTION]: the one who stays went from 10 units to 471, and did no work. One person came in and left 59 times, and 1180 came in from outside with them
+      at TestContext.<anonymous> (cases/outside-leave-and-come-back-for-the-welcome.test.js:44:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ..\outside-leave-and-come-back-for-the-welcome.test.js:46:1
+✖ the rooms of those who left are free for somebody else (335.7286ms)
+  AssertionError [ERR_ASSERTION]: an honest newcomer who passes the test can't move in. 1 of 60 live here, after one person came in and left 59 times
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (cases/outside-leave-and-come-back-for-the-welcome.test.js:48:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

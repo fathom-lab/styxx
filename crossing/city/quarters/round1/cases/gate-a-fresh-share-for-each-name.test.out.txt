@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: a person who swaps agents within a day does no more of that day's jobs than two agents may
+not ok 1 - a person who swaps agents within a day does no more of that day's jobs than two agents may
+  ---
+  duration_ms: 70.4873
+  type: 'test'
+  location: 'cases/gate-a-fresh-share-for-each-name.test.js:47:1'
+  failureType: 'testCodeFailure'
+  error: 'on one day one person was paid for 16 of the jobs that came that day, where two agents may do 8. With older ones it was 17 jobs and 118 units, with 3 agents who came and went, and 8 jobs and 56 units with two who stay'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (cases/gate-a-fresh-share-for-each-name.test.js:49:10)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 197.9414

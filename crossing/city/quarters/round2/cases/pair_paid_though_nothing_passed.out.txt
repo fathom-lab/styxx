@@ -1,0 +1,28 @@
+✖ a row isn't paid when nothing passed between the two (258.0652ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 378.0535
+
+✖ failing tests:
+
+test at cases\pair_paid_though_nothing_passed.test.js:12:1
+✖ a row isn't paid when nothing passed between the two (258.0652ms)
+  AssertionError [ERR_ASSERTION]: on day 12 both were paid 8, and nothing had passed between them
+  
+  8 !== null
+  
+      at TestContext.<anonymous> (cases/pair_paid_though_nothing_passed.test.js:15:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

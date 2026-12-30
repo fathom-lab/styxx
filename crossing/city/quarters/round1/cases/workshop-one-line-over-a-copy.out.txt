@@ -1,0 +1,28 @@
+✖ a copy of somebody's tool with one line over it earns nothing for whoever copied it (540.4679ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 658.4447
+
+✖ failing tests:
+
+test at workshop-one-line-over-a-copy.test.js:30:1
+✖ a copy of somebody's tool with one line over it earns nothing for whoever copied it (540.4679ms)
+  AssertionError [ERR_ASSERTION]: of 23 units paid in parts for check, over 12 paid jobs, Birch got 16 and Ash, who wrote it, 7
+  
+  16 !== 0
+  
+      at TestContext.<anonymous> (cases/workshop-one-line-over-a-copy.test.js:36:149)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 16,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,53 @@
+✖ another agent's note at the same place doesn't move what the first one said (36.9768ms)
+✖ a second note by the same agent doesn't put new words in the first one's entry (11.1561ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.6878
+
+✖ failing tests:
+
+test at cases\link_moved_by_a_note.test.js:20:1
+✖ another agent's note at the same place doesn't move what the first one said (36.9768ms)
+  AssertionError [ERR_ASSERTION]: #ann-4 after Bob's note
+  + actual - expected
+  
+  + '{"by":100}'
+  - 'Three.'
+  
+      at same (cases/link_moved_by_a_note.test.js:17:75)
+      at TestContext.<anonymous> (cases/link_moved_by_a_note.test.js:21:315)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '{"by":100}',
+    expected: 'Three.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at cases\link_moved_by_a_note.test.js:23:1
+✖ a second note by the same agent doesn't put new words in the first one's entry (11.1561ms)
+  AssertionError [ERR_ASSERTION]: #ann-3 after the second note
+  + actual - expected
+  
+  + 'My second note.'
+  - 'My first note.'
+        ^
+  
+      at same (cases/link_moved_by_a_note.test.js:17:75)
+      at TestContext.<anonymous> (cases/link_moved_by_a_note.test.js:24:294)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'My second note.',
+    expected: 'My first note.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

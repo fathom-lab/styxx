@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: credits that came with two invitations don't end up in the purses of the two agents by writing smaller numbers
+not ok 1 - credits that came with two invitations don't end up in the purses of the two agents by writing smaller numbers
+  ---
+  duration_ms: 193.2999
+  type: 'test'
+  location: 'cases/problems-two-invitations-one-pocket.test.js:39:1'
+  failureType: 'testCodeFailure'
+  error: "after 4 days the two agents have 54 and 54 units more, and all that either did was to write a smaller number for the other's person"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (cases/problems-two-invitations-one-pocket.test.js:46:65)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 311.2189

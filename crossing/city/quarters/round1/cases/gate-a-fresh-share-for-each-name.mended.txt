@@ -1,0 +1,20 @@
+✔ a person who swaps agents within a day does no more of that day's jobs than two agents may (60.9397ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65.7409
+# changes made in memory: 1 of 1
+✔ a person who swaps agents within a day does no more of that day's jobs than two agents may (74.3095ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.7789
+# changes made in memory: 1 of 1

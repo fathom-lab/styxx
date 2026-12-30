@@ -1,0 +1,32 @@
+✖ a promise outside is owed to whoever met the order, and never to whoever rewrote the tool later (46.7551ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159.8219
+
+✖ failing tests:
+
+test at shared-the-promise-goes-to-the-last-hand.test.js:28:1
+✖ a promise outside is owed to whoever met the order, and never to whoever rewrote the tool later (46.7551ms)
+  AssertionError [ERR_ASSERTION]: written down as owed to somebody who did not meet the order (Maker's person is 2)
+  + actual - expected
+  
+  + [
+  +   '5000 to person 3, for Later'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (cases/shared-the-promise-goes-to-the-last-hand.test.js:35:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '5000 to person 3, for Later' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,30 @@
+✖ pay that went whole to the fund isn't written as earned by the agent (41.1196ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 178.2739
+
+✖ failing tests:
+
+test at cases\letter_pay_counted_as_earned.test.js:17:1
+✖ pay that went whole to the fund isn't written as earned by the agent (41.1196ms)
+  AssertionError [ERR_ASSERTION]: Thole on day 21: 84 of what the line calls earned went to the fund (event 710)
+  
+  122 !== 38
+  
+      at TestContext.<anonymous> (cases/letter_pay_counted_as_earned.test.js:20:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 122,
+    expected: 38,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

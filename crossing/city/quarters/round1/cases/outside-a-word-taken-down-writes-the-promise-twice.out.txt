@@ -1,0 +1,30 @@
+✖ a promise that was made once and kept stays one promise, and kept, when the tool's name is taken down (46.1353ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.3483
+
+✖ failing tests:
+
+test at ..\outside-a-word-taken-down-writes-the-promise-twice.test.js:38:1
+✖ a promise that was made once and kept stays one promise, and kept, when the tool's name is taken down (46.1353ms)
+  AssertionError [ERR_ASSERTION]: promised once: 1000000. On record after the word was taken down: 2000000 in 2 lines, of which 1000000 still owed
+  + actual - expected
+  
+  + 2000000
+  - 1000000
+  
+      at TestContext.<anonymous> (cases/outside-a-word-taken-down-writes-the-promise-twice.test.js:42:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2000000,
+    expected: 1000000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

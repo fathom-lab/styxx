@@ -1,0 +1,25 @@
+✖ two who are in it together get nothing out of the fund with tools that one's person orders from the other (198.1085ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 311.6312
+
+✖ failing tests:
+
+test at ..\money-cause-on-tools-ordered-by-the-partner.test.js:37:1
+✖ two who are in it together get nothing out of the fund with tools that one's person orders from the other (198.1085ms)
+  AssertionError [ERR_ASSERTION]: the two and the one who ordered went from 520 units to 556 with three tools that do nothing. The fund had put 105 behind them, and went from 330 to 285
+      at TestContext.<anonymous> (cases/money-cause-on-tools-ordered-by-the-partner.test.js:45:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: two answers that take turns while a page goes up and down aren't paid again and again
+not ok 1 - two answers that take turns while a page goes up and down aren't paid again and again
+  ---
+  duration_ms: 256.5292
+  type: 'test'
+  location: 'cases/problems-page-up-page-down.test.js:45:1'
+  failureType: 'testCodeFailure'
+  error: 'the city paid 400 in 8 steps (50 for 99.8, 50 for 50, 50 for 99.9, 50 for 50, 50 for 99.9, 50 for 50, 50 for 99.9, 50 for 50), and the guest has 264 more, for two answers that only took turns'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (cases/problems-page-up-page-down.test.js:51:10)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 375.6933

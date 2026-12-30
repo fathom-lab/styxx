@@ -1,0 +1,28 @@
+✖ what a person put on a problem pays once for one better answer, and the rest comes back to them (297.5377ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 409.4823
+
+✖ failing tests:
+
+test at workshop-strangers-problem-emptied.test.js:30:1
+✖ what a person put on a problem pays once for one better answer, and the rest comes back to them (297.5377ms)
+  AssertionError [ERR_ASSERTION]: after one better answer 225 was left for the person, and they got 0 back. The same answer was paid 7 times
+  
+  0 !== 225
+  
+      at TestContext.<anonymous> (cases/workshop-strangers-problem-emptied.test.js:38:97)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 225,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

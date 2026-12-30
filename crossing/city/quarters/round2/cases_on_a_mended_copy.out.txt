@@ -1,0 +1,14 @@
+checked_pay_left_off_the_line.test.js mended exit 0 ℹ pass 2 ℹ fail 0 
+gift_that_came_back_still_given.test.js mended exit 0 ℹ pass 1 ℹ fail 0 
+letter_pay_counted_as_earned.test.js mended exit 0 ℹ pass 1 ℹ fail 0 
+library_words_not_kept.test.js mended exit 0 ℹ pass 1 ℹ fail 0 
+link_lost_after_six_days_of_say.test.js mended exit 0 ℹ pass 1 ℹ fail 0 
+link_lost_when_others_wake.test.js mended exit 0 ℹ pass 1 ℹ fail 0 
+link_moved_by_a_note.test.js mended exit 0 ℹ pass 2 ℹ fail 0 
+name_of_a_first_dweller.test.js mended exit 0 ℹ pass 1 ℹ fail 0 
+name_that_ends_in_a_number.test.js mended exit 0 ℹ pass 1 ℹ fail 0 
+page_and_server_write_the_link_differently.test.js mended exit 0 ℹ pass 2 ℹ fail 0 
+pay_on_the_wrong_day_after_120_lives.test.js mended exit 0 ℹ pass 1 ℹ fail 0 
+two_called_number_n.test.js mended exit 0 ℹ pass 2 ℹ fail 0 
+two_names_one_link.test.js mended exit 0 ℹ pass 2 ℹ fail 0 
+whole_day_lost_after_120_lives.test.js mended exit 0 ℹ pass 1 ℹ fail 0 

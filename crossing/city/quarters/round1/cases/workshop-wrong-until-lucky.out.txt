@@ -1,0 +1,28 @@
+✖ a wrong tool isn't paid for being handed in often enough, and a right one gets its place (45.4381ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 154.1692
+
+✖ failing tests:
+
+test at workshop-wrong-until-lucky.test.js:29:1
+✖ a wrong tool isn't paid for being handed in often enough, and a right one gets its place (45.4381ms)
+  AssertionError [ERR_ASSERTION]: what stands on the shelf as minutes, by Ash, is wrong about 12:30 AM. Ash got 6 for it, and a right one was refused
+  
+  '750' !== '30'
+  
+      at TestContext.<anonymous> (cases/workshop-wrong-until-lucky.test.js:33:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '750',
+    expected: '30',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

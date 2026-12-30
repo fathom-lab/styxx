@@ -1,0 +1,10 @@
+✔ one who writes REST each day and is awake each day pays rent like the others (282.535ms)
+✔ one whose purse lies on its own order each night pays rent like the others (206.3603ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 499.6711

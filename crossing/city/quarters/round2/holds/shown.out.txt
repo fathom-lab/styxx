@@ -1,0 +1,10 @@
+✔ nothing is shown as heard until the working-out for that step is done (1928.4389ms)
+✔ the words shown are the ones hear names, right or wrong, and hear is handed only the distances (1821.7642ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3851.5981

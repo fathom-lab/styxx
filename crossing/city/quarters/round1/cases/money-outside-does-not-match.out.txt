@@ -1,0 +1,28 @@
+✖ whatever comes in from outside comes off somebody's line, and whatever is on a line came from outside (21.5619ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 143.7905
+
+✖ failing tests:
+
+test at ..\money-outside-does-not-match.test.js:39:1
+✖ whatever comes in from outside comes off somebody's line, and whatever is on a line came from outside (21.5619ms)
+  AssertionError [ERR_ASSERTION]: 240 came in from outside with two guests and two orders, and people's lines fell by 200, so 40 came in off nobody's line. 200 had been written on lines without leaving outside
+  
+  40 !== 0
+  
+      at TestContext.<anonymous> (cases/money-outside-does-not-match.test.js:45:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 40,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

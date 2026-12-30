@@ -1,0 +1,54 @@
+TAP version 13
+# Subtest: whoever does nothing on the work for two is paid nothing for it
+not ok 1 - whoever does nothing on the work for two is paid nothing for it
+  ---
+  duration_ms: 239.1678
+  type: 'test'
+  location: 'cases/problems-half-is-enough.test.js:59:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    units Ash got for work that Ash never touched (one half left 8 orders, it was found on try 8, and 8 went to the one who tried)
+    
+    8 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 8
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (cases/problems-half-is-enough.test.js:61:10)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: the work for two is over after the 14 days that it says, and pays nothing later
+not ok 2 - the work for two is over after the 14 days that it says, and pays nothing later
+  ---
+  duration_ms: 267.6221
+  type: 'test'
+  location: 'cases/problems-half-is-enough.test.js:63:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    units the city paid for a puzzle 23 days after it began, where the text says that it stays open for 14
+    
+    24 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 24
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (cases/problems-half-is-enough.test.js:65:10)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 644.1083

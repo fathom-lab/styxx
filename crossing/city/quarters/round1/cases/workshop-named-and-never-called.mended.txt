@@ -1,0 +1,10 @@
+✔ a tool that an answer names and never calls takes no part of what the answer is paid (375.5199ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 382.7084
+# changes made in memory: 2 of 2

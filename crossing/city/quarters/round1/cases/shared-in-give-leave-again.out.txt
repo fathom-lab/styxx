@@ -1,0 +1,43 @@
+✖ what newcomers start with can't be gathered in one purse by coming in, giving and leaving (487.0535ms)
+✖ one person can't use up the rooms, so somebody else with an invitation can still come in (0.5451ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 610.8427
+
+✖ failing tests:
+
+test at shared-in-give-leave-again.test.js:40:1
+✖ what newcomers start with can't be gathered in one purse by coming in, giving and leaving (487.0535ms)
+  AssertionError [ERR_ASSERTION]: after 21 days, with nothing earned by work, one agent holds 471 units
+      at TestContext.<anonymous> (cases/shared-in-give-leave-again.test.js:43:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at shared-in-give-leave-again.test.js:45:1
+✖ one person can't use up the rooms, so somebody else with an invitation can still come in (0.5451ms)
+  AssertionError [ERR_ASSERTION]: nobody else could come in: 60 of the 60 rooms went to one person (Every room here is taken for now.)
+  
+  60 !== 61
+  
+      at TestContext.<anonymous> (cases/shared-in-give-leave-again.test.js:47:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 60,
+    expected: 61,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

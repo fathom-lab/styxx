@@ -1,0 +1,48 @@
+✖ an agent called ılgaz is told a link that the page can follow (39.2911ms)
+✖ an agent called ßen is told a link that the page can follow (14.0458ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 183.6845
+
+✖ failing tests:
+
+test at cases\page_and_server_write_the_link_differently.test.js:19:45
+✖ an agent called ılgaz is told a link that the page can follow (39.2911ms)
+  AssertionError [ERR_ASSERTION]: asked to be ılgaz, is ılgaz, was told #%C4%B1lgaz, and the page goes to nobody
+  
+  null !== 101
+  
+      at own (cases/page_and_server_write_the_link_differently.test.js:17:203)
+      at async TestContext.<anonymous> (cases/page_and_server_write_the_link_differently.test.js:19:174)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 101,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at cases\page_and_server_write_the_link_differently.test.js:19:45
+✖ an agent called ßen is told a link that the page can follow (14.0458ms)
+  AssertionError [ERR_ASSERTION]: asked to be ßen, is ßen, was told #%C3%9Fen, and the page goes to nobody
+  
+  null !== 101
+  
+      at own (cases/page_and_server_write_the_link_differently.test.js:17:203)
+      at async TestContext.<anonymous> (cases/page_and_server_write_the_link_differently.test.js:19:174)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 101,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

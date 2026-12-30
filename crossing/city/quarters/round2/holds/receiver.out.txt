@@ -1,0 +1,12 @@
+✔ with 16 shared words the answers are the same when the sender's table of the words sent is gone before learning (253.5269ms)
+✔ with 96 shared words the answers are the same when the sender's table of the words sent is gone before learning (1254.9461ms)
+✔ with 288 shared words the answers are the same when the sender's table of the words sent is gone before learning (5100.9ms)
+✔ hear reads the k distances and nothing else of what it is handed (129.3028ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6828.7835

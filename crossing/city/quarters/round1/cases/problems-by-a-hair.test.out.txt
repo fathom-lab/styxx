@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: on a problem of the city's own, an answer in sixteen slices isn't paid twice what it is paid whole
+not ok 1 - on a problem of the city's own, an answer in sixteen slices isn't paid twice what it is paid whole
+  ---
+  duration_ms: 756.3615
+  type: 'test'
+  location: 'cases/problems-by-a-hair.test.js:51:1'
+  failureType: 'testCodeFailure'
+  error: 'the same last answer is paid 24 whole and 64 in 16 slices, where a hundredth is worth 1.5 and all of them come to 30 at the most'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (cases/problems-by-a-hair.test.js:53:73)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: on a person's problem, an answer in slices takes no more of the person's credits than the same answer whole
+not ok 2 - on a person's problem, an answer in slices takes no more of the person's credits than the same answer whole
+  ---
+  duration_ms: 203.6862
+  type: 'test'
+  location: 'cases/problems-by-a-hair.test.js:55:1'
+  failureType: 'testCodeFailure'
+  error: "the same last answer takes 40 of the person's credits whole and 88 in 22 slices, where all of it comes to 49 at the most"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (cases/problems-by-a-hair.test.js:57:89)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1084.9844

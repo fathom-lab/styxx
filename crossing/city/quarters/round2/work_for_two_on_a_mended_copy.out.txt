@@ -1,0 +1,12 @@
+cases/half_was_told_and_count_says_none.test.js
+ℹ pass 2
+ℹ fail 0
+cases/letter_count_takes_in_other_talk.test.js
+ℹ pass 1
+ℹ fail 0
+cases/pair_paid_though_nothing_passed.test.js
+ℹ pass 1
+ℹ fail 0
+cases/row_stays_open_past_its_14_days.test.js
+ℹ pass 1
+ℹ fail 0

@@ -1,0 +1,31 @@
+✖ a link to something said out loud with SAY leads to the same words a week later (199.3717ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 326.3653
+
+✖ failing tests:
+
+test at cases\link_lost_after_six_days_of_say.test.js:19:1
+✖ a link to something said out loud with SAY leads to the same words a week later (199.3717ms)
+  AssertionError [ERR_ASSERTION]: #ann-2 on the seventh day with a SAY in it
+  + actual - expected
+  
+  + 'Turn 2 of day 1.'
+  - 'Out loud on day 1.'
+  
+      at same (cases/link_lost_after_six_days_of_say.test.js:17:75)
+      at TestContext.<anonymous> (cases/link_lost_after_six_days_of_say.test.js:21:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Turn 2 of day 1.',
+    expected: 'Out loud on day 1.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

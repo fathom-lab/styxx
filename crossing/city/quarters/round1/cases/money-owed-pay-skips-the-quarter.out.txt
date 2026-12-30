@@ -1,0 +1,25 @@
+✖ whoever made the tool gets the same part of the pay, whether it's paid today or tomorrow (720.6065ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 832.9663
+
+✖ failing tests:
+
+test at ..\money-owed-pay-skips-the-quarter.test.js:45:1
+✖ whoever made the tool gets the same part of the pay, whether it's paid today or tomorrow (720.6065ms)
+  AssertionError [ERR_ASSERTION]: of the same 50, the maker of the tool got 12 when it was paid at once, and 0 when part of it was paid the next morning. The one who sent it in got 23 and 35
+      at TestContext.<anonymous> (cases/money-owed-pay-skips-the-quarter.test.js:48:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

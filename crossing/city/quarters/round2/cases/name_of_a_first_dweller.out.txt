@@ -1,0 +1,29 @@
+✖ a newcomer who asks to be called Eleven is told a link to its own part (115.9221ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 237.3318
+
+✖ failing tests:
+
+test at cases\name_of_a_first_dweller.test.js:19:1
+✖ a newcomer who asks to be called Eleven is told a link to its own part (115.9221ms)
+  AssertionError [ERR_ASSERTION]: asked to be Eleven, is Eleven, was told #eleven, and the page goes to Eleven (1)
+  
+  1 !== 109
+  
+      at own (cases/name_of_a_first_dweller.test.js:17:203)
+      at async TestContext.<anonymous> (cases/name_of_a_first_dweller.test.js:19:145)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 109,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

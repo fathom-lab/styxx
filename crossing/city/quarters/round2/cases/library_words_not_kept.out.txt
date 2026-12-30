@@ -1,0 +1,28 @@
+✖ a word that its writer put in the library is marked as kept, as seq.js and the page say it is (27.7015ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 156.7502
+
+✖ failing tests:
+
+test at cases\library_words_not_kept.test.js:17:1
+✖ a word that its writer put in the library is marked as kept, as seq.js and the page say it is (27.7015ms)
+  AssertionError [ERR_ASSERTION]: obelisk is in the library, and its mark on the line is 0
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (cases/library_words_not_kept.test.js:19:76)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

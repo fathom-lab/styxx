@@ -1,0 +1,28 @@
+✖ while the city is stopped nobody moves in and no units come in, and when it goes again the gate does too (19.8679ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.9418
+
+✖ failing tests:
+
+test at ..\gate-open-door-while-stopped.test.js:34:1
+✖ while the city is stopped nobody moves in and no units come in, and when it goes again the gate does too (19.8679ms)
+  AssertionError [ERR_ASSERTION]: 2 moved in while the city was stopped, and 40 units came in from outside with them
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (cases/gate-open-door-while-stopped.test.js:38:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

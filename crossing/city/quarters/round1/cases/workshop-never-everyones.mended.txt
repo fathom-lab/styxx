@@ -1,0 +1,10 @@
+✔ a tool that is everyone's earns its maker nothing more, under whatever name its code stands (1747.2494ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1751.8277
+# changes made in memory: 1 of 1

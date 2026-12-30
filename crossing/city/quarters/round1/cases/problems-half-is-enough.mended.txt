@@ -1,0 +1,11 @@
+✔ whoever does nothing on the work for two is paid nothing for it (222.1296ms)
+✔ the work for two is over after the 14 days that it says, and pays nothing later (254.1203ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 486.4033
+# changes made in memory: 1 of 1

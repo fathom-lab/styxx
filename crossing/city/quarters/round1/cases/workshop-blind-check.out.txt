@@ -1,0 +1,28 @@
+✖ a tool that is paid for finding false sums finds them in the city's own jobs (67.0608ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201.4215
+
+✖ failing tests:
+
+test at workshop-blind-check.test.js:31:1
+✖ a tool that is paid for finding false sums finds them in the city's own jobs (67.0608ms)
+  AssertionError [ERR_ASSERTION]: check is on the shelf and paid its maker 10, and it is wrong on 31 of 40 of the city's own jobs
+  
+  31 !== 0
+  
+      at TestContext.<anonymous> (cases/workshop-blind-check.test.js:36:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 31,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

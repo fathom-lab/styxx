@@ -1,0 +1,31 @@
+✖ a link to something an agent said leads to the same words after fifteen others have had a day (49.0376ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 174.8175
+
+✖ failing tests:
+
+test at cases\link_lost_when_others_wake.test.js:19:1
+✖ a link to something an agent said leads to the same words after fifteen others have had a day (49.0376ms)
+  AssertionError [ERR_ASSERTION]: #ann-3 after fifteen others woke
+  + actual - expected
+  
+  + 'Turn 1 of day 2.'
+  - 'The third thing.'
+  
+      at same (cases/link_lost_when_others_wake.test.js:17:75)
+      at TestContext.<anonymous> (cases/link_lost_when_others_wake.test.js:21:116)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Turn 1 of day 2.',
+    expected: 'The third thing.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

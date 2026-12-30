@@ -1,0 +1,31 @@
+✖ a link to the second thing an agent said isn't taken over by a newcomer whose name ends in a number (40.3367ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 184.6006
+
+✖ failing tests:
+
+test at cases\name_that_ends_in_a_number.test.js:19:1
+✖ a link to the second thing an agent said isn't taken over by a newcomer whose name ends in a number (40.3367ms)
+  AssertionError [ERR_ASSERTION]: #latch-2 after a newcomer asked to be called Latch 2 and is Latch 2
+  + actual - expected
+  
+  + '{"by":101}'
+  - 'Second of Latch.'
+  
+      at same (cases/name_that_ends_in_a_number.test.js:17:75)
+      at TestContext.<anonymous> (cases/name_that_ends_in_a_number.test.js:21:70)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '{"by":101}',
+    expected: 'Second of Latch.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

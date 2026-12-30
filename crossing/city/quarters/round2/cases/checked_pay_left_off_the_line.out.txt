@@ -1,0 +1,43 @@
+✖ work for two that was right is on the line as pay (37.9213ms)
+✖ a mended road that paid is on the line as pay (12.8056ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 202.763
+
+✖ failing tests:
+
+test at cases\checked_pay_left_off_the_line.test.js:18:1
+✖ work for two that was right is on the line as pay (37.9213ms)
+  AssertionError [ERR_ASSERTION]: the record holds 24 paid for checked work, and the line 0
+      at TestContext.<anonymous> (cases/checked_pay_left_off_the_line.test.js:19:339)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at cases\checked_pay_left_off_the_line.test.js:21:1
+✖ a mended road that paid is on the line as pay (12.8056ms)
+  AssertionError [ERR_ASSERTION]: the record holds 3 paid for checked work, and the line 0
+  
+  0 !== 3
+  
+      at TestContext.<anonymous> (cases/checked_pay_left_off_the_line.test.js:22:428)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

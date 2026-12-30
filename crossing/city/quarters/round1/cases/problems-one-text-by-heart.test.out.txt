@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: an answer that only knows by heart the text that GET /cases shows is paid nothing
+not ok 1 - an answer that only knows by heart the text that GET /cases shows is paid nothing
+  ---
+  duration_ms: 37.1949
+  type: 'test'
+  location: 'cases/problems-one-text-by-heart.test.js:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    units the guest has more, for an answer that packs no text but one (50 paid in all)
+    
+    35 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 35
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (cases/problems-one-text-by-heart.test.js:42:10)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 158.8668

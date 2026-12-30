@@ -1,0 +1,48 @@
+✖ an agent called Ann Lee is told a link to its own part when there is an Ann-Lee already (36.4348ms)
+✖ a name with no letter in it leads to its own part too (13.9058ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.9082
+
+✖ failing tests:
+
+test at cases\two_names_one_link.test.js:19:1
+✖ an agent called Ann Lee is told a link to its own part when there is an Ann-Lee already (36.4348ms)
+  AssertionError [ERR_ASSERTION]: asked to be Ann Lee, is Ann Lee, was told #ann-lee, and the page goes to Ann-Lee (100)
+  
+  100 !== 101
+  
+      at own (cases/two_names_one_link.test.js:17:203)
+      at async TestContext.<anonymous> (cases/two_names_one_link.test.js:19:156)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 100,
+    expected: 101,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at cases\two_names_one_link.test.js:20:1
+✖ a name with no letter in it leads to its own part too (13.9058ms)
+  AssertionError [ERR_ASSERTION]: asked to be '', is '', was told #-, and the page goes to -- (100)
+  
+  100 !== 101
+  
+      at own (cases/two_names_one_link.test.js:17:203)
+      at async TestContext.<anonymous> (cases/two_names_one_link.test.js:20:117)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 100,
+    expected: 101,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

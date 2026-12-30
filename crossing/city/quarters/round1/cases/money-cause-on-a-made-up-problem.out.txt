@@ -1,0 +1,25 @@
+✖ two who are in it together get nothing out of the fund with a problem they made up (199.6795ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 310.6396
+
+✖ failing tests:
+
+test at ..\money-cause-on-a-made-up-problem.test.js:37:1
+✖ two who are in it together get nothing out of the fund with a problem they made up (199.6795ms)
+  AssertionError [ERR_ASSERTION]: the two went from 420 units to 489 with a problem of their own, which the fund put 210 behind. The fund went from 330 to 242
+      at TestContext.<anonymous> (cases/money-cause-on-a-made-up-problem.test.js:46:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

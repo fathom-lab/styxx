@@ -1,0 +1,30 @@
+✖ a list of answers learned from the refusals is not paid as if it did the work (44.5093ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 155.8525
+
+✖ failing tests:
+
+test at workshop-order-by-heart.test.js:28:1
+✖ a list of answers learned from the refusals is not paid as if it did the work (44.5093ms)
+  AssertionError [ERR_ASSERTION]: a list of answers is on the shelf as isprime, and Birch had 10 and has 190
+  + actual - expected
+  
+  + '(n) => ([9, 15, 33, 49, 51, 21].includes(n) ? false : true)'
+  - undefined
+  
+      at TestContext.<anonymous> (cases/workshop-order-by-heart.test.js:35:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '(n) => ([9, 15, 33, 49, 51, 21].includes(n) ? false : true)',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

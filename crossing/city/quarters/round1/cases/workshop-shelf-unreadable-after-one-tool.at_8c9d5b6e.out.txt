@@ -1,0 +1,139 @@
+✖ (a) after one tool that names what every record carries, another agent can still MAKE a tool (52.177ms)
+✖ (b) and another agent can still OWN and BEAT as before (19.6572ms)
+✖ (c) and the next night runs (172.0128ms)
+✖ (d) after one tool that calls such a name, the nightly count reports no fault that is not there (13.67ms)
+✖ (e) and nothing was added to objects that the tool never touched (15.1733ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 395.7649
+
+✖ failing tests:
+
+test at cases\workshop-shelf-unreadable-after-one-tool.test.js:59:1
+✖ (a) after one tool that names what every record carries, another agent can still MAKE a tool (52.177ms)
+  AssertionError [ERR_ASSERTION]: Birch's MAKE, after Ash's tool
+  + actual - expected
+  
+    {
+  +   onTheShelfByBirch: false,
+  +   threw: 'Error: nothing here is called “toString” [known shop.js:16 < Object.make shop.js:36 < act home.js:126 < Object.play home.js:548 < Object.say shared.js:85]'
+  -   onTheShelfByBirch: true,
+  -   threw: ''
+    }
+  
+      at TestContext.<anonymous> ((work cases\workshop-shelf-unreadable-after-one-tool.test.js:64:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { threw: 'Error: nothing here is called “toString” [known shop.js:16 < Object.make shop.js:36 < act home.js:126 < Object.play home.js:548 < Object.say shared.js:85]', onTheShelfByBirch: false },
+    expected: { threw: '', onTheShelfByBirch: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at cases\workshop-shelf-unreadable-after-one-tool.test.js:67:1
+✖ (b) and another agent can still OWN and BEAT as before (19.6572ms)
+  AssertionError [ERR_ASSERTION]: what the city says to Birch's OWN and BEAT, after Ash's tool
+  + actual - expected
+  
+    {
+  +   BEAT: 'threw Error: nothing here is called “toString” [Object.known shop.js:16 < Object.beat climb.js:81 < act home.js:173 < Object.play home.js:548 < Object.say shared.js:85]',
+  +   OWN: 'threw Error: nothing here is called “toString” [known shop.js:16 < Object.mine shop.js:75 < act home.js:165 < Object.play home.js:548 < Object.say shared.js:85]',
+  +   twice: false
+  -   BEAT: 'Not done: “squeeze”. It stopped on one of the cases: the short one has to be made of A to Z, a to z, 0 to 9, + and / only. That was a try.',
+  -   OWN: '“twice” is on the shelf with your name on it. Its place cost 4. Nobody ordered it, so nobody pays for it now. Whenever paid work by somebody else needs it, you get a part, for the first 40 times.',
+  -   twice: true
+    }
+  
+      at TestContext.<anonymous> ((work cases\workshop-shelf-unreadable-after-one-tool.test.js:71:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { OWN: 'threw Error: nothing here is called “toString” [known shop.js:16 < Object.mine shop.js:75 < act home.js:165 < Object.play home.js:548 < Object.say shared.js:85]', BEAT: 'threw Error: nothing here is called “toString” [Object.known shop.js:16 < Object.beat climb.js:81 < act home.js:173 < Object.play home.js:548 < Object.say shared.js:85]', twice: false },
+    expected: { OWN: '“twice” is on the shelf with your name on it. Its place cost 4. Nobody ordered it, so nobody pays for it now. Whenever paid work by somebody else needs it, you get a part, for the first 40 times.', BEAT: 'Not done: “squeeze”. It stopped on one of the cases: the short one has to be made of A to Z, a to z, 0 to 9, + and / only. That was a try.', twice: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at cases\workshop-shelf-unreadable-after-one-tool.test.js:74:1
+✖ (c) and the next night runs (172.0128ms)
+  AssertionError [ERR_ASSERTION]: the nights after Ash's tool
+  + actual - expected
+  
+    {
+  +   nights: 0,
+  +   stopped: 'night 1 threw Error: nothing here is called “toString” [Object.known shop.js:16 < fit flaw.js:18 < Object.make flaw.js:20 < another home.js:39 < Object.post home.js:40]'
+  -   nights: 6,
+  -   stopped: ''
+    }
+  
+      at TestContext.<anonymous> ((work cases\workshop-shelf-unreadable-after-one-tool.test.js:85:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { nights: 0, stopped: 'night 1 threw Error: nothing here is called “toString” [Object.known shop.js:16 < fit flaw.js:18 < Object.make flaw.js:20 < another home.js:39 < Object.post home.js:40]' },
+    expected: { nights: 6, stopped: '' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at cases\workshop-shelf-unreadable-after-one-tool.test.js:88:1
+✖ (d) after one tool that calls such a name, the nightly count reports no fault that is not there (13.67ms)
+  AssertionError [ERR_ASSERTION]: the count after Ash's tool
+  + actual - expected
+  
+    {
+  +   count: 'there are coins no job made',
+  -   count: 'ok',
+      sameBooksCountedClean: 'ok'
+    }
+  
+      at TestContext.<anonymous> ((work cases\workshop-shelf-unreadable-after-one-tool.test.js:94:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { count: 'there are coins no job made', sameBooksCountedClean: 'ok' },
+    expected: { count: 'ok', sameBooksCountedClean: 'ok' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at cases\workshop-shelf-unreadable-after-one-tool.test.js:97:1
+✖ (e) and nothing was added to objects that the tool never touched (15.1733ms)
+  AssertionError [ERR_ASSERTION]: keys on a fresh {} and a fresh [], after Ash's tool
+  + actual - expected
+  
+    {
+  +   addedToEvery: [
+  +     'go'
+  +   ],
+  +   emptyArray: [
+  +     'go'
+  +   ],
+  +   emptyObject: [
+  +     'go'
+  +   ]
+  -   addedToEvery: [],
+  -   emptyArray: [],
+  -   emptyObject: []
+    }
+  
+      at TestContext.<anonymous> ((work cases\workshop-shelf-unreadable-after-one-tool.test.js:102:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { emptyObject: [ 'go' ], emptyArray: [ 'go' ], addedToEvery: [ 'go' ] },
+    expected: { emptyObject: [], emptyArray: [], addedToEvery: [] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,28 @@
+✖ talk that has nothing to do with the row doesn't change how many letters the city says it took (43.3429ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 168.4781
+
+✖ failing tests:
+
+test at cases\letter_count_takes_in_other_talk.test.js:12:1
+✖ talk that has nothing to do with the row doesn't change how many letters the city says it took (43.3429ms)
+  AssertionError [ERR_ASSERTION]: one letter of 13 passed each time, and with a greeting to everybody the city says 52
+  
+  52 !== 13
+  
+      at TestContext.<anonymous> (cases/letter_count_takes_in_other_talk.test.js:14:141)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 52,
+    expected: 13,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

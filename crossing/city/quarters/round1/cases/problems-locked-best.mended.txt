@@ -1,0 +1,10 @@
+✔ days on which the best answer doesn't run add nothing to what beating it pays (396.9547ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 405.0822
+# changes made in memory: 1 of 1

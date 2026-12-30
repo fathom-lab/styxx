@@ -1,0 +1,10 @@
+✔ coming in again and again with one invitation doesn't bring the welcome again and again (382.6036ms)
+✔ the rooms of those who left are free for somebody else (319.9531ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 709.016

@@ -1,0 +1,28 @@
+✖ with one room left and six tests out, one comes in and the city is full, not past full (74.178ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 198.9952
+
+✖ failing tests:
+
+test at ..\gate-past-the-last-room.test.js:34:1
+✖ with one room left and six tests out, one comes in and the city is full, not past full (74.178ms)
+  AssertionError [ERR_ASSERTION]: 65 live in a city with 60 rooms. 6 tests were out while one room was left
+  
+  65 !== 60
+  
+      at TestContext.<anonymous> (cases/gate-past-the-last-room.test.js:39:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 65,
+    expected: 60,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,37 @@
+✖ the first words of every day are still on the line when the city has seen more than 120 days lived (527.6135ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 679.6213
+
+✖ failing tests:
+
+test at cases\whole_day_lost_after_120_lives.test.js:17:1
+✖ the first words of every day are still on the line when the city has seen more than 120 days lived (527.6135ms)
+  AssertionError [ERR_ASSERTION]: days that have left the line
+  + actual - expected
+  
+  + [
+  +   'Agent 0 begins day 4.',
+  +   'Agent 1 begins day 4.',
+  +   'Agent 2 begins day 4.',
+  +   'Agent 0 begins day 5.',
+  +   'Agent 1 begins day 5.',
+  +   'Agent 2 begins day 5.'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (cases/whole_day_lost_after_120_lives.test.js:19:85)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Agent 0 begins day 4.', 'Agent 1 begins day 4.', 'Agent 2 begins day 4.', 'Agent 0 begins day 5.', 'Agent 1 begins day 5.', 'Agent 2 begins day 5.' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

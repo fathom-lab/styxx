@@ -1,0 +1,28 @@
+✖ what came back from a dropped idea isn't counted as given away (231.074ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 365.3924
+
+✖ failing tests:
+
+test at cases\gift_that_came_back_still_given.test.js:17:1
+✖ what came back from a dropped idea isn't counted as given away (231.074ms)
+  AssertionError [ERR_ASSERTION]: given away, by the line
+  
+  9 !== 0
+  
+      at TestContext.<anonymous> (cases/gift_that_came_back_still_given.test.js:19:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 9,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

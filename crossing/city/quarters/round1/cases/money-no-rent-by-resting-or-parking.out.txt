@@ -1,0 +1,40 @@
+✖ one who writes REST each day and is awake each day pays rent like the others (227.3553ms)
+✖ one whose purse lies on its own order each night pays rent like the others (188.8771ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 538.5405
+
+✖ failing tests:
+
+test at ..\money-no-rent-by-resting-or-parking.test.js:47:1
+✖ one who writes REST each day and is awake each day pays rent like the others (227.3553ms)
+  AssertionError [ERR_ASSERTION]: over 7 days awake, with 500 each, the one who wrote REST: 1 every day paid 0, and one who didn't paid 69
+      at TestContext.<anonymous> (cases/money-no-rent-by-resting-or-parking.test.js:47:161)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ..\money-no-rent-by-resting-or-parking.test.js:48:1
+✖ one whose purse lies on its own order each night pays rent like the others (188.8771ms)
+  AssertionError [ERR_ASSERTION]: over 7 days awake, with 500 each, the one who laid its purse on its own order every night paid 0, and one who didn't paid 69
+      at TestContext.<anonymous> (cases/money-no-rent-by-resting-or-parking.test.js:48:159)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

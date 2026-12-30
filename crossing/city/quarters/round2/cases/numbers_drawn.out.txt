@@ -1,0 +1,27 @@
+✖ with 16 shared words, no distance is drawn that the receiver isn't given (3417.2775ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3510.0753
+
+✖ failing tests:
+
+test at cases\numbers_drawn.test.js:21:1
+✖ with 16 shared words, no distance is drawn that the receiver isn't given (3417.2775ms)
+  AssertionError [ERR_ASSERTION]: distances 17 to 40 are drawn while 16 are sent
+      at TestContext.<anonymous> (cases/numbers_drawn.test.js:24:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

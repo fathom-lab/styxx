@@ -1,0 +1,27 @@
+{
+ "pin": "0c6bb8e6",
+ "counts": {
+  "reported": 42,
+  "second_runs": 42,
+  "holds": 22,
+  "holds_in_part": 11,
+  "does_not_hold": 0,
+  "same_as_another": 9,
+  "counts_by_the_plan": 19,
+  "second_run_agents": "3 of 3",
+  "case_agents": "3 of 3",
+  "cases_written": 33,
+  "cases_failing_now": 33
+ },
+ "parts_reported": [
+  "shared",
+  "workshop",
+  "problems",
+  "gate",
+  "money",
+  "outside"
+ ],
+ "parts_silent": [
+  "words"
+ ]
+}

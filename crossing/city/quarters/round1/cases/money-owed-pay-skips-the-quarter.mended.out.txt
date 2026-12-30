@@ -1,0 +1,9 @@
+✔ whoever made the tool gets the same part of the pay, whether it's paid today or tomorrow (685.6143ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 689.995

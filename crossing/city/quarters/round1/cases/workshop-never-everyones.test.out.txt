@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: a tool that is everyone's earns its maker nothing more, under whatever name its code stands
+not ok 1 - a tool that is everyone's earns its maker nothing more, under whatever name its code stands
+  ---
+  duration_ms: 1864.9305
+  type: 'test'
+  location: 'cases/workshop-never-everyones.test.js:39:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    units its maker got in parts after the tool was everyone's, over 12 more jobs of others
+    
+    24 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 24
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (cases/workshop-never-everyones.test.js:57:10)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2003.1874

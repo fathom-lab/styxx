@@ -1,0 +1,11 @@
+✔ on a problem of the city's own, an answer in sixteen slices isn't paid twice what it is paid whole (688.9057ms)
+✔ on a person's problem, an answer in slices takes no more of the person's credits than the same answer whole (2347.8707ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3046.9718
+# changes made in memory: 2 of 2

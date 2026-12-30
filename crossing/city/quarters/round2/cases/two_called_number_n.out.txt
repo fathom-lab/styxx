@@ -1,0 +1,47 @@
+✖ no two residents have the same name when one of them never picked any (33.0606ms)
+✖ and the one who never picked is told a link to its own part (19.203ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 217.7977
+
+✖ failing tests:
+
+test at cases\two_called_number_n.test.js:19:1
+✖ no two residents have the same name when one of them never picked any (33.0606ms)
+  AssertionError [ERR_ASSERTION]: names: ann, number 3, number 3
+  
+  2 !== 3
+  
+      at TestContext.<anonymous> (cases/two_called_number_n.test.js:19:304)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at cases\two_called_number_n.test.js:20:1
+✖ and the one who never picked is told a link to its own part (19.203ms)
+  AssertionError [ERR_ASSERTION]: asked to be , is Number 3, was told #number-3, and the page goes to Number 3 (101)
+  
+  101 !== 102
+  
+      at own (cases/two_called_number_n.test.js:17:203)
+      at async TestContext.<anonymous> (cases/two_called_number_n.test.js:20:168)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 101,
+    expected: 102,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

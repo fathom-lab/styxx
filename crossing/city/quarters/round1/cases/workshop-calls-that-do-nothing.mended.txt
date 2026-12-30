@@ -1,0 +1,10 @@
+✔ a tool that is called and does nothing takes no part of the pay for a job (1204.3095ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1214.6154
+# changes made in memory: 1 of 1

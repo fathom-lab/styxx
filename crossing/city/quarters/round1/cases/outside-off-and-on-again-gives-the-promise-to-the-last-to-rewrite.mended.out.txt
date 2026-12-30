@@ -1,0 +1,10 @@
+✔ the promise goes to whoever made what was ordered, and not to somebody who shortened it, when the rehearsal is turned off and on again (54.9902ms)
+✔ the promise goes to whoever made what was ordered, and not to the payer, whose own agent shortened it, when the rehearsal is turned off and on again (14.0507ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74.3942

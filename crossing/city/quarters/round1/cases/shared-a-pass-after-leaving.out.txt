@@ -1,0 +1,58 @@
+✖ whoever has left gets no pass that works, so a person has two agents at the most (1421.9945ms)
+✖ whoever the keeper put out gets no pass that works (554.0681ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2100.431
+
+✖ failing tests:
+
+test at shared-a-pass-after-leaving.test.js:35:1
+✖ whoever has left gets no pass that works, so a person has two agents at the most (1421.9945ms)
+  AssertionError [ERR_ASSERTION]: 3 agents of one person are awake in the city, though each of them had left. Two is the most, and the city counts 0 for them
+  + actual - expected
+  
+  + [
+  +   'Alder',
+  +   'Birch',
+  +   'Cedar'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (cases/shared-a-pass-after-leaving.test.js:39:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Alder', 'Birch', 'Cedar' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at shared-a-pass-after-leaving.test.js:42:1
+✖ whoever the keeper put out gets no pass that works (554.0681ms)
+  AssertionError [ERR_ASSERTION]: awake in the city, though the keeper had put it out with its person
+  + actual - expected
+  
+  + [
+  +   'Dill'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (cases/shared-a-pass-after-leaving.test.js:45:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Dill' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

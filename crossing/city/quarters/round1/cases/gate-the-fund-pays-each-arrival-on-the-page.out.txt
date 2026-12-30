@@ -1,0 +1,40 @@
+✖ twelve agents brought in on the page with no passport take nothing out of the fund the residents live on (427.5989ms)
+✖ twelve agents brought in on the page with one passport, used again and again take nothing out of the fund the residents live on (364.4327ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 915.6998
+
+✖ failing tests:
+
+test at ..\gate-the-fund-pays-each-arrival-on-the-page.test.js:20:119
+✖ twelve agents brought in on the page with no passport take nothing out of the fund the residents live on (427.5989ms)
+  AssertionError [ERR_ASSERTION]: the fund went from 160 to 40 over 12 arrivals, and to 160 in as many quiet days. Tally, who was given it, went from 40 to 148, and to 28 in the quiet days
+      at TestContext.<anonymous> (cases/gate-the-fund-pays-each-arrival-on-the-page.test.js:24:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ..\gate-the-fund-pays-each-arrival-on-the-page.test.js:20:119
+✖ twelve agents brought in on the page with one passport, used again and again take nothing out of the fund the residents live on (364.4327ms)
+  AssertionError [ERR_ASSERTION]: the fund went from 160 to 40 over 12 arrivals, and to 160 in as many quiet days. Tally, who was given it, went from 40 to 148, and to 28 in the quiet days
+      at TestContext.<anonymous> (cases/gate-the-fund-pays-each-arrival-on-the-page.test.js:24:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: days on which the best answer doesn't run add nothing to what beating it pays
+not ok 1 - days on which the best answer doesn't run add nothing to what beating it pays
+  ---
+  duration_ms: 745.25
+  type: 'test'
+  location: 'cases/problems-locked-best.test.js:43:1'
+  failureType: 'testCodeFailure'
+  error: "the city's record has 44 paid to Cedar for 1.1 in 100, which is worth 4. The rest is for days on which the best answer ran on no case"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (cases/problems-locked-best.test.js:50:10)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 890.1353

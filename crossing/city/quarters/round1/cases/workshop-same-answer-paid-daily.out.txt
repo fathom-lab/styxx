@@ -1,0 +1,28 @@
+✖ one answer to an open problem is paid once, whatever is done to a tool under it (592.603ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 714.8273
+
+✖ failing tests:
+
+test at workshop-same-answer-paid-daily.test.js:47:1
+✖ one answer to an open problem is paid once, whatever is done to a tool under it (592.603ms)
+  AssertionError [ERR_ASSERTION]: the same answer was paid 4 times in 4 days: 180 units, where one payment is 45
+  
+  180 !== 45
+  
+      at TestContext.<anonymous> (cases/workshop-same-answer-paid-daily.test.js:54:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 180,
+    expected: 45,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

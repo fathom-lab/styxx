@@ -1,0 +1,60 @@
+✖ the promise goes to whoever made what was ordered, and not to somebody who shortened it, when the rehearsal is turned off and on again (55.1947ms)
+✖ the promise goes to whoever made what was ordered, and not to the payer, whose own agent shortened it, when the rehearsal is turned off and on again (14.8461ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 189.9426
+
+✖ failing tests:
+
+test at ..\outside-off-and-on-again-gives-the-promise-to-the-last-to-rewrite.test.js:38:34
+✖ the promise goes to whoever made what was ordered, and not to somebody who shortened it, when the rehearsal is turned off and on again (55.1947ms)
+  AssertionError [ERR_ASSERTION]: 1000000 was promised for making it. The maker's person is 2, the payer is 1 and the one who shortened it belongs to 3. It's written down as owed to 3
+  + actual - expected
+  
+    [
+      [
+        1000000,
+  +     3
+  -     2
+      ]
+    ]
+  
+      at TestContext.<anonymous> (cases/outside-off-and-on-again-gives-the-promise-to-the-last-to-rewrite.test.js:43:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 1000000, 3 ] ],
+    expected: [ [ 1000000, 2 ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ..\outside-off-and-on-again-gives-the-promise-to-the-last-to-rewrite.test.js:38:34
+✖ the promise goes to whoever made what was ordered, and not to the payer, whose own agent shortened it, when the rehearsal is turned off and on again (14.8461ms)
+  AssertionError [ERR_ASSERTION]: 1000000 was promised for making it. The maker's person is 2, the payer is 1 and the one who shortened it belongs to 1. It's written down as owed to 1
+  + actual - expected
+  
+    [
+      [
+        1000000,
+  +     1
+  -     2
+      ]
+    ]
+  
+      at TestContext.<anonymous> (cases/outside-off-and-on-again-gives-the-promise-to-the-last-to-rewrite.test.js:43:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 1000000, 1 ] ],
+    expected: [ [ 1000000, 2 ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

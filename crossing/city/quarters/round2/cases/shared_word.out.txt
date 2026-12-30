@@ -1,0 +1,30 @@
+✖ a shared word is not called a word they don't have (26.8886ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118.561
+
+✖ failing tests:
+
+test at cases\shared_word.test.js:20:1
+✖ a shared word is not called a word they don't have (26.8886ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /don't have (that|any)/. Input:
+  
+  "They don't have that word. Try a common one, like river, angry or music."
+  
+      at TestContext.<anonymous> (cases/shared_word.test.js:21:120)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "They don't have that word. Try a common one, like river, angry or music.",
+    expected: /don't have (that|any)/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

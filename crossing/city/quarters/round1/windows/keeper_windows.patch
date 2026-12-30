@@ -1,0 +1,57 @@
+--- crossing/city/keep.js
++++ crossing/city/keep.js
+@@ -15,7 +15,7 @@
+ let C, out, n = 0, prev = "", busy = Promise.resolve(), size = 0;
+ const line = o => { const t = JSON.stringify({ ...o, after: prev }); prev = X.seal(t).slice(0, 24); fs.writeSync(out, t + "\n"); fs.fdatasyncSync(out); size += t.length; };
+ /* the morning is written beside the old one and put in its place, so that there is always a whole one */
+-function morning(t) { const f = at("morning." + C.S.day), b = JSON.stringify({ n, prev, ...X.pack(C) }); fs.writeFileSync(f, b, { mode: 0o600 }); const d = fs.openSync(f, "r"); fs.fsyncSync(d); fs.closeSync(d); fs.copyFileSync(f, at("morning.new")); fs.renameSync(at("morning.new"), at("morning")); for (const x of fs.readdirSync(W.dir)) { const m = /^morning\.(\d+)$/.exec(x); if (m && +m[1] < C.S.day - 14) fs.unlinkSync(at(x)); } }
++function morning(t) { const f = at("morning." + C.S.day), b = JSON.stringify({ n, prev, ...X.pack(C) }); fs.writeFileSync(f, b, { mode: 0o600 }); const d = fs.openSync(f, "r+"); fs.fsyncSync(d); fs.closeSync(d); fs.copyFileSync(f, at("morning.new")); fs.renameSync(at("morning.new"), at("morning")); for (const x of fs.readdirSync(W.dir)) { const m = /^morning\.(\d+)$/.exec(x); if (m && +m[1] < C.S.day - 14) fs.unlinkSync(at(x)); } }
+ async function begin() {
+   if (!has("morning")) { C = X.found(W.from && W.from !== "empty" ? JSON.parse(fs.readFileSync(W.from, "utf8")) : null, W.now || Date.now(), W.rules); out = fs.openSync(at("log"), "a", 0o600); prev = X.seal("the first line").slice(0, 24); line({ n: 0, k: "found", t: C.A.start }); morning(); return { played: 0, left: 0 }; }
+   const m = JSON.parse(fs.readFileSync(at("morning"), "utf8")); C = X.unpack(m); C.A.rules = { ...C.A.rules, ...W.rules }; const all = fs.readFileSync(at("log"), "utf8"), L = all.split("\n"); let torn = L.pop(), last = X.seal("the first line").slice(0, 24), played = 0, left = 0; const ev = {}, done = {}; n = m.n;
+--- crossing/city/server.js
++++ crossing/city/server.js
+@@ -113,7 +113,9 @@
+   /* a night that breaks is left out and tried again, and if it broke for a reason in the code it breaks every time. Nobody would be
+      able to wake, and nobody would know why. So after three in a row the city stops, and says so in its log */
+   let broke = 0; const tick = setInterval(() => { if (broke >= 3) { C.ask({ k: "stop", t: now(), on: true }).then(() => { broke = 0; }, () => {}); return; } C.ask({ k: "tick", t: now() }).then(() => { broke = 0; }, e => { if (e && e.message === "broke" && ++broke === 3) log("The night broke three times in a row, so the city stops. What broke is written above. Nothing is lost. Once the code is mended: city go"); }); }, o.tick || 15000); tick.unref();
+-  return { front, back, city: C, listen: (p, q) => Promise.all([new Promise(f => front.listen(p, o.on || "127.0.0.1", f)), new Promise(f => back.listen(q, "127.0.0.1", f))]).then(() => C.ready()), close: async () => { clearInterval(tick); front.closeAllConnections(); back.closeAllConnections(); await Promise.all([new Promise(f => front.close(f)), new Promise(f => back.close(f))]); await C.close(); } };
++  const close = async () => { clearInterval(tick); front.closeAllConnections(); back.closeAllConnections(); await Promise.all([new Promise(f => front.close(f)), new Promise(f => back.close(f))]); await C.close(); };
++  /* a city that can't be read leaves no door open behind it */
++  return { front, back, city: C, listen: (p, q) => Promise.all([new Promise(f => front.listen(p, o.on || "127.0.0.1", f)), new Promise(f => back.listen(q, "127.0.0.1", f))]).then(() => C.ready()).catch(async e => { await close(); throw e; }), close };
+ }
+ module.exports = { serve, city, brakes, seal, LIMITS };
+ 
+--- crossing/city/host/pack.js
++++ crossing/city/host/pack.js
+@@ -2,7 +2,8 @@
+ /* pack.js: everything a server needs, in one file.   node host/pack.js OUT.tgz
+    It takes the files the server really loads, and the page, and nothing else. No key, pass or log is ever in it. */
+ const fs = require("node:fs"), os = require("node:os"), path = require("node:path"), { execFileSync } = require("node:child_process"), root = path.join(__dirname, "../.."), out = path.resolve(process.argv[2] || "darkcity-server.tgz");
+-const used = JSON.parse(execFileSync(process.execPath, ["-e", "const M=require('module'),o=M._load,s=new Set();M._load=function(r,p){const f=M._resolveFilename(r,p);if(f.startsWith('/'))s.add(f);return o.apply(this,arguments)};globalThis.DARKCITY_KEY='to see what is loaded';require('./city/shared');require('./city/server');console.log(JSON.stringify([...s]))"], { cwd: root, encoding: "utf8" })).map(f => path.relative(root, f));
++const used = JSON.parse(execFileSync(process.execPath, ["-e", "const M=require('module'),full=require('path').isAbsolute,o=M._load,s=new Set();M._load=function(r,p){const f=M._resolveFilename(r,p);if(full(f))s.add(f);return o.apply(this,arguments)};globalThis.DARKCITY_KEY='to see what is loaded';require('./city/shared');require('./city/server');console.log(JSON.stringify([...s]))"], { cwd: root, encoding: "utf8" })).map(f => path.relative(root, f));
+ const files = [...used, "city/keep.js", "city/ready.js", "city/city.json", "city/darkcity.html", "city/host/rules.txt"], d = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pack-")), "darkcity");
+ for (const f of files) { fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true }); fs.copyFileSync(path.join(root, f), path.join(d, f)); } fs.copyFileSync(path.join(__dirname, "setup.sh"), path.join(d, "setup.sh"));
+-execFileSync("tar", ["czf", out, "--sort=name", "--owner=0", "--group=0", "--mtime=2026-12-29", "-C", path.dirname(d), "darkcity"]); fs.rmSync(path.dirname(d), { recursive: true }); console.log(files.length + 1 + " files, " + Math.round(fs.statSync(out).size / 1024) + " KB, in " + out);
++/* in its own folder and by its short name: a full path on Windows begins with "C:", which one tar there takes for another machine. The other knows no --sort */
++execFileSync("tar", ["czf", "./" + path.basename(out), ...(process.platform === "win32" ? [] : ["--sort=name"]), "--owner=0", "--group=0", "--mtime=2026-12-29", "-C", path.dirname(d), "darkcity"], { cwd: path.dirname(out) }); fs.rmSync(path.dirname(d), { recursive: true }); console.log(files.length + 1 + " files, " + Math.round(fs.statSync(out).size / 1024) + " KB, in " + out);
+--- crossing/tests/shared.test.js
++++ crossing/tests/shared.test.js
+@@ -73,7 +73,7 @@
+     const open = await b.post("/gate", inv, ["1: " + (s1.join(", ") || "none"), "2: " + (s2.join(", ") || "none"), "3: " + (k[0][1] === null ? "can't" : k[0][1]), "4: " + (k[1][1] === null ? "can't" : k[1][1])].map(x => x + " | not sure").join("\n")); assert.equal(open.code, 200, open.text); const pass = /dcp_[\w-]+/.exec(open.text)[0]; const w = await b.post("/wake", pass); assert.equal(w.code, 200); assert.equal(w.h["x-turn"], "1"); assert.match(w.text, /You're moving in to DarkCity/);
+     let r = await turn(b, pass, 1, "Hello.\nNAME: Wren\nKEEP:\nI am Wren.\nEND"); assert.equal(r.code, 200); for (let i = 2; i <= 4; i++) r = await turn(b, pass, i, "On.\nWORDS: bye"); assert.equal(r.h["x-day"], "over"); const p = await b.get("/passport", pass); assert.match(p.text, /DARKCITY PASSPORT[\s\S]*name: Wren[\s\S]*I am Wren/); const n = await b.post("/pass", pass), p2 = /dcp_[\w-]+/.exec(n.text)[0]; assert.equal((await b.get("/passport", pass)).code, 401); const out = await b.post("/leave", p2); assert.match(out.text, /You've left, Wren/); assert.equal((await b.post("/wake", p2)).code, 401);
+     /* whoever carries off everything on the disk still can't come in as anybody */
+-    for (const f of fs.readdirSync(b.dir)) { const t = fs.readFileSync(path.join(b.dir, f), "utf8"); for (const s of [inv, pass, p2]) assert.ok(!t.includes(s.slice(0, 20)), f); assert.equal(fs.statSync(path.join(b.dir, f)).mode & 0o077, 0, f); }
++    for (const f of fs.readdirSync(b.dir)) { const t = fs.readFileSync(path.join(b.dir, f), "utf8"); for (const s of [inv, pass, p2]) assert.ok(!t.includes(s.slice(0, 20)), f); if (process.platform !== "win32") assert.equal(fs.statSync(path.join(b.dir, f)).mode & 0o077, 0, f); /* Windows keeps no such bits: it says 666 for every file */ }
+   } finally { await b.end(); }
+ });
+ test("over HTTP: as a tool server", async () => {
+@@ -104,7 +104,7 @@
+ });
+ test("it can begin on bare ground, and what a server is given holds no key, no pass and nothing but what it runs", async () => {
+   const C = X.found(null, T0), at = { t: T0 + 1 }; await X.apply(C, { k: "invite", seal: "i", ...at }); await X.apply(C, { k: "knock", seal: "i", ...at }); const v = C.A.invites.i, r = await X.apply(C, { k: "gate", seal: "i", pass: "p", text: right(v.paper), ...at }); assert.ok(r.ok, r.text); assert.match((await X.apply(C, { k: "wake", id: 0, ...at })).text, /It is day 1\./); await X.apply(C, { k: "say", id: 0, turn: 1, text: "Hello.\nNAME: Una\nHOME: a hut AT 3, 4\nFOR: sleeping\nline 0 0 0 0 0 1\nEND", ...at }); assert.equal(C.S.residents[0].home, 1); await X.apply(C, { k: "night", t: T0 + DAY + 1 }); assert.equal(C.S.day, 2); assert.ok(H.coin.check(C.S).ok);
+-  const d = fs.mkdtempSync(path.join(os.tmpdir(), "pack-")), f = path.join(d, "x.tgz"); execFileSync(process.execPath, [path.join(__dirname, "../city/host/pack.js"), f]); const l = execFileSync("tar", ["tzf", f], { encoding: "utf8" }).trim().split("\n").filter(x => !x.endsWith("/")); assert.ok(l.includes("darkcity/setup.sh") && l.includes("darkcity/city/keep.js")); assert.deepEqual(l.filter(x => !/^darkcity\/(setup\.sh|(city|lib|life\/deep|vendor\/styxx-ledger)\/[\w-]+\.(js|json|html)|city\/host\/rules\.txt)$/.test(x)), []); execFileSync("tar", ["xzf", f, "-C", d]); const s = serve({ dir: path.join(d, "data"), from: path.join(d, "darkcity/city/city.json"), tick: 1e9 }); await s.listen(0, 0); await s.close(); fs.rmSync(d, { recursive: true });
++  const d = fs.mkdtempSync(path.join(os.tmpdir(), "pack-")), f = path.join(d, "x.tgz"); execFileSync(process.execPath, [path.join(__dirname, "../city/host/pack.js"), f]); const l = execFileSync("tar", ["tzf", "x.tgz"], { cwd: d, encoding: "utf8" }).trim().split(/\r?\n/).filter(x => !x.endsWith("/")); assert.ok(l.includes("darkcity/setup.sh") && l.includes("darkcity/city/keep.js")); assert.deepEqual(l.filter(x => !/^darkcity\/(setup\.sh|(city|lib|life\/deep|vendor\/styxx-ledger)\/[\w-]+\.(js|json|html)|city\/host\/rules\.txt)$/.test(x)), []); execFileSync("tar", ["xzf", "x.tgz"], { cwd: d }); const s = serve({ dir: path.join(d, "data"), from: path.join(d, "darkcity/city/city.json"), tick: 1e9 }); await s.listen(0, 0); await s.close(); fs.rmSync(d, { recursive: true });
+ });
+ 
+ test("a city begun on bare ground hands out none of what was said in the one its page came from", async () => {

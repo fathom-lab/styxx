@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: a new person finds a room in a city where nobody lives, however many came and left before
+not ok 1 - a new person finds a room in a city where nobody lives, however many came and left before
+  ---
+  duration_ms: 379.2419
+  type: 'test'
+  location: 'cases/gate-one-invitation-every-room.test.js:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    residents who live there after a new person came to the gate with an invitation and a right answer (one person had brought in 60, and all of them had left)
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (cases/gate-one-invitation-every-room.test.js:42:10)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 515.8266
