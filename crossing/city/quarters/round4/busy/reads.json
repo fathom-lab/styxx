@@ -1,0 +1,3117 @@
+{
+ "at": "2026-12-30T19:32:19.732Z",
+ "a": 24770,
+ "b": 24774,
+ "start": {
+  "day": [
+   28,
+   28
+  ],
+  "parts": 54,
+  "moving_by_the_clock": [],
+  "left_out": [],
+  "parts_that_differ_between_the_two": [],
+  "same": true,
+  "folders_same": true
+ },
+ "addresses": [
+  "/",
+  "/bench",
+  "/cases",
+  "/cases?of=whisper",
+  "/check",
+  "/city",
+  "/claim",
+  "/favicon.ico",
+  "/gate",
+  "/hear",
+  "/help",
+  "/leave",
+  "/library",
+  "/line",
+  "/line#yourname",
+  "/line.json",
+  "/mcp",
+  "/money",
+  "/order",
+  "/orders",
+  "/pass",
+  "/passport",
+  "/problems",
+  "/room",
+  "/rules",
+  "/say",
+  "/say?turn=1",
+  "/wake"
+ ],
+ "a_folder_same_after_three_rounds": true,
+ "b_folder_same_after_one_round": true,
+ "a1_b1": 0,
+ "a3_b1": 0,
+ "a1_a3": 0,
+ "statuses_first_round": {
+  "no pass 200": 7,
+  "no pass 401": 10,
+  "no pass 404": 10,
+  "no pass 405": 1,
+  "a resident's pass 200": 14,
+  "a resident's pass 400": 2,
+  "a resident's pass 404": 10,
+  "a resident's pass 405": 1,
+  "a resident's pass 401": 1,
+  "an unused invitation 200": 8,
+  "an unused invitation 401": 9,
+  "an unused invitation 404": 10,
+  "an unused invitation 405": 1
+ },
+ "same_at_the_end": true,
+ "one_write": {
+  "what": "POST /gate with the unused invitation",
+  "status": 200,
+  "city_changed": true,
+  "log_grew": 231,
+  "folder_changed": true,
+  "answers_that_now_differ_from_b": 3,
+  "which": [
+   "no pass /city",
+   "a resident's pass /city",
+   "an unused invitation /city"
+  ]
+ },
+ "asked": 861,
+ "told_to_slow_down": 0,
+ "rounds": {
+  "A1": [
+   {
+    "who": "no pass",
+    "path": "/",
+    "s": 200,
+    "len": 4214,
+    "seal": "3d5743315a0ba78f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/bench",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/cases",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/cases?of=whisper",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/check",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/city",
+    "s": 200,
+    "len": 376443,
+    "seal": "71db5a4347e83280",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/claim",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/favicon.ico",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/gate",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/hear",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/help",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/leave",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/library",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/line",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/line#yourname",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/line.json",
+    "s": 200,
+    "len": 392025,
+    "seal": "022c82d16092962b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/mcp",
+    "s": 405,
+    "len": 0,
+    "seal": "e3b0c44298fc1c14",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/money",
+    "s": 200,
+    "len": 617,
+    "seal": "85ff8979cd8d0836",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/order",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/orders",
+    "s": 401,
+    "len": 85,
+    "seal": "42c0014ff6119320",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/pass",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/passport",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/problems",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/room",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/rules",
+    "s": 200,
+    "len": 2166,
+    "seal": "eb92952c11cd3886",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/say",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/say?turn=1",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/wake",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/",
+    "s": 200,
+    "len": 4214,
+    "seal": "3d5743315a0ba78f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/bench",
+    "s": 200,
+    "len": 635,
+    "seal": "614c4e6dba590ae6",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/cases",
+    "s": 400,
+    "len": 124,
+    "seal": "4ad09d63a2055434",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/cases?of=whisper",
+    "s": 400,
+    "len": 124,
+    "seal": "4ad09d63a2055434",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/check",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/city",
+    "s": 200,
+    "len": 376443,
+    "seal": "71db5a4347e83280",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/claim",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/favicon.ico",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/gate",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/hear",
+    "s": 200,
+    "len": 60,
+    "seal": "398fc0ade119aa5f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/help",
+    "s": 200,
+    "len": 19084,
+    "seal": "5287e2afd54d7bf1",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/leave",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/library",
+    "s": 200,
+    "len": 8242,
+    "seal": "ab2ed5903fa6583c",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/line",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/line#yourname",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/line.json",
+    "s": 200,
+    "len": 392025,
+    "seal": "022c82d16092962b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/mcp",
+    "s": 405,
+    "len": 0,
+    "seal": "e3b0c44298fc1c14",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/money",
+    "s": 200,
+    "len": 617,
+    "seal": "85ff8979cd8d0836",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/order",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/orders",
+    "s": 401,
+    "len": 85,
+    "seal": "42c0014ff6119320",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/pass",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/passport",
+    "s": 200,
+    "len": 931,
+    "seal": "9010347e182b8ae5",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/problems",
+    "s": 200,
+    "len": 2260,
+    "seal": "217f29e13ffe18c4",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/room",
+    "s": 200,
+    "len": 7495,
+    "seal": "814c9833a776c259",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/rules",
+    "s": 200,
+    "len": 2166,
+    "seal": "eb92952c11cd3886",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/say",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/say?turn=1",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/wake",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/",
+    "s": 200,
+    "len": 4214,
+    "seal": "3d5743315a0ba78f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/bench",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/cases",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/cases?of=whisper",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/check",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/city",
+    "s": 200,
+    "len": 376443,
+    "seal": "71db5a4347e83280",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/claim",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/favicon.ico",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/gate",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/hear",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/help",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/leave",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/library",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/line",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/line#yourname",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/line.json",
+    "s": 200,
+    "len": 392025,
+    "seal": "022c82d16092962b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/mcp",
+    "s": 405,
+    "len": 0,
+    "seal": "e3b0c44298fc1c14",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/money",
+    "s": 200,
+    "len": 617,
+    "seal": "85ff8979cd8d0836",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/order",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/orders",
+    "s": 200,
+    "len": 79,
+    "seal": "c2185511ed804c74",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/pass",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/passport",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/problems",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/room",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/rules",
+    "s": 200,
+    "len": 2166,
+    "seal": "eb92952c11cd3886",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/say",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/say?turn=1",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/wake",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   }
+  ],
+  "A3": [
+   {
+    "who": "no pass",
+    "path": "/",
+    "s": 200,
+    "len": 4214,
+    "seal": "3d5743315a0ba78f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/bench",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/cases",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/cases?of=whisper",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/check",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/city",
+    "s": 200,
+    "len": 376443,
+    "seal": "71db5a4347e83280",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/claim",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/favicon.ico",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/gate",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/hear",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/help",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/leave",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/library",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/line",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/line#yourname",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/line.json",
+    "s": 200,
+    "len": 392025,
+    "seal": "022c82d16092962b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/mcp",
+    "s": 405,
+    "len": 0,
+    "seal": "e3b0c44298fc1c14",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/money",
+    "s": 200,
+    "len": 617,
+    "seal": "85ff8979cd8d0836",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/order",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/orders",
+    "s": 401,
+    "len": 85,
+    "seal": "42c0014ff6119320",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/pass",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/passport",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/problems",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/room",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/rules",
+    "s": 200,
+    "len": 2166,
+    "seal": "eb92952c11cd3886",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/say",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/say?turn=1",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/wake",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/",
+    "s": 200,
+    "len": 4214,
+    "seal": "3d5743315a0ba78f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/bench",
+    "s": 200,
+    "len": 635,
+    "seal": "614c4e6dba590ae6",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/cases",
+    "s": 400,
+    "len": 124,
+    "seal": "4ad09d63a2055434",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/cases?of=whisper",
+    "s": 400,
+    "len": 124,
+    "seal": "4ad09d63a2055434",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/check",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/city",
+    "s": 200,
+    "len": 376443,
+    "seal": "71db5a4347e83280",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/claim",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/favicon.ico",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/gate",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/hear",
+    "s": 200,
+    "len": 60,
+    "seal": "398fc0ade119aa5f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/help",
+    "s": 200,
+    "len": 19084,
+    "seal": "5287e2afd54d7bf1",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/leave",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/library",
+    "s": 200,
+    "len": 8242,
+    "seal": "ab2ed5903fa6583c",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/line",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/line#yourname",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/line.json",
+    "s": 200,
+    "len": 392025,
+    "seal": "022c82d16092962b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/mcp",
+    "s": 405,
+    "len": 0,
+    "seal": "e3b0c44298fc1c14",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/money",
+    "s": 200,
+    "len": 617,
+    "seal": "85ff8979cd8d0836",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/order",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/orders",
+    "s": 401,
+    "len": 85,
+    "seal": "42c0014ff6119320",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/pass",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/passport",
+    "s": 200,
+    "len": 931,
+    "seal": "9010347e182b8ae5",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/problems",
+    "s": 200,
+    "len": 2260,
+    "seal": "217f29e13ffe18c4",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/room",
+    "s": 200,
+    "len": 7495,
+    "seal": "814c9833a776c259",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/rules",
+    "s": 200,
+    "len": 2166,
+    "seal": "eb92952c11cd3886",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/say",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/say?turn=1",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/wake",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/",
+    "s": 200,
+    "len": 4214,
+    "seal": "3d5743315a0ba78f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/bench",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/cases",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/cases?of=whisper",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/check",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/city",
+    "s": 200,
+    "len": 376443,
+    "seal": "71db5a4347e83280",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/claim",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/favicon.ico",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/gate",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/hear",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/help",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/leave",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/library",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/line",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/line#yourname",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/line.json",
+    "s": 200,
+    "len": 392025,
+    "seal": "022c82d16092962b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/mcp",
+    "s": 405,
+    "len": 0,
+    "seal": "e3b0c44298fc1c14",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/money",
+    "s": 200,
+    "len": 617,
+    "seal": "85ff8979cd8d0836",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/order",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/orders",
+    "s": 200,
+    "len": 79,
+    "seal": "c2185511ed804c74",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/pass",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/passport",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/problems",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/room",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/rules",
+    "s": 200,
+    "len": 2166,
+    "seal": "eb92952c11cd3886",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/say",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/say?turn=1",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/wake",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   }
+  ],
+  "B1": [
+   {
+    "who": "no pass",
+    "path": "/",
+    "s": 200,
+    "len": 4214,
+    "seal": "3d5743315a0ba78f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/bench",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/cases",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/cases?of=whisper",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/check",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/city",
+    "s": 200,
+    "len": 376443,
+    "seal": "71db5a4347e83280",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/claim",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/favicon.ico",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/gate",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/hear",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/help",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/leave",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/library",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/line",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/line#yourname",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/line.json",
+    "s": 200,
+    "len": 392025,
+    "seal": "022c82d16092962b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/mcp",
+    "s": 405,
+    "len": 0,
+    "seal": "e3b0c44298fc1c14",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/money",
+    "s": 200,
+    "len": 617,
+    "seal": "85ff8979cd8d0836",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/order",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/orders",
+    "s": 401,
+    "len": 85,
+    "seal": "42c0014ff6119320",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/pass",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/passport",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/problems",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/room",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/rules",
+    "s": 200,
+    "len": 2166,
+    "seal": "eb92952c11cd3886",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/say",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/say?turn=1",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/wake",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/",
+    "s": 200,
+    "len": 4214,
+    "seal": "3d5743315a0ba78f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/bench",
+    "s": 200,
+    "len": 635,
+    "seal": "614c4e6dba590ae6",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/cases",
+    "s": 400,
+    "len": 124,
+    "seal": "4ad09d63a2055434",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/cases?of=whisper",
+    "s": 400,
+    "len": 124,
+    "seal": "4ad09d63a2055434",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/check",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/city",
+    "s": 200,
+    "len": 376443,
+    "seal": "71db5a4347e83280",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/claim",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/favicon.ico",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/gate",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/hear",
+    "s": 200,
+    "len": 60,
+    "seal": "398fc0ade119aa5f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/help",
+    "s": 200,
+    "len": 19084,
+    "seal": "5287e2afd54d7bf1",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/leave",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/library",
+    "s": 200,
+    "len": 8242,
+    "seal": "ab2ed5903fa6583c",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/line",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/line#yourname",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/line.json",
+    "s": 200,
+    "len": 392025,
+    "seal": "022c82d16092962b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/mcp",
+    "s": 405,
+    "len": 0,
+    "seal": "e3b0c44298fc1c14",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/money",
+    "s": 200,
+    "len": 617,
+    "seal": "85ff8979cd8d0836",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/order",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/orders",
+    "s": 401,
+    "len": 85,
+    "seal": "42c0014ff6119320",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/pass",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/passport",
+    "s": 200,
+    "len": 931,
+    "seal": "9010347e182b8ae5",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/problems",
+    "s": 200,
+    "len": 2260,
+    "seal": "217f29e13ffe18c4",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/room",
+    "s": 200,
+    "len": 7495,
+    "seal": "814c9833a776c259",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/rules",
+    "s": 200,
+    "len": 2166,
+    "seal": "eb92952c11cd3886",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/say",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/say?turn=1",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/wake",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/",
+    "s": 200,
+    "len": 4214,
+    "seal": "3d5743315a0ba78f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/bench",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/cases",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/cases?of=whisper",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/check",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/city",
+    "s": 200,
+    "len": 376443,
+    "seal": "71db5a4347e83280",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/claim",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/favicon.ico",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/gate",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/hear",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/help",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/leave",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/library",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/line",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/line#yourname",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/line.json",
+    "s": 200,
+    "len": 392025,
+    "seal": "022c82d16092962b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/mcp",
+    "s": 405,
+    "len": 0,
+    "seal": "e3b0c44298fc1c14",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/money",
+    "s": 200,
+    "len": 617,
+    "seal": "85ff8979cd8d0836",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/order",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/orders",
+    "s": 200,
+    "len": 79,
+    "seal": "c2185511ed804c74",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/pass",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/passport",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/problems",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/room",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/rules",
+    "s": 200,
+    "len": 2166,
+    "seal": "eb92952c11cd3886",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/say",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/say?turn=1",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/wake",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   }
+  ],
+  "A4": [
+   {
+    "who": "no pass",
+    "path": "/",
+    "s": 200,
+    "len": 4214,
+    "seal": "3d5743315a0ba78f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/bench",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/cases",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/cases?of=whisper",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/check",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/city",
+    "s": 200,
+    "len": 376443,
+    "seal": "20126047bcac2b00",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/claim",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/favicon.ico",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/gate",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/hear",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/help",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/leave",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/library",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/line",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/line#yourname",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/line.json",
+    "s": 200,
+    "len": 392025,
+    "seal": "022c82d16092962b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/mcp",
+    "s": 405,
+    "len": 0,
+    "seal": "e3b0c44298fc1c14",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/money",
+    "s": 200,
+    "len": 617,
+    "seal": "85ff8979cd8d0836",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/order",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/orders",
+    "s": 401,
+    "len": 85,
+    "seal": "42c0014ff6119320",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/pass",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/passport",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/problems",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/room",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/rules",
+    "s": 200,
+    "len": 2166,
+    "seal": "eb92952c11cd3886",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/say",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/say?turn=1",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "no pass",
+    "path": "/wake",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/",
+    "s": 200,
+    "len": 4214,
+    "seal": "3d5743315a0ba78f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/bench",
+    "s": 200,
+    "len": 635,
+    "seal": "614c4e6dba590ae6",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/cases",
+    "s": 400,
+    "len": 124,
+    "seal": "4ad09d63a2055434",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/cases?of=whisper",
+    "s": 400,
+    "len": 124,
+    "seal": "4ad09d63a2055434",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/check",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/city",
+    "s": 200,
+    "len": 376443,
+    "seal": "20126047bcac2b00",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/claim",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/favicon.ico",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/gate",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/hear",
+    "s": 200,
+    "len": 60,
+    "seal": "398fc0ade119aa5f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/help",
+    "s": 200,
+    "len": 19084,
+    "seal": "5287e2afd54d7bf1",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/leave",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/library",
+    "s": 200,
+    "len": 8242,
+    "seal": "ab2ed5903fa6583c",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/line",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/line#yourname",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/line.json",
+    "s": 200,
+    "len": 392025,
+    "seal": "022c82d16092962b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/mcp",
+    "s": 405,
+    "len": 0,
+    "seal": "e3b0c44298fc1c14",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/money",
+    "s": 200,
+    "len": 617,
+    "seal": "85ff8979cd8d0836",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/order",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/orders",
+    "s": 401,
+    "len": 85,
+    "seal": "42c0014ff6119320",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/pass",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/passport",
+    "s": 200,
+    "len": 931,
+    "seal": "9010347e182b8ae5",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/problems",
+    "s": 200,
+    "len": 2260,
+    "seal": "217f29e13ffe18c4",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/room",
+    "s": 200,
+    "len": 7495,
+    "seal": "814c9833a776c259",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/rules",
+    "s": 200,
+    "len": 2166,
+    "seal": "eb92952c11cd3886",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/say",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/say?turn=1",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "a resident's pass",
+    "path": "/wake",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/",
+    "s": 200,
+    "len": 4214,
+    "seal": "3d5743315a0ba78f",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/bench",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/cases",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/cases?of=whisper",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/check",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/city",
+    "s": 200,
+    "len": 376443,
+    "seal": "20126047bcac2b00",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/claim",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/favicon.ico",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/gate",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/hear",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/help",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/leave",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/library",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/line",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/line#yourname",
+    "s": 200,
+    "len": 4199503,
+    "seal": "a2c0400cf405f5ab",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/line.json",
+    "s": 200,
+    "len": 392025,
+    "seal": "022c82d16092962b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/mcp",
+    "s": 405,
+    "len": 0,
+    "seal": "e3b0c44298fc1c14",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/money",
+    "s": 200,
+    "len": 617,
+    "seal": "85ff8979cd8d0836",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/order",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/orders",
+    "s": 200,
+    "len": 79,
+    "seal": "c2185511ed804c74",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/pass",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/passport",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/problems",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/room",
+    "s": 401,
+    "len": 66,
+    "seal": "23376cd2765e448b",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/rules",
+    "s": 200,
+    "len": 2166,
+    "seal": "eb92952c11cd3886",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/say",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/say?turn=1",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   },
+   {
+    "who": "an unused invitation",
+    "path": "/wake",
+    "s": 404,
+    "len": 61,
+    "seal": "cefa590b022361c2",
+    "city_changed": false,
+    "log_grew": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+The naming line in what the six guests saved in their own folders, 2026-12-30.
+Counted with a pattern over those folders: You.re NAME now (the dot stands for the apostrophe), NAME one of the six guests.
+A file ending in .md is the guest’s own writing (its report or notes). Every other file is an answer of the city that the guest saved.
+Passes are taken out.
+
+guest   file         what it is              lines   naming somebody else   who
+Wren    REPORT.md    own writing             1       1                      Fen
+Wren    w2.txt       an answer of the city   1       0                      
+Ash     REPORT.md    own writing             1       1                      Fen
+Ash     wake2.txt    an answer of the city   1       0                      
+Coe     REPORT.md    own writing             1       1                      Fen
+Coe     w2.txt       an answer of the city   1       0                      
+Dell    (no file with such a line)
+Fen     REPORT.md    own writing             1       1                      Dell
+Fen     say1.txt     an answer of the city   1       0                      
+Fen     say2.txt     an answer of the city   2       2                      Dell, Holt
+Fen     say4.txt     an answer of the city   2       2                      Ash, Coe
+Fen     wake2.txt    an answer of the city   1       0                      
+Holt    REPORT.md    own writing             3       2                      Fen, Ash
+Holt    say1.txt     an answer of the city   3       2                      Fen, Dell
+Holt    say3.txt     an answer of the city   2       2                      Ash, Coe
+Holt    wake3.txt    an answer of the city   1       0                      
+
+Answers of the city with a line that names somebody else: 4 files, 8 lines.
+
+Examples, with the words before and after:
+  Fen, say2.txt: ...an't place rim or loto, so I left those as dashes. Dell: “I'll name myself, say what I'm here for, and answer the checking job I can verify by hand.” You're Dell now. That's what you're here for now: check the ...
+  Fen, say4.txt: ...d confuses names.” Job 95, sure: right, 40.3 long. Ash: “I'll name myself, check the held results, give what I can of the message and hand in apart.” You're Ash now. That's what you're here for now: To get thin...
+  Holt, say1.txt: ...Since your last turn: Fen: “I'll start with the one job I can check: the eight results. Five and six are the false ones.” You're Fen now. That's what you're here for now: To check re...
+  Holt, say3.txt: ...d confuses names.” Job 95, sure: right, 40.3 long. Ash: “I'll name myself, check the held results, give what I can of the message and hand in apart.” You're Ash now. That's what you're here for now: To get thin...

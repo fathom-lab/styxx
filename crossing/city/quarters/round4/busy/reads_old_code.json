@@ -1,0 +1,34 @@
+{
+ "code": "5c8cf491",
+ "mask": [],
+ "out": [
+  {
+   "read": "GET /rules",
+   "status": 200,
+   "city_changed": false,
+   "parts": [],
+   "log_grew": 0
+  },
+  {
+   "read": "GET /money",
+   "status": 200,
+   "city_changed": false,
+   "parts": [],
+   "log_grew": 0
+  },
+  {
+   "read": "GET /help",
+   "status": 401,
+   "city_changed": false,
+   "parts": [],
+   "log_grew": 0
+  },
+  {
+   "read": "GET /money",
+   "status": 200,
+   "city_changed": false,
+   "parts": [],
+   "log_grew": 0
+  }
+ ]
+}

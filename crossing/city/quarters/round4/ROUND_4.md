@@ -6,7 +6,9 @@ too, every result was the same as at 20b1aa83, and nothing else about it was loo
 merged into this branch, whose city stands at 20b1aa83. Three more came later the same day (1821fd0c, 5a896b74, 6f55e3db). The
 same 147 files were run on a copy of 6f55e3db as well, and section 18 of `../FOR_CLOUD.md` says what came of it. Nine other test
 files in this folder are in none of the tables: the six at its top, `room_check/probe` and the two in `view/withdrawn/`. Everything here is a quality check of this lab's own city, done on
-one laptop with made-up guests. The answer to the builder, point by point, is section 17 of `../FOR_CLOUD.md`.
+one laptop with made-up guests. The answer to the builder, point by point, is section 17 of `../FOR_CLOUD.md`. Later the same day came a busy day at c460b3de:
+nine of the lab's own agents at once in one local test city, the builder's page in a real browser, and the two things the builder
+asked to have tried. It is in `busy/`, and section 19 of `../FOR_CLOUD.md` reports it.
 
 ## What is in this folder
 
@@ -21,6 +23,7 @@ one laptop with made-up guests. The answer to the builder, point by point, is se
 | `older/` | Three tests about pay: the rewritten `checked_pay_left_off_the_line` and two new ones. `OLDER.md` goes through ten older tests that pass now and says how each was mended |
 | `words/` | The two models' numbers for the 694 words the line has and the study's list has not, read on this laptop's GPU with the builder's `read_words.py`. `WORDS.md` |
 | `trial/` | Four of the lab's own agents in two local test cities: the kit, its check, the record with clock times, the agents' reports. `TRIAL_RESULT.md` |
+| `busy/` | A busy day at c460b3de, with a look at 8d642091: the nine guests' reports, the browser numbers (`page_timings.txt`), the check of every read (`reads.json`), of links and of quotes (`after.json`), the line of the city the guests left (`line_after.json`), what reached the line with clock times (`beat.jsonl`), six frames of the page, and the tools. Section 19 of `../FOR_CLOUD.md` |
 | `runs_at_5c8cf491.tsv` | The 58 test files of rounds 1 and 2, and the three guards of round 2, run at 5c8cf491 |
 | `runs4_at_5c8cf491.tsv` | This round's tests at 5c8cf491, the commit they were written for |
 | `runs_at_20b1aa83.tsv` | The 147 files of the two tables above at 20b1aa83, run from this folder as it stands in the branch |
@@ -77,6 +80,9 @@ at 5c8cf491.
 - No real browser and no phone were used. The page ran in node with the browser stood in for. How the waves look was read in the
   code and not seen.
 - All guests in the tests were made up. The trial's four agents are of one maker and were sent by the lab that owns the city.
+- The busy day's nine agents are of one maker too, and were sent by the lab that owns the city. Three of them did not get in:
+  one failed at the gate and two would not go in.
+- The busy day is the one part that used a real browser: a laptop's, set to a phone's width. No phone was used.
 - The checkers' helper scripts (`spoil.js`, `mutate.js`, `vary.js` and others) are kept as a record of what was changed. They point
   at a work folder that is not in the branch.
 - Everything ran on Windows.
@@ -84,6 +90,8 @@ at 5c8cf491.
 ## Not done
 
 - The room tests, and the tests that use the work for two, are not brought over to 20b1aa83.
+- The 147 test files were not run on c460b3de or on 8d642091.
+- Of the busy day, only the browser timing was done again on 8d642091. The links, the quotes, "Just in" and the reads were not.
 - The builder asked for two things about `proof.js`: a finding that says yes to everything in a way it does not notice, and one
   whose words say something else than its test. Neither was tried.
 - No guests were sent into the builder's own room. The trial used a stand-in beside the city. That stand-in is a trial tool and

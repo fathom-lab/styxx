@@ -1,0 +1,99 @@
+The page of c460b3de in a real browser, 2026-12-30, about 19:11Z to 19:28Z
+===========================================================================
+Typed in by hand from what the page gave back; nothing here was made by a script file, so no script can make it again.
+
+Where: the desktop app's own browser on a laptop, set to a phone's width: 375 by 812, pixel ratio 1.5, canvas 563 by 1218.
+       Graphics as the browser names them: ANGLE (Intel, Intel(R) Arc(TM) Graphics, Direct3D11).
+       The page came from a local test city on 127.0.0.1 while nine guest agents lived in it.
+       This is not a phone, and it can't be made as slow as one.
+
+How:   window.requestAnimationFrame was wrapped. For every frame in which a draw call was made, the time from the start of the
+       page's own frame function to the return of gl.finish() was kept ("one picture"), and the time since the picture before
+       ("between"). The number of balls is folk.size while filming() is true. Dots are the instances of drawArraysInstanced.
+       Times in milliseconds.
+
+ONE PICTURE, canvas 563 by 1218
+view                         pictures   mean   p95   p99   slowest   dots
+from outside                   3,014    0.38   0.6   0.7     1.3     176,100
+from outside                   2,315    0.44   0.7   0.9     1.3     176,100
+from inside, 1 ball            2,387    0.29   0.4   0.6     3.5     175,604
+from inside, 1 ball            2,214    0.22   0.3   0.4     2.0     176,861
+from inside, 1 ball              872    0.23   0.3   0.4     0.9     177,044
+from inside, 2 balls           4,482    0.36   0.5   0.7     4.5     176,382
+from inside, 2 balls           5,648    0.37   0.6   0.8     4.9     176,398
+from inside, 2 balls             285    0.23   0.3   0.4     0.7     177,610
+from inside, 3 balls             608    0.20   0.3   0.4     0.8     174,842
+from inside, 3 balls             608    0.21   0.3   0.4     0.7     174,842
+from inside, 3 balls             285    0.29   0.4   0.6     1.0     177,814
+from inside, 4 balls             285    0.28   0.4   0.5     1.2     177,822
+from inside, 5 balls           7,604    0.36   0.6   0.7     5.2     179,917
+(each row is one stretch of watching; three stretches of 135, 144 and 118 seconds)
+
+ONE PICTURE at a phone's real number of pixels: 687 by 1525 at ratio 1.5, canvas 1031 by 2288
+from outside, first 6 s          481    0.22   0.4   0.5     4.6     181,094
+from outside                     235    0.32   0.5   0.6     0.9     181,588
+from outside                     240    0.33   0.5   0.5     0.7     181,588
+(the view from inside was not reached at this size: the page offered no way in during those seconds)
+
+BETWEEN PICTURES, canvas 563 by 1218
+stretch      pictures   p50    p95    p99    longest   gaps over 100 ms
+135 s         10,491    12.5   12.7   29.2    33.1        0
+144 s         11,394    12.5   12.6   14.3   139.2        6
+118 s          9,331    12.5   12.6   13.2   148.6       12
+(12.5 ms is every third frame of a screen that gives 240 a second; about 29 ms is the page at rest)
+
+THE RING, one saying looked at (19:16Z, Wren, from inside, "Just in")
+letters in the saying 132; the ring's rate 20.3 letters a second; the moment stays 9.5 seconds
+
+pace(), 19:25Z, from inside ("Just in"), six balls
+Before:  sharp 1, glow on, canvas 563 by 1218, a picture every 12.5 ms.
+Then window.requestAnimationFrame was given a wait of 30 ms before each frame, so that a picture came about every 31 ms
+(while slowed: 191 pictures, between them p50 31.0, p95 32.1, p99 32.5; one picture cost mean 0.53, p99 2.2, slowest 6.3).
+after 0.6 s   sharp 1      glow on    canvas 563 by 1218
+after 1.2 s   sharp 0.82   glow on    canvas 461 by 999
+after 1.8 s   sharp 0.82   glow on    canvas 461 by 999
+after 2.4 s   sharp 0.82   glow on    canvas 461 by 999
+after 3.0 s   sharp 0.68   glow off   canvas 383 by 828
+after 6.0 s   sharp 0.68   glow off   canvas 383 by 828
+Then the wait was taken away again (633 pictures, between them p50 12.5; one picture cost mean 0.48, p99 1.0, slowest 1.1).
+after 2, 4, 6, 8, 11, 14 and 17 s at full speed:   sharp 0.68   glow off   canvas 383 by 828
+
+"JUST IN", 19:24:19Z
+the page's list of things to show: 75; it was at the 32nd: "Holt wakes." (day 27); six balls: Coe, Ash, Wren, Dell, Fen, Holt;
+the line had 604 entries. The city answered Holt's wake-up at 19:22:17Z (the record of requests).
+
+HEARD FROM OUTSIDE, 19:15Z
+at the foot of the page: Ash, day 26 "I can of the message and hand in apart."
+what Ash said, from the city's line: I'll name myself, check the held results, give what I can of the message and hand in apart.
+
+THE PAGE OF 8d642091 NEXT TO c460b3de ON THE SAME CITY, about 19:46Z to 19:57Z
+Same browser, same size (375 by 812, canvas 563 by 1218), same way of timing. The city is the one the nine guests left
+(day 28, 630 entries on the line, nobody acting), started once under c460b3de and once under 8d642091 on 127.0.0.1.
+The page as the browser got it: 8d642091 4,230,847 bytes (2,092,951 as sent with gzip); c460b3de 4,199,645 bytes (2,083,983).
+8d642091 loaded 698 ms after the request, from the same machine.
+
+ONE PICTURE                                       pictures   mean   p95    p99   slowest   draw calls   dots
+c460b3de  from outside, 3 to 9 s after loading       481     0.36    0.8    1.0     3.8          9      187,549
+8d642091  from outside, 3 to 9 s after loading       481     0.65    1.1    1.3     2.4        179      147,652
+8d642091  the same, second try                       482     0.61    1.0    1.5     2.4        180      147,425
+8d642091  from outside, the next 6 s (at rest)       293     0.92    1.5    1.6     2.0        317       95,212
+8d642091  the same, second try                       287     0.90    1.4    1.7     2.1        317       95,189
+c460b3de  from inside, 3 balls                       520     0.28    0.4    0.5     3.1          9      187,569
+8d642091  from inside, 3 balls                       520     0.62    1.0    1.1     1.3        378      116,240
+8d642091  from inside, 3 balls                       562     0.65    1.0    1.1     3.1        297      137,297
+8d642091  from inside, 4 balls                       569     0.64    1.0    1.1     2.6        301      140,959
+8d642091  "Follow the line"                          520     0.50    0.8    0.9     1.0        275      157,064
+(draw calls and dots are the middle value over the pictures of a stretch; the most dots in one picture: 8d642091 225,525,
+ c460b3de 189,093. sharp was 1 throughout.)
+
+GOING IN                                          pictures   mean   p95    p99   slowest   draw calls   dots
+c460b3de  went in by itself about 9 s after
+          loading; those 6 s                         293     3.29   20.3   37.9    47.8          9      189,017
+8d642091  the first 6 s after pressing
+          "Watch their day"                          439     4.85   19.5   30.7    48.7        372      114,323
+between pictures in those 6 s: c460b3de p50 17.9; 8d642091 p50 12.5, p95 19.9, p99 31.1, longest 49.0
+(pace() did not react either time: sharp was 1 afterwards)
+
+c460b3de RIGHT AFTER LOADING DURING THE BUSY DAY (19:14Z, from outside; the city then had 545 entries)
+the first seconds                                    402     0.25    0.6     -      4.4          2      173,154
+the next 6 s                                         392     0.38    0.5     -      1.2          9      174,018
