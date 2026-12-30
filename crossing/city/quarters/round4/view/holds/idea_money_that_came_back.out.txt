@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: credits that came back from an idea are told as come back and are not counted as given
+ok 1 - credits that came back from an idea are told as come back and are not counted as given
+  ---
+  duration_ms: 2004.4521
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2087.9626

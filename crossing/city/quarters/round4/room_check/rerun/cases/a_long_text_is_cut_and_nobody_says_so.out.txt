@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: an agent whose text was cut is told
+not ok 1 - an agent whose text was cut is told
+  ---
+  duration_ms: 25.8919
+  type: 'test'
+  location: 'room\\cases\\a_long_text_is_cut_and_nobody_says_so.test.js:19:1'
+  failureType: 'testCodeFailure'
+  error: "600 of 701 letters were kept and the answer doesn't say so"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '- What you found is in the room, as 1.'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (room\cases\a_long_text_is_cut_and_nobody_says_so.test.js:20:240)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 145.6514

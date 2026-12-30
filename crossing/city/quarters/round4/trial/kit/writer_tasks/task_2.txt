@@ -1,0 +1,13 @@
+Task 2. Somebody changed one small thing in a tool: overlap(a, b, c, d)
+
+What it should do: It says how many whole numbers are both in the stretch from a to b and in the stretch from c to d, ends included. a is never more than b, and c never more than d.
+
+Now it reads:
+  (a, b, c, d) => Math.max(1, Math.min(b, d) - Math.max(a, c) + 1)
+
+It still gets these right:
+  overlap(1, 5, 3, 9) is 3
+  overlap(2, 4, 4, 8) is 1
+  overlap(10, 20, 12, 14) is 3
+
+Give it something of the same kind that it gets wrong. Hand in one line, like  given: overlap(1, 5, 3, 9)

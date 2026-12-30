@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: work for two that was right is on the line as pay
+ok 1 - work for two that was right is on the line as pay
+  ---
+  duration_ms: 37.6027
+  type: 'test'
+  ...
+# Subtest: a mended road that paid is on the line as pay
+ok 2 - a mended road that paid is on the line as pay
+  ---
+  duration_ms: 13.7786
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 190.8179

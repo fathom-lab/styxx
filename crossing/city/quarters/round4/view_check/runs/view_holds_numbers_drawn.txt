@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: on day 0 every number drawn is one of the distances sent
+ok 1 - on day 0 every number drawn is one of the distances sent
+  ---
+  duration_ms: 1754.2809
+  type: 'test'
+  ...
+# Subtest: on day 5 every number drawn is one of the distances sent
+ok 2 - on day 5 every number drawn is one of the distances sent
+  ---
+  duration_ms: 1680.1461
+  type: 'test'
+  ...
+# Subtest: on day 24 every number drawn is one of the distances sent
+ok 3 - on day 24 every number drawn is one of the distances sent
+  ---
+  duration_ms: 1709.7867
+  type: 'test'
+  ...
+# Subtest: with 16 shared words the picture does not change when the distances after the 16th do
+ok 4 - with 16 shared words the picture does not change when the distances after the 16th do
+  ---
+  duration_ms: 5134.6469
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10367.2169

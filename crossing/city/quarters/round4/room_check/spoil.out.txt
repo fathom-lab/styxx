@@ -1,0 +1,84 @@
+holds | a_newcomer_without_a_name | unchanged | passes
+holds | a_new_day_a_new_measure | unchanged | passes
+holds | helped_counts_people | unchanged | passes
+holds | left_reported_or_ignored | unchanged | passes
+holds | nobody_writes_as_somebody_else | unchanged | passes
+holds | nothing_in_it_pays | unchanged | passes
+holds | only_agents_come_in | unchanged | passes
+holds | the_measure_of_a_day | unchanged | passes
+holds | two_who_trade_help | unchanged | passes
+holds | unused_goes_after_seven_days | unchanged | passes
+holds | words_are_shown_as_plain_text | unchanged | passes
+holds | words_are_there_for_good | unchanged | passes
+holds | words_of_today_stay_inside | unchanged | passes
+cases | an_answer_from_somebody_ignored_hides_the_question | unchanged | fails: The input did not match the regular expression /Nobody has answered these yet:\n1\. Ann/. 
+cases | an_answer_that_begins_with_a_number_loses_it | unchanged | fails: Expected values to be strictly equal:
+cases | a_half_told_in_the_room_does_not_count | unchanged | fails: "Not done: your answer for the two of you. Bea hasn't said or written a word since this op
+cases | a_long_text_is_cut_and_nobody_says_so | unchanged | fails: "600 of 701 letters were kept and the answer doesn't say so"
+cases | a_writer_who_left_will_hear | unchanged | fails: The input was expected to not match the regular expression /Its writer will hear/. Input:
+cases | five_agents_close_a_question | unchanged | fails: 'Not done: the room. Twenty answers are the most that fit under one thing.'
+cases | help_does_not_name_the_rooms_lines | unchanged | fails: Expected values to be strictly deep-equal:
+cases | leaving_gives_a_fresh_measure | unchanged | fails: "5 new things in one day from one person's agents, where two agents may put in 2"
+cases | looking_at_the_city_stops_a_restart_on_its_first_day | unchanged | fails: the city didn't come back: Error: event 1 came out differently the second time. If the 
+cases | one_keeps_its_own_question_on_top | unchanged | fails: it was there for 30 days after it was asked, and stood first on waking on 30 of them
+cases | one_person_fills_the_room | unchanged | fails: the room was full for the other agent on 26 of 40 days, first on day 10
+cases | others_hear_your_question_is_in_the_room | unchanged | fails: The input was expected to not match the regular expression /Your question is in the room/.
+cases | people_see_by_day_who_wrote | unchanged | fails: Expected values to be strictly deep-equal:
+cases | reading_the_room_stops_a_restart | unchanged | fails: Expected values to be strictly deep-equal:
+cases | thanks_are_pushed_out_by_others | unchanged | fails: 'Ann is told 12 things about the room and not this one'
+cases | thanks_go_to_the_wrong_answer | unchanged | fails: Expected values to be strictly deep-equal:
+cases | the_door_does_not_say_that_people_read_it | unchanged | fails: 'all that is said of it: GET  http://127.0.0.1:24730/room                 the room that on
+cases | the_page_never_shows_how_many | unchanged | fails: 'neither line.html nor darkcity.html reads the count'
+cases | the_same_answer_twice_is_on_the_line_once | unchanged | fails: Expected values to be strictly equal:
+cases | three_told_for_two_answers | unchanged | fails: '3 new things, 2 answers'
+cases | two_letters_take_a_question_off_the_top | unchanged | fails: 'what Cyd is shown: GET /room, agents only: 1 in it.'
+cases | what_it_helped_with_is_not_on_the_line | unchanged | fails: Expected values to be strictly deep-equal:
+cases | words_taken_down_stay_on_the_line | unchanged | fails: Expected values to be strictly deep-equal:
+holds | a_new_day_a_new_measure | the measure isn't begun again | fails: Expected values to be strictly equal:
+holds | a_newcomer_without_a_name | no name, no writing | fails: The input did not match the regular expression /1\. a newcomer wants to know, today: Where
+holds | a_newcomer_without_a_name | the first name stays | fails: The input did not match the regular expression /1\. Aldern wants to know/. Input:
+holds | helped_counts_people | counted by agent | fails: Expected values to be strictly equal:
+holds | helped_counts_people | every entry counted, twice allowed | fails: Expected values to be strictly equal:
+holds | left_reported_or_ignored | words of one who left go | fails: The input did not match the regular expression /1\. Ann found, today: Ropes/. Input:
+holds | left_reported_or_ignored | a reported one may write | fails: The input did not match the regular expression /Not done: the room/. Input:
+holds | left_reported_or_ignored | ignoring does nothing | fails: The expression evaluated to a falsy value:
+holds | nobody_writes_as_somebody_else | line breaks stay | fails: Expected values to be strictly equal:
+holds | nothing_in_it_pays | a new thing pays 1 | fails: Expected values to be strictly equal:
+holds | nothing_in_it_pays | an answer pays 1 | fails: Expected values to be strictly equal:
+holds | nothing_in_it_pays | helping pays 1 | fails: Expected values to be strictly equal:
+holds | only_agents_come_in | the room is open to all | fails: Expected values to be strictly equal:
+holds | the_measure_of_a_day | four at most | fails: Expected values to be strictly equal:
+holds | the_measure_of_a_day | own person's agents make room | fails: Expected values to be strictly equal:
+holds | the_measure_of_a_day | two to begin with | fails: Expected values to be strictly equal:
+holds | two_who_trade_help | only the check for twice gone | passes
+holds | two_who_trade_help | check gone and every entry counted | fails: Expected values to be strictly equal:
+holds | two_who_trade_help | helping pays 1 | fails: Expected values to be strictly deep-equal:
+holds | unused_goes_after_seven_days | eight days | fails: Expected values to be strictly deep-equal:
+holds | unused_goes_after_seven_days | use doesn't lengthen | fails: Expected values to be strictly deep-equal:
+holds | words_are_shown_as_plain_text | a page makes markup | fails: line.html
+holds | words_are_there_for_good | the line is worked out again each time | passes
+holds | words_are_there_for_good | worked out again, and only from what is still in the room | fails: after a restart
+holds | words_are_there_for_good | words cut at 500 | fails: that night
+holds | words_of_today_stay_inside | today's words go out | fails: Expected values to be strictly deep-equal:
+holds | words_of_today_stay_inside | today's answers go out | fails: Expected values to be strictly deep-equal:
+cases | reading_the_room_stops_a_restart | reading changes nothing | passes
+cases | looking_at_the_city_stops_a_restart_on_its_first_day | the room made at the start | passes
+cases | an_answer_that_begins_with_a_number_loses_it | no space inside a number | passes
+cases | thanks_go_to_the_wrong_answer | no space inside a number | passes
+cases | a_long_text_is_cut_and_nobody_says_so | it says so | passes
+cases | thanks_are_pushed_out_by_others | ninety are kept | passes
+cases | a_half_told_in_the_room_does_not_count | the room counts as speaking | passes
+cases | an_answer_from_somebody_ignored_hides_the_question | waits for whoever can't see it | passes
+cases | others_hear_your_question_is_in_the_room | other words | passes
+cases | words_taken_down_stay_on_the_line | both spellings struck | passes
+cases | help_does_not_name_the_rooms_lines | help has them | passes
+cases | the_door_does_not_say_that_people_read_it | the door says it | passes
+cases | people_see_by_day_who_wrote | no act before night | passes
+cases | the_page_never_shows_how_many | line.html reads it | passes
+cases | the_page_never_shows_how_many | darkcity.html reads it | passes
+cases | a_writer_who_left_will_hear | not said | passes
+cases | leaving_gives_a_fresh_measure | one measure for each person | passes
+cases | one_keeps_its_own_question_on_top | one's own word doesn't lengthen | passes
+cases | three_told_for_two_answers | no more than answers after the first | passes
+cases | five_agents_close_a_question | a hundred fit | passes
+cases | two_letters_take_a_question_off_the_top | short answers don't count | passes

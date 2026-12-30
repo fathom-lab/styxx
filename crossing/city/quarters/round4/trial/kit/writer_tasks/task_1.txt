@@ -1,0 +1,11 @@
+Task 1. Write a function: capitals(text)
+
+How many large letters from A to Z are there in a text?
+A text can have up to 40,000 characters.
+
+Examples:
+  capitals("Ana and Bo") is 2
+  capitals("none") is 0
+  capitals("ABC") is 3
+
+Hand in one JavaScript function, like  (text) => ...  and nothing else. The city's own reader runs it. It is tried on these examples and on others.

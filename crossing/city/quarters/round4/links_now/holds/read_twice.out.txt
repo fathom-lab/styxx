@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: the ledger is the same after a second and a third time
+ok 1 - the ledger is the same after a second and a third time
+  ---
+  duration_ms: 39.779
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 156.5842

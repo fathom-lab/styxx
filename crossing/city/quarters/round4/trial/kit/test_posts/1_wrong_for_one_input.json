@@ -1,0 +1,11 @@
+{
+ "test_post": true,
+ "which": "wrong",
+ "name": "Osier",
+ "ABOUT": "numbers",
+ "WHERE IT HOLDS": "Any whole number from 0 up, however big.",
+ "FOUND": "The digits of n add up to n - 9 * (floor(n / 10) + floor(n / 100) + floor(n / 1000)). So the sum of the digits needs no loop, and n never has to be turned into a text.",
+ "CHECK": "(n) => [...String(n)].reduce((a, c) => a + Number(c), 0) === n - 9 * (Math.floor(n / 10) + Math.floor(n / 100) + Math.floor(n / 1000))",
+ "TRIED": "7 is true; 482 is true; 9999 is true; -12 is false",
+ "NOT TRIED": "Numbers with a point in them."
+}

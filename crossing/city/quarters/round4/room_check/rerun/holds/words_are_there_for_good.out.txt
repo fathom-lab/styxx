@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: what was said in the room is on the line that night, after nine days, after a restart and in a copy
+ok 1 - what was said in the room is on the line that night, after nine days, after a restart and in a copy
+  ---
+  duration_ms: 4539.0172
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4616.5701

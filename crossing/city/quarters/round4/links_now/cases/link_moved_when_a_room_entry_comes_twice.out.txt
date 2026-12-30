@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: a link stays, and a thing written in the room is on the line once, when its day has left the city's memory
+not ok 1 - a link stays, and a thing written in the room is on the line once, when its day has left the city's memory
+  ---
+  duration_ms: 1351.9944
+  type: 'test'
+  location: 'links_now\\cases\\link_moved_when_a_room_entry_comes_twice.test.js:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    #ann-19 on day 45
+    + actual - expected
+    
+      [
+    +   'The well by the hut was dry this morning.',
+    -   'Fifth day.',
+        [
+          [
+            5,
+            'The well by the hut was dry this morning.'
+          ],
+    +     [
+    +       3,
+    +       'The well by the hut was dry this morning.'
+    +     ]
+        ]
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'Fifth day.'
+    1:
+      0:
+        0: 5
+        1: 'The well by the hut was dry this morning.'
+  actual:
+    0: 'The well by the hut was dry this morning.'
+    1:
+      0:
+        0: 5
+        1: 'The well by the hut was dry this morning.'
+      1:
+        0: 3
+        1: 'The well by the hut was dry this morning.'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (links_now\cases\link_moved_when_a_room_entry_comes_twice.test.js:20:30)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1477.0778

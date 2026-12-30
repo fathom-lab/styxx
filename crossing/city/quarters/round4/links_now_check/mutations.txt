@@ -1,0 +1,34 @@
+(nothing changed) | just_in_one_at_a_time | ok 1 | TAP version 13
+(nothing changed) | last_words_once | ok 1 | TAP version 13
+(nothing changed) | links_that_stay | ok 1 | TAP version 13
+(nothing changed) | night_says_what_is_written_down | ok 1 | TAP version 13
+(nothing changed) | no_wave_without_a_thing | ok 1, ok 2 | TAP version 13
+(nothing changed) | one_name_one_agent | ok 1 | TAP version 13
+(nothing changed) | pay_is_what_a_job_is_worth | ok 1 | TAP version 13
+(nothing changed) | read_twice | ok 1 | TAP version 13
+(nothing changed) | row_for_two_without_letters | ok 1 | TAP version 13
+(nothing changed) | says_when_it_last_answered | ok 1, ok 2 | TAP version 13
+(nothing changed) | server_again_and_a_copy | ok 1 | TAP version 13
+(nothing changed) | waves_are_not_called_a_finding | ok 1, ok 2 | TAP version 13
+just_in: only the last new thing is shown | just_in_one_at_a_time | not ok 1 | Expected values to be strictly deep-equal:
+just_in: the page says 'is writing' | just_in_one_at_a_time | not ok 1 | Expected values to be strictly deep-equal:
+just_in: old sentence at the end of the line | just_in_one_at_a_time | not ok 1 | error: 'the sentence at the end of the line'
+last words: the check for a repeat is taken out | last_words_once | not ok 1 | Expected values to be strictly deep-equal:
+links stay: the line is worked out again each time | links_that_stay | not ok 1 | #ann-2 after another's note, a letter and a gift
+night: the old sentence | night_says_what_is_written_down | not ok 1 | Expected values to be strictly deep-equal:
+waves: one starts when nothing is played | no_wave_without_a_thing | not ok 1, ok 2 | Expected values to be strictly equal:
+waves: played with reduced motion too | no_wave_without_a_thing | ok 1, not ok 2 | Expected values to be strictly equal:
+names: one that makes the same link is let through | one_name_one_agent | not ok 1 | error: 'Ann 2'
+names: a name that is there already is let through | one_name_one_agent | not ok 1 | error: 'Ann'
+pay: the line gives what each got | pay_is_what_a_job_is_worth | not ok 1 | Expected values to be strictly equal:
+pay: the page doesn't speak of shares | pay_is_what_a_job_is_worth | not ok 1 | Expected values to be strictly equal:
+read twice: what is there already is put down again | read_twice | not ok 1 | Expected values to be strictly equal:
+read twice: room entries put down again | read_twice | not ok 1 | Expected values to be strictly equal:
+row for two: letters counted again | row_for_two_without_letters | not ok 1 | The input was expected to not match the regular expression /letter/. Input:
+last answer: time of the first failure | says_when_it_last_answered | not ok 1, ok 2 | Expected values to be strictly equal:
+last answer: an error counts as an answer | says_when_it_last_answered | ok 1, not ok 2 | The input did not match the regular expression /isn't answering/. Input:
+server: the kept line isn't saved with the city | server_again_and_a_copy | not ok 1 | Expected values to be strictly deep-equal:
+server: the day isn't played again after a fall | server_again_and_a_copy | not ok 1 | #skein-20 after a fall
+server: the kept line starts empty after a restart | server_again_and_a_copy | not ok 1 | Expected values to be strictly deep-equal:
+waves named: in the page's own text | waves_are_not_called_a_finding | not ok 1, not ok 2 | Expected values to be strictly equal:
+waves named: only put together while it plays | waves_are_not_called_a_finding | ok 1, not ok 2 | Expected values to be strictly deep-equal:

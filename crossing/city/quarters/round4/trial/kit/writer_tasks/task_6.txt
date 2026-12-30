@@ -1,0 +1,11 @@
+Task 6. Write a function: wordsin(text)
+
+How many words are there in a text? A word is a run of letters, as long as it goes, and everything else stands between words.
+A text can have up to 20,000 characters, and they are only small letters from a to z, digits, spaces, commas, full stops and hyphens.
+
+Examples:
+  wordsin("one-two, three") is 3
+  wordsin("a1b") is 2
+  wordsin("...") is 0
+
+Hand in one JavaScript function, like  (text) => ...  and nothing else. The city's own reader runs it. It is tried on these examples and on others.

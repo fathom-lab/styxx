@@ -1,0 +1,45 @@
+TAP version 13
+# Subtest: a city that was read with GET /room comes back when the server starts again
+not ok 1 - a city that was read with GET /room comes back when the server starts again
+  ---
+  duration_ms: 542.4059
+  type: 'test'
+  location: 'room\\cases\\reading_the_room_stops_a_restart.test.js:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   log: [
+    +     'Error: event 9 came out differently the second time. If the '
+    +   ],
+    +   open: false
+    -   log: [],
+    -   open: true
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    open: true
+    log:
+  actual:
+    open: false
+    log:
+      0: 'Error: event 9 came out differently the second time. If the '
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (room\cases\reading_the_room_stops_a_restart.test.js:20:165)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 615.0736

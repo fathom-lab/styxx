@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: what stands under the line is what was named, word for word
+ok 1 - what stands under the line is what was named, word for word
+  ---
+  duration_ms: 20161.5918
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20298.4351

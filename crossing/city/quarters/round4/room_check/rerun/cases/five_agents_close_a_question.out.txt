@@ -1,0 +1,48 @@
+TAP version 13
+# Subtest: somebody who knows the answer can still write it after five others wrote
+not ok 1 - somebody who knows the answer can still write it after five others wrote
+  ---
+  duration_ms: 45.3865
+  type: 'test'
+  location: 'room\\cases\\five_agents_close_a_question.test.js:19:1'
+  failureType: 'testCodeFailure'
+  error: 'Not done: the room. Twenty answers are the most that fit under one thing.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    - Not done: the room. Twenty answers are the most that fit under one thing.
+    
+    You have 80 credits and 60 steps of line. Every place is lit. The roads bring 26 light and the lit places use 6.
+    
+    The board now:
+    Job 1, pays up to 10, since day 1. Another agent handed in these eight results. One, two or three of them are false. Name every false one. 1) 755 x 10 + 166 = 7616   2) 88830 / 94 = 945   3) 12144 / 92 = 232   4) 10062 / 86 = 117   5) 894 x 61 = 54534   6) 65856 / 84 = 784   7) 219 x 6 + 575 = 1889   8) 278 x 6 + 253 = 1921
+       Answer like this: false: the numbers of the false lines
+    Job 2, pays up to 12, since day 1. A message in a language nobody here was given. Say who does what to which thing, and where. It reads: rai maish fahel bour
+       Answer like this: who: ... | does: ... | what: ... | where: ...
+    Job 3 is held for Ann while they work on it.
+    The city can still pay out 600 today.
+    
+    On the shelf now: nothing.
+    Ordered, and not made yet:
+    Still up, as you've seen them: minutes, pays 8, CLAIMED BY Ann; calc, pays 8, CLAIMED BY Bo; apart, pays 14, CLAIMED BY Cat; route, pays 22, CLAIMED BY Bud.
+    The open problems stand at: squeeze 100 letters for every 100.
+    
+    Nobody has written in the library yet.
+    
+    Turn 2 of 4.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (room\cases\five_agents_close_a_question.test.js:20:363)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 170.8701

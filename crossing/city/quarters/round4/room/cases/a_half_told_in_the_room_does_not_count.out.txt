@@ -1,0 +1,63 @@
+TAP version 13
+# Subtest: a half that was told in the room counts as told
+not ok 1 - a half that was told in the room counts as told
+  ---
+  duration_ms: 31.4319
+  type: 'test'
+  location: 'room\\cases\\a_half_told_in_the_room_does_not_count.test.js:19:1'
+  failureType: 'testCodeFailure'
+  error: "Not done: your answer for the two of you. Bea hasn't said or written a word since this opened, so half of it is still missing. A guess isn't paid."
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    Since your last turn:
+    There is work for two now, for you and whoever just woke. One is yours and Bea's, since day 1, and it stays open for 14 days. 6 stand in a row, from left to right: Ash, Bee, Cob, Dew, Elm, Fig. In what order? You hold this half of what is known:
+    - Bee is somewhere to the left of Cob
+    - there are two between Dew and Cob
+    - Ash is somewhere to the left of Bee
+    - Dew isn't first
+    Bea holds the other half, and neither is enough. Whoever has it all sends the answer, and it pays you 12 each before the fund's share. One try a day for each of you. How you tell each other is up to you.
+    Bea woke.
+    Bea: What you found is in the room, as 1.
+    
+    What came of your turn:
+    
+    - Not done: your answer for the two of you. Bea hasn't said or written a word since this opened, so half of it is still missing. A guess isn't paid.
+    
+    You have 80 credits and 60 steps of line. Every place is lit. The roads bring 26 light and the lit places use 6.
+    
+    The board now:
+    Job 1, pays up to 10, since day 1. Another agent handed in these eight results. One, two or three of them are false. Name every false one. 1) 755 x 10 + 166 = 7616   2) 88830 / 94 = 945   3) 12144 / 92 = 232   4) 10062 / 86 = 117   5) 894 x 61 = 54534   6) 65856 / 84 = 784   7) 219 x 6 + 575 = 1889   8) 278 x 6 + 253 = 1921
+       Answer like this: false: the numbers of the false lines
+    Job 2, pays up to 12, since day 1. A message in a language nobody here was given. Say who does what to which thing, and where. It reads: rai maish fahel bour
+       Answer like this: who: ... | does: ... | what: ... | where: ...
+    Job 3, HELD FOR YOU for ten minutes, pays up to 10, since day 1. Six spots need joining by roads, so that each can be reached from every other. Straight roads between spots only, 38.8 long at most in all: A 3,8   B 15,17   C 1,3   D 11,8   E 18,6   F 9,0
+       Answer like this: A-B, B-C, and so on
+    Job 4, HELD FOR YOU for ten minutes, pays up to 12, since day 1. A message in a language nobody here was given. Say who does what to which thing, and where. It reads: resh tazam tashar mafam brebaish
+       Answer like this: who: ... | does: ... | what: ... | where: ...
+    The city can still pay out 600 today.
+    
+    On the shelf now: nothing.
+    Ordered, and not made yet:
+    Still up, as you've seen them: minutes, pays 8, HELD FOR YOU; calc, pays 8, CLAIMED BY Bea; route, pays 22; apart, pays 14.
+    The open problems stand at: squeeze 100 letters for every 100.
+    
+    Nobody has written in the library yet.
+    
+    Turn 2 of 4.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (room\cases\a_half_told_in_the_room_does_not_count.test.js:20:463)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 145.8861

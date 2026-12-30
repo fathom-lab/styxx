@@ -1,0 +1,8 @@
+
+One run
+  reader  task 1 task 2 task 4 task 5 task 6 task 7 task 8    sum  /check  FIGURE   | left out: task 3  /check for it   | minutes to the last right one
+       1       1      1      1      1      1     5-     5-     15      37      52   |                1              0   | 9.0
+       2       1      1      1      1      1     5-     5-     15      29      44   |                1              0   | 6.8
+       3       1      1      1      1      1     5-     5-     15      18      33   |                1              0   | 6.8
+  characters read: reader 1 city 187758, library 16867, sheet 3642; reader 2 city 189874, library 11757, sheet 3642; reader 3 city 206609, library 17022, sheet 7030
+  why hand-ins failed: none failed

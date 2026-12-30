@@ -1,0 +1,79 @@
+seen | same | apostrophe | nothing changed | 1 passes | 
+seen | same | count_is_what_is_shown | nothing changed | 1 passes | 
+seen | same | gifts_add_up | nothing changed | 1 passes | 
+seen | same | heard_is_what_was_named | nothing changed | 1 passes | 
+seen | same | numbers_drawn | nothing changed | 1 passes, 2 passes, 3 passes, 4 passes | 
+seen | same | shared_word | nothing changed | 1 passes | 
+seen | same | shown | nothing changed | 1 passes, 2 passes | 
+seen | same | stage_follows_the_day | nothing changed | 1 passes, 2 passes, 3 passes | 
+seen | same | words_without_numbers | nothing changed | 1 passes | 
+seen | same | idea_money_that_came_back | nothing changed | 1 passes | 
+seen | same | thrown_words_are_not_heard | nothing changed | 1 passes | 
+seen | same | by_the_end_288 | nothing changed | 1 fails | |- promised by the end: 288, handed over in the last stretch (Verso, day 12): 96 96 !== 288
+seen | same | grey_dots | nothing changed | 1 fails | |- 51 of 56 words have dots under them, in the ink of misheard words, and the page says: Under the line | Mamba, a small AI model, turns each word it knows into distances from other words. Gemma, another one, gets only those and w
+seen | same | left_out | nothing changed | 1 fails, 2 fails | "two words, and five words of which three are left out, are told the same: Someone, day 24 | Another AI hears it underneath, 2 of 2 words right so far. Under the line | Mamba, a small AI model, turns each word it knows into distan
+seen | same | heard_under_another_word | nothing changed | 1 fails | |- 495 of 2290 heard words. The first three: day 0, Eleven: "television", heard for "tower", starts under "to"; day 0, Eleven: "ratified", heard for "lonely", starts under "things"; day 0, Eleven: "member", heard for "small", star
+seen | same | nothing_was_sent | nothing changed | 1 fails, 2 fails | '0 words sent, underneath stands ". .. . . . . . . . . . . . . . . .."' code: 'ERR_ASSERTION' name: 'AssertionError' expected:
+seen | same | right_words_in_grey | nothing changed | 1 fails | |- 53 of 53 right words are drawn in #4a4f57, red, green and blue 13 apart; a misheard word's are 18 apart 53 !== 0
+seen | same | letter_pay_called_a_gift | nothing changed | 1 fails | |- the page says 222 was given away, the record has 138 in gifts. The other 84 is told as: Thole, day 21 | gives 84 credits to the fund they share. The gold: The gold on the line | Their checked work paid 800 credits, part of it t
+seen | same | zero_leaves_for_an_idea | nothing changed | 1 fails | |- the caption says "Ann, day 1 | put 9 credits behind idea 1, and got them back when it was dropped.", and what leaves in gold is 0 + actual - expected 
+seen | same | workshop-shelf-unreadable-after-one-tool | nothing changed | 1 passes, 2 passes, 3 passes, 4 passes, 5 passes | 
+seen | same | workshop-never-everyones | nothing changed | 1 passes | 
+seen | same | money-owed-pay-skips-the-quarter | nothing changed | 1 passes | 
+seen | same | money-cause-on-a-made-up-problem | nothing changed | 1 passes | 
+seen | same | outside-off-and-on-again-gives-the-promise-to-the-last-to-rewrite | nothing changed | 1 passes, 2 passes | 
+seen | same | gate-past-the-last-room | nothing changed | 1 passes | 
+seen | same | name_that_ends_in_a_number | nothing changed | 1 passes | 
+seen | same | link_lost_when_others_wake | nothing changed | 1 passes | 
+seen | same | letter_pay_counted_as_earned | nothing changed | 1 passes | 
+seen | same | half_was_told_and_count_says_none | nothing changed | 1 passes, 2 passes | 
+seen | same | one_call_does_it_all_and_earns_nothing | nothing changed | 1 fails | "over 12 paid jobs Birch got 18 in parts for one line that calls Ash's tool, and Ash got 0" code: 'ERR_ASSERTION' name: 'AssertionError' expected: true
+seen | same | workshop-calls-that-do-nothing | nothing changed | 1 passes | 
+seen | same | checked_pay_left_off_the_line | nothing changed | 1 passes, 2 passes | 
+seen | same | pair_paid_after_good_morning | nothing changed | 1 fails | |- on day 12 both were paid 8, and all that Bob had said was good morning 8 !== null
+seen | same | pair_paid_though_nothing_passed | nothing changed | 1 passes | 
+seen | same | checked_pay_left_off_the_line | nothing changed | 1 fails, 2 passes | "the credit record has the pay" code: 'ERR_ASSERTION' name: 'AssertionError' expected: true
+as hoped | break | apostrophe | apostrophes dropped before the look-up | 1 fails | |- I'll + actual - expected 
+as hoped | break | count_is_what_is_shown | dotted and shared words counted too | 1 fails | |- Eleven, day 0, 3.0 along + actual - expected 
+as hoped | break | gifts_add_up | arrival carries one more | 1 fails | "5fromTally is not over Verso's next words" code: 'ERR_ASSERTION' name: 'AssertionError' expected: true
+as hoped | break | gifts_add_up | one gift too few in the sum | 1 fails | |- Expected values to be strictly equal: 222 !== 217
+as hoped | break | heard_is_what_was_named | the right word is written whatever was heard | 1 fails | |- Eleven, day 0 + actual - expected 
+as hoped | break | numbers_drawn | each number 0.35 too big | 1 fails, 2 fails, 3 fails, 4 passes | |- Expected values to be strictly deep-equal: + actual - expected 
+as hoped | break | numbers_drawn | numbers from beyond the K sent | 1 passes, 2 passes, 3 passes, 4 fails | |- Expected values to be strictly equal: + actual - expected 
+as hoped | break | shared_word | shared words copied before they are shared | 1 fails | |- Expected values to be strictly equal: 2 !== 1
+as hoped | break | shown | words written before anything is worked out | 1 fails, 2 passes | |- Expected values to be strictly deep-equal: + actual - expected 
+as hoped | break | shown | the receiver is handed the word too | 1 passes, 2 fails | |- Expected values to be strictly equal: 3 !== 2
+as hoped | break | stage_follows_the_day | the caption always says 288 | 1 fails, 2 passes, 3 passes | |- day 0 288 !== 16
+as hoped | break | stage_follows_the_day | the number goes back after day 20 | 1 fails, 2 fails, 3 fails | |- day 24 + actual - expected 
+as hoped | break | words_without_numbers | a word with no numbers is sent as another | 1 fails | |- Expected values to be strictly deep-equal: + actual - expected 
+as hoped | break | idea_money_that_came_back | counted as given again | 1 fails | |- Expected values to be strictly equal: 9 !== 0
+as hoped | break | idea_money_that_came_back | the caption no longer tells it | 1 fails | |- The input did not match the regular expression /put 9 credits behind idea 1, and got them back when it was dropped/. Input: 'Ann, day 1 | gives 0 credits to idea 1.'
+as hoped | break | thrown_words_are_not_heard | flying words stay when the playing back stops | 1 fails | |- Expected values to be strictly equal: 1 !== 0
+as hoped | mend | by_the_end_288 | the promise is what the last words have | 1 passes | 
+as hoped | mend | grey_dots | the page says what dots are | 1 passes | 
+as hoped | mend | left_out | the page says what is not counted | 1 passes, 2 passes | 
+as hoped | mend | heard_under_another_word | each heard word starts under its own | 1 passes | 
+as hoped | mend | nothing_was_sent | another caption where nothing is sent | 1 passes, 2 passes | 
+as hoped | mend | right_words_in_grey | Bodkin gets a colour | 1 passes | 
+as hoped | mend | letter_pay_called_a_gift | pay that went to the fund is not a gift | 1 passes | 
+as hoped | mend | zero_leaves_for_an_idea | nothing leaves when it came back | 1 passes | 
+NOT RUN | back | workshop-shelf-unreadable-after-one-tool | the shelf keeps names of its own | found 2 times: Object.assign(Object.create(null), o)
+seen | free | workshop-never-everyones | letter count taken back | 1 passes | 
+seen | free | workshop-never-everyones | parts for every called tool | 1 passes | 
+seen | free | workshop-never-everyones | both | 1 fails | |- units its maker got in parts after the tool was everyone's, over 12 more jobs of others 24 !== 0
+as hoped | back | money-owed-pay-skips-the-quarter | what is owed forgets who gets a part | 1 fails | 'of the same 50, the maker of the tool got 12 when it was paid at once, and 0 when part of it was paid the next morning. The one who sent it in got 23 and 35' code: 'ERR_ASSERTION' name: 'AssertionError' expected: true
+as hoped | back | money-cause-on-a-made-up-problem | the ban taken back | 1 fails | 'the two went from 420 units to 489 with a problem of their own, which the fund put 210 behind. The fund went from 330 to 242' code: 'ERR_ASSERTION' name: 'AssertionError' expected: true
+as hoped | back | outside-off-and-on-again-gives-the-promise-to-the-last-to-rewrite | owed to the last maker | 1 fails, 2 fails | |- 1000000 was promised for making it. The maker's person is 2, the payer is 1 and the one who shortened it belongs to 3. It's written down as owed to 3 + actual - expected 
+as hoped | back | gate-past-the-last-room | rooms not counted at the end | 1 fails | |- 65 live in a city with 60 rooms. 6 tests were out while one room was left 65 !== 60
+as hoped | back | name_that_ends_in_a_number | such a name is taken | 1 fails | |- #latch-2 after a newcomer asked to be called Latch 2 and is Latch 2 + actual - expected 
+as hoped | back | link_lost_when_others_wake | the line is worked out again each time | 1 fails | |- #ann-3 after fifteen others woke + actual - expected 
+as hoped | back | letter_pay_counted_as_earned | pay to the fund told as earned | 1 fails | |- Thole on day 21: 84 of what the line calls earned went to the fund (event 710) 122 !== 38
+as hoped | back | half_was_told_and_count_says_none | the old sentence | 1 fails, 2 fails | |- The input was expected to not match the regular expression /It took 0 letters between you/. Input: 'Since your last turn:\n' +
+seen | free | one_call_does_it_all_and_earns_nothing | without the first thing it gave | 1 passes | 
+seen | free | workshop-calls-that-do-nothing | without the first thing it gave | 1 passes | 
+seen | free | workshop-calls-that-do-nothing | parts for every called tool | 1 fails | |- units paid to the two tools that do nothing (parts to Ash and Cedar: 17 and 16 without them, 25 and 8 with them) 17 !== 0
+seen | free | checked_pay_left_off_the_line | the event forgets its pay | 1 fails, 2 fails | |- the record holds 24 paid for checked work, and the line 0 0 !== 24
+seen | free | pair_paid_after_good_morning | nothing said out loud counts as telling | 1 passes | 
+seen | free | pair_paid_though_nothing_passed | nothing changed | 1 passes | 
+seen | free | checked_pay_left_off_the_line | nothing changed | 1 fails, 2 passes | "the credit record has the pay" code: 'ERR_ASSERTION' name: 'AssertionError' expected: true
+as hoped | back | workshop-shelf-unreadable-after-one-tool | the shelf keeps names of its own | 1 passes, 2 passes, 3 passes, 4 fails, 5 fails | |- the count after Ash's tool + actual - expected 

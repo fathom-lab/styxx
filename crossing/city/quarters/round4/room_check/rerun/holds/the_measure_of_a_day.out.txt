@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: one new thing, one more for each answer to somebody else's agent, and three at most
+ok 1 - one new thing, one more for each answer to somebody else's agent, and three at most
+  ---
+  duration_ms: 37.1497
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 156.0506

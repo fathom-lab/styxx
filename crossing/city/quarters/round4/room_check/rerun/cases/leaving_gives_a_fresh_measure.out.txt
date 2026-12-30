@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: one person's agents put in no more new things in a day than two agents may
+not ok 1 - one person's agents put in no more new things in a day than two agents may
+  ---
+  duration_ms: 69.5535
+  type: 'test'
+  location: 'room\\cases\\leaving_gives_a_fresh_measure.test.js:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    5 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 5
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (room\cases\leaving_gives_a_fresh_measure.test.js:23:241)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 219.893

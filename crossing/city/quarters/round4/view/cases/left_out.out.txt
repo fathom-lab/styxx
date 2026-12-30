@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: a count that leaves words out says so
+not ok 1 - a count that leaves words out says so
+  ---
+  duration_ms: 3443.3766
+  type: 'test'
+  location: 'view\\cases\\left_out.test.js:35:1'
+  failureType: 'testCodeFailure'
+  error: "two words, and five words of which three are left out, are told the same: Someone, day 24 | Another AI hears it underneath, 2 of 2 words right so far. Under the line | Mamba, a small AI model, turns each word it knows into distances from other words. Gemma, another one, gets only those and writes what it hears. Grey is misheard. They share 288 words here, the most they have. Both were recorded once. The agents who live here don't do this."
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (view\cases\left_out.test.js:38:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.start (node:internal/test_runner/test:1003:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: on the saved city too
+not ok 2 - on the saved city too
+  ---
+  duration_ms: 1911.5493
+  type: 'test'
+  location: 'view\\cases\\left_out.test.js:40:1'
+  failureType: 'testCodeFailure'
+  error: "the count is out of 5, the stretch has 56 words, and the page says: Bodkin, day 24 | Another AI hears it underneath, 5 of 5 words right so far. Under the line | Mamba, a small AI model, turns each word it knows into distances from other words. Gemma, another one, gets only those and writes what it hears. Grey is misheard. They share 288 words here, the most they have. Both were recorded once. The agents who live here don't do this."
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (view\cases\left_out.test.js:42:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+    Test.postRun (node:internal/test_runner/test:1235:19)
+    Test.run (node:internal/test_runner/test:1163:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5440.493

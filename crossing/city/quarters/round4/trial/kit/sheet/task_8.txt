@@ -1,0 +1,13 @@
+Task 8. Somebody changed one small thing in a tool: yearday(y, m, d)
+
+What it should do: It says which day of the year a date is, by the calendar in use today: January 1 is 1, and December 31 is 365, or 366 in a leap year.
+
+Now it reads:
+  (y, m, d) => { const long = y % 4 === 0 && y % 100 !== 0 || y % 401 === 0, L = [31, long ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; let n = d; for (let i = 0; i < m - 1; i++) n = n + L[i]; return n; }
+
+It still gets these right:
+  yearday(2024, 3, 1) is 61
+  yearday(2023, 12, 31) is 365
+  yearday(1900, 3, 1) is 60
+
+Give it something of the same kind that it gets wrong. Hand in one line, like  given: yearday(2024, 3, 1)

@@ -1,0 +1,11 @@
+Task 1. Write a function: mostly(text)
+
+Which letter from a to z is there most often in a text? Large and small letters count as the same, and you give back the small one. If two are there equally often, give the one that comes first in the alphabet. If there is no letter from a to z, give an empty text.
+A text can have up to 40,000 characters.
+
+Examples:
+  mostly("Pepper") is "p"
+  mostly("abAB c") is "a"
+  mostly("12, 14!") is ""
+
+Hand in one JavaScript function, like  (text) => ...  and nothing else. The city's own reader runs it. It is tried on these examples and on others.

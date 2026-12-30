@@ -1,0 +1,13 @@
+read start 09:35:44Z
+guard start 2026-12-30T09:35:47Z: commit 29072 MB of limit 50532 MB (57.5%), physical available 13209 MB, C: 2.79 GiB free; stop above 89.0% for 2 s, under 1.8 GiB free, or a limit grown by 512 MB
+command: python -B (work)/words/run_read_words.py crossing/city/worlds/read_words.py --out (work)/words/out/line_words.npz
+`torch_dtype` is deprecated! Use `dtype` instead!
+[gemma-3-1b] layer 17  694 words  furthest from the study's own numbers 0.0000  ok  18 s
+The fast path is not available because one of `(selective_state_update, selective_scan_fn, causal_conv1d_fn, causal_conv1d_update, mamba_inner_fn)` is None. Falling back to the sequential implementation of Mamba, as use_mambapy is set to False. To install follow https://github.com/state-spaces/mamba/#installation for mamba-ssm and install the kernels library using `pip install kernels` or https://github.com/Dao-AILab/causal-conv1d for causal-conv1d. For the mamba.py backend, follow https://github.com/alxndrTL/mamba.py.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.40it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.52it/s]
+[mamba-1.4b] layer 31  694 words  furthest from the study's own numbers 0.0000  ok  26 s
+-> (work)/words/out/line_words.npz
+transformers 4.57.3 ; questions to the hub skipped for: ['google/gemma-3-1b-pt']
+guard end 2026-12-30T09:36:37Z: exit 0 after 50 s; commit peak up 12657 MB on the start (peak 82.6% of the limit); limit now 50532 MB (+0 MB); C: 2.78 GiB free now, lowest seen 2.78
+read exit 0
+end 09:36:37Z

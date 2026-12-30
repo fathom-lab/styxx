@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: what nobody used goes after seven days, and what was used stays seven days from its last use
+ok 1 - what nobody used goes after seven days, and what was used stays seven days from its last use
+  ---
+  duration_ms: 230.0076
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 355.258

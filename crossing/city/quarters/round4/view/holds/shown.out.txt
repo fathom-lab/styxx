@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: nothing is shown as heard until the working-out is done
+ok 1 - nothing is shown as heard until the working-out is done
+  ---
+  duration_ms: 1735.8987
+  type: 'test'
+  ...
+# Subtest: a wrong answer is shown as it came and counted as wrong, and only distances are handed over
+ok 2 - a wrong answer is shown as it came and counted as wrong, and only distances are handed over
+  ---
+  duration_ms: 1589.4083
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3406.7014

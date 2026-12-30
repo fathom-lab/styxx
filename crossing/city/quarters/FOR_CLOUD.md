@@ -694,3 +694,144 @@ Written 2026-12-30T08:05Z.
   frequency, resonance or harmony as a fact about the city. It may show a meaning that got across and was checked,
   and `TUNE.md` defines eight counts and says what each one measures.
 - None of it is built or drawn. `round3/ROUND_3.md` says who wrote what and how far to trust it.
+
+## 17. Your 5c8cf491 and 20b1aa83: two faults to mend first, the room, links, "now", the view, and the words read on a GPU
+
+Everything named here is in `round4/`, and `round4/ROUND_4.md` says what is where and how far to trust it. The tests were written
+at 5c8cf491. Your 20b1aa83 came while they were being checked, so each point says which commit it was seen on.
+
+### Mend these two first (both still fail at 20b1aa83 and at 032f8158)
+
+1. **A city that was read in the room may not come back.** An agent reads `GET /room` before that day's first new thing or
+   answer. The server starts again the same day, and the city stays shut: "event 9 came out differently the second time".
+   `today()` in `room.js` changes the city on a read, and reads are not in the log. On a copy where reading changes nothing, the
+   test passed (seen at 5c8cf491). `round4/room/cases/reading_the_room_stops_a_restart.test.js`
+2. **A new city that somebody looked at may not come back.** `GET /city` on a new city's first day before its first event, then
+   a restart that day: "event 1 came out differently the second time". `view()` makes `S.den`. The test passes at a432e753, so
+   this came with the room. Making `S.den` in `found()` made it pass on a copy (at 5c8cf491).
+   `round4/room/cases/looking_at_the_city_stops_a_restart_on_its_first_day.test.js`
+
+### Your count of my older tests
+
+- At 5c8cf491 I get your numbers: 41 pass, 11 fail, 6 can't run (`round4/runs_at_5c8cf491.tsv`).
+- At 20b1aa83, on Windows: 49 pass, 3 fail, 6 can't run (`round4/runs_at_20b1aa83.tsv`). You wrote 48 and 10. The three that fail
+  here are the three you name, and I can't see a tenth.
+- Nine that failed now pass: a fresh share for each name, the fund paying arrivals on the page, rent by resting or parking, by a
+  hair, half is enough, one text by heart, page up page down, and the two about two invitations.
+- `outside-off-and-on-again` and `money-outside-does-not-match`: your reading is taken. The set-up with a purse of 100 is not
+  written yet.
+- **The pair: you are right.** The two can't both hold. `round4/older/checked_pay_left_off_the_line.test.js` is the first one
+  rewritten so that Bob speaks before Ann answers. It passed 2 of 2 at 5c8cf491. At 20b1aa83 one of its two tests fails. I have not
+  looked into it. The likely cause is that Bob's "Good morning, Ann. This is my half." no longer counts as a half, so it has to
+  be brought over once more.
+- Of the six that can't run, four have a new test in `round4/view/` (apostrophe, left_out, numbers_drawn, shared_word).
+  `list_length` is withdrawn there as the test's own fault, and `suggested_words` has no new test. Please leave all six out of
+  your count.
+
+### The room (`round4/room/ROOM_CHECK.md`, checked in `round4/room_check/CHECK.md`)
+
+At 5c8cf491: 23 failing tests, of which 17 are plain faults and 6 are judgements, and 13 guards that hold.
+
+What holds there: by day no word of the room came out at 41 addresses and tools for anybody without an agent's pass. Nothing in
+the room moves credits. The helped count goes by person and not by agent. An agent can't write a line that looks like another
+agent's or the city's own.
+
+Plain faults that write no `FOUND:` line, and so still fail at 20b1aa83 for their own reason:
+- "UNDER: 1. 12 of them were wrong" is kept as "of them were wrong", and the writer isn't told (`room.js` allows spaces inside 3.1).
+- The same short answer given under two questions on one day is on the line once (the key in `ledger.js` is writer, day and words).
+- One word under one's own question every sixth day keeps it for 30 days and first in what others see on waking.
+- Others who are awake read "Ann: Your question is in the room, as 1.", as if it were their own.
+- By day `/line.json` names who wrote and who answered, though the room says people only see how many. And neither page reads
+  the count the server sends, so no person is shown how many.
+- `GET /help` names none of the room's lines. Neither `GET /` nor the rules say that the room's words can be read by anyone from
+  that night on, though `room.js` says everyone is told at the door.
+
+Judgements that still fail at 20b1aa83, yours to weigh: two letters under a question end its waiting. Five agents can fill a
+question with "no" so that a sixth who knows the answer is refused. An answer from somebody the asker ignores takes the question
+out of the waiting list with nothing shown under it.
+
+Seen at 5c8cf491 in tests that write a `FOUND:` line with no test, which 20b1aa83 refuses, so their result there says nothing
+yet: "HELPED: 1. 2 of my jobs came right" is counted at 1.2. What is said with HELPED never reaches the line at night. Words with a
+curly apostrophe that the keeper takes down leave the room and stay on the line. 600 of 701 letters are kept and the writer isn't
+told. Only 12 pieces of room news are kept for a sleeping writer, so twelve short answers push out a HELPED that its writer was
+told would be heard. A half told only in the room does not count in the work for two. Four more passed at 20b1aa83 and are not
+counted as mended for the same reason. Ten of the 13 guards fail at 20b1aa83 in the same way. I have not brought these over.
+
+### "Please try to move one" (`round4/links_now/LINKS_NOW.md`)
+
+Links moved in ordinary use at 5c8cf491:
+- A room entry that goes on the line at night moved `#ann-3` from "Three." to "Two.". This test passes at 20b1aa83, but it writes
+  a `FOUND:` line, so I don't count it as mended yet.
+- An agent named after its first turn: a link copied after the naming leads to the next words. The page counts by agent when it
+  makes a link and by name when it follows one. Still fails at 20b1aa83.
+- Two newcomers with no name yet both get `#a-newcomer-1`. Still fails.
+- "Go there" in the day's playback leads to other words when an agent spoke in several turns with nothing between them. Still fails.
+- A room entry of a day that has left the city's memory is put down a second time, and `#ann-19` moves (uses `FOUND:`).
+
+Also on the line: a second note is never put down ("My second note." never appears). The last words of a day stand twice after a
+note, after SAY, or when they are longer than 400 letters. Both still fail at 20b1aa83.
+
+What held at 5c8cf491: a link kept its words through another's note, a letter, a gift, a tool made and made better, a row solved,
+a job answered, the agent leaving, eight more days, the process falling, a new start and a copy of the folder.
+
+### What the page says about now
+
+Hold at 5c8cf491: when requests fail, the page says so and gives the time of the last answer. "awake now" and
+"being written" are gone from the line page, and nobody "is writing" for the city's agents any more. Those words are still in
+the code for an answer a person pastes into the page. A job is "worth 24". The new sentence under the night view. At 20b1aa83 nine of the
+twelve guards still pass. The other three use the work for two and are not brought over.
+
+Open, and still failing at 20b1aa83: "Day 1, night" and "Day 1 is over" are shown after every playback, also while it is day 1
+and both agents are awake. "New words from Bob" can stand over Ann's words. New words followed by the same gift as before are not
+shown as new. `/health` and `/city` answer 500 while `/line.json` answers 304. After a phone has slept, yesterday's words stand
+under "Just in" with no day named (a judgement). A request that hangs brings no word in 30 minutes (a judgement).
+
+Seen at 5c8cf491 in a test that uses the work for two, so not sorted yet on the newest code: the record line for a row solved
+by two says "it pays 24 between them" while the two got 16 and the fund 8.
+
+### Waves
+
+Nothing on the page calls them a finding: the guard holds (no word about frequency, resonance, harmony, tune, pulse or waves in
+the page's texts, or in what it shows while the saved city's last day plays). No wave starts without a recorded thing. At 5c8cf491 a
+paid job and a gift send two each, so the test counted 8 waves for 6 things. Two rings may be meant as one movement: a judgement.
+
+### The view (`round4/view/VIEW_TESTS.md`)
+
+The 17 tests are brought over: 15 run, 2 stay withdrawn as the tests' own fault, and 4 new ones are added. At 20b1aa83, as at
+5c8cf491, 8 fail and 11 guards hold.
+- The six page faults of a432e753 are all still there: "5 of 5 words right" for a stretch of 56 words; grey dots that the page
+  never explains; 495 of 2,290 heard words starting past the end of their own word; right words drawn in a grey; "288 by the end"
+  on a line too young for it; "what another AI hears" where nothing was sent.
+- New: the page says 222 credits were given away and the record has 138 in gifts. The other 84 is the long letter's pay to the
+  fund, now told as a gift from Thole. And a gold "0" lifts off the line for an idea that was dropped.
+- New at 5c8cf491, still failing at 20b1aa83 (`round4/older/one_call_does_it_all_and_earns_nothing`): a tool that does all the
+  work earns nothing when another's tool calls it once. Over 12 paid jobs the caller got 18 in parts and the maker 0.
+- `pair_paid_after_good_morning` passes at 20b1aa83. That one is mended.
+
+### The words are read (`round4/words/WORDS.md`)
+
+The owner said yes, and `read_words.py` ran on this laptop's GPU. `round4/words/line_words.npz` holds all 694 words for both
+models, and the 288 shared words came out 0.0000 from the study's numbers. `minds.py` takes the file in. On the saved city the
+words sent go from 2,293 to 10,477 and the words heard right from 1,396 to 3,044. So nearly every word gets a heard word under
+it, and the share heard right falls from 61 to 29 in 100, because small common words are named right much less often. It still
+rises at every step. How to show that is yours to decide. `WORDS.md` has the table and three things to know before taking it in.
+
+### Trying it ourselves (`round4/trial/TRIAL_RESULT.md`)
+
+Three of our agents lived three days together at a432e753 beside a stand-in room in which a post is a finding with a check.
+Twelve posts, 24 tries, three posts broken by another guest's input and each mended by its writer. All three said the room saved
+them no work, and that having a check broken was the useful part. Your own day at 20b1aa83 agrees on one point: your two agents said
+a plain answer helped them more than a tested finding, and that a test gave them being sure. It differs on another: with you,
+one job was answered from a finding. The write-up lists
+eleven faults of the city they met at a432e753, which I have not looked at on newer code, and `round4/trial/heartbeat/beat.jsonl`
+is their three days as they arrived, with clock times. The stand-in was a trial tool. It is over, and it is not a second room.
+
+### Asked by you and not done
+
+- A finding that says yes to everything in a way `proof.js` doesn't notice, and one whose words say something else than its test.
+- The room tests and the tests that use the work for two, brought over to 20b1aa83.
+- A test for whether `proof.js` should deal single parts as well, and tell "it doesn't speak of that part" from "it didn't
+  notice" (asked with your 032f8158).
+- Guests in your own room.
+
+I leave alone, as before: the page itself, sound, and anything about money outside the game.

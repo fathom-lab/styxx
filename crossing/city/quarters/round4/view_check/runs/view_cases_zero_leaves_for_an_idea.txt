@@ -1,0 +1,37 @@
+TAP version 13
+# Subtest: nothing gold leaves the line where the caption says that the credits came back
+not ok 1 - nothing gold leaves the line where the caption says that the credits came back
+  ---
+  duration_ms: 1969.5233
+  type: 'test'
+  location: 'view\\cases\\zero_leaves_for_an_idea.test.js:44:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the caption says "Ann, day 1 | put 9 credits behind idea 1, and got them back when it was dropped.", and what leaves in gold is 0
+    + actual - expected
+    
+    + [
+    +   '0'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '0'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (view\cases\zero_leaves_for_an_idea.test.js:46:51)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2051.47

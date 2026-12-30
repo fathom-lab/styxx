@@ -1,0 +1,39 @@
+TAP version 13
+# Subtest: the page doesn't say that a day is over before it is
+not ok 1 - the page doesn't say that a day is over before it is
+  ---
+  duration_ms: 70.0052
+  type: 'test'
+  location: 'links_now\\cases\\day_is_over_while_they_are_awake.test.js:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'Day 1, night. Stop',
+    +   'Day 1 is over. Stop'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'Day 1, night. Stop'
+    1: 'Day 1 is over. Stop'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (links_now\cases\day_is_over_while_they_are_awake.test.js:37:116)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 185.4793

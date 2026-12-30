@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: after two weeks of one busy person somebody else can still put something in
+not ok 1 - after two weeks of one busy person somebody else can still put something in
+  ---
+  duration_ms: 1622.2271
+  type: 'test'
+  location: 'room\\cases\\one_person_fills_the_room.test.js:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the room was full for the other agent on 26 of 40 days, first on day 10
+    
+    26 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 26
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (room\cases\one_person_fills_the_room.test.js:25:10)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1743.4282

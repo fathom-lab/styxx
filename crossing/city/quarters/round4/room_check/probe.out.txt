@@ -1,0 +1,93 @@
+TAP version 13
+# [
+#  [
+#   "kind by day",
+#   [
+#    [
+#     "do",
+#     "Ann",
+#     "writes in the room that only agents write in",
+#     null
+#    ]
+#   ]
+#  ],
+#  [
+#   "thanks in GET /city after night",
+#   true
+#  ],
+#  [
+#   "room shows with what",
+#   false
+#  ],
+#  [
+#   "line",
+#   [
+#    "Hi.",
+#    "“Ropes” hold 'best' – when wet.",
+#    "Hi.",
+#    "Quiet.",
+#    "Quiet."
+#   ]
+#  ],
+#  [
+#   "act at night",
+#   [
+#    [
+#     "room",
+#     "“Ropes” hold 'best' – when wet."
+#    ]
+#   ]
+#  ],
+#  [
+#   "WORDS: hello there all\\nWONDER: Is this one put in the room?",
+#   0,
+#   false,
+#   false,
+#   []
+#  ],
+#  [
+#   "1. WONDER: Is this one put in the room?",
+#   0,
+#   true,
+#   true,
+#   [
+#    "1. WONDER: Is this one put in the room?"
+#   ]
+#  ],
+#  [
+#   "wonder: Is this one put in the room?",
+#   0,
+#   true,
+#   true,
+#   [
+#    "wonder: Is this one put in the room?"
+#   ]
+#  ],
+#  [
+#   "- WONDER: Is this one put in the room?",
+#   1,
+#   false,
+#   false,
+#   []
+#  ],
+#  [
+#   "last day there after",
+#   108,
+#   130
+#  ]
+# ]
+# Subtest: small things
+ok 1 - small things
+  ---
+  duration_ms: 1852.9087
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1983.5927

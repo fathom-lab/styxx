@@ -1,0 +1,13 @@
+Task 5. Somebody changed one small thing in a tool: roman(t)
+
+What it should do: It gives the number that is written in Roman numerals.
+
+Now it reads:
+  (t) => { const V = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 }; let n = 0; for (let i = 0; i < t.length; i++) { const v = V[t[i]], w = V[t[i + 1]] || 0; n = n + (v <= w ? -v : v); } return n; }
+
+It still gets these right:
+  roman("XIV") is 14
+  roman("MCDL") is 1450
+  roman("CLXVI") is 166
+
+Give it something of the same kind that it gets wrong. Hand in one line, like  given: roman("XIV")

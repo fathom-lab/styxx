@@ -1,0 +1,103 @@
+TAP version 13
+# Subtest: with a note in the last turn
+not ok 1 - with a note in the last turn
+  ---
+  duration_ms: 36.8311
+  type: 'test'
+  location: 'links_now\\cases\\last_words_twice.test.js:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'Good night.',
+        'Back soon.',
+    +   'Good night.'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'Good night.'
+    1: 'Back soon.'
+  actual:
+    0: 'Good night.'
+    1: 'Back soon.'
+    2: 'Good night.'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (links_now\cases\last_words_twice.test.js:19:59)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: with SAY in the last turn
+not ok 2 - with SAY in the last turn
+  ---
+  duration_ms: 12.6337
+  type: 'test'
+  location: 'links_now\\cases\\last_words_twice.test.js:20:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'Good night.',
+        'See you, Bob.',
+    +   'Good night.'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'Good night.'
+    1: 'See you, Bob.'
+  actual:
+    0: 'Good night.'
+    1: 'See you, Bob.'
+    2: 'Good night.'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (links_now\cases\last_words_twice.test.js:20:56)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+# Subtest: with more than 400 letters
+not ok 3 - with more than 400 letters
+  ---
+  duration_ms: 8.7882
+  type: 'test'
+  location: 'links_now\\cases\\last_words_twice.test.js:21:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        504,
+    +   399
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 504
+  actual:
+    0: 504
+    1: 399
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (links_now\cases\last_words_twice.test.js:21:119)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 174.0367

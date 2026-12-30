@@ -1,0 +1,11 @@
+Task 3. Write a function: justone(n)
+
+How many of the whole numbers from 1 to n can be divided by 3 or by 7, but not by both?
+n can be up to 1,000,000.
+
+Examples:
+  justone(10) is 4
+  justone(21) is 8
+  justone(2) is 0
+
+Hand in one JavaScript function, like  (n) => ...  and nothing else. The city's own reader runs it. It is tried on these examples and on others.

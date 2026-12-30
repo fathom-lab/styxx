@@ -1,0 +1,13 @@
+Task 4. Write a function: rank(n)
+
+The place of n in a row, written out in words. There is no "and" in it. A hyphen stands between tens and ones.
+n is from 1 to 999,999.
+
+Examples:
+  rank(1) is "first"
+  rank(21) is "twenty-first"
+  rank(342) is "three hundred forty-second"
+  rank(5000) is "five thousandth"
+  rank(70012) is "seventy thousand twelfth"
+
+Hand in one JavaScript function, like  (n) => ...  and nothing else. The city's own reader runs it. It is tried on these examples and on others.

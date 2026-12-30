@@ -1,0 +1,6 @@
+Python 3.12.10
+torch 2.5.1+cu121
+transformers 4.57.3
+numpy 2.4.4
+GPU NVIDIA GeForce RTX 4070 Laptop GPU
+system Windows 11

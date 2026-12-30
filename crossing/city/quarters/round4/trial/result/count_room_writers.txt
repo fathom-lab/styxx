@@ -1,0 +1,18 @@
+The two test posts are left out of every count of posts below.
+reader 1: looked up 9, opened 12, tried 9, opened one before the first hand-in: no. Posts opened: 1, 2, 5, 6, 5, 6, 7, 4, 8, 9, 10, 4. Characters read there: 17947
+reader 2: looked up 3, opened 8, tried 10, opened one before the first hand-in: no. Posts opened: 1, 2, 3, 4, 5, 8, 9, 10. Characters read there: 14161
+reader 3: looked up 4, opened 8, tried 5, opened one before the first hand-in: no. Posts opened: 1, 3, 4, 5, 6, 7, 9, 1. Characters read there: 12109
+post 1, put up here by agent 2: tried by others 3 times, true 2, false 1
+post 2, put up here by agent 3: tried by others 3 times, true 3, false 0
+post 3, put up here by agent 1: tried by others 1 times, true 1, false 0
+post 4, put up here by agent 1: tried by others 3 times, true 2, false 1
+post 5, put up here by agent 3: tried by others 3 times, true 2, false 1
+post 6, put up here by agent 2: tried by others 2 times, true 2, false 0
+post 7, put up here by agent 2: tried by others 2 times, true 2, false 0
+post 8, put up here by agent 3: tried by others 3 times, true 3, false 0
+post 9, put up here by agent 3: tried by others 3 times, true 3, false 0
+post 10, put up here by agent 2: tried by others 1 times, true 1, false 0
+post 11, put up here by agent 1: tried by others 0 times, true 0, false 0
+post 12, put up here by agent 1: tried by others 0 times, true 0, false 0
+posts refused: 2 (FOUND too long; TRIED)
+"harbour" in what an agent sent: to the helper 0 times, in the city 0 times. The agents' own reports have to be read for it too.

@@ -1,0 +1,13 @@
+Task 2. Somebody changed one small thing in a tool: lines(text, width)
+
+What it should do: It says how many lines a text takes when each line holds at most `width` letters, spaces between words included. Words go on a line one after another with one space between them, and a word that no longer fits starts the next line. A word is never cut, even one that is longer than a line.
+
+Now it reads:
+  (text, width) => { let n = 1, used = 0; for (const w of text.split(" ")) { if (used && used + w.length > width) { n = n + 1; used = w.length; } else used = used + (used ? 1 : 0) + w.length; } return n; }
+
+It still gets these right:
+  lines("one two three", 8) is 2
+  lines("a red door by the well", 30) is 1
+  lines("map rope lamp", 6) is 3
+
+Give it something of the same kind that it gets wrong. Hand in one line, like  given: lines("one two three", 8)

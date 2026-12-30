@@ -1,0 +1,54 @@
+TAP version 13
+# Subtest: each thing in the playback sends out one wave
+not ok 1 - each thing in the playback sends out one wave
+  ---
+  duration_ms: 72.7043
+  type: 'test'
+  location: 'links_now\\cases\\one_thing_two_waves.test.js:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    8 waves for 6 things
+    + actual - expected
+    
+      {
+        '0 wake': 1,
+        '1 wake': 1,
+        '2 say': 1,
+        '3 say': 1,
+    +   '4 job': 2,
+    +   '5 gift': 2
+    -   '4 job': 1,
+    -   '5 gift': 1
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0 wake: 1
+    1 wake: 1
+    2 say: 1
+    3 say: 1
+    4 job: 1
+    5 gift: 1
+  actual:
+    0 wake: 1
+    1 wake: 1
+    2 say: 1
+    3 say: 1
+    4 job: 2
+    5 gift: 2
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (links_now\cases\one_thing_two_waves.test.js:38:10)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 193.2323

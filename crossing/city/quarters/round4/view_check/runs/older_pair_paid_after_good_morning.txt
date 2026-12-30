@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: a row isn't paid when all that the other said was good morning
+not ok 1 - a row isn't paid when all that the other said was good morning
+  ---
+  duration_ms: 256.7502
+  type: 'test'
+  location: 'older\\pair_paid_after_good_morning.test.js:13:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    on day 12 both were paid 8, and all that Bob had said was good morning
+    
+    8 !== null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual: 8
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (older\pair_paid_after_good_morning.test.js:16:10)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 448.2206

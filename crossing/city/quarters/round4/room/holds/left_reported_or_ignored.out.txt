@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: the room keeps the words of one who left, takes none from one who is reported, and hides one who is ignored
+ok 1 - the room keeps the words of one who left, takes none from one who is reported, and hides one who is ignored
+  ---
+  duration_ms: 40.1475
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 151.7492

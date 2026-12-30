@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: the time on the page is that of the last answer
+ok 1 - the time on the page is that of the last answer
+  ---
+  duration_ms: 1534.9004
+  type: 'test'
+  ...
+# Subtest: an answer that says the server broke counts as no answer
+ok 2 - an answer that says the server broke counts as no answer
+  ---
+  duration_ms: 43.5192
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1711.4496

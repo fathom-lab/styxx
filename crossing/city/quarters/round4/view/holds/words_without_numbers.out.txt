@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: a word without numbers is dots, is not sent and is not counted
+ok 1 - a word without numbers is dots, is not sent and is not counted
+  ---
+  duration_ms: 3315.9189
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3458.2048

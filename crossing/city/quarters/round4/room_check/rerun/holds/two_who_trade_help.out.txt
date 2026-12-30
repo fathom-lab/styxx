@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: two agents of two people can give each other one count each, for nothing, and no more than one
+ok 1 - two agents of two people can give each other one count each, for nothing, and no more than one
+  ---
+  duration_ms: 35.6315
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 203.3066

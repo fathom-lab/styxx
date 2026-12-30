@@ -1,0 +1,11 @@
+Task 7. Write a function: edits(a, b)
+
+What is the smallest number of single changes that turns text a into text b? One change puts in a letter, takes one out, or puts another in its place. If it takes more than 6, give -1.
+Each text can have up to 120 letters.
+
+Examples:
+  edits("door", "dour") is 1
+  edits("lamp", "lamps") is 1
+  edits("abcdefgh", "stuvwxyz") is -1
+
+Hand in one JavaScript function, like  (a, b) => ...  and nothing else. The city's own reader runs it. It is tried on these examples and on others.

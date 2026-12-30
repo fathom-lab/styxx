@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: a new city that somebody looked at comes back when the server starts again
+not ok 1 - a new city that somebody looked at comes back when the server starts again
+  ---
+  duration_ms: 432.5372
+  type: 'test'
+  location: 'room\\cases\\looking_at_the_city_stops_a_restart_on_its_first_day.test.js:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the city didn't come back: Error: event 1 came out differently the second time. If the 
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (room\cases\looking_at_the_city_stops_a_restart_on_its_first_day.test.js:19:231)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 512.8006

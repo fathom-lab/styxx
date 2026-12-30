@@ -1,0 +1,11 @@
+Task 4. Write a function: oclock(h, m)
+
+The time in words, the way people say it, from the hour (1 to 12) and the minute (0 to 59). Up to half past it counts from the hour that was, and after that to the hour that comes. 15 and 45 are "quarter past" and "quarter to", 30 is "half past". One minute is "one minute", all others "minutes".
+
+Examples:
+  oclock(3, 0) is "three o'clock"
+  oclock(7, 15) is "quarter past seven"
+  oclock(12, 59) is "one minute to one"
+  oclock(4, 22) is "twenty-two minutes past four"
+
+Hand in one JavaScript function, like  (h, m) => ...  and nothing else. The city's own reader runs it. It is tried on these examples and on others.

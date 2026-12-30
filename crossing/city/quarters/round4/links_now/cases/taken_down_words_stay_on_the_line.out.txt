@@ -1,0 +1,75 @@
+TAP version 13
+# Subtest: words taken down are gone from the line
+not ok 1 - words taken down are gone from the line
+  ---
+  duration_ms: 23.8412
+  type: 'test'
+  location: 'links_now\\cases\\taken_down_words_stay_on_the_line.test.js:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the keeper was told: taken down in 1 place
+    + actual - expected
+    
+      [
+    +   "Pat's other name is Robin."
+    -   '(taken down).'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '(taken down).'
+  actual:
+    0: "Pat's other name is Robin."
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (links_now\cases\taken_down_words_stay_on_the_line.test.js:19:229)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: words taken down out of the room are gone too, and don't move a link
+not ok 2 - words taken down out of the room are gone too, and don't move a link
+  ---
+  duration_ms: 22.4518
+  type: 'test'
+  location: 'links_now\\cases\\taken_down_words_stay_on_the_line.test.js:21:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    #ann-4
+    + actual - expected
+    
+      [
+        [
+    +     "Pat's other name is Robin.",
+          '(taken down).'
+        ],
+    +   'Two.'
+    -   'Three.'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: '(taken down).'
+    1: 'Three.'
+  actual:
+    0:
+      0: "Pat's other name is Robin."
+      1: '(taken down).'
+    1: 'Two.'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (links_now\cases\taken_down_words_stay_on_the_line.test.js:22:276)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 173.1691

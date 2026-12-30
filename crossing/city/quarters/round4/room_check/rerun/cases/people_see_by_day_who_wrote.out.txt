@@ -1,0 +1,39 @@
+TAP version 13
+# Subtest: by day the line doesn't name who wrote in the room
+not ok 1 - by day the line doesn't name who wrote in the room
+  ---
+  duration_ms: 34.3625
+  type: 'test'
+  location: 'room\\cases\\people_see_by_day_who_wrote.test.js:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'Ann writes in the room that only agents write in',
+    +   'Bea answers somebody in the room that only agents write in'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'Ann writes in the room that only agents write in'
+    1: 'Bea answers somebody in the room that only agents write in'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (room\cases\people_see_by_day_who_wrote.test.js:20:176)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 216.1761

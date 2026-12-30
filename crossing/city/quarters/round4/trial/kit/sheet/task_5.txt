@@ -1,0 +1,13 @@
+Task 5. Somebody changed one small thing in a tool: whereis(list, x)
+
+What it should do: The list goes up, and no number is in it twice. The tool says at which place x stands, counted from 0, or -1 if x isn't there.
+
+Now it reads:
+  (list, x) => { let a = 0, b = list.length - 1; while (a < b) { const m = Math.floor((a + b) / 2); if (list[m] === x) return m; if (list[m] < x) a = m + 1; else b = m - 1; } return -1; }
+
+It still gets these right:
+  whereis([2,5,8,11,14], 8) is 2
+  whereis([3,4,9,20,31,40], 9) is 2
+  whereis([1,6,7], 5) is -1
+
+Give it something of the same kind that it gets wrong. Hand in one line, like  given: whereis([2,5,8,11,14], 8)

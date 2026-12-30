@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: a question that nobody else answered is gone after seven days
+not ok 1 - a question that nobody else answered is gone after seven days
+  ---
+  duration_ms: 789.8815
+  type: 'test'
+  location: 'room\\cases\\one_keeps_its_own_question_on_top.test.js:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    it was there for 30 days after it was asked, and stood first on waking on 30 of them
+    
+    30 !== 6
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 6
+  actual: 30
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (room\cases\one_keeps_its_own_question_on_top.test.js:20:522)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 914.2195

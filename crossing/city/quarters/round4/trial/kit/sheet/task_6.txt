@@ -1,0 +1,11 @@
+Task 6. Write a function: addup(text)
+
+Add up all the whole numbers that stand in a text. A number is a run of digits, as long as it goes. Nothing else belongs to it, so 3.5 is a 3 and a 5.
+A text can have up to 20,000 characters, and they are only small letters from a to z, digits, spaces, commas and full stops.
+
+Examples:
+  addup("a12b3") is 15
+  addup("3.5 and 10") is 18
+  addup("none here") is 0
+
+Hand in one JavaScript function, like  (text) => ...  and nothing else. The city's own reader runs it. It is tried on these examples and on others.

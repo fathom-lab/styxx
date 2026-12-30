@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: the number the page gives is the number the receiver has
+ok 1 - the number the page gives is the number the receiver has
+  ---
+  duration_ms: 3510.9834
+  type: 'test'
+  ...
+# Subtest: along the saved city the number never goes back, and it ends at 288
+ok 2 - along the saved city the number never goes back, and it ends at 288
+  ---
+  duration_ms: 243.584
+  type: 'test'
+  ...
+# Subtest: on the saved city's own words more shared words means more heard right, as "it gets better as you go" says
+ok 3 - on the saved city's own words more shared words means more heard right, as "it gets better as you go" says
+  ---
+  duration_ms: 3361.2801
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7271.5695

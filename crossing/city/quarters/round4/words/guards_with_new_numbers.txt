@@ -1,0 +1,146 @@
+The five guards of round4/view/holds that change once the new numbers are in, run on a copy of the city at 20b1aa83 with line_words.npz taken in by minds.py. For each: the test, then the start of its failure message.
+
+== stage_follows_the_day.test.js
+not ok 3 - on the saved city's own words more shared words means more heard right, as "it gets better as you go" says
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   '36/2711',
+    +   '79/739',
+    +   '173/688',
+    +   '235/698',
+    +   '866/2130',
+    +   '1159/2596',
+    +   '496/915'
+    -   '27/595',
+    -   '50/153',
+    -   '84/140',
+    -   '103/142',
+    -   '425/488',
+    -   '512/577',
+    -   '195/198'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '27/595'
+    1: '50/153'
+
+== count_is_what_is_shown.test.js
+not ok 1 - the count in the caption is the count of what was drawn
+  error: |-
+    Eleven, day 0, 30.0 along
+    + actual - expected
+    
+      [
+        0,
+    +   36
+    -   35
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 0
+    1: 35
+  actual:
+    0: 0
+    1: 36
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (view\holds\count_is_what_is_shown.test.js:37:347)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.start (node:internal/test_runner/test:1003:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+
+== heard_is_what_was_named.test.js
+not ok 1 - what stands under the line is what was named, word for word
+  error: |-
+    Eleven, day 0
+    + actual - expected
+    ... Skipped lines
+    
+      [
+        'theoretical',
+        'waited',
+        'identified',
+        'copied',
+    ...
+        'needed',
+    +   'importantratified',
+    -   'important',
+    -   'ratified',
+        'obliged'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'theoretical'
+    1: 'waited'
+    2: 'identified'
+    3: 'copied'
+    4: 'television'
+
+== apostrophe.test.js
+not ok 1 - I'll is not sent as ill
+  error: |-
+    I'll
+    + actual - expected
+    
+      [
+    +   "i'll",
+        'whale'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'whale'
+  actual:
+    0: "i'll"
+    1: 'whale'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (view\holds\apostrophe.test.js:36:362)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.start (node:internal/test_runner/test:1003:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+1..1
+# tests 1
+
+== words_without_numbers.test.js
+not ok 1 - a word without numbers is dots, is not sent and is not counted
+  error: |-
+    the data now has numbers for 694 of them: this test then needs other words
+    
+    0 !== 694
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 694
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (view\holds\words_without_numbers.test.js:36:165)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.start (node:internal/test_runner/test:1003:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 88.4142

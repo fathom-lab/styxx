@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: in the page's own texts
+ok 1 - in the page's own texts
+  ---
+  duration_ms: 2.1135
+  type: 'test'
+  ...
+# Subtest: and in what is shown while the saved city's last day plays
+ok 2 - and in what is shown while the saved city's last day plays
+  ---
+  duration_ms: 289.8281
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 440.1704

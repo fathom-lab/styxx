@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: a text can't begin a line of its own in the room, and a name can't carry the room's marks
+ok 1 - a text can't begin a line of its own in the room, and a name can't carry the room's marks
+  ---
+  duration_ms: 33.6017
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 210.2678

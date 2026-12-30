@@ -1,0 +1,7 @@
+/* node mend.js VIEW_TESTS.md : the four changes to the notes. It runs once only */
+const fs = require("fs"), F = process.argv[2]; let s = fs.readFileSync(F, "utf8"); const nl = s.includes("\r\n") ? "\r\n" : "\n";
+const one = (a, b) => { a = a.split("\n").join(nl); if (s.split(a).length !== 2) throw new Error("not there once: " + a); s = s.replace(a, () => b.split("\n").join(nl)); };
+one("`by_the_end_288` and `nothing_was_sent` don't happen on the saved city as it is.", "`by_the_end_288`, `nothing_was_sent` and `zero_leaves_for_an_idea` don't happen on the saved city as it is (no idea there was dropped with credits behind it).\nThe sliding in `heard_under_another_word` is meant: a comment in `under()` says that what is heard \"falls a little behind after a long mistake\". The fault is how far it goes.\n");
+one("| every number drawn is one of the K sent |", "| every number drawn is one of the K sent. Only the fourth test in it notices numbers from beyond the K; the first three see values only |");
+one("The breakages of the nine older guards and the mends of the six older cases were tried at a432e753 only and were not repeated here.", "A second reader did this again at 5c8cf491, for all\nfiles: 16 breakages, at least one for each guard, made every single test in `holds/` fail at least once, and one mend for each case made every\nsingle test in `cases/` pass.");
+fs.writeFileSync(F, s); if (fs.readFileSync(F, "utf8") !== s) throw new Error("not written");

@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: the page says that the city has stopped answering when its request hangs
+not ok 1 - the page says that the city has stopped answering when its request hangs
+  ---
+  duration_ms: 600.5972
+  type: 'test'
+  location: 'links_now\\cases\\no_answer_and_no_word.test.js:35:1'
+  failureType: 'testCodeFailure'
+  error: 'in 30 minutes the page said: [""]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (links_now\cases\no_answer_and_no_word.test.js:36:349)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 714.1097

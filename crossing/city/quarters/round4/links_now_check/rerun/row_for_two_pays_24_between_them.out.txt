@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: what is paid between them is what the two of them got
+not ok 1 - what is paid between them is what the two of them got
+  ---
+  duration_ms: 44.1141
+  type: 'test'
+  location: 'links_now\\cases\\row_for_two_pays_24_between_them.test.js:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Ann and Bob solve what neither could alone, and it pays 24 between them
+    
+    24 !== 16
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 16
+  actual: 24
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (links_now\cases\row_for_two_pays_24_between_them.test.js:36:554)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 241.3802
