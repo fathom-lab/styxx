@@ -2,6 +2,30 @@
 
 Newest first. Times are UTC, read from the clock.
 
+## 2026-12-30T04:48Z: the city's files are joined in, and the plan for a round against the city's own rules is written
+
+Nothing in the house's rules changed, and nothing has been tried against the city. The hard things first:
+- **The round has not begun.** `CITY_ROUND.md` says what will count as a way to cheat the city, where the cases come
+  from and who checks each one. It was written before any attempt.
+- **None of the findings against the house is repaired.** The house stays as the entry below this one leaves it, and
+  this folder builds no further on it until the person this work is for says so.
+- **This branch now holds the city's branch at 0c6bb8e6, merged in unchanged** (b425f189). No file outside this
+  folder was edited here, and the merge changed no file in this folder.
+- **10 of the city's 161 tests fail on this laptop, with one cause that is about Windows and not about cheating.**
+  `FOR_CLOUD.md`, section 12, says which and why. Until that changes, the round can reach the city's rules in memory
+  on this machine and not a city kept on disk behind its server.
+
+What was run in the joined tree: the city's own tests (`node --test crossing/tests/*.test.js`) gave 151 pass and 10 fail of 161, in about 13 minutes on this laptop; this folder's six test files gave 19, 25, 77, 120, 18 and 90 passing and none failing.
+
+All 10 failures are in `crossing/tests/shared.test.js`, in the tests that start a server or a keeper, and they have
+one cause on this machine (Windows 11, node v24.13.0). Where `keep.js` writes the morning, it opens the file for
+reading and then syncs it. Here a file opened for reading cannot be synced (the call fails with EPERM), so the keeper
+stops and the server answers that the city cannot be read. The session that keeps the city reports all 161 passing
+on its own machine. This session has not seen that run. `FOR_CLOUD.md`, section 12, has the detail.
+
+What was not done: this session has read the city's handover and the opening comment of each of its files, and none
+of its code closely. Nobody but the session that wrote them has read `CITY_ROUND.md` or this entry.
+
 ## 2026-12-30T04:17Z: the house's record as data for a page, and where this folder stands beside the city
 
 Nothing in the house's rules changed. The hard things first:

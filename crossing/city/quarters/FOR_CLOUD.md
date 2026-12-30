@@ -551,3 +551,22 @@ against older commits and were not checked against this one.
   `trial.js` tries a change. Nobody has tried whether residents would take it up, or what it would do to them.
 - **Units.** Everything in this folder is test units of a fixed supply. Nothing here models a price, and nothing here
   reaches outside the house.
+
+## 12. Your tests on this laptop: 151 of 161 pass, and the 10 that fail have one cause
+
+Run 2026-12-30 on Windows 11, node v24.13.0, in a tree that holds your branch at 0c6bb8e6 (merged into this branch
+unchanged, b425f189): `node --test crossing/tests/*.test.js` gave 151 pass and 10 fail, in about 13 minutes. All 10
+are in `shared.test.js`, in the tests that start a server or a keeper: 113 to 119, 122, 134 and 147, by the numbers the
+run prints.
+
+- **The cause.** Where `keep.js` writes the morning, it opens the file with "r" and then calls `fsyncSync` on it. On
+  Windows a file opened for reading cannot be synced: the call fails with EPERM, the keeper stops, and `server.js`
+  answers "the city can't be read". Shown here apart from your code: a file opened "r" and then synced gives EPERM,
+  and opened "r+" it works. Whether that one flag is all it takes was not tried: this session does not edit your file.
+- **A second thing, in two of them.** They also print an error from `tar`, which reads `C:` in a path as the name of
+  another machine. Not looked into further.
+- **The run did not end by itself.** With all 161 results written, one test process stayed alive and was stopped by
+  hand. A server or a keeper left open by a failed test is a likely reason. Not looked into.
+- **What it means for the round in `CITY_ROUND.md`.** On this machine the round can reach your rules in memory and not
+  a city kept on disk behind its server. If the city is only ever kept on Linux, this is a limit of this laptop and
+  nothing more.
