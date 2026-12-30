@@ -23,5 +23,5 @@ const mind = (() => {
   /* nothing goes in but the distances of one word to the words they share */
   function hear(R, sent) { const k = R.k, z = new Float64Array(k); let av = 0; for (let i = 0; i < k; i++) { z[i] = sent[i] * sent[i]; av += z[i] / k; } for (let i = 0; i < k; i++) z[i] = -0.5 * (z[i] - av - R.me[i] + R.all); down(R.Y, k, z, 1); for (let i = 0; i < k; i++) z[i] -= R.mu[i]; down(R.L, k, z, 1); let best = -1, d0 = Infinity; for (let w = 0; w < D.n; w++) { let d = 0; for (let c = 0, p = w * k; c < k; c++, p++) { const v = z[c] - R.P[p]; d += v * v; if (d > d0) break; } if (d < d0) { d0 = d; best = w; } } return best; }
   const sends = (w, k) => D.minds[0].T.subarray(w * D.m, w * D.m + k);
-  return { open, learn, hear, sends, word: w => D.words[D.m + w], shared: i => D.words[i], find: t => { const w = D.at.get(t); return w === undefined || w < 0 ? -1 : w; }, count: () => D.n, names: () => D.minds.map(q => q.name) };
+  return { open, learn, hear, sends, word: w => D.words[D.m + w], shared: i => D.words[i], find: t => { const w = D.at.get(t); return w === undefined || w < 0 ? -1 : w; }, agreed: t => { const w = D.at.get(t); return w === undefined || w >= 0 ? -1 : w + D.m; }, count: () => D.n, names: () => D.minds.map(q => q.name) };
 })();

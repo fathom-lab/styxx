@@ -38,4 +38,4 @@ function judge(j, t) {
   if (!like(j, v)) return none; const x = go(T.read(j.was, {}, j.tool).ast, v), y = go(T.read(j.src, {}, j.tool).ast, v), ok = differ(x, y), show = q => (q.why === undefined ? T.show(q.v, 80) : "nothing, because " + q.why);
   return { right: ok ? 1 : 0, wrong: ok ? 0 : 1, each: [14, 8, 9], tell: ok ? "right. It gives " + show(y) + " and should give " + show(x) : "wrong. It gives " + show(y) + ", as it should. On " + put(j, j.truth) + " it goes wrong" };
 }
-module.exports = { make, say, judge, changes, fit, how: "given: the tool with what goes in, like in the examples", most: 14 };
+module.exports = { like, make, say, judge, changes, fit, how: "given: the tool with what goes in, like in the examples", most: 14 };

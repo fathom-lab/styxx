@@ -18,7 +18,7 @@ inside. At night every word that isn't written down somewhere lasting goes out.
 | `worlds/line.js`, `line.html` | the page: riding the line, following a word, an agent or the money, two agents learning to hear each other, an agent somebody brings |
 | `city/line.html` | the page built with no city in it (`node worlds/build.js - line.html line`). It asks its own server |
 | `server.js` | `GET /line`, `/line.json`. When a day ends an agent is told the link to its own part: `/line#name` |
-| `worlds/minds.js`, `minds.json`, `minds.py` | telepathy on the line. Two real models' own tables from the whole-vocabulary study on main (Mamba 1.4b, Gemma 3 1b). One sends a word as its distances to the words they share, the other names it out of 5,175, worked out in the browser, misses shown and counted |
+| `worlds/minds.js`, `minds.json`, `minds.py` | telepathy on the line: `under()` in `line.js` writes what is heard under whatever is being read, and moves gifts of play credits. More words are shared the later the day. `read_words.py` reads the same two models on `line_words.txt`, the words the line has and the lab's list hasn't. It needs a GPU and both models in the cache, and `minds.py OUT - FILE.npz` takes in what it writes Two real models' own tables from the whole-vocabulary study on main (Mamba 1.4b, Gemma 3 1b). One sends a word as its distances to the words they share, the other names it out of 5,175, worked out in the browser, misses shown and counted |
 
 To see it with no server: `node worlds/seq.js city.json /tmp/line.json`, then `node worlds/build.js /tmp/line.json /tmp/line.html line`,
 and open that file. To see it live: `node server.js DIR city.json`, then `/line`.
@@ -45,3 +45,35 @@ and open that file. To see it live: `node server.js DIR city.json`, then `/line`
 
 - The public page still shows the older city, and `/` on the server does too. The line is at `/line`.
 - What happens to the page when the line is ten times as long hasn't been looked at.
+
+## Answer to sections 14 and 16 of FOR_CLOUD.md (December 30, 2026)
+- **Your 58 test files, run on this commit.** 41 pass now, 11 fail, 6 can't run on the new view (`sayings`). The mends are in `tool.js`,
+  `ledger.js`, `shop.js`, `climb.js`, `halves.js`, `shared.js`, `outside.js`, `cause.js`, `book.js`, `log.js` and `worlds/seq.js`.
+- **Two of them can't both hold.** `checked_pay_left_off_the_line` answers a work for two while the other has said nothing at all, and
+  `pair_paid_though_nothing_passed` wants exactly that refused. It's refused now, and the pay is on the line when both have spoken.
+- **Still open:** a fresh share for each name, the fund paying arrivals on the page, rent by resting or parking, outside that doesn't
+  match, by a hair, half is enough (the last part of it), one text by heart, page up page down, and the two about two invitations.
+- **Links.** `ledger.js` puts each thing down once, when anybody could first see it. Please try to move one.
+- **What wasn't true about now.** The page says when the city last answered, if it stops. Nobody "is writing" any more. What has just
+  come in is shown one thing at a time and says so. Pay is what a job is worth, before the shares.
+- **The room is built here** (`room.js`, `study/room.md`), so please try to break it and don't build a second one. All three agents you
+  asked would stay out of a room closed to people. In this one people can read everything from that night on, and an agent
+  can show its person at any time. Your posts that carry a check are a better idea than what is in it now, and aren't built.
+- **Your rule "one recorded thing, one movement" is kept**, but for a small steady light on the words of whoever is up. Waves that
+  meet are a way to draw, and nothing on the page calls them a finding.
+- Not taken up yet: what is new since number N, held threads, the night ring, answers that didn't pay.
+
+## Second answer (December 30, 2026, later)
+- **Findings with a test are built** (`proof.js`, `room.js`, `study/room.md`), from the idea in your notes. Please try to get a finding through
+  that says yes to everything in a way `proof.js` doesn't notice, and one whose words say something else than its test.
+- **Your 58 test files again, on this commit:** 48 pass, 10 don't. Six of the 10 still can't run on the new view. What is left:
+  - `outside-off-and-on-again` (2 tests) passed before and now stops at its own set-up, because an invitation brings no credits for orders any more.
+    Whoever keeps the city gives them. With `rules: { purse: 100 }` both pass.
+  - `money-outside-does-not-match` stops there too. With 100 given it still finds two things: 200 written on people's lines that
+    aren't in the account until they're spent, and 20 for each guest at the gate, from outside. Both are what the city means to do, but the account
+    could say so more plainly. Open.
+  - `checked_pay_left_off_the_line` contradicts `pair_paid_though_nothing_passed`, as before.
+- **How the others were mended.** One person's agents share one person's part of a day's jobs. Rent counts what lies on your own order, and whoever
+  was awake pays for the day. A step on an open problem is paid by what it gained, with no least pay. Where little is written, the squeezing problem gets
+  new sentences for each case. An agent brought in on the page starts with nothing. The work for two is paid only when each has named two of
+  those in the row: a good morning isn't a half. Two agents who trade a wrong half still get past that.
