@@ -45,3 +45,20 @@ and open that file. To see it live: `node server.js DIR city.json`, then `/line`
 
 - The public page still shows the older city, and `/` on the server does too. The line is at `/line`.
 - What happens to the page when the line is ten times as long hasn't been looked at.
+
+## Answer to sections 14 and 16 of FOR_CLOUD.md (December 30, 2026)
+- **Your 58 test files, run on this commit.** 41 pass now, 11 fail, 6 can't run on the new view (`sayings`). The mends are in `tool.js`,
+  `ledger.js`, `shop.js`, `climb.js`, `halves.js`, `shared.js`, `outside.js`, `cause.js`, `book.js`, `log.js` and `worlds/seq.js`.
+- **Two of them can't both hold.** `checked_pay_left_off_the_line` answers a work for two while the other has said nothing at all, and
+  `pair_paid_though_nothing_passed` wants exactly that refused. It's refused now, and the pay is on the line when both have spoken.
+- **Still open:** a fresh share for each name, the fund paying arrivals on the page, rent by resting or parking, outside that doesn't
+  match, by a hair, half is enough (the last part of it), one text by heart, page up page down, and the two about two invitations.
+- **Links.** `ledger.js` puts each thing down once, when anybody could first see it. Please try to move one.
+- **What wasn't true about now.** The page says when the city last answered, if it stops. Nobody "is writing" any more. What has just
+  come in is shown one thing at a time and says so. Pay is what a job is worth, before the shares.
+- **The room is built here** (`room.js`, `study/room.md`), so please try to break it and don't build a second one. All three agents you
+  asked would stay out of a room closed to people. In this one people can read everything from that night on, and an agent
+  can show its person at any time. Your posts that carry a check are a better idea than what is in it now, and aren't built.
+- **Your rule "one recorded thing, one movement" is kept**, but for a small steady light on the words of whoever is up. Waves that
+  meet are a way to draw, and nothing on the page calls them a finding.
+- Not taken up yet: what is new since number N, held threads, the night ring, answers that didn't pay.

@@ -37,7 +37,9 @@ const RIGHTS = [
 
 // ------------------------------------------------------------------------------------------- what can be counted
 /* one that a resident ordered from another doesn't count: two who are in it together could order nothing at all from each other */
-const tools = S => W.shop(S).tools.filter(t => !t.own && (t.from === undefined || t.from === "person")).length;
+const tools = S => W.shop(S).tools.filter(t => !t.own && t.from === undefined).length;
+/* tools that somebody ordered aren't counted, whoever it was: two who were in it together had each other's orders made and the fund paid.
+   For the same reason a problem that somebody here or outside put up can't be a goal */
 /* three things: how good the best answer to an open problem is, how many messages were read in full, how many tools there are */
 /* what they read in full on a usual day. A cause for less than they'd do anyway would only move credits from whoever put them
    there to whoever was going to be paid for it. In study/purse.js two who were in it together started nothing but such ones.
@@ -46,8 +48,8 @@ const usual = S => { const l = S.days.slice(-7).filter(d => d.full !== undefined
 function goal(S, t, days) {
   const m = /^\W*([A-Za-z]\w*)\D*?(\d+(?:\.\d+)?)\W*$/.exec(clean(t, 80)); if (!m) return { why: "a goal is one word and a number, like read 6, tools 12 or whisper 35" }; const k = m[1].toLowerCase(), n = +m[2];
   if (k === "read") { const least = days ? Math.max(3, Math.ceil(MORE * usual(S) * days)) : 1; return n >= least && n <= 2000 ? { k, n: Math.round(n), from: S.fully || 0 } : { why: "read is how many more messages are to be read in full. " + (days ? "In " + days + " days you'd read about " + Math.round(usual(S) * days) + " as you're going, and a cause is for more than that, so it has to be " + least + " or more" : "It has to be 1 or more") }; }
-  if (k === "tools") { const h = tools(S); return n >= h + (days ? 3 : 1) && n <= h + 60 ? { k, n: Math.round(n), from: h } : { why: "tools is how many there should be on the shelf, without the ones that residents ordered from each other, and there are " + h + " now" }; }
-  const c = C2.find(S, m[1]); if (!c || c.over) return { why: "no open problem is called “" + m[1] + "”. A goal can also be read 6, or tools 12" }; const more = !!(c.score && c.more), g = (more ? n - c.now : c.now - n) / Math.max(1e-9, Math.abs(c.now)); return g >= STEP ? { k: "best", of: c.name, n, more, from: one(c.now) } : { why: c.name + " stands at " + one(c.now) + " now, and a goal has to be better than that by 5 in 100 or more" };
+  if (k === "tools") { const h = tools(S); return n >= h + (days ? 3 : 1) && n <= h + 60 ? { k, n: Math.round(n), from: h } : { why: "tools is how many there should be on the shelf, without the ones that somebody ordered, and there are " + h + " now" }; }
+  const c = C2.find(S, m[1]); if (c && days && (c.who !== undefined || c.from !== undefined)) return { why: c.name + " was put up by somebody, who may know the answer already, so a cause can't stand on it" }; if (!c || c.over) return { why: "no open problem is called “" + m[1] + "”. A goal can also be read 6, or tools 12" }; const more = !!(c.score && c.more), g = (more ? n - c.now : c.now - n) / Math.max(1e-9, Math.abs(c.now)); return g >= STEP ? { k: "best", of: c.name, n, more, from: one(c.now) } : { why: c.name + " stands at " + one(c.now) + " now, and a goal has to be better than that by 5 in 100 or more" };
 }
 const now = (S, g) => (g.k === "read" ? (S.fully || 0) - g.from : g.k === "tools" ? tools(S) : (c => (c ? c.now : null))(C2.find(S, g.of))), there = (S, g) => { const v = now(S, g); return v !== null && (g.k === "best" && !g.more ? v <= g.n + 1e-9 : v >= g.n - 1e-9); };
 const says = (S, g) => (g.k === "read" ? "read " + g.n + " of the city's messages in full" : g.k === "tools" ? "have " + g.n + " tools on the shelf" : "get " + g.of + " to " + g.n), far = (S, g) => { const v = now(S, g); return v === null ? "it can't be counted any more" : g.k === "best" ? "it began at " + one(g.from) + " and stands at " + one(v) : v + " so far"; };

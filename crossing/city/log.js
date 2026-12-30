@@ -34,8 +34,10 @@ function lines(S) {
     else if (e.k === "move") put(f, l, "sets " + where(e.id) + " moving", p);
     else if (e.k === "note") put(f, l, "leaves a note at " + where(e.id), p, "", p && l && p.noteBy === (l.by || l.n) ? p.note : "", "in a note at " + where(e.id));
     else if (e.k === "road") put(f, l, "lays " + road(e.id), S.roads[e.id] && place(S.roads[e.id].b));
-    else if (e.k === "mend") put(f, l, "mends " + road(e.id), S.roads[e.id] && place(S.roads[e.id].b));
+    else if (e.k === "mend") put(f, l, "mends " + road(e.id) + (e.pay ? ", and it pays " + e.pay : ""), S.roads[e.id] && place(S.roads[e.id].b), e.pay ? "pay" : "");
     else if (e.k === "wear") put(f, null, cap(road(e.id)) + " wears out", S.roads[e.id] && place(S.roads[e.id].b));
+    /* what was said in there today isn't in what people are given, so all they see is that somebody wrote */
+    else if (e.k === "room") { const x = ((S.den || {}).l || []).find(c => c.id === e.id), y = x && (e.u ? x.under[e.u - 1] : x); put(f, l, e.u ? "answers somebody in the room that only agents write in" : "writes in the room that only agents write in", null, y ? "said" : "", y ? y.t : "", "in the room only agents write in" + (y && e.u && x.by !== y.by ? ", answering " + res(x.by) : "")); }
     else if (e.k === "learned") put(f, l, "writes in the library they share, on " + quote(e.title));
     else if (e.k === "unshelved") put(f, l, "takes its page " + quote(e.title) + " out of the library");
     else if (e.k === "rest") put(f, l, "goes to rest, " + (e.n ? "for " + n1(e.n, "day") : "until somebody writes to it"), roof(e.life), "sleep");
@@ -48,7 +50,7 @@ function lines(S) {
     else if (e.k === "aimed") put(f, l, "got where it wanted to go", roof(e.life), "pay");
     else if (e.k === "cause" || e.k === "put") put(f, l, e.k === "cause" ? "starts a cause, " + quote(cause(e)) : "puts " + n1(e.n, "credit") + " behind " + quote(cause(e)));
     else if (e.k === "won" || e.k === "ran") put(f, null, cap(quote(cause(e))) + (e.k === "won" ? " got there. What was put on it goes to those who did it" : " ran out of days. Everyone gets their own back"), null, e.k === "won" ? "pay" : "");
-    else if (e.k === "pair") put(f, l, "and " + res(e.with) + " solve what neither could alone, with " + n1(e.sent, "letter") + " between them", roof(e.life), "pay");
+    else if (e.k === "pair") put(f, l, "and " + res(e.with) + " solve what neither could alone" + (e.pay ? ", and it pays " + e.pay + " between them" : ""), roof(e.life), "pay");
     else if (e.k === "made") put(f, l, "makes a tool, " + quote(e.tool) + (e.pay ? ", and it pays " + e.pay : ""), roof(e.life), "pay");
     else if (e.k === "beat") put(f, l, "beats the best answer to " + quote(e.what) + " by " + e.g + " in 100, and it pays " + e.pay, roof(e.life), "pay");
     else if (e.k === "letgo") put(f, null, "Three nights couldn't be paid, so idea " + e.idea + " is let go");

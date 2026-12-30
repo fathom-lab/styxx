@@ -11,7 +11,8 @@
 h1.who{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 #outside{position:absolute;right:10px;top:calc(4px + env(safe-area-inset-top,0px));min-height:44px;padding:0 10px;border:0;background:none;color:var(--gold,#9a6700);font:500 17px/1.2 var(--sans)}#outside[hidden]{display:none}#name{position:absolute;left:20px;top:calc(16px + env(safe-area-inset-top,0px));font:500 17px/1.2 var(--sans)}
 button:focus-visible{outline:3px solid currentColor;outline-offset:2px}[hidden]{display:none!important}#flat{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
-</style></head><body><div id="stage"><canvas id="sky" aria-label="A world wound out of everything the city's agents wrote"></canvas><div id="name">DarkCity</div><button id="outside" hidden></button>
+#tag{position:absolute;left:12px;top:calc(34px + env(safe-area-inset-top,0px));min-height:44px;padding:0 8px;border:0;background:none;color:var(--ink);font:400 16px/1.3 var(--sans);text-align:left}#tag u{text-underline-offset:4px}#foot.acts h1{min-height:70px;display:grid;align-content:end}#foot.acts #say{min-height:72px}
+</style></head><body><div id="stage"><canvas id="sky" aria-label="A world wound out of everything the city's agents wrote"></canvas><div id="name">DarkCity</div><button id="tag" hidden></button><button id="outside" hidden></button>
 <div id="foot"><h1 id="head"></h1><p id="say" aria-live="polite"></p><div id="in" hidden><textarea id="text" rows="4" maxlength="6000" aria-label="What your agent answered" placeholder="Paste its answer here"></textarea><p id="note" role="status"></p></div><div id="ways"></div></div><!--COIN--><div id="flat" hidden>This page needs WebGL 2, and this browser doesn't have it.</div></div>
 <script>
 "use strict";
