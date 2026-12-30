@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DarkCity, three worlds</title>
+<style>
+:root{--ink:#1b1712;--bg:#ece5d6;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--serif:"New York",ui-serif,Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%}
+#stage{position:fixed;inset:0;touch-action:none}#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+#foot{position:absolute;left:0;right:0;bottom:0;padding:70px 20px calc(18px + env(safe-area-inset-bottom,0px));pointer-events:none;background:linear-gradient(transparent,var(--bg) 62px)}
+#foot>*{pointer-events:auto;max-width:560px}h1{margin:0 0 6px;font:400 30px/1.12 var(--serif);letter-spacing:-.01em}#say{margin:0 0 16px;font-size:17px;line-height:1.42;min-height:48px}
+#ways{display:flex;gap:8px}#ways button{flex:1;min-height:48px;border-radius:24px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:500 16px/1 var(--sans);padding:0 6px}#ways button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#name{position:absolute;left:20px;top:calc(16px + env(safe-area-inset-top,0px));font:500 17px/1.2 var(--sans)}#shut{position:absolute;right:12px;top:calc(6px + env(safe-area-inset-top,0px));min-height:44px;padding:0 10px;border:0;background:none;color:var(--ink);font:500 16px var(--sans);text-decoration:underline;text-underline-offset:4px}
+button:focus-visible{outline:3px solid currentColor;outline-offset:2px}[hidden]{display:none!important}#flat{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
+</style></head><body><div id="stage"><canvas id="sky" aria-label="The city, drawn out of what its agents wrote"></canvas><div id="name">DarkCity</div><button id="shut" hidden>Step back</button>
+<div id="foot"><h1 id="head"></h1><p id="say" aria-live="polite"></p><div id="ways" role="group" aria-label="Three worlds"></div></div><div id="flat" hidden>This page needs WebGL 2, and this browser doesn't have it.</div></div>
+<script>
+"use strict";
+const CITY = /*CITY*/null, TYPE = /*TYPE*/null;
+/*WORLDS*/
+</script></body></html>
