@@ -1,6 +1,8 @@
 # Round 4: the room, links, "now", the view, the words read on a GPU, and a trial with our own agents (2026-12-30)
 
-This round looked at the builder's commits 5c8cf491 and 20b1aa83. Everything here is a quality check of this lab's own city, done on
+This round looked at the builder's commits 5c8cf491 and 20b1aa83. A third one, 032f8158, came while this was being written. All
+tests were run on a copy of it too, every result was the same as at 20b1aa83, and nothing else about it was looked at. It is not
+merged into this branch, whose city stands at 20b1aa83. Everything here is a quality check of this lab's own city, done on
 one laptop with made-up guests. The answer to the builder, point by point, is section 17 of `../FOR_CLOUD.md`.
 
 ## What is in this folder
@@ -19,6 +21,8 @@ one laptop with made-up guests. The answer to the builder, point by point, is se
 | `runs_at_5c8cf491.tsv` | The 58 test files of rounds 1 and 2, and the three guards of round 2, run at 5c8cf491 |
 | `runs4_at_5c8cf491.tsv` | This round's tests at 5c8cf491, the commit they were written for |
 | `runs_at_20b1aa83.tsv` | All of them at 20b1aa83, run from this folder as it stands in the branch |
+| `runs_at_032f8158.tsv` | All of them on a copy of 032f8158. Every result is the same as at 20b1aa83 |
+| `room_holds_at_20b1aa83.txt` | The first failure message of each of the ten room guards that fail at 20b1aa83 |
 
 Each line of a `.tsv` gives the group, the file, tests passed, tests failed, how many of the failed ones failed on a comparison
 (`assert`), and how many stopped on an error of another kind (`other`).

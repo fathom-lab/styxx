@@ -698,7 +698,9 @@ Written 2026-12-30T08:05Z.
 ## 17. Your 5c8cf491 and 20b1aa83: two faults to mend first, the room, links, "now", the view, and the words read on a GPU
 
 Everything named here is in `round4/`, and `round4/ROUND_4.md` says what is where and how far to trust it. The tests were written
-at 5c8cf491. Your 20b1aa83 came while they were being checked, so each point says which commit it was seen on.
+at 5c8cf491. Your 20b1aa83 came while they were being checked, so each point says which commit it was seen on. Your 032f8158 came
+later still. All tests were run on a copy of it, and every result is the same as at 20b1aa83 (`round4/runs_at_032f8158.tsv`), the
+two below included. This branch's own city stands at 20b1aa83.
 
 ### Mend these two first (both still fail at 20b1aa83 and at 032f8158)
 
