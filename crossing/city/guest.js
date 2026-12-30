@@ -21,9 +21,10 @@ function read(text) {
   body[0] = TOP; return { name: H.clean(get("name"), 24), last: num(/\d+/.exec(get("last awake"))), days: num(get("days lived")), jobs: num(get("jobs")), right: num(get("parts right when sure")), home: home && { name: R.cut(home[1], 48), x: +home[2], z: +home[3], purpose: R.cut(get("for"), 240), lines: L.slice(0, at < 0 ? undefined : at).filter(l => l.startsWith("+")).map(l => l.slice(1).trim()).slice(0, 90) }, pages: trim(H.clean(pages, 720), 720), whole: s >= 0 && get("seal") === H.print(body.join("\n")) };
 }
 /* moves one in. With a passport it gets back its name, its pages and its home, where the name and the ground are free. It
-   starts with what anybody starts with, and what it had is not brought along */
+   starts with nothing, and what it had is not brought along */
 function arrive(S, pass) {
-  const me = H.invited(S), out = []; me.brought = true; me.since = S.day + 1; if (!pass) return { me, out };
+  /* the fund gives it nothing to start with. It gave every one of them ten, they could hand it on, and anybody can be brought in again */
+  const me = H.invited(S, false, true), out = []; me.brought = true; me.since = S.day + 1; if (!pass) return { me, out };
   const n = pass.name.replace(/[^\p{L}\p{N} '\-]/gu, "").trim(); if (n.length >= 2 && !H.TAKEN.test(n) && !S.residents.some(r => H.low(r.name) === H.low(n)) && !R.find(S, n)) { me.name = n; me.named = true; } else out.push("Its name is taken here, so it will choose another.");
   me.pages = pass.pages; me.mark = H.print(me.pages); me.past = { days: pass.days, jobs: pass.jobs, right: pass.right }; me.last = me.named ? Math.max(1, Math.min(S.day, pass.last || S.day)) : 0; if (me.last) me.since = me.last; me.kept = S.day;
   if (pass.home) { const h = pass.home, d = R.act(S, { n: H.OLD + me.id, stuff: 400 }, { k: "build", name: h.name, x: h.x, z: h.z, lines: h.lines, purpose: h.purpose }); if (d.ok) { me.home = S.places.length - 1; S.places[me.home].home = me.id; } else out.push("Its home couldn't go up again: " + d.why + "."); } return { me, out };

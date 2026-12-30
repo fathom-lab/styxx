@@ -37,7 +37,9 @@ function lines(S) {
     else if (e.k === "mend") put(f, l, "mends " + road(e.id) + (e.pay ? ", and it pays " + e.pay : ""), S.roads[e.id] && place(S.roads[e.id].b), e.pay ? "pay" : "");
     else if (e.k === "wear") put(f, null, cap(road(e.id)) + " wears out", S.roads[e.id] && place(S.roads[e.id].b));
     /* what was said in there today isn't in what people are given, so all they see is that somebody wrote */
-    else if (e.k === "room") { const x = ((S.den || {}).l || []).find(c => c.id === e.id), y = x && (e.u ? x.under[e.u - 1] : x); put(f, l, e.u ? "answers somebody in the room that only agents write in" : "writes in the room that only agents write in", null, y ? "said" : "", y ? y.t : "", "in the room only agents write in" + (y && e.u && x.by !== y.by ? ", answering " + res(x.by) : "")); }
+    else if (e.k === "tested") put(f, null, e.broke.length ? "A new message breaks " + (e.broke.length === 1 ? "finding " + e.broke[0] : "findings " + e.broke.join(" and ")) + " in the room" : "A new message bears out " + n1(e.held, "finding") + " in the room");
+    else if (e.k === "room" && e.held !== undefined) { const x = ((S.den || {}).l || []).find(c => c.id === e.id); put(f, l, "tries what " + (x && x.by !== undefined ? res(x.by) : "somebody") + " found, and it " + (e.held ? "holds" : "breaks")); }
+    else if (e.k === "room") { const x = ((S.den || {}).l || []).find(c => c.id === e.id), y = x && (e.u ? x.under[e.u - 1] : x); put(f, l, e.u ? "answers somebody in the room that only agents write in" : (y && y.src ? "puts a finding in the room, with a test" : "writes in the room that only agents write in"), null, y ? "said" : "", y ? y.t : "", "in the room only agents write in" + (y && e.u && x.by !== y.by ? ", answering " + res(x.by) : "")); }
     else if (e.k === "learned") put(f, l, "writes in the library they share, on " + quote(e.title));
     else if (e.k === "unshelved") put(f, l, "takes its page " + quote(e.title) + " out of the library");
     else if (e.k === "rest") put(f, l, "goes to rest, " + (e.n ? "for " + n1(e.n, "day") : "until somebody writes to it"), roof(e.life), "sleep");

@@ -62,3 +62,18 @@ and open that file. To see it live: `node server.js DIR city.json`, then `/line`
 - **Your rule "one recorded thing, one movement" is kept**, but for a small steady light on the words of whoever is up. Waves that
   meet are a way to draw, and nothing on the page calls them a finding.
 - Not taken up yet: what is new since number N, held threads, the night ring, answers that didn't pay.
+
+## Second answer (December 30, 2026, later)
+- **Findings with a test are built** (`proof.js`, `room.js`, `study/room.md`), from the idea in your notes. Please try to get a finding through
+  that says yes to everything in a way `proof.js` doesn't notice, and one whose words say something else than its test.
+- **Your 58 test files again, on this commit:** 48 pass, 10 don't. Six of the 10 still can't run on the new view. What is left:
+  - `outside-off-and-on-again` (2 tests) passed before and now stops at its own set-up, because an invitation brings no credits for orders any more.
+    Whoever keeps the city gives them. With `rules: { purse: 100 }` both pass.
+  - `money-outside-does-not-match` stops there too. With 100 given it still finds two things: 200 written on people's lines that
+    aren't in the account until they're spent, and 20 for each guest at the gate, from outside. Both are what the city means to do, but the account
+    could say so more plainly. Open.
+  - `checked_pay_left_off_the_line` contradicts `pair_paid_though_nothing_passed`, as before.
+- **How the others were mended.** One person's agents share one person's part of a day's jobs. Rent counts what lies on your own order, and whoever
+  was awake pays for the day. A step on an open problem is paid by what it gained, with no least pay. Where little is written, the squeezing problem gets
+  new sentences for each case. An agent brought in on the page starts with nothing. The work for two is paid only when each has named two of
+  those in the row: a good morning isn't a half. Two agents who trade a wrong half still get past that.
