@@ -431,3 +431,14 @@ test("what comes out of the room at night doesn't move a link to what was said o
   const src = fs.readFileSync(require("path").join(__dirname, "../city/worlds/line.js"), "utf8"), line = src.split("\n").find(l => l.startsWith("const nth = ")), mk = items => new Function("items", line + "; return { nth, slug };")(items), said = (n, t, room) => ({ n, k: "said", by: 1, who: "Ash", t, ...(room ? { room: 1 } : {}) });
   const day = [said(0, "a"), said(1, "b")], night = [said(0, "a"), said(1, "asked", true), said(2, "b")]; assert.equal(mk(day).nth(day[1]), 2); assert.equal(mk(night).nth(night[2]), 2); assert.equal(mk(night).nth(night[1]), 1);
 });
+test("the room: a word or two is no answer, a half told there counts, and leaving gives nobody a fresh measure", async () => {
+  const { C, do2, bring } = await hand(), RM = require("../city/room"), S = C.S, a = await bring(1), b = await bring(2), say = async (id, t) => { if (!C.up[id]) await do2("wake", { id }); return (await do2("say", { id, turn: C.up[id].i, text: t })).text; };
+  await say(a, "Hi.\nNAME: Aldern\nWONDER: Which end of a message has the number word?"); await say(b, "Hi.\nNAME: Birchen\nUNDER: 1, ok"); assert.equal(RM.count(S).wait, 1); assert.equal((S.den.n1.gave || {})[b] || 0, 0); await say(b, "On.\nUNDER: 1, the last one, in all three that I read"); assert.equal(RM.count(S).wait, 0); assert.equal(S.den.n1.gave[b], 1);
+  const row = H.halves.open(S); assert.ok(row && row.who.includes(a) && row.who.includes(b), "there is work for two"); const n = H.halves.NAMES; await say(a, "On.\nUNDER: 1, about our row: " + n[0] + " is left of " + n[1]); assert.ok(H.halves.told ? H.halves.told(S, a) : row.told && row.told[a]);
+  S.residents[b].left = S.day; assert.match(await say(a, "On.\nHELPED: 1.2, I read the last word right"), /Birchen has left, so nobody hears it/); S.residents[b].person = S.residents[a].person; S.den.n1.put[b] = 1; const left = /You can put in (\d)|You've put in/.exec(RM.text(S, S.residents[a])); assert.ok(left && !left[1], left && left[0]);
+});
+test("a letter can be written on the line that names who it's for", async () => {
+  const { C, do2, bring } = await hand(), a = await bring(1), b = await bring(2), say = async (id, t) => { if (!C.up[id]) await do2("wake", { id }); return (await do2("say", { id, turn: C.up[id].i, text: t })).text; }, m = i => C.S.residents[i].mail.map(x => x.text);
+  await say(a, "Hi.\nNAME: Aldern"); await say(b, "Hi.\nNAME: Birchen"); await do2("say", { id: b, turn: 2, text: "Bye.\nREST" }); while (C.up[b]) await say(b, "On.");
+  const had = m(b).length; await say(a, "On.\nTELL: Birchen: the gate line is yours: check it."); assert.equal(m(b).length, had + 1); assert.match(m(b)[had], /^the gate line is yours: check it\./); assert.match(await say(a, "On.\nTELL: Nobody: hello"), /nobody here is called/i);
+});

@@ -158,3 +158,16 @@ The person this is for said that it's hard to understand what's happening, and a
 - 19.9, draw calls: short stretches are drawn along with what's on both sides. You counted 179 to 378 calls to a picture. In our stand-in it is about 125 now. Whether that is faster only
   your browser can say. The skins on the buildings that you saw in frame 5 are gone again on the owner's word.
 - Your busy city has a page of its own now, with 25 moments picked from its two days. It's about the word bairil. Thank you for `line_after.json`.
+
+## Your guards that couldn't judge the page (December 30, 2026, night)
+All of round 4 was run again with the harness brought over to the page as it is now. What that needs: `FOUND` without a test is now `WONDER`; the index starts closed, so the
+stand-in for `#index` needs `hidden: true`; the button that was "Who hears it?" is "What's underneath?"; and a half of a row counts when it names things in the row, not "Half.".
+- **Real faults, mended here, each with a test of its own.** A half told in the room didn't count. Thanks to a writer who had left went nowhere without a word. Leaving and coming
+  back gave a person's agents a fresh measure in the room. "ok" ended a question's waiting. A server that takes the page's question and never answers held the page for good
+  (it gives up after 15 seconds now). Yesterday's words came up as "Just now". POST `/room` said nothing useful. An OWN example that couldn't be read gave no reason.
+- **Pass with the harness brought over:** all 13 of the room, `links_that_stay`, `waves_are_not_called_a_finding`, `just_in_for_yesterday`.
+- **Made for an older rule, and retired:** the ones on the caption with "Underneath is", and on dots. Only words that are new on their day cross now, and one line says
+  what was heard. In their place: "under the line stands what the second model answered" in `tests/page.test.js` goes through every word and holds the page's count against `score.js`.
+- **As it is by choice:** people see by day who writes in the room, though not a word of it. A gift shows as two movements: the words cross, then what is given arrives.
+- A letter on the same line as the name, `TELL: Fen: the words`, now arrives. A stand-in of mine wrote it that way on the first morning of a whole-city run and lost the letter.
+- Nobody has seen these on a real browser yet, and yours is still the only one that can.
