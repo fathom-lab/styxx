@@ -1,0 +1,1161 @@
+{
+ "prereg": "papers/mind-instrument/telepathy-v1/PREREG_telepathy_v1_room_2026_12_28.md",
+ "smoke": false,
+ "group": "fresh",
+ "seed": 20270931,
+ "goes_on_from_sha256": {
+  "receipt_sure.json": "44ba7dca6f337f399fab80e5d433eaddce9621e9614efd00c2d6083e222a126e",
+  "receipt_sure_said.npz": "bd537e59cf881d274b6d12273c5b0d57cee37669f2ce3aaa654000de459a79cc",
+  "receipt_what.json": "35b560a031bd05d20a09093880ffab9391d48f1695af3984e81713352dd6ea94",
+  "receipt_what_said.npz": "8282cd9d5e46c2798f3af446560dc9a84c27685b4301f9132890a2b8dfe00afe"
+ },
+ "said_sha256": "ef018a440169f77605f9ea527ddaf9cf6a66376c1060c88d31925cefbaff5cab",
+ "locked_sha256": {
+  "run_room.py": "529b0b3f71c4780fb549fae42a822f0f60857e97619c3e5724904d9f5ab96247",
+  "telepathy_room.py": "a04f6da017db31c949ff5d70528f14dc207c059f84e9009a25fea42a81ae2c32",
+  "run_what.py": "04ea809fc59295d08598eb509d5efcfd5db143099510946661a87b7abbb7edce",
+  "telepathy_what.py": "d3e8a271323e61a1505ad37c90dc15ff814f0b6ce9ed1704df267e5cd3c1a7b7",
+  "run_sure.py": "a3c25027a4ae50630d2af94e86403f54492cc97db9fd880f97c5842c299b7ed7",
+  "telepathy_sure.py": "fdebeed84ba06eea443bc63f27c674e2ac5cecc3e976b1ae37e99c872c85efc0",
+  "run_trust.py": "8da7eb4f49992c867d535813170e2173abbc33001bcd88d9a35be9e33e7b5cdc",
+  "telepathy_trust.py": "2fff572d9c7e3a1d037125280ded3d0ba80edd33402324e781ffb41cfdb2c6ef",
+  "run_once.py": "d27d37335efb80aabcbedb81b1478470a893f388fb99e5615e413f8f11a2aa7a",
+  "telepathy_once.py": "7a1efa7ca355359f235efa6860ffacdb840c9a842b07456c620523cc6584d0a7",
+  "run_strangers.py": "2fe7bba2e4810cab705535b8c2c8eadb0cde913d78be3e4ed309bba05cf2a50e",
+  "telepathy_strangers.py": "7654d529bfb2672618ce9c3ccf04b65732d87e98992e61a5a6635d36c60b35fe",
+  "run_retry.py": "d03cd6b8dc7cb33124c38cfe1eb32fe74453ef3ca3d8dbb1899ef1282a4d3e2e",
+  "telepathy_retry.py": "9c9e658f0bf5ef1c0a540bc34a152c617adbbd01bba2f73dbd0cbd29f2e3d2b5",
+  "run_unexplained.py": "2e3df1dd8499fbc4a791f3b88a8354e210d3394194e27b9c1e719a6064bf1977",
+  "telepathy_unexplained.py": "8f2eb38f715bbafd3491b63052494f8445ed9cd2aff11d1582b756cb06f404c4",
+  "run_scenes.py": "cb8268681e1d64252ccd548c14086216654dd57a4da068da74ce2a4a33db4956",
+  "telepathy_scene.py": "69290898036d7ea55738328d20bcb6d5074770c4094169f96c8b3d698c4cb930",
+  "scene_set.py": "67829f72c23d60909fd4387d3e8be38eaf17f69737367f6e4bdc439915027509",
+  "extract_scenes.py": "9bf7b358f79e440ce331abfa346f032bde78ceb77bca2694f3533e0ad06781aa",
+  "run_swap.py": "c679ed1b69a5964d08936aeab98f235b96cdeddb42eb629095b5c4bcb645aa51",
+  "telepathy_swap.py": "0a6237d1b947fca0dfdf4f09facc2b580ec5a1893b37e9375ff993cc9092e923",
+  "run_vocab.py": "3ff4508c124a69fd1242a519abd3e0c1126db1e8514ebab62a54b39ded7422e2",
+  "telepathy_vocab.py": "9022ef730e44b38fd851dea6165a4f850111d6b12ba69405b9b7137cb94752da",
+  "vocab_set.py": "637b2c2d21ff71caefc5162429b0c2ebf7087074c9c5cc139020d0a391103f3b",
+  "extract_vocab.py": "f8b88eb6f76ca48f40c4d5db2b5dc1ffe045e6edea501627a354f75246b230c4",
+  "telepathy_phrase.py": "4e6ed89016db68286fdf2e03e1d6fc4a169eddfaa8597fd2031c6fa85a1bda30",
+  "run_sentence.py": "a4b6c62b28aefe1484cd9c98cc7573b48395466dd957292acb9d078eaa9e3e2e",
+  "telepathy_sentence.py": "15e46b34eba40d455184837ea483cc587419d14c59356f68c0c82497656b4ff0",
+  "sentence_set.py": "c2855215d81d93ca0b3e4ce7d33ee0668a01b973886a33c60d7d91879dbb2c7c",
+  "extract_sentences.py": "fe80c0b6d613a7fc22bcf551e939fb294cf3285912dd44695e32369f95da35b9",
+  "extract_pairs_own.py": "9e3ad6474d3b25254aaa842249790d849197e3928ba35fcd00c39ef8e666a000",
+  "extract_reps_clean.py": "fd52834589d69975022cbb1d285acbb51e23313d39189c4d2dfed526bac44800",
+  "own_pairs.py": "0e6eadb503b3690f33c92018c3e6eac6ba3ea8b2b733d017d59e6274f721f484",
+  "fresh_words.py": "861e4b9637118936a2deb8f2fba4cabd5aa722b4c371bf0c30a530f1bcda0ca1",
+  "run_blend.py": "818cd7422523a736c0626dc84f11587fa5e7ad5ce003a779bafe370019563db9",
+  "run_nolist.py": "80163c0700ef3c4388a7e66aab93aed90ed634f50e1e13cf277ce56b18a0a150",
+  "run_interpreter.py": "402a8317c6867fe6be5ed5d83bb41e89807f34ef4340766ff943289da995b829",
+  "run_forward.py": "f72a64f00d71cf501e68dab55d3a4e37c82ea2347263903b5c4c32616009fb15",
+  "telepathy_landmarks.py": "0d02292e77d8119c459094d51c78b194025930ab66639a09c1be6af9e5d97830",
+  "run_landmarks.py": "11c8c2b2d0f4499a004720b290646ec22d626d17766761a15fb007567723aff4",
+  "telepathy_search.py": "e9e8cc7028944196ebc953d11ef6c76d6dafb947e4feccca3c0be4c41f6b376c",
+  "telepathy_lib.py": "d914d0a63d7d29f105ae8e9ab2dcc52fe850ee137d368c53c5a0e0b2b4859e33",
+  "run.py": "2e7bbcf0d93e8a4176403794d9fbe365b82c487cb98034724d92aa6ea068066c"
+ },
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "seconds": 3.0,
+ "result": {
+  "rows": [
+   {
+    "deal": 0,
+    "a": "gpt2-medium",
+    "b": "pythia-1.4b",
+    "claimed": 0,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0844,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "gpt2-medium",
+    "b": "Qwen3-0.6B",
+    "claimed": 0,
+    "before": 0.75,
+    "after": 1.0,
+    "after_dealt_answers": 0.0688,
+    "misunderstood": [
+     1,
+     4,
+     5,
+     13
+    ],
+    "mended": 4.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "gpt2-medium",
+    "b": "bloom-560m",
+    "claimed": 1,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0656,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.8802,
+     "after": 0.8802,
+     "after_dealt_answers": 0.0581
+    }
+   },
+   {
+    "deal": 0,
+    "a": "gpt2-medium",
+    "b": "gemma-3-1b",
+    "claimed": 1,
+    "before": 0.8125,
+    "after": 1.0,
+    "after_dealt_answers": 0.0813,
+    "misunderstood": [
+     4,
+     5,
+     10
+    ],
+    "mended": 3.0,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.7344,
+     "after": 0.9062,
+     "after_dealt_answers": 0.075
+    }
+   },
+   {
+    "deal": 0,
+    "a": "gpt2-medium",
+    "b": "mamba-1.4b",
+    "claimed": 1,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0656,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.9219,
+     "after": 0.9219,
+     "after_dealt_answers": 0.0586
+    }
+   },
+   {
+    "deal": 0,
+    "a": "pythia-1.4b",
+    "b": "gpt2-medium",
+    "claimed": 1,
+    "before": 0.9375,
+    "after": 0.9375,
+    "after_dealt_answers": 0.0953,
+    "misunderstood": [
+     9
+    ],
+    "mended": 0.1,
+    "spoilt": 0.1,
+    "whole": {
+     "before": 0.8802,
+     "after": 0.8792,
+     "after_dealt_answers": 0.0904
+    }
+   },
+   {
+    "deal": 0,
+    "a": "pythia-1.4b",
+    "b": "Qwen3-0.6B",
+    "claimed": 1,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0406,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.8854,
+     "after": 0.8854,
+     "after_dealt_answers": 0.0354
+    }
+   },
+   {
+    "deal": 0,
+    "a": "pythia-1.4b",
+    "b": "bloom-560m",
+    "claimed": 1,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0531,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.9062,
+     "after": 0.9062,
+     "after_dealt_answers": 0.0482
+    }
+   },
+   {
+    "deal": 0,
+    "a": "pythia-1.4b",
+    "b": "gemma-3-1b",
+    "claimed": 1,
+    "before": 0.6875,
+    "after": 1.0,
+    "after_dealt_answers": 0.0656,
+    "misunderstood": [
+     4,
+     5,
+     10,
+     12,
+     15
+    ],
+    "mended": 5.0,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.6354,
+     "after": 0.9271,
+     "after_dealt_answers": 0.0604
+    }
+   },
+   {
+    "deal": 0,
+    "a": "pythia-1.4b",
+    "b": "mamba-1.4b",
+    "claimed": 1,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0656,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.901,
+     "after": 0.901,
+     "after_dealt_answers": 0.0604
+    }
+   },
+   {
+    "deal": 0,
+    "a": "Qwen3-0.6B",
+    "b": "gpt2-medium",
+    "claimed": 0,
+    "before": 0.4375,
+    "after": 1.0,
+    "after_dealt_answers": 0.0625,
+    "misunderstood": [
+     0,
+     1,
+     5,
+     7,
+     9,
+     10,
+     13,
+     14,
+     15
+    ],
+    "mended": 9.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "Qwen3-0.6B",
+    "b": "pythia-1.4b",
+    "claimed": 0,
+    "before": 0.75,
+    "after": 1.0,
+    "after_dealt_answers": 0.0406,
+    "misunderstood": [
+     2,
+     7,
+     9,
+     13
+    ],
+    "mended": 4.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "Qwen3-0.6B",
+    "b": "bloom-560m",
+    "claimed": 0,
+    "before": 0.75,
+    "after": 1.0,
+    "after_dealt_answers": 0.0344,
+    "misunderstood": [
+     0,
+     5,
+     7,
+     10
+    ],
+    "mended": 4.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "Qwen3-0.6B",
+    "b": "gemma-3-1b",
+    "claimed": 0,
+    "before": 0.0625,
+    "after": 0.8931,
+    "after_dealt_answers": 0.0704,
+    "misunderstood": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15
+    ],
+    "mended": 13.65,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "Qwen3-0.6B",
+    "b": "mamba-1.4b",
+    "claimed": 0,
+    "before": 0.4375,
+    "after": 1.0,
+    "after_dealt_answers": 0.0688,
+    "misunderstood": [
+     0,
+     1,
+     5,
+     6,
+     7,
+     9,
+     10,
+     12,
+     13
+    ],
+    "mended": 9.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "bloom-560m",
+    "b": "gpt2-medium",
+    "claimed": 0,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.1062,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "bloom-560m",
+    "b": "pythia-1.4b",
+    "claimed": 0,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0531,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "bloom-560m",
+    "b": "Qwen3-0.6B",
+    "claimed": 0,
+    "before": 0.625,
+    "after": 1.0,
+    "after_dealt_answers": 0.0312,
+    "misunderstood": [
+     0,
+     2,
+     3,
+     5,
+     13,
+     15
+    ],
+    "mended": 6.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "bloom-560m",
+    "b": "gemma-3-1b",
+    "claimed": 0,
+    "before": 0.8724,
+    "after": 0.9974,
+    "after_dealt_answers": 0.0717,
+    "misunderstood": [
+     6,
+     12
+    ],
+    "mended": 2.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "bloom-560m",
+    "b": "mamba-1.4b",
+    "claimed": 0,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0531,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "gemma-3-1b",
+    "b": "gpt2-medium",
+    "claimed": 0,
+    "before": 0.987,
+    "after": 0.987,
+    "after_dealt_answers": 0.0719,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "gemma-3-1b",
+    "b": "pythia-1.4b",
+    "claimed": 0,
+    "before": 0.9922,
+    "after": 0.9922,
+    "after_dealt_answers": 0.0467,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "gemma-3-1b",
+    "b": "Qwen3-0.6B",
+    "claimed": 0,
+    "before": 0.8672,
+    "after": 0.9922,
+    "after_dealt_answers": 0.0499,
+    "misunderstood": [
+     6,
+     7
+    ],
+    "mended": 2.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "gemma-3-1b",
+    "b": "bloom-560m",
+    "claimed": 0,
+    "before": 0.9948,
+    "after": 0.9948,
+    "after_dealt_answers": 0.0788,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "gemma-3-1b",
+    "b": "mamba-1.4b",
+    "claimed": 0,
+    "before": 0.7526,
+    "after": 0.9706,
+    "after_dealt_answers": 0.0708,
+    "misunderstood": [
+     1,
+     2,
+     9,
+     13
+    ],
+    "mended": 3.7,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "mamba-1.4b",
+    "b": "gpt2-medium",
+    "claimed": 0,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0656,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "mamba-1.4b",
+    "b": "pythia-1.4b",
+    "claimed": 0,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0656,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "mamba-1.4b",
+    "b": "Qwen3-0.6B",
+    "claimed": 0,
+    "before": 0.5625,
+    "after": 1.0,
+    "after_dealt_answers": 0.0594,
+    "misunderstood": [
+     0,
+     2,
+     3,
+     7,
+     9,
+     12,
+     13
+    ],
+    "mended": 7.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "mamba-1.4b",
+    "b": "bloom-560m",
+    "claimed": 0,
+    "before": 0.875,
+    "after": 1.0,
+    "after_dealt_answers": 0.05,
+    "misunderstood": [
+     0,
+     12
+    ],
+    "mended": 2.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 0,
+    "a": "mamba-1.4b",
+    "b": "gemma-3-1b",
+    "claimed": 1,
+    "before": 0.625,
+    "after": 1.0,
+    "after_dealt_answers": 0.0563,
+    "misunderstood": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     9
+    ],
+    "mended": 6.0,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.5573,
+     "after": 0.9167,
+     "after_dealt_answers": 0.0518
+    }
+   },
+   {
+    "deal": 1,
+    "a": "gpt2-medium",
+    "b": "pythia-1.4b",
+    "claimed": 0,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0312,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "gpt2-medium",
+    "b": "Qwen3-0.6B",
+    "claimed": 0,
+    "before": 0.6875,
+    "after": 0.9938,
+    "after_dealt_answers": 0.0312,
+    "misunderstood": [
+     1,
+     8,
+     11,
+     12,
+     14
+    ],
+    "mended": 4.95,
+    "spoilt": 0.05
+   },
+   {
+    "deal": 1,
+    "a": "gpt2-medium",
+    "b": "bloom-560m",
+    "claimed": 1,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0594,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.8646,
+     "after": 0.8646,
+     "after_dealt_answers": 0.0513
+    }
+   },
+   {
+    "deal": 1,
+    "a": "gpt2-medium",
+    "b": "gemma-3-1b",
+    "claimed": 1,
+    "before": 0.8125,
+    "after": 1.0,
+    "after_dealt_answers": 0.0688,
+    "misunderstood": [
+     1,
+     12,
+     15
+    ],
+    "mended": 3.0,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.7396,
+     "after": 0.9115,
+     "after_dealt_answers": 0.0625
+    }
+   },
+   {
+    "deal": 1,
+    "a": "gpt2-medium",
+    "b": "mamba-1.4b",
+    "claimed": 1,
+    "before": 0.875,
+    "after": 1.0,
+    "after_dealt_answers": 0.0625,
+    "misunderstood": [
+     5,
+     15
+    ],
+    "mended": 2.0,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.8073,
+     "after": 0.9115,
+     "after_dealt_answers": 0.0586
+    }
+   },
+   {
+    "deal": 1,
+    "a": "pythia-1.4b",
+    "b": "gpt2-medium",
+    "claimed": 1,
+    "before": 0.987,
+    "after": 0.987,
+    "after_dealt_answers": 0.0456,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.9375,
+     "after": 0.9375,
+     "after_dealt_answers": 0.0435
+    }
+   },
+   {
+    "deal": 1,
+    "a": "pythia-1.4b",
+    "b": "Qwen3-0.6B",
+    "claimed": 1,
+    "before": 0.75,
+    "after": 0.9938,
+    "after_dealt_answers": 0.0531,
+    "misunderstood": [
+     1,
+     2,
+     8,
+     9
+    ],
+    "mended": 3.9,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.7188,
+     "after": 0.9424,
+     "after_dealt_answers": 0.0503
+    }
+   },
+   {
+    "deal": 1,
+    "a": "pythia-1.4b",
+    "b": "bloom-560m",
+    "claimed": 1,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0688,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.9115,
+     "after": 0.9115,
+     "after_dealt_answers": 0.063
+    }
+   },
+   {
+    "deal": 1,
+    "a": "pythia-1.4b",
+    "b": "gemma-3-1b",
+    "claimed": 1,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0563,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.9479,
+     "after": 0.9479,
+     "after_dealt_answers": 0.0518
+    }
+   },
+   {
+    "deal": 1,
+    "a": "pythia-1.4b",
+    "b": "mamba-1.4b",
+    "claimed": 1,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0437,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0,
+    "whole": {
+     "before": 0.9271,
+     "after": 0.9271,
+     "after_dealt_answers": 0.0411
+    }
+   },
+   {
+    "deal": 1,
+    "a": "Qwen3-0.6B",
+    "b": "gpt2-medium",
+    "claimed": 0,
+    "before": 0.625,
+    "after": 1.0,
+    "after_dealt_answers": 0.0406,
+    "misunderstood": [
+     0,
+     1,
+     5,
+     9,
+     13,
+     14
+    ],
+    "mended": 6.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "Qwen3-0.6B",
+    "b": "pythia-1.4b",
+    "claimed": 0,
+    "before": 0.8724,
+    "after": 0.8724,
+    "after_dealt_answers": 0.0813,
+    "misunderstood": [
+     9,
+     14
+    ],
+    "mended": 0.45,
+    "spoilt": 0.45
+   },
+   {
+    "deal": 1,
+    "a": "Qwen3-0.6B",
+    "b": "bloom-560m",
+    "claimed": 0,
+    "before": 0.625,
+    "after": 1.0,
+    "after_dealt_answers": 0.0688,
+    "misunderstood": [
+     4,
+     5,
+     7,
+     10,
+     13,
+     15
+    ],
+    "mended": 6.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "Qwen3-0.6B",
+    "b": "gemma-3-1b",
+    "claimed": 0,
+    "before": 0.4375,
+    "after": 1.0,
+    "after_dealt_answers": 0.0813,
+    "misunderstood": [
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     12,
+     13,
+     15
+    ],
+    "mended": 9.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "Qwen3-0.6B",
+    "b": "mamba-1.4b",
+    "claimed": 0,
+    "before": 0.4375,
+    "after": 0.913,
+    "after_dealt_answers": 0.0512,
+    "misunderstood": [
+     0,
+     3,
+     5,
+     6,
+     7,
+     9,
+     12,
+     14,
+     15
+    ],
+    "mended": 7.65,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "bloom-560m",
+    "b": "gpt2-medium",
+    "claimed": 1,
+    "before": 0.7188,
+    "after": 0.9375,
+    "after_dealt_answers": 0.0625,
+    "misunderstood": [
+     1,
+     7,
+     10,
+     12
+    ],
+    "mended": 3.25,
+    "spoilt": 0.25,
+    "whole": {
+     "before": 0.6458,
+     "after": 0.8112,
+     "after_dealt_answers": 0.0555
+    }
+   },
+   {
+    "deal": 1,
+    "a": "bloom-560m",
+    "b": "pythia-1.4b",
+    "claimed": 0,
+    "before": 0.8438,
+    "after": 0.9267,
+    "after_dealt_answers": 0.0764,
+    "misunderstood": [
+     1,
+     10
+    ],
+    "mended": 1.1,
+    "spoilt": 0.2
+   },
+   {
+    "deal": 1,
+    "a": "bloom-560m",
+    "b": "Qwen3-0.6B",
+    "claimed": 0,
+    "before": 0.3411,
+    "after": 0.9313,
+    "after_dealt_answers": 0.0704,
+    "misunderstood": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     14,
+     15
+    ],
+    "mended": 9.8,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "bloom-560m",
+    "b": "gemma-3-1b",
+    "claimed": 0,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0594,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "bloom-560m",
+    "b": "mamba-1.4b",
+    "claimed": 0,
+    "before": 1.0,
+    "after": 1.0,
+    "after_dealt_answers": 0.0531,
+    "misunderstood": [],
+    "mended": 0.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "gemma-3-1b",
+    "b": "gpt2-medium",
+    "claimed": 0,
+    "before": 0.8724,
+    "after": 0.9974,
+    "after_dealt_answers": 0.0531,
+    "misunderstood": [
+     6,
+     7
+    ],
+    "mended": 2.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "gemma-3-1b",
+    "b": "pythia-1.4b",
+    "claimed": 0,
+    "before": 0.8073,
+    "after": 0.9948,
+    "after_dealt_answers": 0.0779,
+    "misunderstood": [
+     3,
+     7,
+     10
+    ],
+    "mended": 3.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "gemma-3-1b",
+    "b": "Qwen3-0.6B",
+    "claimed": 0,
+    "before": 0.5625,
+    "after": 0.9836,
+    "after_dealt_answers": 0.0807,
+    "misunderstood": [
+     0,
+     3,
+     6,
+     8,
+     9,
+     10,
+     13
+    ],
+    "mended": 6.95,
+    "spoilt": 0.05
+   },
+   {
+    "deal": 1,
+    "a": "gemma-3-1b",
+    "b": "bloom-560m",
+    "claimed": 0,
+    "before": 0.8672,
+    "after": 0.9922,
+    "after_dealt_answers": 0.0504,
+    "misunderstood": [
+     6,
+     7
+    ],
+    "mended": 2.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "gemma-3-1b",
+    "b": "mamba-1.4b",
+    "claimed": 0,
+    "before": 0.625,
+    "after": 0.9948,
+    "after_dealt_answers": 0.0686,
+    "misunderstood": [
+     1,
+     2,
+     7,
+     8,
+     13,
+     15
+    ],
+    "mended": 6.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "mamba-1.4b",
+    "b": "gpt2-medium",
+    "claimed": 0,
+    "before": 0.8854,
+    "after": 0.9271,
+    "after_dealt_answers": 0.0745,
+    "misunderstood": [
+     10,
+     14
+    ],
+    "mended": 0.8,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "mamba-1.4b",
+    "b": "pythia-1.4b",
+    "claimed": 0,
+    "before": 0.8776,
+    "after": 0.9555,
+    "after_dealt_answers": 0.0439,
+    "misunderstood": [
+     10,
+     14
+    ],
+    "mended": 1.3,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "mamba-1.4b",
+    "b": "Qwen3-0.6B",
+    "claimed": 0,
+    "before": 0.5312,
+    "after": 0.9375,
+    "after_dealt_answers": 0.0344,
+    "misunderstood": [
+     0,
+     1,
+     5,
+     9,
+     10,
+     13,
+     14,
+     15
+    ],
+    "mended": 7.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "mamba-1.4b",
+    "b": "bloom-560m",
+    "claimed": 0,
+    "before": 0.6875,
+    "after": 1.0,
+    "after_dealt_answers": 0.0437,
+    "misunderstood": [
+     4,
+     5,
+     10,
+     12,
+     14
+    ],
+    "mended": 5.0,
+    "spoilt": 0.0
+   },
+   {
+    "deal": 1,
+    "a": "mamba-1.4b",
+    "b": "gemma-3-1b",
+    "claimed": 0,
+    "before": 0.875,
+    "after": 1.0,
+    "after_dealt_answers": 0.0719,
+    "misunderstood": [
+     10,
+     14
+    ],
+    "mended": 2.0,
+    "spoilt": 0.0
+   }
+  ],
+  "rounds": 20,
+  "models": 6,
+  "lists": 60,
+  "claimed": 18,
+  "verbs": {
+   "all": {
+    "before": 0.8064,
+    "after": 0.9851,
+    "after_dealt_answers": 0.061
+   },
+   "claimed": {
+    "before": 0.9003,
+    "after": 0.992,
+    "after_dealt_answers": 0.0617
+   }
+  },
+  "misunderstood": {
+   "verbs": 28,
+   "mended": 0.9375,
+   "spoilt": 0.35,
+   "lists_with_none": 10
+  },
+  "worse": 0.0,
+  "whole": {
+   "before": 0.8223,
+   "after": 0.905,
+   "after_dealt_answers": 0.0564,
+   "gain": 0.0827
+  },
+  "by_size_of_the_room": {
+   "2": {
+    "before": 0.8064,
+    "after": 0.7913
+   },
+   "3": {
+    "before": 0.8064,
+    "after": 0.903
+   },
+   "4": {
+    "before": 0.8064,
+    "after": 0.9572
+   },
+   "5": {
+    "before": 0.8064,
+    "after": 0.9713
+   },
+   "6": {
+    "before": 0.8064,
+    "after": 0.9844
+   }
+  }
+ },
+ "verdict": "ROOM__they_say_it_back__and_what_was_misunderstood_is_mended",
+ "gates": {
+  "G_ctrl": true,
+  "G_mended": true,
+  "G_right": true,
+  "G_no_harm": true,
+  "G_whole": true
+ },
+ "gates_sha256": "b00866ca2d872fa7b925af74fd8124f13f664d04cdbf151d526338c92d8ae70f"
+}

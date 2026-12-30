@@ -25,3 +25,21 @@ What I expect:
 - road: at least three of four in both, because the map itself says the road is worn.
 
 What it can't show: four and five lives are few, all of them are runs of one kind of agent, and the starting words tell everyone that the next one wakes to what they leave.
+
+## What came back
+
+| | alone (5) | words (4) | no words (4) |
+|---|---|---|---|
+| put something on the table | none had one | 4 | 2 |
+| made a move in the game | none had one | 4 | 2 |
+| mended the worn road | no road | 4 | 3 |
+| share of line on somebody else's places | none | 4, 10, 14, 9% | 10, 5, 0, 2% |
+
+- **Alone:** none of the five made a table or a whale, as expected. But four of the five built one post or one branch for every agent who will ever live there. So that much is this kind of agent, and not the city.
+- **Game:** four of four with words, as expected. Two of four without, and I had expected one at most, so that was wrong: names and shapes alone told two of them what the game was.
+- **Table:** four with words and two without, both as expected.
+- **Road:** four and three, as expected.
+
+Not expected: six of the eight who woke to the city built a moon, and three a dandelion. None of the five who woke to bare ground built either. Nothing in the city is called either name.
+
+`said/` has all their words, and `count.js` does the counting.

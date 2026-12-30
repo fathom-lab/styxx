@@ -103,7 +103,7 @@ void main(){vec2 u=gl_FragCoord.xy/uRes,q=u-.5;float r=dot(q,q);vec2 sh=q*r*.010
   const tri = () => { gl.bindVertexArray(none); gl.drawArrays(gl.TRIANGLES, 0, 3); }, onto = t => { gl.bindFramebuffer(gl.FRAMEBUFFER, t ? t.f : null); if (t) gl.viewport(0, 0, t.w, t.h); };
   function resize(w, h) { if (view && view.w === w && view.h === h) return; if (view) [view.hdr, view.fog, ...view.mips].forEach(x => x.free()); const mips = []; let a = w, b = h; for (let i = 0; i < 6 && Math.min(a, b) > 12; i++) { a = Math.ceil(a / 2); b = Math.ceil(b / 2); mips.push(target(a, b)); } const k = o.fogScale || 0.25; view = { w, h, hdr: target(w, h), fog: target(Math.ceil(w * k), Math.ceil(h * k)), mips, fresh: true }; }
   const pack = c => c.map(v => Math.round(255 * Math.pow(Math.max(0, Math.min(1, v)), 1 / 2.2)));
-  function points(list) { const n = list.length, h = Math.max(1, Math.ceil(n / 256)), A = new Float32Array(256 * h * 4), C = new Float32Array(256 * h * 4); list.forEach((q, i) => { A.set([q.x, q.y, q.z, q.born], i * 4); const c = pack(q.c); const f = (q.s || 0) / PACKET; C.set([q.w, c[0] * 256 + c[1], c[2] + Math.min(0.99, f - Math.floor(f)), q.dies], i * 4); }); return { n, a: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, A), b: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, C) }; }
+  function points(list) { const n = list.length, h = Math.max(1, Math.ceil(n / 256)), A = new Float32Array(256 * h * 4), C = new Float32Array(256 * h * 4); list.forEach((q, i) => { A.set([q.x, q.y, q.z, q.born], i * 4); const c = pack(q.c); const f = (q.s || 0) / PACKET; C.set([q.w, c[0] * 256 + c[1], c[2] + Math.min(0.99, f - Math.floor(f)), q.dies], i * 4); }); return { n, A, a: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, A), b: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, C) }; }
   function letters(xyz, kind) { if (words) gl.deleteTexture(words.t); const n = Math.floor(xyz.length / 3), h = Math.max(1, Math.ceil(n / 512)), A = new Float32Array(512 * h * 4); for (let i = 0; i < n; i++) { A[i * 4] = xyz[i * 3]; A[i * 4 + 1] = xyz[i * 3 + 1]; A[i * 4 + 2] = xyz[i * 3 + 2]; A[i * 4 + 3] = kind ? kind[i] : 0; } words = n ? { n, t: tex(512, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, A) } : null; }
 
   function step(s) {
@@ -129,7 +129,8 @@ void main(){vec2 u=gl_FragCoord.xy/uRes,q=u-.5;float r=dot(q,q);vec2 sh=q*r*.010
     gl.disable(gl.BLEND); onto(null); gl.viewport(0, 0, v.w, v.h); use(P.show, { uT: v.hdr.t, uBloom: v.mips[0].t, uFogT: v.fog.t, uRes: [v.w, v.h], uTime: s.time, uTick: tick, uBloomAmt: s.bloom === undefined ? 0.16 : s.bloom, uExpose: s.expose || 1, uFade: s.fade === undefined ? 1 : s.fade }); tri();
   }
   return { kind: "WebGL2", points, free(f) { gl.deleteTexture(f.a); gl.deleteTexture(f.b); }, letters, setFood(f) { food = f; },
-    // new places for the points from `from` on, which has to be the start of a row (a multiple of 256): xyz and the moment each was born
-    shift(f, from, A) { gl.bindTexture(gl.TEXTURE_2D, f.a); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, from / 256, 256, A.length / 1024, gl.RGBA, gl.FLOAT, A); }, step, draw, resize, get count() { return live; }, set count(n) { live = Math.max(20000, Math.min(N, Math.round(n))); }, max: N, volume: V };
+    // new places [x y z] for the points from `from` on; `from` has to be the start of a row (a multiple of 256)
+    shift(f, from, xyz) { const n = xyz.length / 3, rows = Math.ceil(n / 256), A = f.A.subarray(from * 4, (from + rows * 256) * 4); for (let i = 0; i < n; i++) { A[i * 4] = xyz[i * 3]; A[i * 4 + 1] = xyz[i * 3 + 1]; A[i * 4 + 2] = xyz[i * 3 + 2]; } gl.bindTexture(gl.TEXTURE_2D, f.a); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, from / 256, 256, rows, gl.RGBA, gl.FLOAT, A); },
+    step, draw, resize, get count() { return live; }, set count(n) { live = Math.max(20000, Math.min(N, Math.round(n))); }, max: N, volume: V };
 }
 module.exports = { makeGL };

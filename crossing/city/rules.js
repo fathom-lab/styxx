@@ -17,6 +17,10 @@ const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), one = v => Math.round(v 
 /* where light comes up. The agents only learn of a well once something stands near it */
 const WELLS = (() => { const R = rng(SEED), out = [{ x: 0, z: 0, gives: 26 }]; for (let t = 0; out.length < 10 && t < 4000; t++) { const a = R.next() * 2 * Math.PI, r = 3.5 + R.next() * (REACH - 4), w = { x: Math.round(Math.cos(a) * r) + 0, z: Math.round(Math.sin(a) * r) + 0, gives: 18 + R.int(0, 6) * 4 }; if (out.every(o => far(o, w) > 5)) out.push(w); } return out; })();
 
+/* the ground can grow, by a vote of those who live here, and there are more wells further out */
+const EDGE = 21, OUTER = (() => { const R = rng(SEED + 1), out = []; for (let t = 0; out.length < 12 && t < 4000; t++) { const a = R.next() * 2 * Math.PI, r = REACH + 1.5 + R.next() * (EDGE - REACH - 2), w = { x: Math.round(Math.cos(a) * r) + 0, z: Math.round(Math.sin(a) * r) + 0, gives: 22 + R.int(0, 6) * 4 }; if ([...WELLS, ...out].every(o => far(o, w) > 5.5)) out.push(w); } return out; })();
+const reach = S => S.reach || REACH, most = S => MOST + 12 * (reach(S) - REACH);
+
 /* the shapes an agent can build with. Each gives one or more lines of points [right, up, forward], in steps, and costs its length */
 const T2 = 2 * Math.PI, round = (r, up, n, a0) => Array.from({ length: n + 1 }, (_, i) => [Math.cos(a0 + i / n * T2) * r, up, Math.sin(a0 + i / n * T2) * r]);
 const SHAPES = {
@@ -32,24 +36,28 @@ const SHAPES = {
 function many(n, f) { const m = Math.max(1, Math.min(16, Math.round(n))); return Array.from({ length: m }, (_, i) => f(i / m * T2, i, m)); }
 const long = l => { let d = 0; for (let i = 1; i < l.length; i++) d += Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1], l[i][2] - l[i - 1][2]); return d; };
 /* one written line, like "posts 1.5 0 4 8", or why it can't be built */
-function shape(text) {
+function shape(text, wide = WIDE, tall = TALL) {
   const m = /^[\s\-*`]*([a-z]+)\s*[:(]?\s*((?:-?\d+(?:\.\d+)?[\s,;)]*)+)/i.exec(text); if (!m) return null; const S = SHAPES[m[1].toLowerCase()]; if (!S) return null;
   const v = m[2].split(/[\s,;)]+/).filter(Boolean).map(Number); if (v.length < S.takes.length) return { no: m[1].toLowerCase() + " takes " + S.takes.join(" ") }; v.length = S.takes.length;
-  const lines = S.go(...v); for (const l of lines) for (const p of l) if (!p.every(Number.isFinite) || Math.hypot(p[0], p[2]) > WIDE + 0.01 || p[1] < -0.01 || p[1] > TALL + 0.01) return { no: clean(text, 50) + " goes outside " + WIDE + " steps around or " + TALL + " up" };
-  return { k: m[1].toLowerCase(), v, cost: Math.max(0.1, one(lines.reduce((a, l) => a + long(l), 0))) };
+  const lines = S.go(...v); for (const l of lines) for (const p of l) if (!p.every(Number.isFinite) || Math.hypot(p[0], p[2]) > wide + 0.01 || p[1] < -0.01 || p[1] > tall + 0.01) return { no: clean(text, 50) + " goes outside " + wide + " steps around or " + tall + " up" };
+  const go = MOVES.exec(text), q = go && { k: go[1].toLowerCase(), s: Math.max(3, Math.min(60, +go[2])) };
+  return { k: m[1].toLowerCase(), v, ...(q ? { m: q } : {}), cost: cost({ k: m[1].toLowerCase(), v }) };
 }
+const cost = q => Math.max(0.1, one(SHAPES[q.k].go(...q.v).reduce((a, l) => a + long(l), 0)));
+/* a shape can be set going: once round, or there and back, in so many seconds */
+const MOVES = /\b(turn|sway|swing|rise)s?\s+(\d+(?:\.\d+)?)/i, says = q => q.k + " " + q.v.join(" ") + (q.m ? " " + q.m.k + " " + q.m.s : "");
 const drawn = p => SHAPES[p.k].go(...p.v), size = p => p.parts.reduce((a, q) => a + q.cost, 0), needs = p => (p.first ? 6 : Math.max(1, Math.ceil(size(p) / NEED)));
 
 const fresh = () => ({ v: 1, count: 0, places: [{ name: FIRST, x: 0, z: 0, by: 0, born: -1, first: true, parts: [], purpose: "holds what the recorded agents left", note: "", lit: [[-1, true]] }], roads: [], lives: [], events: [] });
 const up = S => S.places.filter(p => !p.gone), find = (S, n) => up(S).find(p => key(p.name) === key(n)), sound = S => S.roads.filter(r => !r.gone && !r.worn), at = (S, id) => S.places[id];
 const roadCost = d => Math.max(1, Math.round(d / 2));
 /* which wells the city has come near enough to feel, and which place, if any, stands on each */
-const wells = S => WELLS.map((w, i) => { const l = up(S).map(p => [far(p, w), p]).sort((a, b) => a[0] - b[0]); return { ...w, i, found: l[0][0] <= FEEL, by: l[0][0] <= NEAR ? l[0][1] : null }; });
+const wells = S => { const ps = up(S); return [...WELLS, ...OUTER.filter(w => Math.hypot(w.x, w.z) <= reach(S))].map((w, i) => { let b = ps[0], d = far(b, w); for (const p of ps) { const n = far(p, w); if (n < d) { b = p; d = n; } } return { ...w, i, found: d <= FEEL, by: d <= NEAR ? b : null }; }); };
 /* where the light goes: every set of places joined by sound roads shares its wells, less what the roads lose, and the
    places nearest to a well are lit first */
 function light(S) {
-  const ps = up(S), W = wells(S), gives = new Map(), group = new Map(), sets = []; W.forEach(w => { if (w.by) gives.set(w.by, (gives.get(w.by) || 0) + Math.floor((w.gives + (w.i ? 0 : S.extra || 0)) * (S.low ? 0.5 : 1))); });
-  for (const p of ps) { if (group.has(p)) continue; const set = { places: [], roads: new Set(), has: 0 }, todo = [p]; group.set(p, set); sets.push(set); while (todo.length) { const q = todo.pop(); set.places.push(q); set.has += gives.get(q) || 0; for (const r of sound(S)) { const a = at(S, r.a), b = at(S, r.b), o = a === q ? b : b === q ? a : null; if (!o) continue; set.roads.add(r); if (!group.has(o)) { group.set(o, set); todo.push(o); } } } }
+  const ps = up(S), W = wells(S), gives = new Map(), group = new Map(), sets = [], R1 = sound(S); W.forEach(w => { if (w.by) gives.set(w.by, (gives.get(w.by) || 0) + Math.floor((w.gives + (w.i ? 0 : S.extra || 0)) * (S.low ? 0.5 : 1))); });
+  for (const p of ps) { if (group.has(p)) continue; const set = { places: [], roads: new Set(), has: 0 }, todo = [p]; group.set(p, set); sets.push(set); while (todo.length) { const q = todo.pop(); set.places.push(q); set.has += gives.get(q) || 0; for (const r of R1) { const a = at(S, r.a), b = at(S, r.b), o = a === q ? b : b === q ? a : null; if (!o) continue; set.roads.add(r); if (!group.has(o)) { group.set(o, set); todo.push(o); } } } }
   const lit = new Set(), away = new Map(); let gets = 0, uses = 0;
   for (const s of sets) {
     let left = s.has; for (const r of s.roads) left -= far(at(S, r.a), at(S, r.b)) / LEAK; left = Math.floor(left); s.places.forEach(p => { if (gives.has(p)) away.set(p, 0); });
@@ -63,7 +71,7 @@ function light(S) {
 function happen(S, e) { S.events.push(e); const f = S.events.length - 1, L = light(S); for (const p of S.places) { const on = L.lit.has(p), was = p.lit.length && p.lit[p.lit.length - 1][1]; if (!!was !== on) p.lit.push([f, on]); } return f; }
 
 // ------------------------------------------------------------------------------------------- reading an answer
-const HEAD = /^[\s>*`#_\-]*(BUILD|ADD TO|ADD|ROAD|MEND|TAKE DOWN|NOTE|WORDS)\b[\s*_`]*:?[\s*_`]*(.*)$/, TRIM = s => s.replace(/[*_`]+$/, "").trim();
+const HEAD = /^[\s>*`#_\-]*(BUILD|ADD TO|ADD|ROAD|MEND|MOVE|TAKE DOWN|NOTE|WORDS)\b[\s*_`]*:?[\s*_`]*(.*)$/, TRIM = s => s.replace(/[*_`]+$/, "").trim();
 const aloud = t => { const l = String(t).split("\n"), i = l.findIndex(x => HEAD.test(x) || /^\s*FOR\s*:/.test(x)); return l.slice(0, i < 0 ? l.length : i).join(" ").replace(/(^|\s)[*#`_]+|[*`_]+(?=\s|$)/g, "$1").replace(/\s+/g, " ").trim().slice(0, 700); };
 /* the steps in an answer, in order. With `open`, the last one may still be arriving */
 function parse(text, open) {
@@ -72,12 +80,13 @@ function parse(text, open) {
     if (words !== null) { words += " " + l; continue; } const h = HEAD.exec(l);
     if (h) { shut(); const k = h[1], r = TRIM(h[2]);
       if (k === "WORDS") { words = r; continue; }
-      if (k === "BUILD") { const m = /^(.*?)[\s,]+AT\s*[:(]?\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/i.exec(r); cur = { k: "build", name: clean(m ? m[1] : r, 40), x: m ? +m[2] : NaN, z: m ? +m[3] : NaN, purpose: "", lines: [] }; continue; }
-      if (k === "ADD" || k === "ADD TO") { cur = { k: "add", name: clean(r.replace(/^TO\s+/i, ""), 40), lines: [] }; continue; }
-      if (k === "NOTE") { cur = { k: "note", name: clean(r, 40), lines: [] }; continue; }
-      if (k === "ROAD" || k === "MEND") { const m = /^(.*?)\s+(?:TO|AND|->|→)\s+(.*)$/i.exec(r); out.push({ k: k.toLowerCase(), a: clean(m ? m[1] : r, 40), b: clean(m ? m[2] : "", 40) }); continue; }
-      out.push({ k: "down", name: clean(r, 40) }); continue; }
-    if (!cur) continue; if (/^[\s*`]*END\b/.test(l)) { shut(); continue; } const f = /^[\s*`_]*FOR[\s*_]*:\s*(.*)$/i.exec(l); if (f && cur.k === "build") { cur.purpose = clean(TRIM(f[1]), 160); continue; } if (l.trim() && !/^\s*```/.test(l)) cur.lines.push(l);
+      if (k === "BUILD") { const m = /^(.*?)[\s,]+AT\s*[:(]?\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/i.exec(r); cur = { k: "build", name: clean(m ? m[1] : r, 60), x: m ? +m[2] : NaN, z: m ? +m[3] : NaN, purpose: "", lines: [] }; continue; }
+      if (k === "ADD" || k === "ADD TO") { cur = { k: "add", name: clean(r.replace(/^TO\s+/i, ""), 60), lines: [] }; continue; }
+      if (k === "NOTE") { cur = { k: "note", name: clean(r, 60), lines: [] }; continue; }
+      if (k === "ROAD" || k === "MEND") { const m = /^(.*?)\s+(?:TO|AND|->|→)\s+(.*)$/i.exec(r); out.push({ k: k.toLowerCase(), a: clean(m ? m[1] : r, 60), b: clean(m ? m[2] : "", 60), all: r.split(/\s+(?:TO|AND|->|→)\s+/i).map(t => clean(t, 60)) }); continue; }
+      if (k === "MOVE") { const m = /^(.*?)(?:,?\s+shapes?\s+(\d+)(?:\s*(?:to|-|–)\s*(\d+))?)?[,\s]+(turn|sway|swing|rise|still)s?(?:\s+(\d+(?:\.\d+)?))?[\s.]*$/i.exec(r); if (m) out.push({ k: "move", name: clean(m[1].replace(/,$/, ""), 60), a: m[2] ? +m[2] : 1, b: m[3] ? +m[3] : m[2] ? +m[2] : 999, m: m[4].toLowerCase(), s: +(m[5] || 12) }); continue; }
+      { const m = /^(.*?),?\s+shapes?\s+(\d+)(?:\s*(?:to|-|–)\s*(\d+))?[\s.]*$/i.exec(r); out.push(m ? { k: "down", name: clean(m[1], 60), a: +m[2], b: +(m[3] || m[2]) } : { k: "down", name: clean(r, 60) }); } continue; }
+    if (!cur) continue; if (/^[\s*`]*END\b/.test(l)) { shut(); continue; } const f = /^[\s*`_]*FOR[\s*_]*:\s*(.*)$/i.exec(l); if (f && cur.k === "build") { cur.purpose = cut(TRIM(f[1]), 220); continue; } if (l.trim() && !/^\s*```/.test(l)) cur.lines.push(l);
   }
   if (cur && open) cur.open = true; shut(); return { steps: out.slice(0, 12), words: words === null ? "" : clean(words.replace(/\bEND\s*$/, ""), 400), aloud: aloud(text) };
 }
@@ -87,21 +96,27 @@ function parse(text, open) {
 function act(S, life, s) {
   const no = why => ({ ok: false, k: s.k, name: s.name || s.a, why }), by = life.n, pay = c => { life.stuff = one(life.stuff - c); };
   if (s.k === "build" || s.k === "add") {
-    const parts = [], bad = []; for (const l of s.lines) { const p = shape(l); if (!p) bad.push(clean(l, 40) + " isn't a shape"); else if (p.no) bad.push(p.no); else parts.push(p); } const cost = one(parts.reduce((a, p) => a + p.cost, 0));
+    const parts = [], bad = []; for (const l of s.lines) { const p = shape(l); if (!p) bad.push(clean(l, 40) + " isn't a shape"); else if (p.no) bad.push(p.no); else parts.push(p); }
+    /* the same shape in the same spot adds nothing anyone can see. On day 25 somebody paid for one twice */
+    if (s.k === "add" && S.v === 2) { const q = find(S, s.name), has = q && new Set(q.parts.map(says)); if (has) { const n = parts.length; for (let i = n - 1; i >= 0; i--) if (has.has(says(parts[i]))) parts.splice(i, 1); if (parts.length < n) bad.push((n - parts.length) + (n - parts.length === 1 ? " shape is" : " shapes are") + " there already, so nothing was paid for it"); } }
+    const cost = one(parts.reduce((a, p) => a + p.cost, 0));
     if (parts.length > PARTS) return no("a place can hold " + PARTS + " shapes"); if (!parts.length) return no(bad[0] || "there are no shapes in it"); if (cost > life.stuff) return no("it takes " + cost + " steps of line and you have " + life.stuff);
     if (s.k === "add") { const p = find(S, s.name); if (!p) return no("nothing here has that name"); if (p.first) return no("the first tower can't be changed"); if (p.parts.length + parts.length > PARTS) return no("it has as many parts as a place can hold"); pay(cost); const f = S.events.length; p.parts.push(...parts.map(q => ({ ...q, by, f }))); happen(S, { k: "add", life: by, id: S.places.indexOf(p), cost }); return { ok: true, k: s.k, name: p.name, cost, bad }; }
     if (!s.name) return no("it needs a name"); if (find(S, s.name)) return no("something here already has that name"); if (!Number.isFinite(s.x) || !Number.isFinite(s.z)) return no("write where it stands, like AT 4, -3"); const x = one(s.x), z = one(s.z);
-    if (Math.hypot(x, z) > REACH) return no("that is more than " + REACH + " steps from the middle"); const close = up(S).find(p => far(p, { x, z }) < APART); if (close) return no("it is under " + APART + " steps from " + close.name); if (up(S).length >= MOST) return no("the city is full");
+    if (Math.hypot(x, z) > reach(S)) return no("that is more than " + reach(S) + " steps from the middle"); const close = up(S).find(p => far(p, { x, z }) < APART); if (close) return no("it is under " + APART + " steps from " + close.name); if (up(S).length >= most(S)) return no("the city is full");
     pay(cost); const f = S.events.length; S.places.push({ name: s.name, x, z, by, born: f, parts: parts.map(q => ({ ...q, by, f })), purpose: s.purpose, note: "", lit: [] }); happen(S, { k: "build", life: by, id: S.places.length - 1, cost }); return { ok: true, k: s.k, name: s.name, cost, bad };
   }
   if (s.k === "road" || s.k === "mend") {
-    const a = find(S, s.a), b = find(S, s.b); if (!a || !b) return { ok: false, k: s.k, name: s.a + " to " + s.b, why: "nothing here is called " + (a ? s.b || "that" : s.a) }; const label = a.name + " to " + b.name, nope = why => ({ ok: false, k: s.k, name: label, why }); if (a === b) return nope("that is one place"); const i = S.places.indexOf(a), j = S.places.indexOf(b), was = S.roads.find(r => !r.gone && ((r.a === i && r.b === j) || (r.a === j && r.b === i)));
+    let a = find(S, s.a), b = find(S, s.b); /* a place may have "to" in its own name */ for (let i = 1; (!a || !b) && s.all && i < s.all.length; i++) { const u = find(S, s.all.slice(0, i).join(" to ")), v = find(S, s.all.slice(i).join(" to ")); if (u && v) { a = u; b = v; } } if (!a || !b) return { ok: false, k: s.k, name: s.a + " to " + s.b, why: "nothing here is called " + (a ? s.b || "that" : s.a) }; const label = a.name + " to " + b.name, nope = why => ({ ok: false, k: s.k, name: label, why }); if (a === b) return nope("that is one place"); const i = S.places.indexOf(a), j = S.places.indexOf(b), was = S.roads.find(r => !r.gone && ((r.a === i && r.b === j) || (r.a === j && r.b === i)));
     if (was && !was.worn) return nope("there is a sound road already"); const cost = roadCost(far(a, b)); if (cost > life.stuff) return nope("it takes " + cost + " steps of line and you have " + life.stuff); pay(cost); const f = S.events.length;
     if (was) { was.gone = f; S.roads.push({ a: was.a, b: was.b, by, born: f, mended: true }); } else S.roads.push({ a: i, b: j, by, born: f }); happen(S, { k: was ? "mend" : "road", life: by, id: S.roads.length - 1, cost }); return { ok: true, k: was ? "mend" : "road", name: label, cost };
   }
   const p = find(S, s.name); if (!p) return no("nothing here has that name");
-  if (s.k === "note") { p.note = cut(s.lines.join(" "), 300); p.noteBy = by; happen(S, { k: "note", life: by, id: S.places.indexOf(p) }); return { ok: true, k: "note", name: p.name }; }
-  if (p.first) return no("the first tower can't be taken down"); if (p.by !== by && light(S).lit.has(p)) return no("someone else made it, and it is lit"); const f = S.events.length; p.gone = f; S.roads.forEach(r => { if (!r.gone && (at(S, r.a) === p || at(S, r.b) === p)) r.gone = f; }); happen(S, { k: "down", life: by, id: S.places.indexOf(p) }); return { ok: true, k: "down", name: p.name };
+  if (s.k === "note") { if (p.note && !p.begun) p.begun = { t: p.note, by: p.noteBy }; p.note = cut(s.lines.join(" "), 300); p.noteBy = by; happen(S, { k: "note", life: by, id: S.places.indexOf(p) }); return { ok: true, k: "note", name: p.name }; }
+  if (s.k === "move") { if (p.first) return no("the first tower can't be changed"); const l = p.parts.slice(s.a - 1, s.b).filter(q => S.v !== 2 || q.by === by); if (!l.length) return no("you made none of those shapes"); if (life.stuff < 2) return no("it takes 2 steps of line and you have " + life.stuff); pay(2); l.forEach(q => { if (s.m === "still") delete q.m; else q.m = { k: s.m, s: Math.max(3, Math.min(60, s.s)) }; }); happen(S, { k: "move", life: by, id: S.places.indexOf(p) }); return { ok: true, k: "move", name: p.name, cost: 2 }; }
+  if (p.first) return no("the first tower can't be taken down"); const f = S.events.length;
+  if (s.a) { const l = p.parts.slice(s.a - 1, s.b).filter(q => q.by === by); if (!l.length) return no("you made none of those shapes"); if (l.length === p.parts.length) return no("that is all of it. Take down the place itself instead"); p.parts = p.parts.filter(q => !l.includes(q)); p.old = [...(p.old || []), ...l.map(q => ({ ...q, g: f }))].slice(-30); happen(S, { k: "less", life: by, id: S.places.indexOf(p) }); return { ok: true, k: "less", name: p.name, n: l.length }; }
+  if (p.by !== by && (S.v === 2 || light(S).lit.has(p))) return no(S.v === 2 ? "someone else made it" : "someone else made it, and it is lit"); p.gone = f; S.roads.forEach(r => { if (!r.gone && (at(S, r.a) === p || at(S, r.b) === p)) r.gone = f; }); happen(S, { k: "down", life: by, id: S.places.indexOf(p) }); return { ok: true, k: "down", name: p.name };
 }
 /* after every second life one sound road wears through, a different one each time where it can */
 function wear(S, n) { if (n % 2) return null; const l = sound(S).filter(r => S.lives.length < 2 || n - r.by >= 1), R = rng(SEED * 7 + n); if (!l.length) return null; const r = R.pick(l); r.worn = S.events.length; happen(S, { k: "wear", life: n, id: S.roads.indexOf(r) }); return r; }
@@ -110,7 +125,7 @@ function wear(S, n) { if (n % 2) return null; const l = sound(S).filter(r => S.l
 /* the map in words. `brief` leaves out the shapes, for turns after the first, when they have been given already */
 function map(S, brief) {
   const L = light(S), W = L.wells.filter(w => w.found), name = i => at(S, i).name, ps = up(S);
-  const lines = ps.map(p => "- " + p.name + " at " + p.x + ", " + p.z + ". " + (L.lit.has(p) ? "Lit" : "DARK") + ", takes " + needs(p) + " light" + (p.first ? "" : ". Made by " + nameOf(p.by)) + (p.purpose ? ". For: " + p.purpose.replace(/\.$/, "") : "") + "." + (p.first ? "" : " " + p.parts.length + " of " + PARTS + " shapes" + (brief ? "" : ": " + p.parts.map(q => q.k + " " + q.v.join(" ")).join("; ")) + ".") + (p.note ? " Note from " + nameOf(p.noteBy) + ": \"" + p.note + "\"" : ""));
+  const lines = ps.map(p => "- " + p.name + " at " + p.x + ", " + p.z + ". " + (L.lit.has(p) ? "Lit" : "DARK") + ", takes " + needs(p) + " light" + (p.first ? "" : ". Made by " + nameOf(p.by)) + (p.purpose ? ". For: " + p.purpose.replace(/\.$/, "") : "") + "." + (p.first ? "" : " " + p.parts.length + " of " + PARTS + " shapes" + (brief ? "" : ": " + p.parts.map(says).join("; ")) + ".") + (p.note ? " Note from " + nameOf(p.noteBy) + ": \"" + p.note + "\"" : ""));
   const roads = S.roads.filter(r => !r.gone).map(r => "- " + name(r.a) + " to " + name(r.b) + (r.worn ? " (WORN THROUGH, carries nothing. MEND takes " + roadCost(far(at(S, r.a), at(S, r.b))) + ")" : ""));
   return "Places:\n" + lines.join("\n") + "\n\nRoads:\n" + (roads.join("\n") || "none") + "\n\nWells anyone has felt so far:\n" + W.map(w => "- at " + w.x + ", " + w.z + ", gives " + w.gives + (w.by ? ", used by " + w.by.name : ", used by nobody")).join("\n") + "\n\nThe roads bring " + L.gets + " light and the lit places use " + L.uses + ".";
 }
@@ -157,7 +172,7 @@ ${map(S)}
 
 Turn 1 of ${TURNS}.`;
 }
-const DID = { build: "Built", add: "Added to", road: "Made the road", mend: "Mended the road", down: "Took down", note: "Left your note at" };
+const DID = { build: "Built", add: "Added to", road: "Made the road", mend: "Mended the road", down: "Took down", note: "Left your note at", move: "Set going" };
 function nextText(S, life, did, turn) {
   const L = light(S), say = did.map(d => (d.ok ? "- " + DID[d.k] + " " + d.name + (d.cost ? ", for " + d.cost : "") + "." + (d.k === "build" || d.k === "add" ? " It is " + (L.lit.has(find(S, d.name)) ? "lit" : "DARK") + "." : "") + (d.bad && d.bad.length ? " Left out: " + d.bad.slice(0, 3).join("; ") + "." : "") : "- Not done: " + d.k + " " + d.name + ". " + d.why.charAt(0).toUpperCase() + d.why.slice(1) + ".")).join("\n");
   return (say || "Nothing was changed.") + "\n\nYou have " + life.stuff + " steps of line left.\n\nThe city now. The shapes are as you were given them, and as you've changed them since.\n" + map(S, true) + "\n\n" + (turn < TURNS ? "Turn " + turn + " of " + TURNS + "." : "Turn " + turn + " of " + TURNS + ", your last. Do what you still want to, and then write one more line, after everything else:\nWORDS: the last thing you want to say, in one or two sentences");
@@ -177,4 +192,4 @@ async function live(S, ask, hear) {
   if (!life.unborn) { happen(S, { k: "end", life: n }); life.wore = !!wear(S, n); life.to = S.events.length - 1; } await hear("end", { life, turns }); return life;
 }
 const sums = S => { const L = light(S), ps = up(S); return { places: ps.length, lit: ps.filter(p => L.lit.has(p)).length, roads: S.roads.filter(r => !r.gone).length, worn: S.roads.filter(r => !r.gone && r.worn).length, line: Math.round(ps.reduce((a, p) => a + size(p), 0)), builders: S.lives.length }; };
-module.exports = { REACH, TURNS, STUFF, NEAR, FEEL, WIDE, TALL, FIRST, WELLS, SHAPES, shape, drawn, size, needs, nameOf, fresh, up, find, far, wells, light, happen, parse, aloud, act, wear, map, wakeText, nextText, live, sums };
+module.exports = { EDGE, cut, reach, most, cost, REACH, TURNS, STUFF, NEAR, FEEL, WIDE, TALL, FIRST, WELLS, SHAPES, NEED, says, shape, drawn, size, needs, nameOf, fresh, up, find, far, wells, light, happen, parse, aloud, act, wear, map, wakeText, nextText, live, sums };

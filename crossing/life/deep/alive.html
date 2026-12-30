@@ -313,7 +313,7 @@ const born = (() => { const module = {}, require = () => MODS;
    were right is worked out here, by code, and an agent's own word for it counts for nothing.
 
    A life is five signals and a last breath: six short calls to Claude, and never more. */
-const { rng } = require("../../lib/rng"), { hash, HUE, mix, line, BASE, FOREVER } = require("./world");
+const { rng } = require("../../lib/chance"), { hash, HUE, mix, line, BASE, FOREVER } = require("./world");
 const SLOTS = { who: ["the gardener", "the comet", "the pilot", "the echo"], does: ["plants", "mends", "sings to", "loses"], what: ["the door", "the star", "the thread", "the name"], where: ["below the ice", "above the clouds", "beside the fire", "inside the wall"] };
 /* what it can still learn to talk about */
 const MORE = { who: ["the twin", "the sailor", "the moth", "the lantern"], does: ["follows", "carries", "wakes", "hides"], what: ["the bridge", "the map", "the bell", "the shadow"], where: ["past the gate", "on the roof", "in the well", "at the crossing"] };
@@ -474,7 +474,7 @@ function shape(S, talk) {
 }
 /* how much of the language the last life alive could read, and how many of the ground's lines still hold */
 const reads = S => { const l = S.lives.filter(x => x.of).pop(); return l ? { right: l.right, of: l.of, name: l.name } : null; };
-module.exports = { SLOTS, ALL, NAMES, SIGNALS, CALLS, ROOM, SEED, tongue, first, meanings, move, turn, mend, signalFor, fresh, weigh, shown, wakeText, nextText, parse, aloud, judge, put, live, shape, reads, nameOf, hueOf, used };
+module.exports = { SLOTS, ALL, NAMES, SIGNALS, CALLS, ROOM, SEED, tongue, first, meanings, move, grow, turn, mend, signalFor, fresh, weigh, shown, wakeText, nextText, parse, aloud, judge, put, live, shape, reads, nameOf, hueOf, used };
 return module.exports; })();
 const cam = (() => { const module = {}, require = () => MODS;
 "use strict";
@@ -601,6 +601,9 @@ void main(){vec3 p=aP.xyz;vec4 h=vol(p);bool word=uText>.001&&aD.w<uText,dust=aD
  float sp=length(aD.xyz);if(word){c=aP.w>1.5?uInk2:uInk;e=.62+.5*sat;}else e*=uDim;
  float coc=word?0.:abs(dist-uFocus)/dist*uBlur;float s=max(uPx*1.9/dist*(.55+.75*sat*sat+(sat>.996?.6:0.)),1.);if(word)s=min(s,max(1.,uPx*.62));float S=s+coc;e*=min(1.,(s*s)/(S*S)*1.5);
  float fade=smoothstep(0.,.12,aP.w)*smoothstep(.12,.5,dist);vec4 g=uVP*vec4(p,1);gl_Position=g;gl_PointSize=min(S,48.);float small=min(1.,(uPx*1.9/dist)*(uPx*1.9/dist));vC=vec4(c*e*uGain*fade*small,coc/S);}`, `in vec4 vC;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;o=vec4(vC.rgb*mix(exp(-2.4*r),.62+.3*smoothstep(.5,1.,r),vC.a),0);}`),
+    // the food itself, drawn as a fine bright line inside the glow. `uFlip` draws it upside down under the ground, as a reflection
+    core: program(`${FOOD}uniform mat4 uVP;uniform vec3 uEye;uniform float uPx,uGain,uFlip;out vec3 vC;void main(){ivec2 c=ivec2(gl_VertexID%256,gl_VertexID/256);vec4 a=texelFetch(uFoodA,c,0),b=texelFetch(uFoodB,c,0);float w=alive(a,b)*b.x*run(a,b);vec3 p=a.xyz;if(uFlip>0.){if(p.y<.02)w=0.;p.y=-p.y;}float d=length(p-uEye),s=uPx*2.2/d,q=max(1.,s);
+vC=tint(b)*min(w,3.)*uGain*min(1.,s*s)*smoothstep(.12,.6,d)*(uFlip>0.?uFlip*exp(p.y*2.2):1.);gl_Position=w>0.?uVP*vec4(p,1):vec4(9);gl_PointSize=min(q,14.);}`, `in vec3 vC;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;o=vec4(vC*exp(-2.*dot(q,q)),0);}`),
     fog: program(QUAD, `${SAMPLE}uniform mat4 uInv;uniform vec3 uEye;uniform vec2 uRes;uniform float uFog,uTime;uniform uint uTick;uniform vec4 uLamp[4];uniform vec3 uLampC[4];out vec4 o;
 void main(){vec2 n=gl_FragCoord.xy/uRes*2.-1.;vec4 a=uInv*vec4(n,1,1);vec3 d=normalize(a.xyz/a.w-uEye),lo=(BMIN-uEye)/d,hi=(BMIN+BSIZE-uEye)/d,mn=min(lo,hi),mx=max(lo,hi);float t0=max(.02,max(mn.x,max(mn.y,mn.z))),t1=min(mx.x,min(mx.y,mx.z));vec3 c=vec3(0);float T=1.;
  if(t1>t0){const int N=${o.steps || 36};float st=(t1-t0)/float(N),j=rnd(uint(gl_FragCoord.x),uint(gl_FragCoord.y),uTick).x;
@@ -628,19 +631,19 @@ void main(){vec2 u=gl_FragCoord.xy/uRes,q=u-.5;float r=dot(q,q);vec2 sh=q*r*.010
   const buf = [0, 1].map(i => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, i ? init.byteLength : init, gl.DYNAMIC_COPY); return b; });
   const vao = buf.map(b => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, b); for (let i = 0; i < 2; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, i * 16); } return v; }), none = gl.createVertexArray(), tf = gl.createTransformFeedback();
   gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, null);
-  let live = N, cur = 0, tick = 1, food = null, words = null, view = null;
+  let at = null, live = N, cur = 0, tick = 1, food = null, words = null, view = null;
   const blank = tex(1, 1, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, new Float32Array(4));
 
   const tri = () => { gl.bindVertexArray(none); gl.drawArrays(gl.TRIANGLES, 0, 3); }, onto = t => { gl.bindFramebuffer(gl.FRAMEBUFFER, t ? t.f : null); if (t) gl.viewport(0, 0, t.w, t.h); };
   function resize(w, h) { if (view && view.w === w && view.h === h) return; if (view) [view.hdr, view.fog, ...view.mips].forEach(x => x.free()); const mips = []; let a = w, b = h; for (let i = 0; i < 6 && Math.min(a, b) > 12; i++) { a = Math.ceil(a / 2); b = Math.ceil(b / 2); mips.push(target(a, b)); } const k = o.fogScale || 0.25; view = { w, h, hdr: target(w, h), fog: target(Math.ceil(w * k), Math.ceil(h * k)), mips, fresh: true }; }
   const pack = c => c.map(v => Math.round(255 * Math.pow(Math.max(0, Math.min(1, v)), 1 / 2.2)));
-  function points(list) { const n = list.length, h = Math.max(1, Math.ceil(n / 256)), A = new Float32Array(256 * h * 4), C = new Float32Array(256 * h * 4); list.forEach((q, i) => { A.set([q.x, q.y, q.z, q.born], i * 4); const c = pack(q.c); const f = (q.s || 0) / PACKET; C.set([q.w, c[0] * 256 + c[1], c[2] + Math.min(0.99, f - Math.floor(f)), q.dies], i * 4); }); return { n, a: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, A), b: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, C) }; }
+  function points(list) { const n = list.length, h = Math.max(1, Math.ceil(n / 256)), A = new Float32Array(256 * h * 4), C = new Float32Array(256 * h * 4); list.forEach((q, i) => { A.set([q.x, q.y, q.z, q.born], i * 4); const c = pack(q.c); const f = (q.s || 0) / PACKET; C.set([q.w, c[0] * 256 + c[1], c[2] + Math.min(0.99, f - Math.floor(f)), q.dies], i * 4); }); return { n, A, a: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, A), b: tex(256, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, C) }; }
   function letters(xyz, kind) { if (words) gl.deleteTexture(words.t); const n = Math.floor(xyz.length / 3), h = Math.max(1, Math.ceil(n / 512)), A = new Float32Array(512 * h * 4); for (let i = 0; i < n; i++) { A[i * 4] = xyz[i * 3]; A[i * 4 + 1] = xyz[i * 3 + 1]; A[i * 4 + 2] = xyz[i * 3 + 2]; A[i * 4 + 3] = kind ? kind[i] : 0; } words = n ? { n, t: tex(512, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST, A) } : null; }
 
   function step(s) {
     tick++; gl.disable(gl.BLEND); const k = s.dt * 30;
     const F = food || { n: 0, a: blank, b: blank }, base = { uTrail: trail[0].t, uFoodA: F.a, uFoodB: F.b, uNow: s.now, uBeat: s.beat || 0, uWave: s.wave === undefined ? -99 : s.wave, uFlow: s.flow === undefined ? 1 : s.flow, uFoodN: F.n, uTick: tick, uDt: s.dt, uText: words ? s.text : 0 };
-    onto(trail[1]); use(P.move, { ...base, uJit: (s.jit || 0.16) * Math.sqrt(k), uSpeed: s.speed || 0.34, uSense: s.sense || 0.045, uTurn: 1 - Math.pow(0.45, k), uTextN: words ? words.n : 0, uText2: words ? words.t : blank, uFlood: s.flood || 0, uShare: s.share === undefined ? 1 : s.share, uTouch: s.touch || [0, 0, 0, 0] });
+    at = base; onto(trail[1]); use(P.move, { ...base, uJit: (s.jit || 0.16) * Math.sqrt(k), uSpeed: s.speed || 0.34, uSense: s.sense || 0.045, uTurn: 1 - Math.pow(0.45, k), uTextN: words ? words.n : 0, uText2: words ? words.t : blank, uFlood: s.flood || 0, uShare: s.share === undefined ? 1 : s.share, uTouch: s.touch || [0, 0, 0, 0] });
     gl.bindVertexArray(vao[cur]); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, tf); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, buf[1 - cur]); gl.enable(gl.RASTERIZER_DISCARD); gl.beginTransformFeedback(gl.POINTS); gl.drawArrays(gl.POINTS, 0, live); gl.endTransformFeedback(); gl.disable(gl.RASTERIZER_DISCARD); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, null); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, null); cur = 1 - cur;
     onto(trail[1]); use(P.spread, { uTrail: trail[0].t, uKeep: Math.pow(s.keep || 0.9, k), uMix: (s.mix === undefined ? 0.3 : s.mix) * k }); tri();
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
@@ -654,11 +657,15 @@ void main(){vec2 u=gl_FragCoord.xy/uRes,q=u-.5;float r=dot(q,q);vec2 sh=q*r*.010
     gl.disable(gl.BLEND); onto(v.fog); use(P.fog, { ...L, uInv: s.inv, uRes: [v.fog.w, v.fog.h], uFog: s.fog === undefined ? 1 : s.fog }); tri();
     const ling = s.linger || 0; onto(v.hdr); gl.enable(gl.BLEND); if (ling && !v.fresh) { gl.blendColor(ling, ling, ling, ling); gl.blendFunc(gl.ZERO, gl.CONSTANT_COLOR); use(P.black, {}); tri(); } else { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); } v.fresh = false; gl.blendFunc(gl.ONE, gl.ONE);
     use(P.dots, { ...L, uVP: s.vp, uFocus: s.focus, uBlur: (s.blur === undefined ? 14 : s.blur) * v.h / 900, uPx: v.h / 900 * (s.dot || 2.1), uGain: (s.gain || 0.34) * (1 - ling) * 300000 / live, uText: words ? s.text : 0, uInk: s.ink || [1, 0.9, 0.75], uInk2: s.ink2 || [0.2, 0.42, 1], uDim: s.dim === undefined ? 1 : s.dim }); gl.bindVertexArray(vao[cur]); gl.drawArrays(gl.POINTS, 0, live);
+    if (s.core && food && at) for (const flip of s.mirror ? [0, s.mirror] : [0]) { use(P.core, { ...at, uVP: s.vp, uEye: eye, uPx: v.h / 900 * (s.dot || 2.1), uGain: s.core * (1 - ling), uFlip: flip }); gl.bindVertexArray(none); gl.drawArrays(gl.POINTS, 0, food.n); }
     gl.disable(gl.BLEND); let from = v.hdr; v.mips.forEach((m, i) => { onto(m); use(P.down, { uT: from.t, uPix: [1 / from.w, 1 / from.h], uKnee: i ? 0 : 6 }); tri(); from = m; });
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); for (let i = v.mips.length - 1; i > 0; i--) { const a = v.mips[i], b = v.mips[i - 1]; onto(b); use(P.up, { uT: a.t, uPix: [1 / a.w, 1 / a.h], uRes: [b.w, b.h], uAmt: 0.85 }); tri(); }
     gl.disable(gl.BLEND); onto(null); gl.viewport(0, 0, v.w, v.h); use(P.show, { uT: v.hdr.t, uBloom: v.mips[0].t, uFogT: v.fog.t, uRes: [v.w, v.h], uTime: s.time, uTick: tick, uBloomAmt: s.bloom === undefined ? 0.16 : s.bloom, uExpose: s.expose || 1, uFade: s.fade === undefined ? 1 : s.fade }); tri();
   }
-  return { kind: "WebGL2", points, free(f) { gl.deleteTexture(f.a); gl.deleteTexture(f.b); }, letters, setFood(f) { food = f; }, step, draw, resize, get count() { return live; }, set count(n) { live = Math.max(20000, Math.min(N, Math.round(n))); }, max: N, volume: V };
+  return { kind: "WebGL2", points, free(f) { gl.deleteTexture(f.a); gl.deleteTexture(f.b); }, letters, setFood(f) { food = f; },
+    // new places [x y z] for the points from `from` on; `from` has to be the start of a row (a multiple of 256)
+    shift(f, from, xyz) { const n = xyz.length / 3, rows = Math.ceil(n / 256), A = f.A.subarray(from * 4, (from + rows * 256) * 4); for (let i = 0; i < n; i++) { A[i * 4] = xyz[i * 3]; A[i * 4 + 1] = xyz[i * 3 + 1]; A[i * 4 + 2] = xyz[i * 3 + 2]; } gl.bindTexture(gl.TEXTURE_2D, f.a); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, from / 256, 256, rows, gl.RGBA, gl.FLOAT, A); },
+    step, draw, resize, get count() { return live; }, set count(n) { live = Math.max(20000, Math.min(N, Math.round(n))); }, max: N, volume: V };
 }
 module.exports = { makeGL };
 return module.exports; })();
@@ -677,7 +684,7 @@ async function makeGPU(canvas, o) {
   const fl = x => Number(x).toFixed(6), HEAD = `
 const VOL=vec3f(${V.map(fl)});const VI=vec3i(${V});const BMIN=vec3f(${B.min.map(fl)});const BSIZE=vec3f(${B.size.map(fl)});
 struct G{vp:mat4x4f,inv:mat4x4f,lamp:array<vec4f,4>,lampc:array<vec4f,4>,eye:vec3f,now:f32,right:vec3f,dt:f32,up:vec3f,tick:f32,ink:vec3f,text:f32,ink2:vec3f,textn:f32,
- res:vec2f,foodn:f32,share:f32, flood:f32,speed:f32,sense:f32,turn:f32, jit:f32,keep:f32,mixy:f32,feed:f32, slime:f32,focus:f32,blur:f32,px:f32, gain:f32,dim:f32,fog:f32,bloom:f32, linger:f32,expose:f32,fade:f32,live:f32, touch:vec4f, beat:f32,wave:f32,flow:f32,pad:f32};
+ res:vec2f,foodn:f32,share:f32, flood:f32,speed:f32,sense:f32,turn:f32, jit:f32,keep:f32,mixy:f32,feed:f32, slime:f32,focus:f32,blur:f32,px:f32, gain:f32,dim:f32,fog:f32,bloom:f32, linger:f32,expose:f32,fade:f32,live:f32, touch:vec4f, beat:f32,wave:f32,flow:f32,core:f32};
 @group(0)@binding(0) var<uniform> g:G;
 fn pcg(a:vec3u)->vec3u{var v=a*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v=v^(v>>vec3u(16u));v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return v;}
 fn rnd(a:u32,b:u32,c:u32)->vec3f{return vec3f(pcg(vec3u(a,b,c)))/4294967295.0;}
@@ -729,6 +736,12 @@ fn T(v:vec3i)->vec4f{return textureLoad(trail,clamp(v,vec3i(0),VI-1),0);}
  let w=g.vp*vec4f(p,1.);if(w.w<=.05){return;}let xy=vec2f(w.x/w.w*.5+.5,.5-w.y/w.w*.5)*g.res;let n=u32(clamp(S*S*.4,1.,8.));let k=c*flux/f32(n)*${SC};
  for(var i=0u;i<n;i++){let r=rnd(id,u32(g.tick),40u+i);let a=r.x*6.2831853;let rad=sqrt(r.y)*S*.5;let z=xy+vec2f(cos(a),sin(a))*rad+(rnd(id,u32(g.tick),70u+i).xy-.5)*.9;if(z.x<0.||z.y<0.||z.x>=g.res.x||z.y>=g.res.y){continue;}
   let j=(u32(z.x)+u32(z.y)*u32(g.res.x))*3u;let v=vec3u(k+r);atomicAdd(&acc[j],v.x);atomicAdd(&acc[j+1u],v.y);atomicAdd(&acc[j+2u],v.z);}}`,
+    // the food itself, drawn as a fine bright line inside the glow; the second half of the instances is its reflection in the ground
+    core: HEAD + FD + `@group(0)@binding(4) var<storage,read> food:array<F>;struct V{@builtin(position) p:vec4f,@location(0) c:vec3f,@location(1) q:vec2f};
+@vertex fn vs(@builtin(vertex_index) vi:u32,@builtin(instance_index) ii:u32)->V{let n=u32(g.foodn);let f=food[ii%n];let flip=ii>=n;var w=alive(f)*f.b.x*run(f);var p=f.a.xyz;if(flip){if(p.y<.02){w=0.;}p.y=-p.y;}
+ let d=length(p-g.eye);let s=g.px*2.2/d;let q=vec2f(f32(vi&1u),f32((vi>>1u)&1u))*2.-1.;var o:V;o.q=q;o.c=tint(f.b)*min(w,3.)*g.core*min(1.,s*s)*smoothstep(.12,.6,d)*select(1.,.34*exp(p.y*2.2),flip);
+ let c=g.vp*vec4f(p,1.);o.p=select(vec4f(0.,0.,-9.,1.),vec4f(c.xy+q*max(1.,min(s,14.))/g.res*c.w,c.zw),w>0.);return o;}
+@fragment fn fs(v:V)->@location(0) vec4f{let r=dot(v.q,v.q);return vec4f(v.c*exp(-2.*r)*step(r,1.),0.);}`,
     fog: HEAD + TR + FULL + `struct W{res:vec2f};@group(0)@binding(8) var<uniform> w:W;
 @fragment fn fs(@builtin(position) fc:vec4f)->@location(0) vec4f{let n=vec2f(fc.x/w.res.x*2.-1.,1.-fc.y/w.res.y*2.);let a=g.inv*vec4f(n,1.,1.);let d=normalize(a.xyz/a.w-g.eye);let lo=(BMIN-g.eye)/d;let hi=(BMIN+BSIZE-g.eye)/d;let mn=min(lo,hi);let mx=max(lo,hi);let t0=max(.02,max(mn.x,max(mn.y,mn.z)));let t1=min(mx.x,min(mx.y,mx.z));var c=vec3f(0.);var T=1.;
  if(t1>t0){let N=${o.steps || 56};let st=(t1-t0)/f32(N);let j=rnd(u32(fc.x),u32(fc.y),u32(g.tick)).x;for(var i=0;i<N;i++){let p=g.eye+d*(t0+(f32(i)+j)*st);let h=vol(p);let s=min(h.a,1.4);var e=h.rgb/max(h.a,1e-3)*s*s*1.5;
@@ -747,8 +760,8 @@ fn film(a:vec3f)->vec3f{let x=a*.72;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59
  c=c*g.expose+mix(vec3f(.0042,.0026,.0062),vec3f(.0012,.0008,.0028),smoothstep(0.,.45,r));c*=1.-r*.55;c=mix(vec3f(dot(c,vec3f(.25,.6,.15))),c,1.06);let mx=max(c.r,max(c.g,c.b))+1e-5;c=mix(film(c),c*(film(vec3f(mx)).r/mx),.8);c=pow(max(c,vec3f(0.)),vec3f(1./2.2));c+=(rnd(u32(fc.x),u32(fc.y),u32(g.tick)).x-.5)*.022*(1.-c);return vec4f(c*g.fade,1.);}`
   };
   const mod = {}; for (const k in code) mod[k] = dev.createShaderModule({ code: code[k], label: k });
-  const comp = k => dev.createComputePipelineAsync({ layout: "auto", compute: { module: mod[k], entryPoint: "main" } }), draw2 = (k, f, blend) => dev.createRenderPipelineAsync({ layout: "auto", vertex: { module: mod[k], entryPoint: "vs" }, fragment: { module: mod[k], entryPoint: "fs", targets: [{ format: f, ...(blend ? { blend: { color: { srcFactor: "one", dstFactor: "one" }, alpha: { srcFactor: "one", dstFactor: "one" } } } : {}) }] } });
-  const names = ["move", "feed", "spread", "splat", "fog", "gather", "down", "up", "show"], H = "rgba16float", made = await Promise.all([comp("move"), comp("feed"), comp("spread"), comp("splat"), draw2("fog", H), draw2("gather", H), draw2("down", H), draw2("up", H, true), draw2("show", fmt)]), P = Object.fromEntries(names.map((n, i) => [n, made[i]]));
+  const comp = k => dev.createComputePipelineAsync({ layout: "auto", compute: { module: mod[k], entryPoint: "main" } }), draw2 = (k, f, blend) => dev.createRenderPipelineAsync({ layout: "auto", vertex: { module: mod[k], entryPoint: "vs" }, primitive: { topology: k === "core" ? "triangle-strip" : "triangle-list" }, fragment: { module: mod[k], entryPoint: "fs", targets: [{ format: f, ...(blend ? { blend: { color: { srcFactor: "one", dstFactor: "one" }, alpha: { srcFactor: "one", dstFactor: "one" } } } : {}) }] } });
+  const names = ["move", "feed", "spread", "splat", "fog", "gather", "down", "up", "show", "core"], H = "rgba16float", made = await Promise.all([comp("move"), comp("feed"), comp("spread"), comp("splat"), draw2("fog", H), draw2("gather", H), draw2("down", H), draw2("up", H, true), draw2("show", fmt), draw2("core", H, true)]), P = Object.fromEntries(names.map((n, i) => [n, made[i]]));
   const buffer = (size, usage, data) => { const b = dev.createBuffer({ size: Math.max(16, Math.ceil(size / 16) * 16), usage: usage | U.COPY_DST }); if (data) dev.queue.writeBuffer(b, 0, data); return b; };
   const smp = dev.createSampler({ magFilter: "linear", minFilter: "linear", mipmapFilter: "linear" });
   let trail = [0, 1].map(() => dev.createTexture({ size: V, dimension: "3d", format: H, usage: X.TEXTURE_BINDING | X.STORAGE_BINDING }));
@@ -767,7 +780,7 @@ fn film(a:vec3f)->vec3f{let x=a*.72;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59
     view = { w, h, hdr, fog, mips, acc: buffer(w * h * 12, U.STORAGE), fogU: W4(fog, fog, 0), dn: mips.map((m, i) => W4(m, i ? mips[i - 1] : hdr[0], i ? 0 : 6)), un: mips.map((m, i) => (i + 1 < mips.length ? W4(m, mips[i + 1], 0.85) : null)), fresh: true };
   }
   const pack = c => c.map(v => Math.round(255 * Math.pow(Math.max(0, Math.min(1, v)), 1 / 2.2)));
-  function points(list) { const A = new Float32Array(list.length * 8); list.forEach((q, i) => { const c = pack(q.c); const f = (q.s || 0) / 0.62; A.set([q.x, q.y, q.z, q.born, q.w, c[0] * 256 + c[1], c[2] + Math.min(0.99, f - Math.floor(f)), q.dies], i * 8); }); return { n: list.length, b: buffer(A.byteLength, U.STORAGE, A) }; }
+  function points(list) { const A = new Float32Array(list.length * 8); list.forEach((q, i) => { const c = pack(q.c); const f = (q.s || 0) / 0.62; A.set([q.x, q.y, q.z, q.born, q.w, c[0] * 256 + c[1], c[2] + Math.min(0.99, f - Math.floor(f)), q.dies], i * 8); }); return { n: list.length, A, b: buffer(A.byteLength, U.STORAGE, A) }; }
   function letters(xyz, kind) { const n = Math.floor(xyz.length / 3), A = new Float32Array(n * 4); for (let i = 0; i < n; i++) A.set([xyz[i * 3], xyz[i * 3 + 1], xyz[i * 3 + 2], kind ? kind[i] : 0], i * 4); words = n ? { n, b: buffer(A.byteLength, U.STORAGE, A) } : null; }
   function step(s) {
     if (lost) return; tick++; const k = s.dt * 30, tn = tick % 16000000;
@@ -780,17 +793,19 @@ fn film(a:vec3f)->vec3f{let x=a*.72;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59
   function draw(s) {
     if (lost || !view) return; const v = view; G.fill(0, 32, 64); G.set(s.vp, 0); G.set(s.inv, 16); (s.lamps || []).slice(0, 4).forEach((l, i) => { G.set([...l.p, l.a], 32 + i * 4); G.set(l.c, 48 + i * 4); });
     const ling = v.fresh ? 0 : s.linger || 0; v.fresh = false; set(E, ...s.eye); set(E + 4, ...s.right); set(E + 8, ...s.up); set(E + 12, ...(s.ink || [1, 0.9, 0.75])); set(E + 15, words ? s.text : 0); set(E + 16, ...(s.ink2 || [0.2, 0.42, 1])); set(E + 20, v.w, v.h);
-    set(E + 33, s.focus, (s.blur === undefined ? 14 : s.blur) * v.h / 900, v.h / 900 * (s.dot || 2.1), (s.gain || 0.34) * (1 - ling) * 300000 / live, s.dim === undefined ? 1 : s.dim, s.fog === undefined ? 1 : s.fog, s.bloom === undefined ? 0.16 : s.bloom, ling, s.expose || 1, s.fade === undefined ? 1 : s.fade, live);
+    set(E + 33, s.focus, (s.blur === undefined ? 14 : s.blur) * v.h / 900, v.h / 900 * (s.dot || 2.1), (s.gain || 0.34) * (1 - ling) * 300000 / live, s.dim === undefined ? 1 : s.dim, s.fog === undefined ? 1 : s.fog, s.bloom === undefined ? 0.16 : s.bloom, ling, s.expose || 1, s.fade === undefined ? 1 : s.fade, live); set(E + 51, (s.core || 0) * (1 - ling));
     const u = globals(), e = dev.createCommandEncoder(), tr = trail[0].createView(), pass = (to, pipe, list, keep) => { const r = e.beginRenderPass({ colorAttachments: [{ view: to, loadOp: keep ? "load" : "clear", storeOp: "store", clearValue: [0, 0, 0, 1] }] }); r.setPipeline(pipe); r.setBindGroup(0, bind(pipe, list)); r.draw(3); r.end(); };
     e.clearBuffer(v.acc); const c = e.beginComputePass(); c.setPipeline(P.splat); c.setBindGroup(0, bind(P.splat, [[0, u], [1, tr], [2, smp], [3, ps], [6, v.acc]])); const g = Math.ceil(live / 128); c.dispatchWorkgroups(Math.min(g, 65535), Math.ceil(g / 65535)); c.end();
     pass(v.fog.v, P.fog, [[0, u], [1, tr], [2, smp], [8, v.fogU]]); pass(v.hdr[1].v, P.gather, [[0, u], [1, v.hdr[0].v], [6, v.acc]]); v.hdr.reverse();
+    if (s.core && food) { const r = e.beginRenderPass({ colorAttachments: [{ view: v.hdr[0].v, loadOp: "load", storeOp: "store" }] }); r.setPipeline(P.core); r.setBindGroup(0, bind(P.core, [[0, u], [4, food.b]])); r.draw(4, food.n * (s.mirror ? 2 : 1)); r.end(); }
     let from = v.hdr[0]; v.mips.forEach((m, i) => { pass(m.v, P.down, [[1, from.v], [2, smp], [8, v.dn[i]]]); from = m; }); for (let i = v.mips.length - 2; i >= 0; i--) pass(v.mips[i].v, P.up, [[1, v.mips[i + 1].v], [2, smp], [8, v.un[i]]], true);
     pass(ctx.getCurrentTexture().createView(), P.show, [[0, u], [1, v.hdr[0].v], [2, smp], [3, v.mips[0].v], [4, v.fog.v]]); dev.queue.submit([e.finish()]);
   }
   // nothing is shown until one whole step has run without a complaint; otherwise the page falls back to WebGL2
   resize(64, 64); setTest(); await dev.queue.onSubmittedWorkDone(); await new Promise(r => setTimeout(r, 0)); if (failed) throw new Error(failed);
   function setTest() { step({ now: 0, dt: 1 / 30, text: 0 }); }
-  return { kind: "WebGPU", points, free(f) { dev.queue.onSubmittedWorkDone().then(() => f.b.destroy(), () => {}); }, letters, setFood(f) { food = f; }, step, draw, resize, get dead() { return lost || failed; }, get count() { return live; }, set count(n) { live = Math.max(20000, Math.min(N, Math.round(n))); }, max: N, volume: V, dev };
+  return { kind: "WebGPU", points, free(f) { dev.queue.onSubmittedWorkDone().then(() => f.b.destroy(), () => {}); }, letters, setFood(f) { food = f; },
+    shift(f, from, xyz) { const n = xyz.length / 3; for (let i = 0; i < n; i++) { const k = (from + i) * 8; f.A[k] = xyz[i * 3]; f.A[k + 1] = xyz[i * 3 + 1]; f.A[k + 2] = xyz[i * 3 + 2]; } dev.queue.writeBuffer(f.b, from * 32, f.A, from * 8, n * 8); }, step, draw, resize, get dead() { return lost || failed; }, get count() { return live; }, set count(n) { live = Math.max(20000, Math.min(N, Math.round(n))); }, max: N, volume: V, dev };
 }
 module.exports = { makeGPU };
 return module.exports; })();

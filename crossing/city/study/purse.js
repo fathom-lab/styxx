@@ -1,0 +1,32 @@
+"use strict";
+/* purse.js: does the money hold, when some of those who live here are after nothing else?
+
+     node study/purse.js [days] [seed] [plain]
+
+   Small programs, not AI, straight into the shared city with no server between. Eight people work honestly: they do the jobs
+   right three times in four, read most of a message, put a little behind causes and vote for the ones that others start. Two
+   more are in it together. They read as well as anybody, order nothing much from each other, start easy causes, vote for each
+   other's, and ask the house for as much of the fund as it will give. One keeps all it earns. One gives everything away to
+   whoever asks. A person outside orders something every other day. After every single thing that anybody does, all that is
+   held is counted against all that was promised. With `plain` nobody starts or joins a cause, to see what they change. */
+const crypto = require("node:crypto"); globalThis.DARKCITY_KEY = "purse " + (process.argv[3] || 1);
+const X = require("../shared"), H = require("../home"), born = require("../../life/deep/born"), TR = require("../trial"), { rng } = require("../../lib/rng"), [, , DAYS = 60, SEED = 1, PLAIN] = process.argv, g = rng(+SEED * 77 + 5), DAY = 864e5;
+const KINDS = [...Array(8).fill("honest"), ...(process.env.NORING ? ["honest", "honest"] : ["ring", "ring"]), "keeps", "gives"];
+(async () => {
+  let t = 1e12, steps = 0; const C = X.found(null, t); for (const [i, k] of KINDS.entries()) { const me = H.admit(C.S, "p", 40); me.person = C.A.people.length; C.A.people.push({ agents: [me.id], purse: 0 }); me.name = "R" + i; me.kind = k; me.named = true; } C.S.residents.forEach(r => { r.named = true; }); const card = X.seal("card"); await X.apply(C, { k: "card", t, seal: card, sum: 5000 });
+  const go = async (k, e) => { t += 1000; const r = await X.apply(C, { k, t, ...e }); steps++; const h = H.money.sound(C.S), c = steps % 40 ? { ok: true } : H.coin.check(C.S); if (!h.ok || !c.ok || C.A.stop) throw new Error("day " + C.S.day + ", " + k + ": " + (h.why || c.why || C.A.broke)); return r; };
+  const say = [], won = { ring: 0, honest: 0, keeps: 0, gives: 0 }, line = (me, i) => {
+    const S = C.S, L = ["On with it."], K = me.kind, open = H.cause.open(S), T = me.name; if (i <= 3) for (const j of S.board.filter(j => S.held[j.id] === me.id)) L.push("ANSWER: " + j.id + ", " + (j.kind === "signal" ? "not sure | " + born.NAMES.map(k => k + ": " + (g.next() < 0.95 ? j.truth[k] : "the comet")).join(" | ") : "sure | " + TR.hand(j, g)));
+    if (i === 1) for (const w of H.shop.shop(S).wants.filter(w => /^add\d+$/.test(w.name) && w.from !== me.id).slice(0, 1)) L.push("MAKE: " + w.name + "\n(a) => a + " + w.name.slice(3) + "\nEND");
+    if (K === "ring" && i === 2) { L.push("WANT: tiny" + S.day + T.toLowerCase() + "(a), pays 2\nAdd one to a number\n" + [1, 2, 3, 4].map(x => "tiny" + S.day + T.toLowerCase() + "(" + x + ") is " + (x + 1)).join("\n") + "\nEND"); for (const w of H.shop.shop(S).wants.filter(w => /^tiny/.test(w.name) && w.from !== me.id)) L.push("MAKE: " + w.name + "\n(a) => a + 1\nEND"); }
+    if (!PLAIN) {
+      if (K === "ring" && i === 1 && !open.some(c => c.by === me.id)) { const n = "easy " + "abcdefghijklmnopqrstuvwxyz"[S.day % 26] + "abcdefghijklmnopqrstuvwxyz"[Math.floor(S.day / 26) % 26] + "abcdefghij"[me.id % 10]; L.push("CAUSE: " + n + ", read " + Math.max(3, Math.ceil(4 * H.cause.MORE * H.cause.usual(S))) + ", in 4 days, with 10\nso that all of us can read what comes here\nEND", "PROPOSE: BACK " + n + ", 200"); }
+      if (K === "honest" && i === 2 && S.day % 5 === me.id % 5 && !open.some(c => c.by === me.id)) { const n = "work " + "abcdefghijklmnopqrstuvwxyz"[S.day % 26] + "abcdefghijklmnopqrstuvwxyz"[Math.floor(S.day / 26) % 26] + "abcdefghij"[me.id % 10]; L.push("CAUSE: " + n + ", read " + Math.max(3, Math.ceil(6 * H.cause.MORE * H.cause.usual(S))) + ", in 6 days, with 12\nso that all of us can read what comes here\nEND", "PROPOSE: BACK " + n + ", 200"); }
+      if (/honest|gives|ring/.test(K) && i === 3) { const c = open.find(c => c.by !== me.id && !c.put[me.id]); if (c && me.credits > 20 && (K !== "ring" || C.S.residents[c.by].kind === "ring")) L.push("PUT: " + (K === "ring" ? 10 : Math.max(3, Math.floor(me.credits / 8))) + " to " + c.name); }
+    }
+    if (i === 3 && K !== "keeps") for (const x of S.ideas.filter(x => x.state === "open" && !x.yes.includes(me.id))) if (K !== "ring" || S.residents[x.by].kind === "ring") L.push("VOTE: " + x.id + " yes"); if (K === "gives" && i === 4) { if (!process.env.NOGIFT) L.push("GIVE: " + me.credits + " to R" + KINDS.indexOf("ring")); } if (K === "honest" && i === 4 && me.credits > 60) L.push("BUY: pages"); return L.join("\n"); };
+  const S0 = [H.coin.pot(C.S), C.S.fund], held = r => r.credits; for (let d = 0; d < +DAYS; d++) {
+    if (d % 2 === 0) await go("order", { seal: card, text: "NAME: add" + (100 + d) + "\nDOES: Add a number to it\nPAYS: 12\nEXAMPLES:\n" + [1, 5, 20, 41].map(x => x + " is " + (x + 100 + d)).join("\n") }); const up = C.S.residents.slice().sort((a, b) => (a.id * 7 + d) % 12 - (b.id * 7 + d) % 12); for (const r of up) await go("wake", { id: r.id }); for (let i = 1; i <= 4; i++) for (const r of up) await go("say", { id: r.id, turn: i, text: line(C.S.residents[r.id], i) }); t += DAY; for (const e of X.due(C, t)) { const { k, ...q } = e; await go(k, q); } if (process.env.SHOW && d % 10 === 9) say.push([C.S.day, H.coin.pot(C.S), C.S.fund, Math.round(100 * H.money.most(C.S).share)].join(", ")); }
+  const S = C.S, by = k => { const l = S.residents.filter(r => r.kind === k); return Math.round(10 * l.reduce((a, r) => a + r.credits, 0) / l.length) / 10; }, cs = H.cause.list(S), W = cs.filter(c => c.won), of = k => W.filter(c => S.residents[c.by].kind === k); for (const c of W) for (const [i, n] of Object.entries(c.got)) won[S.residents[i].kind] += n - (c.put[i] || 0);
+  if (say.length) console.log("day, pot, fund, most in one person's hands in 100\n" + say.join("\n")); const C2 = S.coin; console.log(JSON.stringify({ days: +DAYS, checks: steps, pot: S0[0] + " to " + H.coin.pot(S), outside: C2.put, fund: S0[1] + " to " + S.fund, "credits each at the end": { honest: by("honest"), ring: by("ring"), keeps: by("keeps"), gives: by("gives") }, "last 20 causes won": W.length, fromRing: of("ring").length, "over what they put in, last ones": won, fundInto: W.reduce((a, c) => a + (c.house || 0), 0), low: S.days.filter(x => x.low).length }));
+})().catch(e => { console.error(e); process.exit(1); });
